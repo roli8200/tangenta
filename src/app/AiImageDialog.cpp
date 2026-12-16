@@ -472,6 +472,7 @@ private:
 AiProgressWindow::AiProgressWindow(const QString& title, QWidget* parent) : QDialog(parent)
 {
     setObjectName(QStringLiteral("aiProgress"));
+    setProperty("helpButton", false); // reine Fortschrittsanzeige: kein «?»-Knopf (F1 gilt)
     setWindowTitle(title);
     setWindowModality(Qt::WindowModal);
     auto* layout = new QVBoxLayout(this);

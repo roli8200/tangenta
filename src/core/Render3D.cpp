@@ -701,6 +701,8 @@ struct PackInput {
     QImage backdrop;
     QRectF backdropRect;
     Color page;
+    double geometryPixel = 0.0; // > 0: Bildpunktgrösse für Distanzfeld und Trefferschwelle
+    bool volumes = true;        // Feuer und Rauch
 };
 
 rt::Packed pack(const PackInput& in, int spp)
@@ -712,7 +714,7 @@ rt::Packed pack(const PackInput& in, int spp)
     pk.u.assign(HU_SIZE, 0u);
     const double pxW = in.area.width() / std::max(1, in.size.width());
     const double pxH = in.area.height() / std::max(1, in.size.height());
-    const double pixel = std::min(pxW, pxH);
+    const double pixel = in.geometryPixel > 0.0 ? in.geometryPixel : std::min(pxW, pxH);
     const Vec3 ext = L.worldMax - L.worldMin;
     const double extent = std::max({ext.x, ext.y, ext.z, 1.0});
     const double eps = std::clamp(pixel * 0.15, 0.0005, 0.05);
@@ -1139,7 +1141,8 @@ rt::Packed pack(const PackInput& in, int spp)
     {
         QList<std::shared_ptr<const FireVolume>> vols;
         for (qsizetype b = 0; b < scene.bodies.size(); ++b)
-            if (scene.bodies[b].geometry.shape == Shape::Fire && scene.bodies[b].geometry.fire.intensity + scene.bodies[b].geometry.fire.smoke > 0.0)
+            if (in.volumes && scene.bodies[b].geometry.shape == Shape::Fire
+                && scene.bodies[b].geometry.fire.intensity + scene.bodies[b].geometry.fire.smoke > 0.0)
                 vols << fireVolume(scene.bodies[b], L.bodies[b], int(q));
         pk.u[HU_NVOLS] = std::uint32_t(vols.size());
         pk.u[HU_FVOLS] = std::uint32_t(pk.f.size());
@@ -1270,10 +1273,20 @@ float srgb(float c)
 }
 
 // Nachbearbeitung wie bei einer Kamera, auf den linearen HDR-Werten vor der Tonwertkurve
+// Schein und Sternfilter des ganzen Bildes in kleiner Auflösung (linear, je Bildpunkt drei Werte): Kacheln eines
+// grossen Bildes nehmen ihn von hier, sonst endete er an den Kachelgrenzen
+struct GlowMap {
+    int w = 0, h = 0;
+    std::vector<float> rgb;
+};
+
 struct Post {
     bool denoise = true;
     double bloom = 0.0; // 0..1 Überstrahlen heller Stellen
     double glare = 0.0; // 0..1 Sternfilter auf Glanzpunkten
+    const GlowMap* glowMap = nullptr; // gesetzt: Schein von dort statt aus dem Bild
+    QPoint origin;                    // Lage des Bildes im ganzen Bild (mit glowMap)
+    QSize whole;                      // Grösse des ganzen Bildes (mit glowMap)
 };
 
 // Gleitender Mittelwert (Kasten) über eine Zeile oder Spalte, n Werte im Abstand stride, Radius r
@@ -1337,10 +1350,103 @@ void streak(const std::vector<float>& src, std::vector<float>& dst, int w, int h
         }
 }
 
+// Schein (drei Weichzeichner verschiedener Weite) und Sternfilter aus den hellen Stellen (linear, vor der Tonwertkurve)
+std::vector<float> computeGlow(const std::vector<float>& col, int W, int H, const Post& post)
+{
+    const size_t N = size_t(W) * H;
+    std::vector<float> glow;
+    const double diag = std::hypot(W, H);
+    glow.assign(N * 3, 0.0f);
+    for (int c = 0; c < 3; ++c) {
+        std::vector<float> bright(N, 0.0f);
+        bool any = false;
+        for (size_t i = 0; i < N; ++i) {
+            const float l = 0.2126f * col[i * 3] + 0.7152f * col[i * 3 + 1] + 0.0722f * col[i * 3 + 2];
+            const float k = l > 1.0f ? (l - 1.0f) / l : 0.0f;
+            bright[i] = col[i * 3 + c] * k;
+            any |= bright[i] > 0.0f;
+        }
+        if (!any)
+            continue;
+        if (post.bloom > 0.0) {
+            const double radii[3] = {0.004, 0.015, 0.045}, weights[3] = {0.5, 0.3, 0.2};
+            for (int r = 0; r < 3; ++r) {
+                std::vector<float> b = bright;
+                blurChannel(b, W, H, std::max(1, int(radii[r] * diag)));
+                for (size_t i = 0; i < N; ++i)
+                    glow[i * 3 + c] += b[i] * float(weights[r] * post.bloom);
+            }
+        }
+        if (post.glare > 0.0) {
+            // Nur Lichtpunkte (Funkeln), keine hellen Kanten: ein Punkt hat seine Helligkeit fast ganz im
+            // 5 × 5-Feld, eine Linie nur gut die Hälfte des 9 × 9-Felds, eine Fläche ein Drittel
+            std::vector<float> spot(N, 0.0f), st(N, 0.0f), inner(N), outer(N);
+            for (size_t i = 0; i < N; ++i)
+                spot[i] = bright[i] > 2.0f ? std::min(bright[i] - 2.0f, 30.0f) : 0.0f;
+            inner = spot;
+            outer = spot;
+            std::vector<float> tmp;
+            for (int y = 0; y < H; ++y) {
+                boxLine(inner.data() + size_t(y) * W, W, 1, 2, tmp);
+                boxLine(outer.data() + size_t(y) * W, W, 1, 4, tmp);
+            }
+            for (int x = 0; x < W; ++x) {
+                boxLine(inner.data() + x, H, size_t(W), 2, tmp);
+                boxLine(outer.data() + x, H, size_t(W), 4, tmp);
+            }
+            bool anySpot = false;
+            for (size_t i = 0; i < N; ++i) {
+                const float q = outer[i] > 0.0f ? inner[i] * 25.0f / (outer[i] * 81.0f) : 0.0f;
+                const float t = std::clamp((q - 0.7f) / 0.2f, 0.0f, 1.0f);
+                spot[i] *= t * t * (3.0f - 2.0f * t);
+                anySpot |= spot[i] > 0.01f;
+            }
+            if (anySpot) {
+                const double len = 0.02 * diag;
+                streak(spot, st, W, H, 1, 0, len, float(post.glare * 0.5));
+                streak(spot, st, W, H, 0, 1, len, float(post.glare * 0.5));
+                streak(spot, st, W, H, 1, 1, len * 0.5, float(post.glare * 0.2));
+                streak(spot, st, W, H, 1, -1, len * 0.5, float(post.glare * 0.2));
+            }
+            for (size_t i = 0; i < N; ++i)
+                glow[i * 3 + c] += st[i];
+        }
+    }
+    return glow;
+}
+
+// Schein eines Ausschnitts (W x H an post.origin) aus dem verkleinerten Bild des Ganzen, bilinear
+std::vector<float> sampleGlow(const GlowMap& map, const QPoint& origin, const QSize& whole, int W, int H)
+{
+    std::vector<float> glow;
+    if (map.w <= 0 || map.h <= 0 || whole.isEmpty() || map.rgb.empty())
+        return glow;
+    glow.assign(size_t(W) * H * 3, 0.0f);
+    const double sx = double(map.w) / whole.width(), sy = double(map.h) / whole.height();
+    for (int y = 0; y < H; ++y) {
+        const double v = std::clamp((origin.y() + y + 0.5) * sy - 0.5, 0.0, double(map.h - 1));
+        const int y0 = int(v), y1 = std::min(y0 + 1, map.h - 1);
+        const float fy = float(v - y0);
+        for (int x = 0; x < W; ++x) {
+            const double u = std::clamp((origin.x() + x + 0.5) * sx - 0.5, 0.0, double(map.w - 1));
+            const int x0 = int(u), x1 = std::min(x0 + 1, map.w - 1);
+            const float fx = float(u - x0);
+            const float* a = map.rgb.data() + (size_t(y0) * map.w + x0) * 3;
+            const float* b = map.rgb.data() + (size_t(y0) * map.w + x1) * 3;
+            const float* c = map.rgb.data() + (size_t(y1) * map.w + x0) * 3;
+            const float* d = map.rgb.data() + (size_t(y1) * map.w + x1) * 3;
+            float* o = glow.data() + (size_t(y) * W + x) * 3;
+            for (int k = 0; k < 3; ++k)
+                o[k] = (a[k] * (1.0f - fx) + b[k] * fx) * (1.0f - fy) + (c[k] * (1.0f - fx) + d[k] * fx) * fy;
+        }
+    }
+    return glow;
+}
+
 // Summen -> Bild (sRGB, vormultipliziert). Ablauf: Mittelwert, Entrauschen (mit Flächenfarbe und Normale;
 // auch die Deckung, also die Schatten auf der Seite), Überstrahlen und Sternfilter, Tonwertkurve «PBR Neutral»
 // (Khronos): Farben bis gut 0,76 unverändert, hellere weich verdichtet und zum Weiss hin entsättigt.
-void resolve(const std::vector<float>& acc, int samples, QImage& image, const Post& post)
+void resolve(const std::vector<float>& acc, int samples, QImage& image, const Post& post, std::vector<float>* glowOut = nullptr)
 {
     const int W = image.width(), H = image.height();
     const size_t N = size_t(W) * H;
@@ -1391,65 +1497,12 @@ void resolve(const std::vector<float>& acc, int samples, QImage& image, const Po
     }
     // Überstrahlen und Sternfilter: nur, was heller als Weiss ist
     std::vector<float> glow;
-    if (post.bloom > 0.0 || post.glare > 0.0) {
-        const double diag = std::hypot(W, H);
-        glow.assign(N * 3, 0.0f);
-        for (int c = 0; c < 3; ++c) {
-            std::vector<float> bright(N, 0.0f);
-            bool any = false;
-            for (size_t i = 0; i < N; ++i) {
-                const float l = 0.2126f * col[i * 3] + 0.7152f * col[i * 3 + 1] + 0.0722f * col[i * 3 + 2];
-                const float k = l > 1.0f ? (l - 1.0f) / l : 0.0f;
-                bright[i] = col[i * 3 + c] * k;
-                any |= bright[i] > 0.0f;
-            }
-            if (!any)
-                continue;
-            if (post.bloom > 0.0) {
-                const double radii[3] = {0.004, 0.015, 0.045}, weights[3] = {0.5, 0.3, 0.2};
-                for (int r = 0; r < 3; ++r) {
-                    std::vector<float> b = bright;
-                    blurChannel(b, W, H, std::max(1, int(radii[r] * diag)));
-                    for (size_t i = 0; i < N; ++i)
-                        glow[i * 3 + c] += b[i] * float(weights[r] * post.bloom);
-                }
-            }
-            if (post.glare > 0.0) {
-                // Nur Lichtpunkte (Funkeln), keine hellen Kanten: ein Punkt hat seine Helligkeit fast ganz im
-                // 5 × 5-Feld, eine Linie nur gut die Hälfte des 9 × 9-Felds, eine Fläche ein Drittel
-                std::vector<float> spot(N, 0.0f), st(N, 0.0f), inner(N), outer(N);
-                for (size_t i = 0; i < N; ++i)
-                    spot[i] = bright[i] > 2.0f ? std::min(bright[i] - 2.0f, 30.0f) : 0.0f;
-                inner = spot;
-                outer = spot;
-                std::vector<float> tmp;
-                for (int y = 0; y < H; ++y) {
-                    boxLine(inner.data() + size_t(y) * W, W, 1, 2, tmp);
-                    boxLine(outer.data() + size_t(y) * W, W, 1, 4, tmp);
-                }
-                for (int x = 0; x < W; ++x) {
-                    boxLine(inner.data() + x, H, size_t(W), 2, tmp);
-                    boxLine(outer.data() + x, H, size_t(W), 4, tmp);
-                }
-                bool anySpot = false;
-                for (size_t i = 0; i < N; ++i) {
-                    const float q = outer[i] > 0.0f ? inner[i] * 25.0f / (outer[i] * 81.0f) : 0.0f;
-                    const float t = std::clamp((q - 0.7f) / 0.2f, 0.0f, 1.0f);
-                    spot[i] *= t * t * (3.0f - 2.0f * t);
-                    anySpot |= spot[i] > 0.01f;
-                }
-                if (anySpot) {
-                    const double len = 0.02 * diag;
-                    streak(spot, st, W, H, 1, 0, len, float(post.glare * 0.5));
-                    streak(spot, st, W, H, 0, 1, len, float(post.glare * 0.5));
-                    streak(spot, st, W, H, 1, 1, len * 0.5, float(post.glare * 0.2));
-                    streak(spot, st, W, H, 1, -1, len * 0.5, float(post.glare * 0.2));
-                }
-                for (size_t i = 0; i < N; ++i)
-                    glow[i * 3 + c] += st[i];
-            }
-        }
-    }
+    if (post.glowMap)
+        glow = sampleGlow(*post.glowMap, post.origin, post.whole, W, H);
+    else if (post.bloom > 0.0 || post.glare > 0.0)
+        glow = computeGlow(col, W, H, post);
+    if (glowOut)
+        *glowOut = glow;
     for (int y = 0; y < H; ++y) {
         auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
         for (int x = 0; x < W; ++x) {
@@ -1579,7 +1632,99 @@ int defaultSamples(Quality q)
     return 16;
 }
 
-RenderResult render(const RenderRequest& req)
+namespace {
+
+// Ein Rechenweg mit hochgeladener Szene
+struct Session {
+    DeviceSlot* slot = nullptr;
+    Backend backend = Backend::Cpu;
+    QStringList notes;
+    int batch = 1;
+};
+
+// Gerät wählen und die Szene hochladen; bei Fehler auf den nächsten Weg ausweichen
+bool openSession(Backend wanted, const rt::Packed& pk, Session& s)
+{
+    QList<Backend> order;
+    if (wanted == Backend::Auto)
+        order = candidateBackends();
+    else
+        order = {wanted, Backend::Cpu};
+    for (Backend b : order) {
+        DeviceSlot& d = slotFor(b);
+        if (!d.device) {
+            if (b == wanted)
+                s.notes << backendName(b) + QStringLiteral(": ") + d.error;
+            continue;
+        }
+        // Automatisch: nachgebildete Grafikkarten überspringen, der CPU-Weg ist schneller
+        if (wanted == Backend::Auto && d.device->isSoftware())
+            continue;
+        QString err;
+        if (!d.device->upload(pk, &err)) {
+            s.notes << backendName(b) + QStringLiteral(": ") + err;
+            continue;
+        }
+        s.slot = &d;
+        s.backend = b;
+        s.batch = d.device->isGpu() ? 2 : 1 << 20;
+        return true;
+    }
+    return false;
+}
+
+// Abtastwerte start .. start + count der Bildpunkte rect (Lage im ganzen Bild) zu acc addieren (rect.width() Bildpunkte
+// je Zeile). false = abgebrochen (*cancelled) oder Fehler des Geräts (*error)
+bool accumulate(Session& s, const RenderRequest& req, const QRect& rect, int start, int count, int total, std::vector<float>& acc,
+                std::vector<float>& tileAcc, bool* cancelled, QString* error)
+{
+    const bool gpu = s.slot->device->isGpu();
+    const int tile = gpu ? 512 : 256;
+    tileAcc.resize(size_t(tile) * tile * 4 * RT_ACC_STRIDE);
+    const int stride = rect.width();
+    for (int ty = rect.top(); ty <= rect.bottom(); ty += tile) {
+        for (int tx = rect.left(); tx <= rect.right(); tx += tile) {
+            const int tw = std::min(tile, rect.right() + 1 - tx), th = std::min(tile, rect.bottom() + 1 - ty);
+            for (int k = 0; k < count;) {
+                if (req.cancel && req.cancel->load()) {
+                    *cancelled = true;
+                    return false;
+                }
+                const int n = std::min(s.batch, count - k);
+                RtParams p{tx, ty, tw, th, start + k, n, 0, total};
+                QElapsedTimer bt;
+                bt.start();
+                if (!s.slot->device->dispatch(p, tileAcc.data(), error))
+                    return false;
+                for (int y = 0; y < th; ++y) {
+                    float* dst = acc.data() + (size_t(ty - rect.top() + y) * stride + (tx - rect.left())) * 4 * RT_ACC_STRIDE;
+                    const float* src = tileAcc.data() + size_t(y) * tw * 4 * RT_ACC_STRIDE;
+                    for (int i = 0; i < tw * 4 * RT_ACC_STRIDE; ++i)
+                        dst[i] += src[i];
+                }
+                k += n;
+                if (gpu) {
+                    // je Aufruf etwa 40 ms (Windows bricht GPU-Aufrufe nach 2 s ab)
+                    const double batchMs = bt.nsecsElapsed() / 1e6 / n;
+                    s.batch = std::clamp(int(40.0 / std::max(batchMs, 0.01)), 1, 64);
+                }
+            }
+        }
+    }
+    return true;
+}
+
+Post postFor(const RenderRequest& req)
+{
+    Post post;
+    post.denoise = req.denoise;
+    post.bloom = std::clamp(req.scene.camera.bloom / 100.0, 0.0, 2.0);
+    post.glare = std::clamp(req.scene.camera.glare / 100.0, 0.0, 2.0);
+    return post;
+}
+
+// render() samt dem Schein des fertigen Bildes (glowOut, linear; leer ohne Schein)
+RenderResult renderImage(const RenderRequest& req, std::vector<float>* glowOut)
 {
     RenderResult res;
     QElapsedTimer timer;
@@ -1587,48 +1732,18 @@ RenderResult render(const RenderRequest& req)
     if (req.size.isEmpty() || req.area.isEmpty())
         return res;
     const int total = req.samples > 0 ? req.samples : defaultSamples(req.scene.quality);
-    PackInput in{&req.scene, req.area, req.size, req.backdrop, req.backdropRect, req.pageColor};
+    PackInput in{&req.scene, req.area, req.size, req.backdrop, req.backdropRect, req.pageColor, req.geometryPixel, req.volumes};
     const rt::Packed pk = pack(in, total);
-    // Gerät wählen, bei Fehler auf den nächsten Weg ausweichen
-    QList<Backend> order;
-    if (req.backend == Backend::Auto)
-        order = candidateBackends();
-    else
-        order = {req.backend, Backend::Cpu};
-    DeviceSlot* slot = nullptr;
-    QStringList notes;
-    for (Backend b : order) {
-        DeviceSlot& s = slotFor(b);
-        if (!s.device) {
-            if (b == req.backend)
-                notes << backendName(b) + QStringLiteral(": ") + s.error;
-            continue;
-        }
-        // Automatisch: nachgebildete Grafikkarten überspringen, der CPU-Weg ist schneller
-        if (req.backend == Backend::Auto && s.device->isSoftware())
-            continue;
-        QString err;
-        if (!s.device->upload(pk, &err)) {
-            notes << backendName(b) + QStringLiteral(": ") + err;
-            continue;
-        }
-        slot = &s;
-        res.backend = b;
-        break;
-    }
-    if (!slot) {
-        res.error = notes.join(QStringLiteral("; "));
+    Session session;
+    if (!openSession(req.backend, pk, session)) {
+        res.error = session.notes.join(QStringLiteral("; "));
         return res;
     }
+    res.backend = session.backend;
     const int W = req.size.width(), H = req.size.height();
-    Post post;
-    post.denoise = req.denoise;
-    post.bloom = std::clamp(req.scene.camera.bloom / 100.0, 0.0, 2.0);
-    post.glare = std::clamp(req.scene.camera.glare / 100.0, 0.0, 2.0);
+    const Post post = postFor(req);
     std::vector<float> acc(size_t(W) * H * 4 * RT_ACC_STRIDE, 0.0f);
-    const bool gpu = slot->device->isGpu();
-    const int tile = gpu ? 512 : 256;
-    std::vector<float> tileAcc(size_t(tile) * tile * 4 * RT_ACC_STRIDE);
+    std::vector<float> tileAcc;
     QImage image(W, H, QImage::Format_ARGB32_Premultiplied);
     image.fill(Qt::transparent);
     // Durchgänge 1, 3, 12, … Abtastwerte: früh ein grobes Bild, dann feiner
@@ -1645,48 +1760,24 @@ RenderResult render(const RenderRequest& req)
         passes << total;
     }
     int done = 0;
-    double batchMs = 0.0;
-    int batch = gpu ? 2 : 1 << 20;
     for (int pass : passes) {
-        for (int ty = 0; ty < H; ty += tile) {
-            for (int tx = 0; tx < W; tx += tile) {
-                const int tw = std::min(tile, W - tx), th = std::min(tile, H - ty);
-                for (int s = 0; s < pass;) {
-                    if (req.cancel && req.cancel->load()) {
-                        res.cancelled = true;
-                        return res;
-                    }
-                    const int n = std::min(batch, pass - s);
-                    RtParams p{tx, ty, tw, th, done + s, n, 0, total};
-                    QElapsedTimer bt;
-                    bt.start();
-                    QString err;
-                    if (!slot->device->dispatch(p, tileAcc.data(), &err)) {
-                        // Grafikkarte versagt: einmal auf die CPU ausweichen
-                        if (res.backend != Backend::Cpu) {
-                            RenderRequest cpu = req;
-                            cpu.backend = Backend::Cpu;
-                            RenderResult r = render(cpu);
-                            r.error = backendName(res.backend) + QStringLiteral(": ") + err;
-                            return r;
-                        }
-                        res.error = err;
-                        return res;
-                    }
-                    for (int y = 0; y < th; ++y) {
-                        float* dst = acc.data() + (size_t(ty + y) * W + tx) * 4 * RT_ACC_STRIDE;
-                        const float* src = tileAcc.data() + size_t(y) * tw * 4 * RT_ACC_STRIDE;
-                        for (int i = 0; i < tw * 4 * RT_ACC_STRIDE; ++i)
-                            dst[i] += src[i];
-                    }
-                    s += n;
-                    if (gpu) {
-                        // je Aufruf etwa 40 ms (Windows bricht GPU-Aufrufe nach 2 s ab)
-                        batchMs = bt.nsecsElapsed() / 1e6 / n;
-                        batch = std::clamp(int(40.0 / std::max(batchMs, 0.01)), 1, 64);
-                    }
-                }
+        bool cancelled = false;
+        QString err;
+        if (!accumulate(session, req, QRect(0, 0, W, H), done, pass, total, acc, tileAcc, &cancelled, &err)) {
+            if (cancelled) {
+                res.cancelled = true;
+                return res;
             }
+            // Grafikkarte versagt: einmal auf die CPU ausweichen
+            if (res.backend != Backend::Cpu) {
+                RenderRequest cpu = req;
+                cpu.backend = Backend::Cpu;
+                RenderResult r = renderImage(cpu, glowOut);
+                r.error = backendName(res.backend) + QStringLiteral(": ") + err;
+                return r;
+            }
+            res.error = err;
+            return res;
         }
         done += pass;
         if (req.progress && done < total) {
@@ -1694,12 +1785,127 @@ RenderResult render(const RenderRequest& req)
             req.progress(image, done, total);
         }
     }
-    resolve(acc, total, image, post);
+    resolve(acc, total, image, post, glowOut);
+    if (req.aovs) {
+        const size_t N = size_t(W) * H;
+        const float inv = 1.0f / float(total);
+        res.albedo.resize(N * 3);
+        res.normal.resize(N * 3);
+        for (size_t i = 0; i < N; ++i)
+            for (int c = 0; c < 3; ++c) {
+                res.albedo[i * 3 + c] = acc[i * 4 * RT_ACC_STRIDE + 4 + c] * inv;
+                res.normal[i * 3 + c] = acc[i * 4 * RT_ACC_STRIDE + 8 + c] * inv;
+            }
+    }
     res.image = image;
     res.samples = total;
     res.milliseconds = timer.nsecsElapsed() / 1e6;
-    if (!notes.isEmpty())
-        res.error = notes.join(QStringLiteral("; "));
+    if (!session.notes.isEmpty())
+        res.error = session.notes.join(QStringLiteral("; "));
+    return res;
+}
+
+} // namespace
+
+RenderResult render(const RenderRequest& req)
+{
+    return renderImage(req, nullptr);
+}
+
+RenderResult renderTiles(const RenderRequest& req, const TileOptions& opt, const TileSink& sink)
+{
+    RenderResult res;
+    QElapsedTimer timer;
+    timer.start();
+    if (req.size.isEmpty() || req.area.isEmpty())
+        return res;
+    const int W = req.size.width(), H = req.size.height();
+    const QRect whole(0, 0, W, H);
+    const QRect region = opt.region.isEmpty() ? whole : opt.region.intersected(whole);
+    if (region.isEmpty())
+        return res;
+    const int total = req.samples > 0 ? req.samples : defaultSamples(req.scene.quality);
+    const int T = std::max(16, opt.tile);
+    const int margin = std::max(0, opt.margin);
+    // Ganzes Bild in einer Kachel: genau wie render(), ohne Rand
+    const bool single = region == whole && W <= T && H <= T;
+    Post post = postFor(req);
+    // Schein und Sternfilter aus einem verkleinerten Bild des Ganzen (höchstens 2 Megapixel, wie eine Vorschau)
+    GlowMap glow;
+    if (!single && (post.bloom > 0.0 || post.glare > 0.0)) {
+        const double k = std::min(1.0, std::sqrt(2e6 / (double(W) * H)));
+        RenderRequest proxy = req;
+        proxy.size = QSize(std::max(1, int(std::lround(W * k))), std::max(1, int(std::lround(H * k))));
+        proxy.samples = std::min(total, 16);
+        proxy.progress = nullptr;
+        proxy.geometryPixel = 0.0;
+        const RenderResult pr = renderImage(proxy, &glow.rgb);
+        if (pr.cancelled) {
+            res.cancelled = true;
+            return res;
+        }
+        glow.w = proxy.size.width();
+        glow.h = proxy.size.height();
+        post.glowMap = &glow;
+        post.whole = req.size;
+    }
+    PackInput in{&req.scene, req.area, req.size, req.backdrop, req.backdropRect, req.pageColor, req.geometryPixel, req.volumes};
+    const rt::Packed pk = pack(in, total);
+    Session session;
+    if (!openSession(req.backend, pk, session)) {
+        res.error = session.notes.join(QStringLiteral("; "));
+        return res;
+    }
+    res.backend = session.backend;
+    std::vector<float> acc, tileAcc;
+    const int nx = (region.width() + T - 1) / T, ny = (region.height() + T - 1) / T;
+    for (int j = 0; j < ny; ++j) {
+        for (int i = 0; i < nx; ++i) {
+            const QRect tileRect = QRect(region.x() + i * T, region.y() + j * T, T, T).intersected(region);
+            const QRect imageRect = single ? tileRect : tileRect.adjusted(-margin, -margin, margin, margin).intersected(whole);
+            acc.assign(size_t(imageRect.width()) * imageRect.height() * 4 * RT_ACC_STRIDE, 0.0f);
+            bool cancelled = false;
+            QString err;
+            if (!accumulate(session, req, imageRect, 0, total, total, acc, tileAcc, &cancelled, &err)) {
+                if (cancelled) {
+                    res.cancelled = true;
+                    return res;
+                }
+                // Grafikkarte versagt: für den Rest auf die CPU ausweichen, diese Kachel neu
+                if (session.backend == Backend::Cpu) {
+                    res.error = err;
+                    return res;
+                }
+                const QString note = backendName(session.backend) + QStringLiteral(": ") + err;
+                session = Session();
+                if (!openSession(Backend::Cpu, pk, session)) {
+                    res.error = note;
+                    return res;
+                }
+                session.notes << note;
+                res.backend = Backend::Cpu;
+                acc.assign(acc.size(), 0.0f);
+                if (!accumulate(session, req, imageRect, 0, total, total, acc, tileAcc, &cancelled, &err)) {
+                    res.cancelled = cancelled;
+                    res.error = cancelled ? QString() : err;
+                    return res;
+                }
+            }
+            QImage image(imageRect.size(), QImage::Format_ARGB32_Premultiplied);
+            post.origin = imageRect.topLeft();
+            resolve(acc, total, image, post);
+            if (!sink(image, imageRect, tileRect)) {
+                res.cancelled = true;
+                return res;
+            }
+            if (opt.progress)
+                opt.progress(double(j * nx + i + 1) / (nx * ny));
+        }
+    }
+    res.samples = total;
+    res.milliseconds = timer.nsecsElapsed() / 1e6;
+    if (!session.notes.isEmpty())
+        res.error = session.notes.join(QStringLiteral("; "));
     return res;
 }
 

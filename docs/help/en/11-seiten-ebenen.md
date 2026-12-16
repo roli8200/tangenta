@@ -26,6 +26,39 @@ You find the page commands in the **Layout** menu, in the context menu of a page
 
 The quickest way to reorder pages is to drag a page tab to a new position.
 
+### Insert pages {#dlg-insert-pages}
+
+**Layout > Insert Page** (also **Insert Pages …** in the context menu of a page tab or in the Pages docker):
+
+| Field | Effect | Default |
+|---|---|---|
+| **Number of pages:** | how many empty pages (1 to 999) | 1 |
+| **Insert:** | **Before** or **After** | After |
+| **Page:** | before or after which page | the current one |
+
+In a multilingual document, the new pages are created in all languages.
+
+### Duplicate page {#dlg-duplicate-page}
+
+**Layout > Duplicate Page …** copies the current page:
+
+| Field | Effect | Default |
+|---|---|---|
+| **Insert new page:** | **Before the selected page** or **After the selected page** | After |
+| **Copy layers only** | an empty page with the same layers | |
+| **Copy layers and contents** | a complete copy with all objects | on |
+
+### Move page {#dlg-move-page}
+
+**Layout > Move Page …** moves a page to another position:
+
+| Field | Effect | Default |
+|---|---|---|
+| **Page:** | which page (number) | the current one |
+| **New position:** | where it goes; the other pages move up accordingly | the current one |
+
+It is quicker to drag the page tab or the thumbnail in the Pages docker to the new position.
+
 > **Tip:** If you deleted a page by mistake, **Edit > Undo** brings it back.
 
 ### Page size
@@ -35,7 +68,7 @@ When nothing is selected, the property bar of the Pick tool shows the page setti
 | Field | Effect |
 |---|---|
 | **Paper size** | a standard size such as A4, or **Custom** |
-| **Page width**, **Page height** | custom dimensions |
+| **Page width**, **Page height** | custom dimensions; the page grows or shrinks equally on all sides and the content stays in the middle |
 | **Portrait**, **Landscape** | orientation |
 | **All pages** / **Current page** | whether the size applies to all pages or only to the current one |
 | **Units:** | unit of measurement for rulers and all numeric fields |
@@ -56,7 +89,7 @@ The **Pages** docker (**Window > Dockers > Pages**) shows all pages as thumbnail
 - **Add Page**: inserts an empty page after the current page.
 - **Delete Page**: deletes the current page.
 - **Multi-Page View**: turns the multi-page view on and off.
-- **Multi-Page View Settings** (gear icon): **Layout:** **Grid**, **Horizontal**, or **Vertical**, plus **Columns:** and **Spacing:**.
+- **Multi-Page View Settings** (gear icon): **Arrangement:** **Grid**, **Horizontal**, or **Vertical**, plus **Columns:** and **Spacing:**.
 - **Options**: all page commands as a menu.
 - At the bottom, choose **List View** or **Grid View**, and use the slider to set the **Thumbnail Size**.
 
@@ -79,6 +112,8 @@ You set the arrangement in the **Pages** docker under the gear icon.
 
 ## Book view {#book-view}
 
+> **Workflows:** Step by step under [Books and long documents](18-ablaeufe.md#workflow-book) and [Saddle-stitched booklet](18-ablaeufe.md#workflow-booklet).
+
 **View > Book View** shows the document like a booklet lying in front of you on the table. At first you see only the cover; the edge on the right shows the pages still to come. After that, two pages always lie open side by side: 2 and 3, 4 and 5 … The last page (back cover) lies alone on the left.
 
 - **Turning pages:** click the dog-ear at the bottom right; it lifts when the mouse is over it. The sheet turns around the spine, then the next spread lies in front of you. The dog-ear at the bottom left turns back. `Page Down` and `Page Up` turn pages too.
@@ -99,14 +134,18 @@ The master page contains everything that should appear on **every** page, such a
 
 When an object on the master page is selected, the status bar shows the suffix "(Master Page)". In the [Object Manager](#docker-objects), the master page is at the top.
 
+A page of this or another document can also be placed on another page as a linked object, for example an advertisement in a magazine or a flyer reduced in size in an overview: see [Place Page](12-dateien.md#dlg-place-page).
+
 ## Multilingual documents {#languages}
+
+> **Workflow:** Step by step under [Multilingual documents](18-ablaeufe.md#workflow-languages).
 
 A document can exist in several languages, for example a brochure in German, English and French. Each page then exists in every language as a page of its own: texts, images and layout can be changed freely per language, the page structure stays shared.
 
-### Adding a language
+### Adding a language {#dlg-new-language}
 
-1. Choose **Layout > Languages > New Language …**.
-2. The first time, choose the language of the document (for example "Deutsch (Schweiz)"), then the new language.
+1. Choose **Layout > Languages > New Language …** (or "+" in the language bar). At the top, the **New Language** dialog explains: every page is created as a copy in the new language; texts, images and layout can then be changed freely per language, and new pages exist automatically in all languages.
+2. **Document language:** The first time, choose the language the document is written in (for example "Deutsch (Schweiz)"); after that it is only displayed. **New language:** choose the target language; the list suggests a language that does not exist in the document yet.
 3. With **Translate all pages with AI right away**, TANGENTA translates all pages using the AI account from **Tools > Options > Global > AI** (see [AI](09-ki.md)). Without it, every page is created as a copy; you translate page by page later or by hand.
 
 ### Switching languages
@@ -175,7 +214,17 @@ The **Object Manager** (**Window > Dockers > Object Manager**) shows the structu
 - Groups can be expanded ("Group of 3 Objects").
 - Objects with a custom name appear under that name. You assign the name in the [Object Properties](05-fuellung-kontur.md#docker-properties) docker.
 - Hidden layers appear grayed out, the active layer in bold.
-- The bar above the tree contains the commands for [layers](#layers).
+- The bar above the tree contains the commands for [layers](#layers):
+
+| Button | Effect |
+|---|---|
+| **New layer** | creates a new layer above the active layer |
+| **New master layer (on all pages)** | creates a layer of the master page; its contents appear on all pages |
+| **Delete layer** | removes the layer with its contents (the last layer of a page remains) |
+| **Move layer up**, **Move layer down** | change the order of the layers |
+| **Move selection to the active layer** | puts the selected objects on the active layer |
+
+To the right of each layer, three icons switch between **Visible**/**Hidden**, **Printed and exported**/**Not printed** and **Editable**/**Locked**. Clicking the name makes a layer the active layer (new objects go there); double-clicking renames layers and objects.
 
 Click an entry to select the object; use `Ctrl`+click or `Shift`+click to select several. If the object is on another page, TANGENTA switches to that page. Conversely, the Object Manager always highlights whatever you select on the drawing area – useful for finding a hidden object.
 
@@ -205,12 +254,23 @@ date, file name and running header create a new text at the bottom centre of the
 | **Date (today)** | today's date when displaying, printing and exporting |
 | **File name** | the name of the file without its extension |
 | **Footnote …** | a footnote: a superscript number in the text (numbered through the whole document), and at the bottom of the paragraph text frame a short rule and the footnote text in a smaller size; the text above moves up accordingly. To change it, delete the footnote and insert it again. |
-| **Cross-reference …** | a reference to a paragraph with a paragraph style (e.g. a heading): "see page 12", just the page number, the text of the target or "‹Text›, page 12". Page and text stay up to date even if the target moves or is renamed; if the target is missing, "??" appears. |
+| **Cross-reference …** | a reference to a paragraph with a paragraph style (e.g. a heading), see [Cross-reference](#dlg-cross-reference) |
 
 While you edit, a variable appears as a tag, e.g. "‹Running header: Heading 1›", otherwise as its value. A running header
 usually belongs on the master page (page header): every page then shows the chapter it is in, and it follows at once when
 you change a heading. Unlike the date fields in templates ([DD], [MMM] …), which are filled in once when the template is
 opened, text variables stay live. They are kept when a page is translated.
+
+### Cross-reference {#dlg-cross-reference}
+
+**Text > Insert > Cross-reference …** (also in the context menu while you type) inserts a reference to another paragraph at the cursor. The **Cross-reference** dialog lists the possible targets: all paragraphs with a paragraph style, such as headings, each as "p. 3 · Heading 1 · Directions" (page, style, text).
+
+| Field | Effect |
+|---|---|
+| List | the target; a double-click takes it over right away |
+| **Shape:** | **see page 12**, **Page number: 12** (the number only), **Text of the target** or **“Text”, page 12** |
+
+Page and text stay up to date even if the target moves or is renamed; if the target is missing, "??" appears. If there is no paragraph with a paragraph style, **OK** is grayed out: first create headings with a [paragraph style](06-text.md#docker-styles).
 
 ## Table of contents {#toc}
 
@@ -271,7 +331,7 @@ On the top-level **Guidelines** page, you set **Show guidelines**, **Snap to gui
 
 [Video: Designing a book cover with a drop shape – Smart Fill and guidelines](https://www.youtube.com/watch?v=mnA88k2pVYM)
 
-## Grid
+## Grid {#grid}
 
 The document grid is a regular grid over the page.
 
@@ -289,7 +349,7 @@ Settings under **Tools > Options … > Document > Grid**:
 
 On the same page, you set the [Baseline grid](06-text.md#baseline-grid) for paragraph text and the **Pixel grid**. The pixel grid only appears at 800% magnification or more; **Snap to pixels** makes objects snap to whole pixels.
 
-## Rulers
+## Rulers {#rulers}
 
 **View > Rulers** shows and hides the rulers at the top and left. They show measurements in the document's unit and the mouse position.
 
@@ -310,3 +370,7 @@ Under **Tools > Options … > Document > Rulers**:
 | **Drawing scale** – **1 mm on the page equals (mm):** | for scale drawings: at 100, the rulers and status bar show real-world dimensions for 1:100 |
 
 When you edit paragraph text, you set tabs in the top ruler; see [Text](06-text.md).
+
+### Calibrating the rulers {#dlg-calibrate-rulers}
+
+To make 100% zoom match the actual size, compare the on-screen ruler once with a real ruler: **Tools > Options … > Workspace > Toolbox > Zoom/Pan**, button **Calibrate Rulers …**. Hold a ruler against the screen and set the size in percent so that the centimeters of the drawn ruler match the real one. **OK** applies the value; it is valid for all documents.

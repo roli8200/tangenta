@@ -1,0 +1,851 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Ladeneroeffnung.vte",
+  "sourceHash": "477a03a7632a229d",
+  "language": "it",
+  "title": {
+    "source": "Flyer Laden-Eröffnung",
+    "translation": "Volantino – Apertura del negozio"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Logo",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 13 pt fett Sperrung 400 #FFFFFF"
+      ],
+      "source": [
+        "FÜLLHORN"
+      ],
+      "translation": [
+        "LO SFUSO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.5 pt Sperrung 60 #E8B33A"
+      ],
+      "source": [
+        "unverpackt & regional"
+      ],
+      "translation": [
+        "senza imballaggi & locale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 44 pt fett #E8B33A"
+      ],
+      "source": [
+        "NEU-"
+      ],
+      "translation": [
+        "NUOVA"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 44 pt fett #FFFFFF"
+      ],
+      "source": [
+        "ERÖFFNUNG"
+      ],
+      "translation": [
+        "APERTURA"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einleitung 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Kommen Sie vorbei, füllen Sie ab und feiern Sie mit uns:"
+      ],
+      "translation": [
+        "Passi a trovarci, riempia i Suoi barattoli e festeggi con noi:"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einleitung 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 11 pt #BFD3CF"
+      ],
+      "source": [
+        "Ihr neuer Laden für Lebensmittel ohne Verpackung im Quartier."
+      ],
+      "translation": [
+        "Il Suo nuovo negozio di alimentari sfusi nel quartiere."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8 pt fett Sperrung 200 #1F4E4A"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SABATO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.5 pt fett Sperrung 100 #1F4E4A"
+      ],
+      "source": [
+        "MÄRZ · AB 9 UHR"
+      ],
+      "translation": [
+        "MARZO · ORE 9"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 15 pt fett #20302E"
+      ],
+      "source": [
+        "Unverpackt"
+      ],
+      "translation": [
+        "Sfuso"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "Über 300 Produkte zum"
+      ],
+      "translation": [
+        "Oltre 300 prodotti da"
+      ]
+    },
+    {
+      "key": "text/20/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "Selbstabfüllen – bringen Sie"
+      ],
+      "translation": [
+        "riempire da sé – porti"
+      ]
+    },
+    {
+      "key": "text/20/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "Ihre Gläser mit."
+      ],
+      "translation": [
+        "i Suoi barattoli."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 15 pt fett #20302E"
+      ],
+      "source": [
+        "Regional"
+      ],
+      "translation": [
+        "Regionale"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "Getreide, Öl und Gemüse"
+      ],
+      "translation": [
+        "Cereali, olio e verdura"
+      ]
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "von Höfen aus der Umgebung."
+      ],
+      "translation": [
+        "da fattorie della zona."
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 15 pt fett #20302E"
+      ],
+      "source": [
+        "Fair & Bio"
+      ],
+      "translation": [
+        "Equo & bio"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "Kaffee, Tee und Gewürze"
+      ],
+      "translation": [
+        "Caffè, tè e spezie"
+      ]
+    },
+    {
+      "key": "text/26/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wert Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt #5F6B69"
+      ],
+      "source": [
+        "aus fairem Handel."
+      ],
+      "translation": [
+        "del commercio equo."
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.5 pt fett Sperrung 250 #E0714F"
+      ],
+      "source": [
+        "PROGRAMM"
+      ],
+      "translation": [
+        "PROGRAMMA"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm Zeiten",
+      "info": "Mengentext 20×28 mm",
+      "runs": [
+        "Lexend 9.5 pt fett #1F4E4A"
+      ],
+      "source": [
+        "9.00"
+      ],
+      "translation": [
+        "9.00"
+      ]
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm Zeiten",
+      "info": "Mengentext 20×28 mm",
+      "runs": [
+        "Lexend 9.5 pt fett #1F4E4A"
+      ],
+      "source": [
+        "10.30"
+      ],
+      "translation": [
+        "10.30"
+      ]
+    },
+    {
+      "key": "text/28/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm Zeiten",
+      "info": "Mengentext 20×28 mm",
+      "runs": [
+        "Lexend 9.5 pt fett #1F4E4A"
+      ],
+      "source": [
+        "11 – 16"
+      ],
+      "translation": [
+        "11–16"
+      ]
+    },
+    {
+      "key": "text/28/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm Zeiten",
+      "info": "Mengentext 20×28 mm",
+      "runs": [
+        "Lexend 9.5 pt fett #1F4E4A"
+      ],
+      "source": [
+        "14.00"
+      ],
+      "translation": [
+        "14.00"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 76×28 mm",
+      "runs": [
+        "Lexend 9.5 pt #20302E"
+      ],
+      "source": [
+        "Türöffnung mit Kaffee und Zopf"
+      ],
+      "translation": [
+        "Apertura con caffè e treccia"
+      ]
+    },
+    {
+      "key": "text/29/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 76×28 mm",
+      "runs": [
+        "Lexend 9.5 pt #20302E"
+      ],
+      "source": [
+        "Kinder füllen ihr eigenes Müesli ab"
+      ],
+      "translation": [
+        "I bambini si fanno il loro müesli"
+      ]
+    },
+    {
+      "key": "text/29/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 76×28 mm",
+      "runs": [
+        "Lexend 9.5 pt #20302E"
+      ],
+      "source": [
+        "Degustation: Rapsöl, Honig, Kaffee"
+      ],
+      "translation": [
+        "Degustazione: olio di colza, miele, caffè"
+      ]
+    },
+    {
+      "key": "text/29/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 76×28 mm",
+      "runs": [
+        "Lexend 9.5 pt #20302E"
+      ],
+      "source": [
+        "Live-Musik vor dem Laden"
+      ],
+      "translation": [
+        "Musica dal vivo davanti al negozio"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gutschein Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt fett Sperrung 150 #E0714F"
+      ],
+      "source": [
+        "ERÖFFNUNGSGUTSCHEIN"
+      ],
+      "translation": [
+        "BUONO D’APERTURA"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gutschein Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 17 pt fett #20302E"
+      ],
+      "source": [
+        "10 % Rabatt"
+      ],
+      "translation": [
+        "Sconto 10%"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gutschein Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #5F6B69"
+      ],
+      "source": [
+        "auf Ihren ersten Einkauf."
+      ],
+      "translation": [
+        "sul Suo primo acquisto."
+      ]
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gutschein Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #5F6B69"
+      ],
+      "source": [
+        "Einlösbar bis Ende März."
+      ],
+      "translation": [
+        "Valido fino a fine marzo."
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8 pt fett #1F4E4A"
+      ],
+      "source": [
+        "Füllhorn · Marktgasse 9 · 4999 Seewil · 061 555 88 30 · fuellhorn-laden.ch"
+      ],
+      "translation": [
+        "Lo Sfuso · Via del Mercato 9 · 6500 Bellinzona · 091 555 88 30 · losfuso.ch"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8 pt #5F6B69"
+      ],
+      "source": [
+        "Di – Fr 9 – 18.30 · Sa 9 – 16 Uhr"
+      ],
+      "translation": [
+        "Ma–ve 9–18.30 · sa 9–16"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Laden",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Laden",
+      "translation": "Immagine negozio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Sfumatura",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fläche Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche Titel",
+      "translation": "Area titolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grund",
+      "translation": "Sfondo logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Sottotitolo logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titolo 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titolo 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung 1",
+      "translation": "Introduzione 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung 2",
+      "translation": "Introduzione 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette",
+      "translation": "Bollino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Plakette Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette Ring",
+      "translation": "Anello bollino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag",
+      "translation": "Giorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat",
+      "translation": "Mese",
+      "info": "Text"
+    },
+    {
+      "key": "name/Strich",
+      "kind": "name",
+      "page": 1,
+      "source": "Strich",
+      "translation": "Tratto",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert",
+      "translation": "Valore",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Wert Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Text",
+      "translation": "Testo valore",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Programm Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm Titel",
+      "translation": "Titolo programma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm Zeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm Zeiten",
+      "translation": "Orari programma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm",
+      "translation": "Programma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein",
+      "kind": "name",
+      "page": 1,
+      "source": "Gutschein",
+      "translation": "Buono",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gutschein Streifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Gutschein Streifen",
+      "translation": "Striscia buono",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Prozent",
+      "kind": "name",
+      "page": 1,
+      "source": "Prozent",
+      "translation": "Percento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Gutschein Titel",
+      "translation": "Titolo buono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Gutschein Wert",
+      "translation": "Valore buono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Gutschein Text",
+      "translation": "Testo buono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiten",
+      "translation": "Orari",
+      "info": "Text"
+    }
+  ]
+}

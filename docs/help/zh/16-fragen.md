@@ -162,6 +162,23 @@ TANGENTA 每 20 分钟将已更改的文档备份为 `AutoBackup_of_<name>.vek`�
 
 在 Windows 上，您可以在 **工具 > 选项 > 全局 > 过滤器 > 关联** 下关联文件类型。勾选“VEK (TANGENTA)”会使 TANGENTA 成为 `.vek` 文件的默认程序。SVG、NEF 和 PNG 会出现在资源管理器的“打开方式”下，而不会替换现有的默认程序。在 macOS 和 Linux 上，由应用程序包或桌面文件关联文件类型。
 
+### 资源管理器不显示 .vek 文件的预览？
+
+在 Windows 上，安装程序会为 `.vek` 绘图和 `.vte` 模板设置缩略图和预览窗格（在资源管理器中按 `Alt+P`）。两者都显示 TANGENTA 在保存时写入文件的预览图像。没有预览图像的文件（例如由脚本生成的文件）在预览窗格中显示“未保存预览”；请用 TANGENTA 打开并保存一次。
+
+### 有哪些命令行选项？
+
+`tangenta --help` 会输出这些选项，而不打开窗口：
+
+| 调用 | 效果 |
+|---|---|
+| `tangenta Datei …` | 打开这些文件（也包括 `tangenta:` 链接） |
+| `tangenta --mcp` 或 `--mcp=PORT` | 启用 [MCP 接口](09-ki.md#dlg-mcp) |
+| `tangenta --template-refresh …` | 模板工具：重新计算预览图像，写入报告；不打开窗口 |
+| `tangenta --install-fonts`、`--remove-fonts`、`--apply-fonts` | 安装或移除字体（供安装程序使用） |
+
+TANGENTA 会报告未知选项并退出，而不是将其当作文件名。
+
 ### 可以打开 CorelDRAW 文件吗？
 
 可以。**文件 > 打开…** 将 CDR 和 CMX 文件读取为可编辑的曲线和文本。参见[文件](12-dateien.md#cdr)。

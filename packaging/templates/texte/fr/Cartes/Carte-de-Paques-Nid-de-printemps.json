@@ -1,0 +1,235 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Osterkarte-Fruehlingsnest.vte",
+  "sourceHash": "edf51f085f818373",
+  "language": "fr",
+  "title": {
+    "source": "Osterkarte Frühlingsnest",
+    "translation": "Carte de Pâques – Nid de printemps"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 50 pt fett #5F8B3E"
+      ],
+      "source": [
+        "Frohe Ostern"
+      ],
+      "translation": [
+        "Joyeuses Pâques"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 6.4 pt fett Sperrung 300 #7F857F"
+      ],
+      "source": [
+        "UND SONNIGE FRÜHLINGSTAGE"
+      ],
+      "translation": [
+        "ET UN PRINTEMPS ENSOLEILLÉ"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 30 pt fett #5F8B3E"
+      ],
+      "source": [
+        "Liebe Grüsse zum Osterfest"
+      ],
+      "translation": [
+        "Tendres pensées pour Pâques"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Mengentext 100×30 mm",
+      "runs": [
+        "Nunito 8.2 pt #3E4440"
+      ],
+      "source": [
+        "Wir wünschen euch fröhliche Ostertage mit viel Sonnenschein, bunten Eiern im Gras und gemütlichen Stunden mit der ganzen Familie."
+      ],
+      "translation": [
+        "Nous vous souhaitons de joyeuses fêtes de Pâques, avec beaucoup de soleil, des œufs colorés dans l’herbe et de bons moments en famille."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 24 pt fett #5F8B3E"
+      ],
+      "source": [
+        "Eure Grossmami Ruth"
+      ],
+      "translation": [
+        "Gros bisous, Mamie Odette"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 5.8 pt fett Sperrung 300 #7F857F"
+      ],
+      "source": [
+        "OSTERN [YYYY]"
+      ],
+      "translation": [
+        "PÂQUES [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Aquarell Osternest",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Osternest",
+      "translation": "Nid de Pâques aquarelle",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse (16×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ei",
+      "kind": "name",
+      "page": 2,
+      "source": "Ei",
+      "translation": "Œuf",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Message",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 2,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahr",
+      "translation": "Année",
+      "info": "Text"
+    }
+  ]
+}

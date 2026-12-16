@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>对象 &gt; 拆分</strong>（<code>Ctrl+K</code>）拆分美术字：多行文本拆分为行，一行拆分为单词，一个单词拆分为单个字符。各部分仍是文本，且保持在原位。</li>
 <li><strong>对象 &gt; 转换为曲线</strong>（<code>Ctrl+Q</code>）将文本变为曲线。之后，您将无法再编辑文本，但可以用形状工具重新调整每个字母的形状。</li>
 </ul>
-<h3 id="_8"><a name="_8"></a>查找和替换文本</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>查找和替换文本</h3>
 <ul>
 <li><strong>编辑 &gt; 全选 &gt; 文本</strong> 选择所有文本对象。</li>
-<li><strong>编辑 &gt; 查找和替换 &gt; 替换文本</strong> 在整个文档中替换文本。</li>
+<li><strong>编辑 &gt; 查找和替换 &gt; 替换文本</strong> 在整个文档中替换文本。在对话框中输入 <strong>查找内容：</strong> 和 <strong>替换为：</strong>；<strong>区分大小写</strong> 和 <strong>全字匹配</strong> 可缩小查找范围。<strong>全部替换</strong> 会替换每一处匹配内容，状态栏报告替换的数量。按一次 <code>Ctrl+Z</code> 即可全部撤销。</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">视频：设计一份完整的房地产传单——照片框、SuperClip 和排版</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>间距、缩进和分栏</h2>
-<p><strong>文本属性</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 文本属性</strong>）用于设置间距和分栏。使用文本工具编辑时，它作用于所选字符或光标所在的段落；否则作用于所选的整个文本。</p>
+<h2 id="docker-text"><a name="docker-text"></a>文本属性泊坞窗：间距、缩进和分栏</h2>
+<p><strong>文本属性</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 文本属性</strong>）用于设置字符间距、段落、分栏和文本绕排。使用文本工具编辑时，它作用于所选字符或光标所在的段落；否则作用于所选的整个文本。</p>
 <table>
 <thead>
 <tr>
@@ -172,6 +172,10 @@ a { color: #1f5fae; }
 <td>第一行的额外缩进；负值产生悬挂缩进</td>
 </tr>
 <tr>
+<td><strong>基线网格：</strong></td>
+<td>段落如何跟随文档的<a href="#baseline-grid">基线网格</a>：<strong>所有行</strong>、<strong>仅第一行</strong> 或 <strong>不对齐</strong></td>
+</tr>
+<tr>
 <td><strong>避免孤行与寡行</strong> / <strong>至少：</strong></td>
 <td>当段落跨入下一栏或链接的文本框时，其开头和结尾至少有这么多行保持在一起（2 到 5 行）。出现 <strong>孤行</strong>（第一行单独位于底部）时，整个段落会移过去；为避免 <strong>寡行</strong>（最后一行单独位于顶部），会有更多行一起移过去。段落最后一行上 <strong>只有一个单词</strong>（短尾行）的情况也会避免：TANGENTA 会将它前面的单词移到最后一行。新段落文本默认开启此设置，值为 2 行；它也是段落样式的一部分。</td>
 </tr>
@@ -185,7 +189,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="_9"><a name="_9"></a>文本绕排</h3>
+<h3 id="_8"><a name="_8"></a>文本绕排</h3>
 <p>段落文本可以绕开其他对象排列。选择该对象（图像、形状、曲线），然后设置泊坞窗的 <strong>文本绕排</strong> 区域：</p>
 <ul>
 <li><strong>绕排：</strong> <strong>无</strong>、<strong>轮廓</strong>（文本沿对象的形状排列）或 <strong>矩形</strong>（文本避开外接矩形）。</li>
@@ -200,15 +204,7 @@ a { color: #1f5fae; }
 <li><strong>对象样式</strong>：形状的填充和轮廓。</li>
 <li><strong>颜色样式</strong>：用于填充或轮廓的命名颜色。</li>
 </ul>
-<p>如何使用样式：</p>
-<p><strong>段落样式和字符样式</strong> 使用 <strong>新建</strong> 创建，使用 <strong>编辑</strong> 更改。对话框会显示所有属性：</p>
-<ul>
-<li><strong>名称</strong>、<strong>基于</strong>（以现有样式的数值为起点）和 <strong>后续段落样式</strong>（在此类段落末尾按 Enter 后，接下来以该样式继续输入，例如“标题 1”之后为“正文”）。</li>
-<li><strong>字体</strong>：字体、大小、粗体、斜体、下划线、字体颜色（或 <strong>对象颜色</strong>）、字距。</li>
-<li><strong>段落</strong>（仅限段落样式）：对齐方式、行距、段前和段后间距、缩进、项目符号、首字下沉、<strong>避免孤行与寡行</strong> 以及带前导符的 <strong>最后一个制表位右对齐到边缘</strong>。</li>
-<li><strong>预览</strong> 和一行列出所有数值的文字。</li>
-</ul>
-<p>如果创建样式时有文本被选中或正在编辑，对话框会采用其格式并立即为其指定新样式。使用 <strong>编辑</strong> 更改样式后，所有使用该样式的文本都会随之更改。</p>
+<p><strong>段落样式和字符样式</strong> 在<a href="#dlg-style">样式对话框</a>中使用 <strong>新建</strong> 创建，使用 <strong>编辑</strong> 更改。</p>
 <p>对于对象样式和颜色样式：</p>
 <ol>
 <li>按样式应有的外观设置对象或文本的格式，然后选中它。</li>
@@ -217,7 +213,95 @@ a { color: #1f5fae; }
 <li>要更改样式，请重新设置使用该样式的某个对象的格式，选中它并单击 <strong>重新定义</strong>。所有使用此样式的对象都会随之更改。</li>
 </ol>
 <p>对于颜色样式，<strong>新建</strong> 会在颜色对话框中设置颜色；<strong>作为填充</strong> 和 <strong>作为轮廓</strong> 用于应用颜色，<strong>更改颜色</strong> 会为所有对象更改该颜色。所有种类都有 <strong>重命名</strong> 和 <strong>删除</strong>；删除后，对象保持其外观，但不再与该样式关联。样式保存在文档中，每次更改都可以撤销。</p>
-<h2 id="_10"><a name="_10"></a>链接段落文本框</h2>
+<h3 id="dlg-style"><a name="dlg-style"></a>样式对话框</h3>
+<p>在 <strong>样式</strong> 泊坞窗中，<strong>新建…</strong> 或 <strong>编辑 …</strong> 会打开 <strong>新建段落样式</strong> / <strong>修改段落样式</strong> 或 <strong>新建字符样式</strong> / <strong>修改字符样式</strong> 对话框。如果创建样式时有文本被选中或正在编辑，对话框会采用其格式并立即为其指定新样式。更改样式后，所有使用该样式的文本都会随之更改。</p>
+<p><strong>属性</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>名称：</strong></td>
+<td>样式的名称，例如“标题 1”或“强调”</td>
+</tr>
+<tr>
+<td><strong>基于：</strong></td>
+<td>以现有样式的值作为起点；<strong>（无 – 使用下方的值）</strong></td>
+</tr>
+<tr>
+<td><strong>后续段落样式：</strong></td>
+<td>仅限段落样式：在使用此样式的段落末尾按 Enter 后，以该样式继续输入，例如“标题 1”之后为“正文”；<strong>（相同样式）</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>格式</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字体和 <strong>字号</strong></td>
+<td>字体（带搜索的列表）和以磅为单位的大小</td>
+</tr>
+<tr>
+<td><strong>粗体</strong>、<strong>斜体</strong>、<strong>下划线</strong></td>
+<td>字形和下划线</td>
+</tr>
+<tr>
+<td><strong>字体颜色</strong></td>
+<td><strong>选择颜色 …</strong> 或 <strong>对象颜色</strong>：没有单独颜色时，文本使用文本对象的填充</td>
+</tr>
+<tr>
+<td>对齐方式</td>
+<td>仅限段落样式：<strong>左</strong>、<strong>居中</strong>、<strong>右</strong>、<strong>两端对齐</strong></td>
+</tr>
+<tr>
+<td>行距</td>
+<td>仅限段落样式：<strong>单倍行距</strong>、<strong>1.5 倍行距</strong>、<strong>双倍行距</strong></td>
+</tr>
+<tr>
+<td>间距和缩进</td>
+<td>仅限段落样式：按钮 <strong>增加上方间距（+6 pt）</strong> / <strong>减少上方间距（−6 pt）</strong> 和 <strong>增加缩进（+5 mm）</strong> / <strong>减少缩进（−5 mm）</strong></td>
+</tr>
+</tbody>
+</table>
+<p>下方是各选项卡（段落样式包含全部选项卡，字符样式只有 <strong>字符</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th>选项卡</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>间距与缩进</strong></td>
+<td><strong>上方间距：</strong> 和 <strong>下方间距：</strong>（与上一个或下一个文本或对象之间的间距，以磅为单位）、<strong>行距：</strong>（正常行高的百分比）、<strong>左：</strong>、<strong>右：</strong> 和 <strong>首行：</strong>（缩进，以 mm 为单位；首行为负值时产生悬挂缩进）、<strong>基线网格：</strong>（<strong>所有行</strong> 用于正文，<strong>仅第一行</strong> 用于标题，<strong>不对齐</strong> 用于图注、脚注、引文）以及 <strong>行距 = 网格</strong>（每行正好一个网格间距高）</td>
+</tr>
+<tr>
+<td><strong>文本流</strong></td>
+<td><strong>避免孤行与寡行</strong>，带 <strong>至少：</strong> … 行；<strong>最后一个制表位右对齐到边缘</strong>，带 <strong>前导符：</strong> <strong>无</strong>、<strong>点 ……</strong>、<strong>线 ____</strong> 或 <strong>短划线 – – –</strong></td>
+</tr>
+<tr>
+<td><strong>项目符号与首字下沉</strong></td>
+<td><strong>项目符号</strong>；<strong>首字下沉：</strong> … 行（<strong>无</strong>）</td>
+</tr>
+<tr>
+<td><strong>字符</strong></td>
+<td><strong>字距：</strong> 以字号的千分之一为单位</td>
+</tr>
+</tbody>
+</table>
+<p>预览在上一段落和下一段落之间显示该样式，下方一行用文字列出所有数值。如果样式被某个<a href="17-ci-projekte.html#ci-rules">CI</a>锁定，对话框顶部会显示提示，并且只能查看（<strong>关闭</strong>）。</p>
+<h2 id="_9"><a name="_9"></a>链接段落文本框</h2>
 <p>如果文本无法放入其文本框，可以让它流入更多文本框。链接的文本框构成一条链；文本从一个文本框流入下一个文本框。</p>
 <p><strong>使用文本框上的标签：</strong></p>
 <ol>
@@ -232,7 +316,7 @@ a { color: #1f5fae; }
 </ol>
 <p><strong>文本 &gt; 段落文本框 &gt; 取消链接</strong> 会断开链；每个文本框保留其当前包含的文本。</p>
 <p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 段落文本框</strong> 中，可以打开或关闭 <strong>显示文本框链接</strong> 和 <strong>显示文本框</strong>。</p>
-<h2 id="_11"><a name="_11"></a>路径文本</h2>
+<h2 id="_10"><a name="_10"></a>路径文本</h2>
 <p>文本可以沿着线条或对象（例如圆形）的轮廓排列。</p>
 <ol>
 <li>选择文本和路径（<code>Shift</code>+单击），然后选择 <strong>文本 &gt; 使文本适合路径</strong>。</li>
@@ -271,7 +355,7 @@ a { color: #1f5fae; }
 </table>
 <p><strong>文本 &gt; 矫正文本</strong> 同样会使文本脱离路径。</p>
 <h2 id="dlg-spell"><a name="dlg-spell"></a>检查拼写</h2>
-<h3 id="_12"><a name="_12"></a>输入时</h3>
+<h3 id="_11"><a name="_11"></a>输入时</h3>
 <p>如果自动检查已开启，TANGENTA 会用红色下划线标出未知单词。光标正前方的单词只有在您继续输入后才会被检查。</p>
 <p>右键单击带红色下划线的单词：</p>
 <ul>
@@ -279,7 +363,7 @@ a { color: #1f5fae; }
 <li><strong>全部忽略</strong> 在整个文档中跳过该单词。</li>
 <li><strong>添加到词典</strong> 将该单词添加到您自己的词典中。</li>
 </ul>
-<h3 id="_13"><a name="_13"></a>检查整个文档</h3>
+<h3 id="_12"><a name="_12"></a>检查整个文档</h3>
 <p><strong>文本 &gt; 拼写检查</strong>（<code>Ctrl+F12</code>）依次检查所有文本。如果选中了某个文本，检查会从该处开始。</p>
 <table>
 <thead>
@@ -316,7 +400,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>当检查找不到更多内容时，会报告“拼写检查完成。”。</p>
-<h3 id="_14"><a name="_14"></a>设置</h3>
+<h3 id="_13"><a name="_13"></a>设置</h3>
 <p>在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 拼写检查</strong> 中：</p>
 <ul>
 <li><strong>执行自动拼写检查</strong></li>
@@ -326,7 +410,7 @@ a { color: #1f5fae; }
 <li><strong>显示已忽略的错误</strong></li>
 </ul>
 <p>词典跟随您在 <strong>快速更正</strong> 中设置的语言。</p>
-<h2 id="_15"><a name="_15"></a>快速更正</h2>
+<h2 id="_14"><a name="_14"></a>快速更正</h2>
 <p>快速更正会在您输入时改进文本。在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 快速更正</strong> 中进行设置：</p>
 <table>
 <thead>
@@ -447,7 +531,7 @@ a { color: #1f5fae; }
 <p>单击 <strong>导入</strong> 以使用这些替换打开文件，或单击 <strong>取消</strong>。</p>
 <h2 id="baseline-grid"><a name="baseline-grid"></a>基线网格</h2>
 <p>基线网格是一组横贯页面、间距均匀的水平线。段落文本可以将其各行放在这些线上，使相邻栏和文本框中的行处于完全相同的高度。</p>
-<h3 id="_16"><a name="_16"></a>显示和设置</h3>
+<h3 id="_15"><a name="_15"></a>显示和设置</h3>
 <ul>
 <li><strong>视图 &gt; 基线网格</strong> 显示和隐藏网格。</li>
 <li><strong>视图 &gt; 贴齐 &gt; 基线网格</strong> 使对象在移动时贴齐到这些线。</li>
@@ -495,7 +579,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="_17"><a name="_17"></a>将段落文本对齐到网格</h3>
+<h3 id="_16"><a name="_16"></a>将段落文本对齐到网格</h3>
 <ol>
 <li>在 <strong>工具 &gt; 选项 &gt; 文档 &gt; 网格</strong> 中，打开 <strong>段落文本贴齐网格</strong>。</li>
 <li>选择一个段落文本框，或用文本工具编辑它。</li>
@@ -536,7 +620,7 @@ a { color: #1f5fae; }
 <li><strong>上方/下方间距</strong> 会向上取整为整数个网格行。样式对话框会在下方显示间距相当于多少个网格行。</li>
 <li><strong>行距 = 网格</strong> 会选择合适的行距，使每一行正好占一个网格步长（大字号占两个或更多步长）。推荐用于正文：这样就不会出现空隙。</li>
 </ul>
-<h3 id="_18"><a name="_18"></a>用鼠标编辑线条</h3>
+<h3 id="_17"><a name="_17"></a>用鼠标编辑线条</h3>
 <p>显示网格时，页面旁边的线条上会出现控制手柄。用选择工具拖动它们：</p>
 <table>
 <thead>

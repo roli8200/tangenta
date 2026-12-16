@@ -1,4 +1,5 @@
 #include "PickTool.h"
+#include "PlacedPageObject.h"
 
 #include "TableTool.h"
 #include "Canvas.h"
@@ -8,7 +9,10 @@
 #include "Options.h"
 #include "TextTool.h"
 #include "QrCodeObject.h"
+#include "QrBillObject.h"
+#include "ImageObject.h"
 
+#include <QGuiApplication>
 #include <QMenu>
 #include <QPixmap>
 #include <QtMath>
@@ -245,7 +249,7 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
         }
     }
     if (event->button() == Qt::RightButton && m_canvas.guidesVisible()) {
-        if (const int guide = m_canvas.guideAt(event->position()); guide >= 0 && !ed.objectAt(doc, m_canvas.pixelsToDoc(4.0))) {
+        if (const int guide = guideUnder(event->position(), event->modifiers()); guide >= 0) {
             m_canvas.setSelectedGuide(guide);
             emit m_canvas.guideContextMenuRequested(guide, event->globalPosition().toPoint());
             return;
@@ -352,9 +356,11 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
     // Strg+Klick wählt ein Objekt innerhalb einer Gruppe (Video 65: ging nur über den Objekt-Manager). Bei der
     // Belegung «Windows-Standard» ist Strg das Duplizieren beim Ziehen; dort bleibt es bei der ganzen Gruppe
     const bool windowsKeys = Options::instance().integer(QStringLiteral("ws/tools/pick/modifiers")) == 1;
-    const DrawObject* hit = (event->modifiers() & Qt::ControlModifier) && !windowsKeys
-                                ? ed.innermostObjectAt(doc, m_canvas.pixelsToDoc(4.0))
-                                : ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
+    // Hilfslinien liegen über den Objekten (ROKA 14.12.2026: ging nur ausserhalb der Seite oder über leerem Grund)
+    const int guideHit = guideUnder(event->position(), event->modifiers());
+    const DrawObject* hit = guideHit >= 0                                                  ? nullptr
+                            : (event->modifiers() & Qt::ControlModifier) && !windowsKeys ? ed.innermostObjectAt(doc, m_canvas.pixelsToDoc(4.0))
+                                                                                          : ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
     if (hit) {
         const bool wasSelected = ed.isSelected(hit->id());
         if (shift) {
@@ -373,7 +379,7 @@ void PickTool::mousePress(QMouseEvent* event, const QPointF& doc)
         m_drag = selectionFullyLocked() ? Drag::None : Drag::Pending;
         m_dragBounds = ed.selectionBounds();
         prepareSnapping();
-    } else if (const int guide = m_canvas.guideAt(event->position()); guide >= 0) {
+    } else if (const int guide = guideHit >= 0 ? guideHit : m_canvas.guideAt(event->position()); guide >= 0) {
         m_guideClickOnSelected = guide == m_canvas.selectedGuide();
         if (!m_guideClickOnSelected) {
             m_guideRotateMode = false;
@@ -529,10 +535,23 @@ void PickTool::mouseDoubleClick(QMouseEvent* event, const QPointF& doc)
             Options::instance().apply(grid.withLineAt(line, grid.regular(line)).toOptions(), QObject::tr("Grundlinie zurücksetzen"));
         return;
     }
-    if (const auto* code = node_cast<QrCodeObject>(editor().objectAt(doc, m_canvas.pixelsToDoc(3.0)));
-        code && !editor().isLocked(code->id())) {
+    // Platzierte Seite: Quelle bearbeiten (dieses Dokument: zur Seite, andere Datei: öffnen)
+    if (const auto* placedPage = node_cast<PlacedPageObject>(editor().objectAt(doc, m_canvas.pixelsToDoc(3.0)))) {
+        m_drag = Drag::None;
+        emit m_canvas.objectEditRequested(placedPage->id());
+        return;
+    }
+    if (const DrawObject* code = editor().objectAt(doc, m_canvas.pixelsToDoc(3.0));
+        code && (node_cast<QrCodeObject>(code) || node_cast<QrBillObject>(code)) && !editor().isLocked(code->id())) {
         m_drag = Drag::None;
         emit m_canvas.objectEditRequested(code->id());
+        return;
+    }
+    // Bitmap: Bildanpassungseditor (Optionen › Arbeitsbereich › Bearbeiten › «Doppelklicken, um Bitmaps zu bearbeiten»)
+    if (const auto* image = node_cast<ImageObject>(editor().objectAt(doc, m_canvas.pixelsToDoc(3.0)));
+        image && !editor().isLocked(image->id()) && Options::instance().flag(QStringLiteral("ws/edit/dblClickBitmap"))) {
+        m_drag = Drag::None;
+        emit m_canvas.objectEditRequested(image->id());
         return;
     }
     // Tabelle: Doppelklick in eine Zelle schreibt hinein (wie in Word)
@@ -933,11 +952,6 @@ void PickTool::updateHoverCursor(const QPointF& screen, const QPointF& doc)
         m_canvas.setCursor(Qt::SizeVerCursor);
         return;
     }
-    const DrawObject* hit = ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
-    if (hit) {
-        m_canvas.setCursor(ed.isSelected(hit->id()) ? Qt::SizeAllCursor : Qt::ArrowCursor);
-        return;
-    }
     if (const int sel = m_canvas.selectedGuide(); sel >= 0 && m_guideRotateMode) {
         const Guide g = ed.guides().value(sel);
         QPointF a;
@@ -954,14 +968,25 @@ void PickTool::updateHoverCursor(const QPointF& screen, const QPointF& doc)
             return;
         }
     }
-    if (const int g = m_canvas.guideAt(screen); g >= 0) {
+    if (const int g = guideUnder(screen, QGuiApplication::keyboardModifiers()); g >= 0) {
         const Guide guide = ed.guides().at(g);
         m_canvas.setCursor(guide.isHorizontal() ? Qt::SizeVerCursor
                            : guide.isVertical() ? Qt::SizeHorCursor
                                                 : Qt::SizeAllCursor);
         return;
     }
+    const DrawObject* hit = ed.objectAt(doc, m_canvas.pixelsToDoc(4.0));
+    if (hit) {
+        m_canvas.setCursor(ed.isSelected(hit->id()) ? Qt::SizeAllCursor : Qt::ArrowCursor);
+        return;
+    }
     m_canvas.setCursor(Qt::ArrowCursor);
+}
+
+int PickTool::guideUnder(const QPointF& screen, Qt::KeyboardModifiers modifiers) const
+{
+    // Mit Alt gilt der Klick dem Objekt, auch wenn genau dort eine Hilfslinie liegt
+    return modifiers & Qt::AltModifier ? -1 : m_canvas.guideAt(screen);
 }
 
 bool PickTool::keyPress(QKeyEvent* event)

@@ -1,0 +1,978 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Mindmap-Quartierfest.vte",
+ "sourceHash": "924c0bcec84e19dd",
+ "language": "en",
+ "title": {
+  "source": "Mindmap Quartierfest",
+  "translation": "Mind map: neighbourhood party"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Thema",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 34 pt #2b2b33"
+   ],
+   "source": [
+    "Quartierfest"
+   ],
+   "translation": [
+    "Street party"
+   ]
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 11.5 pt fett #2b2b33"
+   ],
+   "source": [
+    "Samstag, 28. August"
+   ],
+   "translation": [
+    "Saturday, 28 August"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Astwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 17 pt #d63f86"
+   ],
+   "source": [
+    "Programm"
+   ],
+   "translation": [
+    "Programme"
+   ],
+   "style": "Astwort"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Kinderflohmarkt"
+   ],
+   "translation": [
+    "Kids’ flea market"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Musik im Hof ab 17 Uhr"
+   ],
+   "translation": [
+    "Courtyard music from 5 pm"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Quartier-Quiz"
+   ],
+   "translation": [
+    "Neighbourhood quiz"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Kinderschminken"
+   ],
+   "translation": [
+    "Face painting"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Astwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 17 pt #ec8a12"
+   ],
+   "source": [
+    "Essen & Trinken"
+   ],
+   "translation": [
+    "Food & drink"
+   ],
+   "style": "Astwort"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Grill und Salatbuffet"
+   ],
+   "translation": [
+    "BBQ and salad buffet"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Kuchen aus dem Quartier"
+   ],
+   "translation": [
+    "Cakes from the neighbours"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Sirup- und Kaffeebar"
+   ],
+   "translation": [
+    "Cordial and coffee bar"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Vegetarische Ecke"
+   ],
+   "translation": [
+    "Vegetarian corner"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Astwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 17 pt #3e9e4c"
+   ],
+   "source": [
+    "Team"
+   ],
+   "translation": [
+    "Team"
+   ],
+   "style": "Astwort"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Schichtplan erstellen"
+   ],
+   "translation": [
+    "Draw up the shift rota"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Aufbau Freitag 17 Uhr"
+   ],
+   "translation": [
+    "Set-up Friday 5 pm"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Abbau Sonntag 10 Uhr"
+   ],
+   "translation": [
+    "Clear-up Sunday 10 am"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Kasse: zwei Personen"
+   ],
+   "translation": [
+    "Cash desk: two people"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Astwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 17 pt #e2553a"
+   ],
+   "source": [
+    "Werbung"
+   ],
+   "translation": [
+    "Publicity"
+   ],
+   "style": "Astwort"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Flyer in alle Briefkästen"
+   ],
+   "translation": [
+    "Flyers in every letterbox"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Plakat beim Quartierladen"
+   ],
+   "translation": [
+    "Poster at the corner shop"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Aushang im Treppenhaus"
+   ],
+   "translation": [
+    "Notice in the stairwell"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Gruppenchat Quartier"
+   ],
+   "translation": [
+    "Neighbourhood group chat"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Astwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 17 pt #1e86c2"
+   ],
+   "source": [
+    "Material"
+   ],
+   "translation": [
+    "Equipment"
+   ],
+   "style": "Astwort"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Festbänke und Tische"
+   ],
+   "translation": [
+    "Benches and tables"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Pavillon für Regen"
+   ],
+   "translation": [
+    "Gazebo in case of rain"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Lichterketten"
+   ],
+   "translation": [
+    "Fairy lights"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Abfallstation"
+   ],
+   "translation": [
+    "Recycling point"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Astwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 17 pt #7a4eb3"
+   ],
+   "source": [
+    "Finanzen"
+   ],
+   "translation": [
+    "Finances"
+   ],
+   "style": "Astwort"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Budget CHF 2500"
+   ],
+   "translation": [
+    "Budget CHF 2500"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Beitrag Gemeinde anfragen"
+   ],
+   "translation": [
+    "Ask the council for a grant"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Kollekte für die Musik"
+   ],
+   "translation": [
+    "Collection for the band"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Unterast-Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12.5 pt #2b2b33"
+   ],
+   "source": [
+    "Abrechnung im September"
+   ],
+   "translation": [
+    "Accounts in September"
+   ],
+   "style": "Unterast"
+  },
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 9 pt fett Sperrung 220 #6e6e78"
+   ],
+   "source": [
+    "MINDMAP · PLANUNG"
+   ],
+   "translation": [
+    "MIND MAP · PLANNING"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Gloria Hallelujah 15 pt #2b2b33"
+   ],
+   "source": [
+    "Quartierverein Lindenhof"
+   ],
+   "translation": [
+    "Lindenhof Residents’ Association"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 9.5 pt #6e6e78"
+   ],
+   "source": [
+    "Stand: 12. Mai [YYYY] · Ideen dazuschreiben!"
+   ],
+   "translation": [
+    "Updated 12 May [YYYY] · Add your ideas!"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Haftnotiz Regen Text",
+   "info": "Mengentext 58×36 mm",
+   "runs": [
+    "Gloria Hallelujah 14 pt #2b2b33"
+   ],
+   "source": [
+    "Regenvariante: Turnhalle Schulhaus Lindenhof reservieren!"
+   ],
+   "translation": [
+    "Rain plan: book the gym at Lindenhof School!"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Mindmap",
+   "object": "Haftnotiz Sitzung Text",
+   "info": "Mengentext 54×40 mm",
+   "runs": [
+    "Gloria Hallelujah 14 pt #2b2b33"
+   ],
+   "source": [
+    "Nächste Sitzung: Mittwoch, 9. Juni, 19.30 Uhr im Gemeinschaftsraum"
+   ],
+   "translation": [
+    "Next meeting: Wednesday, 9 June, 7.30 pm in the community room"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Mindmap",
+   "kind": "name",
+   "page": 1,
+   "source": "Mindmap",
+   "translation": "Mind map",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Äste",
+   "kind": "name",
+   "page": 1,
+   "source": "Äste",
+   "translation": "Branches",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptast Programm",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptast Programm",
+   "translation": "Main branch programme",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Unterast",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterast",
+   "translation": "Sub-branch",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "name/Hauptast Essen & Trinken",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptast Essen & Trinken",
+   "translation": "Main branch food & drink",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hauptast Team",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptast Team",
+   "translation": "Main branch team",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hauptast Werbung",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptast Werbung",
+   "translation": "Main branch publicity",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hauptast Material",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptast Material",
+   "translation": "Main branch equipment",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hauptast Finanzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptast Finanzen",
+   "translation": "Main branch finances",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zentrum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zentrum",
+   "translation": "Centre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zentrum Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Zentrum Fläche",
+   "translation": "Centre fill",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zentrum Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Zentrum Strich",
+   "translation": "Centre outline",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Thema",
+   "kind": "name",
+   "page": 1,
+   "source": "Thema",
+   "translation": "Topic",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Ray",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Texts",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Astwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Astwort",
+   "translation": "Branch label",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Unterast-Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterast-Text",
+   "translation": "Sub-branch text",
+   "info": "Text (24×)"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Header",
+   "info": "Text"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Sender",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text"
+  },
+  {
+   "key": "name/Haftnotizen",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotizen",
+   "translation": "Sticky notes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Haftnotiz Regen",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Regen",
+   "translation": "Sticky note rain",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Haftnotiz Regen Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Regen Papier",
+   "translation": "Sticky note rain paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Haftnotiz Regen Klebestreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Regen Klebestreifen",
+   "translation": "Sticky note rain adhesive strip",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Haftnotiz Regen Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Regen Text",
+   "translation": "Sticky note rain text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Haftnotiz Sitzung",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Sitzung",
+   "translation": "Sticky note meeting",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Haftnotiz Sitzung Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Sitzung Papier",
+   "translation": "Sticky note meeting paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Haftnotiz Sitzung Klebestreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Sitzung Klebestreifen",
+   "translation": "Sticky note meeting adhesive strip",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Haftnotiz Sitzung Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Sitzung Text",
+   "translation": "Sticky note meeting text",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Astwort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Astwort",
+   "translation": "Branch label"
+  },
+  {
+   "key": "style/paragraph/Unterast",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterast",
+   "translation": "Sub-branch"
+  },
+  {
+   "key": "style/paragraph/Notiz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Notiz",
+   "translation": "Note"
+  },
+  {
+   "key": "style/paragraph/Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf",
+   "translation": "Header label"
+  }
+ ]
+}

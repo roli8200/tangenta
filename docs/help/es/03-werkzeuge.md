@@ -218,7 +218,21 @@ Elija el tipo en la barra de propiedades:
 
 Todos los tipos tienen **Suavizado a mano alzada** y **Grosor de trazo** (en el pulverizador, **Tamaño de los objetos**).
 
-La biblioteca con miniaturas se abre en **Ventana > Ventanas acoplables > Medios artísticos**: un clic aplica un trazo a la selección; con «Guardar» almacena los objetos seleccionados como pincelada propia o como lista de pulverización. `Ctrl+K` (**Separar**) divide un trazo de pincel o de pulverizador en las partes de color y el trayecto.
+`Ctrl+K` (**Separar**) divide un trazo de pincel o de pulverizador en las partes de color y el trayecto.
+
+### Ventana acoplable Medios artísticos {#docker-artistic}
+
+**Ventana > Ventanas acoplables > Medios artísticos** muestra la biblioteca de trazos con miniaturas.
+
+| Parte | Efecto |
+|---|---|
+| Selección de arriba | **Usados recientemente**, **Valores preestablecidos**, **Pinceles**, **Listas de pulverización** o **Trazos personalizados** |
+| Lista | un clic aplica el trazo a los objetos seleccionados; la barra de estado lo nombra |
+| **Aplicar** | como un clic en el trazo marcado |
+| **Eliminar** | elimina un trazo personalizado de la biblioteca |
+| **Guardar los objetos seleccionados como:** | **Pincelada** (los objetos se estiran a lo largo del trayecto) o **Lista de pulverización** (los objetos se pulverizan a lo largo del trayecto), con **Nombre** y **Guardar**; para ello, los objetos necesitan un relleno o un contorno |
+
+Después, los trazos personalizados aparecen en **Trazos personalizados** y en la barra de propiedades de la herramienta.
 
 ## Rectángulo {#tool-rectangle}
 
@@ -279,7 +293,8 @@ La herramienta **Texto** (`F8`):
 ## Tabla {#tool-table}
 
 - Arrastre una tabla con **Tabla**. Las filas y columnas proceden de **Herramientas > Opciones …**, página **Herramienta Tabla**.
-- Un clic en una celda inicia la edición; escriba el texto.
+- Un clic en una celda inicia la edición; escriba el texto. Con la herramienta Selección basta un doble clic en la celda. El cursor se sitúa al final del contenido y lo que escribe se añade.
+- `Ctrl+A` selecciona todo el contenido de la celda; lo siguiente que escriba lo sustituye, `Backspace` o `Del` vacía la celda y una tecla de flecha anula la selección.
 - Según la opción, `Tab` salta a la celda siguiente o inserta un carácter de tabulación; `Shift+Tab` salta hacia atrás. Las teclas de flecha cambian de celda si la celda está vacía.
 - `Shift`+clic o arrastrar sobre varias celdas selecciona un rango.
 - Un color de la paleta (clic izquierdo) colorea el fondo de la celda actual.
@@ -293,6 +308,44 @@ Copie celdas en Excel o LibreOffice Calc y péguelas en TANGENTA con `Ctrl+V`:
 - **Una tabla seleccionada:** solo se sustituyen los valores, a partir de la primera celda. La fuente, los colores, los bordes y los anchos de columna se mantienen; las filas o columnas que faltan se añaden con el formato de la última. Así actualiza con cifras nuevas una tabla bien diseñada.
 - **Tabla en edición:** los valores empiezan en la celda actual; después, el rango pegado queda seleccionado.
 - Una sola celda sin tabla seleccionada se convierte en texto. **Edición > Pegado especial …** ofrece además **Tabla (Excel, Calc)** o **Imagen** para elegir.
+
+### Crear tabla nueva {#dlg-new-table}
+
+**Tabla > Crear tabla nueva …** crea una tabla en el centro de la página actual, sin tener que arrastrarla.
+
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Filas:** | número de filas (1 a 200) | como en **Herramientas > Opciones … > Espacio de trabajo > Caja de herramientas > Herramienta Tabla** |
+| **Columnas:** | número de columnas (1 a 200) | igual |
+| **Altura:** | altura de toda la tabla en mm; las filas se la reparten por igual | 60 mm |
+| **Anchura:** | anchura de toda la tabla en mm; las columnas se la reparten por igual | 120 mm |
+
+En los campos se puede calcular (`297/2`). **OK** crea la tabla en un solo paso de deshacer.
+
+### Importar tabla {#dlg-table-import}
+
+El cuadro de diálogo **Importar tabla** aparece cuando pega celdas de Excel o Calc (`Ctrl+V`, sin nada seleccionado), cuando elige un archivo de hoja de cálculo con **Tabla > Importar tabla (CSV, Excel, Calc) …** o cuando lo abre con **Archivo > Importar …**. Arriba se indica qué se va a insertar («Insertar … como tabla.»).
+
+| Campo | Efecto |
+|---|---|
+| **Hoja:** | solo en archivos con varias hojas: qué hoja |
+| **Importar: una copia de los datos, independiente del archivo** | (predeterminado) los valores pasan una sola vez al documento |
+| **Vincular: si el archivo cambia, TANGENTA aplica los cambios automáticamente** | la tabla sigue vinculada al archivo. Esta opción solo existe al importar un archivo, no desde el portapapeles |
+| **Área visible** | qué parte de la tabla se ve en la página; consulte [Definir la sección visible](#dlg-table-window) |
+
+**Insertar** crea la tabla.
+
+### Definir la sección visible {#dlg-table-window}
+
+Una tabla grande no tiene por qué verse entera en la página: la sección determina qué filas y columnas son visibles. La define al importar (zona **Área visible**) o más tarde, para una tabla seleccionada, con **Tabla > Sección > Definir la sección visible …** (también en el menú contextual de la tabla). Ambos muestran lo mismo:
+
+- **Vista previa** como en una hoja de cálculo, con letras de columna y números de fila. Marque con el ratón el área que debe verse. El área es un marco con tiradores: arrastrar las esquinas y los bordes la cambia, arrastrar dentro la mueve y arrastrar fuera marca una nueva. Un clic en las letras de columna o en los números de fila selecciona columnas o filas completas.
+- **Visible desde** … **hasta** …: la misma área como direcciones de celda, por ejemplo `A1` hasta `P34`.
+- **Mostrar todo**: toda la tabla.
+- **Filas de encabezado fijas:** y **Columnas fijas a la izquierda:** permanecen en su sitio al desplazarse (en la vista previa, con fondo azul), por ejemplo la fila de títulos.
+- Debajo, un resumen, por ejemplo «Visible: Filas 1–20 de 300, más la fila de encabezado 1; las 6 columnas.». Si no se ve todo, desplácese en la página con la rueda del ratón, `Shift`+rueda o las barras de desplazamiento de la tabla.
+
+**Aplicar** (o **Insertar** al importar) establece la sección.
 
 En el menú **Tabla** encontrará **Crear tabla nueva …**, **Convertir texto en tabla …**, insertar, seleccionar y eliminar filas y columnas, **Distribuir filas uniformemente**, **Distribuir columnas uniformemente** y **Combinar celdas** (`Ctrl+M`).
 

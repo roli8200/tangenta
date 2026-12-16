@@ -1,4 +1,5 @@
 #include "AiExpandDialog.h"
+#include "Theme.h"
 
 #include "AiImageDialog.h"
 #include "AiImageJob.h"
@@ -323,8 +324,9 @@ void AiExpandDialog::recompute()
         text = expand::describe(QSizeF(sizeDoc.left(), sizeDoc.top()), dm, m_context.image.size(), m_pixels);
         const QSize px = m_context.image.size();
         if (m_pixels.left() + m_pixels.right() > px.width() || m_pixels.top() + m_pixels.bottom() > px.height())
-            text += QStringLiteral("<br><span style='color:#b35c00'>%1</span>")
-                        .arg(tr("Der neue Rand ist grösser als das Bild selbst: Die KI muss viel erfinden."));
+            text += QStringLiteral("<br><span style='color:%1'>%2</span>")
+                        .arg(theme::pick(QColor(0xb3, 0x5c, 0x00), theme::color(theme::Ui::Warning)).name(),
+                             tr("Der neue Rand ist grösser als das Bild selbst: Die KI muss viel erfinden."));
     }
     m_summary->setText(text);
     if (before != m_pixels && !m_variants.isEmpty()) {

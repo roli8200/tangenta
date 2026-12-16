@@ -1,0 +1,517 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Messe-Rollup-Robotik.vte",
+  "sourceHash": "d2c4c1bd5b90e6e8",
+  "language": "fr",
+  "title": {
+    "source": "Messe-Rollup Robotik",
+    "translation": "Roll-up pour salon – Robotique"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 110 pt fett Sperrung 60 #0D1B24"
+      ],
+      "source": [
+        "NORDWIND"
+      ],
+      "translation": [
+        "NORDWIND"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Firma Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 70 pt fett Sperrung 420 #0E9C88"
+      ],
+      "source": [
+        "ROBOTICS"
+      ],
+      "translation": [
+        "ROBOTICS"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 250 pt fett #0D1B24"
+      ],
+      "source": [
+        "Automation,"
+      ],
+      "translation": [
+        "L’automation"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 250 pt fett #14B8A0"
+      ],
+      "source": [
+        "die mitdenkt."
+      ],
+      "translation": [
+        "qui réfléchit."
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Untertitel",
+      "info": "Mengentext 710×140 mm",
+      "runs": [
+        "Poppins 74 pt #0F2430"
+      ],
+      "source": [
+        "Kollaborative Roboter für KMU – ausgepackt, eingerichtet und in fünf Tagen produktiv."
+      ],
+      "translation": [
+        "Robots collaboratifs pour PME – déballés, installés et productifs en cinq jours."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Vorteil Ohne Schutzzaun",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 70 pt fett #0D1B24"
+      ],
+      "source": [
+        "Ohne Schutzzaun"
+      ],
+      "translation": [
+        "Sans barrière de protection"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Vorteil Text Ohne Schutzzaun",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 54 pt #33434C"
+      ],
+      "source": [
+        "arbeitet sicher neben Ihrem Team"
+      ],
+      "translation": [
+        "travaille en sécurité aux côtés de votre équipe"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Vorteil Per Tablet programmiert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 70 pt fett #0D1B24"
+      ],
+      "source": [
+        "Per Tablet programmiert"
+      ],
+      "translation": [
+        "Programmé sur tablette"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Vorteil Text Per Tablet programmiert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 54 pt #33434C"
+      ],
+      "source": [
+        "keine Vorkenntnisse nötig"
+      ],
+      "translation": [
+        "aucune connaissance préalable requise"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Vorteil Ab CHF 690 / Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 70 pt fett #0D1B24"
+      ],
+      "source": [
+        "Ab CHF 690 / Monat"
+      ],
+      "translation": [
+        "Dès CHF 690 / mois"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Vorteil Text Ab CHF 690 / Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 54 pt #33434C"
+      ],
+      "source": [
+        "Miete inkl. Service und Updates"
+      ],
+      "translation": [
+        "location, service et mises à jour compris"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Demo",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 64 pt fett #14B8A0"
+      ],
+      "source": [
+        "Live-Demo am Stand"
+      ],
+      "translation": [
+        "Démo en direct sur le stand"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Stand",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 90 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Halle 3 · Stand B12"
+      ],
+      "translation": [
+        "Halle 3 · Stand B12"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 52 pt #B9C7CE"
+      ],
+      "source": [
+        "www.nordwind-robotics.ch"
+      ],
+      "translation": [
+        "www.nordwind-robotics.ch"
+      ]
+    },
+    {
+      "key": "qr/29/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rollup",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://www.nordwind-robotics.ch/demo",
+      "translation": "https://www.nordwind-robotics.ch/demo"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Rollup",
+      "kind": "name",
+      "page": 1,
+      "source": "Rollup",
+      "translation": "Roll-up",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrundbild Roboter",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrundbild Roboter",
+      "translation": "Image de fond robot",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Logo Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zeichen",
+      "translation": "Symbole logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Pfeil",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Pfeil",
+      "translation": "Flèche logo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Entreprise",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firma Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma Zusatz",
+      "translation": "Complément entreprise",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteile Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteile Grund",
+      "translation": "Fond avantages",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Punkt Ohne Schutzzaun",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Ohne Schutzzaun",
+      "translation": "Point Sans barrière de protection",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Haken Ohne Schutzzaun",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken Ohne Schutzzaun",
+      "translation": "Coche Sans barrière de protection",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vorteil Ohne Schutzzaun",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil Ohne Schutzzaun",
+      "translation": "Avantage Sans barrière de protection",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteil Text Ohne Schutzzaun",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil Text Ohne Schutzzaun",
+      "translation": "Texte avantage Sans barrière de protection",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Per Tablet programmiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Per Tablet programmiert",
+      "translation": "Point Programmé sur tablette",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Haken Per Tablet programmiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken Per Tablet programmiert",
+      "translation": "Coche Programmé sur tablette",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vorteil Per Tablet programmiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil Per Tablet programmiert",
+      "translation": "Avantage Programmé sur tablette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteil Text Per Tablet programmiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil Text Per Tablet programmiert",
+      "translation": "Texte avantage Programmé sur tablette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Ab CHF 690 / Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Ab CHF 690 / Monat",
+      "translation": "Point Dès CHF 690 / mois",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Haken Ab CHF 690 / Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken Ab CHF 690 / Monat",
+      "translation": "Coche Dès CHF 690 / mois",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vorteil Ab CHF 690 / Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil Ab CHF 690 / Monat",
+      "translation": "Avantage Dès CHF 690 / mois",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteil Text Ab CHF 690 / Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil Text Ab CHF 690 / Monat",
+      "translation": "Texte avantage Dès CHF 690 / mois",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fussband Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband Linie",
+      "translation": "Ligne bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Demo",
+      "kind": "name",
+      "page": 1,
+      "source": "Demo",
+      "translation": "Démo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand",
+      "kind": "name",
+      "page": 1,
+      "source": "Stand",
+      "translation": "Stand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Adresse web",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code",
+      "translation": "Code QR",
+      "info": "QR-Code"
+    }
+  ]
+}

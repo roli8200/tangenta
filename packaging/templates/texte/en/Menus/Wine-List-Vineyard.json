@@ -1,0 +1,1350 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Speisekarten/Weinkarte-Rebberg.vte",
+  "sourceHash": "3ca9c31a303fbaea",
+  "language": "en",
+  "title": {
+    "source": "Wein- und Getränkekarte",
+    "translation": "Wine and drinks list"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 44 pt #C8A96A"
+      ],
+      "source": [
+        "Weinkarte"
+      ],
+      "translation": [
+        "Wine List"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 8 pt Sperrung 300 #F4EDE2"
+      ],
+      "source": [
+        "WEINSTUBE ZUM REBBERG"
+      ],
+      "translation": [
+        "THE VINEYARD WINE BAR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bodoni Moda 8 pt kursiv #A8998C"
+      ],
+      "source": [
+        "Weine · Schaumweine · Getränke"
+      ],
+      "translation": [
+        "Wines · Sparkling wines · Drinks"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6.5 pt Sperrung 60 #A8998C"
+      ],
+      "source": [
+        "Rebgasse 3 · 8999 Weinfelden-Berg · 052 555 61 20"
+      ],
+      "translation": [
+        "Rebgasse 3 · 8999 Weinfelden-Berg · 052 555 61 20"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 30 pt #5B1A24"
+      ],
+      "source": [
+        "Weisswein"
+      ],
+      "translation": [
+        "White Wine"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 7 pt Sperrung 250 #7D7069"
+      ],
+      "source": [
+        "UND ROSÉ AUS DER SCHWEIZ"
+      ],
+      "translation": [
+        "AND ROSÉ FROM SWITZERLAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Spaltenkopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6.5 pt fett Sperrung 100 #C8A96A"
+      ],
+      "source": [
+        "FLASCHE 75 CL"
+      ],
+      "translation": [
+        "BOTTLE 75 CL"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #5B1A24"
+      ],
+      "source": [
+        "WEISSWEIN"
+      ],
+      "translation": [
+        "WHITE WINE"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Chasselas Terrasses\t46.–"
+      ],
+      "translation": [
+        "Chasselas Terrasses\t46.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Chasselas · Rebhang am See · 2024\t1 dl  6.50"
+      ],
+      "translation": [
+        "Chasselas · lakeside vineyard · 2024\t1 dl  6.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Müller-Thurgau\t44.–"
+      ],
+      "translation": [
+        "Müller-Thurgau\t44.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Riesling x Sylvaner · Weingut Sonnhalde\t1 dl  6.20"
+      ],
+      "translation": [
+        "Riesling x Sylvaner · Sonnhalde Estate\t1 dl  6.20"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Petite Arvine\t62.–"
+      ],
+      "translation": [
+        "Petite Arvine\t62.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Petite Arvine · Domaine des Roches\t1 dl  8.50"
+      ],
+      "translation": [
+        "Petite Arvine · Domaine des Roches\t1 dl  8.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Sauvignon Blanc\t54.–"
+      ],
+      "translation": [
+        "Sauvignon Blanc\t54.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Sauvignon Blanc · Kellerei Rebstein\t1 dl  7.50"
+      ],
+      "translation": [
+        "Sauvignon Blanc · Rebstein Winery\t1 dl  7.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Chardonnay Barrique\t68.–"
+      ],
+      "translation": [
+        "Chardonnay Barrique\t68.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Chardonnay · im Eichenfass gereift\t1 dl  9.50"
+      ],
+      "translation": [
+        "Chardonnay · oak-aged\t1 dl  9.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/11",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #5B1A24"
+      ],
+      "source": [
+        "ROSÉ"
+      ],
+      "translation": [
+        "ROSÉ"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/17/12",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Œil-de-Perdrix\t48.–"
+      ],
+      "translation": [
+        "Œil-de-Perdrix\t48.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/13",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Pinot Noir · Domaine du Lac\t1 dl  6.80"
+      ],
+      "translation": [
+        "Pinot Noir · Domaine du Lac\t1 dl  6.80"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/14",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Rosé vom Blauburgunder\t45.–"
+      ],
+      "translation": [
+        "Pinot Noir rosé\t45.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/17/15",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Karte Weisswein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Pinot Noir · Weingut Sonnhalde\t1 dl  6.50"
+      ],
+      "translation": [
+        "Pinot Noir · Sonnhalde Estate\t1 dl  6.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Weisswein",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6 pt Sperrung 200 #7D7069"
+      ],
+      "source": [
+        "WEINSTUBE ZUM REBBERG"
+      ],
+      "translation": [
+        "THE VINEYARD WINE BAR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 30 pt #5B1A24"
+      ],
+      "source": [
+        "Rotwein"
+      ],
+      "translation": [
+        "Red Wine"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 7 pt Sperrung 250 #7D7069"
+      ],
+      "source": [
+        "VON HIER UND AUS EUROPA"
+      ],
+      "translation": [
+        "FROM HERE AND ACROSS EUROPE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Spaltenkopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6.5 pt fett Sperrung 100 #C8A96A"
+      ],
+      "source": [
+        "FLASCHE 75 CL"
+      ],
+      "translation": [
+        "BOTTLE 75 CL"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #5B1A24"
+      ],
+      "source": [
+        "SCHWEIZ"
+      ],
+      "translation": [
+        "SWITZERLAND"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Blauburgunder Klassik\t49.–"
+      ],
+      "translation": [
+        "Pinot Noir Classic\t49.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Pinot Noir · Weingut Sonnhalde\t1 dl  7.00"
+      ],
+      "translation": [
+        "Pinot Noir · Sonnhalde Estate\t1 dl  7.00"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Pinot Noir Réserve\t72.–"
+      ],
+      "translation": [
+        "Pinot Noir Réserve\t72.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Pinot Noir · Kellerei Rebstein · Barrique\t1 dl  10.50"
+      ],
+      "translation": [
+        "Pinot Noir · Rebstein Winery · barrique\t1 dl  10.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Gamaret-Garanoir\t58.–"
+      ],
+      "translation": [
+        "Gamaret-Garanoir\t58.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/6",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Gamaret, Garanoir · Domaine du Lac\t1 dl  8.00"
+      ],
+      "translation": [
+        "Gamaret, Garanoir · Domaine du Lac\t1 dl  8.00"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/7",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Merlot del Ticino\t64.–"
+      ],
+      "translation": [
+        "Merlot del Ticino\t64.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/8",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Merlot · Cantina Collina\t1 dl  9.00"
+      ],
+      "translation": [
+        "Merlot · Cantina Collina\t1 dl  9.00"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/9",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #5B1A24"
+      ],
+      "source": [
+        "EUROPA"
+      ],
+      "translation": [
+        "EUROPE"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/28/10",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Rioja Crianza\t56.–"
+      ],
+      "translation": [
+        "Rioja Crianza\t56.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/11",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Tempranillo · Spanien\t1 dl  8.00"
+      ],
+      "translation": [
+        "Tempranillo · Spain\t1 dl  8.00"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/12",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Chianti Classico\t59.–"
+      ],
+      "translation": [
+        "Chianti Classico\t59.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/13",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Sangiovese · Italien\t1 dl  8.50"
+      ],
+      "translation": [
+        "Sangiovese · Italy\t1 dl  8.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/14",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 10.5 pt fett #2A2124"
+      ],
+      "source": [
+        "Côtes du Rhône\t52.–"
+      ],
+      "translation": [
+        "Côtes du Rhône\t52.–"
+      ],
+      "style": "Wein",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/28/15",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Karte Rotwein",
+      "info": "Mengentext 75×145 mm",
+      "runs": [
+        "Bodoni Moda 7.5 pt #7D7069"
+      ],
+      "source": [
+        "Grenache, Syrah · Frankreich\t1 dl  7.50"
+      ],
+      "translation": [
+        "Grenache, Syrah · France\t1 dl  7.50"
+      ],
+      "style": "Herkunft",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rotwein",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6 pt Sperrung 200 #7D7069"
+      ],
+      "source": [
+        "WEINSTUBE ZUM REBBERG"
+      ],
+      "translation": [
+        "THE VINEYARD WINE BAR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 30 pt #C8A96A"
+      ],
+      "source": [
+        "Perlen & Co."
+      ],
+      "translation": [
+        "Bubbles & Co."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 7 pt Sperrung 250 #A8998C"
+      ],
+      "source": [
+        "SCHAUMWEIN · BIER · OHNE ALKOHOL"
+      ],
+      "translation": [
+        "SPARKLING · BEER · ALCOHOL-FREE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #C8A96A"
+      ],
+      "source": [
+        "SCHAUMWEIN"
+      ],
+      "translation": [
+        "SPARKLING WINE"
+      ]
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Schweizer Sekt brut, 1 dl\t9.50"
+      ],
+      "translation": [
+        "Swiss sparkling brut, 1 dl\t9.50"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/2",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Schweizer Sekt brut, 75 cl\t65.–"
+      ],
+      "translation": [
+        "Swiss sparkling brut, 75 cl\t65.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/3",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Prosecco DOC, 1 dl\t8.00"
+      ],
+      "translation": [
+        "Prosecco DOC, 1 dl\t8.00"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/4",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #C8A96A"
+      ],
+      "source": [
+        "BIER"
+      ],
+      "translation": [
+        "BEER"
+      ]
+    },
+    {
+      "key": "text/38/5",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Lager vom Fass, 3 dl\t5.20"
+      ],
+      "translation": [
+        "Draught lager, 3 dl\t5.20"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/6",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Lager vom Fass, 5 dl\t7.40"
+      ],
+      "translation": [
+        "Draught lager, 5 dl\t7.40"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/7",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Weizenbier, 5 dl\t7.80"
+      ],
+      "translation": [
+        "Wheat beer, 5 dl\t7.80"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/8",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Alkoholfreies Bier, 3.3 dl\t5.50"
+      ],
+      "translation": [
+        "Alcohol-free beer, 33 cl\t5.50"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/9",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Barlow Semi Condensed 8 pt fett Sperrung 300 #C8A96A"
+      ],
+      "source": [
+        "OHNE ALKOHOL"
+      ],
+      "translation": [
+        "ALCOHOL-FREE"
+      ]
+    },
+    {
+      "key": "text/38/10",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Mineralwasser, 5 dl\t5.20"
+      ],
+      "translation": [
+        "Mineral water, 5 dl\t5.20"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/11",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Hauswasser mit Zitrone, 1 l\t3.00"
+      ],
+      "translation": [
+        "Tap water with lemon, 1 l\t3.00"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/12",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Süssmost naturtrüb, 3 dl\t4.80"
+      ],
+      "translation": [
+        "Cloudy apple juice, 3 dl\t4.80"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/13",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Traubensaft vom Weingut, 2 dl\t5.50"
+      ],
+      "translation": [
+        "Estate grape juice, 2 dl\t5.50"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/14",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 75×140 mm",
+      "runs": [
+        "Bodoni Moda 9.5 pt #F4EDE2"
+      ],
+      "source": [
+        "Hausgemachter Eistee, 3 dl\t5.00"
+      ],
+      "translation": [
+        "Homemade iced tea, 3 dl\t5.00"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Getränke",
+      "object": "Hinweis",
+      "info": "Mengentext 75×12 mm",
+      "runs": [
+        "Barlow Semi Condensed 6.5 pt #A8998C"
+      ],
+      "source": [
+        "Preise in CHF inkl. MwSt. · Jahrgänge können ändern · Abgabe von Alkohol ab 16 bzw. 18 Jahren"
+      ],
+      "translation": [
+        "Prices in CHF incl. VAT · vintages may change · alcohol served from age 16 or 18"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (5×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Titelbild Wein",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Wein",
+      "translation": "Wine cover photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "name/Weisswein",
+      "kind": "name",
+      "page": 2,
+      "source": "Weisswein",
+      "translation": "White wine",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Spaltenkopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Spaltenkopf",
+      "translation": "Column header",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Karte Weisswein",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte Weisswein",
+      "translation": "White wine list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie unten",
+      "translation": "Bottom line",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Page number",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Rotwein",
+      "kind": "name",
+      "page": 3,
+      "source": "Rotwein",
+      "translation": "Red wine",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Karte Rotwein",
+      "kind": "name",
+      "page": 3,
+      "source": "Karte Rotwein",
+      "translation": "Red wine list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Getränke",
+      "kind": "name",
+      "page": 4,
+      "source": "Getränke",
+      "translation": "Drinks",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Karte Getränke",
+      "kind": "name",
+      "page": 4,
+      "source": "Karte Getränke",
+      "translation": "Drinks list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 4,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Rubrik",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rubrik",
+      "translation": "Section"
+    },
+    {
+      "key": "style/paragraph/Wein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Wein",
+      "translation": "Wine"
+    },
+    {
+      "key": "style/paragraph/Herkunft",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Herkunft",
+      "translation": "Origin"
+    }
+  ]
+}

@@ -158,6 +158,37 @@ a { color: #1f5fae; }
 <p>Restablecer solo los atajos de teclado es más sencillo: <strong>Herramientas &gt; Opciones &gt; Espacio de trabajo &gt; Personalización &gt; Comandos</strong>, pestaña Métodos abreviados de teclado, <strong>Restablecer todo</strong>.</p>
 <h3 id="los-archivos-vek-no-se-abren-con-doble-clic"><a name="los-archivos-vek-no-se-abren-con-doble-clic"></a>¿Los archivos .vek no se abren con doble clic?</h3>
 <p>En Windows, los tipos de archivo se asocian en <strong>Herramientas &gt; Opciones &gt; Global &gt; Filtros &gt; Asociar</strong>. Al marcar «VEK (TANGENTA)», TANGENTA se convierte en el programa predeterminado para los archivos <code>.vek</code>. SVG, NEF y PNG aparecen en el Explorador en «Abrir con» sin sustituir el programa predeterminado existente. En macOS y Linux, el paquete de la aplicación o el archivo de escritorio asigna los tipos de archivo.</p>
+<h3 id="el-explorador-no-muestra-la-vista-previa-de-los-archivos-vek"><a name="el-explorador-no-muestra-la-vista-previa-de-los-archivos-vek"></a>¿El Explorador no muestra la vista previa de los archivos .vek?</h3>
+<p>En Windows, el setup configura las miniaturas y el panel de vista previa (en el Explorador, <code>Alt+P</code>) para los dibujos <code>.vek</code> y las plantillas <code>.vte</code>. Ambos muestran la imagen de vista previa que TANGENTA escribe en el archivo al guardar. Los archivos sin imagen de vista previa, como los generados por scripts, muestran en el panel de vista previa «No hay vista previa guardada»; ábralos y guárdelos una vez con TANGENTA.</p>
+<h3 id="qu-opciones-de-l-nea-de-comandos-hay"><a name="qu-opciones-de-l-nea-de-comandos-hay"></a>¿Qué opciones de línea de comandos hay?</h3>
+<p><code>tangenta --help</code> muestra las opciones sin abrir ninguna ventana:</p>
+<table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tangenta archivo …</code></td>
+<td>abre los archivos (también los enlaces <code>tangenta:</code>)</td>
+</tr>
+<tr>
+<td><code>tangenta --mcp</code> o <code>--mcp=PORT</code></td>
+<td>activa la <a href="09-ki.html#dlg-mcp">interfaz MCP</a></td>
+</tr>
+<tr>
+<td><code>tangenta --template-refresh …</code></td>
+<td>herramienta para plantillas: recalcula la imagen de vista previa y escribe un informe; sin ventana</td>
+</tr>
+<tr>
+<td><code>tangenta --install-fonts</code>, <code>--remove-fonts</code>, <code>--apply-fonts</code></td>
+<td>instalar o quitar fuentes (para el setup)</td>
+</tr>
+</tbody>
+</table>
+<p>Si recibe una opción desconocida, TANGENTA lo indica y se cierra, en lugar de tomarla como nombre de archivo.</p>
 <h3 id="puedo-abrir-archivos-de-coreldraw"><a name="puedo-abrir-archivos-de-coreldraw"></a>¿Puedo abrir archivos de CorelDRAW?</h3>
 <p>Sí. <strong>Archivo &gt; Abrir …</strong> lee los archivos CDR y CMX como curvas y texto editables. Consulte <a href="12-dateien.html#cdr">Archivos</a>.</p>
 <h2 id="m-s-ayuda"><a name="m-s-ayuda"></a>Más ayuda</h2>

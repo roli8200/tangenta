@@ -64,6 +64,87 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Le moyen le plus rapide de réordonner les pages consiste à faire glisser un onglet de page vers une nouvelle position.</p>
+<h3 id="dlg-insert-pages"><a name="dlg-insert-pages"></a>Insérer des pages</h3>
+<p><strong>Mise en page &gt; Insérer une page</strong> (également <strong>Insérer des pages …</strong> dans le menu contextuel d'un onglet de page ou dans le menu fixe Pages) :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nombre de pages :</strong></td>
+<td>combien de pages vides (1 à 999)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Insérer :</strong></td>
+<td><strong>Avant</strong> ou <strong>Après</strong></td>
+<td>Après</td>
+</tr>
+<tr>
+<td><strong>Page :</strong></td>
+<td>avant ou après quelle page</td>
+<td>la page active</td>
+</tr>
+</tbody>
+</table>
+<p>Dans un document multilingue, les nouvelles pages sont créées dans toutes les langues.</p>
+<h3 id="dlg-duplicate-page"><a name="dlg-duplicate-page"></a>Dupliquer la page</h3>
+<p><strong>Mise en page &gt; Dupliquer la page …</strong> copie la page active :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insérer la nouvelle page :</strong></td>
+<td><strong>Avant la page sélectionnée</strong> ou <strong>Après la page sélectionnée</strong></td>
+<td>Après</td>
+</tr>
+<tr>
+<td><strong>Copier uniquement les calques</strong></td>
+<td>une page vide avec les mêmes calques</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Copier les calques et leur contenu</strong></td>
+<td>une copie complète avec tous les objets</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-move-page"><a name="dlg-move-page"></a>Déplacer la page</h3>
+<p><strong>Mise en page &gt; Déplacer la page …</strong> place une page à un autre endroit :</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Page :</strong></td>
+<td>quelle page (numéro)</td>
+<td>la page active</td>
+</tr>
+<tr>
+<td><strong>Nouvelle position :</strong></td>
+<td>à quelle position elle va ; les autres pages se décalent</td>
+<td>la page active</td>
+</tr>
+</tbody>
+</table>
+<p>C'est plus rapide en faisant glisser l'onglet de page ou la miniature du menu fixe Pages vers la nouvelle position.</p>
 <blockquote>
 <p><strong>Astuce :</strong> Si vous avez supprimé une page par erreur, <strong>Édition &gt; Annuler</strong> la rétablit.</p>
 </blockquote>
@@ -83,7 +164,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Largeur de la page</strong>, <strong>Hauteur de la page</strong></td>
-<td>dimensions personnalisées</td>
+<td>dimensions personnalisées ; la page s'agrandit ou se réduit de la même façon de tous les côtés, le contenu reste au milieu</td>
 </tr>
 <tr>
 <td><strong>Portrait</strong>, <strong>Paysage</strong></td>
@@ -133,6 +214,9 @@ a { color: #1f5fae; }
 </ul>
 <p>Vous définissez la disposition dans le menu fixe <strong>Pages</strong>, sous l'icône d'engrenage.</p>
 <h2 id="book-view"><a name="book-view"></a>Vue livre</h2>
+<blockquote>
+<p><strong>Procédures :</strong> pas à pas dans <a href="18-ablaeufe.html#workflow-book">Livres et documents longs</a> et <a href="18-ablaeufe.html#workflow-booklet">Brochure en piqûre à cheval</a>.</p>
+</blockquote>
 <p><strong>Affichage &gt; Vue livre</strong> affiche le document comme une brochure posée devant vous sur la table. Au début, vous ne voyez que la couverture ; la tranche à droite montre les pages encore à venir. Ensuite, deux pages sont toujours ouvertes côte à côte : 2 et 3, 4 et 5 … La dernière page (quatrième de couverture) est seule à gauche.</p>
 <ul>
 <li><strong>Tourner les pages :</strong> cliquez sur le coin corné en bas à droite ; il se soulève lorsque la souris passe dessus. La feuille tourne autour du dos, puis la double page suivante s'ouvre devant vous. Le coin corné en bas à gauche permet de revenir en arrière. <code>Page Down</code> et <code>Page Up</code> tournent aussi les pages.</li>
@@ -150,12 +234,16 @@ a { color: #1f5fae; }
 <li><strong>Disposition &gt; Déplacer vers la page actuelle</strong> les ramène sur la page active.</li>
 </ul>
 <p>Lorsqu'un objet de la page maître est sélectionné, la barre d'état affiche le suffixe « (page maître) ». Dans le <a href="#docker-objects">Gestionnaire d'objets</a>, la page maître se trouve tout en haut.</p>
+<p>Une page de ce document ou d'un autre peut aussi être posée sur une autre page comme objet lié, par exemple une annonce dans un magazine ou un flyer réduit dans une vue d'ensemble : voir <a href="12-dateien.html#dlg-place-page">Placer une page</a>.</p>
 <h2 id="languages"><a name="languages"></a>Documents multilingues</h2>
+<blockquote>
+<p><strong>Procédure :</strong> pas à pas dans <a href="18-ablaeufe.html#workflow-languages">Documents multilingues</a>.</p>
+</blockquote>
 <p>Un document peut exister en plusieurs langues, par exemple une brochure en allemand, en anglais et en français. Chaque page existe alors dans chaque langue comme une page à part entière : les textes, les images et la mise en page peuvent être modifiés librement pour chaque langue, la structure des pages reste commune.</p>
-<h3 id="ajouter-une-langue"><a name="ajouter-une-langue"></a>Ajouter une langue</h3>
+<h3 id="dlg-new-language"><a name="dlg-new-language"></a>Ajouter une langue</h3>
 <ol>
-<li>Choisissez <strong>Mise en page &gt; Langues &gt; Nouvelle langue …</strong>.</li>
-<li>La première fois, choisissez la langue du document (par exemple « Deutsch (Schweiz) »), puis la nouvelle langue.</li>
+<li>Choisissez <strong>Mise en page &gt; Langues &gt; Nouvelle langue …</strong> (ou « + » dans la barre des langues). En haut, la boîte de dialogue <strong>Nouvelle langue</strong> explique : chaque page est créée comme copie dans la nouvelle langue ; textes, images et mise en page peuvent ensuite être modifiés librement par langue, et les nouvelles pages existent automatiquement dans toutes les langues.</li>
+<li><strong>Langue du document :</strong> la première fois, choisissez la langue dans laquelle le document est rédigé (par exemple « Deutsch (Schweiz) ») ; ensuite, elle est seulement affichée. <strong>Nouvelle langue :</strong> choisissez la langue cible ; la liste propose une langue qui n'existe pas encore dans le document.</li>
 <li>Avec <strong>Traduire tout de suite toutes les pages avec l’IA</strong>, TANGENTA traduit toutes les pages à l'aide de l'accès IA défini sous <strong>Outils &gt; Options &gt; Global &gt; IA</strong> (voir <a href="09-ki.html">IA</a>). Sans cette option, chaque page est créée sous forme de copie ; vous traduisez plus tard page par page ou à la main.</li>
 </ol>
 <h3 id="changer-de-langue"><a name="changer-de-langue"></a>Changer de langue</h3>
@@ -241,8 +329,39 @@ a { color: #1f5fae; }
 <li>Les groupes peuvent être dépliés (« Groupe de 3 objets »).</li>
 <li>Les objets portant un nom personnalisé apparaissent sous ce nom. Vous attribuez le nom dans le menu fixe <a href="05-fuellung-kontur.html#docker-properties">Propriétés de l'objet</a>.</li>
 <li>Les calques masqués apparaissent grisés, le calque actif en gras.</li>
-<li>La barre au-dessus de l'arborescence contient les commandes des <a href="#layers">calques</a>.</li>
+<li>La barre au-dessus de l'arborescence contient les commandes des <a href="#layers">calques</a> :</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nouveau calque</strong></td>
+<td>crée un nouveau calque au-dessus du calque actif</td>
+</tr>
+<tr>
+<td><strong>Nouveau calque maître (sur toutes les pages)</strong></td>
+<td>crée un calque de la page maître ; son contenu apparaît sur toutes les pages</td>
+</tr>
+<tr>
+<td><strong>Supprimer le calque</strong></td>
+<td>supprime le calque avec son contenu (le dernier calque d'une page est conservé)</td>
+</tr>
+<tr>
+<td><strong>Monter le calque</strong>, <strong>Descendre le calque</strong></td>
+<td>modifient l'ordre des calques</td>
+</tr>
+<tr>
+<td><strong>Déplacer la sélection vers le calque actif</strong></td>
+<td>place les objets sélectionnés dans le calque actif</td>
+</tr>
+</tbody>
+</table>
+<p>À droite de chaque calque, trois symboles basculent entre <strong>Visible</strong>/<strong>Masqué</strong>, <strong>Imprimé et exporté</strong>/<strong>Non imprimé</strong> et <strong>Modifiable</strong>/<strong>Verrouillé</strong>. Un clic sur le nom fait d'un calque le calque actif (les nouveaux objets y arrivent), un double-clic renomme les calques et les objets.</p>
 <p>Cliquez sur une entrée pour sélectionner l'objet ; utilisez <code>Ctrl</code>+clic ou <code>Shift</code>+clic pour en sélectionner plusieurs. Si l'objet se trouve sur une autre page, TANGENTA passe à cette page. Inversement, le Gestionnaire d'objets met toujours en évidence ce que vous sélectionnez dans la zone de dessin, ce qui est utile pour retrouver un objet caché.</p>
 <p><img alt="Gestionnaire d'objets avec page maître, deux pages et un groupe déplié" src="../img/en/docker-objects.png" width="274" /></p>
 <h2 id="page-numbers"><a name="page-numbers"></a>Numéros de page</h2>
@@ -288,7 +407,7 @@ la date, le nom du fichier et le titre courant créent un nouveau texte en bas a
 </tr>
 <tr>
 <td><strong>Renvoi …</strong></td>
-<td>une référence à un paragraphe ayant un style de paragraphe (par exemple un titre) : « voir page 12 », uniquement le numéro de page, le texte de la cible ou « ‹Texte›, page 12 ». La page et le texte restent à jour même si la cible est déplacée ou renommée ; si la cible manque, « ?? » apparaît.</td>
+<td>une référence à un paragraphe ayant un style de paragraphe (par exemple un titre), voir <a href="#dlg-cross-reference">Renvoi</a></td>
 </tr>
 </tbody>
 </table>
@@ -296,6 +415,27 @@ la date, le nom du fichier et le titre courant créent un nouveau texte en bas a
 a généralement sa place sur la page maître (en-tête de page) : chaque page affiche alors le chapitre dans lequel elle se trouve, et il suit immédiatement lorsque
 vous modifiez un titre. Contrairement aux champs de date des modèles ([DD], [MMM] …), qui sont remplis une seule fois à l'ouverture du modèle,
 les variables de texte restent dynamiques. Elles sont conservées lorsqu'une page est traduite.</p>
+<h3 id="dlg-cross-reference"><a name="dlg-cross-reference"></a>Renvoi</h3>
+<p><strong>Texte &gt; Insérer &gt; Renvoi …</strong> (pendant la saisie, également dans le menu contextuel) insère au curseur une référence à un autre paragraphe. La boîte de dialogue <strong>Renvoi</strong> liste les cibles possibles : tous les paragraphes ayant un style de paragraphe, par exemple les titres, chacun sous la forme « p. 3 · Titre 1 · Accès » (page, style, texte).</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste</td>
+<td>la cible ; un double-clic la reprend directement</td>
+</tr>
+<tr>
+<td><strong>Forme :</strong></td>
+<td><strong>voir page 12</strong>, <strong>Numéro de page : 12</strong> (uniquement le numéro), <strong>Texte de la cible</strong> ou <strong>« Texte », page 12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La page et le texte restent à jour même si la cible est déplacée ou renommée ; si la cible manque, « ?? » apparaît. S'il n'existe aucun paragraphe avec un style de paragraphe, <strong>OK</strong> est grisé : créez d'abord des titres avec un <a href="06-text.html#docker-styles">style de paragraphe</a>.</p>
 <h2 id="toc"><a name="toc"></a>Table des matières</h2>
 <p><strong>Mise en page &gt; Table des matières …</strong> crée une table des matières à partir de tous les paragraphes ayant certains styles de paragraphe
 (Fenêtre &gt; Menus fixes &gt; Styles), par exemple « Titre 1 » et « Titre 2 » :</p>
@@ -365,7 +505,7 @@ matières …</strong> ouvre ses paramètres pour les modifier.</p>
 </ul>
 <p>Sur la page principale <strong>Repères</strong>, vous réglez <strong>Afficher les repères</strong>, <strong>Aligner sur les repères</strong> et les couleurs.</p>
 <p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">Vidéo : créer une couverture de livre avec une forme de goutte : Remplissage intelligent et repères</a></p>
-<h2 id="grille"><a name="grille"></a>Grille</h2>
+<h2 id="grid"><a name="grid"></a>Grille</h2>
 <p>La grille du document est un quadrillage régulier sur la page.</p>
 <ul>
 <li><strong>Affichage &gt; Grille</strong> l'affiche et la masque.</li>
@@ -399,7 +539,7 @@ matières …</strong> ouvre ses paramètres pour les modifier.</p>
 </tbody>
 </table>
 <p>Sur la même page, vous réglez la <a href="06-text.html#baseline-grid">Grille de ligne de base</a> pour le texte de paragraphe et la <strong>Grille de pixels</strong>. La grille de pixels n'apparaît qu'à partir d'un grossissement de 800% ; <strong>Aligner sur les pixels</strong> fait s'aligner les objets sur des pixels entiers.</p>
-<h2 id="r-gles"><a name="r-gles"></a>Règles</h2>
+<h2 id="rulers"><a name="rulers"></a>Règles</h2>
 <p><strong>Affichage &gt; Règles</strong> affiche et masque les règles en haut et à gauche. Elles indiquent les mesures dans l'unité du document et la position de la souris.</p>
 <ul>
 <li><strong>Déplacer l'origine</strong> : faites glisser depuis le coin situé entre les deux règles jusque dans la zone de dessin. L'origine est alors placée à cet endroit.</li>
@@ -446,4 +586,6 @@ matières …</strong> ouvre ses paramètres pour les modifier.</p>
 </tbody>
 </table>
 <p>Lorsque vous modifiez un texte de paragraphe, vous placez les tabulations dans la règle supérieure ; voir <a href="06-text.html">Texte</a>.</p>
+<h3 id="dlg-calibrate-rulers"><a name="dlg-calibrate-rulers"></a>Étalonner les règles</h3>
+<p>Pour que le zoom à 100 % corresponde à la taille réelle, ajustez une fois la règle à l'écran avec une vraie règle : <strong>Outils &gt; Options … &gt; Espace de travail &gt; Boîte à outils &gt; Zoom/Panoramique</strong>, bouton <strong>Étalonner les règles …</strong>. Tenez une règle contre l'écran et réglez la taille en pourcentage de sorte que les centimètres de la règle dessinée correspondent à ceux de la vraie règle. <strong>OK</strong> applique la valeur ; elle vaut pour tous les documents.</p>
 </body></html>

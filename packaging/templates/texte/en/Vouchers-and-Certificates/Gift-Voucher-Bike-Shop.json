@@ -1,0 +1,762 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Gutschein-Velowerkstatt.vte",
+  "sourceHash": "ce3cbd40df09f84c",
+  "language": "en",
+  "title": {
+    "source": "Gutschein Velowerkstatt",
+    "translation": "Gift voucher for a bike shop"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 17 pt fett Sperrung 60 #E8742A"
+      ],
+      "source": [
+        "RUNDLAUF"
+      ],
+      "translation": [
+        "FREEWHEEL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt fett Sperrung 250 #1C3157"
+      ],
+      "source": [
+        "VELOWERKSTATT"
+      ],
+      "translation": [
+        "BIKE WORKSHOP"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 32 pt fett Sperrung 30 #1C3157"
+      ],
+      "source": [
+        "GUTSCHEIN"
+      ],
+      "translation": [
+        "GIFT VOUCHER"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10 pt #22304A"
+      ],
+      "source": [
+        "für einen Frühlings-Service an Ihrem Velo"
+      ],
+      "translation": [
+        "for a spring service on your bike"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 15 pt fett #E8742A"
+      ],
+      "source": [
+        "im Wert von CHF 80.–"
+      ],
+      "translation": [
+        "worth CHF 80.–"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Für",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #6A6F78"
+      ],
+      "source": [
+        "Für:"
+      ],
+      "translation": [
+        "To:"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Von",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #6A6F78"
+      ],
+      "source": [
+        "Von:"
+      ],
+      "translation": [
+        "From:"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Velowerkstatt Rundlauf · Mühlegasse 7 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Freewheel Bike Workshop · Mühlegasse 7 · 8999 Talwiese"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Nummer und Gültigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #C9D3E6"
+      ],
+      "source": [
+        "Nr. 0427 · gültig bis 31.12.[YYYY]"
+      ],
+      "translation": [
+        "No. 0427 · valid until 31 Dec [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 15 pt fett #1C3157"
+      ],
+      "source": [
+        "So lösen Sie Ihren Gutschein ein"
+      ],
+      "translation": [
+        "How to redeem your voucher"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt fett #1C3157"
+      ],
+      "source": [
+        "Termin vereinbaren"
+      ],
+      "translation": [
+        "Book an appointment"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1 Text",
+      "info": "Mengentext 45×18 mm",
+      "runs": [
+        "Lato 7.8 pt #22304A"
+      ],
+      "source": [
+        "Rufen Sie uns an oder kommen Sie vorbei: 052 555 47 11."
+      ],
+      "translation": [
+        "Call us or drop by: 052 555 47 11."
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt fett #1C3157"
+      ],
+      "source": [
+        "Velo bringen"
+      ],
+      "translation": [
+        "Bring your bike"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2 Text",
+      "info": "Mengentext 45×18 mm",
+      "runs": [
+        "Lato 7.8 pt #22304A"
+      ],
+      "source": [
+        "Wir prüfen Bremsen, Schaltung, Licht und Reifen und stellen alles ein."
+      ],
+      "translation": [
+        "We check brakes, gears, lights and tyres and adjust everything."
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt fett #1C3157"
+      ],
+      "source": [
+        "Gutschein abgeben"
+      ],
+      "translation": [
+        "Hand in the voucher"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3 Text",
+      "info": "Mengentext 45×18 mm",
+      "runs": [
+        "Lato 7.8 pt #22304A"
+      ],
+      "source": [
+        "Der Betrag wird an der Rechnung abgezogen. Restbetrag bar oder mit Karte."
+      ],
+      "translation": [
+        "The amount is deducted from your bill. Pay the rest in cash or by card."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Bedingungen",
+      "info": "Mengentext 112×18 mm",
+      "runs": [
+        "Lato 8 pt fett #1C3157"
+      ],
+      "source": [
+        "Bedingungen"
+      ],
+      "translation": [
+        "Terms"
+      ]
+    },
+    {
+      "key": "text/43/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Bedingungen",
+      "info": "Mengentext 112×18 mm",
+      "runs": [
+        "Lato 7.2 pt #6A6F78"
+      ],
+      "source": [
+        "Der Gutschein ist bis zum aufgedruckten Datum gültig, nicht übertragbar auf Ersatzteile über CHF 80.– und nicht in bar auszahlbar. Pro Service ein Gutschein."
+      ],
+      "translation": [
+        "This voucher is valid until the date printed on it, cannot be used for spare parts over CHF 80.– and cannot be exchanged for cash. One voucher per service."
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stempel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6A6F78"
+      ],
+      "source": [
+        "Stempel und Datum"
+      ],
+      "translation": [
+        "Stamp and date"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 20 pt #E8742A"
+      ],
+      "source": [
+        "Gute Fahrt!"
+      ],
+      "translation": [
+        "Happy riding!"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #1C3157"
+      ],
+      "source": [
+        "Mo–Fr 8–12 und 13.30–18.30 Uhr · Sa 9–16 Uhr · rundlauf-velo.ch"
+      ],
+      "translation": [
+        "Mon–Fri 8–12 & 13:30–18:30 · Sat 9–16 · freewheel-bike.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Zeichen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Kreis",
+      "translation": "Logo circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rad hinten",
+      "kind": "name",
+      "page": 1,
+      "source": "Rad hinten",
+      "translation": "Rear wheel",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rad vorne",
+      "kind": "name",
+      "page": 1,
+      "source": "Rad vorne",
+      "translation": "Front wheel",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen",
+      "translation": "Frame",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gabel",
+      "kind": "name",
+      "page": 1,
+      "source": "Gabel",
+      "translation": "Fork",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sattel",
+      "kind": "name",
+      "page": 1,
+      "source": "Sattel",
+      "translation": "Saddle",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lenker",
+      "kind": "name",
+      "page": 1,
+      "source": "Lenker",
+      "translation": "Handlebar",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Wordmark",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung",
+      "translation": "Service",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert",
+      "translation": "Value",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Skizze",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Skizze",
+      "translation": "Sketch card",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Velo-Skizze",
+      "kind": "name",
+      "page": 1,
+      "source": "Velo-Skizze",
+      "translation": "Bike sketch",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Für",
+      "kind": "name",
+      "page": 1,
+      "source": "Für",
+      "translation": "To",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Für",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Für",
+      "translation": "To line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Von",
+      "kind": "name",
+      "page": 1,
+      "source": "Von",
+      "translation": "From",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Von",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Von",
+      "translation": "From line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer und Gültigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer und Gültigkeit",
+      "translation": "Number and validity",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Rückseite",
+      "translation": "Back title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Kreis",
+      "translation": "Step 1 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 1 Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Zahl",
+      "translation": "Step 1 number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Titel",
+      "translation": "Step 1 title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Text",
+      "translation": "Step 1 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Kreis",
+      "translation": "Step 2 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 2 Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Zahl",
+      "translation": "Step 2 number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Titel",
+      "translation": "Step 2 title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Text",
+      "translation": "Step 2 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Kreis",
+      "translation": "Step 3 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 3 Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Zahl",
+      "translation": "Step 3 number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Titel",
+      "translation": "Step 3 title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Text",
+      "translation": "Step 3 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Bedingungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Bedingungen",
+      "translation": "Terms box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bedingungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Bedingungen",
+      "translation": "Terms",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Stempel",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Stempel",
+      "translation": "Stamp box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stempel Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Stempel Text",
+      "translation": "Stamp label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Sign-off",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 2,
+      "source": "Öffnungszeiten",
+      "translation": "Opening hours",
+      "info": "Text"
+    }
+  ]
+}

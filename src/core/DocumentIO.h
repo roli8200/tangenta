@@ -3,6 +3,7 @@
 #include "Document.h"
 
 #include <QImage>
+#include <QJsonObject>
 #include <QString>
 
 #include <memory>
@@ -12,7 +13,7 @@ namespace vek {
 // Natives Dateiformat (.vek): ZIP-Container
 //
 //   mimetype        application/x-vektoreditor, unkomprimiert, erster Eintrag
-//   manifest.json   {"format": "vektoreditor", "version": 1, "generator": "..."}
+//   manifest.json   {"format": "vektoreditor", "version": 1, "generator": "...", Vorlagen auch "title": "...", "language": "fr"}
 //   document.json   {"unit": "mm", "root": <Knotenbaum, siehe Serialization.h>}
 //
 // Bilder und eingebettete Schriften kommen später als eigene Einträge (media/…) dazu.
@@ -28,6 +29,9 @@ inline constexpr char TemplateSuffix[] = "vte";
 bool save(const Document& doc, const QString& path, QString* error = nullptr, const QByteArray& thumbnailPng = {});
 // Vorschaubild aus einer gespeicherten Datei, ohne das Dokument zu laden; leer, wenn keines drin ist
 QImage thumbnail(const QString& path);
+// manifest.json einer gespeicherten Datei (Vorlagen-Dialog: Titel und Sprache). Liest nur das Inhaltsverzeichnis des
+// Containers und den kleinen Eintrag, nicht das ganze Dokument (Netzlaufwerke); leer bei Fehler
+QJsonObject manifest(const QString& path);
 std::unique_ptr<Document> load(const QString& path, QString* error = nullptr);
 
 // Ohne Datei, für Tests und Zwischenablage

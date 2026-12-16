@@ -1,0 +1,570 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Medienmitteilung-Bibliothek.vte",
+  "sourceHash": "cda92938062ea9af",
+  "language": "fr",
+  "title": {
+    "source": "Medienmitteilung",
+    "translation": "Communiqué de presse – Bibliothèque"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Absender 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Literata 13 pt fett #1E2326"
+      ],
+      "source": [
+        "Gemeindebibliothek"
+      ],
+      "translation": [
+        "Bibliothèque communale"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Absender 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Literata 13 pt kursiv #0F6E6E"
+      ],
+      "source": [
+        "Seewilen"
+      ],
+      "translation": [
+        "Grandson"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Kennzeichnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9.5 pt Sperrung 260 #E46F4F"
+      ],
+      "source": [
+        "MEDIENMITTEILUNG"
+      ],
+      "translation": [
+        "COMMUNIQUÉ DE PRESSE"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Ort Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 8.5 pt #5E676C"
+      ],
+      "source": [
+        "Seewilen, [D]. [MMM] [YYYY] · Sperrfrist: keine"
+      ],
+      "translation": [
+        "Grandson, le [D] [MMM] [YYYY] · Embargo : aucun"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Titel und Lead",
+      "info": "Mengentext 170×46 mm",
+      "runs": [
+        "Literata 21 pt fett #1E2326"
+      ],
+      "source": [
+        "Bibliothek Seewilen öffnet ihre Türen neu von 6 bis 22 Uhr"
+      ],
+      "translation": [
+        "La bibliothèque de Grandson ouvre désormais ses portes de 6 h à 22 h"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Titel und Lead",
+      "info": "Mengentext 170×46 mm",
+      "runs": [
+        "Mulish 11 pt #1E2326"
+      ],
+      "source": [
+        "Ab dem 1. Februar wird die Gemeindebibliothek Seewilen zur «offenen Bibliothek»: Mit dem Bibliotheksausweis kommen Leserinnen und Leser auch ausserhalb der betreuten Öffnungszeiten hinein – an sieben Tagen in der Woche."
+      ],
+      "translation": [
+        "Dès le 1er février, la bibliothèque communale de Grandson devient une « bibliothèque ouverte » : avec leur carte, les lecteurs peuvent y entrer même en dehors des heures d’ouverture avec personnel – sept jours sur sept."
+      ],
+      "style": "Lead"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Bildlegende",
+      "info": "Mengentext 170×5 mm",
+      "runs": [
+        "Mulish 7.5 pt kursiv #5E676C"
+      ],
+      "source": [
+        "Die neue Selbstausleihe beim Eingang. Bild: Gemeindebibliothek Seewilen, frei für redaktionelle Verwendung."
+      ],
+      "translation": [
+        "Le nouveau prêt automatique à l’entrée. Photo : Bibliothèque communale de Grandson, libre pour usage rédactionnel."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Text",
+      "info": "Mengentext 170×82 mm",
+      "runs": [
+        "Literata 10 pt #1E2326"
+      ],
+      "source": [
+        "Möglich machen das ein elektronisches Zutrittssystem am Eingang, zwei neue Selbstausleih-Stationen und Kameras im Eingangsbereich. Während der bisherigen Öffnungszeiten bleibt das Bibliotheksteam wie gewohnt für Beratung, Leseförderung und Veranstaltungen vor Ort."
+      ],
+      "translation": [
+        "Un système d’accès électronique à l’entrée, deux nouvelles bornes de prêt automatique et des caméras dans le hall le rendent possible. Pendant les heures d’ouverture actuelles, l’équipe reste comme d’habitude sur place pour les conseils, la promotion de la lecture et les animations."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Text",
+      "info": "Mengentext 170×82 mm",
+      "runs": [
+        "Mulish 8.5 pt Sperrung 120 #0F6E6E"
+      ],
+      "source": [
+        "MEHR ZEIT ZUM LESEN UND LERNEN"
+      ],
+      "translation": [
+        "PLUS DE TEMPS POUR LIRE ET APPRENDRE"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Text",
+      "info": "Mengentext 170×82 mm",
+      "runs": [
+        "Literata 10 pt #1E2326"
+      ],
+      "source": [
+        "Die Bibliothek reagiert damit auf eine Umfrage vom letzten Herbst: Über 60 Prozent der Befragten wünschten sich längere Öffnungszeiten, vor allem am Abend und am Wochenende. Auch Lernende und Studierende nutzen die ruhigen Arbeitsplätze."
+      ],
+      "translation": [
+        "La bibliothèque répond ainsi à une enquête de l’automne dernier : plus de 60 % des sondés souhaitaient des horaires élargis, surtout le soir et le week-end. Apprentis et étudiants profitent aussi des places de travail au calme."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/16/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Text",
+      "info": "Mengentext 170×82 mm",
+      "runs": [
+        "Literata 10.5 pt kursiv #0F6E6E"
+      ],
+      "source": [
+        "«Wir wollen, dass die Bibliothek dann offen ist, wenn die Menschen Zeit haben – nicht nur dann, wenn wir hier sind.» Sandra Vogt, Leiterin der Bibliothek"
+      ],
+      "translation": [
+        "« Nous voulons que la bibliothèque soit ouverte quand les gens ont du temps – pas seulement quand nous sommes là. » Sophie Rey, responsable de la bibliothèque"
+      ],
+      "style": "Zitat"
+    },
+    {
+      "key": "text/16/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Text",
+      "info": "Mengentext 170×82 mm",
+      "runs": [
+        "Literata 10 pt #1E2326"
+      ],
+      "source": [
+        "Am Samstag, 30. Januar, lädt die Bibliothek von 10 bis 14 Uhr zum Tag der offenen Tür ein. Das Team zeigt, wie Zutritt und Selbstausleihe funktionieren."
+      ],
+      "translation": [
+        "Le samedi 30 janvier, la bibliothèque organise une journée portes ouvertes de 10 h à 14 h. L’équipe montre comment fonctionnent l’accès et le prêt automatique."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Über uns",
+      "info": "Mengentext 95×29 mm",
+      "runs": [
+        "Mulish 7.5 pt Sperrung 150 #0F6E6E"
+      ],
+      "source": [
+        "ÜBER DIE BIBLIOTHEK"
+      ],
+      "translation": [
+        "À PROPOS DE LA BIBLIOTHÈQUE"
+      ]
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Über uns",
+      "info": "Mengentext 95×29 mm",
+      "runs": [
+        "Mulish 8.5 pt #1E2326"
+      ],
+      "source": [
+        "Die Gemeindebibliothek Seewilen besteht seit 1964 und bietet rund 18 000 Medien an: Bücher, Hörbücher, Zeitschriften, Spiele und E-Books. 2 300 aktive Mitglieder leihen jährlich über 70 000 Medien aus."
+      ],
+      "translation": [
+        "Fondée en 1964, la bibliothèque communale de Grandson propose quelque 18 000 médias : livres, livres audio, revues, jeux et livres numériques. 2 300 membres actifs empruntent plus de 70 000 médias par an."
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Kontakt",
+      "info": "Mengentext 58×34 mm",
+      "runs": [
+        "Mulish 7.5 pt Sperrung 150 #E46F4F"
+      ],
+      "source": [
+        "MEDIENKONTAKT"
+      ],
+      "translation": [
+        "CONTACT MÉDIAS"
+      ]
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Kontakt",
+      "info": "Mengentext 58×34 mm",
+      "runs": [
+        "Literata 10 pt fett #1E2326"
+      ],
+      "source": [
+        "Sandra Vogt"
+      ],
+      "translation": [
+        "Sophie Rey"
+      ]
+    },
+    {
+      "key": "text/19/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Kontakt",
+      "info": "Mengentext 58×34 mm",
+      "runs": [
+        "Mulish 8.5 pt #5E676C"
+      ],
+      "source": [
+        "Leiterin Gemeindebibliothek"
+      ],
+      "translation": [
+        "Responsable de la bibliothèque"
+      ]
+    },
+    {
+      "key": "text/19/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Kontakt",
+      "info": "Mengentext 58×34 mm",
+      "runs": [
+        "Mulish 8.5 pt #1E2326"
+      ],
+      "source": [
+        "044 555 84 20"
+      ],
+      "translation": [
+        "024 555 84 20"
+      ]
+    },
+    {
+      "key": "text/19/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Kontakt",
+      "info": "Mengentext 58×34 mm",
+      "runs": [
+        "Mulish 8.5 pt #1E2326"
+      ],
+      "source": [
+        "s.vogt@bibliothek-seewilen.ch"
+      ],
+      "translation": [
+        "s.rey@biblio-grandson.ch"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Medienmitteilung",
+      "object": "Fusszeile",
+      "info": "Mengentext 170×5 mm",
+      "runs": [
+        "Mulish 7.5 pt #5E676C"
+      ],
+      "source": [
+        "Gemeindebibliothek Seewilen · Dorfplatz 2 · 8995 Seewilen · bibliothek-seewilen.ch · Bilder in Druckqualität auf Anfrage"
+      ],
+      "translation": [
+        "Bibliothèque communale · Place du Village 2 · 1422 Grandson · biblio-grandson.ch · Photos HD sur demande"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Medienmitteilung",
+      "kind": "name",
+      "page": 1,
+      "source": "Medienmitteilung",
+      "translation": "Communiqué de presse",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Emblème",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Buchrücken {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Buchrücken {}",
+      "translation": "Dos de livre {}",
+      "info": "Namensmuster für 4 Objekte (Buchrücken 1 … Buchrücken 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Buch schräg",
+      "kind": "name",
+      "page": 1,
+      "source": "Buch schräg",
+      "translation": "Livre penché",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender 1",
+      "translation": "Expéditeur 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender 2",
+      "translation": "Expéditeur 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzeichnung",
+      "kind": "name",
+      "page": 1,
+      "source": "Kennzeichnung",
+      "translation": "Mention",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Datum",
+      "translation": "Lieu date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopflinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopflinie",
+      "translation": "Ligne d’en-tête",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel und Lead",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel und Lead",
+      "translation": "Titre et chapeau",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pressebild",
+      "kind": "name",
+      "page": 1,
+      "source": "Pressebild",
+      "translation": "Photo de presse",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bildlegende",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildlegende",
+      "translation": "Légende",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Über uns",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Über uns",
+      "translation": "Encadré à propos",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Über uns",
+      "kind": "name",
+      "page": 1,
+      "source": "Über uns",
+      "translation": "À propos",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusslinie",
+      "translation": "Ligne de pied",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Titre"
+    },
+    {
+      "key": "style/paragraph/Lead",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Lead",
+      "translation": "Chapeau"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Zitat",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zitat",
+      "translation": "Citation"
+    }
+  ]
+}

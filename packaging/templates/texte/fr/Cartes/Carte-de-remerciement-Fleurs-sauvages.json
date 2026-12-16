@@ -1,0 +1,249 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Danksagungskarte-Wildblumen.vte",
+  "sourceHash": "b0c11120228e7d3b",
+  "language": "fr",
+  "title": {
+    "source": "Danksagungskarte Wildblumen",
+    "translation": "Carte de remerciement – Fleurs sauvages"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Danke",
+      "info": "Grafiktext",
+      "runs": [
+        "Herr Von Muellerhoff 88 pt #2C3D66"
+      ],
+      "source": [
+        "Danke"
+      ],
+      "translation": [
+        "Merci"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Von Herzen",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 7.2 pt fett Sperrung 480 #C8463A"
+      ],
+      "source": [
+        "VON HERZEN"
+      ],
+      "translation": [
+        "DE TOUT CŒUR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Anrede",
+      "info": "Grafiktext",
+      "runs": [
+        "Herr Von Muellerhoff 30 pt #2C3D66"
+      ],
+      "source": [
+        "Liebe Familie, liebe Freunde"
+      ],
+      "translation": [
+        "Chère famille, chers amis"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Text",
+      "info": "Mengentext 80×40 mm",
+      "runs": [
+        "Raleway 8.2 pt #33363D"
+      ],
+      "source": [
+        "Ihr habt unser Fest mit euren lieben Worten, den schönen Geschenken und eurer Anwesenheit zu einem unvergesslichen Tag gemacht. Wir denken noch oft an diesen Abend zurück – und an jeden von euch."
+      ],
+      "translation": [
+        "Par vos mots chaleureux, vos magnifiques cadeaux et votre présence, vous avez fait de notre fête une journée inoubliable. Nous repensons souvent à cette soirée – et à chacun d’entre vous."
+      ]
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Text",
+      "info": "Mengentext 80×40 mm",
+      "runs": [
+        "Raleway 8.2 pt fett #33363D"
+      ],
+      "source": [
+        "Dafür sagen wir von Herzen Danke!"
+      ],
+      "translation": [
+        "Du fond du cœur, merci !"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Herr Von Muellerhoff 34 pt #2C3D66"
+      ],
+      "source": [
+        "Nina & Luca"
+      ],
+      "translation": [
+        "Léa & Hugo"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 5.8 pt fett Sperrung 300 #C8463A"
+      ],
+      "source": [
+        "IM SOMMER [YYYY]"
+      ],
+      "translation": [
+        "ÉTÉ [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Foto Wildblumen",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Wildblumen",
+      "translation": "Photo fleurs sauvages",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Danke",
+      "kind": "name",
+      "page": 1,
+      "source": "Danke",
+      "translation": "Merci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Von Herzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Von Herzen",
+      "translation": "De tout cœur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 2,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Ausschnitt",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Ausschnitt",
+      "translation": "Photo détail",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Anrede",
+      "kind": "name",
+      "page": 2,
+      "source": "Anrede",
+      "translation": "Formule d’appel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift",
+      "translation": "Signature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    }
+  ]
+}

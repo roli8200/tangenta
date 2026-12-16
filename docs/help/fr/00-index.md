@@ -2,7 +2,7 @@
 
 Bienvenue dans TANGENTA. Cette aide explique comment dessiner, mettre en page, retoucher des images et imprimer ou partager votre travail avec le programme.
 
-## Qu'est-ce que TANGENTA ?
+## Qu'est-ce que TANGENTA ? {#about}
 
 TANGENTA est un logiciel de dessin vectoriel gratuit pour Windows, macOS et Linux. Il s'adresse à tous ceux qui travaillent avec le dessin vectoriel classique : les menus, les raccourcis, les menus fixes et les outils se trouvent là où vous les attendez. `F6` dessine un rectangle, `Ctrl+Q` convertit en courbes, `G` lance le remplissage interactif.
 
@@ -15,11 +15,21 @@ TANGENTA est un logiciel de dessin vectoriel gratuit pour Windows, macOS et Linu
 
 TANGENTA est un logiciel libre sous licence GNU General Public License, version 3. Vous pouvez l'utiliser sans frais de licence sur autant d'ordinateurs que vous le souhaitez, y compris en entreprise.
 
+### À propos de TANGENTA {#dlg-about}
+
+**Aide > À propos de TANGENTA …** affiche l'image de démarrage et, en dessous :
+
+- la version installée de TANGENTA, la version de Qt et le système d'exploitation (ces indications sont nécessaires pour signaler une erreur),
+- la licence (GNU General Public License, version 3) et l'éditeur,
+- des liens vers **tangenta.ch** et le **Code source sur GitHub**.
+
+**Fermer** (ou `Esc`) ferme la fenêtre. Pour savoir s'il existe une version plus récente, utilisez **Aide > Rechercher une nouvelle version …**.
+
 ![Fenêtre principale de TANGENTA avec une affiche en cours de modification](img/main-window.png)
 
 ## Organisation de cette aide
 
-Les chapitres s'appuient les uns sur les autres. Si vous débutez, commencez par les deux premiers.
+Les chapitres s'appuient les uns sur les autres. Si vous débutez, commencez par les deux premiers. Si vous voulez accomplir une tâche précise, par exemple imprimer une brochure ou créer un PDF pour l'imprimerie, le chapitre [Pas à pas](18-ablaeufe.md) décrit les procédures du début à la fin.
 
 Cette aide est disponible en allemand, anglais, français, italien, espagnol, portugais et chinois. La langue suit celle de l'interface, que vous choisissez sous **Affichage > Langue**.
 
@@ -41,10 +51,15 @@ Cette aide est disponible en allemand, anglais, français, italien, espagnol, po
 | [Scripts](14-skripte.md) | automatiser des tâches avec JavaScript |
 | [Raccourcis clavier](15-tastenkuerzel.md) | tous les raccourcis par domaine |
 | [Questions fréquentes](16-fragen.md) | réponses aux questions courantes et aide en cas de problème |
+| [CI et projets](17-ci-projekte.md) | identité visuelle sous forme de paquet CI, cascade client → projet → publication, verrous, signature, projets, vérification CI |
+| [Pas à pas](18-ablaeufe.md) | procédures de A à Z : imprimer, PDF prêt à imprimer, brochure et imposition, documents multilingues, publipostage, modèles, livres, détourage, vectorisation, transmission des fichiers, web |
+| [Effets bitmap en détail](19-bitmap-effekte.md) | chaque boîte de dialogue d'effet et de correction avec tous ses champs |
+| [Options en détail](20-optionen.md) | chaque page de la boîte de dialogue Options avec tous ses champs |
 
 ### Ouvrir l'aide
 
-- Appuyez sur `F1` ou choisissez **Aide > Sommaire de l’aide** pour ouvrir cette aide dans le programme.
+- Appuyez sur `F1` ou choisissez **Aide > Sommaire de l’aide** pour ouvrir cette aide dans le programme. `F1` vous amène directement au bon endroit : à la boîte de dialogue ouverte, au menu fixe dans lequel vous travaillez, sinon à l'outil sélectionné.
+- Un petit bouton **?** (« Aide sur cette boîte de dialogue » ou « Aide sur ce menu fixe ») se trouve en haut à droite des boîtes de dialogue et, dans les menus fixes, dans la barre de titre à côté des boutons pour détacher et fermer. Un clic ouvre l'aide exactement pour cette fenêtre. Les messages, les indicateurs de progression et la sélection de fichiers n'ont pas ce bouton, pas plus qu'un menu fixe flottant sous Windows et macOS (il porte alors le cadre de fenêtre du système) ; utilisez-y `F1`. Si une boîte de dialogue est ouverte, la fenêtre d'aide lui appartient et se ferme avec elle.
 - **Aide > TANGENTA sur le Web (tangenta.ch)** ouvre le site web avec les fonctionnalités, le téléchargement et les tutoriels.
 - **Aide > À propos de TANGENTA …** affiche la version installée.
 

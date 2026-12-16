@@ -1,5 +1,7 @@
 #include "FontBox.h"
 
+#include "CiCascade.h"
+
 #include "Document.h"
 #include "Editor.h"
 #include "Options.h"
@@ -272,7 +274,7 @@ void FontBox::fillPopup()
             model->appendRow(item);
         }
     };
-    fill(m_recentModel, recentFamilies());
+    fill(m_recentModel, allowedRecent());
     fill(m_allModel, families(m_editor.document()));
 }
 
@@ -368,7 +370,7 @@ void FontBox::rebuild()
         if (preview)
             setItemData(count() - 1, QFont(family, font().pointSize()), Qt::FontRole);
     };
-    const QStringList recent = recentFamilies();
+    const QStringList recent = allowedRecent();
     for (const QString& f : recent)
         add(f);
     if (!recent.isEmpty())
@@ -393,6 +395,16 @@ void FontBox::noteUsed(const QString& family)
     while (list.size() > 20)
         list.removeLast();
     settings.setValue(kRecentKey, list);
+}
+
+QStringList FontBox::allowedRecent() const
+{
+    const ci::Link link = ci::linkOf(m_editor.document());
+    QStringList out;
+    for (const QString& f : recentFamilies())
+        if (link.allowsFont(f))
+            out << f;
+    return out;
 }
 
 QStringList FontBox::recentFamilies()
@@ -424,6 +436,12 @@ QStringList FontBox::documentFamilies(const Document& document)
 
 QStringList FontBox::families(const Document& document)
 {
+    // CI verbietet fremde Schriften (ROKA 07.12.2026): nur die Schriften des CI zur Wahl
+    if (const ci::Link link = ci::linkOf(document); !link.isEmpty() && !link.foreignFonts) {
+        QStringList fonts = link.fonts();
+        fonts.sort(Qt::CaseInsensitive);
+        return fonts;
+    }
     const Options& o = Options::instance();
     if (o.flag(QStringLiteral("ws/text/fonts/docFonts")))
         return documentFamilies(document);

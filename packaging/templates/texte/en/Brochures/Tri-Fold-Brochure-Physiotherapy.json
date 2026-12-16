@@ -1,0 +1,1607 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Faltflyer-Physiotherapie.vte",
+  "sourceHash": "887fae7a59f3fefa",
+  "language": "en",
+  "title": {
+    "source": "Faltflyer Praxis (Wickelfalz)",
+    "translation": "Tri-fold brochure for a practice"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Montserrat 15 pt fett #155656"
+      ],
+      "source": [
+        "Gut zu wissen"
+      ],
+      "translation": [
+        "Good to know"
+      ],
+      "style": "Panel-Titel"
+    },
+    {
+      "key": "text/5/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Brauche ich eine Verordnung?"
+      ],
+      "translation": [
+        "Do I need a prescription?"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/5/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Für Leistungen über die Grundversicherung ja. Ihre Ärztin oder Ihr Arzt stellt sie aus; ohne Verordnung behandeln wir Sie als Selbstzahler."
+      ],
+      "translation": [
+        "Yes, for treatment covered by basic health insurance. Your doctor will issue it; without a prescription, you pay for treatment yourself."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/5/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Was soll ich mitbringen?"
+      ],
+      "translation": [
+        "What should I bring?"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/5/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Verordnung, Versichertenkarte, bequeme Kleidung und ein grosses Frottiertuch."
+      ],
+      "translation": [
+        "Prescription, insurance card, comfortable clothing and a large towel."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/5/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Wie lange dauert eine Sitzung?"
+      ],
+      "translation": [
+        "How long is a session?"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/5/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Klappe",
+      "info": "Mengentext 75×110 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "In der Regel 30 Minuten, bei Lymphdrainage oder Erstabklärung auch 45 bis 60 Minuten."
+      ],
+      "translation": [
+        "Usually 30 minutes; lymphatic drainage or an initial assessment can take 45 to 60 minutes."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Titel Lage",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt fett Sperrung 200 #1F7A7A"
+      ],
+      "source": [
+        "SO FINDEN SIE UNS"
+      ],
+      "translation": [
+        "HOW TO FIND US"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Adresse"
+      ],
+      "translation": [
+        "Address"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Physiotherapie Talmatt"
+      ],
+      "translation": [
+        "Talmatt Physiotherapy"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Bahnhofstrasse 21, 3. Stock (Lift)"
+      ],
+      "translation": [
+        "Bahnhofstrasse 21, 3rd floor (lift)"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "4999 Talmatt"
+      ],
+      "translation": [
+        "4999 Talmatt"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Öffnungszeiten"
+      ],
+      "translation": [
+        "Opening hours"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/17/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Montag bis Freitag 7.00–19.30 Uhr"
+      ],
+      "translation": [
+        "Monday to Friday 7:00–19:30"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Samstag 8.00–12.00 Uhr"
+      ],
+      "translation": [
+        "Saturday 8:00–12:00"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Kontakt"
+      ],
+      "translation": [
+        "Contact"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/17/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Telefon 061 488 72 30"
+      ],
+      "translation": [
+        "Phone +41 61 488 72 30"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "info@physio-talmatt.ch"
+      ],
+      "translation": [
+        "info@physio-talmatt.ch"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "physio-talmatt.ch"
+      ],
+      "translation": [
+        "physio-talmatt.ch"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/17/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Anreise"
+      ],
+      "translation": [
+        "Getting here"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/17/12",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Rückseite",
+      "info": "Mengentext 76×112 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "2 Minuten vom Bahnhof, Bus 3 bis «Marktplatz». Parkplätze im Parkhaus Zentrum."
+      ],
+      "translation": [
+        "2 minutes from the station, bus 3 to “Marktplatz”. Parking in the Zentrum multi-storey car park."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Logo Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat Medium 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Physiotherapie"
+      ],
+      "translation": [
+        "Physiotherapy"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Logo Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat ExtraBold 9 pt Sperrung 150 #FFFFFF"
+      ],
+      "source": [
+        "TALMATT"
+      ],
+      "translation": [
+        "TALMATT"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Titel",
+      "info": "Mengentext 80×36 mm",
+      "runs": [
+        "Montserrat Light 17 pt #FFFFFF"
+      ],
+      "source": [
+        "Bewegung ist die"
+      ],
+      "translation": [
+        "Movement is the"
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Titel",
+      "info": "Mengentext 80×36 mm",
+      "runs": [
+        "Montserrat 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "beste Medizin"
+      ],
+      "translation": [
+        "best medicine"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Open Sans 8.5 pt #D6ECEA"
+      ],
+      "source": [
+        "Physiotherapie · Training · Kurse"
+      ],
+      "translation": [
+        "Physiotherapy · Training · Classes"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Knopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.8 pt #FFFFFF"
+      ],
+      "source": [
+        "Termin: 061 488 72 30"
+      ],
+      "translation": [
+        "Call +41 61 488 72 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Angebote",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 15 pt fett #155656"
+      ],
+      "source": [
+        "Unsere Angebote"
+      ],
+      "translation": [
+        "Our services"
+      ],
+      "style": "Panel-Titel"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Physiotherapie",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Physiotherapie"
+      ],
+      "translation": [
+        "Physiotherapy"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Physiotherapie",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "nach Unfall, Operation oder bei Schmerzen am Bewegungsapparat"
+      ],
+      "translation": [
+        "after an accident or surgery, or for pain in muscles and joints"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Manuelle Therapie",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Manuelle Therapie"
+      ],
+      "translation": [
+        "Manual therapy"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Manuelle Therapie",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "gezielte Behandlung von Gelenken, Muskeln und Nerven"
+      ],
+      "translation": [
+        "targeted treatment of joints, muscles and nerves"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Lymphdrainage",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Lymphdrainage"
+      ],
+      "translation": [
+        "Lymphatic drainage"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/41/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Lymphdrainage",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "sanfte Entstauung, zum Beispiel nach Operationen"
+      ],
+      "translation": [
+        "gentle decongestion, for example after surgery"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Sportphysiotherapie",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Sportphysiotherapie"
+      ],
+      "translation": [
+        "Sports physiotherapy"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/44/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Sportphysiotherapie",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Rückkehr in den Sport, Belastungsaufbau, Tapes"
+      ],
+      "translation": [
+        "return to sport, building up load, taping"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Medizinisches Training",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Medizinisches Training"
+      ],
+      "translation": [
+        "Medical training"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/47/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Angebot Medizinisches Training",
+      "info": "Mengentext 66×24 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "begleitetes Training an Geräten in unserem Trainingsraum"
+      ],
+      "translation": [
+        "supervised training on equipment in our gym"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 13.5 pt fett #155656"
+      ],
+      "source": [
+        "So läuft Ihre Therapie ab"
+      ],
+      "translation": [
+        "How your therapy works"
+      ],
+      "style": "Panel-Titel"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Anmeldung",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Anmeldung"
+      ],
+      "translation": [
+        "Booking"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/53/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Anmeldung",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Rufen Sie an oder buchen Sie online. Neue Patientinnen und Patienten erhalten meist innert einer Woche einen Termin."
+      ],
+      "translation": [
+        "Call us or book online. New patients usually get an appointment within a week."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Erstabklärung",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Erstabklärung"
+      ],
+      "translation": [
+        "Initial assessment"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/57/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Erstabklärung",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Wir hören zu, untersuchen und legen gemeinsam Ziele fest."
+      ],
+      "translation": [
+        "We listen, examine you and set goals together."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Behandlung",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Behandlung"
+      ],
+      "translation": [
+        "Treatment"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/61/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Behandlung",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Sie erhalten eine Therapie, die zu Ihrem Alltag passt – mit Übungen für zu Hause."
+      ],
+      "translation": [
+        "You receive therapy that fits your everyday life – with exercises to do at home."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Bericht",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Bericht"
+      ],
+      "translation": [
+        "Report"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/64/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Bericht",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Am Schluss informieren wir Ihre Ärztin oder Ihren Arzt über den Verlauf."
+      ],
+      "translation": [
+        "At the end, we update your doctor on your progress."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text Kasse",
+      "info": "Mengentext 68×18 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Alle Leistungen mit ärztlicher Verordnung werden von der Grundversicherung übernommen."
+      ],
+      "translation": [
+        "All treatment prescribed by a doctor is covered by basic health insurance."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Kurse",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 13.5 pt fett #155656"
+      ],
+      "source": [
+        "Kurse in kleinen Gruppen"
+      ],
+      "translation": [
+        "Classes in small groups"
+      ],
+      "style": "Panel-Titel"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Rücken fit",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Rücken fit"
+      ],
+      "translation": [
+        "Back fit"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/70/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Rücken fit",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat 7.5 pt fett #EE8A5E"
+      ],
+      "source": [
+        "Montag 18.00 Uhr"
+      ],
+      "translation": [
+        "Monday 6:00 pm"
+      ]
+    },
+    {
+      "key": "text/70/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Rücken fit",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Kräftigen und mobilisieren für einen starken Rücken."
+      ],
+      "translation": [
+        "Strengthen and mobilise for a strong back."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Pilates",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Pilates"
+      ],
+      "translation": [
+        "Pilates"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/73/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Pilates",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat 7.5 pt fett #EE8A5E"
+      ],
+      "source": [
+        "Mittwoch 12.15 Uhr"
+      ],
+      "translation": [
+        "Wednesday 12:15 pm"
+      ]
+    },
+    {
+      "key": "text/73/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Pilates",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Tiefe Muskulatur, Haltung und Atmung in der Mittagspause."
+      ],
+      "translation": [
+        "Deep muscles, posture and breathing in your lunch break."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Sicher auf den Beinen",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat SemiBold 9.5 pt #1F7A7A"
+      ],
+      "source": [
+        "Sicher auf den Beinen"
+      ],
+      "translation": [
+        "Steady on your feet"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/76/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Sicher auf den Beinen",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Montserrat 7.5 pt fett #EE8A5E"
+      ],
+      "source": [
+        "Donnerstag 9.30 Uhr"
+      ],
+      "translation": [
+        "Thursday 9:30 am"
+      ]
+    },
+    {
+      "key": "text/76/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurstext Sicher auf den Beinen",
+      "info": "Mengentext 64×32 mm",
+      "runs": [
+        "Open Sans 8.5 pt #22313A"
+      ],
+      "source": [
+        "Gleichgewicht und Kraft für Seniorinnen und Senioren."
+      ],
+      "translation": [
+        "Balance and strength for older adults."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kurspreis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 9 pt fett #22313A"
+      ],
+      "source": [
+        "8 Lektionen CHF 240.–"
+      ],
+      "translation": [
+        "8 sessions CHF 240"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Kursanmeldung",
+      "info": "Grafiktext",
+      "runs": [
+        "Open Sans 7.5 pt #66737A"
+      ],
+      "source": [
+        "Anmeldung an der Theke oder unter 061 488 72 30"
+      ],
+      "translation": [
+        "Sign up at reception or on +41 61 488 72 30"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Aussenseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Aussenseite",
+      "translation": "Outside",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Klappe Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Klappe Hintergrund",
+      "translation": "Flap background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Behandlung",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Behandlung",
+      "translation": "Photo treatment",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Text Klappe",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Klappe",
+      "translation": "Flap text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lageplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Lageplan",
+      "translation": "Location map",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte",
+      "translation": "Map",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Strasse {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Strasse {}",
+      "translation": "Street {}",
+      "info": "Namensmuster für 4 Objekte (Strasse 1 … Strasse 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/See",
+      "kind": "name",
+      "page": 1,
+      "source": "See",
+      "translation": "Lake",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stecknadel Spitze",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecknadel Spitze",
+      "translation": "Pin tip",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stecknadel Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecknadel Kopf",
+      "translation": "Pin head",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stecknadel Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecknadel Punkt",
+      "translation": "Pin dot",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel Lage",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Lage",
+      "translation": "Location title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Rückseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Rückseite",
+      "translation": "Back text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Praxis",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Praxis",
+      "translation": "Photo practice",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Band",
+      "translation": "Title band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Titel",
+      "translation": "Title logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Logo Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Kreis",
+      "translation": "Logo circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Logo Puls",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Puls",
+      "translation": "Logo pulse",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zeile 1",
+      "translation": "Logo line 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zeile 2",
+      "translation": "Logo line 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf",
+      "translation": "Button",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Knopf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf Text",
+      "translation": "Button text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Innenseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Innenseite",
+      "translation": "Inside",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Angebote",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Angebote",
+      "translation": "Services title",
+      "info": "Text"
+    },
+    {
+      "key": "names/Symbol {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Symbol {}",
+      "translation": "Icon {}",
+      "info": "Namensmuster für 5 Objekte (Symbol 1 … Symbol 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Number {}",
+      "info": "Namensmuster für 5 Objekte (Nummer 1 … Nummer 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Angebot Physiotherapie",
+      "kind": "name",
+      "page": 2,
+      "source": "Angebot Physiotherapie",
+      "translation": "Service physiotherapy",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Manuelle Therapie",
+      "kind": "name",
+      "page": 2,
+      "source": "Angebot Manuelle Therapie",
+      "translation": "Service manual therapy",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Lymphdrainage",
+      "kind": "name",
+      "page": 2,
+      "source": "Angebot Lymphdrainage",
+      "translation": "Service lymphatic drainage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Sportphysiotherapie",
+      "kind": "name",
+      "page": 2,
+      "source": "Angebot Sportphysiotherapie",
+      "translation": "Service sports physiotherapy",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Medizinisches Training",
+      "kind": "name",
+      "page": 2,
+      "source": "Angebot Medizinisches Training",
+      "translation": "Service medical training",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spalte 2 Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Spalte 2 Hintergrund",
+      "translation": "Column 2 background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ablauf",
+      "translation": "Process title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Kreis",
+      "translation": "Step 1 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Schritt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt {}",
+      "translation": "Step {}",
+      "info": "Namensmuster für 4 Objekte (Schritt 1 … Schritt 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Verbindung {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Verbindung {}",
+      "translation": "Connector {}",
+      "info": "Namensmuster für 3 Objekte (Verbindung 1 … Verbindung 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Schritt Anmeldung",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt Anmeldung",
+      "translation": "Step booking",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Kreis",
+      "translation": "Step 2 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt Erstabklärung",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt Erstabklärung",
+      "translation": "Step assessment",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Kreis",
+      "translation": "Step 3 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt Behandlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt Behandlung",
+      "translation": "Step treatment",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 4 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 4 Kreis",
+      "translation": "Step 4 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt Bericht",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt Bericht",
+      "translation": "Step report",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Kasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Kasse",
+      "translation": "Insurance note box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Text Kasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Text Kasse",
+      "translation": "Insurance note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Kurse",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Kurse",
+      "translation": "Classes title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs Rücken fit",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurs Rücken fit",
+      "translation": "Class back fit",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurs Rücken fit Kante",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurs Rücken fit Kante",
+      "translation": "Class back fit edge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurstext Rücken fit",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurstext Rücken fit",
+      "translation": "Class text back fit",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs Pilates",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurs Pilates",
+      "translation": "Class Pilates",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurs Pilates Kante",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurs Pilates Kante",
+      "translation": "Class Pilates edge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurstext Pilates",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurstext Pilates",
+      "translation": "Class text Pilates",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs Sicher auf den Beinen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurs Sicher auf den Beinen",
+      "translation": "Class steady on your feet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurs Sicher auf den Beinen Kante",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurs Sicher auf den Beinen Kante",
+      "translation": "Class steady on your feet edge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurstext Sicher auf den Beinen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurstext Sicher auf den Beinen",
+      "translation": "Class text steady on your feet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurspreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurspreis",
+      "translation": "Class price",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kursanmeldung",
+      "kind": "name",
+      "page": 2,
+      "source": "Kursanmeldung",
+      "translation": "Class sign-up",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Panel-Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Panel-Titel",
+      "translation": "Panel title"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Subheading"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    }
+  ]
+}

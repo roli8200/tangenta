@@ -1,0 +1,900 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/E-Mail-Newsletter-Onlineshop.vte",
+  "sourceHash": "691e2958fa2f9239",
+  "language": "en",
+  "title": {
+    "source": "E-Mail-Newsletter – Onlineshop Teehaus",
+    "translation": "E-mail newsletter – Tea shop"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorschautext",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Neue Frühlingstees und 15 % Rabatt"
+      ],
+      "translation": [
+        "New spring teas and 15% off"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Browserlink",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Im Browser ansehen"
+      ],
+      "translation": [
+        "View in browser"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 22.5 pt Sperrung 320 #1e1e1c"
+      ],
+      "source": [
+        "MORGENTAU"
+      ],
+      "translation": [
+        "MORNING DEW"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Wortmarke Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 7.5 pt Sperrung 300 #6f6c66"
+      ],
+      "source": [
+        "TEEHAUS  ·  SEIT 1987"
+      ],
+      "translation": [
+        "TEA HOUSE  ·  SINCE 1987"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Navigation",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Grüntee     Schwarztee     Kräutertee     Zubehör"
+      ],
+      "translation": [
+        "Green tea     Black tea     Herbal tea     Accessories"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 27 pt #1e1e1c"
+      ],
+      "source": [
+        "Der Frühling ist da"
+      ],
+      "translation": [
+        "Spring is here"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Einleitung",
+      "info": "Mengentext 127×26.4583 mm",
+      "runs": [
+        "Mulish 11.25 pt #6f6c66"
+      ],
+      "source": [
+        "Unsere neuen Frühlingstees sind eingetroffen: zart, blumig und frisch. Entdecken Sie vier Lieblinge der Saison."
+      ],
+      "translation": [
+        "Our new spring teas have arrived: delicate, floral and fresh. Discover four favourites of the season."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 10.5 pt fett Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "Jetzt entdecken"
+      ],
+      "translation": [
+        "Discover now"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 16.5 pt kursiv #1e1e1c"
+      ],
+      "source": [
+        "Neu im Sortiment"
+      ],
+      "translation": [
+        "New in our range"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Sencha Morgenlicht"
+      ],
+      "translation": [
+        "Sencha Daybreak"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Grüntee aus Japan  ·  100 g"
+      ],
+      "translation": [
+        "Green tea from Japan  ·  100 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 14.50"
+      ],
+      "translation": [
+        "CHF 14.50"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Earl Grey Lavendel"
+      ],
+      "translation": [
+        "Earl Grey Lavender"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Schwarztee mit Blüten  ·  100 g"
+      ],
+      "translation": [
+        "Black tea with flowers  ·  100 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 12.90"
+      ],
+      "translation": [
+        "CHF 12.90"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Weisser Pfirsich"
+      ],
+      "translation": [
+        "White Peach"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Weisser Tee  ·  50 g"
+      ],
+      "translation": [
+        "White tea  ·  50 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 16.80"
+      ],
+      "translation": [
+        "CHF 16.80"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Rooibos Vanille"
+      ],
+      "translation": [
+        "Rooibos Vanilla"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Kräutertee, ohne Koffein  ·  100 g"
+      ],
+      "translation": [
+        "Herbal tea, caffeine-free  ·  100 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 9.80"
+      ],
+      "translation": [
+        "CHF 9.80"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Rabatt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 16.5 pt #ffffff"
+      ],
+      "source": [
+        "15 % auf alles bis Sonntag"
+      ],
+      "translation": [
+        "15% off everything until Sunday"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Code",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 12.75 pt fett Sperrung 140 #ffffff"
+      ],
+      "source": [
+        "CODE: FRUEHLING15"
+      ],
+      "translation": [
+        "CODE: SPRING15"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Code Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 8.25 pt #ffffff"
+      ],
+      "source": [
+        "Im Warenkorb eingeben. Nicht kumulierbar."
+      ],
+      "translation": [
+        "Enter it in your basket. Cannot be combined."
+      ],
+      "style": "Code Hinweis"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorteil",
+      "info": "Mengentext 44.9792×12.1708 mm",
+      "runs": [
+        "Mulish 9 pt fett #1e1e1c"
+      ],
+      "source": [
+        "Gratis Versand ab CHF 60"
+      ],
+      "translation": [
+        "Free delivery from CHF 60"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorteil",
+      "info": "Mengentext 44.9792×12.1708 mm",
+      "runs": [
+        "Mulish 9 pt fett #1e1e1c"
+      ],
+      "source": [
+        "Bio-zertifiziert"
+      ],
+      "translation": [
+        "Certified organic"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorteil",
+      "info": "Mengentext 44.9792×12.1708 mm",
+      "runs": [
+        "Mulish 9 pt fett #1e1e1c"
+      ],
+      "source": [
+        "Von Hand abgefüllt"
+      ],
+      "translation": [
+        "Packed by hand"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 15 pt Sperrung 320 #ffffff"
+      ],
+      "source": [
+        "MORGENTAU"
+      ],
+      "translation": [
+        "MORNING DEW"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 9 pt #cfcbc3"
+      ],
+      "source": [
+        "Teehaus Morgentau  ·  Rosengasse 7  ·  8001 Zürich"
+      ],
+      "translation": [
+        "Morning Dew Tea House  ·  Rosengasse 7  ·  8001 Zurich"
+      ],
+      "style": "Fusstext"
+    },
+    {
+      "key": "text/55/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 9 pt #cfcbc3"
+      ],
+      "source": [
+        "info@teehaus-morgentau.ch  ·  044 251 38 90  ·  @teehaus.morgentau"
+      ],
+      "translation": [
+        "info@teehaus-morgentau.ch  ·  044 251 38 90  ·  @teehaus.morgentau"
+      ],
+      "style": "Fusstext"
+    },
+    {
+      "key": "text/55/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 8.25 pt #9c978e"
+      ],
+      "source": [
+        "Sie erhalten diese E-Mail, weil Sie unseren Newsletter abonniert haben."
+      ],
+      "translation": [
+        "You are receiving this e-mail because you subscribed to our newsletter."
+      ]
+    },
+    {
+      "key": "text/55/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 8.25 pt unterstrichen #ffffff"
+      ],
+      "source": [
+        "Abmelden  ·  Einstellungen ändern"
+      ],
+      "translation": [
+        "Unsubscribe  ·  Update preferences"
+      ],
+      "style": "Code Hinweis"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Newsletter",
+      "kind": "name",
+      "page": 1,
+      "source": "Newsletter",
+      "translation": "Newsletter",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Vorschauzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorschauzeile",
+      "translation": "Preheader",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Vorschautext",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorschautext",
+      "translation": "Preheader text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Browserlink",
+      "kind": "name",
+      "page": 1,
+      "source": "Browserlink",
+      "translation": "Browser link",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeichen Teeschale",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Teeschale",
+      "translation": "Tea bowl mark",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schale",
+      "kind": "name",
+      "page": 1,
+      "source": "Schale",
+      "translation": "Bowl",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt",
+      "translation": "Leaf",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Wordmark",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Wortmarke Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke Zusatz",
+      "translation": "Wordmark tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Navigation",
+      "kind": "name",
+      "page": 1,
+      "source": "Navigation",
+      "translation": "Navigation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Teekanne",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Teekanne",
+      "translation": "Teapot photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schaltfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Schaltfläche",
+      "translation": "Button",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf",
+      "translation": "Call to action",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abschnitt",
+      "kind": "name",
+      "page": 1,
+      "source": "Abschnitt",
+      "translation": "Section",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel",
+      "translation": "Tile",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Foto Teedose",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Teedose",
+      "translation": "Tea tin photo",
+      "info": "Bild (4×)"
+    },
+    {
+      "key": "name/Produkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Produkt",
+      "translation": "Product",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Beschreibung",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschreibung",
+      "translation": "Description",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Price",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Feld Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Rabatt",
+      "translation": "Discount box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Rabatt",
+      "translation": "Discount",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Code",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Code",
+      "translation": "Code box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Code",
+      "kind": "name",
+      "page": 1,
+      "source": "Code",
+      "translation": "Code",
+      "info": "Text"
+    },
+    {
+      "key": "name/Code Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Code Hinweis",
+      "translation": "Code note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Dot",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Vorteil",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil",
+      "translation": "Benefit",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fusstext",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusstext",
+      "translation": "Footer text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Vorschautext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorschautext",
+      "translation": "Preheader text"
+    },
+    {
+      "key": "style/paragraph/Produkt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Produkt",
+      "translation": "Product"
+    },
+    {
+      "key": "style/paragraph/Preis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Preis",
+      "translation": "Price"
+    },
+    {
+      "key": "style/paragraph/Code Hinweis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Code Hinweis",
+      "translation": "Code note"
+    },
+    {
+      "key": "style/paragraph/Vorteil",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorteil",
+      "translation": "Benefit"
+    },
+    {
+      "key": "style/paragraph/Fusstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusstext",
+      "translation": "Footer text"
+    }
+  ]
+}

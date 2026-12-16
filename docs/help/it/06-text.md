@@ -80,16 +80,16 @@ Durante la digitazione, entrambi i comandi valgono per il paragrafo che contiene
 - **Disponi > Separa** (`Ctrl+K`) scompone il testo artistico: un testo su più righe in righe, una riga in parole, una parola in singoli caratteri. Le parti restano testo e rimangono nella stessa posizione.
 - **Disponi > Converti in curve** (`Ctrl+Q`) trasforma il testo in curve. In seguito non è più possibile modificare il testo, ma si può rimodellare ogni lettera con lo strumento Forma.
 
-### Trovare e sostituire testo
+### Trovare e sostituire testo {#dlg-replace-text}
 
 - **Modifica > Seleziona tutto > Testo** seleziona tutti gli oggetti di testo.
-- **Modifica > Trova e sostituisci > Sostituisci testo …** sostituisce un testo nell'intero documento.
+- **Modifica > Trova e sostituisci > Sostituisci testo …** sostituisce un testo nell'intero documento. Nella finestra di dialogo si indicano **Trova:** e **Sostituisci con:**; **Maiuscole/minuscole** e **Solo parole intere** restringono la ricerca. **Sostituisci tutto** sostituisce ogni occorrenza e la barra di stato ne indica il numero. Un solo `Ctrl+Z` annulla tutto.
 
 [Video: Creare un volantino immobiliare completo – cornici per foto, SuperClip e tipografia](https://www.youtube.com/watch?v=2BEWZDCxU9A)
 
-## Spaziature, rientri e colonne {#docker-text}
+## Finestra mobile Proprietà testo: spaziature, rientri e colonne {#docker-text}
 
-La finestra mobile **Proprietà testo** (**Finestra > Finestre mobili > Proprietà testo**) imposta spaziature e colonne. Durante la modifica con lo strumento Testo agisce sui caratteri selezionati o sui paragrafi che contengono il cursore; altrimenti agisce sugli interi testi selezionati.
+La finestra mobile **Proprietà testo** (**Finestra > Finestre mobili > Proprietà testo**) imposta spaziatura dei caratteri, paragrafo, colonne e avvolgimento testo. Durante la modifica con lo strumento Testo agisce sui caratteri selezionati o sui paragrafi che contengono il cursore; altrimenti agisce sugli interi testi selezionati.
 
 | Impostazione | Effetto |
 |---|---|
@@ -98,6 +98,7 @@ La finestra mobile **Proprietà testo** (**Finestra > Finestre mobili > Propriet
 | **Spazio prima:** / **Spazio dopo:** | spazio prima o dopo il paragrafo in punti (prima del primo paragrafo di una cornice non viene aggiunto spazio) |
 | **Rientro sinistro:** / **Rientro destro:** | distanza del paragrafo dal bordo della cornice in mm |
 | **Prima riga:** | rientro aggiuntivo della prima riga; i valori negativi danno un rientro sporgente |
+| **Griglia linea di base:** | come il paragrafo segue la [griglia delle linee di base](#baseline-grid) del documento: **Tutte le righe**, **Solo la prima riga** o **Non allineare** |
 | **Evita righe vedove e orfane** / **Almeno:** | quando un paragrafo prosegue nella colonna successiva o nella cornice collegata successiva, all'inizio e alla fine restano unite almeno queste righe (da 2 a 5). Una riga **orfana** (prima riga da sola in basso) porta con sé l'intero paragrafo; contro una riga **vedova** (ultima riga da sola in alto) si spostano altre righe. Si evita anche una **singola parola da sola sull'ultima riga** di un paragrafo: TANGENTA porta allora sull'ultima riga anche la parola precedente. Nei nuovi testi paragrafo l'impostazione è attivata con 2 righe; fa parte anche degli stili di paragrafo. |
 | **Ultima tabulazione allineata a destra sul bordo** / **Carattere di riempimento:** | l'ultima tabulazione del paragrafo salta, allineata a destra, sul bordo della cornice; punti, una linea o trattini riempiono lo spazio (indice, listino prezzi: «Caffè ....... 4.50») |
 | **Cornice** – **Colonne:** / **Spaziatura colonne:** | divide una cornice di testo paragrafo in colonne di uguale larghezza; il testo scorre da colonna a colonna e poi nelle cornici collegate |
@@ -120,20 +121,7 @@ Gli stili memorizzano formattazioni con un nome. Quando si modifica uno stile, c
 - **Stili oggetto**: riempimento e contorno di una forma.
 - **Stili colore**: un colore con nome per il riempimento o il contorno.
 
-Come lavorare con gli stili:
-
-Gli **stili di paragrafo e di carattere** si creano con **Nuovo …** e si modificano con **Modifica …**. Una finestra di dialogo mostra tutte le proprietà:
-
-- **Nome**, **Basato su** (prende come punto di partenza i valori di uno stile esistente) e **Stile del paragrafo
-  successivo** (dopo Enter alla fine di un paragrafo di questo tipo, la digitazione continua in quello stile, ad es. «Corpo del testo» dopo
-  «Titolo 1»).
-- **Carattere**: tipo di carattere, dimensione, grassetto, corsivo, sottolineato, colore del testo (o **Colore dell’oggetto**), spaziatura.
-- **Paragrafo** (solo stili di paragrafo): allineamento, interlinea, spazio prima e dopo, rientri, punto elenco, capolettera,
-  **Evita righe vedove e orfane** e **Ultima tabulazione allineata a destra sul bordo** con carattere di riempimento.
-- Un'**anteprima** e una riga con tutti i valori.
-
-Se al momento della creazione dello stile un testo è selezionato o in modifica, la finestra di dialogo ne riprende il formato e assegna subito
-il nuovo stile. Se si modifica uno stile con **Modifica …**, tutti i testi con quello stile si adeguano.
+Gli **stili di paragrafo e di carattere** si creano con **Nuovo …** e si modificano con **Modifica …** nella [finestra di dialogo Stile](#dlg-style).
 
 Per gli stili oggetto e colore:
 
@@ -143,6 +131,40 @@ Per gli stili oggetto e colore:
 4. Per modificare uno stile, riformattare un oggetto che lo usa, selezionarlo e fare clic su **Ridefinisci**. Tutti gli oggetti con questo stile si adeguano.
 
 Per gli stili colore, **Nuovo …** imposta il colore nella finestra di dialogo del colore; **Come riempimento** e **Come contorno** lo applicano e **Modifica colore …** lo cambia per tutti gli oggetti. **Rinomina …** ed **Elimina** esistono per tutti i tipi; dopo l'eliminazione, gli oggetti mantengono il loro aspetto ma non sono più collegati allo stile. Gli stili vengono salvati nel documento e ogni modifica si può annullare.
+
+### Finestra di dialogo Stile {#dlg-style}
+
+**Nuovo …** o **Modifica …** nella finestra mobile **Stili** apre la finestra di dialogo **Nuovo stile di paragrafo** / **Modifica stile di paragrafo** oppure **Nuovo stile di carattere** / **Modifica stile di carattere**. Se al momento della creazione un testo è selezionato o in modifica, la finestra di dialogo ne riprende il formato e assegna subito il nuovo stile. Se si modifica uno stile, tutti i testi con quello stile si adeguano.
+
+**Proprietà**
+
+| Campo | Effetto |
+|---|---|
+| **Nome:** | nome dello stile, ad es. «Titolo 1» o «Enfasi» |
+| **Basato su:** | prende come punto di partenza i valori di uno stile esistente; **(nessuno – valori sotto)** |
+| **Stile del paragrafo successivo:** | solo stili di paragrafo: dopo Invio alla fine di un paragrafo con questo stile si continua in questo stile, ad es. «Corpo del testo» dopo «Titolo 1»; **(stesso stile)** |
+
+**Formattazione**
+
+| Campo | Effetto |
+|---|---|
+| Carattere e **Dimensione carattere** | tipo di carattere (elenco con ricerca) e dimensione in punti |
+| **Grassetto**, **Corsivo**, **Sottolineato** | stile e sottolineatura |
+| **Colore del testo** | **Scegli colore …** o **Colore dell’oggetto**: senza colore proprio il testo usa il riempimento dell'oggetto di testo |
+| Allineamento | solo stili di paragrafo: **Sinistra**, **Centrato**, **Destra**, **Giustificato** |
+| Interlinea | solo stili di paragrafo: **Interlinea singola**, **Interlinea 1,5**, **Interlinea doppia** |
+| Spaziature e rientri | solo stili di paragrafo: pulsanti **Aumenta spazio sopra (+6 pt)** / **Riduci spazio sopra (−6 pt)** e **Aumenta rientro (+5 mm)** / **Riduci rientro (−5 mm)** |
+
+Sotto si trovano le schede (gli stili di paragrafo le hanno tutte, gli stili di carattere solo **Caratteri**):
+
+| Scheda | Campi |
+|---|---|
+| **Spaziature e rientri** | **Spazio sopra:** e **Spazio sotto:** (spazio dal testo o oggetto precedente o fino a quello successivo, in punti), **Interlinea:** (in % dell'altezza normale della riga), **Sinistra:**, **Destra:** e **Prima riga:** (rientri in mm; un valore negativo per la prima riga dà un rientro sporgente), **Griglia linea di base:** (**Tutte le righe** per il testo corrente, **Solo la prima riga** per i titoli, **Non allineare** per didascalie, note, citazioni) e **Interlinea = griglia** (ogni riga alta esattamente un passo di griglia) |
+| **Flusso del testo** | **Evita righe vedove e orfane** con **Almeno:** … righe; **Ultima tabulazione allineata a destra sul bordo** con **Carattere di riempimento:** **Nessuno**, **Punti ……**, **Linea ____** o **Trattini – – –** |
+| **Elenco e capolettera** | **Punto elenco**; **Capolettera su:** … righe (**nessuna**) |
+| **Caratteri** | **Spaziatura:** in millesimi della dimensione del carattere |
+
+Un'anteprima mostra lo stile tra un paragrafo precedente e uno successivo, una riga sotto di essa tutti i valori a parole. Se lo stile è bloccato da un [CI](17-ci-projekte.md#ci-rules), la finestra di dialogo mostra un avviso in alto e permette solo la visualizzazione (**Chiudi**).
 
 ## Collegare cornici di testo paragrafo
 

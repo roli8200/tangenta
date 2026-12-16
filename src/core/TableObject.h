@@ -95,6 +95,8 @@ public:
     int pasteValues(const QList<QStringList>& rows, int row, int column);
     // Angezeigter Text: Formeln («=SUMME(A1:A3)») ausgewertet, sonst der Zelltext (TableFormula.h)
     QString displayText(int row, int column) const;
+    // Wert einer Zelle mit ausgerechneter Formel (Zahl, Text, leer oder Fehler), z. B. für die QR-Rechnung
+    tablecalc::Value value(int row, int column) const;
     // Während der Bearbeitung zeigt diese Zelle ihre Formel statt des Ergebnisses (-1 = keine); nicht gespeichert
     void setRawCell(int row, int column);
     void setCellFill(int row, int column, std::optional<Color> fill);
@@ -202,6 +204,9 @@ public:
     // Gitterlinien (lokal) und Text je Zelle (lokal, gefärbt)
     QPainterPath gridPath() const;
     QList<TextObject::Piece> textPieces() const;
+    // Sichtbare Zellen, deren Text nicht ganz in die Zelle passt (der Rest bleibt verborgen): Zeile, Spalte.
+    // Prüfung der Vorlagen-Übersetzungen (ROKA 07.12.2026)
+    QList<std::pair<int, int>> overflowingCells() const;
     CharFormat textFormat() const { return m_format; }
     void setTextFormat(const CharFormat& f);
 
@@ -271,6 +276,7 @@ private:
         bool vertical = false;
         double margin = 0;
         QList<TextObject::Piece> pieces;
+        bool overflow = false; // Text passt nicht in den Rahmen
     };
     mutable QHash<int, CellLayout> m_layouts; // nur gesetzte (sichtbare) Zellen; Stücke relativ zum Textrahmen
 };

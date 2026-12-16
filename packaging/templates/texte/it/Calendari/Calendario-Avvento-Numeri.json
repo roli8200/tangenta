@@ -1,0 +1,677 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Kalender/Adventskalender-Zahlen.vte",
+  "sourceHash": "2a46a361069f9bbd",
+  "language": "it",
+  "title": {
+    "source": "Adventskalender-Zahlen zum Ausdrucken",
+    "translation": "Calendario dell’Avvento – Numeri da stampare"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Mountains of Christmas 34 pt fett #B3262E"
+      ],
+      "source": [
+        "Adventskalender"
+      ],
+      "translation": [
+        "Calendario dell’Avvento"
+      ],
+      "scale": 0.9
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 7.5 pt fett Sperrung 200 #2E5A43"
+      ],
+      "source": [
+        "ZAHLEN ZUM AUSSCHNEIDEN · TEIL 1 (1–12)"
+      ],
+      "translation": [
+        "NUMERI DA RITAGLIARE · PARTE 1 (1–12)"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Anleitung",
+      "info": "Mengentext 100×12 mm",
+      "runs": [
+        "Mulish 7.5 pt #9A9088"
+      ],
+      "source": [
+        "Auf festes Papier drucken, entlang der gestrichelten Linie ausschneiden, lochen und an Säckli oder Päckli binden."
+      ],
+      "translation": [
+        "Stampare su carta spessa, ritagliare lungo la linea tratteggiata, forare e legare a sacchetti o pacchettini."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #F3D7C9"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #B3262E"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #CFE0D3"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #2E5A43"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #F3D7C9"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #B3262E"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #CFE0D3"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #2E5A43"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #F3D7C9"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #B3262E"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #CFE0D3"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlen 1–12",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #2E5A43"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Mountains of Christmas 34 pt fett #B3262E"
+      ],
+      "source": [
+        "Adventskalender"
+      ],
+      "translation": [
+        "Calendario dell’Avvento"
+      ],
+      "scale": 0.9
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 7.5 pt fett Sperrung 200 #2E5A43"
+      ],
+      "source": [
+        "ZAHLEN ZUM AUSSCHNEIDEN · TEIL 2 (13–24)"
+      ],
+      "translation": [
+        "NUMERI DA RITAGLIARE · PARTE 2 (13–24)"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Anleitung",
+      "info": "Mengentext 100×12 mm",
+      "runs": [
+        "Mulish 7.5 pt #9A9088"
+      ],
+      "source": [
+        "Auf festes Papier drucken, entlang der gestrichelten Linie ausschneiden, lochen und an Säckli oder Päckli binden."
+      ],
+      "translation": [
+        "Stampare su carta spessa, ritagliare lungo la linea tratteggiata, forare e legare a sacchetti o pacchettini."
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #F3D7C9"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #B3262E"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #CFE0D3"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/141/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #2E5A43"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #F3D7C9"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #B3262E"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #CFE0D3"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #2E5A43"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #F3D7C9"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/189/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #B3262E"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/197/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #CFE0D3"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "text/205/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zahlen 13–24",
+      "object": "Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt fett Sperrung 300 #2E5A43"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DICEMBRE"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zahlen 1–12",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahlen 1–12",
+      "translation": "Numeri 1–12",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Aquarell Zweige",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Zweige",
+      "translation": "Rami ad acquerello",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Ausblenden",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausblenden",
+      "translation": "Dissolvenza",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Anleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Anleitung",
+      "translation": "Istruzioni",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "names/Anhänger {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Anhänger {}",
+      "translation": "Cartellino {}",
+      "info": "Namensmuster für 24 Objekte (Anhänger 1 … Anhänger 24); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Ellipse (24×)"
+    },
+    {
+      "key": "name/Anhänger",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger",
+      "translation": "Cartellino",
+      "info": "Ellipse (24×)"
+    },
+    {
+      "key": "name/Zierring",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierring",
+      "translation": "Anello decorativo",
+      "info": "Ellipse (24×)"
+    },
+    {
+      "key": "name/Lochmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Lochmarke",
+      "translation": "Segno del foro",
+      "info": "Ellipse (24×)"
+    },
+    {
+      "key": "names/Zahl {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zahl {}",
+      "translation": "Numero {}",
+      "info": "Namensmuster für 24 Objekte (Zahl 1 … Zahl 24); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Dezember",
+      "kind": "name",
+      "page": 1,
+      "source": "Dezember",
+      "translation": "Dicembre",
+      "info": "Text (24×)"
+    },
+    {
+      "key": "name/Sternchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Sternchen",
+      "translation": "Stellina",
+      "info": "Kurve (24×)"
+    },
+    {
+      "key": "name/Zahlen 13–24",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahlen 13–24",
+      "translation": "Numeri 13–24",
+      "info": "Seite"
+    }
+  ]
+}

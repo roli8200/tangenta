@@ -232,6 +232,6 @@ Die **Attributpipette** überträgt ganze Eigenschaften von einem Objekt auf and
 
 `Strg`+Klick nimmt ein neues Vorlageobjekt auf, `Esc` beendet.
 
-### Eigenschaften kopieren
+### Eigenschaften kopieren {#dlg-copy-properties}
 
 **Bearbeiten > Eigenschaften kopieren von …** überträgt gezielt auf die ausgewählten Objekte: Kreuzen Sie **Umrissstift (Breite, Linienstil, Pfeile)**, **Umrissfarbe**, **Füllung** und/oder **Texteigenschaften** an und klicken Sie danach das Objekt an, von dem die Eigenschaften stammen.

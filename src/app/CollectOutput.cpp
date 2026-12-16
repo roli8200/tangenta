@@ -5,7 +5,10 @@
 #include "Editor.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
+#include "Upscale.h"
 #include "Output.h"
+#include "PlacedPageObject.h"
+#include "Transaction.h"
 #include "TextObject.h"
 
 #include <QDateTime>
@@ -13,11 +16,14 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QBuffer>
 #include <QHash>
 #include <QSet>
 #include <QStringDecoder>
 #include <QTextStream>
 #include <QtEndian>
+
+#include <functional>
 
 namespace vek::collect {
 
@@ -196,8 +202,84 @@ Report run(const Canvas& canvas, const QString& folder, const QString& baseNameI
     const Document& doc = canvas.editor().document();
     QString error;
     const QString docName = baseName + QLatin1Char('.') + QLatin1String(io::FileSuffix);
-    if (!io::save(doc, dir.filePath(docName), &error)) {
-        report.error = error;
+    // Platzierte Seiten aus anderen Dateien: die Dateien in «Verknüpfte Dokumente», die Pfade der Kopien zeigen darauf
+    // (auch verschachtelt: eine kopierte Quelle mit eigenen platzierten Seiten wird angepasst gespeichert)
+    const QString linkFolder = QObject::tr("Verknüpfte Dokumente");
+    const QString hostFile = canvas.editor().placedContext().file;
+    QHash<QString, QString> copies; // Quelle (normalisiert) -> Kopie
+    auto keyOf = [](const QString& path) { return QDir::cleanPath(QFileInfo(path).absoluteFilePath()).toLower(); };
+    if (!hostFile.isEmpty())
+        copies.insert(keyOf(hostFile), dir.filePath(docName));
+    auto hasLinks = [](const Document& d) {
+        for (const DrawObject* o : d.allObjects())
+            if (const auto* p = node_cast<PlacedPageObject>(o); p && p->isExternal())
+                return true;
+        return false;
+    };
+    std::function<QString(const QString&)> copyLinked;
+    // Pfade platzierter Seiten in d (gespeichert unter target, Quellen relativ zu source) auf die Kopien setzen
+    auto relink = [&](Document& d, const QString& source, const QString& target) {
+        QList<std::pair<NodeId, QString>> changes;
+        for (const DrawObject* o : d.allObjects()) {
+            const auto* p = node_cast<PlacedPageObject>(o);
+            if (!p || !p->isExternal())
+                continue;
+            QString found;
+            for (const QString& candidate : placed::candidatePaths(*p, source))
+                if (QFileInfo(candidate).isFile() || copies.contains(keyOf(candidate))) {
+                    found = candidate;
+                    break;
+                }
+            if (found.isEmpty()) {
+                const QString name = QFileInfo(p->absoluteFile().isEmpty() ? p->file() : p->absoluteFile()).fileName();
+                if (!report.linksMissing.contains(name))
+                    report.linksMissing << name;
+                continue;
+            }
+            changes << std::pair{p->id(), copyLinked(found)};
+        }
+        if (changes.isEmpty())
+            return;
+        Transaction tx(d, QString());
+        for (const auto& [id, copy] : std::as_const(changes))
+            tx.modify<PlacedPageObject>(id, [&](PlacedPageObject& p) { p.setFile(placed::relativePath(copy, target), copy); });
+        tx.commitWithoutUndo();
+    };
+    copyLinked = [&](const QString& source) -> QString {
+        if (const auto it = copies.constFind(keyOf(source)); it != copies.constEnd())
+            return *it;
+        QDir linkDir(dir.filePath(linkFolder));
+        linkDir.mkpath(QStringLiteral("."));
+        const QString target = linkDir.filePath(unique(linkDir, QFileInfo(source).fileName()));
+        copies.insert(keyOf(source), target);
+        report.linkedDocuments << QFileInfo(target).fileName();
+        std::unique_ptr<Document> d = io::load(source);
+        if (d && hasLinks(*d)) {
+            relink(*d, QFileInfo(source).absoluteFilePath(), target);
+            QByteArray png;
+            if (const QImage thumb = io::thumbnail(source); !thumb.isNull()) {
+                QBuffer buffer(&png);
+                buffer.open(QIODevice::WriteOnly);
+                thumb.save(&buffer, "PNG");
+            }
+            io::save(*d, target, nullptr, png);
+        } else {
+            QFile::copy(source, target);
+        }
+        return target;
+    };
+    bool saved = false;
+    if (hasLinks(doc)) {
+        // Kopie des Dokuments mit den angepassten Pfaden; das offene Dokument bleibt unverändert
+        if (std::unique_ptr<Document> copy = io::loadFromBytes(io::saveToBytes(doc))) {
+            relink(*copy, hostFile, dir.filePath(docName));
+            saved = io::save(*copy, dir.filePath(docName), &error);
+        }
+    } else {
+        saved = io::save(doc, dir.filePath(docName), &error);
+    }
+    if (!saved) {
+        report.error = error.isEmpty() ? QObject::tr("%1 lässt sich nicht schreiben.").arg(docName) : error;
         return report;
     }
     QList<int> pages;
@@ -269,8 +351,9 @@ Report run(const Canvas& canvas, const QString& folder, const QString& baseNameI
         if (!image)
             continue;
         const QImage pixels = image->image();
-        const double widthMm = image->boundingRect().width();
-        const double dpi = widthMm > 0 ? pixels.width() / (widthMm / 25.4) : 0.0;
+        // wirksame Auflösung wie im Dialog «Auflösung mit KI erhöhen»: Grösse des ganzen Bildes auf der Seite (Drehen und
+        // Beschneiden ändern sie nicht)
+        const double dpi = upscale::effectiveDpi(pixels.size(), image->size(), image->transform());
         if (dpi > 0 && dpi < 200)
             report.lowResolution << QStringLiteral("%1 (%2 dpi)").arg(image->name().isEmpty() ? image->key().left(8) : image->name()).arg(qRound(dpi));
         if (keys.contains(image->key()))
@@ -306,6 +389,14 @@ Report run(const Canvas& canvas, const QString& folder, const QString& baseNameI
             out << "\n" << QObject::tr("Achtung, geringe Auflösung für den Druck:") << "\n";
             for (const QString& l : std::as_const(report.lowResolution))
                 out << "  " << l << "\n";
+            out << QObject::tr("Abhilfe in TANGENTA: «Bitmaps › Auflösung mit KI erhöhen …» rechnet die Bilder hoch.") << "\n";
+        }
+        if (!report.linkedDocuments.isEmpty() || !report.linksMissing.isEmpty()) {
+            out << "\n" << QObject::tr("Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):").arg(linkFolder) << "\n";
+            for (const QString& f : std::as_const(report.linkedDocuments))
+                out << "  " << f << "\n";
+            for (const QString& f : std::as_const(report.linksMissing))
+                out << "  " << QObject::tr("%1 – Datei fehlt (im Dokument steht der zuletzt gesehene Stand)").arg(f) << "\n";
         }
         if (pdf)
             out << "\n" << QObject::tr("PDF: %1").arg(baseName + QStringLiteral(".pdf")) << "\n";

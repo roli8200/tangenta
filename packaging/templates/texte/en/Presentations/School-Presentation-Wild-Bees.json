@@ -1,0 +1,1957 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Schulvortrag-Wildbienen.vte",
+  "sourceHash": "27999347129ea5d4",
+  "language": "en",
+  "title": {
+    "source": "Schulvortrag – Wildbienen (6 Folien)",
+    "translation": "School presentation – wild bees (6 slides)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 78 pt #3b2f1e"
+      ],
+      "source": [
+        "Wildbienen"
+      ],
+      "translation": [
+        "Wild bees"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 140×22 mm",
+      "runs": [
+        "Atkinson Hyperlegible 19 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Kleine Bestäuber mit grosser Wirkung"
+      ],
+      "translation": [
+        "Small pollinators with a big impact"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 13 pt #3b2f1e"
+      ],
+      "source": [
+        "Vortrag von Mia Steiner, Klasse 6b"
+      ],
+      "translation": [
+        "Presentation by Mia Steiner, class 6b"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Ort und Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #6b5b45"
+      ],
+      "source": [
+        "Schulhaus Rietacker, [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Rietacker School, [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Folientitel",
+      "info": "Mengentext 230×22 mm",
+      "runs": [
+        "Patrick Hand 40 pt #3b2f1e"
+      ],
+      "source": [
+        "Was ist eine Wildbiene?"
+      ],
+      "translation": [
+        "What is a wild bee?"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #6b5b45"
+      ],
+      "source": [
+        "Wildbienen · Vortrag von Mia Steiner, Klasse 6b"
+      ],
+      "translation": [
+        "Wild bees · Presentation by Mia Steiner, class 6b"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt 1",
+      "info": "Mengentext 150×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Rund 600 Arten"
+      ],
+      "translation": [
+        "Around 600 species"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt Text 1",
+      "info": "Mengentext 150×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "So viele verschiedene Wildbienen leben in der Schweiz."
+      ],
+      "translation": [
+        "That is how many kinds of wild bees live in Switzerland."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt 2",
+      "info": "Mengentext 150×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Meistens allein"
+      ],
+      "translation": [
+        "Mostly solitary"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt Text 2",
+      "info": "Mengentext 150×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Die meisten Arten bilden kein Volk und machen keinen Honig."
+      ],
+      "translation": [
+        "Most species do not form colonies and make no honey."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt 3",
+      "info": "Mengentext 150×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Sehr friedlich"
+      ],
+      "translation": [
+        "Very peaceful"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt Text 3",
+      "info": "Mengentext 150×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Wildbienen stechen fast nie – viele können es gar nicht."
+      ],
+      "translation": [
+        "Wild bees hardly ever sting – many cannot sting at all."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt 4",
+      "info": "Mengentext 150×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Wichtig für uns"
+      ],
+      "translation": [
+        "Important for us"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Fakt Text 4",
+      "info": "Mengentext 150×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Sie bestäuben Obstbäume, Beeren und viele Wildblumen."
+      ],
+      "translation": [
+        "They pollinate fruit trees, berries and many wild flowers."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Steckbrief Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 22 pt #2f6b1a"
+      ],
+      "source": [
+        "Steckbrief"
+      ],
+      "translation": [
+        "Fact file"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Steckbrief Art",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #3b2f1e"
+      ],
+      "source": [
+        "Rote Mauerbiene"
+      ],
+      "translation": [
+        "Red mason bee"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Merkmal Grösse",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt fett #6b5b45"
+      ],
+      "source": [
+        "Grösse"
+      ],
+      "translation": [
+        "Size"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Angabe Grösse",
+      "info": "Mengentext 66.67×12 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #3b2f1e"
+      ],
+      "source": [
+        "8 bis 14 mm"
+      ],
+      "translation": [
+        "8 to 14 mm"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Merkmal Flugzeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt fett #6b5b45"
+      ],
+      "source": [
+        "Flugzeit"
+      ],
+      "translation": [
+        "Season"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Angabe Flugzeit",
+      "info": "Mengentext 66.67×12 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #3b2f1e"
+      ],
+      "source": [
+        "März bis Juni"
+      ],
+      "translation": [
+        "March to June"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Merkmal Nest",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt fett #6b5b45"
+      ],
+      "source": [
+        "Nest"
+      ],
+      "translation": [
+        "Nest"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Angabe Nest",
+      "info": "Mengentext 66.67×12 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #3b2f1e"
+      ],
+      "source": [
+        "hohle Stängel, Mauerritzen"
+      ],
+      "translation": [
+        "hollow stems, cracks in walls"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Merkmal Futter",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt fett #6b5b45"
+      ],
+      "source": [
+        "Futter"
+      ],
+      "translation": [
+        "Food"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Was ist eine Wildbiene",
+      "object": "Angabe Futter",
+      "info": "Mengentext 66.67×12 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #3b2f1e"
+      ],
+      "source": [
+        "Obstbäume, Weiden, Hahnenfuss"
+      ],
+      "translation": [
+        "fruit trees, willows, buttercups"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Folientitel",
+      "info": "Mengentext 230×22 mm",
+      "runs": [
+        "Patrick Hand 40 pt #3b2f1e"
+      ],
+      "source": [
+        "Wo leben Wildbienen?"
+      ],
+      "translation": [
+        "Where do wild bees live?"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #6b5b45"
+      ],
+      "source": [
+        "Wildbienen · Vortrag von Mia Steiner, Klasse 6b"
+      ],
+      "translation": [
+        "Wild bees · Presentation by Mia Steiner, class 6b"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Einleitung",
+      "info": "Mengentext 136×20 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt #3b2f1e"
+      ],
+      "source": [
+        "Wildbienen brauchen zwei Dinge nahe beieinander: Blüten als Futter und einen Platz für ihr Nest."
+      ],
+      "translation": [
+        "Wild bees need two things close together: flowers for food and a place for their nest."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Lebensraum 1",
+      "info": "Mengentext 110×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Im Boden"
+      ],
+      "translation": [
+        "In the ground"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Lebensraum Text 1",
+      "info": "Mengentext 110×13 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Viele Arten graben Gänge in offene, sonnige Erde."
+      ],
+      "translation": [
+        "Many species dig tunnels in bare, sunny soil."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Lebensraum 2",
+      "info": "Mengentext 110×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "In Stängeln und Totholz"
+      ],
+      "translation": [
+        "In stems and deadwood"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Lebensraum Text 2",
+      "info": "Mengentext 110×13 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Andere nisten in hohlen Pflanzenstängeln oder Käferlöchern."
+      ],
+      "translation": [
+        "Others nest in hollow plant stems or beetle holes."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Lebensraum 3",
+      "info": "Mengentext 110×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "In Mauern und Steinen"
+      ],
+      "translation": [
+        "In walls and stones"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Lebensraum Text 3",
+      "info": "Mengentext 110×13 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Ritzen in Trockenmauern bieten warme, trockene Brutplätze."
+      ],
+      "translation": [
+        "Gaps in dry-stone walls offer warm, dry nesting spots."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lebensraum",
+      "object": "Bildlegende",
+      "info": "Mengentext 148.67×9 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt kursiv #6b5b45"
+      ],
+      "source": [
+        "Viele Wildbienen fliegen nur wenige hundert Meter weit."
+      ],
+      "translation": [
+        "Many wild bees fly only a few hundred metres."
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Folientitel",
+      "info": "Mengentext 290×22 mm",
+      "runs": [
+        "Patrick Hand 40 pt #3b2f1e"
+      ],
+      "source": [
+        "Eine Nisthilfe bauen – in drei Schritten"
+      ],
+      "translation": [
+        "Building a bee hotel – in three steps"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #6b5b45"
+      ],
+      "source": [
+        "Wildbienen · Vortrag von Mia Steiner, Klasse 6b"
+      ],
+      "translation": [
+        "Wild bees · Presentation by Mia Steiner, class 6b"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Schritt Titel 1",
+      "info": "Mengentext 172.67×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Hartholz anbohren"
+      ],
+      "translation": [
+        "Drill into hardwood"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Schritt Text 1",
+      "info": "Mengentext 172.67×16 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Löcher von 3 bis 8 mm in einen Klotz aus Buche oder Esche bohren, 5 bis 10 cm tief und nicht ganz durch."
+      ],
+      "translation": [
+        "Drill holes of 3 to 8 mm into a block of beech or ash, 5 to 10 cm deep and not all the way through."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Schritt Titel 2",
+      "info": "Mengentext 172.67×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Stängel bündeln"
+      ],
+      "translation": [
+        "Bundle stems"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Schritt Text 2",
+      "info": "Mengentext 172.67×16 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Schilf oder Bambus auf 15 cm kürzen, hinten verschliessen und dicht in eine Dose packen."
+      ],
+      "translation": [
+        "Cut reed or bamboo to 15 cm, close the back end and pack the stems tightly into a tin."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Schritt Titel 3",
+      "info": "Mengentext 172.67×8 mm",
+      "runs": [
+        "Atkinson Hyperlegible 15 pt fett #2f6b1a"
+      ],
+      "source": [
+        "Sonnig aufhängen"
+      ],
+      "translation": [
+        "Hang it in the sun"
+      ],
+      "style": "Punkt-Titel"
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Schritt Text 3",
+      "info": "Mengentext 172.67×16 mm",
+      "runs": [
+        "Atkinson Hyperlegible 12.5 pt #6b5b45"
+      ],
+      "source": [
+        "Nach Süden oder Südosten, vor Regen geschützt und mindestens einen Meter über dem Boden."
+      ],
+      "translation": [
+        "Facing south or south-east, sheltered from rain and at least one metre above the ground."
+      ],
+      "style": "Punkt-Text"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Nisthilfe",
+      "object": "Tipp",
+      "info": "Mengentext 182.67×10 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt fett #2f6b1a",
+        "Atkinson Hyperlegible 11.5 pt #3b2f1e"
+      ],
+      "source": [
+        "Tipp: ",
+        "Pflanze Blumen in die Nähe – ohne Futter zieht niemand ein."
+      ],
+      "translation": [
+        "Tip: ",
+        "Plant flowers nearby – without food, nobody moves in."
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Folientitel",
+      "info": "Mengentext 230×22 mm",
+      "runs": [
+        "Patrick Hand 40 pt #3b2f1e"
+      ],
+      "source": [
+        "Quizfrage"
+      ],
+      "translation": [
+        "Quiz question"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #6b5b45"
+      ],
+      "source": [
+        "Wildbienen · Vortrag von Mia Steiner, Klasse 6b"
+      ],
+      "translation": [
+        "Wild bees · Presentation by Mia Steiner, class 6b"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Frage",
+      "info": "Mengentext 250×24 mm",
+      "runs": [
+        "Atkinson Hyperlegible 22 pt fett #3b2f1e"
+      ],
+      "source": [
+        "Wie viele Wildbienenarten leben in der Schweiz?"
+      ],
+      "translation": [
+        "How many wild bee species live in Switzerland?"
+      ]
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Buchstabe A",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 24 pt #3b2f1e"
+      ],
+      "source": [
+        "A"
+      ],
+      "translation": [
+        "A"
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Antwort Text A",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 18 pt #3b2f1e"
+      ],
+      "source": [
+        "etwa 20"
+      ],
+      "translation": [
+        "about 20"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Buchstabe B",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 24 pt #3b2f1e"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Antwort Text B",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 18 pt #3b2f1e"
+      ],
+      "source": [
+        "etwa 150"
+      ],
+      "translation": [
+        "about 150"
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Buchstabe C",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 24 pt #3b2f1e"
+      ],
+      "source": [
+        "C"
+      ],
+      "translation": [
+        "C"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Antwort Text C",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 18 pt #3b2f1e"
+      ],
+      "source": [
+        "rund 600"
+      ],
+      "translation": [
+        "around 600"
+      ]
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Buchstabe D",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 24 pt #3b2f1e"
+      ],
+      "source": [
+        "D"
+      ],
+      "translation": [
+        "D"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Antwort Text D",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 18 pt #3b2f1e"
+      ],
+      "source": [
+        "über 5000"
+      ],
+      "translation": [
+        "over 5000"
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Quiz",
+      "object": "Hinweis Lösung",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 14 pt #6b5b45"
+      ],
+      "source": [
+        "Die Lösung kommt auf der letzten Folie."
+      ],
+      "translation": [
+        "The answer is on the last slide."
+      ]
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Danke",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 54 pt #3b2f1e"
+      ],
+      "source": [
+        "Danke fürs Zuhören!"
+      ],
+      "translation": [
+        "Thanks for listening!"
+      ]
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Lösung",
+      "info": "Mengentext 138×20 mm",
+      "runs": [
+        "Atkinson Hyperlegible 13 pt fett #2f6b1a",
+        "Atkinson Hyperlegible 13 pt #3b2f1e"
+      ],
+      "source": [
+        "Lösung der Quizfrage: ",
+        "C – In der Schweiz leben rund 600 Wildbienenarten."
+      ],
+      "translation": [
+        "Quiz answer: ",
+        "C – around 600 wild bee species live in Switzerland."
+      ]
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Quellen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 22 pt #2f6b1a"
+      ],
+      "source": [
+        "Quellen"
+      ],
+      "translation": [
+        "Sources"
+      ]
+    },
+    {
+      "key": "text/177/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Quellen",
+      "info": "Mengentext 124.67×40 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #3b2f1e"
+      ],
+      "source": [
+        "Sachbücher aus der Schulbibliothek"
+      ],
+      "translation": [
+        "Non-fiction books from the school library"
+      ]
+    },
+    {
+      "key": "text/177/1",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Quellen",
+      "info": "Mengentext 124.67×40 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #3b2f1e"
+      ],
+      "source": [
+        "Merkblatt «Wildbienen im Garten» der Gemeinde"
+      ],
+      "translation": [
+        "“Wild bees in the garden” leaflet from the municipality"
+      ]
+    },
+    {
+      "key": "text/177/2",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Quellen",
+      "info": "Mengentext 124.67×40 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #3b2f1e"
+      ],
+      "source": [
+        "Eigene Beobachtungen im Schulgarten"
+      ],
+      "translation": [
+        "My own observations in the school garden"
+      ]
+    },
+    {
+      "key": "text/177/3",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Quellen",
+      "info": "Mengentext 124.67×40 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #3b2f1e"
+      ],
+      "source": [
+        "Bilder: KI-Illustrationen"
+      ],
+      "translation": [
+        "Images: AI illustrations"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Titelbild Wildbiene",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Wildbiene",
+      "translation": "Title image wild bee",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Waben oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Waben oben",
+      "translation": "Honeycomb top",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Wabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Wabe",
+      "translation": "Honeycomb cell",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort und Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort und Datum",
+      "translation": "Place and date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Flugbahn",
+      "kind": "name",
+      "page": 1,
+      "source": "Flugbahn",
+      "translation": "Flight path",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Was ist eine Wildbiene",
+      "kind": "name",
+      "page": 2,
+      "source": "Was ist eine Wildbiene",
+      "translation": "What is a wild bee",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Slide title",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Unterstrich",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterstrich",
+      "translation": "Underline",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Wabe Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Wabe Seitenzahl",
+      "translation": "Honeycomb page number",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Slide number",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "names/Wabe {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Wabe {}",
+      "translation": "Honeycomb cell {}",
+      "info": "Namensmuster für 4 Objekte (Wabe 1 … Wabe 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Number {}",
+      "info": "Namensmuster für 4 Objekte (Nummer 1 … Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Fakt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Fakt {}",
+      "translation": "Fact {}",
+      "info": "Namensmuster für 4 Objekte (Fakt 1 … Fakt 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Fakt Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Fakt Text {}",
+      "translation": "Fact text {}",
+      "info": "Namensmuster für 4 Objekte (Fakt Text 1 … Fakt Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Karte Schatten",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte Schatten",
+      "translation": "Card shadow",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Steckbrief Karte",
+      "kind": "name",
+      "page": 2,
+      "source": "Steckbrief Karte",
+      "translation": "Fact file card",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Klebeband",
+      "kind": "name",
+      "page": 2,
+      "source": "Klebeband",
+      "translation": "Tape",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Mauerbiene",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Mauerbiene",
+      "translation": "Photo mason bee",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Mauerbiene Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Mauerbiene Rahmen",
+      "translation": "Photo mason bee Frame",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Steckbrief Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Steckbrief Titel",
+      "translation": "Fact file title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Steckbrief Art",
+      "kind": "name",
+      "page": 2,
+      "source": "Steckbrief Art",
+      "translation": "Fact file species",
+      "info": "Text"
+    },
+    {
+      "key": "name/Merkmal Grösse",
+      "kind": "name",
+      "page": 2,
+      "source": "Merkmal Grösse",
+      "translation": "Feature Size",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Grösse",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe Grösse",
+      "translation": "Detail Size",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Grösse",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Grösse",
+      "translation": "Line Size",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Merkmal Flugzeit",
+      "kind": "name",
+      "page": 2,
+      "source": "Merkmal Flugzeit",
+      "translation": "Feature Season",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Flugzeit",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe Flugzeit",
+      "translation": "Detail Season",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Flugzeit",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Flugzeit",
+      "translation": "Line Season",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Merkmal Nest",
+      "kind": "name",
+      "page": 2,
+      "source": "Merkmal Nest",
+      "translation": "Feature Nest",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Nest",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe Nest",
+      "translation": "Detail Nest",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Nest",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Nest",
+      "translation": "Line Nest",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Merkmal Futter",
+      "kind": "name",
+      "page": 2,
+      "source": "Merkmal Futter",
+      "translation": "Feature Food",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Futter",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe Futter",
+      "translation": "Detail Food",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Futter",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Futter",
+      "translation": "Line Food",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lebensraum",
+      "kind": "name",
+      "page": 3,
+      "source": "Lebensraum",
+      "translation": "Habitat",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Schatten",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Schatten",
+      "translation": "Image shadow",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bild Blumenwiese",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Blumenwiese",
+      "translation": "Image flower meadow",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bild Rahmen",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Rahmen",
+      "translation": "Image frame",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Blumenwiese",
+      "kind": "name",
+      "page": 3,
+      "source": "Blumenwiese",
+      "translation": "Flower meadow",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 3,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "names/Symbolkreis {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Symbolkreis {}",
+      "translation": "Icon circle {}",
+      "info": "Namensmuster für 3 Objekte (Symbolkreis 1 … Symbolkreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Symbol Boden",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Boden",
+      "translation": "Icon ground",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Erde",
+      "kind": "name",
+      "page": 3,
+      "source": "Erde",
+      "translation": "Soil",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gras",
+      "kind": "name",
+      "page": 3,
+      "source": "Gras",
+      "translation": "Grass",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gang",
+      "kind": "name",
+      "page": 3,
+      "source": "Gang",
+      "translation": "Tunnel",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Brutzelle",
+      "kind": "name",
+      "page": 3,
+      "source": "Brutzelle",
+      "translation": "Brood cell",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Lebensraum {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Lebensraum {}",
+      "translation": "Habitat {}",
+      "info": "Namensmuster für 3 Objekte (Lebensraum 1 … Lebensraum 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Lebensraum Text {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Lebensraum Text {}",
+      "translation": "Habitat text {}",
+      "info": "Namensmuster für 3 Objekte (Lebensraum Text 1 … Lebensraum Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Symbol Stängel",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Stängel",
+      "translation": "Icon stems",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Stängel",
+      "kind": "name",
+      "page": 3,
+      "source": "Stängel",
+      "translation": "Stem",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Öffnung",
+      "kind": "name",
+      "page": 3,
+      "source": "Öffnung",
+      "translation": "Opening",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Symbol Mauer",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Mauer",
+      "translation": "Icon wall",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Stein",
+      "kind": "name",
+      "page": 3,
+      "source": "Stein",
+      "translation": "Stone",
+      "info": "Rechteck (8×)"
+    },
+    {
+      "key": "name/Ritze",
+      "kind": "name",
+      "page": 3,
+      "source": "Ritze",
+      "translation": "Gap",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Bildlegende",
+      "kind": "name",
+      "page": 3,
+      "source": "Bildlegende",
+      "translation": "Caption",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nisthilfe",
+      "kind": "name",
+      "page": 4,
+      "source": "Nisthilfe",
+      "translation": "Bee hotel",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Insektenhotel",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Insektenhotel",
+      "translation": "Image insect hotel",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Insektenhotel",
+      "kind": "name",
+      "page": 4,
+      "source": "Insektenhotel",
+      "translation": "Insect hotel",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Schrittkreis {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Schrittkreis {}",
+      "translation": "Step circle {}",
+      "info": "Namensmuster für 3 Objekte (Schrittkreis 1 … Schrittkreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Schritt {}",
+      "translation": "Step {}",
+      "info": "Namensmuster für 3 Objekte (Schritt 1 … Schritt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt Titel {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Schritt Titel {}",
+      "translation": "Step title {}",
+      "info": "Namensmuster für 3 Objekte (Schritt Titel 1 … Schritt Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Schritt Text {}",
+      "translation": "Step text {}",
+      "info": "Namensmuster für 3 Objekte (Schritt Text 1 … Schritt Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Verbindung 1",
+      "kind": "name",
+      "page": 4,
+      "source": "Verbindung 1",
+      "translation": "Connector 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Verbindung 2",
+      "kind": "name",
+      "page": 4,
+      "source": "Verbindung 2",
+      "translation": "Connector 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tipp Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "Tipp Grund",
+      "translation": "Tip background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tipp",
+      "kind": "name",
+      "page": 4,
+      "source": "Tipp",
+      "translation": "Tip",
+      "info": "Text"
+    },
+    {
+      "key": "name/Quiz",
+      "kind": "name",
+      "page": 5,
+      "source": "Quiz",
+      "translation": "Quiz",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Waben Deko",
+      "kind": "name",
+      "page": 5,
+      "source": "Waben Deko",
+      "translation": "Honeycomb decoration",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Frage",
+      "kind": "name",
+      "page": 5,
+      "source": "Frage",
+      "translation": "Question",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort Schatten",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort Schatten",
+      "translation": "Answer shadow",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Antwort A",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort A",
+      "translation": "Answer A",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wabe A",
+      "kind": "name",
+      "page": 5,
+      "source": "Wabe A",
+      "translation": "Honeycomb cell A",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Buchstabe A",
+      "kind": "name",
+      "page": 5,
+      "source": "Buchstabe A",
+      "translation": "Letter A",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort Text A",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort Text A",
+      "translation": "Answer text A",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort B",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort B",
+      "translation": "Answer B",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wabe B",
+      "kind": "name",
+      "page": 5,
+      "source": "Wabe B",
+      "translation": "Honeycomb cell B",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Buchstabe B",
+      "kind": "name",
+      "page": 5,
+      "source": "Buchstabe B",
+      "translation": "Letter B",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort Text B",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort Text B",
+      "translation": "Answer text B",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort C",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort C",
+      "translation": "Answer C",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wabe C",
+      "kind": "name",
+      "page": 5,
+      "source": "Wabe C",
+      "translation": "Honeycomb cell C",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Buchstabe C",
+      "kind": "name",
+      "page": 5,
+      "source": "Buchstabe C",
+      "translation": "Letter C",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort Text C",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort Text C",
+      "translation": "Answer text C",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort D",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort D",
+      "translation": "Answer D",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wabe D",
+      "kind": "name",
+      "page": 5,
+      "source": "Wabe D",
+      "translation": "Honeycomb cell D",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Buchstabe D",
+      "kind": "name",
+      "page": 5,
+      "source": "Buchstabe D",
+      "translation": "Letter D",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort Text D",
+      "kind": "name",
+      "page": 5,
+      "source": "Antwort Text D",
+      "translation": "Answer text D",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Lösung",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis Lösung",
+      "translation": "Answer note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Danke",
+      "kind": "name",
+      "page": 6,
+      "source": "Danke",
+      "translation": "Thank you",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Wiese unten",
+      "kind": "name",
+      "page": 6,
+      "source": "Wiese unten",
+      "translation": "Meadow bottom",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 6,
+      "source": "Übergang",
+      "translation": "Fade",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lösung Karte",
+      "kind": "name",
+      "page": 6,
+      "source": "Lösung Karte",
+      "translation": "Answer card",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lösung",
+      "kind": "name",
+      "page": 6,
+      "source": "Lösung",
+      "translation": "Solution",
+      "info": "Text"
+    },
+    {
+      "key": "name/Quellen Titel",
+      "kind": "name",
+      "page": 6,
+      "source": "Quellen Titel",
+      "translation": "Sources title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Quellen",
+      "kind": "name",
+      "page": 6,
+      "source": "Quellen",
+      "translation": "Sources",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Slide title"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Punkt-Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Punkt-Titel",
+      "translation": "Point title"
+    },
+    {
+      "key": "style/paragraph/Punkt-Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Punkt-Text",
+      "translation": "Point text"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Footer"
+    }
+  ]
+}

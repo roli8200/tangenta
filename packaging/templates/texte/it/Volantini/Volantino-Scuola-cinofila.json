@@ -1,0 +1,1092 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Flyer-Hundeschule.vte",
+ "sourceHash": "86a4f760cd967044",
+ "language": "it",
+ "title": {
+  "source": "Flyer – Hundeschule",
+  "translation": "Volantino – Scuola cinofila"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 12 pt #ffffff"
+   ],
+   "source": [
+    "Hundeschule Waldrand"
+   ],
+   "translation": [
+    "Scuola cinofila Al Bosco"
+   ],
+   "style": "Marke",
+   "scale": 0.86
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Schlagzeile 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 24 pt #ffffff"
+   ],
+   "source": [
+    "Zusammen lernen,"
+   ],
+   "translation": [
+    "Imparare insieme,"
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Schlagzeile 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 24 pt #f29e4c"
+   ],
+   "source": [
+    "zusammen wachsen."
+   ],
+   "translation": [
+    "crescere insieme."
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurs kurz",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Welpenkurs"
+   ],
+   "translation": [
+    "Corso cuccioli"
+   ],
+   "style": "Kurs kurz"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurs kurz Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.2 pt #e7efea"
+   ],
+   "source": [
+    "ab 8 Wochen"
+   ],
+   "translation": [
+    "da 8 settimane"
+   ],
+   "style": "Kurs kurz Text"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurs kurz",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Junghundekurs"
+   ],
+   "translation": [
+    "Corso cani giovani"
+   ],
+   "style": "Kurs kurz"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurs kurz Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.2 pt #e7efea"
+   ],
+   "source": [
+    "ab 5 Monaten"
+   ],
+   "translation": [
+    "da 5 mesi"
+   ],
+   "style": "Kurs kurz Text"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurs kurz",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Alltagstraining"
+   ],
+   "translation": [
+    "Educazione quotidiana"
+   ],
+   "style": "Kurs kurz"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurs kurz Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.2 pt #e7efea"
+   ],
+   "source": [
+    "für alle Hunde"
+   ],
+   "translation": [
+    "per tutti i cani"
+   ],
+   "style": "Kurs kurz Text"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt fett #24302c"
+   ],
+   "source": [
+    "033 555 71 90 · hundeschule-waldrand.ch"
+   ],
+   "translation": [
+    "091 555 71 90 · scuolacinofila-albosco.ch"
+   ],
+   "style": "Fuss"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt #24302c"
+   ],
+   "source": [
+    "Trainingsplatz Hölzliweg 3, 3600 Thun"
+   ],
+   "translation": [
+    "Campo Via al Bosco 3, 6850 Mendrisio"
+   ]
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 19 pt #2f5d50"
+   ],
+   "source": [
+    "Kurse und Kursplan"
+   ],
+   "translation": [
+    "Corsi e calendario"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kurs Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 11.5 pt #2f5d50"
+   ],
+   "source": [
+    "Welpen"
+   ],
+   "translation": [
+    "Cuccioli"
+   ],
+   "style": "Kurs Titel"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kurs Text",
+   "info": "Mengentext 33×36 mm",
+   "runs": [
+    "Noto Sans 8 pt #24302c"
+   ],
+   "source": [
+    "Spielerisch die Welt entdecken: Kontakt zu Menschen und Hunden, erste Signale, Ruhe lernen."
+   ],
+   "translation": [
+    "Scoprire il mondo giocando: contatto con persone e cani, primi segnali, imparare la calma."
+   ],
+   "style": "Kurs Text"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kurs Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 11.5 pt #2f5d50"
+   ],
+   "source": [
+    "Junghunde"
+   ],
+   "translation": [
+    "Cani giovani"
+   ],
+   "style": "Kurs Titel"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kurs Text",
+   "info": "Mengentext 33×36 mm",
+   "runs": [
+    "Noto Sans 8 pt #24302c"
+   ],
+   "source": [
+    "Durch die Pubertät: Rückruf, Leinenführigkeit und Impulskontrolle mit viel Lob."
+   ],
+   "translation": [
+    "Attraverso la pubertà: richiamo, condotta al guinzaglio e autocontrollo con tante lodi."
+   ],
+   "style": "Kurs Text"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kurs Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 11.5 pt #2f5d50"
+   ],
+   "source": [
+    "Alltag"
+   ],
+   "translation": [
+    "Quotidiano"
+   ],
+   "style": "Kurs Titel",
+   "scale": 0.92
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kurs Text",
+   "info": "Mengentext 33×36 mm",
+   "runs": [
+    "Noto Sans 8 pt #24302c"
+   ],
+   "source": [
+    "Sicher unterwegs in Stadt und Wald: Begegnungen, Velofahrer, Bahnhof und Restaurant."
+   ],
+   "translation": [
+    "Sicuri in città e nel bosco: incontri, ciclisti, stazione e ristorante."
+   ],
+   "style": "Kurs Text"
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Kursplan",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 11.5 pt #f29e4c"
+   ],
+   "source": [
+    "Kursplan [YYYY]"
+   ],
+   "translation": [
+    "Calendario [YYYY]"
+   ],
+   "style": "Rubrik",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "cell/110/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle A1",
+   "source": "Kurs",
+   "translation": "Corso"
+  },
+  {
+   "key": "cell/110/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle B1",
+   "source": "Tag",
+   "translation": "Giorno"
+  },
+  {
+   "key": "cell/110/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle C1",
+   "source": "Zeit",
+   "translation": "Orario"
+  },
+  {
+   "key": "cell/110/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle D1",
+   "source": "Lektionen",
+   "translation": "Lezioni"
+  },
+  {
+   "key": "cell/110/0/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle E1",
+   "source": "Preis",
+   "translation": "Prezzo"
+  },
+  {
+   "key": "cell/110/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle A2",
+   "source": "Welpen (8–20 Wochen)",
+   "translation": "Cuccioli (8–20 settimane)"
+  },
+  {
+   "key": "cell/110/1/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle B2",
+   "source": "Samstag",
+   "translation": "sabato"
+  },
+  {
+   "key": "cell/110/1/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle C2",
+   "source": "9.30 Uhr",
+   "translation": "ore 9.30"
+  },
+  {
+   "key": "cell/110/1/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle D2",
+   "source": "6 × 50 Min.",
+   "translation": "6 × 50 min"
+  },
+  {
+   "key": "cell/110/1/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle E2",
+   "source": "CHF 180.–",
+   "translation": "CHF 180.–"
+  },
+  {
+   "key": "cell/110/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle A3",
+   "source": "Junghunde (5–12 Monate)",
+   "translation": "Cani giovani (5–12 mesi)"
+  },
+  {
+   "key": "cell/110/2/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle B3",
+   "source": "Samstag",
+   "translation": "sabato"
+  },
+  {
+   "key": "cell/110/2/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle C3",
+   "source": "11.00 Uhr",
+   "translation": "ore 11.00"
+  },
+  {
+   "key": "cell/110/2/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle D3",
+   "source": "8 × 60 Min.",
+   "translation": "8 × 60 min"
+  },
+  {
+   "key": "cell/110/2/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle E3",
+   "source": "CHF 260.–",
+   "translation": "CHF 260.–"
+  },
+  {
+   "key": "cell/110/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle A4",
+   "source": "Alltag Stadt (ab 1 Jahr)",
+   "translation": "In città (da 1 anno)"
+  },
+  {
+   "key": "cell/110/3/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle B4",
+   "source": "Mittwoch",
+   "translation": "mercoledì"
+  },
+  {
+   "key": "cell/110/3/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle C4",
+   "source": "18.30 Uhr",
+   "translation": "ore 18.30"
+  },
+  {
+   "key": "cell/110/3/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle D4",
+   "source": "6 × 60 Min.",
+   "translation": "6 × 60 min"
+  },
+  {
+   "key": "cell/110/3/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle E4",
+   "source": "CHF 210.–",
+   "translation": "CHF 210.–"
+  },
+  {
+   "key": "cell/110/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle A5",
+   "source": "Alltag Wald (ab 1 Jahr)",
+   "translation": "Nel bosco (da 1 anno)"
+  },
+  {
+   "key": "cell/110/4/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle B5",
+   "source": "Sonntag",
+   "translation": "domenica"
+  },
+  {
+   "key": "cell/110/4/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle C5",
+   "source": "10.00 Uhr",
+   "translation": "ore 10.00"
+  },
+  {
+   "key": "cell/110/4/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle D5",
+   "source": "6 × 60 Min.",
+   "translation": "6 × 60 min"
+  },
+  {
+   "key": "cell/110/4/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kursplan",
+   "info": "Tabellenzelle E5",
+   "source": "CHF 210.–",
+   "translation": "CHF 210.–"
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis Kurse",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 7.6 pt #24302c"
+   ],
+   "source": [
+    "Kursstart jeden Monat · Einstieg nach Absprache"
+   ],
+   "translation": [
+    "Inizio corsi ogni mese · ingresso su accordo"
+   ]
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Trainerin",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 11.5 pt #2f5d50"
+   ],
+   "source": [
+    "Sandra Imhof"
+   ],
+   "translation": [
+    "Sandra Moretti"
+   ],
+   "style": "Kurs Titel"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Trainerin Text",
+   "info": "Mengentext 100×16 mm",
+   "runs": [
+    "Noto Sans 8 pt #24302c"
+   ],
+   "source": [
+    "Hundetrainerin seit 2012, Kynologin und selbst Halterin von zwei Border Collies. Training mit Geduld, Lob und klaren Signalen."
+   ],
+   "translation": [
+    "Educatrice cinofila dal 2012, cinologa e lei stessa padrona di due Border Collie. Addestramento con pazienza, lodi e segnali chiari."
+   ],
+   "style": "Kurs Text"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Anmeldung",
+   "info": "Grafiktext",
+   "runs": [
+    "Patua One 11.5 pt #f29e4c"
+   ],
+   "source": [
+    "Anmeldung"
+   ],
+   "translation": [
+    "Iscrizione"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 95×12 mm",
+   "runs": [
+    "Noto Sans 8 pt #ffffff"
+   ],
+   "source": [
+    "033 555 71 90 · info@hundeschule-waldrand.ch"
+   ],
+   "translation": [
+    "091 555 71 90 · info@scuolacinofila-albosco.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/123/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 95×12 mm",
+   "runs": [
+    "Noto Sans 8 pt #ffffff"
+   ],
+   "source": [
+    "Trainingsplatz Hölzliweg 3, 3600 Thun"
+   ],
+   "translation": [
+    "Campo Via al Bosco 3, 6850 Mendrisio"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "qr/125/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Anmeldung",
+   "info": "QR-Code (url): url",
+   "source": "https://hundeschule-waldrand.ch/anmeldung",
+   "translation": "https://scuolacinofila-albosco.ch/iscrizione"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Grafica",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Junghund apportiert",
+   "kind": "name",
+   "page": 1,
+   "source": "Junghund apportiert",
+   "translation": "Cane giovane che riporta",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Welle",
+   "kind": "name",
+   "page": 1,
+   "source": "Welle",
+   "translation": "Onda",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Logofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Logofeld",
+   "translation": "Campo logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logo Pfote",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo Pfote",
+   "translation": "Zampa del logo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ballen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ballen",
+   "translation": "Cuscinetto",
+   "info": "Ellipse (14×)"
+  },
+  {
+   "key": "name/Zehe",
+   "kind": "name",
+   "page": 1,
+   "source": "Zehe",
+   "translation": "Dito",
+   "info": "Ellipse (56×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marchio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile 1",
+   "translation": "Titolo 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile 2",
+   "translation": "Titolo 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Pfote",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfote",
+   "translation": "Zampa",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Kurs kurz",
+   "kind": "name",
+   "page": 1,
+   "source": "Kurs kurz",
+   "translation": "Corso breve",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kurs kurz Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Kurs kurz Text",
+   "translation": "Testo corso breve",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Pfotenspur",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfotenspur",
+   "translation": "Impronte",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Fussfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussfeld",
+   "translation": "Campo inferiore",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Pfote Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfote Titel",
+   "translation": "Zampa titolo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kurskarte",
+   "kind": "name",
+   "page": 2,
+   "source": "Kurskarte",
+   "translation": "Scheda corso",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Kurs Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kurs Titel",
+   "translation": "Titolo corso",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kurs Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Kurs Text",
+   "translation": "Testo corso",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Rubrik Kursplan",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Kursplan",
+   "translation": "Rubrica calendario",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabelle Kursplan",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle Kursplan",
+   "translation": "Tabella calendario corsi",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Hinweis Kurse",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis Kurse",
+   "translation": "Nota corsi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trainerin Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Trainerin Signet",
+   "translation": "Simbolo educatrice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Pfote Trainerin",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfote Trainerin",
+   "translation": "Zampa educatrice",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Trainerin",
+   "kind": "name",
+   "page": 2,
+   "source": "Trainerin",
+   "translation": "Educatrice",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trainerin Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Trainerin Text",
+   "translation": "Testo educatrice",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Anmeldung",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Anmeldung",
+   "translation": "Rubrica iscrizione",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Feld",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Feld",
+   "translation": "Campo QR",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/QR-Code Anmeldung",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Anmeldung",
+   "translation": "Codice QR iscrizione",
+   "info": "QR-Code"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marchio"
+  },
+  {
+   "key": "style/paragraph/Schlagzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagzeile",
+   "translation": "Titolo principale"
+  },
+  {
+   "key": "style/paragraph/Kurs kurz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kurs kurz",
+   "translation": "Corso breve"
+  },
+  {
+   "key": "style/paragraph/Kurs kurz Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kurs kurz Text",
+   "translation": "Testo corso breve"
+  },
+  {
+   "key": "style/paragraph/Fuss",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fuss",
+   "translation": "Piede"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titolo"
+  },
+  {
+   "key": "style/paragraph/Kurs Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kurs Titel",
+   "translation": "Titolo corso"
+  },
+  {
+   "key": "style/paragraph/Kurs Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kurs Text",
+   "translation": "Testo corso"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contatto"
+  }
+ ]
+}

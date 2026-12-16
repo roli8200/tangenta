@@ -1,5 +1,12 @@
+#include "QrBillObject.h"
+#include "CiCascade.h"
+#include "CiPackage.h"
+#include "Ed25519.h"
+#include "Project.h"
+#include "QrBill.h"
 #include "BundledFonts.h"
 #include <QFontDatabase>
+#include <QRawFont>
 #include <QSettings>
 #include "TableFormula.h"
 #include "SpreadsheetImport.h"
@@ -31,6 +38,7 @@
 #include "MediaLibrary.h"
 #include "Arrangement.h"
 #include "PolygonObject.h"
+#include "PlacedPageObject.h"
 #include "RawImage.h"
 #include "RectangleObject.h"
 #include "AutoCorrect.h"
@@ -54,6 +62,8 @@
 #include "TemplateFields.h"
 #include "SceneSight.h"
 #include "Vectorizer.h"
+#include "Upscale.h"
+#include <QScopeGuard>
 
 #include <QPainter>
 #include <QImageWriter>
@@ -2377,7 +2387,8 @@ private slots:
             qInfo("Bild hoher Qualität, Detail %d: %lld ms, %lld Formen", detail, ms, qint64(r.shapes.size()));
             worst = std::max(worst, ms);
         }
-        QVERIFY2(worst < 5000, qPrintable(QStringLiteral("%1 ms").arg(worst)));
+        if (!qEnvironmentVariableIsSet("VEK_NO_TIMING")) // Paketbau auf ausgelasteten Maschinen: keine Zeitgrenzen
+            QVERIFY2(worst < 5000, qPrintable(QStringLiteral("%1 ms").arg(worst)));
     }
 
     void imagePoolEvictsAndSpills()
@@ -7272,6 +7283,2641 @@ private slots:
         // Dokument mit mitgelieferter, nicht installierter Schrift: TANGENTA lädt sie für sich
         loadForDocument({QStringLiteral("Source Sans 3")});
         QVERIFY(QFontDatabase::families().contains(QStringLiteral("Source Sans 3")));
+    }
+
+
+    // --- Platzierte Seiten (ROKA 02.12.) ---------------------------------------------------------------------------
+
+    // Seite desselben Dokuments: Rahmen, Nummer und Inhalt folgen der Quelle; Speichern und Laden behalten alles;
+    // Selbstbezug (direkt, über eine zweite Seite, über die Masterseite) wird erkannt, auch wenn er schon im Dokument steht
+    void placedPageSameDocument()
+    {
+        auto close = [](const QRectF& a, const QRectF& b) {
+            return std::abs(a.left() - b.left()) < 1e-6 && std::abs(a.top() - b.top()) < 1e-6 && std::abs(a.width() - b.width()) < 1e-6
+                   && std::abs(a.height() - b.height()) < 1e-6;
+        };
+        Document doc;
+        NodeId page2 = InvalidNodeId, rect = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Seite"));
+            page2 = tx.insert(doc.root().id(), -1, createPage(QSizeF(148, 210), QStringLiteral("Ebene 1")));
+            tx.commit();
+        }
+        {
+            Transaction tx(doc, QStringLiteral("Inhalt"));
+            auto r = std::make_unique<RectangleObject>(QSizeF(40, 20));
+            r->setTransform(QTransform::fromTranslate(10, 30));
+            rect = tx.insert(doc.findAs<Page>(page2)->child(0)->id(), -1, std::move(r));
+            tx.commit();
+        }
+        NodeId id = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Platzieren"));
+            auto p = std::make_unique<PlacedPageObject>();
+            p->setSourcePage(page2);
+            p->setTransform(QTransform::fromScale(0.5, 0.5) * QTransform::fromTranslate(20, 20));
+            id = tx.insert(doc.page(0).child(0)->id(), -1, std::move(p));
+            tx.commit();
+        }
+        auto placedPage = [&doc, &id] { return doc.findAs<PlacedPageObject>(id); };
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Ok);
+        QCOMPARE(placedPage()->pageNumber(), 2);
+        QCOMPARE(placedPage()->pageSize(), QSizeF(148, 210));
+        QVERIFY(!placedPage()->style().stroke && placedPage()->style().fill.isNone());
+        QVERIFY(close(placedPage()->boundingRect(), QRectF(20, 20, 74, 105)));
+        QVERIFY(placedPage()->hitTest(QPointF(50, 60), 0.1, false)); // überall im Rahmen, wie ein Bild
+        // Rahmen = Inhalt: folgt dem Rechteck, auch wenn es sich bewegt
+        {
+            Transaction tx(doc, QStringLiteral("Rahmen"));
+            tx.modify<PlacedPageObject>(id, [](PlacedPageObject& p) { p.setClipToPage(false); });
+            tx.commit();
+        }
+        QVERIFY2(close(placedPage()->boundingRect(), QRectF(25, 35, 20, 10)), qPrintable(QStringLiteral("%1 %2").arg(placedPage()->boundingRect().x()).arg(placedPage()->boundingRect().width())));
+        {
+            Transaction tx(doc, QStringLiteral("Verschieben"));
+            tx.modifySubtree<DrawObject>(rect, [](DrawObject& o) { o.applyTransform(QTransform::fromTranslate(10, 0)); });
+            tx.commit();
+        }
+        QVERIFY(close(placedPage()->boundingRect(), QRectF(30, 35, 20, 10)));
+        doc.undo();
+        QVERIFY(close(placedPage()->boundingRect(), QRectF(25, 35, 20, 10)));
+
+        // Speichern und Laden: alle Angaben bleiben (auch die Abweichungen von den Vorgaben)
+        {
+            Transaction tx(doc, QStringLiteral("Master"));
+            tx.modify<PlacedPageObject>(id, [](PlacedPageObject& p) { p.setIncludeMaster(false); });
+            tx.commit();
+        }
+        std::unique_ptr<Document> back = io::loadFromBytes(io::saveToBytes(doc));
+        QVERIFY(back);
+        const auto* loaded = back->findAs<PlacedPageObject>(id);
+        QVERIFY(loaded);
+        QCOMPARE(loaded->sourcePage(), page2);
+        QVERIFY(!loaded->clipToPage());
+        QVERIFY(!loaded->includeMaster());
+        QVERIFY(!loaded->isExternal());
+        QCOMPARE(loaded->transform(), placedPage()->transform());
+        QCOMPARE(loaded->pageNumber(), 2);
+        QCOMPARE(loaded->status(), PlacedPageObject::Status::Ok);
+        QVERIFY(close(loaded->boundingRect(), placedPage()->boundingRect()));
+        QCOMPARE(serial::properties(*loaded), serial::properties(*placedPage()));
+        // Ältere Angaben fehlen: Vorgaben (Seite, Masterseite, A4)
+        QJsonObject bare;
+        bare[QStringLiteral("type")] = QStringLiteral("placedpage");
+        std::unique_ptr<Node> fresh = serial::fromJson(bare);
+        const auto* defaults = node_cast<PlacedPageObject>(fresh.get());
+        QVERIFY(defaults && defaults->clipToPage() && defaults->includeMaster() && defaults->pageSize() == QSizeF(210, 297));
+        // Kopie (Duplizieren, andere Seite): zeigt weiter dieselbe Quellseite
+        std::unique_ptr<Node> copy = serial::fromJson(serial::toJson(*placedPage(), serial::Ids::Drop), serial::Ids::Drop);
+        QCOMPARE(node_cast<PlacedPageObject>(copy.get())->sourcePage(), page2);
+
+        // Selbstbezug
+        const placed::Context ctx{&doc, QString(), &doc, QString()};
+        PlacedPageObject self;
+        self.setSourcePage(doc.page(0).id());
+        QVERIFY(placed::createsCycle(self, &doc.page(0), ctx, QString()));                 // Seite 1 auf Seite 1
+        QVERIFY(placed::createsCycle(self, doc.findAs<Page>(page2), ctx, QString()));      // Seite 1 zeigt schon Seite 2
+        PlacedPageObject second;
+        second.setSourcePage(page2);
+        QVERIFY(!placed::createsCycle(second, &doc.page(0), ctx, QString()));              // Seite 2 ein zweites Mal: geht
+        QVERIFY(placed::createsCycle(second, &doc.masterPage(), ctx, QString()));          // auf der Masterseite: Seite 2 zeigt die Masterseite
+        second.setIncludeMaster(false);
+        QVERIFY(!placed::createsCycle(second, &doc.masterPage(), ctx, QString()));
+        // Steht der Selbstbezug schon im Dokument (alte Datei): Zustand «Selbstbezug» bei beiden, kein Hängen
+        {
+            Transaction tx(doc, QStringLiteral("Zurück"));
+            auto back2 = std::make_unique<PlacedPageObject>();
+            back2->setSourcePage(doc.page(0).id());
+            tx.insert(doc.findAs<Page>(page2)->child(0)->id(), -1, std::move(back2));
+            tx.commit();
+        }
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Cycle);
+        doc.undo();
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Ok);
+        // Quellseite gelöscht: «Seite fehlt»
+        {
+            Transaction tx(doc, QStringLiteral("Löschen"));
+            tx.remove(page2);
+            tx.commit();
+        }
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::PageMissing);
+        doc.undo();
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Ok);
+    }
+
+    // Andere Datei: Zwischenspeicher je Datei, Schnappschuss folgt der geänderten Datei, fehlt sie, bleibt der
+    // Schnappschuss (auch nach Speichern und Laden); A zeigt B, B zeigt A wird über die Dateien hinweg erkannt
+    void placedPageOtherFiles()
+    {
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString aPath = dir.filePath(QStringLiteral("a.vek")), bPath = dir.filePath(QStringLiteral("quelle/b.vek"));
+        QDir(dir.path()).mkpath(QStringLiteral("quelle"));
+        auto writeB = [&bPath](double width) {
+            Document b;
+            Transaction tx(b, QStringLiteral("B"));
+            auto r = std::make_unique<RectangleObject>(QSizeF(width, 20));
+            r->setTransform(QTransform::fromTranslate(10, 10));
+            tx.insert(b.page(0).child(0)->id(), -1, std::move(r));
+            tx.commit();
+            return io::save(b, bPath) ? b.page(0).id() : InvalidNodeId;
+        };
+        const NodeId bPage = writeB(40);
+        QVERIFY(bPage != InvalidNodeId);
+        Document a;
+        a.setFileName(aPath);
+        const placed::Context ctx{&a, aPath, &a, aPath};
+        QCOMPARE(placed::relativePath(bPath, aPath), QStringLiteral("quelle/b.vek"));
+        QVERIFY(placed::relativePath(bPath, QString()).isEmpty());
+        QVERIFY(placed::load(bPath));
+        NodeId id = InvalidNodeId;
+        {
+            Transaction tx(a, QStringLiteral("Platzieren"));
+            auto p = std::make_unique<PlacedPageObject>();
+            p->setFile(QStringLiteral("quelle/b.vek"), bPath);
+            p->setSourcePage(bPage);
+            id = tx.insert(a.page(0).child(0)->id(), -1, std::move(p));
+            tx.commit();
+        }
+        auto placedPage = [&a, &id] { return a.findAs<PlacedPageObject>(id); };
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Ok);
+        QVERIFY(!placedPage()->snapshot().isEmpty());
+        const QString firstHash = placedPage()->sourceHash();
+        // Die Datei ändert sich: neu laden, der Schnappschuss folgt
+        QVERIFY(writeB(80) == bPage);
+        const QStringList reloaded = placed::refresh(ctx);
+        QVERIFY(reloaded.size() == 1 && placed::sameFile(reloaded.first(), bPath));
+        QVERIFY(placed::refresh(ctx).isEmpty()); // unverändert: nicht noch einmal
+        a.refreshDerived();
+        QVERIFY(placedPage()->sourceHash() != firstHash);
+        auto snapshotWidth = [&] {
+            const std::shared_ptr<const Document> snap = placedPage()->snapshotDocument();
+            const Page* page = snap ? snap->findAs<Page>(bPage) : nullptr;
+            const auto* r = page && page->childCount() > 0 && page->child(0)->childCount() > 0
+                                ? node_cast<RectangleObject>(page->child(0)->child(0)) : nullptr;
+            return r ? r->boundingRect().width() : -1.0;
+        };
+        QCOMPARE(snapshotWidth(), 80.0);
+        // Datei fehlt: Schnappschuss mit Zustand «fehlt»
+        QVERIFY(QFile::remove(bPath));
+        placed::refresh(ctx);
+        a.refreshDerived();
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Missing);
+        placed::Source src = placed::resolve(*placedPage(), ctx, QString());
+        QVERIFY(src.fromSnapshot && src.page);
+        QCOMPARE(src.page->size(), QSizeF(210, 297));
+        // Gespeichert und ohne Datei geöffnet: sieht gleich aus
+        QVERIFY(io::save(a, aPath));
+        placed::clearCache();
+        std::unique_ptr<Document> reopened = io::load(aPath);
+        QVERIFY(reopened);
+        reopened->setFileName(aPath);
+        const placed::Context ctx2{reopened.get(), aPath, reopened.get(), aPath};
+        placed::refresh(ctx2);
+        reopened->refreshDerived();
+        const auto* again = reopened->findAs<PlacedPageObject>(id);
+        QCOMPARE(again->status(), PlacedPageObject::Status::Missing);
+        src = placed::resolve(*again, ctx2, QString());
+        QVERIFY(src.fromSnapshot && src.page && src.page->childCount() > 0 && src.page->child(0)->childCount() == 1);
+
+        // A→B→A: B zeigt Seite 1 von A; A kann Seite 1 von B nicht auf Seite 1 zeigen, wohl aber auf einer neuen Seite
+        placed::clearCache();
+        Document a2;
+        a2.setFileName(aPath);
+        QVERIFY(io::save(a2, aPath));
+        {
+            Document b2;
+            Transaction tx(b2, QStringLiteral("B zeigt A"));
+            auto p = std::make_unique<PlacedPageObject>();
+            p->setFile(QStringLiteral("../a.vek"), aPath);
+            p->setSourcePage(a2.page(0).id());
+            tx.insert(b2.page(0).child(0)->id(), -1, std::move(p));
+            tx.commit();
+            QVERIFY(io::save(b2, bPath));
+        }
+        const placed::Context ctx3{&a2, aPath, &a2, aPath};
+        PlacedPageObject probe;
+        probe.setFile(QStringLiteral("quelle/b.vek"), bPath);
+        probe.setSourcePage(bPage);
+        QVERIFY(placed::refresh(ctx3).isEmpty()); // A hat noch nichts platziert
+        QVERIFY(placed::load(bPath));
+        QVERIFY(placed::createsCycle(probe, &a2.page(0), ctx3, QString()));
+        {
+            Transaction tx(a2, QStringLiteral("Seite 2"));
+            tx.insert(a2.root().id(), -1, createPage(Page::A4, QStringLiteral("Ebene 1")));
+            tx.commit();
+        }
+        QVERIFY(!placed::createsCycle(probe, &a2.page(1), ctx3, QString()));
+        // Steht der Verweis trotzdem im Dokument (alte Datei): Zustand «Selbstbezug»
+        {
+            Transaction tx(a2, QStringLiteral("Platzieren"));
+            auto p = std::make_unique<PlacedPageObject>();
+            p->readProperties(serial::properties(probe));
+            tx.insert(a2.page(0).child(0)->id(), -1, std::move(p));
+            tx.commit();
+        }
+        const PlacedPageObject* forced = nullptr;
+        for (const DrawObject* o : a2.allObjects())
+            if (const auto* p = node_cast<PlacedPageObject>(o))
+                forced = p;
+        QVERIFY(forced);
+        QCOMPARE(forced->status(), PlacedPageObject::Status::Cycle);
+        QStringList files = placed::linkedFiles(ctx3);
+        QCOMPARE(files.size(), 1);
+        QVERIFY(placed::sameFile(files.first(), bPath));
+    }
+
+    // Sprachfassungen: die platzierte Seite zeigt die Fassung in der aktiven Sprache (Rückfall: Original)
+    void placedPageFollowsLanguage()
+    {
+        Document doc;
+        NodeId page2 = InvalidNodeId, id = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Aufbau"));
+            page2 = tx.insert(doc.root().id(), -1, createPage(Page::A4, QStringLiteral("Ebene 1")));
+            tx.commit();
+        }
+        {
+            Transaction tx(doc, QStringLiteral("Text"));
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(QStringLiteral("Willkommen"));
+            tx.insert(doc.findAs<Page>(page2)->child(0)->id(), -1, std::move(t));
+            auto p = std::make_unique<PlacedPageObject>();
+            p->setSourcePage(page2);
+            id = tx.insert(doc.page(0).child(0)->id(), -1, std::move(p));
+            tx.commit();
+        }
+        {
+            Transaction tx(doc, QStringLiteral("Sprache"));
+            QVERIFY(doclang::addLanguage(tx, doc, QStringLiteral("en"), QStringLiteral("de")));
+            tx.commit();
+        }
+        const placed::Context ctx{&doc, QString(), &doc, QString()};
+        const auto* placedPage = doc.findAs<PlacedPageObject>(id);
+        placed::Source src = placed::resolve(*placedPage, ctx, QStringLiteral("de"));
+        QCOMPARE(src.page->id(), page2);
+        src = placed::resolve(*placedPage, ctx, QStringLiteral("en"));
+        QVERIFY(src.page && src.page->isVariant());
+        QCOMPARE(src.page->language(), QStringLiteral("en"));
+        QCOMPARE(src.pageIndex, 1);
+        // Sprache ohne Fassung: Original
+        src = placed::resolve(*placedPage, ctx, QStringLiteral("fr"));
+        QCOMPARE(src.page->id(), page2);
+        // Der Schnappschuss nimmt die Fassungen mit
+        const QJsonObject snap = placed::snapshotOf(doc, page2, true);
+        QCOMPARE(snap.value(QStringLiteral("children")).toArray().size(), 3); // Masterseite, Original, Englisch
+    }
+    // --- Schweizer QR-Rechnung (Implementation Guidelines 2.4, Style Guide 1.1) -----------------------------------------
+
+    // Inhalt des Swiss QR Code genau wie die Beispiele in Anhang A (¶ = CR + LF)
+    void qrBillPayloadMatchesGuidelineExamples()
+    {
+        using namespace qrbill;
+        const QString crlf = QStringLiteral("\r\n");
+        auto lines = [&](const QStringList& l) { return l.join(crlf); };
+        const QStringList empty7(7, QString());
+        const Address maxMuster{QStringLiteral("Max Muster & Söhne (sample company)"), QStringLiteral("Musterstrasse"), QStringLiteral("123"),
+                                QStringLiteral("8000"), QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        const QStringList maxLines{QStringLiteral("S"), maxMuster.name, QStringLiteral("Musterstrasse"), QStringLiteral("123"),
+                                   QStringLiteral("8000"), QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        const Address simon{QStringLiteral("Simon Muster"), QStringLiteral("Musterstrasse"), QStringLiteral("1"), QStringLiteral("8000"),
+                            QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        const QStringList simonLines{QStringLiteral("S"), QStringLiteral("Simon Muster"), QStringLiteral("Musterstrasse"), QStringLiteral("1"),
+                                     QStringLiteral("8000"), QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        const Address sarah{QStringLiteral("Sarah Beispiel"), QStringLiteral("Musterstrasse"), QStringLiteral("1"), QStringLiteral("8000"),
+                            QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        const QStringList sarahLines{QStringLiteral("S"), QStringLiteral("Sarah Beispiel"), QStringLiteral("Musterstrasse"), QStringLiteral("1"),
+                                     QStringLiteral("8000"), QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        const QStringList head{QStringLiteral("SPC"), QStringLiteral("0200"), QStringLiteral("1")};
+
+        // Beispiel 1: QR-IBAN, QR-Referenz, Mitteilung
+        Bill b1;
+        b1.account = QStringLiteral("CH64 3196 1000 0044 2155 7");
+        b1.creditor = maxMuster;
+        b1.amount = QStringLiteral("50.00");
+        b1.debtor = simon;
+        b1.referenceType = Reference::Qr;
+        b1.reference = QStringLiteral("00 00082 07791 22585 74212 86694");
+        b1.message = QStringLiteral("Payment of travel");
+        const QString e1 = lines(head + QStringList{QStringLiteral("CH6431961000004421557")} + maxLines + empty7
+                                 + QStringList{QStringLiteral("50.00"), QStringLiteral("CHF")} + simonLines
+                                 + QStringList{QStringLiteral("QRR"), QStringLiteral("000008207791225857421286694"), QStringLiteral("Payment of travel"),
+                                               QStringLiteral("EPD")});
+        QCOMPARE(payload(b1, crlf), e1);
+        QVERIFY2(validate(b1).isEmpty(), qPrintable(validate(b1).value(0).message));
+        // nur LF ist ebenso erlaubt
+        QCOMPARE(payload(b1), QString(e1).replace(crlf, QStringLiteral("\n")));
+
+        // Beispiel 2: mit Rechnungsinformationen und alternativem Verfahren
+        Bill b2 = b1;
+        b2.account = QStringLiteral("CH4431999123000889012");
+        b2.amount = QStringLiteral("1949.75");
+        b2.reference = QStringLiteral("210000000003139471430009017");
+        b2.message = QStringLiteral("Order from 15.10.2020");
+        b2.billing = QStringLiteral("//S1/10/1234/11/201021/30/102673386/32/7.7/40/0:30");
+        b2.alternatives = {QStringLiteral("eBill/B/simon.muster@example.com")};
+        const QString e2 = lines(head + QStringList{QStringLiteral("CH4431999123000889012")} + maxLines + empty7
+                                 + QStringList{QStringLiteral("1949.75"), QStringLiteral("CHF")} + simonLines
+                                 + QStringList{QStringLiteral("QRR"), QStringLiteral("210000000003139471430009017"), QStringLiteral("Order from 15.10.2020"),
+                                               QStringLiteral("EPD"), QStringLiteral("//S1/10/1234/11/201021/30/102673386/32/7.7/40/0:30"),
+                                               QStringLiteral("eBill/B/simon.muster@example.com")});
+        QCOMPARE(payload(b2, crlf), e2);
+        QVERIFY(validate(b2).isEmpty());
+
+        // Beispiel 3: Spende ohne Betrag und ohne Zahlungspflichtigen
+        Bill b3;
+        b3.account = QStringLiteral("CH52 0483 5012 3456 7100 0");
+        b3.creditor = {QStringLiteral("Muster Stiftung (sample foundation)"), QStringLiteral("P.O. box"), QString(), QStringLiteral("3001"),
+                       QStringLiteral("Bern"), QStringLiteral("CH")};
+        const QString e3 = lines(head + QStringList{QStringLiteral("CH5204835012345671000"), QStringLiteral("S"),
+                                                    QStringLiteral("Muster Stiftung (sample foundation)"), QStringLiteral("P.O. box"), QString(),
+                                                    QStringLiteral("3001"), QStringLiteral("Bern"), QStringLiteral("CH")}
+                                 + empty7 + QStringList{QString(), QStringLiteral("CHF")} + empty7
+                                 + QStringList{QStringLiteral("NON"), QString(), QString(), QStringLiteral("EPD")});
+        QCOMPARE(payload(b3, crlf), e3);
+        QVERIFY(validate(b3).isEmpty());
+
+        // Beispiel 4: Creditor Reference. Die Prüfziffern im Beispiel der SIX stimmen nicht (Modulo 97-10 ergibt 24, nicht 72);
+        // der Inhalt entsteht trotzdem genau so, die Prüfung meldet es
+        Bill b4;
+        b4.account = QStringLiteral("CH5800791123000889012");
+        b4.creditor = {QStringLiteral("Muster Krankenkasse (sample health insurer)"), QStringLiteral("Musterstrasse"), QStringLiteral("12"),
+                       QStringLiteral("8000"), QStringLiteral("Seldwyla"), QStringLiteral("CH")};
+        b4.amount = QStringLiteral("211.00");
+        b4.debtor = sarah;
+        b4.referenceType = Reference::Creditor;
+        b4.reference = QStringLiteral("RF72 0191 2301 0040 5JSH 0438");
+        const QString e4 = lines(head + QStringList{QStringLiteral("CH5800791123000889012"), QStringLiteral("S"),
+                                                    QStringLiteral("Muster Krankenkasse (sample health insurer)"), QStringLiteral("Musterstrasse"),
+                                                    QStringLiteral("12"), QStringLiteral("8000"), QStringLiteral("Seldwyla"), QStringLiteral("CH")}
+                                 + empty7 + QStringList{QStringLiteral("211.00"), QStringLiteral("CHF")} + sarahLines
+                                 + QStringList{QStringLiteral("SCOR"), QStringLiteral("RF720191230100405JSH0438"), QString(), QStringLiteral("EPD")});
+        QCOMPARE(payload(b4, crlf), e4);
+        QCOMPARE(validate(b4).size(), 1);
+        QCOMPARE(validate(b4).first().field, QStringLiteral("reference"));
+        QCOMPARE(completeCreditorReference(QStringLiteral("0191230100405JSH0438")), QStringLiteral("RF240191230100405JSH0438"));
+
+        // Beispiel 5: Zahlungsempfänger in Liechtenstein
+        Bill b5;
+        b5.account = QStringLiteral("CH5800791123000889012");
+        b5.creditor = {maxMuster.name, QStringLiteral("Musterstrasse"), QStringLiteral("123"), QStringLiteral("9490"), QStringLiteral("Vaduz"),
+                       QStringLiteral("LI")};
+        b5.amount = QStringLiteral("199.95");
+        b5.debtor = sarah;
+        b5.referenceType = Reference::Creditor;
+        b5.reference = QStringLiteral("RF18 5390 0754 7034");
+        const QString e5 = lines(head + QStringList{QStringLiteral("CH5800791123000889012"), QStringLiteral("S"), maxMuster.name,
+                                                    QStringLiteral("Musterstrasse"), QStringLiteral("123"), QStringLiteral("9490"),
+                                                    QStringLiteral("Vaduz"), QStringLiteral("LI")}
+                                 + empty7 + QStringList{QStringLiteral("199.95"), QStringLiteral("CHF")} + sarahLines
+                                 + QStringList{QStringLiteral("SCOR"), QStringLiteral("RF18539007547034"), QString(), QStringLiteral("EPD")});
+        QCOMPARE(payload(b5, crlf), e5);
+        QVERIFY(validate(b5).isEmpty());
+
+        // Beispiel 6: Zahlungspflichtiger in Deutschland
+        Bill b6 = b5;
+        b6.creditor = maxMuster;
+        b6.debtor = {QStringLiteral("Sarah Beispiel"), QStringLiteral("Musterstrasse"), QStringLiteral("1"), QStringLiteral("78462"),
+                     QStringLiteral("Konstanz"), QStringLiteral("DE")};
+        const QString e6 = lines(head + QStringList{QStringLiteral("CH5800791123000889012")} + maxLines + empty7
+                                 + QStringList{QStringLiteral("199.95"), QStringLiteral("CHF"), QStringLiteral("S"), QStringLiteral("Sarah Beispiel"),
+                                               QStringLiteral("Musterstrasse"), QStringLiteral("1"), QStringLiteral("78462"), QStringLiteral("Konstanz"),
+                                               QStringLiteral("DE"), QStringLiteral("SCOR"), QStringLiteral("RF18539007547034"), QString(),
+                                               QStringLiteral("EPD")});
+        QCOMPARE(payload(b6, crlf), e6);
+        QVERIFY(validate(b6).isEmpty());
+
+        // Rechnungsinformationen ohne alternatives Verfahren: letzte Zeile; alternatives Verfahren ohne
+        // Rechnungsinformationen: leere Zeile davor
+        Bill onlyBilling = b2;
+        onlyBilling.alternatives.clear();
+        QVERIFY(payload(onlyBilling).endsWith(QStringLiteral("\nEPD\n//S1/10/1234/11/201021/30/102673386/32/7.7/40/0:30")));
+        Bill onlyAlternative = b2;
+        onlyAlternative.billing.clear();
+        QVERIFY(payload(onlyAlternative).endsWith(QStringLiteral("\nEPD\n\neBill/B/simon.muster@example.com")));
+        QCOMPARE(payload(b1).count(QLatin1Char('\n')), 30); // 31 Zeilen, kein Trenner nach der letzten
+    }
+
+    void qrBillIbanValidation()
+    {
+        using namespace qrbill;
+        QVERIFY(isValidIban(QStringLiteral("CH44 3199 9123 0008 8901 2")));
+        QVERIFY(isValidIban(QStringLiteral("ch5800791123000889012")));
+        QVERIFY(isValidIban(QStringLiteral("CH9300762011623852957")));
+        QVERIFY(isValidIban(ibanWithCheckDigits(QStringLiteral("LI"), QStringLiteral("0880000002324013A"))));
+        QVERIFY(!isValidIban(QStringLiteral("CH4431999123000889013"))); // Prüfziffer
+        QVERIFY(!isValidIban(QStringLiteral("CH0012345678901234567"))); // die alte Vorlage: CH00
+        QVERIFY(!isValidIban(QStringLiteral("DE89370400440532013000"))); // nur CH und LI
+        QVERIFY(!isValidIban(QStringLiteral("CH443199912300088901")));  // zu kurz
+        QCOMPARE(ibanWithCheckDigits(QStringLiteral("CH"), QStringLiteral("12345678901234567")), QStringLiteral("CH6812345678901234567"));
+        // QR-IBAN: Instituts-Identifikation 30000–31999
+        QVERIFY(isQrIban(QStringLiteral("CH4431999123000889012")));
+        QVERIFY(isQrIban(QStringLiteral("CH64 3196 1000 0044 2155 7")));
+        QVERIFY(!isQrIban(QStringLiteral("CH5800791123000889012")));
+        QVERIFY(isQrIban(ibanWithCheckDigits(QStringLiteral("CH"), QStringLiteral("30000123456789012"))));
+        QVERIFY(!isQrIban(ibanWithCheckDigits(QStringLiteral("CH"), QStringLiteral("29999123456789012"))));
+        QVERIFY(!isQrIban(ibanWithCheckDigits(QStringLiteral("CH"), QStringLiteral("32000123456789012"))));
+        QCOMPARE(ibanDisplay(QStringLiteral("CH4431999123000889012")), QStringLiteral("CH44 3199 9123 0008 8901 2"));
+        // Meldungen
+        Bill b;
+        b.creditor = {QStringLiteral("Muster AG"), {}, {}, QStringLiteral("8000"), QStringLiteral("Zürich"), QStringLiteral("CH")};
+        auto messageFor = [&](const QString& iban) {
+            b.account = iban;
+            for (const Problem& p : validate(b))
+                if (p.field == QLatin1String("account"))
+                    return p.message;
+            return QString();
+        };
+        QVERIFY(messageFor(QString()).contains(QStringLiteral("fehlt")));
+        QVERIFY(messageFor(QStringLiteral("DE89370400440532013000")).contains(QStringLiteral("CH oder LI")));
+        QVERIFY(messageFor(QStringLiteral("CH443199912300088901")).contains(QStringLiteral("21 Zeichen")));
+        QVERIFY(messageFor(QStringLiteral("CH4431999123000889013")).contains(QStringLiteral("Prüfziffer")));
+        QVERIFY(messageFor(QStringLiteral("CH5800791123000889012")).isEmpty());
+    }
+
+    void qrBillReferenceCheckDigits()
+    {
+        using namespace qrbill;
+        // Anhang B: 21 00000 00003 13947 14300 0901 → Prüfziffer 7
+        QCOMPARE(qrCheckDigit(QStringLiteral("21000000000313947143000901")), 7);
+        QVERIFY(isValidQrReference(QStringLiteral("21 00000 00003 13947 14300 09017")));
+        QVERIFY(!isValidQrReference(QStringLiteral("210000000003139471430009018")));
+        QVERIFY(!isValidQrReference(QString(27, QLatin1Char('0')))); // nur Nullen
+        QVERIFY(!isValidQrReference(QStringLiteral("21000000000313947143000901"))); // 26 Stellen
+        QCOMPARE(completeQrReference(QStringLiteral("21000000000313947143000901")), QStringLiteral("210000000003139471430009017"));
+        QCOMPARE(completeQrReference(QStringLiteral("20260147")).size(), 27);
+        QVERIFY(isValidQrReference(completeQrReference(QStringLiteral("20260147"))));
+        QVERIFY(completeQrReference(QStringLiteral("2026-0147")).isEmpty());
+        QCOMPARE(referenceDisplay(Reference::Qr, QStringLiteral("210000000003139471430009017")), QStringLiteral("21 00000 00003 13947 14300 09017"));
+        // ISO 11649, Modulo 97-10
+        QVERIFY(isValidCreditorReference(QStringLiteral("RF18 5390 0754 7034")));
+        QVERIFY(isValidCreditorReference(QStringLiteral("rf18539007547034")));
+        QVERIFY(!isValidCreditorReference(QStringLiteral("RF19539007547034")));
+        QVERIFY(!isValidCreditorReference(QStringLiteral("RF18")));
+        QVERIFY(!isValidCreditorReference(QStringLiteral("RF18539007547034539007547034"))); // über 25 Zeichen
+        QCOMPARE(completeCreditorReference(QStringLiteral("539007547034")), QStringLiteral("RF18539007547034"));
+        QCOMPARE(completeCreditorReference(QStringLiteral("RF99539007547034")), QStringLiteral("RF18539007547034"));
+        QVERIFY(isValidCreditorReference(completeCreditorReference(QStringLiteral("2026A0147"))));
+        QCOMPARE(referenceDisplay(Reference::Creditor, QStringLiteral("RF18539007547034")), QStringLiteral("RF18 5390 0754 7034"));
+    }
+
+    void qrBillRejectsInvalidCombinations()
+    {
+        using namespace qrbill;
+        Bill good;
+        good.account = QStringLiteral("CH4431999123000889012"); // QR-IBAN
+        good.creditor = {QStringLiteral("Muster AG"), QStringLiteral("Bahnhofstrasse"), QStringLiteral("1"), QStringLiteral("8000"),
+                         QStringLiteral("Zürich"), QStringLiteral("CH")};
+        good.amount = QStringLiteral("100");
+        good.referenceType = Reference::Qr;
+        good.reference = QStringLiteral("210000000003139471430009017");
+        QVERIFY(validate(good).isEmpty());
+        auto fields = [](const Bill& b) {
+            QStringList out;
+            for (const Problem& p : validate(b))
+                out << p.field;
+            return out;
+        };
+        // QR-IBAN nur mit QRR
+        Bill b = good;
+        b.referenceType = Reference::None;
+        b.reference.clear();
+        QVERIFY(fields(b).contains(QStringLiteral("referenceType")));
+        b.referenceType = Reference::Creditor;
+        b.reference = QStringLiteral("RF18539007547034");
+        QVERIFY(fields(b).contains(QStringLiteral("referenceType")));
+        // QRR nur mit QR-IBAN
+        b = good;
+        b.account = QStringLiteral("CH5800791123000889012");
+        QVERIFY(fields(b).contains(QStringLiteral("referenceType")));
+        // Version 2.4: QR-IBAN mit QR-Referenz nur in CHF
+        b = good;
+        b.currency = QStringLiteral("EUR");
+        QVERIFY(fields(b).contains(QStringLiteral("currency")));
+        b = good;
+        b.account = QStringLiteral("CH5800791123000889012");
+        b.referenceType = Reference::Creditor;
+        b.reference = QStringLiteral("RF18539007547034");
+        b.currency = QStringLiteral("EUR");
+        QVERIFY(validate(b).isEmpty()); // IBAN mit SCOR in EUR
+        b.currency = QStringLiteral("USD");
+        QVERIFY(fields(b).contains(QStringLiteral("currency")));
+        // NON: Referenz leer
+        b = good;
+        b.account = QStringLiteral("CH5800791123000889012");
+        b.referenceType = Reference::None;
+        QVERIFY(fields(b).contains(QStringLiteral("reference")));
+        b.reference.clear();
+        QVERIFY(validate(b).isEmpty());
+        // Prüfziffer der QR-Referenz, mit der richtigen in der Meldung
+        b = good;
+        b.reference = QStringLiteral("210000000003139471430009018");
+        QVERIFY(validate(b).first().message.contains(QStringLiteral("7")));
+        // Adresse: strukturiert, Pflichtfelder, Längen, Land
+        b = good;
+        b.creditor.town.clear();
+        b.creditor.postalCode = QStringLiteral("CH-8000");
+        QVERIFY(fields(b).contains(QStringLiteral("creditorTown")));
+        QVERIFY(fields(b).contains(QStringLiteral("creditorPostalCode")));
+        b = good;
+        b.creditor.name = QString(71, QLatin1Char('x'));
+        b.creditor.country = QStringLiteral("Schweiz");
+        QVERIFY(fields(b).contains(QStringLiteral("creditorName")));
+        QVERIFY(fields(b).contains(QStringLiteral("creditorCountry")));
+        b = good;
+        b.debtor.name = QStringLiteral("Nur ein Name");
+        QVERIFY(fields(b).contains(QStringLiteral("debtorPostalCode")));
+        QVERIFY(fields(b).contains(QStringLiteral("debtorCountry")));
+        // Zusätzliche Informationen: zusammen höchstens 140 Zeichen, Rechnungsinformationen mit «//»
+        b = good;
+        b.message = QString(100, QLatin1Char('m'));
+        b.billing = QStringLiteral("//S1/") + QString(40, QLatin1Char('1'));
+        QVERIFY(fields(b).contains(QStringLiteral("billing")));
+        b.billing = QStringLiteral("S1/10/1234");
+        b.message = QStringLiteral("kurz");
+        QVERIFY(fields(b).contains(QStringLiteral("billing")));
+        b = good;
+        b.alternatives = {QString(101, QLatin1Char('a'))};
+        QVERIFY(fields(b).contains(QStringLiteral("alternative1")));
+        // Zeichensatz: Latin-1, Latin Extended A, Ș ș Ț ț, €; keine typografischen Striche und Anführungszeichen
+        b = good;
+        b.message = QStringLiteral("Grüsse aus Łódź – Ștefan, 10 €");
+        QVERIFY(fields(b).contains(QStringLiteral("message")));
+        b.message = QStringLiteral("Grüsse aus Łódź, Ștefan, 10 €");
+        QVERIFY(validate(b).isEmpty());
+        QCOMPARE(forbiddenCharacter(QStringLiteral("„Zitat“")), std::optional<QChar>(QChar(0x201E)));
+        // Betrag 0.00 nur als Benachrichtigung
+        b = good;
+        b.amount = QStringLiteral("0.00");
+        QVERIFY(fields(b).contains(QStringLiteral("amount")));
+        b.message = QStringLiteral("NICHT ZUR ZAHLUNG VERWENDEN");
+        QVERIFY(validate(b).isEmpty());
+        QVERIFY(isNotForPayment(notForPaymentText(QStringLiteral("rm"))));
+    }
+
+    void qrBillAmountFormatting()
+    {
+        using namespace qrbill;
+        auto cents = [](const QString& text) { return parseAmount(text).value_or(-1); };
+        QCOMPARE(cents(QStringLiteral("1949.75")), qint64(194975));
+        QCOMPARE(cents(QStringLiteral("1 949.75")), qint64(194975));
+        QCOMPARE(cents(QStringLiteral("1'949.75")), qint64(194975));
+        QCOMPARE(cents(QStringLiteral("1’949,75")), qint64(194975));
+        QCOMPARE(cents(QStringLiteral("CHF 2'202.55")), qint64(220255));
+        QCOMPARE(cents(QStringLiteral("1.949,75 EUR")), qint64(194975));
+        QCOMPARE(cents(QStringLiteral("50.–")), qint64(5000));
+        QCOMPARE(cents(QStringLiteral("0.1")), qint64(10));
+        QCOMPARE(cents(QStringLiteral("1,000,000")), qint64(100000000));
+        QCOMPARE(cents(QStringLiteral("999999999.99")), qint64(99999999999));
+        bool ok = true;
+        QVERIFY(!parseAmount(QString(), &ok) && ok); // leer: der Zahler trägt ein
+        QVERIFY(!parseAmount(QStringLiteral("12.345"), &ok) && !ok);
+        QVERIFY(!parseAmount(QStringLiteral("-5"), &ok) && !ok);
+        QVERIFY(!parseAmount(QStringLiteral("1000000000"), &ok) && !ok);
+        QVERIFY(!parseAmount(QStringLiteral("zwölf"), &ok) && !ok);
+        QCOMPARE(amountText(194975), QStringLiteral("1949.75"));
+        QCOMPARE(amountText(10), QStringLiteral("0.10"));
+        QCOMPARE(amountText(5000), QStringLiteral("50.00"));
+        QCOMPARE(amountDisplay(194975), QStringLiteral("1 949.75"));
+        QCOMPARE(amountDisplay(99999999999), QStringLiteral("999 999 999.99"));
+        QCOMPARE(amountDisplay(10), QStringLiteral("0.10"));
+        // im Swiss QR Code ohne Tausendertrennzeichen, immer zwei Nachkommastellen
+        Bill b;
+        b.account = QStringLiteral("CH5800791123000889012");
+        b.amount = QStringLiteral("1'234,5");
+        QCOMPARE(payload(b).split(QLatin1Char('\n')).value(18), QStringLiteral("1234.50"));
+        QCOMPARE(payload(b).split(QLatin1Char('\n')).value(19), QStringLiteral("CHF"));
+    }
+
+    // Masse nach dem Style Guide: Empfangsschein 62 mm, Zahlteil 148 mm, QR-Code 46 × 46 mm mit Kreuz 7 × 7 mm,
+    // Fehlerkorrektur M; Beschriftung in der gewählten Sprache
+    void qrBillLayoutDimensions()
+    {
+        QrBillObject bill;
+        bill.setValue(QStringLiteral("account"), QStringLiteral("CH44 3199 9123 0008 8901 2"));
+        bill.setValue(QStringLiteral("creditorName"), QStringLiteral("Max Muster & Söhne"));
+        bill.setValue(QStringLiteral("creditorStreet"), QStringLiteral("Musterstrasse"));
+        bill.setValue(QStringLiteral("creditorBuilding"), QStringLiteral("123"));
+        bill.setValue(QStringLiteral("creditorPostalCode"), QStringLiteral("8000"));
+        bill.setValue(QStringLiteral("creditorTown"), QStringLiteral("Seldwyla"));
+        bill.setValue(QStringLiteral("amount"), QStringLiteral("2500.25"));
+        bill.setReferenceType(qrbill::Reference::Qr);
+        bill.setValue(QStringLiteral("reference"), QStringLiteral("210000000003139471430009017"));
+        QVERIFY2(bill.isValid(), qPrintable(bill.problems().value(0).message));
+        const QrBillObject::Drawing& d = bill.drawing();
+        QCOMPARE(d.receipt, QRectF(0, 0, 62, 105));
+        QCOMPARE(d.payment, QRectF(62, 0, 148, 105));
+        QCOMPARE(d.receipt.width() + d.payment.width(), 210.0);
+        QCOMPARE(d.qrRect, QRectF(67, 17, 46, 46));
+        QCOMPARE(d.crossRect, QRectF(86.5, 36.5, 7, 7));
+        const QRectF modules = d.qr.boundingRect();
+        QVERIFY2(std::abs(modules.width() - 46.0) < 1e-6 && std::abs(modules.height() - 46.0) < 1e-6, qPrintable(QString::number(modules.width())));
+        QVERIFY(std::abs(modules.left() - 67.0) < 1e-6 && std::abs(modules.top() - 17.0) < 1e-6);
+        // Fehlerkorrektur M, kleinste Version, nicht angehoben
+        const qr::Matrix& m = bill.matrix();
+        QCOMPARE(m.errorCorrection, 1);
+        QVERIFY2(m.version >= 5 && m.version <= 25, qPrintable(QString::number(m.version)));
+        QCOMPARE(qr::encode(bill.payload(), 1, nullptr, false).version, m.version);
+        // Schweizerkreuz: Quadrat schwarz, Kreuzbalken weiss, Rand des 7-mm-Felds weiss
+        QVERIFY(d.qr.contains(QPointF(87.5, 37.5)));
+        QVERIFY(!d.qr.contains(QPointF(90.0, 40.0)));
+        QVERIFY(!d.qr.contains(QPointF(90.0, 38.6)));
+        QVERIFY(!d.qr.contains(QPointF(86.7, 40.0)));
+        // ohne Trennlinien bleibt alles innerhalb von 210 × 105 mm
+        bill.setSeparator(QrBillObject::Separator::None);
+        const QRectF all = bill.drawing().all.boundingRect();
+        QVERIFY2(QRectF(0, 0, 210, 105).contains(all), qPrintable(QStringLiteral("%1 %2 %3 %4").arg(all.left()).arg(all.top()).arg(all.right()).arg(all.bottom())));
+        // Texte des Empfangsscheins links von 57 mm, Angaben des Zahlteils ab 118 mm
+        auto textsIn = [&](const QRectF& area) {
+            int n = 0;
+            for (const TextPiece& piece : bill.drawing().texts)
+                if (area.contains(piece.path.boundingRect()))
+                    ++n;
+            return n;
+        };
+        QVERIFY(textsIn(QRectF(5, 5, 52, 95)) >= 10);
+        QVERIFY(textsIn(QRectF(118, 5, 87, 85)) >= 8);
+        QCOMPARE(bill.boundingRect(), QRectF(0, 0, 210, 105));
+        // Sprache: leer = Sprache der Seite, sonst die gewählte
+        QCOMPARE(bill.shownLanguage(), QStringLiteral("de"));
+        bill.resolve({}, QStringLiteral("fr-CH"));
+        QCOMPARE(bill.shownLanguage(), QStringLiteral("fr"));
+        bill.setLanguage(QStringLiteral("it"));
+        QCOMPARE(bill.shownLanguage(), QStringLiteral("it"));
+        QCOMPARE(qrbill::label(qrbill::Label::PaymentPart, QStringLiteral("it")), QStringLiteral("Sezione pagamento"));
+        QCOMPARE(qrbill::label(qrbill::Label::Account, QStringLiteral("fr")), QStringLiteral("Compte / Payable à"));
+        QCOMPARE(qrbill::label(qrbill::Label::Receipt, QStringLiteral("rm")), QStringLiteral("Quittanza"));
+        QCOMPARE(qrbill::label(qrbill::Label::AcceptancePoint, QStringLiteral("es")), QStringLiteral("Acceptance point"));
+        // Knoten lassen sich nicht kopieren: über die Datei
+        auto copyOf = [](const QrBillObject& b) {
+            std::unique_ptr<Node> n = serial::fromJson(serial::toJson(b, serial::Ids::Drop), serial::Ids::Drop);
+            return std::unique_ptr<QrBillObject>(static_cast<QrBillObject*>(n.release()));
+        };
+        // ohne Betrag und Zahlungspflichtigen: Felder mit Eckmarken (Empfangsschein und Zahlteil)
+        const std::unique_ptr<QrBillObject> blank = copyOf(bill);
+        blank->setValue(QStringLiteral("amount"), QString());
+        QVERIFY(blank->isValid());
+        const QRectF marks = blank->drawing().ink.boundingRect();
+        QVERIFY2(marks.left() < 6.0 && marks.right() > 180.0, qPrintable(QStringLiteral("%1 %2").arg(marks.left()).arg(marks.right())));
+        // ungültig: Warnung statt QR-Code
+        const std::unique_ptr<QrBillObject> broken = copyOf(bill);
+        broken->setValue(QStringLiteral("account"), QStringLiteral("CH4431999123000889013"));
+        QVERIFY(!broken->isValid());
+        QVERIFY(broken->payload().isEmpty());
+        QVERIFY(broken->drawing().qr.isEmpty());
+        QVERIFY(!broken->drawing().alert.isEmpty());
+        bool red = false;
+        for (const TextPiece& piece : broken->drawing().texts)
+            red = red || (piece.color && *piece.color == Color(0xC0, 0x39, 0x2B));
+        QVERIFY(red);
+    }
+
+    void qrBillSerializationRoundTrip()
+    {
+        QrBillObject bill;
+        bill.setValue(QStringLiteral("account"), QStringLiteral("CH58 0079 1123 0008 8901 2"));
+        bill.setValue(QStringLiteral("creditorName"), QStringLiteral("Muster AG"));
+        bill.setValue(QStringLiteral("debtorName"), QStringLiteral("{Name}"));
+        bill.setValue(QStringLiteral("message"), QStringLiteral("Rechnung [YYYY]-17"));
+        bill.setLink(QStringLiteral("amount"), QrBillObject::CellLink{4711, 8, 5});
+        bill.setCurrency(QStringLiteral("EUR"));
+        bill.setReferenceType(qrbill::Reference::Creditor);
+        bill.setLanguage(QStringLiteral("en"));
+        bill.setSeparator(QrBillObject::Separator::Hint);
+        bill.setFontFamily(QStringLiteral("Liberation Sans"));
+        bill.setWhiteBackground(false);
+        bill.setTransform(QTransform::fromTranslate(0, 192));
+        const QJsonObject json = serial::toJson(bill, serial::Ids::Keep);
+        QCOMPARE(json.value(QStringLiteral("type")).toString(), QStringLiteral("qrbill"));
+        QCOMPARE(json.value(QStringLiteral("links")).toObject().value(QStringLiteral("amount")).toObject().value(QStringLiteral("cell")).toString(),
+                 QStringLiteral("F9"));
+        QString error;
+        const std::unique_ptr<Node> back = serial::fromJson(json, serial::Ids::Keep, &error);
+        const auto* copy = node_cast<QrBillObject>(back.get());
+        QVERIFY2(copy, qPrintable(error));
+        QCOMPARE(copy->values(), bill.values());
+        QCOMPARE(copy->links(), bill.links());
+        QCOMPARE(copy->currency(), QStringLiteral("EUR"));
+        QVERIFY(copy->referenceType() == qrbill::Reference::Creditor);
+        QCOMPARE(copy->language(), QStringLiteral("en"));
+        QVERIFY(copy->separator() == QrBillObject::Separator::Hint);
+        QCOMPARE(copy->fontFamily(), QStringLiteral("Liberation Sans"));
+        QVERIFY(!copy->whiteBackground());
+        QCOMPARE(copy->transform(), bill.transform());
+        QCOMPARE(serial::toJson(*copy, serial::Ids::Keep), json);
+        // ohne Angaben: Vorgaben
+        QrBillObject plain;
+        plain.readProperties(QJsonObject{});
+        QCOMPARE(plain.currency(), QStringLiteral("CHF"));
+        QVERIFY(plain.referenceType() == qrbill::Reference::None);
+        QVERIFY(plain.separator() == QrBillObject::Separator::Scissors);
+        QCOMPARE(plain.fontFamily(), QStringLiteral("Arial"));
+        QVERIFY(plain.whiteBackground());
+        QVERIFY(plain.language().isEmpty());
+        // Die Tabelle ist ein Verweis: Kopien zeigen auf die mitkopierte Tabelle
+        QVERIFY(serial::referenceKeys().contains(QStringLiteral("linkTable")));
+        const QJsonObject moved =
+            serial::rewriteReferences(json, [](const QString&, const QString& id) { return id == QLatin1String("4711") ? QStringLiteral("815") : id; })
+                .toObject();
+        QrBillObject relinked;
+        relinked.readProperties(moved);
+        QCOMPARE(relinked.link(QStringLiteral("amount"))->table, NodeId(815));
+        QCOMPARE(QrBillObject::parseCellAddress(QStringLiteral("AA10")), (std::optional<std::pair<int, int>>{{9, 26}}));
+        QCOMPARE(QrBillObject::cellAddress(9, 26), QStringLiteral("AA10"));
+    }
+
+    // Kernpunkt: Der Betrag kommt aus einer Tabellenzelle (Total) und folgt jeder Änderung der Tabelle
+    void qrBillFollowsTableTotal()
+    {
+        Document doc;
+        NodeId tableId = InvalidNodeId, billId = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Rechnung"));
+            auto table = std::make_unique<TableObject>(QSizeF(120, 30), 4, 3);
+            table->setCellText(0, 0, QStringLiteral("Arbeit"));
+            table->setCellText(0, 1, QStringLiteral("2"));
+            table->setCellText(0, 2, QStringLiteral("=B1*90"));
+            table->setCellText(1, 0, QStringLiteral("Material"));
+            table->setCellText(1, 1, QStringLiteral("1"));
+            table->setCellText(1, 2, QStringLiteral("=B2*45.5"));
+            table->setCellText(2, 0, QStringLiteral("MWST 8.1 %"));
+            table->setCellText(2, 2, QStringLiteral("=RUNDEN((C1+C2)*0.081;2)"));
+            table->setCellText(3, 0, QStringLiteral("Total CHF"));
+            table->setCellText(3, 2, QStringLiteral("=RUNDEN((C1+C2+C3)*20;0)/20"));
+            table->setCellNumberFormat(3, 2, QStringLiteral("n:2:1"));
+            tableId = tx.insert(firstLayer(doc, 0), -1, std::move(table));
+            auto bill = std::make_unique<QrBillObject>();
+            bill->setValue(QStringLiteral("account"), QStringLiteral("CH5800791123000889012"));
+            bill->setValue(QStringLiteral("creditorName"), QStringLiteral("Sanitär Huber GmbH"));
+            bill->setValue(QStringLiteral("creditorPostalCode"), QStringLiteral("8998"));
+            bill->setValue(QStringLiteral("creditorTown"), QStringLiteral("Lindenegg"));
+            bill->setLink(QStringLiteral("amount"), QrBillObject::CellLink{tableId, 3, 2});
+            bill->setTransform(QTransform::fromTranslate(0, 192));
+            billId = tx.insert(firstLayer(doc, 0), -1, std::move(bill));
+            tx.commit();
+        }
+        const auto* bill = doc.findAs<QrBillObject>(billId);
+        QVERIFY(bill);
+        // (180 + 45.50) * 1.081 = 243.77 → auf 5 Rappen gerundet 243.75
+        QVERIFY2(bill->isValid(), qPrintable(bill->problems().value(0).message));
+        QCOMPARE(bill->resolvedValue(QStringLiteral("amount")), QStringLiteral("243.75"));
+        QVERIFY(bill->payload().contains(QStringLiteral("\n243.75\nCHF\n")));
+        const QString before = bill->payload();
+        // Menge ändern: Total, Betrag und QR-Code folgen
+        {
+            Transaction tx(doc, QStringLiteral("Menge"));
+            tx.modify<TableObject>(tableId, [](TableObject& t) { t.setCellText(0, 1, QStringLiteral("10")); });
+            tx.commit();
+        }
+        // (900 + 45.50) * 1.081 = 1022.09 → 1022.10
+        QCOMPARE(bill->resolvedValue(QStringLiteral("amount")), QStringLiteral("1022.10"));
+        QVERIFY(bill->payload().contains(QStringLiteral("\n1022.10\nCHF\n")));
+        QVERIFY(bill->payload() != before);
+        doc.undo();
+        QCOMPARE(bill->payload(), before);
+        // Tabelle gelöscht: deutliche Meldung statt eines falschen QR-Codes
+        {
+            Transaction tx(doc, QStringLiteral("Löschen"));
+            tx.remove(tableId);
+            tx.commit();
+        }
+        QVERIFY(!bill->isValid());
+        QVERIFY(bill->problems().first().message.contains(QStringLiteral("Tabelle")));
+        QVERIFY(bill->drawing().qr.isEmpty());
+        doc.undo();
+        QVERIFY(bill->isValid());
+        QCOMPARE(bill->payload(), before);
+    }
+
+    void qrBillMergeFields()
+    {
+        QrBillObject bill;
+        bill.setValue(QStringLiteral("account"), QStringLiteral("CH5800791123000889012"));
+        bill.setValue(QStringLiteral("creditorName"), QStringLiteral("Turnverein Talwil"));
+        bill.setValue(QStringLiteral("creditorPostalCode"), QStringLiteral("8999"));
+        bill.setValue(QStringLiteral("creditorTown"), QStringLiteral("Talwil"));
+        bill.setValue(QStringLiteral("amount"), QStringLiteral("{Beitrag}"));
+        bill.setValue(QStringLiteral("debtorName"), QStringLiteral("{Vorname} {Name}"));
+        bill.setValue(QStringLiteral("debtorStreet"), QStringLiteral("{Strasse}"));
+        bill.setValue(QStringLiteral("debtorPostalCode"), QStringLiteral("{PLZ}"));
+        bill.setValue(QStringLiteral("debtorTown"), QStringLiteral("{Ort}"));
+        bill.setValue(QStringLiteral("debtorCountry"), QStringLiteral("CH"));
+        bill.setValue(QStringLiteral("message"), QStringLiteral("Jahresbeitrag {Jahr}"));
+        // ohne Datensatz: Meldung je Feld, kein QR-Code
+        QVERIFY(!bill.isValid());
+        QCOMPARE(bill.problems().first().field, QStringLiteral("amount"));
+        QVERIFY(bill.problems().first().message.contains(QStringLiteral("{Beitrag}")));
+        TextObject::MergeRecord record;
+        record.id = 1;
+        record.values = {{QStringLiteral("Beitrag"), QStringLiteral("120.00")}, {QStringLiteral("Vorname"), QStringLiteral("Anna")},
+                         {QStringLiteral("Name"), QStringLiteral("Keller")},    {QStringLiteral("Strasse"), QStringLiteral("Hauptgasse 3")},
+                         {QStringLiteral("PLZ"), QStringLiteral("8999")},       {QStringLiteral("Ort"), QStringLiteral("Talwil")},
+                         {QStringLiteral("Jahr"), QStringLiteral("2027")}};
+        {
+            const TextObject::MergeScope scope(record);
+            QVERIFY2(bill.isValid(), qPrintable(bill.problems().value(0).message));
+            QVERIFY2(bill.payload().contains(QStringLiteral("\n120.00\nCHF\nS\nAnna Keller\nHauptgasse 3\n\n8999\nTalwil\nCH\nNON\n\nJahresbeitrag 2027\nEPD")),
+                     qPrintable(bill.payload()));
+        }
+        TextObject::MergeRecord second = record;
+        second.id = 2;
+        second.values.insert(QStringLiteral("Beitrag"), QStringLiteral("60"));
+        second.values.insert(QStringLiteral("Vorname"), QStringLiteral("Ben"));
+        {
+            const TextObject::MergeScope scope(second);
+            QVERIFY(bill.payload().contains(QStringLiteral("\n60.00\nCHF\nS\nBen Keller\n")));
+        }
+        QVERIFY(!bill.isValid());
+        // Vorlagen: Datumsfelder auch in der QR-Rechnung
+        Document doc;
+        NodeId id = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("QR"));
+            auto b = std::make_unique<QrBillObject>();
+            b->setValue(QStringLiteral("billing"), QStringLiteral("//S1/10/17/11/[YY][MM][DD]"));
+            id = tx.insert(firstLayer(doc, 0), -1, std::move(b));
+            tx.commit();
+        }
+        QCOMPARE(templatefields::fillDocument(doc, QDateTime(QDate(2026, 12, 7), QTime(9, 0))), 1);
+        QCOMPARE(doc.findAs<QrBillObject>(id)->value(QStringLiteral("billing")), QStringLiteral("//S1/10/17/11/261207"));
+    }
+
+    // Einsprachiges Dokument aus einer englischen/italienischen Vorlage: Silbentrennung in der Sprache der Vorlage, nicht
+    // Deutsch (Übersetzung der Vorlagen 08.12.: «pie-ce», «smalti-amo»)
+    void hyphenationFollowsTemplateLanguage()
+    {
+        Document doc;
+        NodeId id = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Text"));
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(80, 60));
+            t->setPlainText(QStringLiteral("Every piece is unique"), CharFormat(QStringLiteral("Arial"), 10));
+            id = tx.insert(firstLayer(doc, 0), -1, std::move(t));
+            tx.commit();
+        }
+        QCOMPARE(doc.findAs<TextObject>(id)->hyphenationLanguage(), QString()); // ohne Angabe: Deutsch wie bisher
+        doc.setTemplateLanguage(QStringLiteral("en"));
+        QCOMPARE(doc.findAs<TextObject>(id)->hyphenationLanguage(), QStringLiteral("en"));
+        doc.setTemplateLanguage(QStringLiteral("it"));
+        QCOMPARE(doc.findAs<TextObject>(id)->hyphenationLanguage(), QStringLiteral("it"));
+        const Hyphenator* italian = Hyphenator::forLanguage(QStringLiteral("it"));
+        QVERIFY(italian && italian != &Hyphenator::german());
+        QVERIFY(!italian->hyphenated(QStringLiteral("smaltiamo")).contains(QStringLiteral("smalti-amo")));
+    }
+
+    // Schmales geschütztes Leerzeichen (U+202F) in einer Schrift ohne dieses Zeichen: Mengentext setzt es wie ein
+    // geschütztes Leerzeichen, ohne Ersatzschrift (sonst höhere Zeile oder Ersatzkästchen; Vorlagen fr 08.12.)
+    void narrowNoBreakSpaceWithoutGlyph()
+    {
+        QString family;
+        for (const QString& f : QFontDatabase::families()) {
+            QFont font(f);
+            font.setPixelSize(40);
+            const QRawFont raw = QRawFont::fromFont(font);
+            if (raw.isValid() && raw.familyName() == f && raw.supportsCharacter(QChar(0x00A0)) && raw.supportsCharacter(QLatin1Char('B'))
+                && !raw.supportsCharacter(QChar(0x202F))) {
+                family = f;
+                break;
+            }
+        }
+        if (family.isEmpty())
+            QSKIP("keine Schrift ohne U+202F installiert");
+        auto make = [&](QChar space) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(120, 40));
+            t->setPlainText(QStringLiteral("Bonjour") + space + QStringLiteral("!\nBonjour") + space + QStringLiteral("?"),
+                            CharFormat(family, 10));
+            return t;
+        };
+        const auto narrow = make(QChar(0x202F));
+        const auto plain = make(QChar(0x00A0));
+        QCOMPARE(narrow->baselines().size(), 2);
+        QCOMPARE(narrow->baselines(), plain->baselines());
+        QCOMPARE(narrow->path().boundingRect(), plain->path().boundingRect());
+        QVERIFY(narrow->plainText().contains(QChar(0x202F))); // das Dokument behält das Zeichen
+    }
+
+
+    // --- QR-Rechnung: Zahlungsempfänger aus den Optionen (qr-daten) ----------------------------------------------------
+
+    // Konto und Adresse aus den Optionen zusammenführen: Prüfung nur des Zahlungsempfängers, Rechnung mit diesen Angaben;
+    // Herkunft eigene Felder, Optionen, Kopie, fehlt
+    void qrBillOptionsCreditorMerge()
+    {
+        using namespace qrbill;
+        const auto restore = qScopeGuard([] {
+            setOptionsCreditor({});
+            setOptionsAvailable(false);
+        });
+        Creditor c;
+        QVERIFY(c.isEmpty());
+        c.address.country = QStringLiteral("CH");
+        QVERIFY(c.isEmpty()); // das Land allein zählt nicht
+        QStringList fields;
+        for (const Problem& p : validateCreditor(c))
+            fields << p.field;
+        QCOMPARE(fields, (QStringList{QStringLiteral("account"), QStringLiteral("creditorName"), QStringLiteral("creditorPostalCode"),
+                                      QStringLiteral("creditorTown")}));
+        // Musterdaten der Implementation Guidelines (Robert Schneider AG, Biel)
+        c.account = QStringLiteral("CH58 0079 1123 0008 8901 2");
+        c.address = {QStringLiteral("Robert Schneider AG"), QStringLiteral("Rue du Lac"), QStringLiteral("1268"), QStringLiteral("2501"),
+                     QStringLiteral("Biel"), QStringLiteral("CH")};
+        QVERIFY(!c.isEmpty());
+        QVERIFY(validateCreditor(c).isEmpty());
+        Creditor qrIban = c;
+        qrIban.account = QStringLiteral("CH44 3199 9123 0008 8901 2");
+        QVERIFY(validateCreditor(qrIban).isEmpty()); // QR-IBAN: die Referenz zählt erst in der Rechnung
+        Creditor wrong = c;
+        wrong.account = QStringLiteral("CH58 0079 1123 0008 8901 3");
+        QCOMPARE(validateCreditor(wrong).size(), 1);
+        QCOMPARE(validateCreditor(wrong).first().field, QStringLiteral("account"));
+        Bill b;
+        b.account = QStringLiteral("CH4431999123000889012");
+        b.creditor.name = QStringLiteral("Alt");
+        b.amount = QStringLiteral("10");
+        const Bill merged = withCreditor(b, c);
+        QCOMPARE(merged.account, c.account);
+        QCOMPARE(merged.creditor, c.address);
+        QCOMPARE(merged.amount, QStringLiteral("10"));
+
+        using Source = QrBillObject::CreditorSource;
+        QrBillObject bill;
+        QVERIFY(!bill.creditorFromOptions());
+        bill.setValue(QStringLiteral("account"), QStringLiteral("CH44 3199 9123 0008 8901 2"));
+        bill.setValue(QStringLiteral("creditorName"), QStringLiteral("Eigene GmbH"));
+        bill.setValue(QStringLiteral("creditorPostalCode"), QStringLiteral("3000"));
+        bill.setValue(QStringLiteral("creditorTown"), QStringLiteral("Bern"));
+        bill.setValue(QStringLiteral("amount"), QStringLiteral("199.95"));
+        QVERIFY(bill.creditorSource() == Source::Own);
+        setOptionsCreditor(c);
+        QVERIFY(bill.creditorSource() == Source::Own); // Schalter aus: die Optionen zählen nicht
+        QCOMPARE(bill.bill().creditor.name, QStringLiteral("Eigene GmbH"));
+        bill.setCreditorFromOptions(true);
+        QVERIFY(bill.creditorSource() == Source::Options);
+        QCOMPARE(bill.bill().account, c.account);
+        QCOMPARE(bill.bill().creditor, c.address);
+        QVERIFY2(bill.isValid(), qPrintable(bill.problems().value(0).message));
+        QVERIFY(bill.payload().contains(QStringLiteral("\nCH5800791123000889012\nS\nRobert Schneider AG\nRue du Lac\n1268\n2501\nBiel\nCH\n")));
+        // Optionen geändert: die Rechnung folgt sofort
+        Creditor other = c;
+        other.address.name = QStringLiteral("Robert Schneider SA");
+        setOptionsCreditor(other);
+        QVERIFY(bill.payload().contains(QStringLiteral("\nRobert Schneider SA\n")));
+        // Optionen leer: die eigenen Felder als Kopie (hier eine QR-IBAN ohne QR-Referenz: ungültig, aber nicht «fehlt»)
+        setOptionsCreditor({});
+        QVERIFY(bill.creditorSource() == Source::Copy);
+        QCOMPARE(bill.bill().creditor.name, QStringLiteral("Eigene GmbH"));
+        QVERIFY(!bill.creditorMissing());
+        // ohne Kopie: ein deutlicher Befund statt «IBAN fehlt», «Name fehlt» …, auch in der Zeichnung
+        QrBillObject empty;
+        empty.setCreditorFromOptions(true);
+        empty.setValue(QStringLiteral("amount"), QStringLiteral("10"));
+        QVERIFY(empty.creditorSource() == Source::Missing);
+        QVERIFY(empty.creditorMissing());
+        const QList<Problem> problems = empty.problems();
+        QCOMPARE(problems.size(), 1);
+        QCOMPARE(problems.first().field, QrBillObject::missingCreditorField());
+        QCOMPARE(problems.first().message, QrBillObject::missingCreditorText());
+        QVERIFY(problems.first().message.contains(QStringLiteral("Extras › Optionen › Global › QR-Rechnung")));
+        QVERIFY(empty.payload().isEmpty());
+        // Ohne Zugriff auf die Optionen (Werkzeug ohne Fenster, Vorschaubild): neutrales graues Muster, kein Rot
+        QVERIFY(!optionsAvailable());
+        QVERIFY(empty.showsSample());
+        QVERIFY(empty.drawing().alert.isEmpty());
+        QVERIFY(empty.drawing().qr.isEmpty());
+        QVERIFY(!empty.drawing().sample.isEmpty());
+        QVERIFY(empty.drawing().sample.boundingRect().intersects(empty.drawing().qrRect));
+        for (const TextPiece& piece : empty.drawing().texts)
+            QVERIFY(!piece.color || *piece.color != Color(0xC0, 0x39, 0x2B));
+        // Im Programm (Optionen erreichbar): roter Hinweis statt Muster
+        setOptionsAvailable(true);
+        QVERIFY(!empty.showsSample());
+        QVERIFY(!empty.drawing().alert.isEmpty());
+        QVERIFY(empty.drawing().sample.isEmpty());
+        QCOMPARE(empty.problems().first().message, QrBillObject::missingCreditorText());
+        // Optionen nachträglich ausgefüllt: gültig, ohne Änderung am Objekt
+        setOptionsCreditor(c);
+        QVERIFY(!empty.creditorMissing());
+        QVERIFY2(empty.isValid(), qPrintable(empty.problems().value(0).message));
+        QVERIFY(!empty.drawing().qr.isEmpty());
+        // Eigenschaftsleiste: Schalter aus übernimmt die angezeigten Angaben, wenn die eigenen Felder leer sind
+        QVERIFY(empty.setPropertyValue(QStringLiteral("qrbillCreditorFromOptions"), false));
+        QVERIFY(!empty.creditorFromOptions());
+        QCOMPARE(empty.value(QStringLiteral("creditorName")), QStringLiteral("Robert Schneider AG"));
+        QCOMPARE(empty.value(QStringLiteral("account")), c.account);
+        QVERIFY(empty.isValid());
+        QVERIFY(empty.setPropertyValue(QStringLiteral("qrbillCreditorFromOptions"), true));
+        QCOMPARE(empty.propertyValue(QStringLiteral("qrbillCreditorFromOptions")).toBool(), true);
+    }
+
+    // In der Datei: Schalter «creditorFromOptions» und die Kopie der verwendeten Angaben (ein anderer Rechner ohne eigene
+    // Angaben zeigt dieselbe Rechnung, einer mit eigenen Angaben seine); ältere Dateien haben den Schalter aus
+    void qrBillCreditorFromOptionsRoundTrip()
+    {
+        using namespace qrbill;
+        const auto restore = qScopeGuard([] { setOptionsCreditor({}); });
+        auto copyOf = [](const QJsonObject& json) {
+            std::unique_ptr<Node> n = serial::fromJson(json, serial::Ids::Keep);
+            return std::unique_ptr<QrBillObject>(static_cast<QrBillObject*>(n.release()));
+        };
+        QrBillObject bill;
+        bill.setCreditorFromOptions(true);
+        bill.setValue(QStringLiteral("amount"), QStringLiteral("2202.55"));
+        bill.setValue(QStringLiteral("debtorName"), QStringLiteral("Pia-Maria Rutschmann-Schnyder"));
+        bill.setValue(QStringLiteral("debtorStreet"), QStringLiteral("Grosse Marktgasse"));
+        bill.setValue(QStringLiteral("debtorBuilding"), QStringLiteral("28"));
+        bill.setValue(QStringLiteral("debtorPostalCode"), QStringLiteral("9400"));
+        bill.setValue(QStringLiteral("debtorTown"), QStringLiteral("Rorschach"));
+        // Zahlungsempfänger fehlt: nichts kopiert
+        QJsonObject json = serial::toJson(bill, serial::Ids::Keep);
+        QVERIFY(json.value(QStringLiteral("creditorFromOptions")).toBool());
+        QVERIFY(!json.value(QStringLiteral("values")).toObject().contains(QStringLiteral("account")));
+        // Angaben aus den Optionen: als Kopie in der Datei, eigene Verknüpfungen des Zahlungsempfängers nicht
+        Creditor c;
+        c.account = QStringLiteral("CH58 0079 1123 0008 8901 2");
+        c.address = {QStringLiteral("Robert Schneider AG"), QStringLiteral("Rue du Lac"), QStringLiteral("1268"), QStringLiteral("2501"),
+                     QStringLiteral("Biel"), QStringLiteral("CH")};
+        setOptionsCreditor(c);
+        bill.setLink(QStringLiteral("creditorName"), QrBillObject::CellLink{4711, 0, 0});
+        const QString payload = bill.payload();
+        QVERIFY2(!payload.isEmpty(), qPrintable(bill.problems().value(0).message));
+        json = serial::toJson(bill, serial::Ids::Keep);
+        const QJsonObject values = json.value(QStringLiteral("values")).toObject();
+        QCOMPARE(values.value(QStringLiteral("account")).toString(), c.account);
+        QCOMPARE(values.value(QStringLiteral("creditorName")).toString(), QStringLiteral("Robert Schneider AG"));
+        QCOMPARE(values.value(QStringLiteral("creditorStreet")).toString(), QStringLiteral("Rue du Lac"));
+        QCOMPARE(values.value(QStringLiteral("creditorTown")).toString(), QStringLiteral("Biel"));
+        QVERIFY(!json.value(QStringLiteral("links")).toObject().contains(QStringLiteral("creditorName")));
+        // Dasselbe Dokument auf einem Rechner ohne Angaben in den Optionen: die Kopie, dieselbe Rechnung
+        setOptionsCreditor({});
+        const std::unique_ptr<QrBillObject> elsewhere = copyOf(json);
+        QVERIFY(elsewhere);
+        QVERIFY(elsewhere->creditorFromOptions());
+        QVERIFY(elsewhere->creditorSource() == QrBillObject::CreditorSource::Copy);
+        QCOMPARE(elsewhere->payload(), payload);
+        // … und auf einem Rechner mit eigenen Angaben: dessen Optionen haben Vorrang
+        Creditor mine = c;
+        mine.address.name = QStringLiteral("Andere Firma AG");
+        setOptionsCreditor(mine);
+        QVERIFY(elsewhere->creditorSource() == QrBillObject::CreditorSource::Options);
+        QVERIFY(elsewhere->payload().contains(QStringLiteral("\nAndere Firma AG\n")));
+        // Schalter aus: die eigenen Felder, die Optionen zählen nicht
+        elsewhere->setCreditorFromOptions(false);
+        QCOMPARE(elsewhere->payload(), payload);
+        // Rundlauf ohne Optionen: unverändert; ältere Dateien ohne den Schalter
+        setOptionsCreditor({});
+        const QJsonObject again = serial::toJson(*copyOf(json), serial::Ids::Keep);
+        QCOMPARE(again, json);
+        QJsonObject old = json;
+        old.remove(QStringLiteral("creditorFromOptions"));
+        QVERIFY(!copyOf(old)->creditorFromOptions());
+        QrBillObject plain;
+        plain.readProperties(QJsonObject{});
+        QVERIFY(!plain.creditorFromOptions());
+        QVERIFY(!serial::toJson(plain, serial::Ids::Keep).contains(QStringLiteral("creditorFromOptions")));
+    }
+
+    // --- CI-Pakete, Kaskade, Signatur, Dokumentverweis, Projekte (ROKA 07.12.2026) ----------------------------------
+private:
+    static QMap<QString, QByteArray> ciZipEntries(const QByteArray& zip)
+    {
+        QMap<QString, QByteArray> out;
+        mz_zip_archive a;
+        mz_zip_zero_struct(&a);
+        if (!mz_zip_reader_init_mem(&a, zip.constData(), size_t(zip.size()), 0))
+            return out;
+        for (mz_uint i = 0; i < mz_zip_reader_get_num_files(&a); ++i) {
+            char name[512];
+            mz_zip_reader_get_filename(&a, i, name, sizeof(name));
+            size_t size = 0;
+            void* p = mz_zip_reader_extract_to_heap(&a, i, &size, 0);
+            out.insert(QString::fromUtf8(name), QByteArray(static_cast<const char*>(p), qsizetype(size)));
+            mz_free(p);
+        }
+        mz_zip_reader_end(&a);
+        return out;
+    }
+    static QByteArray ciZip(const QMap<QString, QByteArray>& entries)
+    {
+        mz_zip_archive a;
+        mz_zip_zero_struct(&a);
+        mz_zip_writer_init_heap(&a, 0, 4096);
+        const QByteArray mime = entries.value(QStringLiteral("mimetype"));
+        mz_zip_writer_add_mem(&a, "mimetype", mime.constData(), size_t(mime.size()), MZ_NO_COMPRESSION);
+        for (auto it = entries.cbegin(); it != entries.cend(); ++it)
+            if (it.key() != QLatin1String("mimetype"))
+                mz_zip_writer_add_mem(&a, it.key().toUtf8().constData(), it.value().constData(), size_t(it.value().size()), MZ_DEFAULT_COMPRESSION);
+        void* buf = nullptr;
+        size_t size = 0;
+        mz_zip_writer_finalize_heap_archive(&a, &buf, &size);
+        const QByteArray out(static_cast<const char*>(buf), qsizetype(size));
+        mz_zip_writer_end(&a);
+        mz_free(buf);
+        return out;
+    }
+    // Kunden-CI wie im Video: erfundene Firma, Schriftnamen nur als Text (keine installierte Schrift nötig)
+    static ci::Package ciCustomer()
+    {
+        ci::Package p = ci::Package::create(QStringLiteral("Rösterei Talwind"), ci::Level::Customer);
+        p.elements << ci::Element::makeColor(QStringLiteral("Hausrot"), Color(0xc8, 0x10, 0x2e), true)
+                   << ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x1f, 0x5f, 0xae))
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), CharFormat(QStringLiteral("Testschrift Sans"), 28, true), {}, {}}, true)
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Grundtext"), CharFormat(QStringLiteral("Testschrift Serif"), 10), {}, {}})
+                   << ci::Element::makeCharacter(CharacterStyle{QStringLiteral("Betont"), CharFormat(QStringLiteral("Testschrift Sans"), 10, true)})
+                   << ci::Element::makeFont(QStringLiteral("Hausschrift"), QStringLiteral("Testschrift Sans"), true)
+                   << ci::Element::makeVariable(QStringLiteral("Impressum"), QStringLiteral("Rösterei Talwind, Musterweg 1, 9999 Beispielhausen"), true);
+        ci::PageSetup page;
+        page.top = 20;
+        page.bottom = 25;
+        page.inner = 18;
+        page.outer = 15;
+        page.columns = 2;
+        page.gutter = 6;
+        page.baseline = 4.5;
+        p.elements << ci::Element{ci::Kind::Page, QStringLiteral("Seite"), true, page.toJson()};
+        return p;
+    }
+
+private slots:
+    void ciEd25519Vectors()
+    {
+        // RFC 8032, Abschnitt 7.1, Test 1 und 2
+        const ed25519::KeyPair k1 = ed25519::fromSeed(QByteArray::fromHex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"));
+        QCOMPARE(k1.publicKey.toHex(), QByteArray("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"));
+        const QByteArray s1 = ed25519::sign(QByteArray(), k1.secretKey);
+        QCOMPARE(s1.toHex(), QByteArray("e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"));
+        QVERIFY(ed25519::verify(QByteArray(), s1, k1.publicKey));
+        const ed25519::KeyPair k2 = ed25519::fromSeed(QByteArray::fromHex("4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb"));
+        QCOMPARE(k2.publicKey.toHex(), QByteArray("3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"));
+        const QByteArray s2 = ed25519::sign(QByteArray::fromHex("72"), k2.secretKey);
+        QCOMPARE(s2.toHex(), QByteArray("92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"));
+        // Andere Nachricht bzw. anderer Schlüssel: ungültig
+        QVERIFY(!ed25519::verify(QByteArray::fromHex("73"), s2, k2.publicKey));
+        QVERIFY(!ed25519::verify(QByteArray::fromHex("72"), s2, k1.publicKey));
+        // Zufällige Schlüssel sind verschieden und passen zu sich
+        const ed25519::KeyPair a = ed25519::generate(), b = ed25519::generate();
+        QVERIFY(a.isValid() && b.isValid() && a.publicKey != b.publicKey);
+        QVERIFY(ed25519::verify("CI", ed25519::sign("CI", a.secretKey), a.publicKey));
+        QCOMPARE(ed25519::fingerprint(k1.publicKey).size(), 19);
+    }
+
+    void ciPackageRoundTrip()
+    {
+        ci::Package p = ciCustomer();
+        p.description = QStringLiteral("Erfundenes Beispiel");
+        p.foreignColors = false;
+        p.trustedKeys << ed25519::fromSeed(QByteArray(32, 'a')).publicKey;
+        p.parent = ci::ParentRef{QStringLiteral("1234"), QStringLiteral("Dach"), QStringLiteral("../dach.vci")};
+        // Logo mit einem Bild und einer Fläche, Masterseite, Vorlage
+        QImage img(8, 4, QImage::Format_ARGB32);
+        img.fill(QColor(200, 16, 46));
+        QByteArray png;
+        QBuffer buffer(&png);
+        buffer.open(QIODevice::WriteOnly);
+        img.save(&buffer, "PNG");
+        const QString key = imagepool::add(png);
+        ImageObject image(key, QSizeF(20, 10));
+        auto rect = makeRect(0, 12, 20, 4);
+        QJsonArray logo{serial::toJson(image, serial::Ids::Drop), serial::toJson(*rect, serial::Ids::Drop)};
+        p.elements << ci::Element{ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"), true, QJsonObject{{QStringLiteral("objects"), logo}}};
+        p.elements << ci::Element{ci::Kind::Master, QStringLiteral("Masterseite"), false,
+                                  QJsonObject{{QStringLiteral("layers"), QJsonArray{QJsonObject{{QStringLiteral("name"), QStringLiteral("Fuss")},
+                                                                                              {QStringLiteral("objects"), QJsonArray{logo.at(1)}}}}}}};
+        p.elements << ci::Element{ci::Kind::Template, QStringLiteral("Flyer A5"), false,
+                                  QJsonObject{{QStringLiteral("path"), QStringLiteral("Vorlagen/Flyer.vte")}, {QStringLiteral("title"), QStringLiteral("Flyer")}}};
+        QCOMPARE(p.version, 0);
+        const QByteArray bytes = ci::saveToBytes(p);
+        QVERIFY(!bytes.isEmpty());
+        QCOMPARE(p.version, 1); // jedes Speichern zählt hoch
+        QCOMPARE(ci::saveToBytes(p).isEmpty(), false);
+        QCOMPARE(p.version, 2);
+        const QMap<QString, QByteArray> entries = ciZipEntries(bytes);
+        QCOMPARE(entries.value(QStringLiteral("mimetype")), QByteArray(ci::MimeType));
+        QVERIFY(entries.contains(QStringLiteral("manifest.json")) && entries.contains(QStringLiteral("ci.json")));
+        QVERIFY(entries.contains(QStringLiteral("images/") + key + QStringLiteral(".png")));
+        QVERIFY(!entries.contains(QStringLiteral("signature.json")));
+        QString error;
+        const std::optional<ci::Package> loaded = ci::loadFromBytes(bytes, &error);
+        QVERIFY2(loaded, qPrintable(error));
+        QCOMPARE(loaded->version, 1);
+        QCOMPARE(loaded->signatureState, ci::SignatureState::Unsigned);
+        ci::Package expected = p;
+        expected.version = 1;
+        QCOMPARE(loaded->toJson(), expected.toJson());
+        QCOMPARE(loaded->elements.size(), p.elements.size());
+        QCOMPARE(loaded->find(ci::Kind::Color, QStringLiteral("Hausrot"))->color(), Color(0xc8, 0x10, 0x2e));
+        QVERIFY(loaded->find(ci::Kind::Color, QStringLiteral("Hausrot"))->locked);
+        QCOMPARE(loaded->find(ci::Kind::Paragraph, QStringLiteral("Titel"))->paragraphStyle().chars.sizePt, 28.0);
+        QCOMPARE(loaded->find(ci::Kind::Font, QStringLiteral("Hausschrift"))->family(), QStringLiteral("Testschrift Sans"));
+        QCOMPARE(ci::PageSetup::fromJson(loaded->find(ci::Kind::Page, QStringLiteral("Seite"))->value).columns, 2);
+        QCOMPARE(loaded->parent, p.parent);
+        QCOMPARE(loaded->trustedKeys, p.trustedKeys);
+        QVERIFY(!loaded->foreignColors && loaded->foreignFonts);
+        QCOMPARE(imagepool::encoded(key), png);
+        // Datei: Manifest ohne das ganze Paket
+        QTemporaryDir dir;
+        const QString file = dir.filePath(QStringLiteral("talwind.vci"));
+        QVERIFY(ci::save(p, file, {}, {}, &error));
+        const QJsonObject manifest = ci::manifest(file);
+        QCOMPARE(manifest.value(QStringLiteral("id")).toString(), p.id);
+        QCOMPARE(manifest.value(QStringLiteral("ciVersion")).toInt(), 3);
+        QCOMPARE(manifest.value(QStringLiteral("level")).toString(), QStringLiteral("customer"));
+        QVERIFY(ci::manifest(dir.filePath(QStringLiteral("fehlt.vci"))).isEmpty());
+        QVERIFY(!ci::loadFromBytes("kein zip", &error) && !error.isEmpty());
+    }
+
+    void ciCascadeMerge()
+    {
+        ci::Package customer = ciCustomer();
+        customer.foreignColors = false;
+        ci::Package project = ci::Package::create(QStringLiteral("Herbstkampagne"), ci::Level::Project);
+        project.parent = ci::ParentRef{customer.id, customer.name, QString()};
+        project.elements << ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x10, 0x40, 0x90)) // übersteuert (frei)
+                         << ci::Element::makeColor(QStringLiteral("Herbstorange"), Color(0xe2, 0x74, 0x0c)) // ergänzt
+                         << ci::Element::makeColor(QStringLiteral("Hausrot"), Color(0xff, 0, 0)); // gesperrt: verboten
+        ci::Package publication = ci::Package::create(QStringLiteral("Flyer"), ci::Level::Publication);
+        publication.parent = ci::ParentRef{project.id, project.name, QString()};
+        publication.elements << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), CharFormat(QStringLiteral("Andere"), 40), {}, {}})
+                             << ci::Element::makeColor(QStringLiteral("Herbstorange"), Color(0xf0, 0x80, 0x10), true);
+        const ci::Resolved r = ci::merge({customer, project, publication});
+        QVERIFY(r.ok());
+        QVERIFY(!r.foreignColors); // ein Verbot oben gilt für alle darunter
+        QVERIFY(r.foreignFonts);
+        // Ergänzen und Übersteuern mit Herkunft
+        const ci::ResolvedElement* blau = r.find(ci::Kind::Color, QStringLiteral("Hausblau"));
+        QVERIFY(blau);
+        QCOMPARE(blau->element.color(), Color(0x10, 0x40, 0x90));
+        QCOMPARE(blau->origin.name, QStringLiteral("Herbstkampagne"));
+        QCOMPARE(blau->overridden.size(), 1);
+        QCOMPARE(blau->overridden.first().level, ci::Level::Customer);
+        QVERIFY(blau->originText().contains(QStringLiteral("übersteuert Kunde")));
+        const ci::ResolvedElement* orange = r.find(ci::Kind::Color, QStringLiteral("Herbstorange"));
+        QCOMPARE(orange->element.color(), Color(0xf0, 0x80, 0x10));
+        QCOMPARE(orange->origin.level, ci::Level::Publication);
+        QVERIFY(orange->element.locked);
+        // Sperre oben gewinnt immer, die Übersteuerung wird als Konflikt gemeldet
+        const ci::ResolvedElement* rot = r.find(ci::Kind::Color, QStringLiteral("Hausrot"));
+        QCOMPARE(rot->element.color(), Color(0xc8, 0x10, 0x2e));
+        QCOMPARE(rot->origin.level, ci::Level::Customer);
+        QCOMPARE(rot->originText(), QStringLiteral("Kunde Rösterei Talwind, gesperrt"));
+        const ci::ResolvedElement* titel = r.find(ci::Kind::Paragraph, QStringLiteral("Titel"));
+        QCOMPARE(titel->element.paragraphStyle().chars.family, QStringLiteral("Testschrift Sans"));
+        QCOMPARE(r.conflicts.size(), 2);
+        QCOMPARE(r.conflicts[0].name, QStringLiteral("Hausrot"));
+        QCOMPARE(r.conflicts[0].refused.name, QStringLiteral("Herbstkampagne"));
+        QCOMPARE(r.conflicts[1].name, QStringLiteral("Titel"));
+        QCOMPARE(r.conflicts[1].lockedAt.level, ci::Level::Customer);
+        // Kette über einen Lader
+        const QHash<QString, ci::Package> byId{{customer.id, customer}, {project.id, project}};
+        const ci::Resolved chain = ci::resolve(publication, [&](const ci::ParentRef& ref, const ci::Package&, QString*) -> std::optional<ci::Package> {
+            if (byId.contains(ref.id))
+                return byId.value(ref.id);
+            return std::nullopt;
+        });
+        QVERIFY2(chain.ok(), qPrintable(chain.error));
+        QCOMPARE(chain.chain.size(), 3);
+        QCOMPARE(chain.chain.first().name, QStringLiteral("Rösterei Talwind"));
+        QCOMPARE(chain.elements.size(), r.elements.size());
+        // Änderungen zwischen zwei Ständen
+        ci::Package customer2 = customer;
+        customer2.put(ci::Element::makeColor(QStringLiteral("Hausgrün"), Color(0, 0x80, 0x40)));
+        customer2.remove(ci::Kind::Variable, QStringLiteral("Impressum"));
+        customer2.find(ci::Kind::Color, QStringLiteral("Hausrot"))->value[QStringLiteral("color")] = QStringLiteral("#b00020");
+        const QList<ci::Change> changes = ci::diff(ci::merge({customer}).elements, ci::merge({customer2}).elements);
+        QCOMPARE(changes.size(), 3);
+        QCOMPARE(changes[0].type, ci::Change::Type::Changed);
+        QCOMPARE(changes[0].name, QStringLiteral("Hausrot"));
+        QVERIFY(changes[0].text().contains(QStringLiteral("#c8102e")) && changes[0].text().contains(QStringLiteral("#b00020")));
+        QCOMPARE(changes[1].type, ci::Change::Type::Added);
+        QCOMPARE(changes[2].type, ci::Change::Type::Removed);
+        QCOMPARE(changes[2].text(), QStringLiteral("Entfernt: Textvariable «Impressum»"));
+    }
+
+    void ciCascadeCycleAndMissingParent()
+    {
+        ci::Package a = ci::Package::create(QStringLiteral("A"), ci::Level::Project);
+        ci::Package b = ci::Package::create(QStringLiteral("B"), ci::Level::Customer);
+        a.parent = ci::ParentRef{b.id, b.name, QString()};
+        b.parent = ci::ParentRef{a.id, a.name, QString()};
+        a.elements << ci::Element::makeColor(QStringLiteral("Rot"), Color(255, 0, 0));
+        b.elements << ci::Element::makeColor(QStringLiteral("Blau"), Color(0, 0, 255));
+        const QHash<QString, ci::Package> byId{{a.id, a}, {b.id, b}};
+        auto loader = [&](const ci::ParentRef& ref, const ci::Package&, QString* error) -> std::optional<ci::Package> {
+            if (byId.contains(ref.id))
+                return byId.value(ref.id);
+            *error = QStringLiteral("gibt es nicht");
+            return std::nullopt;
+        };
+        const ci::Resolved cycle = ci::resolve(a, loader);
+        QVERIFY(!cycle.ok());
+        QVERIFY2(cycle.error.contains(QStringLiteral("Zyklus")), qPrintable(cycle.error));
+        QVERIFY(cycle.error.contains(QStringLiteral("A")) && cycle.error.contains(QStringLiteral("B")));
+        QCOMPARE(cycle.chain.size(), 2); // bis zum Zyklus geladen
+        // Fehlender Elter: sauber gemeldet, das eigene Paket bleibt verwendbar
+        ci::Package orphan = ci::Package::create(QStringLiteral("Waise"), ci::Level::Publication);
+        orphan.parent = ci::ParentRef{QStringLiteral("unbekannt"), QStringLiteral("Verschollen"), QStringLiteral("weg/verschollen.vci")};
+        orphan.elements << ci::Element::makeColor(QStringLiteral("Grün"), Color(0, 255, 0));
+        const ci::Resolved missing = ci::resolve(orphan, loader);
+        QVERIFY(!missing.ok());
+        QVERIFY2(missing.error.contains(QStringLiteral("«Verschollen»")) && missing.error.contains(QStringLiteral("nicht gefunden")),
+                 qPrintable(missing.error));
+        QCOMPARE(missing.chain.size(), 1);
+        QVERIFY(missing.find(ci::Kind::Color, QStringLiteral("Grün")));
+        // Über Dateien: relativer Pfad, sonst der Dateiname im globalen Ordner
+        QTemporaryDir dir;
+        QDir().mkpath(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomer();
+        QVERIFY(ci::save(customer, dir.filePath(QStringLiteral("global/talwind.vci"))));
+        ci::Package project = ci::Package::create(QStringLiteral("Projekt"), ci::Level::Project);
+        project.parent = ci::ParentRef{customer.id, customer.name, QStringLiteral("../anderswo/talwind.vci")};
+        QVERIFY(ci::save(project, dir.filePath(QStringLiteral("projekt/projekt.vci"))) == false); // Ordner fehlt
+        QDir().mkpath(dir.filePath(QStringLiteral("projekt")));
+        QVERIFY(ci::save(project, dir.filePath(QStringLiteral("projekt/projekt.vci"))));
+        const ci::Resolved viaGlobal = ci::resolveFile(dir.filePath(QStringLiteral("projekt/projekt.vci")), {dir.filePath(QStringLiteral("global"))}, {});
+        QVERIFY2(viaGlobal.ok(), qPrintable(viaGlobal.error));
+        QCOMPARE(viaGlobal.chain.size(), 2);
+        const ci::Resolved without = ci::resolveFile(dir.filePath(QStringLiteral("projekt/projekt.vci")), {}, {});
+        QVERIFY(!without.ok());
+        // Nach Kennung, wenn der Name im globalen Ordner ein anderer ist
+        QVERIFY(QFile::rename(dir.filePath(QStringLiteral("global/talwind.vci")), dir.filePath(QStringLiteral("global/umbenannt.vci"))));
+        QVERIFY(ci::resolveFile(dir.filePath(QStringLiteral("projekt/projekt.vci")), {dir.filePath(QStringLiteral("global"))}, {}).ok());
+    }
+
+    void ciSignatureVerification()
+    {
+        const ed25519::KeyPair intake = ed25519::fromSeed(QByteArray(32, 'i'));
+        const ed25519::KeyPair stranger = ed25519::fromSeed(QByteArray(32, 's'));
+        ci::Package p = ciCustomer();
+        const QByteArray signedBytes = ci::saveToBytes(p, intake.secretKey, QStringLiteral("Intake Talwind"));
+        QVERIFY(ciZipEntries(signedBytes).contains(QStringLiteral("signature.json")));
+        // Der private Schlüssel kommt nie ins Paket
+        for (const QByteArray& entry : ciZipEntries(signedBytes))
+            QVERIFY(!entry.contains(intake.secretKey.left(32).toBase64()) && !entry.contains(intake.secretKey.toBase64()));
+        QString error;
+        std::optional<ci::Package> ok = ci::loadFromBytes(signedBytes, &error);
+        QVERIFY(ok);
+        QCOMPARE(ok->signatureState, ci::SignatureState::Valid);
+        QCOMPARE(ok->signature.publicKey, intake.publicKey);
+        QCOMPARE(ok->signature.signer, QStringLiteral("Intake Talwind"));
+        // Gültig: mit bekanntem Schlüssel vertrauenswürdig, sonst «unbekannt»
+        ci::Trust trust;
+        QVERIFY(ci::accept(*ok, ci::TrustPolicy{{intake.publicKey}, true}, {}, &trust));
+        QCOMPARE(trust, ci::Trust::Trusted);
+        QVERIFY(ci::accept(*ok, ci::TrustPolicy{}, {}, &trust)); // ohne Richtlinie erlaubt
+        QCOMPARE(trust, ci::Trust::UnknownKey);
+        QVERIFY(!ci::accept(*ok, ci::TrustPolicy{{stranger.publicKey}, true}, {}, &trust, &error));
+        QVERIFY2(error.contains(QStringLiteral("unbekannten Schlüssel")), qPrintable(error));
+        // Verändert: immer abgelehnt (auch ohne Richtlinie), ob Farbwert oder Bild
+        QMap<QString, QByteArray> entries = ciZipEntries(signedBytes);
+        QByteArray json = entries.value(QStringLiteral("ci.json"));
+        QVERIFY(json.contains("#c8102e"));
+        json.replace("#c8102e", "#00ff00");
+        entries.insert(QStringLiteral("ci.json"), json);
+        std::optional<ci::Package> tampered = ci::loadFromBytes(ciZip(entries), &error);
+        QVERIFY(tampered);
+        QCOMPARE(tampered->signatureState, ci::SignatureState::Tampered);
+        QVERIFY(!ci::accept(*tampered, ci::TrustPolicy{}, {}, &trust, &error));
+        QCOMPARE(trust, ci::Trust::Tampered);
+        QVERIFY2(error.contains(QStringLiteral("verändert")), qPrintable(error));
+        QVERIFY(!ci::accept(*tampered, ci::TrustPolicy{{intake.publicKey}, false}, {}, nullptr, nullptr));
+        QMap<QString, QByteArray> extra = ciZipEntries(signedBytes);
+        extra.insert(QStringLiteral("images/zusatz.png"), QByteArray("x"));
+        QCOMPARE(ci::loadFromBytes(ciZip(extra))->signatureState, ci::SignatureState::Tampered);
+        // Unsigniert: erlaubt, ausser die Richtlinie verlangt Signaturen
+        ci::Package plain = ciCustomer();
+        const std::optional<ci::Package> unsignedPkg = ci::loadFromBytes(ci::saveToBytes(plain));
+        QCOMPARE(unsignedPkg->signatureState, ci::SignatureState::Unsigned);
+        QVERIFY(ci::accept(*unsignedPkg, ci::TrustPolicy{{intake.publicKey}, false}, {}));
+        QVERIFY(!ci::accept(*unsignedPkg, ci::TrustPolicy{{intake.publicKey}, true}, {}, nullptr, &error));
+        QVERIFY2(error.contains(QStringLiteral("nicht signiert")), qPrintable(error));
+        // Schlüsseldatei
+        QTemporaryDir dir;
+        const QString keyFile = dir.filePath(QStringLiteral("intake.vcikey"));
+        QVERIFY(ci::saveKeyFile(ci::KeyFile{intake.publicKey, intake.secretKey, QStringLiteral("Intake")}, keyFile));
+        const std::optional<ci::KeyFile> key = ci::loadKeyFile(keyFile);
+        QVERIFY(key && key->secretKey == intake.secretKey && key->signer == QStringLiteral("Intake"));
+        QCOMPARE(ci::keysFromText(ci::keyToText(intake.publicKey) + QStringLiteral(" ; ") + ci::keyToText(stranger.publicKey) + QStringLiteral(",kaputt")).size(), 2);
+    }
+
+    void ciSignedChainTrust()
+    {
+        // Intake signiert das Kunden-CI (Schlüssel bei der IT bekannt) und vertraut darin der Agentur, die das
+        // Projekt-CI signiert. Mit RequireSignedCi gilt die Kette nur so.
+        const ed25519::KeyPair intake = ed25519::fromSeed(QByteArray(32, 'i'));
+        const ed25519::KeyPair agency = ed25519::fromSeed(QByteArray(32, 'g'));
+        const ed25519::KeyPair other = ed25519::fromSeed(QByteArray(32, 'o'));
+        QTemporaryDir dir;
+        ci::Package customer = ciCustomer();
+        customer.trustedKeys << agency.publicKey;
+        QVERIFY(ci::save(customer, dir.filePath(QStringLiteral("kunde.vci")), intake.secretKey, QStringLiteral("Intake")));
+        ci::Package project = ci::Package::create(QStringLiteral("Projekt"), ci::Level::Project);
+        project.parent = ci::ParentRef{customer.id, customer.name, QStringLiteral("kunde.vci")};
+        QVERIFY(ci::save(project, dir.filePath(QStringLiteral("projekt.vci")), agency.secretKey, QStringLiteral("Agentur")));
+        const ci::TrustPolicy strict{{intake.publicKey}, true};
+        const ci::Resolved r = ci::resolveFile(dir.filePath(QStringLiteral("projekt.vci")), {}, strict);
+        QVERIFY2(r.ok(), qPrintable(r.error));
+        QCOMPARE(r.trust, (QList<ci::Trust>{ci::Trust::Trusted, ci::Trust::Trusted}));
+        // Mit einem fremden Schlüssel signiert: abgelehnt
+        QVERIFY(ci::save(project, dir.filePath(QStringLiteral("projekt.vci")), other.secretKey, QStringLiteral("Fremd")));
+        const ci::Resolved refused = ci::resolveFile(dir.filePath(QStringLiteral("projekt.vci")), {}, strict);
+        QVERIFY(!refused.ok());
+        QVERIFY2(refused.error.contains(QStringLiteral("unbekannten Schlüssel")), qPrintable(refused.error));
+        // Ohne Richtlinie: erlaubt, aber als «unbekannt» ausgewiesen
+        const ci::Resolved loose = ci::resolveFile(dir.filePath(QStringLiteral("projekt.vci")), {}, ci::TrustPolicy{{intake.publicKey}, false});
+        QVERIFY(loose.ok());
+        QCOMPARE(loose.trust.last(), ci::Trust::UnknownKey);
+    }
+
+    void ciDocumentLinkRoundTrip()
+    {
+        ci::Package customer = ciCustomer();
+        customer.foreignColors = false;
+        customer.foreignFonts = false;
+        ci::saveToBytes(customer); // Version 1 und Prüfsumme
+        const ci::Resolved r = ci::merge({customer});
+        const ci::Link link = ci::makeLink(r, QStringLiteral("../CI/talwind.vci"));
+        QCOMPARE(link.version, 1);
+        QCOMPARE(link.hash.size(), 64);
+        Document doc;
+        {
+            Transaction tx(doc, QStringLiteral("CI"));
+            tx.modify<Page>(doc.masterPage().id(), [&link](Page& p) {
+                QJsonObject o = p.options();
+                o[QLatin1String(ci::DocumentKey)] = link.toJson();
+                p.setOptions(o);
+            });
+            tx.commit();
+        }
+        QString error;
+        const std::unique_ptr<Document> loaded = io::loadFromBytes(io::saveToBytes(doc), &error);
+        QVERIFY2(loaded, qPrintable(error));
+        const ci::Link back = ci::linkOf(*loaded);
+        QCOMPARE(back.toJson(), link.toJson());
+        QCOMPARE(back.path, QStringLiteral("../CI/talwind.vci"));
+        QCOMPARE(back.chain.size(), 1);
+        QCOMPARE(back.chain.first().version, 1);
+        QString by;
+        QVERIFY(back.isLocked(ci::Kind::Color, QStringLiteral("Hausrot"), &by));
+        QCOMPARE(by, QStringLiteral("Rösterei Talwind"));
+        QVERIFY(!back.isLocked(ci::Kind::Color, QStringLiteral("Hausblau")));
+        QVERIFY(back.allowsColor(Color(0xc8, 0x10, 0x2e, 128))); // Deckkraft zählt nicht
+        QVERIFY(!back.allowsColor(Color(0, 255, 0)));
+        QCOMPARE(back.fonts(), (QStringList{QStringLiteral("Testschrift Sans"), QStringLiteral("Testschrift Serif")}));
+        QVERIFY(back.allowsFont(QStringLiteral("Testschrift Sans")));
+        QVERIFY(!back.allowsFont(QStringLiteral("Fremdschrift")));
+        QCOMPARE(back.pageSetup()->element.name, QStringLiteral("Seite"));
+        QVERIFY(!back.differsFrom(r));
+        // Textvariable aus dem CI im Text
+        QCOMPARE(loaded->variableValue(1, QStringLiteral("ci:Impressum")), QStringLiteral("Rösterei Talwind, Musterweg 1, 9999 Beispielhausen"));
+        QCOMPARE(loaded->variableValue(1, QStringLiteral("ci:Gibtsnicht")), QString());
+        // Ohne CI: leer und alles erlaubt
+        QVERIFY(ci::linkOf(Document()).isEmpty());
+        QVERIFY(ci::linkOf(Document()).allowsColor(Color(1, 2, 3)));
+    }
+
+    void ciCheckFindsForeignValues()
+    {
+        ci::Package customer = ciCustomer();
+        customer.foreignColors = false;
+        customer.foreignFonts = false;
+        const ci::Link link = ci::makeLink(ci::merge({customer}), {});
+        Document doc;
+        NodeId foreignRect = InvalidNodeId, okRect = InvalidNodeId, text = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Objekte"));
+            auto a = makeRect(10, 10, 20, 20);
+            Style s;
+            s.fill = Fill::solid(Color(0, 255, 0));
+            s.stroke = std::nullopt;
+            a->setStyle(s);
+            foreignRect = tx.insert(firstLayer(doc, 0), -1, std::move(a));
+            auto b = makeRect(40, 10, 20, 20);
+            s.fill = Fill::solid(Color(0x1f, 0x5f, 0xae));
+            s.stroke = Color(0xc8, 0x10, 0x2e);
+            b->setStyle(s);
+            okRect = tx.insert(firstLayer(doc, 0), -1, std::move(b));
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(QStringLiteral("Hallo"), CharFormat(QStringLiteral("Fremdschrift"), 12, false, false, false, Color(0xc8, 0x10, 0x2e)));
+            Style ts = t->style();
+            ts.fill = Fill::solid(Color(0xc8, 0x10, 0x2e));
+            ts.stroke = std::nullopt;
+            t->setStyle(ts);
+            text = tx.insert(firstLayer(doc, 0), -1, std::move(t));
+            tx.commit();
+        }
+        const QList<ci::Violation> found = ci::check(doc, link);
+        QCOMPARE(found.size(), 2);
+        QCOMPARE(found[0].object, foreignRect);
+        QCOMPARE(found[0].what, ci::Violation::What::Fill);
+        QCOMPARE(found[0].value, QStringLiteral("#00ff00"));
+        QCOMPARE(found[0].page, 0);
+        QCOMPARE(found[1].object, text);
+        QCOMPARE(found[1].what, ci::Violation::What::Font);
+        QCOMPARE(found[1].text(), QStringLiteral("Schrift «Fremdschrift» gehört nicht zum CI"));
+        Q_UNUSED(okRect);
+        // Fremde Werte erlaubt: nichts zu melden
+        ci::Link open = link;
+        open.foreignColors = open.foreignFonts = true;
+        QVERIFY(ci::check(doc, open).isEmpty());
+    }
+
+    void ciProjectCreateAndLoad()
+    {
+        QTemporaryDir dir;
+        ci::Package customer = ciCustomer();
+        const QString customerFile = dir.filePath(QStringLiteral("global/talwind.vci"));
+        QDir().mkpath(dir.filePath(QStringLiteral("global")));
+        QVERIFY(ci::save(customer, customerFile));
+        QString error;
+        const std::optional<project::Project> p = project::create(dir.filePath(QStringLiteral("Projekte")), QStringLiteral("Herbst: 2027?"), customerFile, &error);
+        QVERIFY2(p, qPrintable(error));
+        QCOMPARE(p->name, QStringLiteral("Herbst: 2027?"));
+        QCOMPARE(QFileInfo(p->folder).fileName(), QStringLiteral("Herbst- 2027-"));
+        for (const QString& sub : {p->documentsPath(), p->imagesPath(), p->outputPath()})
+            QVERIFY2(QFileInfo(sub).isDir(), qPrintable(sub));
+        QVERIFY(QFileInfo::exists(p->file()));
+        QCOMPARE(p->ci, QStringLiteral("CI/Herbst- 2027-.vci"));
+        // project.json lesen (Datei oder Ordner)
+        const std::optional<project::Project> loaded = project::load(p->folder, &error);
+        QVERIFY2(loaded, qPrintable(error));
+        QCOMPARE(loaded->toJson(), p->toJson());
+        QCOMPARE(project::load(p->file())->name, p->name);
+        // Das Projekt-CI erbt vom Kunden-CI (relativer Pfad)
+        const std::optional<ci::Package> projectCi = ci::load(p->ciPath());
+        QVERIFY(projectCi);
+        QCOMPARE(projectCi->level, ci::Level::Project);
+        QCOMPARE(projectCi->parent.id, customer.id);
+        QVERIFY(QDir::isRelativePath(projectCi->parent.path));
+        const ci::Resolved r = ci::resolveFile(p->ciPath(), {}, {});
+        QVERIFY2(r.ok(), qPrintable(r.error));
+        QCOMPARE(r.chain.size(), 2);
+        QVERIFY(r.find(ci::Kind::Color, QStringLiteral("Hausrot")));
+        // Dokumente im Dokumentordner
+        QVERIFY(io::save(Document(), QDir(p->documentsPath()).filePath(QStringLiteral("Flyer.vek"))));
+        QDir().mkpath(QDir(p->documentsPath()).filePath(QStringLiteral("Druck")));
+        QVERIFY(io::save(Document(), QDir(p->documentsPath()).filePath(QStringLiteral("Druck/Karte.vek"))));
+        QCOMPARE(p->documentFiles().size(), 2);
+        QVERIFY(p->contains(QDir(p->documentsPath()).filePath(QStringLiteral("Flyer.vek"))));
+        QVERIFY(!p->contains(customerFile));
+        // Ein zweites Mal am selben Ort: abgelehnt, nichts überschrieben
+        QVERIFY(!project::create(dir.filePath(QStringLiteral("Projekte")), QStringLiteral("Herbst: 2027?"), {}, &error));
+        QVERIFY(!project::load(dir.filePath(QStringLiteral("global")), &error));
+    }
+
+
+private slots:
+    // Fehler aus der Hilfe-Durchsicht (ROKA 08.12.) ---------------------------------------------------------------
+
+    void tilesEffectOffsetInPercent()
+    {
+        // Kacheln: «Versatz (%)» 20 verschiebt die Kacheln um bis zu 20 % (vorher zusätzlich durch 100 geteilt: 0,2 %)
+        QImage img(160, 160, QImage::Format_ARGB32);
+        for (int y = 0; y < 160; ++y)
+            for (int x = 0; x < 160; ++x)
+                img.setPixelColor(x, y, QColor::fromHsv((x * 2 + y) % 360, 200, 220));
+        const fx::Definition* def = fx::find(QStringLiteral("distort.tiles"));
+        QVERIFY(def);
+        const QImage still = def->apply(img, {8, 0}, {}).convertToFormat(QImage::Format_ARGB32);
+        const QImage moved = def->apply(img, {8, 20}, {}).convertToFormat(QImage::Format_ARGB32);
+        int differ = 0;
+        for (int y = 0; y < 160; ++y)
+            for (int x = 0; x < 160; ++x)
+                differ += still.pixel(x, y) != moved.pixel(x, y) ? 1 : 0;
+        QVERIFY2(differ > 160 * 160 / 4, qPrintable(QString::number(differ)));
+    }
+
+    void halftoneKeepsTransparency()
+    {
+        // Farbraster: durchsichtige Stellen bleiben durchsichtig (vorher deckend schwarze Punkte)
+        QImage img(64, 64, QImage::Format_ARGB32);
+        img.fill(Qt::transparent);
+        for (int y = 0; y < 64; ++y)
+            for (int x = 0; x < 32; ++x)
+                img.setPixel(x, y, qRgb(0, 0, 0));
+        const QImage h = filters::halftone(img, 8).convertToFormat(QImage::Format_ARGB32);
+        for (int y = 0; y < 64; y += 3)
+            for (int x = 32; x < 64; x += 3)
+                QVERIFY2(qAlpha(h.pixel(x, y)) == 0, qPrintable(QStringLiteral("%1,%2").arg(x).arg(y)));
+        // links: Punkte in den Zellmitten, deckend und dunkel
+        QCOMPARE(qAlpha(h.pixel(4, 4)), 255);
+        QVERIFY(qGray(h.pixel(4, 4)) < 60);
+    }
+
+    // --- CI-Nachauftrag (ROKA 08.12.2026): Farbverweise, Kette, Prüfung nur sichtbarer Werte, Textvariable -------------
+    void ciColorReferencesFollowChanges()
+    {
+        // Stil und Logo verweisen auf «Talwind-Rot»; der gespeicherte Wert ist veraltet, das Zusammenführen setzt ihn
+        ci::Package customer = ci::Package::create(QStringLiteral("Rösterei Talwind"), ci::Level::Customer);
+        customer.elements << ci::Element::makeColor(QStringLiteral("Talwind-Rot"), Color(0xb2, 0x2a, 0x2e), true);
+        CharFormat titleChars(QStringLiteral("Testschrift Serif"), 36, true, false, false, Color(0, 0, 0));
+        titleChars.colorStyle = QStringLiteral("Talwind-Rot");
+        customer.elements << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), titleChars, {}, {}}, true);
+        auto mark = makeRect(0, 0, 20, 8);
+        Style s;
+        s.fill = Fill::solid(Color(0, 0, 0));
+        s.stroke = std::nullopt;
+        mark->setStyle(s);
+        mark->setFillColorStyle(QStringLiteral("Talwind-Rot"));
+        customer.elements << ci::Element{ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"), true,
+                                         QJsonObject{{QStringLiteral("objects"), QJsonArray{serial::toJson(*mark, serial::Ids::Drop)}}}};
+        auto logoFill = [](const ci::Resolved& r) {
+            const QJsonObject o = r.find(ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"))->element.value.value(QStringLiteral("objects")).toArray().first().toObject();
+            std::unique_ptr<Node> node = serial::fromJson(o, serial::Ids::Drop);
+            return node_cast<DrawObject>(node.get())->style().fill.color;
+        };
+        const ci::Resolved v1 = ci::merge({customer});
+        QCOMPARE(v1.find(ci::Kind::Paragraph, QStringLiteral("Titel"))->element.paragraphStyle().chars.color, Color(0xb2, 0x2a, 0x2e));
+        QCOMPARE(v1.find(ci::Kind::Paragraph, QStringLiteral("Titel"))->element.paragraphStyle().chars.colorStyle, QStringLiteral("Talwind-Rot"));
+        QCOMPARE(logoFill(v1), Color(0xb2, 0x2a, 0x2e));
+        // Version 2: nur die Farbe ändert sich, Stil und Wortmarke folgen
+        customer.find(ci::Kind::Color, QStringLiteral("Talwind-Rot"))->value[QStringLiteral("color")] = QStringLiteral("#9a2226");
+        const ci::Resolved v2 = ci::merge({customer});
+        QCOMPARE(v2.find(ci::Kind::Paragraph, QStringLiteral("Titel"))->element.paragraphStyle().chars.color, Color(0x9a, 0x22, 0x26));
+        QCOMPARE(logoFill(v2), Color(0x9a, 0x22, 0x26));
+        QStringList changed;
+        for (const ci::Change& c : ci::diff(v1.elements, v2.elements))
+            changed << c.name;
+        QCOMPARE(changed, (QStringList{QStringLiteral("Talwind-Rot"), QStringLiteral("Titel"), QStringLiteral("Hauptlogo farbig")}));
+        // Im Dokument: Absatzstil mit Farbstil, Text folgt; der Verweis übersteht Speichern und den Texteditor
+        StyleSheet sheet;
+        sheet.colors << ColorStyle{QStringLiteral("Talwind-Rot"), Color(0xb2, 0x2a, 0x2e)};
+        sheet.paragraphs << ParagraphStyle{QStringLiteral("Titel"), titleChars, {}, {}};
+        QVERIFY(sheet.syncColors());
+        QCOMPARE(sheet.paragraph(QStringLiteral("Titel"))->chars.color, Color(0xb2, 0x2a, 0x2e));
+        QCOMPARE(StyleSheet::fromJson(sheet.toJson()).paragraph(QStringLiteral("Titel"))->chars.colorStyle, QStringLiteral("Talwind-Rot"));
+        TextObject text(TextObject::Kind::Artistic);
+        text.setPlainText(QStringLiteral("Herbst"), CharFormat(QStringLiteral("Testschrift Serif"), 12));
+        text.applyToParagraphs([&](TextParagraph& p) { sheet.applyParagraph(p, QStringLiteral("Titel")); });
+        QCOMPARE(text.paragraphs().first().runs.first().format.color, Color(0xb2, 0x2a, 0x2e));
+        sheet.colors.first().color = Color(0x9a, 0x22, 0x26);
+        QVERIFY(sheet.restyle(text));
+        QCOMPARE(text.paragraphs().first().runs.first().format.color, Color(0x9a, 0x22, 0x26));
+        QJsonObject json;
+        text.writeProperties(json);
+        TextObject back;
+        back.readProperties(json);
+        QCOMPARE(back.paragraphs().first().runs.first().format.colorStyle, QStringLiteral("Talwind-Rot"));
+        CharFormat linked = back.paragraphs().first().runs.first().format;
+        QCOMPARE(TextObject::fromQtFormat(TextObject::toQtFormat(linked)).colorStyle, QStringLiteral("Talwind-Rot"));
+        QTextCharFormat recolored = TextObject::toQtFormat(linked);
+        recolored.setForeground(QColor(0, 128, 0)); // im Text umgefärbt: der Verweis gilt nicht mehr
+        QVERIFY(TextObject::fromQtFormat(recolored).colorStyle.isEmpty());
+        // Umbenennen und Löschen des Farbstils führen die Verweise der Stile nach
+        sheet.renameColorReferences(QStringLiteral("Talwind-Rot"), QStringLiteral("Hausrot"));
+        QCOMPARE(sheet.paragraph(QStringLiteral("Titel"))->chars.colorStyle, QStringLiteral("Hausrot"));
+        QVERIFY(StyleSheet::renameReferences(back, QStringLiteral("color"), QStringLiteral("Talwind-Rot"), QStringLiteral("Hausrot")));
+        QCOMPARE(back.paragraphs().first().runs.first().format.colorStyle, QStringLiteral("Hausrot"));
+        // Werte in Verweise: Logo aus einer Auswahl, Stil aus einem Dokument
+        QJsonArray objects{serial::toJson(*makeRect(0, 0, 5, 5), serial::Ids::Drop)};
+        {
+            std::unique_ptr<Node> node = serial::fromJson(objects.first().toObject(), serial::Ids::Drop);
+            Style red;
+            red.fill = Fill::solid(Color(0xb2, 0x2a, 0x2e));
+            red.stroke = Color(1, 2, 3);
+            node_cast<DrawObject>(node.get())->setStyle(red);
+            objects[0] = serial::toJson(*node, serial::Ids::Drop);
+        }
+        const QList<std::pair<QString, Color>> colors{{QStringLiteral("Talwind-Rot"), Color(0xb2, 0x2a, 0x2e)}};
+        QVERIFY(ci::linkColors(objects, colors));
+        QCOMPARE(objects.first().toObject().value(QStringLiteral("fillColorStyle")).toString(), QStringLiteral("Talwind-Rot"));
+        QVERIFY(!objects.first().toObject().contains(QStringLiteral("strokeColorStyle")));
+        CharFormat plain(QStringLiteral("X"), 10, false, false, false, Color(0xb2, 0x2a, 0x2e));
+        QVERIFY(ci::linkColor(plain, colors));
+        QCOMPARE(plain.colorStyle, QStringLiteral("Talwind-Rot"));
+    }
+
+    void ciChainChangesAndBaseStyle()
+    {
+        // Übersicht: das geänderte CI der Kette mit seiner Version, nicht nur das verknüpfte
+        const QList<ci::ChainEntry> before{{QStringLiteral("k"), QStringLiteral("Rösterei Talwind"), ci::Level::Customer, 1, QStringLiteral("a")},
+                                           {QStringLiteral("p"), QStringLiteral("Herbstaktion 2027"), ci::Level::Project, 2, QStringLiteral("b")}};
+        QList<ci::ChainEntry> after = before;
+        after[0].version = 2;
+        after[0].hash = QStringLiteral("c");
+        const QList<ci::ChainChange> changes = ci::chainChanges(before, after);
+        QCOMPARE(changes.size(), 1);
+        QCOMPARE(changes.first().text(), QStringLiteral("Rösterei Talwind (Kunde), Version 1 → 2"));
+        QVERIFY(ci::chainChanges(before, before).isEmpty());
+        after.removeLast();
+        QCOMPARE(ci::chainChanges(before, after).size(), 2);
+        // Grundstil für neuen Text: angegeben, sonst «Grundtext», sonst der erste Absatzstil
+        ci::Package p = ci::Package::create(QStringLiteral("CI"), ci::Level::Customer);
+        p.elements << ci::Element::makeColor(QStringLiteral("Hell"), Color(240, 240, 240))
+                   << ci::Element::makeColor(QStringLiteral("Dunkel"), Color(30, 40, 50))
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), CharFormat(QStringLiteral("A"), 30), {}, {}})
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Grundtext"), CharFormat(QStringLiteral("B"), 10), {}, {}});
+        ci::Link link = ci::makeLink(ci::merge({p}), {});
+        QCOMPARE(link.baseParagraphStyle(), QStringLiteral("Grundtext"));
+        QCOMPARE(link.darkestColor(), Color(30, 40, 50));
+        QCOMPARE(link.textColor(), Color(30, 40, 50)); // Grundtext ohne eigene Farbe
+        p.baseStyle = QStringLiteral("Titel");
+        ci::Package child = ci::Package::create(QStringLiteral("Projekt"), ci::Level::Project);
+        link = ci::makeLink(ci::merge({p, child}), {});
+        QCOMPARE(link.baseStyle, QStringLiteral("Titel")); // von oben geerbt
+        QCOMPARE(link.baseParagraphStyle(), QStringLiteral("Titel"));
+        QCOMPARE(ci::Link::fromJson(link.toJson()).baseStyle, QStringLiteral("Titel"));
+        // Textvariable aus dem CI: im Text als «‹Impressum›»
+        QCOMPARE(TextObject::variableLabel(QStringLiteral("ci:Impressum")), QStringLiteral("‹Impressum›"));
+    }
+
+    void ciCheckIgnoresInvisibleValues()
+    {
+        ci::Package customer = ci::Package::create(QStringLiteral("CI"), ci::Level::Customer);
+        customer.foreignColors = false;
+        customer.elements << ci::Element::makeColor(QStringLiteral("Grau"), Color(0x33, 0x33, 0x33));
+        const ci::Link link = ci::makeLink(ci::merge({customer}), {});
+        Document doc;
+        NodeId visible = InvalidNodeId, ownColor = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Objekte"));
+            Style black;
+            black.fill = Fill::solid(Color(0, 0, 0));
+            black.stroke = std::nullopt;
+            // Text mit eigener Zeichenfarbe: die schwarze Objektfüllung sieht man nicht
+            auto own = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            own->setPlainText(QStringLiteral("Grau"), CharFormat(QStringLiteral("X"), 12, false, false, false, Color(0x33, 0x33, 0x33)));
+            own->setStyle(black);
+            ownColor = tx.insert(firstLayer(doc, 0), -1, std::move(own));
+            // Leerer Text: nichts zu sehen
+            auto empty = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(50, 20));
+            empty->setPlainText(QString(), CharFormat(QStringLiteral("X"), 12));
+            empty->setStyle(black);
+            tx.insert(firstLayer(doc, 0), -1, std::move(empty));
+            // Kontur der Breite 0
+            auto thin = makeRect(0, 0, 10, 10);
+            Style t;
+            t.fill = Fill::solid(Color(0x33, 0x33, 0x33));
+            t.stroke = Color(0, 0, 0);
+            t.strokeWidth = 0;
+            thin->setStyle(t);
+            tx.insert(firstLayer(doc, 0), -1, std::move(thin));
+            // Text ohne eigene Farbe: die Füllung ist die Textfarbe
+            auto plain = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            plain->setPlainText(QStringLiteral("Schwarz"), CharFormat(QStringLiteral("X"), 12));
+            plain->setStyle(black);
+            visible = tx.insert(firstLayer(doc, 0), -1, std::move(plain));
+            tx.commit();
+        }
+        const QList<ci::Violation> found = ci::check(doc, link);
+        QCOMPARE(found.size(), 1);
+        QCOMPARE(found.first().object, visible);
+        QCOMPARE(found.first().what, ci::Violation::What::Fill);
+        QVERIFY(!ci::fillVisible(*doc.findAs<DrawObject>(ownColor)));
+        QVERIFY(ci::fillVisible(*doc.findAs<DrawObject>(visible)));
+    }
+
+
+
+private:
+    // --- Auflösung mit KI erhöhen (ROKA 14.12.2026) ---------------------------------------------------------------------------
+
+    // Vierfach «ohne KI» für die Prüfungen: jeder Eingabepunkt wird ein 4x4-Block. blur = vorher 3x3 mitteln (Umgebung wie ein
+    // echtes Netz, am Kachelrand abgeschnitten); edge = Punkte am Kachelrand weiss (Randfehler wie bei einem Netz ohne Umgebung)
+    static upscale::TileFunction fakeUpscaler(bool blur, bool edge = false)
+    {
+        return [blur, edge](const std::vector<float>& in, int w, int h, std::vector<float>& out, int& ow, int& oh, QString*) {
+            ow = 4 * w;
+            oh = 4 * h;
+            out.assign(std::size_t(3) * ow * oh, 0.f);
+            for (int c = 0; c < 3; ++c)
+                for (int y = 0; y < h; ++y)
+                    for (int x = 0; x < w; ++x) {
+                        float v = in[std::size_t(c) * w * h + std::size_t(y) * w + x];
+                        if (blur) {
+                            float sum = 0;
+                            int n = 0;
+                            for (int dy = -1; dy <= 1; ++dy)
+                                for (int dx = -1; dx <= 1; ++dx) {
+                                    const int xx = x + dx, yy = y + dy;
+                                    if (xx < 0 || yy < 0 || xx >= w || yy >= h)
+                                        continue;
+                                    sum += in[std::size_t(c) * w * h + std::size_t(yy) * w + xx];
+                                    ++n;
+                                }
+                            v = sum / n;
+                        }
+                        if (edge && (x == 0 || y == 0 || x == w - 1 || y == h - 1))
+                            v = 1.f;
+                        for (int sy = 0; sy < 4; ++sy)
+                            for (int sx = 0; sx < 4; ++sx)
+                                out[std::size_t(c) * ow * oh + std::size_t(4 * y + sy) * ow + 4 * x + sx] = v;
+                    }
+            return true;
+        };
+    }
+
+    static QImage upscaleTestPhoto(int w, int h)
+    {
+        QImage img(w, h, QImage::Format_RGB32);
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x)
+                img.setPixel(x, y, qRgb((x * 37 + y * 11) % 256, (x * x + 3 * y) % 256, (128 + int(100 * std::sin(x * 0.3) * std::cos(y * 0.2))) % 256));
+        QPainter p(&img);
+        p.setPen(QPen(Qt::black, 3));
+        p.drawLine(0, h / 3, w, 2 * h / 3);
+        return img;
+    }
+
+    static int maxDifference(const QImage& a, const QImage& b)
+    {
+        if (a.size() != b.size())
+            return 999;
+        const QImage x = a.convertToFormat(QImage::Format_RGB32), y = b.convertToFormat(QImage::Format_RGB32);
+        int worst = 0;
+        for (int r = 0; r < x.height(); ++r)
+            for (int c = 0; c < x.width(); ++c) {
+                const QRgb p = x.pixel(c, r), q = y.pixel(c, r);
+                worst = std::max({worst, std::abs(qRed(p) - qRed(q)), std::abs(qGreen(p) - qGreen(q)), std::abs(qBlue(p) - qBlue(q))});
+            }
+        return worst;
+    }
+
+private slots:
+    // Zahlen: wirksame Auflösung bei Grösse auf der Seite (Drehen ändert sie nicht, Strecken schon), Ziele, Zielpixel, Durchläufe
+    void upscaleNumbers()
+    {
+        const QSize px(2000, 3008);
+        const QSizeF local(100, 150);
+        // auf 303 x 456 mm gezogen (Kalenderblatt)
+        const QTransform scaled = QTransform::fromScale(3.03, 3.04);
+        QCOMPARE(upscale::placedSize(local, scaled), QSizeF(303, 456));
+        const double dpi = upscale::effectiveDpi(px, local, scaled);
+        QVERIFY(qAbs(dpi - std::min(2000 / (303 / 25.4), 3008 / (456 / 25.4))) < 1e-9);
+        QCOMPARE(qRound(dpi), 168);
+        // gedreht: gleich; Rahmen (beschnitten) zählt nicht, nur die Grösse des ganzen Bildes
+        QTransform rotated = scaled * QTransform().rotate(33) * QTransform::fromTranslate(40, 70);
+        QVERIFY(qAbs(upscale::effectiveDpi(px, local, rotated) - dpi) < 1e-6);
+        // ungleich gestreckt: die schlechtere Richtung
+        QVERIFY(qAbs(upscale::effectiveDpi(QSize(100, 100), QSizeF(25.4, 25.4), QTransform::fromScale(1, 2)) - 50) < 1e-9);
+        QCOMPARE(upscale::effectiveDpi(QSize(), local, scaled), 0.0);
+
+        // Ziele
+        QVERIFY(qAbs(upscale::factorFor(upscale::Target::Print300, dpi) - 300 / dpi) < 1e-12);
+        QVERIFY(qAbs(upscale::factorFor(upscale::Target::Print400, 100) - 4.0) < 1e-12);
+        QCOMPARE(upscale::factorFor(upscale::Target::Double, 1000), 2.0);
+        QCOMPARE(upscale::factorFor(upscale::Target::Quadruple, 1000), 4.0);
+        QCOMPARE(upscale::factorFor(upscale::Target::Print300, 20), upscale::kMaxFactor); // höchstens achtfach
+        QVERIFY(upscale::factorFor(upscale::Target::Print300, 450) < 1.0);              // nichts zu tun
+        const QSize target = upscale::targetSize(px, upscale::factorFor(upscale::Target::Print300, dpi));
+        QCOMPARE(target, QSize(qRound(2000 * 300 / dpi), qRound(3008 * 300 / dpi)));
+        QVERIFY(qAbs(upscale::effectiveDpi(target, local, scaled) - 300) < 0.2); // danach wirklich 300 dpi
+        QCOMPARE(upscale::targetSize(QSize(10, 7), 2.5), QSize(25, 18));
+
+        // Durchläufe des Modells
+        QCOMPARE(upscale::passes(px, px), 0);
+        QCOMPARE(upscale::passes(px, QSize(1000, 1504)), 0);
+        QCOMPARE(upscale::passes(px, target), 1);
+        QCOMPARE(upscale::passes(QSize(10, 10), QSize(40, 40)), 1);
+        QCOMPARE(upscale::passes(QSize(10, 10), QSize(41, 40)), 2);
+        QCOMPARE(upscale::workPixels(px, target), qint64(2000) * 3008);
+        QCOMPARE(upscale::workPixels(QSize(10, 10), QSize(80, 80)), qint64(100 + 400));
+        QCOMPARE(upscale::workPixels(px, px), qint64(0));
+
+        // Kacheln: decken jede Seite lückenlos, die letzte endet am Rand
+        for (const int length : {1, 100, 256, 257, 480, 1000, 3008}) {
+            const QList<int> starts = upscale::tileStarts(length, 256, 32);
+            const int tile = std::min(256, length);
+            QCOMPARE(starts.first(), 0);
+            QCOMPARE(starts.last() + tile, length);
+            for (int i = 1; i < starts.size(); ++i) {
+                QVERIFY(starts[i] > starts[i - 1]);
+                QVERIFY2(starts[i - 1] + tile - starts[i] >= 32, qPrintable(QString::number(length))); // Überlappung
+            }
+        }
+    }
+
+    // Kacheln geben dasselbe wie ein Durchgang am Stück (Modell mit Umgebung) und zeigen keine Nähte, auch wenn das Modell am
+    // Kachelrand Fehler macht; Flächenmittelung stimmt bei 1x und 4x genau
+    void upscaleTilingMatchesSinglePass()
+    {
+        const QImage photo = upscaleTestPhoto(150, 97);
+        const upscale::Tiling whole{4096, 0, 0};
+        const upscale::Tiling tiles{40, 14, 3};
+        for (const QSize& target : {QSize(600, 388), QSize(371, 240), QSize(150, 97), QSize(599, 301)}) {
+            QString error;
+            const QImage single = upscale::upscaleTiled(photo, target, fakeUpscaler(true), whole, nullptr, {}, &error);
+            QVERIFY2(!single.isNull(), qPrintable(error));
+            QCOMPARE(single.size(), target);
+            const QImage tiled = upscale::upscaleTiled(photo, target, fakeUpscaler(true), tiles);
+            QCOMPARE(tiled.size(), target);
+            QVERIFY2(maxDifference(single, tiled) <= 1, qPrintable(QString::number(maxDifference(single, tiled))));
+            // Randfehler des Modells: im Ganzen nur am Bildrand, in Kacheln wegen des verworfenen Rands ebenso
+            const QImage singleEdge = upscale::upscaleTiled(photo, target, fakeUpscaler(false, true), whole);
+            const QImage tiledEdge = upscale::upscaleTiled(photo, target, fakeUpscaler(false, true), tiles);
+            QVERIFY2(maxDifference(singleEdge, tiledEdge) <= 1, qPrintable(QString::number(maxDifference(singleEdge, tiledEdge))));
+        }
+        // genau vierfach: jeder Punkt ein 4x4-Block; einfach: wieder das Original (Mittel gleicher Blöcke)
+        const QImage four = upscale::upscaleTiled(photo, QSize(600, 388), fakeUpscaler(false), tiles);
+        QCOMPARE(four.pixel(4 * 17 + 3, 4 * 9 + 1), photo.pixel(17, 9));
+        QCOMPARE(four.pixel(599, 387), photo.pixel(149, 96));
+        QCOMPARE(maxDifference(upscale::upscaleTiled(photo, photo.size(), fakeUpscaler(false), tiles), photo), 0);
+        // zu gross für einen Durchgang, Abbruch
+        QString error;
+        QVERIFY(upscale::upscaleTiled(photo, QSize(601, 388), fakeUpscaler(false), tiles, nullptr, {}, &error).isNull());
+        std::atomic<bool> cancel{true};
+        QVERIFY(upscale::upscaleTiled(photo, QSize(300, 194), fakeUpscaler(false), tiles, &cancel, {}, &error).isNull());
+        QCOMPARE(error, QStringLiteral("Abgebrochen."));
+        // Fortschritt steigt bis 1
+        double last = 0;
+        bool rising = true;
+        upscale::upscaleTiled(photo, QSize(300, 194), fakeUpscaler(false), tiles, nullptr, [&](double f) {
+            rising = rising && f >= last;
+            last = f;
+        });
+        QVERIFY(rising);
+        QCOMPARE(last, 1.0);
+    }
+
+    // Genau die Zielgrösse, auch über vierfach (zwei Durchläufe); Alpha getrennt weich skaliert; 16 Bit gehen auch
+    void upscaleExactTargetAndAlpha()
+    {
+        upscale::setTestModel(fakeUpscaler(true));
+        auto reset = qScopeGuard([] { upscale::setTestModel({}); });
+        QVERIFY(upscale::ready(upscale::Quality::Best));
+        const QImage photo = upscaleTestPhoto(37, 23);
+        for (const QSize& target : {QSize(100, 62), QSize(148, 92), QSize(290, 180), QSize(37, 23), QSize(20, 12)}) {
+            QString error;
+            const QImage out = upscale::upscale(photo, target, upscale::Quality::Fast, nullptr, {}, &error);
+            QVERIFY2(!out.isNull(), qPrintable(error));
+            QCOMPARE(out.size(), target);
+            QVERIFY(!out.hasAlphaChannel());
+        }
+        QVERIFY(upscale::upscale(photo, QSize(37 * 17, 23 * 17), upscale::Quality::Fast).isNull()); // über sechzehnfach geht nicht
+        // 16 Bit je Kanal
+        const QImage deep = photo.convertToFormat(QImage::Format_RGBA64);
+        QCOMPARE(upscale::upscale(deep, QSize(111, 69), upscale::Quality::Best).size(), QSize(111, 69));
+        // Alpha: durchsichtiger Rand bleibt durchsichtig, die Mitte deckend; kein dunkler Saum aus dem verborgenen Schwarz
+        QImage logo(40, 40, QImage::Format_ARGB32);
+        logo.fill(Qt::transparent);
+        {
+            QPainter p(&logo);
+            p.fillRect(QRect(10, 10, 20, 20), QColor(240, 200, 40));
+        }
+        const QImage out = upscale::upscale(logo, QSize(120, 120), upscale::Quality::Best);
+        QCOMPARE(out.size(), QSize(120, 120));
+        QVERIFY(out.hasAlphaChannel());
+        QCOMPARE(qAlpha(out.pixel(2, 2)), 0);
+        QCOMPARE(qAlpha(out.pixel(60, 60)), 255);
+        QCOMPARE(QColor(out.pixel(60, 60)), QColor(240, 200, 40));
+        // am Rand des Motivs (halb durchsichtig) bleibt die Farbe gelb statt nach Schwarz zu kippen
+        const QRgb edge = out.pixel(30, 60);
+        QVERIFY2(qAlpha(edge) > 0 && qAlpha(edge) < 255, qPrintable(QString::number(qAlpha(edge))));
+        QVERIFY2(qRed(edge) > 200 && qGreen(edge) > 160, qPrintable(QColor(edge).name()));
+    }
+
+    // Alle Bilder unter einer Auflösung: wirksame Auflösung je Bild mit Transformation (gestreckt, gedreht), Rahmen ändert sie
+    // nicht; Gruppen, SuperClip, Masterseite und Sprachfassungen zählen mit
+    void upscaleLowResolutionImages()
+    {
+        Document doc;
+        QImage pixels(240, 160, QImage::Format_RGB32);
+        pixels.fill(QColor(90, 140, 200));
+        const QString key = imagepool::addImage(pixels);
+        QVERIFY(!key.isEmpty());
+        // 240 px auf 25.4 mm = 240 dpi; die Transformation bestimmt die Grösse auf der Seite
+        auto image = [&](const QTransform& t, bool cropped = false) {
+            auto img = std::make_unique<ImageObject>(key, QSizeF(25.4, 25.4 * 160 / 240));
+            img->setTransform(t);
+            if (cropped) {
+                QList<SubPath> frame = img->frame();
+                for (SubPath& sp : frame)
+                    for (CurveNode& n : sp.nodes)
+                        n.point *= 0.5;
+                img->setFrame(frame);
+                Q_ASSERT(img->isCropped());
+            }
+            return img;
+        };
+        NodeId small = InvalidNodeId, big = InvalidNodeId, rotated = InvalidNodeId, croppedBig = InvalidNodeId, stretched = InvalidNodeId,
+               inGroup = InvalidNodeId, inClip = InvalidNodeId, onMaster = InvalidNodeId, fine = InvalidNodeId;
+        {
+            Transaction tx(doc, QStringLiteral("Bilder"));
+            const NodeId layer = firstLayer(doc, 0);
+            small = tx.insert(layer, -1, image(QTransform::fromScale(0.5, 0.5)));                  // 480 dpi
+            big = tx.insert(layer, -1, image(QTransform::fromScale(2, 2)));                        // 120 dpi
+            rotated = tx.insert(layer, -1, image(QTransform().rotate(30).scale(1.5, 1.5)));       // 160 dpi
+            croppedBig = tx.insert(layer, -1, image(QTransform::fromScale(1.2, 1.2), true));      // 200 dpi, beschnitten
+            stretched = tx.insert(layer, -1, image(QTransform::fromScale(0.5, 1.0)));             // 480 / 240 -> 240 dpi
+            fine = tx.insert(layer, -1, image(QTransform::fromScale(0.8, 0.8)));                  // 300 dpi: nicht darunter
+            const NodeId group = tx.insert(layer, -1, std::make_unique<GroupObject>());
+            inGroup = tx.insert(group, -1, image(QTransform::fromScale(3, 3)));                    // 80 dpi
+            const NodeId clip = tx.insert(layer, -1, std::make_unique<SuperClipObject>());
+            tx.insert(clip, -1, makeRect(0, 0, 20, 20));
+            inClip = tx.insert(clip, -1, image(QTransform::fromScale(2.4, 2.4)));                 // 100 dpi
+            onMaster = tx.insert(doc.masterPage().child(0)->id(), -1, image(QTransform::fromScale(4, 4))); // 60 dpi
+            tx.commit();
+        }
+        auto ids = [](const QList<upscale::Candidate>& list) {
+            QSet<NodeId> out;
+            for (const upscale::Candidate& c : list)
+                out.insert(c.id);
+            return out;
+        };
+        const QList<upscale::Candidate> below300 = upscale::lowResolutionImages(doc, 300);
+        QCOMPARE(ids(below300), (QSet<NodeId>{big, rotated, croppedBig, stretched, inGroup, inClip, onMaster}));
+        for (const upscale::Candidate& c : below300) {
+            QCOMPARE(c.key, key);
+            QCOMPARE(c.pixels, QSize(240, 160));
+            if (c.id == croppedBig)
+                QCOMPARE(qRound(c.dpi), 200);
+            if (c.id == stretched)
+                QCOMPARE(qRound(c.dpi), 240);
+            if (c.id == rotated)
+                QCOMPARE(qRound(c.dpi), 160);
+        }
+        QCOMPARE(ids(upscale::lowResolutionImages(doc, 150)), (QSet<NodeId>{big, inGroup, inClip, onMaster}));
+        QCOMPARE(ids(upscale::lowResolutionImages(doc, 301)).size(), 8); // jetzt auch das mit genau 300 dpi
+        QVERIFY(ids(upscale::lowResolutionImages(doc, 301)).contains(fine));
+        // Sprachfassung: eigene Kopien der Bilder, mit eigener Grösse
+        {
+            Transaction tx(doc, QStringLiteral("Sprache"));
+            QVERIFY(doclang::addLanguage(tx, doc, QStringLiteral("en"), QStringLiteral("de")));
+            tx.commit();
+        }
+        const QList<upscale::Candidate> withVariant = upscale::lowResolutionImages(doc, 300);
+        QCOMPARE(withVariant.size(), 7 + 6); // Masterseite gilt für beide Sprachen und zählt einmal
+        doc.setActiveLanguage(QStringLiteral("en"));
+        NodeId copyOfSmall = InvalidNodeId;
+        std::function<void(const Node&)> walk = [&](const Node& n) {
+            if (n.sourceId() == small)
+                copyOfSmall = n.id();
+            for (int i = 0; i < n.childCount(); ++i)
+                walk(*n.child(i));
+        };
+        walk(doc.page(0));
+        QVERIFY(copyOfSmall != InvalidNodeId && copyOfSmall != small);
+        {
+            Transaction tx(doc, QStringLiteral("Grösser"));
+            tx.modify<ImageObject>(copyOfSmall, [](ImageObject& o) { o.setTransform(QTransform::fromScale(3, 3)); });
+            tx.commit();
+        }
+        QVERIFY(ids(upscale::lowResolutionImages(doc, 300)).contains(copyOfSmall));
+        QVERIFY(!ids(upscale::lowResolutionImages(doc, 300)).contains(small));
+    }
+
+    // Dateiformat: JPEG bleibt JPEG (Qualität 95, mit dpi in der Datei), Alpha und verlustfreie Quellen als PNG
+    void upscaleOutputFormat()
+    {
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("jpg"), false), QStringLiteral("jpg"));
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("JPEG"), false), QStringLiteral("jpg"));
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("jpg"), true), QStringLiteral("png"));
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("png"), false), QStringLiteral("png"));
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("gif"), false), QStringLiteral("png"));
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("tif"), false), QStringLiteral("jpg"));
+        QCOMPARE(upscale::outputSuffix(QStringLiteral("nef"), false), QStringLiteral("jpg"));
+        const QImage photo = upscaleTestPhoto(300, 200);
+        const QByteArray jpeg = upscale::encode(photo, QStringLiteral("jpg"), 300);
+        QVERIFY(jpeg.startsWith("\xFF\xD8"));
+        QImage back;
+        QVERIFY(back.loadFromData(jpeg));
+        QCOMPARE(qRound(back.dotsPerMeterX() * 0.0254), 300);
+        QVERIFY(maxDifference(back, photo) < 60); // Qualität 95: nah am Original (scharfe Linie lässt etwas Saum)
+        const QByteArray png = upscale::encode(photo, QStringLiteral("png"), 0);
+        QVERIFY(png.startsWith("\x89PNG"));
+        // über den Bildpool: neue Datei mit dem passenden Format
+        upscale::setTestModel(fakeUpscaler(false));
+        auto reset = qScopeGuard([] { upscale::setTestModel({}); });
+        const QString jpegKey = imagepool::add(upscale::encode(photo, QStringLiteral("jpg"), 72));
+        QCOMPARE(imagepool::suffix(jpegKey), QStringLiteral("jpg"));
+        const QString bigger = upscale::process(jpegKey, QSize(600, 400), 300, upscale::Quality::Fast);
+        QVERIFY(!bigger.isEmpty());
+        QCOMPARE(imagepool::suffix(bigger), QStringLiteral("jpg"));
+        QCOMPARE(imagepool::size(bigger), QSize(600, 400));
+        QImage logo(30, 20, QImage::Format_ARGB32);
+        logo.fill(QColor(200, 0, 0, 128));
+        const QString pngKey = imagepool::addImage(logo);
+        const QString biggerPng = upscale::process(pngKey, QSize(90, 60), 300, upscale::Quality::Fast);
+        QCOMPARE(imagepool::suffix(biggerPng), QStringLiteral("png"));
+        QVERIFY(imagepool::image(biggerPng).hasAlphaChannel());
+        QCOMPARE(qAlpha(imagepool::image(biggerPng).pixel(45, 30)), 128);
+    }
+
+    // Mit dem echten Modell (nur wenn es im Modellordner liegt): Kacheln geben dasselbe wie ein Durchgang, ohne sichtbare Nähte.
+    // VEK_UPSCALE_BENCH=1 misst zusätzlich beide Modelle (Sekunden je Megapixel).
+    void upscaleRealModelTiling()
+    {
+        QString why;
+        if (!upscale::ready(upscale::Quality::Fast, &why))
+            QSKIP(qPrintable(QStringLiteral("Modell fehlt: ") + why));
+        const QImage photo = upscaleTestPhoto(120, 88);
+        auto real = [](upscale::Quality q) {
+            const matting::Model* m = &upscale::model(q);
+            return upscale::TileFunction([m](const std::vector<float>& in, int w, int h, std::vector<float>& out, int& ow, int& oh, QString* e) {
+                return matting::runImageModel(*m, in, w, h, out, ow, oh, e);
+            });
+        };
+        const QSize target(480, 352);
+        QString error;
+        const QImage single = upscale::upscaleTiled(photo, target, real(upscale::Quality::Fast), {4096, 0, 0}, nullptr, {}, &error);
+        QVERIFY2(!single.isNull(), qPrintable(error));
+        const upscale::Tiling tiling{56, 24, 6};
+        const QImage tiled = upscale::upscaleTiled(photo, target, real(upscale::Quality::Fast), tiling);
+        QCOMPARE(tiled.size(), target);
+        // im Mittel fast gleich
+        double sum = 0;
+        for (int y = 0; y < target.height(); ++y)
+            for (int x = 0; x < target.width(); ++x) {
+                const QRgb a = single.pixel(x, y), b = tiled.pixel(x, y);
+                sum += std::abs(qRed(a) - qRed(b)) + std::abs(qGreen(a) - qGreen(b)) + std::abs(qBlue(a) - qBlue(b));
+            }
+        const double mean = sum / (3.0 * target.width() * target.height());
+        qInfo("Kacheln gegen Durchgang am Stück: mittlere Abweichung %.3f, grösste %d", mean, maxDifference(single, tiled));
+        QVERIFY2(mean < 1.0, qPrintable(QString::number(mean)));
+        // Nähte: an den Kachelgrenzen weicht das Bild nicht mehr ab als im Mittel
+        const QList<int> xs = upscale::tileStarts(photo.width(), tiling.tile, tiling.overlap);
+        for (int i = 1; i < xs.size(); ++i) {
+            for (const int seam : {4 * xs[i], 4 * (xs[i - 1] + tiling.tile)}) { // Anfang und Ende der Überblendung
+                double near = 0;
+                int n = 0;
+                for (int y = 0; y < target.height(); ++y)
+                    for (int x = std::max(0, seam - 6); x < std::min(target.width(), seam + 6); ++x, ++n) {
+                        const QRgb a = single.pixel(x, y), b = tiled.pixel(x, y);
+                        near += (std::abs(qRed(a) - qRed(b)) + std::abs(qGreen(a) - qGreen(b)) + std::abs(qBlue(a) - qBlue(b))) / 3.0;
+                    }
+                QVERIFY2(near / n < 2.0, qPrintable(QStringLiteral("Naht bei %1: %2").arg(seam).arg(near / n)));
+            }
+        }
+        // Das Modell erfindet Einzelheiten: schärfer als weiches Vergrössern
+        const QImage soft = photo.scaled(target, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        QVERIFY(maxDifference(single, soft) > 10);
+
+        // Messung (VEK_UPSCALE_BENCH=Kachelgrössen, z.B. 192,256,384; VEK_UPSCALE_FULL=fast,best: Kalenderfoto 2000 x 3008 auf
+        // 303 x 456 mm mit 300 dpi)
+        const auto name = [](upscale::Quality q) { return q == upscale::Quality::Fast ? "Schnell" : "Beste"; };
+        for (const QString& t : qEnvironmentVariable("VEK_UPSCALE_BENCH").split(QLatin1Char(','), Qt::SkipEmptyParts))
+            for (const upscale::Quality q : {upscale::Quality::Fast, upscale::Quality::Best}) {
+                if (qEnvironmentVariable("VEK_UPSCALE_BENCH_ONLY") == QLatin1String(q == upscale::Quality::Fast ? "best" : "fast"))
+                    continue;
+                const QImage big = upscaleTestPhoto(768, 768);
+                QElapsedTimer clock;
+                clock.start();
+                const QImage out = upscale::upscale(big, QSize(1536, 1536), q, nullptr, {}, nullptr, upscale::Tiling{t.toInt(), 32, 8});
+                QVERIFY(!out.isNull());
+                const double seconds = clock.elapsed() / 1000.0;
+                qInfo("%s, 768 x 768, Kachel %d: %.1f s = %.2f s je Megapixel", name(q), t.toInt(), seconds, seconds / (768 * 768 / 1e6));
+            }
+        for (const QString& which : qEnvironmentVariable("VEK_UPSCALE_FULL").split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+            const upscale::Quality q = which == QLatin1String("best") ? upscale::Quality::Best : upscale::Quality::Fast;
+            const QImage calendar = upscaleTestPhoto(2000, 3008);
+            const double dpi = upscale::effectiveDpi(calendar.size(), QSizeF(303, 456), QTransform());
+            const QSize target = upscale::targetSize(calendar.size(), upscale::factorFor(upscale::Target::Print300, dpi));
+            QElapsedTimer clock;
+            clock.start();
+            const QImage out = upscale::upscale(calendar, target, q);
+            QCOMPARE(out.size(), target);
+            const double seconds = clock.elapsed() / 1000.0;
+            qInfo("%s, Kalenderfoto 2000 x 3008 (%.0f dpi) -> %d x %d: %.1f s = %.2f s je Megapixel Eingabe", name(q), dpi, target.width(),
+                  target.height(), seconds, seconds / 6.016);
+        }
+    }
+
+    // --- KI auf der Grafikkarte (AiDevice.h, ROKA 14.12.2026) ---
+
+    // Wahl des Rechenwegs (rein): «Automatisch» nimmt die eigenständige Karte mit dem meisten Speicher, eine genannte Karte
+    // sich selbst; die Bedürfnisse des Modells (Speicher, Grafik im Prozessor) entscheiden, ob sie überhaupt darf; gescheiterte
+    // Versuche fallen weg; der Prozessor kommt immer zuletzt
+    void aiDevicePlan()
+    {
+        using aidevice::Attempt;
+        using aidevice::Provider;
+        aidevice::Adapter nvidia{QStringLiteral("NVIDIA Quadro P620"), 0x10de, 0x1cb6, 1962, true, 0, {Provider::DirectML, Provider::WebGpu}};
+        aidevice::Adapter intel{QStringLiteral("Intel(R) UHD Graphics 630"), 0x8086, 0x9bc5, 128, false, 1, {Provider::DirectML, Provider::WebGpu}};
+        aidevice::Adapter amd{QStringLiteral("AMD Radeon RX 7600"), 0x1002, 0x7480, 8176, true, 2, {Provider::WebGpu}};
+        QCOMPARE(nvidia.key(), QStringLiteral("10de:1cb6:0"));
+        QCOMPARE(nvidia.label(), QStringLiteral("NVIDIA Quadro P620 (2 GB)"));
+        QCOMPARE(intel.label(), QStringLiteral("Intel(R) UHD Graphics 630 (im Prozessor)"));
+        const QList<aidevice::Adapter> all{nvidia, intel, amd};
+        const Attempt cpu;
+        // Automatisch: eigenständig vor integriert, dann der grössere Speicher
+        QCOMPARE(aidevice::automaticAdapter(all), 2);
+        QCOMPARE(aidevice::automaticAdapter({nvidia, intel}), 0);
+        QCOMPARE(aidevice::automaticAdapter({intel}), 0);
+        QCOMPARE(aidevice::automaticAdapter({}), -1);
+        const aidevice::Needs any;
+        QCOMPARE(aidevice::plan(all, QStringLiteral("auto"), any), (QList<Attempt>{{Provider::WebGpu, 2}, cpu}));
+        QCOMPARE(aidevice::plan({nvidia, intel}, QStringLiteral("auto"), any),
+                 (QList<Attempt>{{Provider::DirectML, 0}, {Provider::WebGpu, 0}, cpu}));
+        // Aus: nur der Prozessor; ohne Karte ebenso
+        QCOMPARE(aidevice::plan(all, QStringLiteral("cpu"), any), (QList<Attempt>{cpu}));
+        QCOMPARE(aidevice::plan({}, QStringLiteral("auto"), any), (QList<Attempt>{cpu}));
+        // genannte Karte; fehlt sie (anderer Rechner, Karte ausgebaut), wie Automatisch
+        QCOMPARE(aidevice::plan(all, nvidia.key(), any), (QList<Attempt>{{Provider::DirectML, 0}, {Provider::WebGpu, 0}, cpu}));
+        QCOMPARE(aidevice::plan(all, QStringLiteral("10de:2484:7"), any), (QList<Attempt>{{Provider::WebGpu, 2}, cpu}));
+        // Bedürfnisse: zu wenig Speicher (BiRefNet ab 4 GB) -> gleich der Prozessor; Grafik im Prozessor nur, wenn das Modell
+        // dafür taugt (Hochrechnen); quantisierte Modelle nie
+        aidevice::Needs big;
+        big.minMemoryMB = 4096;
+        QCOMPARE(aidevice::plan(all, nvidia.key(), big), (QList<Attempt>{cpu}));
+        QCOMPARE(aidevice::plan(all, QStringLiteral("auto"), big), (QList<Attempt>{{Provider::WebGpu, 2}, cpu}));
+        aidevice::Needs tiles;
+        tiles.integrated = true;
+        QCOMPARE(aidevice::plan(all, intel.key(), any), (QList<Attempt>{cpu}));
+        QCOMPARE(aidevice::plan(all, intel.key(), tiles), (QList<Attempt>{{Provider::DirectML, 1}, {Provider::WebGpu, 1}, cpu}));
+        QCOMPARE(aidevice::plan({intel}, QStringLiteral("auto"), tiles), (QList<Attempt>{{Provider::DirectML, 0}, {Provider::WebGpu, 0}, cpu}));
+        aidevice::Needs never;
+        never.gpu = false;
+        QCOMPARE(aidevice::plan(all, nvidia.key(), never), (QList<Attempt>{cpu}));
+        // unbekannter Speicher (manche Rechenwege melden ihn nicht): versuchen, der Rückfall fängt es auf
+        aidevice::Adapter unknown = amd;
+        unknown.memoryMB = 0;
+        QCOMPARE(aidevice::plan({unknown}, QStringLiteral("auto"), big), (QList<Attempt>{{Provider::WebGpu, 0}, cpu}));
+        // Rückfall: gescheiterte Versuche fallen weg, der nächste Rechenweg derselben Karte kommt dran
+        const auto dmlFailed = [](const Attempt& a) { return a.provider == Provider::DirectML; };
+        QCOMPARE(aidevice::plan(all, nvidia.key(), any, dmlFailed), (QList<Attempt>{{Provider::WebGpu, 0}, cpu}));
+        QCOMPARE(aidevice::plan(all, nvidia.key(), any, [](const Attempt&) { return true; }), (QList<Attempt>{cpu}));
+        // Kennungen und Namen der Versuche
+        QCOMPARE(aidevice::attemptKey(all, {Provider::DirectML, 0}), QStringLiteral("10de:1cb6:0/dml"));
+        QCOMPARE(aidevice::attemptKey(all, {Provider::WebGpu, 2}), QStringLiteral("1002:7480:2/webgpu"));
+        QCOMPARE(aidevice::attemptKey(all, cpu), QStringLiteral("cpu"));
+        QCOMPARE(aidevice::attemptLabel(all, {Provider::DirectML, 0}), QStringLiteral("NVIDIA Quadro P620 (DirectML)"));
+        QCOMPARE(aidevice::attemptLabel(all, cpu), QStringLiteral("Prozessor"));
+        // Rechenwege je System, der Prozessor nie in der Liste
+#if defined(Q_OS_WIN)
+        QCOMPARE(aidevice::platformProviders(), (QList<Provider>{Provider::DirectML, Provider::WebGpu}));
+#elif defined(Q_OS_MACOS)
+        QVERIFY(aidevice::platformProviders().isEmpty());
+#else
+        QCOMPARE(aidevice::platformProviders(), (QList<Provider>{Provider::WebGpu, Provider::Cuda}));
+#endif
+        // Bedürfnisse der Modelle (gemessen): Tiefenmodell nie, Freistellen erst ab 4 GB, Hochrechnen auch im Prozessor
+        QVERIFY(!matting::depthModel().needs.gpu);
+        QCOMPARE(matting::defaultModel().needs.minMemoryMB, qint64(4096));
+        QVERIFY(matting::upscaleModel().needs.integrated && matting::upscaleFastModel().needs.integrated);
+        QVERIFY(!matting::styleEncoderModel().needs.integrated);
+    }
+
+    // Einstellung und Gedächtnis der Rückfälle: die erste Einstellung beim Start lässt Gemerktes stehen, eine neue Wahl vergisst
+    // es (die Karte darf es wieder versuchen) und verwirft die geladenen Sitzungen; das Gedächtnis gilt je Fassung von ONNX Runtime
+    void aiDeviceFailureMemory()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest")); // sonst kein QSettings
+        const QByteArray env = qgetenv("VEK_AI_DEVICE");
+        qunsetenv("VEK_AI_DEVICE");
+        auto restore = qScopeGuard([env] {
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::forgetFailures();
+            if (!env.isEmpty())
+                qputenv("VEK_AI_DEVICE", env);
+        });
+        aidevice::setPreference(QStringLiteral("auto"));
+        aidevice::forgetFailures();
+        QVERIFY(!aidevice::hasFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.24.4")));
+        aidevice::markFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.24.4"), QStringLiteral("OOM"));
+        QVERIFY(aidevice::hasFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.24.4")));
+        QVERIFY(!aidevice::hasFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/webgpu"), QStringLiteral("1.24.4")));
+        QVERIFY(!aidevice::hasFailed(QStringLiteral("other.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.24.4")));
+        // neue Fassung von ONNX Runtime: wieder versuchen
+        QVERIFY(!aidevice::hasFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.25.0")));
+        // gleiche Wahl: nichts passiert; andere Wahl: neue Generation, Gedächtnis leer
+        const int before = aidevice::generation();
+        aidevice::setPreference(QStringLiteral("auto"));
+        QCOMPARE(aidevice::generation(), before);
+        QVERIFY(aidevice::hasFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.24.4")));
+        aidevice::setPreference(QStringLiteral("cpu"));
+        QCOMPARE(aidevice::preference(), QStringLiteral("cpu"));
+        QCOMPARE(aidevice::generation(), before + 1);
+        QVERIFY(!aidevice::hasFailed(QStringLiteral("model.onnx"), QStringLiteral("10de:1cb6:0/dml"), QStringLiteral("1.24.4")));
+        // leer = Automatisch; die Umgebungsvariable hat Vorrang (Tests, Messungen)
+        aidevice::setPreference(QString());
+        QCOMPARE(aidevice::preference(), QStringLiteral("auto"));
+        qputenv("VEK_AI_DEVICE", "cpu");
+        QCOMPARE(aidevice::preference(), QStringLiteral("cpu"));
+        qunsetenv("VEK_AI_DEVICE");
+        // Meldung: an den Empfänger, ohne Empfänger ins Protokoll
+        QStringList messages;
+        aidevice::setNoticeHandler([&messages](const QString& m) { messages << m; });
+        aidevice::notice(QStringLiteral("Test"));
+        aidevice::setNoticeHandler({});
+        QCOMPARE(messages, QStringList{QStringLiteral("Test")});
+    }
+
+    // Hochrechnen je Rechenweg: Vorgabe der Qualität (mit Grafikkarte «Beste Qualität», ohne «Schnell»), Kacheln nach
+    // Grafikspeicher, Richtwerte der Zeit; Kachelgrösse 0 heisst automatisch (wie 256 auf dem Prozessor)
+    void upscaleDeviceDefaults()
+    {
+        QCOMPARE(upscale::defaultQuality(upscale::DeviceKind::Cpu), upscale::Quality::Fast);
+        QCOMPARE(upscale::defaultQuality(upscale::DeviceKind::Discrete), upscale::Quality::Best);
+        QCOMPARE(upscale::defaultQuality(upscale::DeviceKind::Integrated), upscale::Quality::Fast);
+        QCOMPARE(upscale::automaticTiling(upscale::DeviceKind::Cpu, 0).tile, 256);
+        QCOMPARE(upscale::automaticTiling(upscale::DeviceKind::Discrete, 2048).tile, 256); // Quadro P620: 384 ist schon langsamer
+        QCOMPARE(upscale::automaticTiling(upscale::DeviceKind::Discrete, 6144).tile, 384);
+        QCOMPARE(upscale::automaticTiling(upscale::DeviceKind::Discrete, 12288).tile, 512);
+        QCOMPARE(upscale::automaticTiling(upscale::DeviceKind::Integrated, 128).tile, 256);
+        for (const upscale::Quality q : {upscale::Quality::Fast, upscale::Quality::Best}) {
+            const double cpu = upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Cpu);
+            QVERIFY(upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Discrete) < cpu);
+            QVERIFY(upscale::referenceSecondsPerMegapixel(q, upscale::DeviceKind::Integrated) < cpu);
+            QCOMPARE(upscale::referenceSecondsPerMegapixel(q), cpu);
+        }
+        QCOMPARE(upscale::Tiling().tile, 0);
+        const QImage photo = upscaleTestPhoto(300, 280);
+        const QImage automatic = upscale::upscaleTiled(photo, QSize(900, 840), fakeUpscaler(true), upscale::Tiling{});
+        const QImage explicitTiles = upscale::upscaleTiled(photo, QSize(900, 840), fakeUpscaler(true), upscale::Tiling{256, 32, 8});
+        QCOMPARE(maxDifference(automatic, explicitTiles), 0);
+        // mit Prüfmodell und ohne Grafikkarte: Prozessor
+        upscale::setTestModel(fakeUpscaler(false));
+        auto reset = qScopeGuard([] { upscale::setTestModel({}); });
+        QCOMPARE(upscale::deviceKind(upscale::Quality::Best), upscale::DeviceKind::Cpu);
+        QCOMPARE(upscale::deviceKey(upscale::Quality::Best), QStringLiteral("cpu"));
+        qputenv("VEK_AI_DEVICE", "cpu");
+        QCOMPARE(upscale::defaultQuality(), upscale::Quality::Fast);
+        QCOMPARE(matting::deviceFor(matting::upscaleModel()).provider, aidevice::Provider::Cpu);
+        qunsetenv("VEK_AI_DEVICE");
+    }
+
+private:
+    // Karte, die «Automatisch» nimmt; leer ohne
+    static QString firstGpuKey()
+    {
+        const QList<aidevice::Adapter> cards = matting::adapters();
+        const int best = aidevice::automaticAdapter(cards);
+        return best >= 0 ? cards[best].key() : QString();
+    }
+
+    // Ein Bild mit beiden Rechenwegen: dieselbe Rechnung auf der Karte (key) und auf dem Prozessor
+    static std::pair<QImage, QImage> gpuAndCpu(const QString& key, const std::function<QImage()>& compute)
+    {
+        aidevice::setPreference(key);
+        const QImage gpu = compute();
+        aidevice::setPreference(QStringLiteral("cpu"));
+        const QImage cpu = compute();
+        return {gpu, cpu};
+    }
+
+    static double meanDifference(const QImage& a, const QImage& b)
+    {
+        if (a.size() != b.size() || a.isNull())
+            return 999;
+        const QImage x = a.convertToFormat(QImage::Format_RGB32), y = b.convertToFormat(QImage::Format_RGB32);
+        double sum = 0;
+        for (int r = 0; r < x.height(); ++r)
+            for (int c = 0; c < x.width(); ++c) {
+                const QRgb p = x.pixel(c, r), q = y.pixel(c, r);
+                sum += std::abs(qRed(p) - qRed(q)) + std::abs(qGreen(p) - qGreen(q)) + std::abs(qBlue(p) - qBlue(q));
+            }
+        return sum / (3.0 * x.width() * x.height());
+    }
+
+private slots:
+    // Mit Grafikkarte und Modell: die Karte rechnet dasselbe wie der Prozessor (Hochrechnen mit Kacheln: keine Nähte, kaum
+    // Abweichung). Ohne Karte oder Modell übersprungen.
+    void aiGpuMatchesCpu()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        if (!qgetenv("VEK_AI_DEVICE").isEmpty())
+            QSKIP("VEK_AI_DEVICE gesetzt");
+        if (!upscale::ready(upscale::Quality::Fast))
+            QSKIP("Modell zum Hochrechnen fehlt");
+        const QString key = firstGpuKey();
+        if (key.isEmpty())
+            QSKIP("keine Grafikkarte für die KI-Modelle (DirectML/WebGPU/CUDA)");
+        aidevice::forgetFailures();
+        auto restore = qScopeGuard([] {
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::forgetFailures();
+        });
+        for (const upscale::Quality q : {upscale::Quality::Fast, upscale::Quality::Best}) {
+            if (!upscale::ready(q))
+                continue;
+            // x4plus kleiner (Software-Vulkan unter Linux braucht dafür Minuten); mehrere Kacheln auch beim kleinen Bild
+            const QImage photo = q == upscale::Quality::Fast ? upscaleTestPhoto(200, 150) : upscaleTestPhoto(120, 72);
+            QString device;
+            const auto [gpu, cpu] = gpuAndCpu(key, [&] {
+                const upscale::Tiling small{q == upscale::Quality::Fast ? 96 : 72, 24, 6};
+                QString error;
+                const QImage out = upscale::upscale(photo, photo.size() * 3.5, q, nullptr, {}, &error, small);
+                if (device.isEmpty())
+                    device = matting::deviceFor(upscale::model(q)).label;
+                return out;
+            });
+            QVERIFY(!gpu.isNull() && !cpu.isNull());
+            const double mean = meanDifference(gpu, cpu);
+            const int worst = maxDifference(gpu, cpu);
+            qInfo("%s auf %s gegen Prozessor: mittlere Abweichung %.3f, grösste %d", qPrintable(upscale::model(q).name), qPrintable(device), mean, worst);
+            QVERIFY2(mean < 0.5 && worst <= 4, qPrintable(QStringLiteral("%1 / %2").arg(mean).arg(worst)));
+        }
+    }
+
+    // Scheitert die Karte (vorgetäuscht beim ersten Rechnen bzw. beim Laden), rechnet das Modell auf dem Prozessor weiter: gleiches
+    // Ergebnis, einmal gemeldet, gemerkt (danach gleich der Prozessor, ohne neue Meldung). Ohne Karte oder Modell übersprungen.
+    void aiGpuFallback()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        if (!qgetenv("VEK_AI_DEVICE").isEmpty())
+            QSKIP("VEK_AI_DEVICE gesetzt");
+        if (!upscale::ready(upscale::Quality::Fast))
+            QSKIP("Modell zum Hochrechnen fehlt");
+        const QString key = firstGpuKey();
+        if (key.isEmpty())
+            QSKIP("keine Grafikkarte für die KI-Modelle (DirectML/WebGPU/CUDA)");
+        QStringList messages;
+        aidevice::setNoticeHandler([&messages](const QString& m) { messages << m; });
+        auto restore = qScopeGuard([] {
+            matting::simulateGpuFailure(matting::SimulatedFailure::None);
+            aidevice::setNoticeHandler({});
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::forgetFailures();
+        });
+        const matting::Model& model = matting::upscaleFastModel();
+        std::vector<float> in(std::size_t(3) * 32 * 24);
+        for (std::size_t i = 0; i < in.size(); ++i)
+            in[i] = float((i * 37) % 255) / 255.f;
+        auto run = [&](std::vector<float>& out) {
+            int ow = 0, oh = 0;
+            QString error;
+            const bool ok = matting::runImageModel(model, in, 32, 24, out, ow, oh, &error);
+            return ok && ow == 128 && oh == 96;
+        };
+        std::vector<float> reference;
+        aidevice::setPreference(QStringLiteral("cpu"));
+        QVERIFY(run(reference));
+        for (const matting::SimulatedFailure failure : {matting::SimulatedFailure::Run, matting::SimulatedFailure::Session}) {
+            messages.clear();
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::setPreference(key); // neue Wahl: Gedächtnis leer, Sitzungen neu
+            QVERIFY(matting::deviceFor(model).provider != aidevice::Provider::Cpu);
+            matting::simulateGpuFailure(failure);
+            std::vector<float> out;
+            QVERIFY(run(out));
+            QCOMPARE(out, reference); // auf dem Prozessor gerechnet, wie die Vorlage
+            QCOMPARE(matting::deviceFor(model).provider, aidevice::Provider::Cpu);
+            // je gescheitertem Rechenweg eine Meldung, die letzte nennt den Prozessor
+            QVERIFY(!messages.isEmpty());
+            QVERIFY2(messages.last().contains(QStringLiteral("Prozessor")) && messages.last().contains(model.name), qPrintable(messages.last()));
+            const qsizetype told = messages.size();
+            // gemerkt: nach dem Verwerfen der Sitzungen gleich der Prozessor, ohne neue Meldung
+            matting::simulateGpuFailure(matting::SimulatedFailure::None);
+            matting::releaseSessions();
+            QVERIFY(run(out));
+            QCOMPARE(matting::deviceFor(model).provider, aidevice::Provider::Cpu);
+            QCOMPARE(messages.size(), told);
+        }
+        // eine neue Wahl versucht es wieder: die Karte rechnet
+        aidevice::setPreference(QStringLiteral("auto"));
+        aidevice::setPreference(key);
+        std::vector<float> out;
+        QVERIFY(run(out));
+        QVERIFY(matting::deviceFor(model).provider != aidevice::Provider::Cpu);
+    }
+
+    // Grafikspeicher: auf Karten unter 8 GB bleibt nur eine Gruppe von Modellen zugleich auf der Karte (Quadro P620: x4plus nach
+    // anderen Modellen sonst fünfmal langsamer); der Prozessor behält seine Sitzungen. Ohne Karte übersprungen.
+    void aiGpuOneGroupOnSmallCard()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        if (!qgetenv("VEK_AI_DEVICE").isEmpty())
+            QSKIP("VEK_AI_DEVICE gesetzt");
+        if (!upscale::ready(upscale::Quality::Fast) || !upscale::ready(upscale::Quality::Best))
+            QSKIP("Modelle zum Hochrechnen fehlen");
+        const QString key = firstGpuKey();
+        if (key.isEmpty())
+            QSKIP("keine Grafikkarte für die KI-Modelle (DirectML/WebGPU/CUDA)");
+        auto restore = qScopeGuard([] {
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::forgetFailures();
+            matting::releaseSessions();
+        });
+        aidevice::setPreference(QStringLiteral("cpu"));
+        aidevice::setPreference(key);
+        matting::releaseSessions();
+        std::vector<float> in(std::size_t(3) * 24 * 16, 0.5f), out;
+        int ow = 0, oh = 0;
+        QVERIFY(matting::runImageModel(matting::upscaleFastModel(), in, 24, 16, out, ow, oh));
+        QVERIFY(matting::runImageModel(matting::upscaleModel(), in, 24, 16, out, ow, oh));
+        const QStringList loaded = matting::loadedModels();
+        const bool small = matting::deviceFor(matting::upscaleModel()).memoryMB < 8192;
+        QVERIFY2(loaded.size() == (small ? 1 : 2), qPrintable(loaded.join(QStringLiteral(", "))));
+        const QString x4plus = matting::upscaleModel().file + QLatin1Char('@') + key;
+        QVERIFY2(std::any_of(loaded.begin(), loaded.end(), [&](const QString& l) { return l.startsWith(x4plus); }),
+                 qPrintable(loaded.join(QStringLiteral(", "))));
+    }
+
+    // Messung (nur mit VEK_AI_BENCH=1): je Rechenweg (Prozessor und jede Karte) die Zeit der Modelle und die Abweichung vom
+    // Prozessor. Modelle aus VEK_MATTING_MODEL_DIR bzw. dem Programmordner; VEK_AI_IGNORE_NEEDS=1 lässt jedes Modell auf jede
+    // Karte. VEK_AI_BENCH_UPSCALE=fast,best: Hochrechnen eines Fotoausschnitts (VEK_AI_BENCH_MP Megapixel, Vorgabe 0.5).
+    // VEK_AI_BENCH_DEVICES=cpu,<kennung>: nur diese Rechenwege; VEK_AI_BENCH_SKIP=Freistellen,…: Modelle auslassen.
+    // Lange Messungen brauchen QTEST_FUNCTION_TIMEOUT (ms).
+    void aiDeviceBenchmark()
+    {
+        if (!qEnvironmentVariableIsSet("VEK_AI_BENCH"))
+            QSKIP("nur mit VEK_AI_BENCH");
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        auto restore = qScopeGuard([] {
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::forgetFailures();
+        });
+        QStringList devices{QStringLiteral("cpu")};
+        for (const aidevice::Adapter& a : matting::adapters()) {
+            qInfo("Karte %s: %s, %lld MB, %s", qPrintable(a.key()), qPrintable(a.name), a.memoryMB, a.discrete ? "eigenständig" : "im Prozessor");
+            devices << a.key();
+        }
+        if (const QString only = qEnvironmentVariable("VEK_AI_BENCH_DEVICES"); !only.isEmpty())
+            devices = only.split(QLatin1Char(','));
+        // Foto 2000 x 3000 (Freistellen) und Ausschnitte
+        QImage photo(2000, 3000, QImage::Format_RGB32);
+        for (int y = 0; y < photo.height(); ++y) {
+            auto* line = reinterpret_cast<QRgb*>(photo.scanLine(y));
+            for (int x = 0; x < photo.width(); ++x) {
+                const bool inside = std::hypot(x - 1000.0, y - 1500.0) < 700 + 60 * std::sin(x * 0.01);
+                const int n = (x * 7 + y * 13) % 23;
+                line[x] = inside ? qRgb(200 + n, 120 + n, 60) : qRgb(40 + n, 90 + (x / 10) % 60, 170);
+            }
+        }
+        const double mp = qEnvironmentVariable("VEK_AI_BENCH_MP").toDouble() > 0 ? qEnvironmentVariable("VEK_AI_BENCH_MP").toDouble() : 0.5;
+        const int side = int(std::sqrt(mp * 1e6));
+        const QImage crop = upscaleTestPhoto(side, side);
+        QHash<QString, QImage> reference;
+        for (const QString& device : std::as_const(devices)) {
+            aidevice::forgetFailures();
+            aidevice::setPreference(device == QLatin1String("cpu") ? QStringLiteral("auto") : QStringLiteral("cpu"));
+            aidevice::setPreference(device);
+            auto measure = [&](const QString& name, const matting::Model& model, const std::function<QImage()>& compute) {
+                if (!matting::modelPresent(model))
+                    return;
+                for (const QString& skip : qEnvironmentVariable("VEK_AI_BENCH_SKIP").split(QLatin1Char(','), Qt::SkipEmptyParts))
+                    if (name.startsWith(skip))
+                        return;
+                QElapsedTimer clock;
+                clock.start();
+                const QImage first = compute(); // mit Laden und erstem Lauf
+                const double firstSeconds = clock.restart() / 1000.0;
+                const QImage out = compute();
+                const double seconds = clock.elapsed() / 1000.0;
+                const matting::DeviceUse use = matting::deviceFor(model);
+                QString diff;
+                if (device == QLatin1String("cpu"))
+                    reference.insert(name, out);
+                else if (reference.contains(name))
+                    diff = QStringLiteral(", Abweichung mittel %1 / grösste %2")
+                               .arg(meanDifference(out, reference.value(name)), 0, 'f', 3)
+                               .arg(maxDifference(out, reference.value(name)));
+                qInfo("BENCH %-26s %-40s erster Lauf %6.1f s, danach %6.2f s%s", qPrintable(name), qPrintable(use.label), firstSeconds, seconds,
+                      qPrintable(diff));
+            };
+            measure(QStringLiteral("Freistellen 2000x3000"), matting::defaultModel(),
+                    [&] { return matting::subjectMask(photo, matting::defaultModel()); });
+            measure(QStringLiteral("Line-Art 1600"), matting::lineArtModel(),
+                    [&] { return matting::lineDrawing(photo, matting::lineArtModel(), 1600); });
+            measure(QStringLiteral("Tiefe 518"), matting::depthModel(), [&] { return matting::depthMap(photo, matting::depthModel()); });
+            if (matting::styleTransferReady())
+                measure(QStringLiteral("AdaIN 1280"), matting::styleEncoderModel(),
+                        [&] { return matting::styleTransfer(photo, crop, 1.0, 1280); });
+            for (const QString& which : qEnvironmentVariable("VEK_AI_BENCH_UPSCALE").split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+                const upscale::Quality q = which == QLatin1String("best") ? upscale::Quality::Best : upscale::Quality::Fast;
+                if (!upscale::ready(q))
+                    continue;
+                // Anlauf (Laden, Übersetzen) mit einer Kachel, dann der Ausschnitt wie im Dialog (Kacheln nach Rechenweg)
+                upscale::upscale(upscaleTestPhoto(64, 64), QSize(256, 256), q);
+                QElapsedTimer clock;
+                clock.start();
+                const QImage out = upscale::upscale(crop, crop.size() * 3, q);
+                const double seconds = clock.elapsed() / 1000.0;
+                const QString name = QStringLiteral("Hochrechnen %1").arg(which);
+                QString diff;
+                if (device == QLatin1String("cpu"))
+                    reference.insert(name, out);
+                else if (reference.contains(name))
+                    diff = QStringLiteral(", Abweichung mittel %1 / grösste %2")
+                               .arg(meanDifference(out, reference.value(name)), 0, 'f', 3)
+                               .arg(maxDifference(out, reference.value(name)));
+                qInfo("BENCH %-26s %-40s Kachel %d: %.1f s = %.2f s je Megapixel Eingabe%s", qPrintable(name),
+                      qPrintable(matting::deviceFor(upscale::model(q)).label), upscale::automaticTiling(q).tile, seconds,
+                      seconds / (double(side) * side / 1e6), qPrintable(diff));
+            }
+            matting::releaseSessions();
+        }
+    }
+    // --- Windows-Setup (ROKA 14.12.2026): FONTS mit Familiennamen und «Recommended», --install-fonts wie im MSI ---
+    void bundledFontsSpecWithFamilies()
+    {
+        using namespace vek::bundledfonts;
+        QTemporaryDir tmp;
+        const QString fonts = tmp.filePath(QStringLiteral("fonts")), root = tmp.filePath(QStringLiteral("reg"));
+        makeBundledFonts(fonts, root);
+        const auto cleanup = qScopeGuard([] {
+            qunsetenv("TANGENTA_FONTS_DIR");
+            qunsetenv("TANGENTA_FONTS_TEST_ROOT");
+            refresh();
+        });
+        const QList<Family> all = families(folder());
+        QCOMPARE(all.size(), 2);
+        QCOMPARE(select(all, QStringLiteral("Bodoni Moda"), Scope::Machine).size(), 1);
+        // Windows-Familie eines Schnitts meint die ganze Familie; Gruppen und Namen gemischt
+        QCOMPARE(select(all, QStringLiteral("source sans 3 black"), Scope::Machine).size(), 2);
+        QCOMPARE(select(all, QStringLiteral("Serif;Source Sans 3"), Scope::Machine).size(), 3);
+        // Empfohlen: eine Liste für Setup, MSI und Dialog (Source Sans 3 gehört dazu, Bodoni nicht)
+        QVERIFY(recommended().contains(QStringLiteral("Source Sans 3")));
+        QCOMPARE(select(all, QStringLiteral("Recommended"), Scope::Machine).size(), 2);
+        QCOMPARE(specFor(all, {QStringLiteral("Bodoni Moda")}), QStringLiteral("Serif"));
+        QCOMPARE(specFor(all, {QStringLiteral("Bodoni Moda"), QStringLiteral("Source Sans 3")}), QStringLiteral("All"));
+        // Still mit Familienname (wie FONTS=… beim Setup)
+        QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--install-fonts"), QStringLiteral("Bodoni Moda"), QStringLiteral("--user")}), 0);
+        refresh();
+        QVERIFY(QFileInfo::exists(root + QStringLiteral("/user-fonts/BodoniModa-Italic-VF.ttf")));
+        QVERIFY(!QFileInfo::exists(root + QStringLiteral("/user-fonts/SourceSans3-VF.ttf")));
+        QCOMPARE(runCommandLine({QStringLiteral("tangenta"), QStringLiteral("--remove-fonts"), QStringLiteral("--user")}), 0);
+        refresh();
+        QVERIFY(!QFileInfo::exists(root + QStringLiteral("/user-fonts/BodoniModa-Italic-VF.ttf")));
     }
 
 };

@@ -1,0 +1,1082 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Pizzeria.vte",
+  "sourceHash": "f21efb61fe026137",
+  "language": "en",
+  "title": {
+    "source": "Flyer Pizzeria",
+    "translation": "Pizzeria flyer"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Pizzeria",
+      "info": "Grafiktext",
+      "runs": [
+        "Pacifico 22 pt #F2B33D"
+      ],
+      "source": [
+        "Pizzeria"
+      ],
+      "translation": [
+        "Pizzeria"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alfa Slab One 44 pt #FFF4E0"
+      ],
+      "source": [
+        "FORNELLO"
+      ],
+      "translation": [
+        "FORNELLO"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 7.5 pt fett Sperrung 180 #FFF4E0"
+      ],
+      "source": [
+        "PIZZA AUS DEM HOLZOFEN · SEIT 1987"
+      ],
+      "translation": [
+        "WOOD-FIRED PIZZA · SINCE 1987"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Stern Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 5.8 pt fett Sperrung 100 #FFF4E0"
+      ],
+      "source": [
+        "JEDEN DIENSTAG"
+      ],
+      "translation": [
+        "EVERY TUESDAY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Stern Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Alfa Slab One 15 pt #FFF4E0"
+      ],
+      "source": [
+        "2 für 1"
+      ],
+      "translation": [
+        "2 for 1"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Stern Zeile 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 6.5 pt #FFF4E0"
+      ],
+      "source": [
+        "auf alle Pizze"
+      ],
+      "translation": [
+        "on all pizzas"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bestellen",
+      "info": "Grafiktext",
+      "runs": [
+        "Pacifico 15 pt #FFF4E0"
+      ],
+      "source": [
+        "Jetzt bestellen"
+      ],
+      "translation": [
+        "Order now"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Alfa Slab One 19 pt #FFFFFF"
+      ],
+      "source": [
+        "044 555 77 10"
+      ],
+      "translation": [
+        "044 555 77 10"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Liefern",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett #FFF4E0"
+      ],
+      "source": [
+        "Lieferung bis 22.30 Uhr"
+      ],
+      "translation": [
+        "Delivery until 10:30 pm"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Abholen",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt #FFF4E0"
+      ],
+      "source": [
+        "Abholung 10 % günstiger"
+      ],
+      "translation": [
+        "10% off for pick-up"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett #F2B33D"
+      ],
+      "source": [
+        "fornello-pizza.ch"
+      ],
+      "translation": [
+        "fornello-pizza.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Pacifico 20 pt #F2B33D"
+      ],
+      "source": [
+        "Unsere Pizze"
+      ],
+      "translation": [
+        "Our pizzas"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 6.5 pt fett Sperrung 100 #FFF4E0"
+      ],
+      "source": [
+        "Ø 32 CM · TEIG 48 STUNDEN GEREIFT · AUCH GLUTENFREI (+ 3.–)"
+      ],
+      "translation": [
+        "Ø 32 CM · DOUGH RESTED 48 HOURS · ALSO GLUTEN-FREE (+ 3.–)"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "01  Margherita\t17.–"
+      ],
+      "translation": [
+        "01  Margherita\t17.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/31/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, Basilikum"
+      ],
+      "translation": [
+        "Tomato, mozzarella, basil"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/31/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "02  Prosciutto\t21.–"
+      ],
+      "translation": [
+        "02  Prosciutto\t21.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/31/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, Schinken"
+      ],
+      "translation": [
+        "Tomato, mozzarella, ham"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/31/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "03  Funghi\t20.–"
+      ],
+      "translation": [
+        "03  Funghi\t20.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/31/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, frische Champignons"
+      ],
+      "translation": [
+        "Tomato, mozzarella, fresh mushrooms"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/31/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "04  Diavola\t22.–"
+      ],
+      "translation": [
+        "04  Diavola\t22.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/31/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, scharfer Salami, Chili"
+      ],
+      "translation": [
+        "Tomato, mozzarella, spicy salami, chili"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/31/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "05  Quattro Formaggi\t23.–"
+      ],
+      "translation": [
+        "05  Quattro Formaggi\t23.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/31/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Mozzarella, Gorgonzola, Fontina, Parmesan"
+      ],
+      "translation": [
+        "Mozzarella, Gorgonzola, Fontina, Parmesan"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/31/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "06  Tonno\t22.–"
+      ],
+      "translation": [
+        "06  Tonno\t22.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/31/11",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste links",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, Thunfisch, rote Zwiebeln"
+      ],
+      "translation": [
+        "Tomato, mozzarella, tuna, red onions"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "07  Vegetariana\t22.–"
+      ],
+      "translation": [
+        "07  Vegetariana\t22.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, Grillgemüse, Rucola"
+      ],
+      "translation": [
+        "Tomato, mozzarella, grilled vegetables, rocket"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/32/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "08  Calzone\t23.–"
+      ],
+      "translation": [
+        "08  Calzone\t23.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "gefüllt mit Schinken, Champignons, Ricotta"
+      ],
+      "translation": [
+        "folded, filled with ham, mushrooms, ricotta"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/32/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "09  Bufala\t25.–"
+      ],
+      "translation": [
+        "09  Bufala\t25.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Büffelmozzarella, Cherrytomaten"
+      ],
+      "translation": [
+        "Tomato, buffalo mozzarella, cherry tomatoes"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/32/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "10  Fornello\t26.–"
+      ],
+      "translation": [
+        "10  Fornello\t26.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "Tomaten, Mozzarella, Rohschinken, Rucola, Grana"
+      ],
+      "translation": [
+        "Tomato, mozzarella, cured ham, rocket, Grana"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/32/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "11  Bambini\t13.–"
+      ],
+      "translation": [
+        "11  Bambini\t13.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "kleine Margherita für Kinder bis 12 Jahre"
+      ],
+      "translation": [
+        "small Margherita for children up to 12"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/32/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 9.5 pt fett #1E1B1A"
+      ],
+      "source": [
+        "12  Pizza des Monats\t24.–"
+      ],
+      "translation": [
+        "12  Pizza of the month\t24.–"
+      ],
+      "style": "Pizza",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/11",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liste rechts",
+      "info": "Mengentext 56×110 mm",
+      "runs": [
+        "Overpass 7.3 pt #6E625A"
+      ],
+      "source": [
+        "fragen Sie nach der aktuellen Kreation"
+      ],
+      "translation": [
+        "ask about our current creation"
+      ],
+      "style": "Zutaten"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Extras Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Pacifico 11 pt #D62828"
+      ],
+      "source": [
+        "Dazu"
+      ],
+      "translation": [
+        "Extras"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Extras Text",
+      "info": "Mengentext 92×16 mm",
+      "runs": [
+        "Overpass 7.5 pt #1E1B1A"
+      ],
+      "source": [
+        "Insalata mista 8.50 · Tiramisù 8.– · Panna cotta 7.50 · Softdrinks 1,5 l 6.50 · Bier 5 dl 4.50 · Extrabelag je 2.– bis 4.–"
+      ],
+      "translation": [
+        "Mixed salad 8.50 · Tiramisù 8.– · Panna cotta 7.50 · Soft drinks 1.5 l 6.50 · Beer 5 dl 4.50 · Extra toppings 2.– to 4.– each"
+      ]
+    },
+    {
+      "key": "qr/38/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR-Code Bestellen",
+      "info": "QR-Code (url): url",
+      "source": "https://fornello-pizza.ch/bestellen",
+      "translation": "https://fornello-pizza.ch/order"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Fuss Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett #F2B33D"
+      ],
+      "source": [
+        "Online bestellen oder anrufen"
+      ],
+      "translation": [
+        "Order online or give us a call"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Fuss Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 7 pt #FFF4E0"
+      ],
+      "source": [
+        "044 555 77 10 · Mo – So 11 – 14 und 17 – 22.30 Uhr"
+      ],
+      "translation": [
+        "044 555 77 10 · Mon – Sun 11 am – 2 pm and 5 – 10:30 pm"
+      ]
+    },
+    {
+      "key": "text/40/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Fuss Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 7 pt #FFF4E0"
+      ],
+      "source": [
+        "Gratis-Lieferung ab CHF 30.– in Talwiese, Oberdorf und Seematt"
+      ],
+      "translation": [
+        "Free delivery from CHF 30.– in Talwiese, Oberdorf and Seematt"
+      ]
+    },
+    {
+      "key": "text/40/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Fuss Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 7 pt #FFF4E0"
+      ],
+      "source": [
+        "Talstrasse 21 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Talstrasse 21 · 8999 Talwiese"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bild Pizza",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Pizza",
+      "translation": "Pizza image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Flagge",
+      "kind": "name",
+      "page": 1,
+      "source": "Flagge",
+      "translation": "Flag",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Pizzeria",
+      "kind": "name",
+      "page": 1,
+      "source": "Pizzeria",
+      "translation": "Pizzeria",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern",
+      "translation": "Star",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Ring",
+      "translation": "Star ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Stern Zeile {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Stern Zeile {}",
+      "translation": "Star line {}",
+      "info": "Namensmuster für 3 Objekte (Stern Zeile 1 … Stern Zeile 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Band Bestellen",
+      "kind": "name",
+      "page": 1,
+      "source": "Band Bestellen",
+      "translation": "Order band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bestellen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bestellen",
+      "translation": "Order",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Liefern",
+      "kind": "name",
+      "page": 1,
+      "source": "Liefern",
+      "translation": "Delivery",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abholen",
+      "kind": "name",
+      "page": 1,
+      "source": "Abholen",
+      "translation": "Pick-up",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopf",
+      "translation": "Header",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Streifen",
+      "kind": "name",
+      "page": 2,
+      "source": "Streifen",
+      "translation": "Stripe",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Liste links",
+      "kind": "name",
+      "page": 2,
+      "source": "Liste links",
+      "translation": "List left",
+      "info": "Text"
+    },
+    {
+      "key": "name/Liste rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Liste rechts",
+      "translation": "List right",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Extras",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Extras",
+      "translation": "Extras box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Extras Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Extras Titel",
+      "translation": "Extras title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Extras Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Extras Text",
+      "translation": "Extras text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 2,
+      "source": "Fuss",
+      "translation": "Footer",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Bestellen",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code Bestellen",
+      "translation": "QR code order",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Fuss Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Fuss Titel",
+      "translation": "Footer title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Fuss Text",
+      "translation": "Footer text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Pizza",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Pizza",
+      "translation": "Pizza"
+    },
+    {
+      "key": "style/paragraph/Zutaten",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zutaten",
+      "translation": "Ingredients"
+    }
+  ]
+}

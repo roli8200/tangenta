@@ -1,0 +1,897 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Plakate/Familienstammbaum.vte",
+ "sourceHash": "2e3db0cb72688550",
+ "language": "en",
+ "title": {
+  "source": "Familienstammbaum",
+  "translation": "Family tree poster"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Herr Von Muellerhoff 80 pt #3f5b3a"
+   ],
+   "source": [
+    "Unser Stammbaum"
+   ],
+   "translation": [
+    "Our family tree"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 11 pt Sperrung 350 #7a5a3c"
+   ],
+   "source": [
+    "FAMILIE KELLER · SEEWIL"
+   ],
+   "translation": [
+    "THE KELLER FAMILY · SEEWIL"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Walter Keller"
+   ],
+   "translation": [
+    "Walter Keller"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1925–2003"
+   ],
+   "translation": [
+    "1925–2003"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Rosa Keller-Huber"
+   ],
+   "translation": [
+    "Rosa Keller-Huber"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1928–2011"
+   ],
+   "translation": [
+    "1928–2011"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Ernst Moser"
+   ],
+   "translation": [
+    "Ernst Moser"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1926–1999"
+   ],
+   "translation": [
+    "1926–1999"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Frieda Moser-Graf"
+   ],
+   "translation": [
+    "Frieda Moser-Graf"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1930–2016"
+   ],
+   "translation": [
+    "1930–2016"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Fritz Brunner"
+   ],
+   "translation": [
+    "Fritz Brunner"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1924–1990"
+   ],
+   "translation": [
+    "1924–1990"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Anna Brunner-Wyss"
+   ],
+   "translation": [
+    "Anna Brunner-Wyss"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1927–2008"
+   ],
+   "translation": [
+    "1927–2008"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Karl Frei"
+   ],
+   "translation": [
+    "Karl Frei"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1929–2012"
+   ],
+   "translation": [
+    "1929–2012"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Elsa Frei-Roth"
+   ],
+   "translation": [
+    "Elsa Frei-Roth"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1931–2019"
+   ],
+   "translation": [
+    "1931–2019"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Peter Keller"
+   ],
+   "translation": [
+    "Peter Keller"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1955"
+   ],
+   "translation": [
+    "* 1955"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Ruth Keller-Moser"
+   ],
+   "translation": [
+    "Ruth Keller-Moser"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1957"
+   ],
+   "translation": [
+    "* 1957"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Hans Brunner"
+   ],
+   "translation": [
+    "Hans Brunner"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1952–2020"
+   ],
+   "translation": [
+    "1952–2020"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Verena Brunner-Frei"
+   ],
+   "translation": [
+    "Verena Brunner-Frei"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1954"
+   ],
+   "translation": [
+    "* 1954"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Marco Keller"
+   ],
+   "translation": [
+    "Marco Keller"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1986"
+   ],
+   "translation": [
+    "* 1986"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Sandra Keller-Brunner"
+   ],
+   "translation": [
+    "Sandra Keller-Brunner"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1988"
+   ],
+   "translation": [
+    "* 1988"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 11.5 pt fett #3a3128"
+   ],
+   "source": [
+    "Lina Keller"
+   ],
+   "translation": [
+    "Lina Keller"
+   ],
+   "style": "Name gross"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 2019"
+   ],
+   "translation": [
+    "* 2019"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 13 pt kursiv #3f5b3a"
+   ],
+   "source": [
+    "Unsere Wurzeln tragen uns."
+   ],
+   "translation": [
+    "Our roots hold us up."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stammbaum",
+   "kind": "name",
+   "page": 1,
+   "source": "Stammbaum",
+   "translation": "Family tree",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rahmen fein",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen fein",
+   "translation": "Fine frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Aquarellbaum",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarellbaum",
+   "translation": "Watercolour tree",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Urgrosseltern",
+   "kind": "name",
+   "page": 1,
+   "source": "Urgrosseltern",
+   "translation": "Great-grandparents",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paar",
+   "kind": "name",
+   "page": 1,
+   "source": "Paar",
+   "translation": "Couple",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Walter Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Walter Keller",
+   "translation": "Walter Keller",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Namensfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Namensfeld",
+   "translation": "Name box",
+   "info": "Rechteck (15×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text (15×)"
+  },
+  {
+   "key": "name/Lebensdaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebensdaten",
+   "translation": "Life dates",
+   "info": "Text (15×)"
+  },
+  {
+   "key": "name/Rosa Keller-Huber",
+   "kind": "name",
+   "page": 1,
+   "source": "Rosa Keller-Huber",
+   "translation": "Rosa Keller-Huber",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ernst Moser",
+   "kind": "name",
+   "page": 1,
+   "source": "Ernst Moser",
+   "translation": "Ernst Moser",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Frieda Moser-Graf",
+   "kind": "name",
+   "page": 1,
+   "source": "Frieda Moser-Graf",
+   "translation": "Frieda Moser-Graf",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fritz Brunner",
+   "kind": "name",
+   "page": 1,
+   "source": "Fritz Brunner",
+   "translation": "Fritz Brunner",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Anna Brunner-Wyss",
+   "kind": "name",
+   "page": 1,
+   "source": "Anna Brunner-Wyss",
+   "translation": "Anna Brunner-Wyss",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karl Frei",
+   "kind": "name",
+   "page": 1,
+   "source": "Karl Frei",
+   "translation": "Karl Frei",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Elsa Frei-Roth",
+   "kind": "name",
+   "page": 1,
+   "source": "Elsa Frei-Roth",
+   "translation": "Elsa Frei-Roth",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Grosseltern",
+   "kind": "name",
+   "page": 1,
+   "source": "Grosseltern",
+   "translation": "Grandparents",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Peter Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Peter Keller",
+   "translation": "Peter Keller",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ruth Keller-Moser",
+   "kind": "name",
+   "page": 1,
+   "source": "Ruth Keller-Moser",
+   "translation": "Ruth Keller-Moser",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hans Brunner",
+   "kind": "name",
+   "page": 1,
+   "source": "Hans Brunner",
+   "translation": "Hans Brunner",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Verena Brunner-Frei",
+   "kind": "name",
+   "page": 1,
+   "source": "Verena Brunner-Frei",
+   "translation": "Verena Brunner-Frei",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Eltern",
+   "kind": "name",
+   "page": 1,
+   "source": "Eltern",
+   "translation": "Parents",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Marco Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Marco Keller",
+   "translation": "Marco Keller",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sandra Keller-Brunner",
+   "kind": "name",
+   "page": 1,
+   "source": "Sandra Keller-Brunner",
+   "translation": "Sandra Keller-Brunner",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kind",
+   "kind": "name",
+   "page": 1,
+   "source": "Kind",
+   "translation": "Child",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Lina Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Lina Keller",
+   "translation": "Lina Keller",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Motto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Name"
+  },
+  {
+   "key": "style/paragraph/Name gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name gross",
+   "translation": "Name large"
+  },
+  {
+   "key": "style/paragraph/Lebensdaten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lebensdaten",
+   "translation": "Life dates"
+  }
+ ]
+}

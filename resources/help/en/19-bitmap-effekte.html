@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Bitmap effects in detail</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="bitmap-effects-in-detail"><a name="bitmap-effects-in-detail"></a>Bitmap effects in detail</h1>
+<p>This chapter describes every effect dialog from the <strong>Bitmaps</strong> and <strong>Effects</strong> menus with all fields, their ranges, defaults, and effects. You find an overview of the groups under <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmap effects</a>.</p>
+<h2 id="how-the-dialogs-work"><a name="how-the-dialogs-work"></a>How the dialogs work</h2>
+<p>All effect dialogs have the same layout (see also <a href="08-bitmaps.html">Preview dialogs</a>):</p>
+<ul>
+<li>The preview is on the left, the fields are on the right, and below them is a histogram of the result. Below the preview, you switch between <strong>Result Only</strong> and <strong>Before/After</strong>. In Before/After, the left side shows the original; you can drag the dividing line or move it with a click in the image. <strong>−</strong>, <strong>+</strong>, and <strong>Whole Image</strong> zoom, as does the mouse wheel; when zoomed in, you pan the view by dragging, and a double-click shows the whole image again.</li>
+<li>Slider and number field belong together: drag the slider or type in the value. Fields with "(1/0)" in their name are switches: 1 = on, 0 = off. Dialogs with many sliders show them in a scroll area.</li>
+<li>Clicking a color field opens the <a href="05-fuellung-kontur.html#dlg-color">color dialog</a>.</li>
+<li><strong>Reset</strong> restores the defaults from the tables below. Only the <strong>Cylinder</strong> and <strong>Page Curl</strong> dialogs do not have this button.</li>
+<li><strong>OK</strong> applies the effect, <strong>Cancel</strong> discards it.</li>
+<li><strong>Applied to an image</strong>, the effect changes the pixels at full resolution. This is a single undo step (<code>Ctrl+Z</code>). Complex effects compute in the background; if it takes longer, a progress window with <strong>Cancel</strong> appears.</li>
+<li><strong>Applied to a vector object, a text, or a group</strong>, the effect is attached as a live effect; the object remains editable. In the <strong>Effects</strong> docker, you reopen it with a double-click, turn it off, change the order, or delete it (see <a href="07-effekte.html#docker-effects">Effects</a>).</li>
+<li><strong>Values in pixels</strong> (marked "pixels" in the range column of the tables): on an image, they mean pixels of that image. For live effects, they refer to 300 dpi, that is, about 12 pixels per millimetre. If TANGENTA rasterizes finer or coarser depending on the zoom or the output, it converts these values accordingly so that the effect stays the same size.</li>
+<li>Effects with randomness (for example Add noise, Diffuse, Wind, Tile, Crystallize) always produce the same pattern with the same values.</li>
+<li>Under <strong>Tools &gt; Options &gt; Global &gt; Bitmap Effects</strong>, you specify which preview the dialogs open with (<strong>Preview mode when opening</strong>) and whether they show the most recently used values.</li>
+</ul>
+<h2 id="fx-group-mode"><a name="fx-group-mode"></a>Mode</h2>
+<p>Under <strong>Bitmaps &gt; Mode</strong>, you convert the colors of an image. <strong>Grayscale (8-bit)</strong> and <strong>Grayscale (16-bit)</strong> work without a dialog: each pixel becomes gray according to its brightness, rounded to 256 levels with 8 bits.</p>
+<h3 id="fx-mode-bw"><a name="fx-mode-bw"></a>Black and White</h3>
+<p><strong>Bitmaps &gt; Mode &gt; Black and White (1-bit) …</strong></p>
+<p>Turns the image into pure black and white. Transparent areas stay transparent.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Threshold:</strong></td>
+<td>0 to 255 (128)</td>
+<td>Pixels whose brightness reaches this value become white, all others black. Higher = more black.</td>
+</tr>
+</tbody>
+</table>
+<p>If fine dark lines get lost, raise the threshold; if the image becomes too dark, lower it.</p>
+<h3 id="fx-mode-duotone"><a name="fx-mode-duotone"></a>Duotone</h3>
+<p><strong>Bitmaps &gt; Mode &gt; Duotone (8-bit) …</strong> and <strong>Bitmaps &gt; Mode &gt; Duotone (16-bit) …</strong></p>
+<p>Renders the image according to its brightness in two printing inks on white paper; the colors overlap as in print. Color 1 carries the shadows, color 2 the midtones. Both menu items open the same dialog: with 8 bits, the result is rounded to 256 levels per channel; with 16 bits, it keeps the full depth.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color 1 (shadows):</strong></td>
+<td>color field (#000000, black)</td>
+<td>color of the dark tones</td>
+</tr>
+<tr>
+<td><strong>Color 2:</strong></td>
+<td>color field (#965f28, a brown)</td>
+<td>color of the midtones</td>
+</tr>
+<tr>
+<td><strong>Color 2 weight:</strong></td>
+<td>0 to 100 (50)</td>
+<td>Higher = color 2 becomes stronger and reaches further into the light tones, color 1 retreats into the deepest tones. Lower = more color 1.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-adjust"><a name="fx-group-adjust"></a>Adjust and Correction</h2>
+<p><strong>Effects &gt; Adjust</strong> and <strong>Effects &gt; Correction</strong> contain color and tonal corrections. A brief overview is under <a href="08-bitmaps.html#dlg-color-corrections">More color corrections</a>. These work without a dialog:</p>
+<ul>
+<li><strong>Contrast Enhancement</strong>: stretches the brightness values for all channels together to the full range; the colors stay.</li>
+<li><strong>Desaturate</strong>: converts the image to grayscale.</li>
+<li><strong>Invert</strong> (under <strong>Effects &gt; Correction</strong>): makes a negative.</li>
+</ul>
+<p><strong>Tone Curve …</strong> is described in the section <a href="08-bitmaps.html#dlg-tone-curve">Tone curve</a>.</p>
+<h3 id="fx-adjust-localequalize"><a name="fx-adjust-localequalize"></a>Local Equalization</h3>
+<p><strong>Effects &gt; Adjust &gt; Local Equalization …</strong></p>
+<p>Evens out the brightness area by area: TANGENTA divides the image into windows of the set size, redistributes the brightness values in each window, and blends smoothly between the windows. This gives flat parts of the image more contrast. The amplification is limited so that noise does not stand out. The colors only become lighter or darker; transparent pixels stay untouched.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Width (pixels):</strong></td>
+<td>4 to 2000 pixels (100)</td>
+<td>width of a window</td>
+</tr>
+<tr>
+<td><strong>Height (pixels):</strong></td>
+<td>4 to 2000 pixels (100)</td>
+<td>height of a window</td>
+</tr>
+</tbody>
+</table>
+<p>Small windows act very locally; a window as large as the image equalizes the whole image together.</p>
+<h3 id="fx-adjust-sampletarget"><a name="fx-adjust-sampletarget"></a>Sample/Target Balance</h3>
+<p><strong>Effects &gt; Adjust &gt; Sample/Target Balance …</strong></p>
+<p>Corrects color casts and tonal values using three color pairs: for shadows, midtones, and highlights, you take one <strong>Sample</strong> each from the image and specify which color it should have in the result (<strong>Target</strong>). TANGENTA fits a curve through the three pairs for each color channel. For each channel, whatever is darker than the shadow sample gets the value of the shadow target, and whatever is lighter than the highlight sample gets the value of the highlight target.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shadows:</strong> Sample, Target</td>
+<td>color fields (#000000 and #000000)</td>
+<td>Sample: color of a dark spot in the image; Target: the color it should get</td>
+</tr>
+<tr>
+<td><strong>Midtones:</strong> Sample, Target</td>
+<td>color fields (#808080 and #808080)</td>
+<td>the same for a middle tone</td>
+</tr>
+<tr>
+<td><strong>Highlights:</strong> Sample, Target</td>
+<td>color fields (#ffffff and #ffffff)</td>
+<td>the same for a light spot</td>
+</tr>
+<tr>
+<td><strong>Eyedropper</strong> (per row)</td>
+<td>button</td>
+<td>Turn on the eyedropper and click in the preview: the color there becomes the sample. For the midtones, the eyedropper also sets the target to the neutral gray of the same brightness.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> With the midtones eyedropper, click a spot that should be gray, such as a wall or a road. This removes a color cast in one step.</p>
+</blockquote>
+<h3 id="fx-adjust-bci"><a name="fx-adjust-bci"></a>Brightness/Contrast/Intensity</h3>
+<p><strong>Effects &gt; Adjust &gt; Brightness/Contrast/Intensity …</strong> (<code>Ctrl+B</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brightness:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>shifts all tonal values evenly lighter (+) or darker (−)</td>
+</tr>
+<tr>
+<td><strong>Contrast:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ spreads the tones around middle gray (dark areas darker, light areas lighter), − makes the image flatter</td>
+</tr>
+<tr>
+<td><strong>Intensity:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>brightens (+) or darkens (−) the midtones; the ends of the tonal scale stay</td>
+</tr>
+</tbody>
+</table>
+<p>When you are editing text, <code>Ctrl+B</code> applies bold instead.</p>
+<h3 id="fx-adjust-colorbalance"><a name="fx-adjust-colorbalance"></a>Color Balance</h3>
+<p><strong>Effects &gt; Adjust &gt; Color Balance …</strong> (<code>Ctrl+Shift+B</code>)</p>
+<p>Shifts the colors between complementary colors, mainly in the midtones; shadows and highlights change less. Use it to correct color casts.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cyan – Red:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ more red, − more cyan</td>
+</tr>
+<tr>
+<td><strong>Magenta – Green:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ more green, − more magenta</td>
+</tr>
+<tr>
+<td><strong>Yellow – Blue:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ more blue, − more yellow</td>
+</tr>
+</tbody>
+</table>
+<p>If a photo has a yellow cast, drag <strong>Yellow – Blue</strong> slightly into the plus range.</p>
+<h3 id="fx-adjust-gamma"><a name="fx-adjust-gamma"></a>Gamma</h3>
+<p><strong>Effects &gt; Adjust &gt; Gamma …</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gamma value (×100):</strong></td>
+<td>10 to 500 (100)</td>
+<td>the gamma value times 100. 100 (= 1.0) leaves the image unchanged, higher values brighten the midtones, lower values darken them. Black and white stay.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-hsl"><a name="fx-adjust-hsl"></a>Hue/Saturation/Brightness</h3>
+<p><strong>Effects &gt; Adjust &gt; Hue/Saturation/Brightness …</strong> (<code>Ctrl+Shift+U</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hue:</strong></td>
+<td>−180 to 180 (0)</td>
+<td>rotates all colors around the color wheel by that many degrees; gray stays gray. ±180 gives the complementary colors.</td>
+</tr>
+<tr>
+<td><strong>Saturation:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>− paler, completely gray at −100; + stronger</td>
+</tr>
+<tr>
+<td><strong>Brightness:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ toward white, − toward black; ±100 gives pure white or pure black</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-selectivecolor"><a name="fx-adjust-selectivecolor"></a>Selective Color</h3>
+<p><strong>Effects &gt; Adjust &gt; Selective Color …</strong></p>
+<p>Changes only one color range, for example the reds, via the proportions of the printing inks cyan, magenta, yellow, and black. The sliders apply per color range: choose the range at the top, set the sliders, and then switch to the next range. All ranges act together. The more clearly a pixel shows a hue, the more strongly it counts toward that color range; whites are the light pixels, blacks the dark ones, and neutrals the medium, barely colored pixels.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colors:</strong></td>
+<td>Reds, Yellows, Greens, Cyans, Blues, Magentas, Whites, Neutrals, Blacks (Reds)</td>
+<td>which range is edited; the sliders show its values</td>
+</tr>
+<tr>
+<td><strong>Cyan (%):</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ more cyan (less red), − less cyan</td>
+</tr>
+<tr>
+<td><strong>Magenta (%):</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ more magenta (less green), − less magenta</td>
+</tr>
+<tr>
+<td><strong>Yellow (%):</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ more yellow (less blue), − less yellow</td>
+</tr>
+<tr>
+<td><strong>Black (%):</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ darker, − lighter; acts on all three color channels</td>
+</tr>
+<tr>
+<td><strong>Method:</strong></td>
+<td>Relative, Absolute (Relative)</td>
+<td>Relative: the change depends on the amount of color present. Absolute: the change is a fixed amount.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-replacecolors"><a name="fx-adjust-replacecolors"></a>Replace Colors</h3>
+<p><strong>Effects &gt; Adjust &gt; Replace Colors …</strong></p>
+<p>Replaces a color together with similar colors by another color. Shading is preserved: TANGENTA shifts the hue, saturation, and brightness of the affected pixels by the difference between the old and the new color. If the old color is a gray, the pixels get the hue of the new color.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Old color:</strong></td>
+<td>color field (#ff0000, red) with <strong>Eyedropper</strong> button</td>
+<td>the color that is replaced; with the eyedropper, you click it in the preview</td>
+</tr>
+<tr>
+<td><strong>New color:</strong></td>
+<td>color field (#0000ff, blue)</td>
+<td>the color that takes its place</td>
+</tr>
+<tr>
+<td><strong>Range:</strong></td>
+<td>0 to 100 (30)</td>
+<td>how similar a color must be to the old color to be replaced as well. In the inner half of the range, it is replaced fully; toward the outside, the replacement fades out softly; 0 = only exactly this color.</td>
+</tr>
+<tr>
+<td><strong>Hue:</strong></td>
+<td>−180 to 180 (0)</td>
+<td>additionally rotates the hue of the replaced pixels (degrees)</td>
+</tr>
+<tr>
+<td><strong>Saturation:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>additionally makes the replaced pixels paler (−) or stronger (+)</td>
+</tr>
+<tr>
+<td><strong>Brightness:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>additionally makes the replaced pixels darker (−) or lighter (+)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-channelmixer"><a name="fx-adjust-channelmixer"></a>Channel Mixer</h3>
+<p><strong>Effects &gt; Adjust &gt; Channel Mixer …</strong></p>
+<p>Rebuilds each color channel of the result from proportions of the three input channels. Choose the <strong>Output channel</strong> at the top and set its mix; each output channel keeps its own values. The output channel is red × red proportion + green × green proportion + blue × blue proportion + constant, divided by 100.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Output channel:</strong></td>
+<td>Red, Green, Blue (Red)</td>
+<td>which channel of the result is being set</td>
+</tr>
+<tr>
+<td><strong>Red (%):</strong></td>
+<td>−200 to 200 (100 for the Red output channel, otherwise 0)</td>
+<td>proportion of the red input channel</td>
+</tr>
+<tr>
+<td><strong>Green (%):</strong></td>
+<td>−200 to 200 (100 for the Green output channel, otherwise 0)</td>
+<td>proportion of the green input channel</td>
+</tr>
+<tr>
+<td><strong>Blue (%):</strong></td>
+<td>−200 to 200 (100 for the Blue output channel, otherwise 0)</td>
+<td>proportion of the blue input channel</td>
+</tr>
+<tr>
+<td><strong>Constant (%):</strong></td>
+<td>−100 to 100 (0)</td>
+<td>raises (+) or lowers (−) the output channel by a fixed proportion of the full value</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> For a grayscale image, set the same mix for all three output channels, for example Red 30, Green 59, Blue 11. <strong>Desaturate</strong> uses the same weighting.</p>
+</blockquote>
+<h3 id="fx-correction-posterize"><a name="fx-correction-posterize"></a>Posterize</h3>
+<p><strong>Effects &gt; Correction &gt; Posterize …</strong></p>
+<p>Reduces the number of tone levels; gradients become steps.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Levels:</strong></td>
+<td>2 to 32 (4)</td>
+<td>number of tone levels per color channel; fewer levels = coarser areas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Posterize …</strong> works similarly (default 6 levels).</p>
+<h2 id="fx-group-3d"><a name="fx-group-3d"></a>3D Effects</h2>
+<p><strong>Bitmaps &gt; 3D Effects</strong> distorts the image as if it were lying in space or on a curved surface. The result keeps the size of the image.</p>
+<h3 id="fx-3d-rotate"><a name="fx-3d-rotate"></a>3D Rotate</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; 3D Rotate …</strong></p>
+<p>Rotates the image like a card in space, with perspective foreshortening. The rotated image is fitted into the previous format; the remaining areas become transparent.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vertical (degrees):</strong></td>
+<td>−75 to 75 (20)</td>
+<td>tilts the image around the horizontal axis</td>
+</tr>
+<tr>
+<td><strong>Horizontal (degrees):</strong></td>
+<td>−75 to 75 (20)</td>
+<td>rotates the image around the vertical axis</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-perspective"><a name="fx-3d-perspective"></a>Perspective</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; Perspective …</strong></p>
+<p>Shortens one edge of the image so that it seems to recede at an angle into the depth. The distorted image is fitted into the previous format; the remaining areas become transparent.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal (%):</strong></td>
+<td>−100 to 100 (40)</td>
+<td>+ shortens the right edge, − the left one</td>
+</tr>
+<tr>
+<td><strong>Vertical (%):</strong></td>
+<td>−100 to 100 (0)</td>
+<td>+ shortens the top edge, − the bottom one</td>
+</tr>
+</tbody>
+</table>
+<p>At 100, the shortened edge is only one tenth as long as the opposite edge.</p>
+<h3 id="fx-3d-sphere"><a name="fx-3d-sphere"></a>Sphere</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; Sphere …</strong></p>
+<p>Bulges the center of the image forward like a sphere: in a circle around the center of the image whose diameter equals the shorter side of the image, the center is enlarged and the edge compressed. Outside the circle, the image stays unchanged.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>0 to 100 (60)</td>
+<td>0 = no bulge, 100 = full sphere</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-cylinder"><a name="fx-3d-cylinder"></a>Cylinder</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; Cylinder …</strong></p>
+<p>Curves the image in one direction, as if it were wrapped around a cylinder.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode:</strong></td>
+<td>Horizontal, Vertical (Horizontal)</td>
+<td>Horizontal: the image curves across its width (vertical axis). Vertical: it curves across its height (horizontal axis).</td>
+</tr>
+<tr>
+<td><strong>Percent:</strong></td>
+<td>−100 to 100 (40)</td>
+<td>+ outward: center enlarged, edges compressed; − inward: center compressed; 0 = unchanged</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pagecurl"><a name="fx-3d-pagecurl"></a>Page Curl</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; Page Curl …</strong></p>
+<p>Curls one corner of the image like a sheet of paper. The curl is shaded and casts a shadow on the image; the background appears under the curled corner.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corner:</strong></td>
+<td>four buttons: top left, top right, bottom right, bottom left (bottom right)</td>
+<td>which corner curls</td>
+</tr>
+<tr>
+<td><strong>Direction:</strong></td>
+<td>Vertical, Horizontal (Vertical)</td>
+<td>Vertical: the corner curls upward or downward. Horizontal: it curls sideways.</td>
+</tr>
+<tr>
+<td><strong>Paper:</strong></td>
+<td>Opaque, Transparent (Opaque)</td>
+<td>Opaque: the back shows the curl color. Transparent: the image shows through mirror-inverted, lightened with the curl color.</td>
+</tr>
+<tr>
+<td><strong>Curl color:</strong></td>
+<td>color field (#ffffff, white)</td>
+<td>color of the back of the paper</td>
+</tr>
+<tr>
+<td><strong>Background color:</strong></td>
+<td>color field (#ffffff, white) and <strong>Transparent</strong> switch (off)</td>
+<td>what becomes visible under the curled corner; with <strong>Transparent</strong>, the area stays transparent</td>
+</tr>
+<tr>
+<td><strong>Width (%):</strong></td>
+<td>1 to 100 (50)</td>
+<td>how far the curled area reaches into the image width</td>
+</tr>
+<tr>
+<td><strong>Height (%):</strong></td>
+<td>1 to 100 (50)</td>
+<td>how far the curled area reaches into the image height</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-emboss"><a name="fx-3d-emboss"></a>Emboss</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; Emboss …</strong></p>
+<p>Makes the image look embossed: differences in brightness become edges with a light and a dark side. The borders of opaque areas also get an edge; transparent areas stay transparent.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Other color:</strong></td>
+<td>color field (#c8a03c, a gold tone)</td>
+<td>base color of the relief when <strong>Color</strong> is set to 3</td>
+</tr>
+<tr>
+<td><strong>Depth:</strong></td>
+<td>1 to 100 (20)</td>
+<td>how strongly the edges stand out</td>
+</tr>
+<tr>
+<td><strong>Direction (degrees):</strong></td>
+<td>0 to 359 (135)</td>
+<td>direction of the relief: determines which side of an edge becomes light and which becomes dark</td>
+</tr>
+<tr>
+<td><strong>Color (0 original, 1 gray, 2 black, 3 other):</strong></td>
+<td>0 to 3 (0)</td>
+<td>base color: 0 = colors of the image, 1 = medium gray, 2 = black, 3 = <strong>Other color</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pinch"><a name="fx-3d-pinch"></a>Pinch/Punch</h3>
+<p><strong>Bitmaps &gt; 3D Effects &gt; Pinch/Punch …</strong></p>
+<p>Bulges the center of the image outward or pulls it inward. The effect works in a circle around the center of the image whose diameter equals the shorter side of the image; outside it, the image stays unchanged.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amount (− pinch, + punch):</strong></td>
+<td>−100 to 100 (50)</td>
+<td>+ bulges the center outward (enlarges), − pulls it inward (shrinks)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-art"><a name="fx-group-art"></a>Art Strokes</h2>
+<p><strong>Bitmaps &gt; Art Strokes</strong> turns the image into a drawing or painting. How <strong>Sketch pad</strong>, <strong>Charcoal</strong>, <strong>Watercolor</strong>, and <strong>Impressionist</strong> proceed is described in the chapter <a href="08-bitmaps.html#dlg-bitmap-effects">Bitmaps</a> in the section "Drawing and painting as if by hand". These effects take longer to compute; meanwhile, a progress bar runs below the preview. At the end of the menu is <strong>Draw with AI …</strong>, see <a href="08-bitmaps.html#dlg-ai-art">Draw with AI</a>.</p>
+<p><strong>Drawing models:</strong> For <strong>Sketch pad</strong>, <strong>Charcoal</strong>, and <strong>Watercolor</strong>, the dialog shows a note at the top with the <strong>Download Drawing Models</strong> button if the "Informative Drawings" models (lines as if drawn by hand) or the depth model "Depth Anything V2" (what lies in front and what lies in the distance) are missing. The note states the size, source, and storage location. The models are downloaded and verified once; after that, the note disappears, and the preview shows the lines of the models. Without the models, TANGENTA computes the lines itself. The note appears only if ONNX Runtime is present.</p>
+<h3 id="fx-art-posterize"><a name="fx-art-posterize"></a>Posterize</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Posterize …</strong></p>
+<p>Reduces the number of color levels and makes the image bold and flat, like a poster. Transparent areas stay transparent.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Levels:</strong></td>
+<td>2 to 32 (6)</td>
+<td>number of levels per color channel; fewer levels = larger, uniform color areas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-charcoal"><a name="fx-art-charcoal"></a>Charcoal</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Charcoal …</strong></p>
+<p>Draws the image as a charcoal drawing on light paper: few tonal levels in broad strokes, strong outlines, paper grain. Transparent areas stay transparent. For the drawing models, see above.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Size:</strong></td>
+<td>1 to 20 pixels (3)</td>
+<td>width of the charcoal: outlines, broad strokes, and grain become coarser</td>
+</tr>
+<tr>
+<td><strong>Edge:</strong></td>
+<td>0 to 100 (50)</td>
+<td>strength of the outlines</td>
+</tr>
+<tr>
+<td><strong>Detail (sparse – rich):</strong></td>
+<td>0 to 100 (40)</td>
+<td>on the left only the large shapes, on the right every detail</td>
+</tr>
+<tr>
+<td><strong>Looseness (clean – gestural):</strong></td>
+<td>0 to 100 (65)</td>
+<td>on the left clean outlines, on the right loose, gestural strokes</td>
+</tr>
+<tr>
+<td><strong>Charcoal on Areas:</strong></td>
+<td>0 to 100 (60)</td>
+<td>how much charcoal the areas get (strokes with the side of the charcoal)</td>
+</tr>
+<tr>
+<td><strong>Smudge:</strong></td>
+<td>0 to 100 (50)</td>
+<td>rubbed with the finger in the direction of the strokes; 0 = not smudged</td>
+</tr>
+<tr>
+<td><strong>Erase Highlights:</strong></td>
+<td>0 to 100 (50)</td>
+<td>light strokes lifted out with the eraser in the highlights; 0 = none</td>
+</tr>
+<tr>
+<td><strong>Paper Texture:</strong></td>
+<td>0 to 100 (50)</td>
+<td>strength of the paper grain; the charcoal only sticks to the raised parts</td>
+</tr>
+<tr>
+<td><strong>Hand Angle (Degrees):</strong></td>
+<td>−90 to 90 (−55)</td>
+<td>basic direction of the strokes as the hand guides them; on clear shapes, they partly follow the shape</td>
+</tr>
+<tr>
+<td><strong>Open Edge:</strong></td>
+<td>0 to 100 (0)</td>
+<td>the drawing fades irregularly into the paper toward the edge of the image; 0 = drawn up to the edge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-impressionism"><a name="fx-art-impressionism"></a>Impressionist</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Impressionist …</strong></p>
+<p>Repaints the image with brushstrokes in the manner of a painter. The <strong>Style</strong> list is at the top of the dialog. With <strong>Monet</strong>, TANGENTA additionally paints the prepared image by style transfer with the brushwork of Monet's "Impression, Sunrise"; this requires the included style transfer models and ONNX Runtime, otherwise <strong>Brushwork of the model</strong> has no effect. On a photo, the effect can take a while to compute.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style:</strong></td>
+<td>No Model; Monet – impression, light and haze; Renoir – soft and warm; Pissarro – dense, crossed strokes; Sisley – light and cool; Van Gogh – sweeping brushstrokes; Seurat – dots of pure color; Cézanne – color planes and outlines (Monet)</td>
+<td>way of painting: stroke length, stroke direction, color harmony, shadows, outlines, and canvas after the model</td>
+</tr>
+<tr>
+<td><strong>Stroke size (pixels):</strong></td>
+<td>3 to 100 pixels (16)</td>
+<td>size of the brushstrokes</td>
+</tr>
+<tr>
+<td><strong>Coloration:</strong></td>
+<td>0 to 100 (30)</td>
+<td>how colorful and broken the strokes become</td>
+</tr>
+<tr>
+<td><strong>Brightness:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>lighter or darker</td>
+</tr>
+<tr>
+<td><strong>Resolution (detailed – loose):</strong></td>
+<td>0 to 100 (40)</td>
+<td>on the left, the shapes stay legible with fine strokes; on the right, the details dissolve into larger strokes and haze</td>
+</tr>
+<tr>
+<td><strong>Stroke Length (short – long):</strong></td>
+<td>0 to 100 (50)</td>
+<td>50 = as in the chosen style, to the left shorter, to the right longer; no effect with Seurat (dots)</td>
+</tr>
+<tr>
+<td><strong>Colored Shadows:</strong></td>
+<td>0 to 100 (50)</td>
+<td>shadows toward blue-violet; 50 = as in the style. No effect with "No Model" and Monet.</td>
+</tr>
+<tr>
+<td><strong>Canvas Showing:</strong></td>
+<td>0 to 100 (0)</td>
+<td>light canvas shows through between the strokes (in addition to the style)</td>
+</tr>
+<tr>
+<td><strong>Outlines:</strong></td>
+<td>0 to 100 (0)</td>
+<td>dark outlines in addition to the style; no effect with Monet</td>
+</tr>
+<tr>
+<td><strong>Brushwork of the model:</strong></td>
+<td>0 to 100 (80)</td>
+<td>only with Monet: how strongly the style transfer acts; 0 = off</td>
+</tr>
+<tr>
+<td><strong>Colours (photo – model):</strong></td>
+<td>0 to 100 (0)</td>
+<td>only with Monet: on the left the colors of the photo remain, on the right the image takes on Monet's color harmony</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-watercolor"><a name="fx-art-watercolor"></a>Watercolor</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Watercolor …</strong></p>
+<p>Paints the image as a watercolor: washes from light to dark, bleeding edges, granulation in the paper, optionally with a pencil underdrawing. White paper shows through. For the drawing models, see above.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brush size:</strong></td>
+<td>1 to 50 pixels (5)</td>
+<td>size of the washes</td>
+</tr>
+<tr>
+<td><strong>Granularity:</strong></td>
+<td>0 to 100 (50)</td>
+<td>paint collects in the pores of the paper</td>
+</tr>
+<tr>
+<td><strong>Water amount:</strong></td>
+<td>0 to 100 (50)</td>
+<td>how far the paint bleeds and how clearly the edges of the washes show</td>
+</tr>
+<tr>
+<td><strong>Brightness:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>lighter or darker</td>
+</tr>
+<tr>
+<td><strong>Resolution (detailed – loose):</strong></td>
+<td>0 to 100 (40)</td>
+<td>on the left more and finer washes, on the right larger, loose areas</td>
+</tr>
+<tr>
+<td><strong>Detail (sparse – rich):</strong></td>
+<td>0 to 100 (50)</td>
+<td>on the left calm color areas instead of small clutter, on the right every detail</td>
+</tr>
+<tr>
+<td><strong>Pencil Underdrawing:</strong></td>
+<td>0 to 100 (30)</td>
+<td>light pencil lines that show through the washes; 0 = none</td>
+</tr>
+<tr>
+<td><strong>Reserve Highlights:</strong></td>
+<td>0 to 100 (30)</td>
+<td>very light areas stay white paper</td>
+</tr>
+<tr>
+<td><strong>Color Strength:</strong></td>
+<td>0 to 100 (50)</td>
+<td>50 = colors as in the image, to the left paler, to the right stronger</td>
+</tr>
+<tr>
+<td><strong>Open Edge:</strong></td>
+<td>0 to 100 (0)</td>
+<td>the watercolor fades into the paper toward the edge of the image; 0 = painted up to the edge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-scraperboard"><a name="fx-art-scraperboard"></a>Scraperboard</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Scraperboard …</strong></p>
+<p>Builds the image from light, diagonal lines on black, as on a scraperboard: the lighter a spot, the wider the lines. Transparent areas stay transparent.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Density:</strong></td>
+<td>1 to 100 (50)</td>
+<td>spacing of the lines; higher = denser lines</td>
+</tr>
+<tr>
+<td><strong>Stroke width:</strong></td>
+<td>1 to 100 (50)</td>
+<td>how wide the lines become in light areas</td>
+</tr>
+<tr>
+<td><strong>Color (1/0):</strong></td>
+<td>0 to 1 (0)</td>
+<td>0 = white lines, 1 = lines in the colors of the image</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-wavypaper"><a name="fx-art-wavypaper"></a>Wavy Paper</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Wavy Paper …</strong></p>
+<p>Puts the image on wavy paper with a fiber texture: irregular waves shift and shade the image slightly, and light and dark fibers take on the color differently. The wavelength depends on the image size.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brush pressure:</strong></td>
+<td>0 to 100 (50)</td>
+<td>strength of the waves and the paper texture</td>
+</tr>
+<tr>
+<td><strong>Color (1/0):</strong></td>
+<td>0 to 1 (1)</td>
+<td>1 = colors of the image, 0 = grayscale</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-sketch"><a name="fx-art-sketch"></a>Sketch pad</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Sketch pad …</strong></p>
+<p>Draws the image as a pencil sketch on paper: outlines with varying pressure, hatching in groups of strokes, slightly smudged graphite, plenty of white paper in the light areas. Transparent areas stay transparent. For the drawing models, see above.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stroke width (pixels):</strong></td>
+<td>1 to 20 pixels (3)</td>
+<td>width of the pencil; also determines the width and spacing of the hatching strokes</td>
+</tr>
+<tr>
+<td><strong>Detail (sparse – rich):</strong></td>
+<td>0 to 100 (50)</td>
+<td>on the left a quick sketch of the large shapes, on the right every detail</td>
+</tr>
+<tr>
+<td><strong>Lines:</strong></td>
+<td>0 to 100 (70)</td>
+<td>strength of the outlines; 0 = no outlines</td>
+</tr>
+<tr>
+<td><strong>Looseness (clean – sketchy):</strong></td>
+<td>0 to 100 (40)</td>
+<td>on the left clean, continuous lines, on the right loose sketch strokes with small gaps</td>
+</tr>
+<tr>
+<td><strong>Hatching:</strong></td>
+<td>0 to 100 (60)</td>
+<td>tone through hatching; 0 = lines only</td>
+</tr>
+<tr>
+<td><strong>Hatch Spacing (tight – wide):</strong></td>
+<td>0 to 100 (50)</td>
+<td>spacing of the hatching strokes</td>
+</tr>
+<tr>
+<td><strong>Direction (form – hand):</strong></td>
+<td>0 to 100 (25)</td>
+<td>on the left, the hatching follows the form more closely; on the right, it always runs at the hand angle</td>
+</tr>
+<tr>
+<td><strong>Hand Angle (Degrees):</strong></td>
+<td>−90 to 90 (−50)</td>
+<td>direction of the hatching as it comes from the hand</td>
+</tr>
+<tr>
+<td><strong>Cross-Hatching:</strong></td>
+<td>0 to 100 (50)</td>
+<td>additional hatching laid crosswise in the shadows; 0 = none</td>
+</tr>
+<tr>
+<td><strong>Leave Highlights:</strong></td>
+<td>0 to 100 (50)</td>
+<td>how much of the light areas stays white paper</td>
+</tr>
+<tr>
+<td><strong>Pencil (H – 6B):</strong></td>
+<td>0 to 100 (50)</td>
+<td>hardness of the pencil: on the left H (light and fine), on the right 6B (soft and dark)</td>
+</tr>
+<tr>
+<td><strong>Paper Texture:</strong></td>
+<td>0 to 100 (50)</td>
+<td>strength of the paper texture; white remains in the valleys of the paper</td>
+</tr>
+<tr>
+<td><strong>Open Edge:</strong></td>
+<td>0 to 100 (0)</td>
+<td>the drawing fades irregularly into the paper toward the edge of the image; 0 = drawn up to the edge</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-oilpaint"><a name="fx-art-oilpaint"></a>Oil paint</h3>
+<p><strong>Bitmaps &gt; Art Strokes &gt; Oil paint …</strong></p>
+<p>Combines neighboring pixels into patches of color like brushstrokes in oil: each pixel gets the average color of the most frequent brightness level in its surroundings.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brush size:</strong></td>
+<td>1 to 8 (3)</td>
+<td>radius of the surroundings in pixels of the rasterized image (not converted for live effects); larger = coarser patches</td>
+</tr>
+<tr>
+<td><strong>Color levels:</strong></td>
+<td>2 to 64 (20)</td>
+<td>into how many brightness levels the surroundings are divided; fewer = larger, calmer areas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-blur"><a name="fx-group-blur"></a>Blur</h2>
+<h3 id="fx-blur-smooth"><a name="fx-blur-smooth"></a>Smooth</h3>
+<p><strong>Bitmaps &gt; Blur &gt; Smooth …</strong></p>
+<p>Smooths the image with a small averaging filter (3 × 3 pixels), several times in succession depending on the strength.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 100 (40)</td>
+<td>number of passes: below 40 one, from 40 two, from 60 three, from 80 four, at 100 five. Values within one step have the same effect.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-soften"><a name="fx-blur-soften"></a>Soften</h3>
+<p><strong>Bitmaps &gt; Blur &gt; Soften …</strong></p>
+<p>Mixes a slightly blurred version into the image. The opacity remains that of the original; only the colors become softer.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Percent:</strong></td>
+<td>1 to 100 (50)</td>
+<td>how strongly the soft version is mixed in</td>
+</tr>
+</tbody>
+</table>
+<p>Even at 100, the effect remains gentle. For a clear blur, use <strong>Gaussian blur</strong>.</p>
+<h3 id="fx-blur-gaussian"><a name="fx-blur-gaussian"></a>Gaussian blur</h3>
+<p><strong>Bitmaps &gt; Blur &gt; Gaussian blur …</strong></p>
+<p>Blurs the image evenly. For live effects, the rasterized area grows accordingly so that the soft edge is not cut off.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radius (pixels):</strong></td>
+<td>1 to 200 pixels (10)</td>
+<td>strength of the blur; it spreads out about 1.5 times as far as the radius</td>
+</tr>
+</tbody>
+</table>
+<p>For slight softening, 2 to 5 pixels are enough; large values smear the subject heavily.</p>
+<h3 id="fx-blur-motion"><a name="fx-blur-motion"></a>Motion blur</h3>
+<p><strong>Bitmaps &gt; Blur &gt; Motion blur …</strong></p>
+<p>Smears the image in one direction, as if the subject or the camera had moved.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distance (pixels):</strong></td>
+<td>1 to 200 pixels (20)</td>
+<td>length of the smear</td>
+</tr>
+<tr>
+<td><strong>Direction (degrees):</strong></td>
+<td>0 to 359 (0)</td>
+<td>0 = horizontal, 90 = vertical. The smear extends equally far to both sides; 0 and 180 therefore have the same effect.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-radial"><a name="fx-blur-radial"></a>Radial blur</h3>
+<p><strong>Bitmaps &gt; Blur &gt; Radial blur …</strong></p>
+<p>Smears the image in a rotation around the center of the image; the further out, the stronger.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 100 (20)</td>
+<td>rotation angle of the smear; 100 corresponds to 30 degrees</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-zoom"><a name="fx-blur-zoom"></a>Zoom blur</h3>
+<p><strong>Bitmaps &gt; Blur &gt; Zoom blur …</strong></p>
+<p>Smears the image in rays toward the center of the image; the center stays sharp, and the blur increases toward the outside.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 100 (30)</td>
+<td>length of the smear; at 100, it reaches a quarter of the way to the center of the image</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-color"><a name="fx-group-color"></a>Color transform</h2>
+<h3 id="fx-color-solarize"><a name="fx-color-solarize"></a>Solarize</h3>
+<p><strong>Bitmaps &gt; Color transform &gt; Solarize …</strong></p>
+<p>In each color channel, inverts the values above the level (like a negative); the values below it stay.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Level:</strong></td>
+<td>0 to 255 (128)</td>
+<td>from which value on the values are inverted; 255 = no change, 0 = almost complete negative</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-psychedelic"><a name="fx-color-psychedelic"></a>Psychedelic</h3>
+<p><strong>Bitmaps &gt; Color transform &gt; Psychedelic …</strong></p>
+<p>Triples the color values and lets them overflow: gradients become garish, repeated color bands.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Level:</strong></td>
+<td>0 to 255 (60)</td>
+<td>shifts the color bands; other values give other colors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-halftone"><a name="fx-color-halftone"></a>Halftone</h3>
+<p><strong>Bitmaps &gt; Color transform &gt; Halftone …</strong></p>
+<p>Converts the image into a screen of black dots on white: the darker a spot, the larger the dot. The colors are lost. Transparent areas stay transparent; semi-transparent ones keep their opacity.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cell size (pixels):</strong></td>
+<td>2 to 100 pixels (8)</td>
+<td>spacing of the screen dots; larger = coarser screen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-contour"><a name="fx-group-contour"></a>Contour</h2>
+<p>The effects under <strong>Bitmaps &gt; Contour</strong> produce an opaque grayscale image; the colors and the transparency of the original are lost.</p>
+<h3 id="fx-contour-findedges"><a name="fx-contour-findedges"></a>Find edges</h3>
+<p><strong>Bitmaps &gt; Contour &gt; Find edges …</strong></p>
+<p>Draws the edges of the image dark on white.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 100 (50)</td>
+<td>higher = darker edges; weak edges also become visible</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-detectedges"><a name="fx-contour-detectedges"></a>Edge detect</h3>
+<p><strong>Bitmaps &gt; Contour &gt; Edge detect …</strong></p>
+<p>Draws the edges of the image light on black.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 100 (50)</td>
+<td>higher = lighter edges; weak edges also become visible</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-trace"><a name="fx-contour-trace"></a>Trace contour</h3>
+<p><strong>Bitmaps &gt; Contour &gt; Trace contour …</strong></p>
+<p>Draws thin black lines on white wherever the brightness rises above or falls below the threshold.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Threshold:</strong></td>
+<td>0 to 255 (128)</td>
+<td>brightness at whose boundary the lines appear</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-creative"><a name="fx-group-creative"></a>Creative</h2>
+<h3 id="fx-creative-fabric"><a name="fx-creative-fabric"></a>Fabric</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Fabric …</strong></p>
+<p>Weaves the image as a plain weave: the threads run alternately over and under the cross threads and take on the colors of the image.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Size (pixels):</strong></td>
+<td>3 to 200 pixels (16)</td>
+<td>width of a thread</td>
+</tr>
+<tr>
+<td><strong>Complexity:</strong></td>
+<td>0 to 100 (50)</td>
+<td>more yarns per thread (up to four), more twisted and more irregular</td>
+</tr>
+<tr>
+<td><strong>Brightness:</strong></td>
+<td>−100 to 100 (0)</td>
+<td>lighter or darker</td>
+</tr>
+<tr>
+<td><strong>Rotation (degrees):</strong></td>
+<td>−90 to 90 (0)</td>
+<td>rotates the thread direction</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-glassblock"><a name="fx-creative-glassblock"></a>Glass Block</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Glass Block …</strong></p>
+<p>Shows the image through glass blocks: each block enlarges its section slightly and distorts it with fine waves; dark joints and bevels with a light and a dark side separate the blocks.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block width (pixels):</strong></td>
+<td>4 to 2000 pixels (60)</td>
+<td>width of a block</td>
+</tr>
+<tr>
+<td><strong>Block height (pixels):</strong></td>
+<td>4 to 2000 pixels (60)</td>
+<td>height of a block</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-frame"><a name="fx-creative-frame"></a>Frame</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Frame …</strong></p>
+<p>Puts a decorative border around the image. The templates are calculated and scale with the image; the result does not depend on the resolution.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frame template:</strong></td>
+<td>Torn Paper, Brushstroke, Soft Edge, Postage Stamp, Splatter, Wave, Oval, Pinking Shears (Torn Paper)</td>
+<td>shape of the edge; the list shows a preview image for each template</td>
+</tr>
+<tr>
+<td><strong>Mode:</strong></td>
+<td>Mask (transparent edge), Colored edge (Mask)</td>
+<td>Mask: the edge becomes transparent. Colored edge: the edge is painted over the image in the frame color; the opacity of the image stays.</td>
+</tr>
+<tr>
+<td><strong>Frame color:</strong></td>
+<td>color field (#ffffff, white)</td>
+<td>color of the edge, only in <strong>Colored edge</strong> mode</td>
+</tr>
+<tr>
+<td><strong>Border width (%):</strong></td>
+<td>1 to 50 (12)</td>
+<td>width of the edge as a percentage of the shorter side of the image</td>
+</tr>
+<tr>
+<td><strong>Opacity (%):</strong></td>
+<td>0 to 100 (100)</td>
+<td>how strongly the edge acts; below 100, the image remains partly visible in the edge</td>
+</tr>
+<tr>
+<td><strong>Softness (%):</strong></td>
+<td>0 to 100 (10)</td>
+<td>softness of the transition between image and edge</td>
+</tr>
+<tr>
+<td><strong>Scale (%):</strong></td>
+<td>10 to 300 (100)</td>
+<td>size of the frame relative to the image; whatever lies outside a reduced frame belongs to the edge</td>
+</tr>
+<tr>
+<td><strong>Rotation (degrees):</strong></td>
+<td>−180 to 180 (0)</td>
+<td>rotates the frame around the center of the image</td>
+</tr>
+<tr>
+<td><strong>Variation:</strong></td>
+<td>1 to 100 (1)</td>
+<td>another random shape for <strong>Torn Paper</strong>, <strong>Brushstroke</strong>, and <strong>Splatter</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Photo with a frayed frame and red tint – frame effect and multiply</a></p>
+<h3 id="fx-creative-smokedglass"><a name="fx-creative-smokedglass"></a>Smoked Glass</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Smoked Glass …</strong></p>
+<p>Shows the image as if behind tinted, frosted glass: the glass color filters and veils, the frosting scatters and blurs; in addition, there is a fine grain and a faint shimmer of light at the top left.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color field (#202020, dark gray)</td>
+<td>color of the glass</td>
+</tr>
+<tr>
+<td><strong>Tint (%):</strong></td>
+<td>0 to 100 (50)</td>
+<td>how strongly the glass tints; 0 = no tint</td>
+</tr>
+<tr>
+<td><strong>Blur (%):</strong></td>
+<td>0 to 100 (20)</td>
+<td>strength of the frosting; it depends on the image size (at 100, about 2 % of the longer side). 0 = clear glass</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-crystallize"><a name="fx-creative-crystallize"></a>Crystallize</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Crystallize …</strong></p>
+<p>Breaks the image up into irregular, polygonal cells; each cell gets the color at its nucleus.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cell size (pixels):</strong></td>
+<td>2 to 200 pixels (16)</td>
+<td>approximate size of a cell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-mosaic"><a name="fx-creative-mosaic"></a>Mosaic</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Mosaic …</strong></p>
+<p>Builds the image from square tiles in their average color, separated by light joints.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tile size (pixels):</strong></td>
+<td>2 to 200 pixels (12)</td>
+<td>edge length of a tile</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-vignette"><a name="fx-creative-vignette"></a>Vignette</h3>
+<p><strong>Bitmaps &gt; Creative &gt; Vignette …</strong></p>
+<p>Fades the edge of the image toward the chosen color; the center stays untouched. The shape follows the aspect ratio of the image.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color field (#000000, black)</td>
+<td>color toward which the edge fades</td>
+</tr>
+<tr>
+<td><strong>Amount (%):</strong></td>
+<td>0 to 100 (60)</td>
+<td>coverage of the color in the corners; 100 = corners entirely in the color</td>
+</tr>
+<tr>
+<td><strong>Inner area (%):</strong></td>
+<td>5 to 100 (50)</td>
+<td>size of the untouched center; larger = the vignette starts further out</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-distort"><a name="fx-group-distort"></a>Distort</h2>
+<h3 id="fx-distort-pixelate"><a name="fx-distort-pixelate"></a>Pixelate</h3>
+<p><strong>Bitmaps &gt; Distort &gt; Pixelate …</strong></p>
+<p>Builds the image from coarse, square blocks; each block gets the average color of its pixels.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pixel size:</strong></td>
+<td>1 to 200 pixels (10)</td>
+<td>edge length of a block</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-ripple"><a name="fx-distort-ripple"></a>Ripple</h3>
+<p><strong>Bitmaps &gt; Distort &gt; Ripple …</strong></p>
+<p>Shifts the image in waves, horizontally and vertically at the same time.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amplitude (pixels):</strong></td>
+<td>0 to 200 pixels (8)</td>
+<td>how far the pixels are displaced</td>
+</tr>
+<tr>
+<td><strong>Period (pixels):</strong></td>
+<td>2 to 1000 pixels (60)</td>
+<td>wavelength</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-swirl"><a name="fx-distort-swirl"></a>Swirl</h3>
+<p><strong>Bitmaps &gt; Distort &gt; Swirl …</strong></p>
+<p>Rotates the image most strongly in the center; toward the corners, the rotation decreases to zero.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Whole rotations:</strong></td>
+<td>−10 to 10 (0)</td>
+<td>full turns of 360 degrees each</td>
+</tr>
+<tr>
+<td><strong>Additional degrees:</strong></td>
+<td>−359 to 359 (120)</td>
+<td>angle that is added</td>
+</tr>
+</tbody>
+</table>
+<p>The rotation angle in the center is rotations × 360 + degrees; negative values rotate in the other direction.</p>
+<h3 id="fx-distort-wind"><a name="fx-distort-wind"></a>Wind</h3>
+<p><strong>Bitmaps &gt; Distort &gt; Wind …</strong></p>
+<p>Draws streaks from the pixels to the right, as if blown by the wind; light pixels draw longer streaks than dark ones.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 200 pixels (30)</td>
+<td>maximum length of the streaks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-tiles"><a name="fx-distort-tiles"></a>Tile</h3>
+<p><strong>Bitmaps &gt; Distort &gt; Tile …</strong></p>
+<p>Cuts the image into tiles of equal size and shifts them randomly against each other; any space that becomes free is white.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tiles per row:</strong></td>
+<td>1 to 100 (8)</td>
+<td>number of tiles side by side; the same number are stacked vertically</td>
+</tr>
+<tr>
+<td><strong>Offset (%):</strong></td>
+<td>0 to 100 (20)</td>
+<td>how far the tiles are shifted at random; 0 = not shifted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-diffuse"><a name="fx-distort-diffuse"></a>Diffuse</h3>
+<p><strong>Bitmaps &gt; Distort &gt; Diffuse …</strong></p>
+<p>Replaces each pixel with a random pixel from its surroundings; areas become grainy, edges frayed.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distance (pixels):</strong></td>
+<td>1 to 50 pixels (4)</td>
+<td>maximum distance of the replacement pixel</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-noise"><a name="fx-group-noise"></a>Noise</h2>
+<h3 id="fx-noise-add"><a name="fx-noise-add"></a>Add noise</h3>
+<p><strong>Bitmaps &gt; Noise &gt; Add noise …</strong></p>
+<p>Lays random grain over the image. Transparent areas stay clear.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amount (%):</strong></td>
+<td>0 to 100 (25)</td>
+<td>how far the color values deviate at random; 0 = no noise</td>
+</tr>
+<tr>
+<td><strong>Monochrome (1/0):</strong></td>
+<td>0 to 1 (0)</td>
+<td>1 = same deviation in all channels (gray grain), 0 = each channel separately (colored noise)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-noise-median"><a name="fx-noise-median"></a>Remove noise</h3>
+<p><strong>Bitmaps &gt; Noise &gt; Remove noise …</strong></p>
+<p>Replaces each color value with the middle value (median) of its surroundings. Isolated outliers such as dust or stray pixels disappear.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radius (pixels):</strong></td>
+<td>1 to 10 (2)</td>
+<td>size of the surroundings: 1 = 3 × 3 pixels, 2 = 5 × 5 pixels, and so on. The value applies in pixels of the rasterized image and is not converted for live effects.</td>
+</tr>
+</tbody>
+</table>
+<p>For isolated stray pixels, 1 or 2 is enough; larger values also smooth away fine details.</p>
+<h2 id="fx-group-sharpen"><a name="fx-group-sharpen"></a>Sharpen</h2>
+<h3 id="fx-sharpen-sharpen"><a name="fx-sharpen-sharpen"></a>Sharpen</h3>
+<p><strong>Bitmaps &gt; Sharpen &gt; Sharpen …</strong></p>
+<p>Enhances the edges of the image. The effect corresponds to <strong>Unsharp mask</strong> with double the strength as the percentage, a radius of 1.5 pixels, and a threshold of 0.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength:</strong></td>
+<td>1 to 100 (40)</td>
+<td>how strongly the edges are enhanced; 40 corresponds to 80 % in Unsharp mask</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-sharpen-unsharp"><a name="fx-sharpen-unsharp"></a>Unsharp mask</h3>
+<p><strong>Bitmaps &gt; Sharpen &gt; Unsharp mask …</strong></p>
+<p>Sharpens by amplifying the difference between the image and a blurred version of it. With the three sliders, you can control sharpening more precisely than with <strong>Sharpen</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Range (default)</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Percent:</strong></td>
+<td>1 to 500 (100)</td>
+<td>strength; at 100, the difference is added once</td>
+</tr>
+<tr>
+<td><strong>Radius (pixels):</strong></td>
+<td>1 to 50 pixels (2)</td>
+<td>radius of the blur used for the comparison; small = fine edges, large = wider contrast halos</td>
+</tr>
+<tr>
+<td><strong>Threshold:</strong></td>
+<td>0 to 255 (0)</td>
+<td>differences below this value stay untouched; 0 = everything is sharpened</td>
+</tr>
+</tbody>
+</table>
+<p>If noise appears in smooth areas when sharpening, increase the <strong>Threshold</strong>.</p>
+</body></html>

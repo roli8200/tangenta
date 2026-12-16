@@ -15,8 +15,9 @@ a { color: #1f5fae; }
 </style></head>
 <body>
 <h1 id="customizing"><a name="customizing"></a>Customizing</h1>
-<p>You can adapt TANGENTA to the way you work: settings in the Options dialog, custom toolbars, custom shortcuts, the interface language, and the size of icons and bars.</p>
+<p>You can adapt TANGENTA to the way you work: settings in the Options dialog, custom toolbars, custom shortcuts, the interface language, a light or dark color scheme, and the size of icons and bars.</p>
 <h2 id="dlg-options"><a name="dlg-options"></a>The Options dialog</h2>
+<p>Every page of the dialog with all its fields is described in the chapter <a href="20-optionen.html">Options in Detail</a>; <code>F1</code> and <strong>?</strong> jump there.</p>
 <p>Open <strong>Tools &gt; Options …</strong> (<code>Ctrl+J</code>). On the left is a tree of pages; on the right, the selected page with a blue title. At the bottom are the OK, Cancel, and Help buttons.</p>
 <ul>
 <li><strong>OK</strong> applies all changes; <strong>Cancel</strong> discards them.</li>
@@ -36,7 +37,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td>General</td>
-<td>startup behavior, 'New Document' dialog box, number of undo levels, Language, center dialog boxes, check for new versions at startup</td>
+<td>startup behavior, 'New Document' dialog box, number of undo levels, Language, color scheme (light or dark), center dialog boxes, check for new versions at startup</td>
 </tr>
 <tr>
 <td>Display</td>
@@ -119,7 +120,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td>Label</td>
-<td>normal paper or label sheet</td>
+<td>normal paper or label sheet (see <a href="12-dateien.html#labels">Labels</a>)</td>
 </tr>
 <tr>
 <td>Background</td>
@@ -167,6 +168,10 @@ a { color: #1f5fae; }
 <td>preview method for bitmap effects, last used values</td>
 </tr>
 <tr>
+<td>QR-bill</td>
+<td>creditor (account and address) for the Swiss QR-bill, currency and language of new QR-bills (see <a href="#dlg-options-qrbill">below</a>)</td>
+</tr>
+<tr>
 <td>Filters</td>
 <td>supported image formats; subpage Associate (associate file types with TANGENTA, on Windows)</td>
 </tr>
@@ -188,6 +193,53 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h3 id="dlg-options-qrbill"><a name="dlg-options-qrbill"></a>QR-bill</h3>
+<p>The <strong>Global &gt; QR-bill</strong> page contains the details about you as the creditor that a Swiss QR-bill needs. They apply to every QR-bill with <strong>Creditor from the options</strong> – newly inserted ones and those from templates such as <strong>Invoice and quotation (Swiss QR bill)</strong>. How the QR-bill itself works is described under <a href="07-effekte.html#dlg-qrbill">Swiss QR-bill</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Account (IBAN or QR-IBAN):</strong></td>
+<td>IBAN from Switzerland or Liechtenstein, 21 characters; typed with or without spaces, shown in blocks of four when you leave the field</td>
+</tr>
+<tr>
+<td><strong>Name:</strong></td>
+<td>account holder (company or name), at most 70 characters</td>
+</tr>
+<tr>
+<td><strong>Street and building number:</strong></td>
+<td>in separate fields, as required since November 2025 (structured address)</td>
+</tr>
+<tr>
+<td><strong>Postal code and town:</strong></td>
+<td>postal code without country prefix (8000, not CH-8000), town at most 35 characters</td>
+</tr>
+<tr>
+<td><strong>Country:</strong></td>
+<td>two-letter code, e.g. CH, LI or DE (default CH)</td>
+</tr>
+<tr>
+<td><strong>Currency:</strong></td>
+<td>CHF or EUR for newly inserted QR-bills</td>
+</tr>
+<tr>
+<td><strong>Payment part language:</strong></td>
+<td><strong>Language of the page</strong> or a fixed language: German, French, Italian, English, Romansh – for newly inserted QR-bills</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA checks as you type, with the same rules as the QR-bill: a wrong or missing field gets a red frame, and the reasons appear below it (for example "The IBAN check digits are wrong – please check the IBAN."). "✔ Complete and valid" means everything is correct. With a <strong>QR-IBAN</strong>, a note appears: bills with it need a QR reference and the currency CHF; new QR-bills therefore set the reference type to QR reference right away.</p>
+<ul>
+<li>The details only take effect with <strong>OK</strong>. After that, all QR-bills with <strong>Creditor from the options</strong> follow immediately, also in open documents.</li>
+<li>They stay local to your user. Saved documents contain a copy so that another computer without its own details shows the same bill; if it has its own, those apply there.</li>
+<li>Existing QR-bills keep their currency and language; these two defaults only apply when inserting.</li>
+<li>The <strong>Save in the options</strong> button in the QR-bill dialog also fills in this page.</li>
+</ul>
 <h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>Custom toolbars</h2>
 <p>Put frequently used commands on your own toolbars. Every menu command can be placed there, including tools.</p>
 <p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA basics for beginners – all the important tools in one course</a></p>
@@ -259,6 +311,38 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Tip:</strong> The spell-check language is independent of this. It is set under <strong>Tools &gt; Options &gt; Workspace &gt; Text &gt; QuickCorrect</strong> in the "Language:" field.</p>
 </blockquote>
+<h2 id="color-scheme"><a name="color-scheme"></a>Color scheme: light or dark</h2>
+<p>TANGENTA can show its interface light (as before) or dark. Dark is easier on the eyes in low light and makes the drawing stand out more.</p>
+<ol>
+<li>Open <strong>Tools &gt; Options &gt; Workspace &gt; General</strong>.</li>
+<li>In the "Color scheme:" field, choose one of the options:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same as system</td>
+<td>follows the setting of the operating system (on Windows: <strong>Settings &gt; Personalization &gt; Colors &gt; Choose your default app mode</strong>) and changes along when you change it</td>
+</tr>
+<tr>
+<td>Light</td>
+<td>light interface (default)</td>
+</tr>
+<tr>
+<td>Dark</td>
+<td>dark menus, bars, dockers, dialogs, help and title bars; the area around the page becomes dark gray</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Click OK. The color scheme changes immediately, without a restart.</li>
+</ol>
+<p>In the dark scheme, the page and everything you draw keep their real colors: a white page stays white, and preview images in the dialogs show the drawing as on paper. In the dark scheme, icons are drawn light so that they are clearly visible on the dark bars. In both schemes, text has enough contrast to its background (at least 4.5:1).</p>
 <h2 id="interface-size"><a name="interface-size"></a>Interface size</h2>
 <p>If icons, bars, and text are too small or too large, set the size under <strong>View &gt; Interface Size</strong>:</p>
 <table>

@@ -1,0 +1,602 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Hotel-Wellness.vte",
+  "sourceHash": "f4b5a410f3b33384",
+  "language": "en",
+  "title": {
+    "source": "Flyer Hotel und Wellness",
+    "translation": "Hotel and spa flyer"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Schriftzug Hotel",
+      "info": "Grafiktext",
+      "runs": [
+        "Great Vibes 92 pt #FFFFFF"
+      ],
+      "source": [
+        "Hotel"
+      ],
+      "translation": [
+        "Hotel"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Schriftzug am See",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 20 pt fett #FFFFFF"
+      ],
+      "source": [
+        "am See"
+      ],
+      "translation": [
+        "by the lake"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Erholung pur",
+      "info": "Grafiktext",
+      "runs": [
+        "Great Vibes 40 pt #23272E"
+      ],
+      "source": [
+        "Erholung pur"
+      ],
+      "translation": [
+        "Pure relaxation"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wellness & Spa",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 22 pt fett #1F6FD1",
+        "Montserrat 22 pt fett #2A2F37"
+      ],
+      "source": [
+        "Wellness ",
+        "& Spa"
+      ],
+      "translation": [
+        "Wellness ",
+        "& Spa"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Text",
+      "info": "Mengentext 92×32 mm",
+      "runs": [
+        "Montserrat 8 pt #5A616B"
+      ],
+      "source": [
+        "Willkommen im Hotel am See: helle Zimmer mit Blick aufs Wasser, ein beheiztes Hallenbad und ein Kaminzimmer für ruhige Abende. Unsere Küche kocht mit Zutaten aus der Region."
+      ],
+      "translation": [
+        "Welcome to the Hotel by the Lake: bright rooms with water views, a heated indoor pool and a fireside room for quiet evenings. Our kitchen uses local ingredients."
+      ]
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Text",
+      "info": "Mengentext 92×32 mm",
+      "runs": [
+        "Montserrat 8 pt #5A616B"
+      ],
+      "source": [
+        "Buchen Sie bis zum 31. März und Sie erhalten 15 Prozent Frühbucher-Rabatt auf alle Zimmer. Frühstück, Hallenbad und Sauna sind im Preis inbegriffen."
+      ],
+      "translation": [
+        "Book by 31 March and receive a 15% early-booking discount on all rooms. Breakfast, indoor pool and sauna are included."
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preise Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 10.5 pt fett kursiv #23272E"
+      ],
+      "source": [
+        "Frühbucher-Rabatt"
+      ],
+      "translation": [
+        "Early-booking discount"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zimmer Einzelzimmer",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt fett kursiv Sperrung 30 #FFFFFF"
+      ],
+      "source": [
+        "EINZELZIMMER"
+      ],
+      "translation": [
+        "SINGLE ROOM"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Betrag Einzelzimmer",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "CHF 160"
+      ],
+      "translation": [
+        "CHF 160"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zimmer Doppelzimmer",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt fett kursiv Sperrung 30 #FFFFFF"
+      ],
+      "source": [
+        "DOPPELZIMMER"
+      ],
+      "translation": [
+        "DOUBLE ROOM"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Betrag Doppelzimmer",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "CHF 240"
+      ],
+      "translation": [
+        "CHF 240"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zimmer Familienzimmer",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt fett kursiv Sperrung 30 #FFFFFF"
+      ],
+      "source": [
+        "FAMILIENZIMMER"
+      ],
+      "translation": [
+        "FAMILY ROOM"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Betrag Familienzimmer",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "CHF 320"
+      ],
+      "translation": [
+        "CHF 320"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6.5 pt kursiv #5A616B"
+      ],
+      "source": [
+        "pro Nacht, Doppelzimmer für zwei Personen"
+      ],
+      "translation": [
+        "per night; double room for two people"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7 pt #23272E"
+      ],
+      "source": [
+        "Seestrasse 12 · 8999 Seewiler · 071 555 20 30 · hotel-am-see.ch"
+      ],
+      "translation": [
+        "Seestrasse 12 · 8999 Seewiler · 071 555 20 30 · hotel-bythelake.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Welle unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle unten",
+      "translation": "Wave bottom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hauptfoto",
+      "kind": "name",
+      "page": 1,
+      "source": "Hauptfoto",
+      "translation": "Main photo",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Hauptfoto",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen Hauptfoto",
+      "translation": "Main photo frame",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hotel",
+      "kind": "name",
+      "page": 1,
+      "source": "Hotel",
+      "translation": "Hotel",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schriftzug Hotel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schriftzug Hotel",
+      "translation": "Lettering Hotel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schriftzug am See",
+      "kind": "name",
+      "page": 1,
+      "source": "Schriftzug am See",
+      "translation": "Lettering by the lake",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Hallenbad",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Hallenbad",
+      "translation": "Image indoor pool",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Hallenbad",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen Hallenbad",
+      "translation": "Frame indoor pool",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hallenbad",
+      "kind": "name",
+      "page": 1,
+      "source": "Hallenbad",
+      "translation": "Indoor pool",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Zimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Zimmer",
+      "translation": "Image room",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Zimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen Zimmer",
+      "translation": "Frame room",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmer",
+      "translation": "Room",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Lounge",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Lounge",
+      "translation": "Image lounge",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Lounge",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen Lounge",
+      "translation": "Frame lounge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lounge",
+      "kind": "name",
+      "page": 1,
+      "source": "Lounge",
+      "translation": "Lounge",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Kaminzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Kaminzimmer",
+      "translation": "Image fireside room",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Kaminzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen Kaminzimmer",
+      "translation": "Frame fireside room",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kaminzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Kaminzimmer",
+      "translation": "Fireside room",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Erholung pur",
+      "kind": "name",
+      "page": 1,
+      "source": "Erholung pur",
+      "translation": "Pure relaxation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wellness & Spa",
+      "kind": "name",
+      "page": 1,
+      "source": "Wellness & Spa",
+      "translation": "Wellness & Spa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Text",
+      "translation": "Text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preise Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Preise Titel",
+      "translation": "Prices title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Einzelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Einzelzimmer",
+      "translation": "Bar single room",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Preis Einzelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Einzelzimmer",
+      "translation": "Price single room",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zimmer Einzelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmer Einzelzimmer",
+      "translation": "Label single room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Einzelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Betrag Einzelzimmer",
+      "translation": "Amount single room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Doppelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Doppelzimmer",
+      "translation": "Bar double room",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Preis Doppelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Doppelzimmer",
+      "translation": "Price double room",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zimmer Doppelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmer Doppelzimmer",
+      "translation": "Label double room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Doppelzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Betrag Doppelzimmer",
+      "translation": "Amount double room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Familienzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Familienzimmer",
+      "translation": "Bar family room",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Preis Familienzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Familienzimmer",
+      "translation": "Price family room",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zimmer Familienzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmer Familienzimmer",
+      "translation": "Label family room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Familienzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Betrag Familienzimmer",
+      "translation": "Amount family room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Hinweis",
+      "translation": "Price note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text"
+    }
+  ]
+}

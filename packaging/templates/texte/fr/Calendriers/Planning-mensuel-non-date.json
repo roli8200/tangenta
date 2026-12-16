@@ -1,0 +1,477 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Kalender/Monatsplaner-undatiert.vte",
+ "sourceHash": "2b9e61f02cf32cbf",
+ "language": "fr",
+ "title": {
+  "source": "Monatsplaner undatiert",
+  "translation": "Planning mensuel non daté"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 7.5 pt fett Sperrung 200 #f3d9dc"
+   ],
+   "source": [
+    "PLANEN · NOTIEREN · ERLEDIGEN"
+   ],
+   "translation": [
+    "PLANIFIER · NOTER · RÉALISER"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 28 pt fett Sperrung 20 #ffffff"
+   ],
+   "source": [
+    "MONATSPLANER"
+   ],
+   "translation": [
+    "PLANNING DU MOIS"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 7.5 pt fett Sperrung 200 #f3d9dc"
+   ],
+   "source": [
+    "MONAT"
+   ],
+   "translation": [
+    "MOIS"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 7.5 pt fett Sperrung 200 #f3d9dc"
+   ],
+   "source": [
+    "JAHR"
+   ],
+   "translation": [
+    "ANNÉE"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LUN"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MAR"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "MER"
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JEU"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VEN"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SAM"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 10.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DIM"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 12 pt fett Sperrung 60 #b23a48"
+   ],
+   "source": [
+    "ZIELE"
+   ],
+   "translation": [
+    "OBJECTIFS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 12 pt fett Sperrung 60 #b23a48"
+   ],
+   "source": [
+    "WICHTIGE TERMINE"
+   ],
+   "translation": [
+    "DATES IMPORTANTES"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Monatsplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Oswald 12 pt fett Sperrung 60 #b23a48"
+   ],
+   "source": [
+    "NOTIZEN"
+   ],
+   "translation": [
+    "NOTES"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Monatsplaner",
+   "kind": "name",
+   "page": 1,
+   "source": "Monatsplaner",
+   "translation": "Planning mensuel",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fläche Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kopf",
+   "translation": "Zone d’en-tête",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Ligne du champ",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Wochentage",
+   "kind": "name",
+   "page": 1,
+   "source": "Wochentage",
+   "translation": "Jours de la semaine",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Wochentag",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Wochentag",
+   "translation": "Zone jour",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Wochentag",
+   "kind": "name",
+   "page": 1,
+   "source": "Wochentag",
+   "translation": "Jour de la semaine",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Monatsraster",
+   "kind": "name",
+   "page": 1,
+   "source": "Monatsraster",
+   "translation": "Grille du mois",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld",
+   "translation": "Case",
+   "info": "Gruppe (42×)"
+  },
+  {
+   "key": "name/Fläche Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Tag",
+   "translation": "Zone du jour",
+   "info": "Rechteck (42×)"
+  },
+  {
+   "key": "name/Datumsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Datumsfeld",
+   "translation": "Champ date",
+   "info": "Rechteck (42×)"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Linie Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Rubrik",
+   "translation": "Ligne de rubrique",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Ziele",
+   "kind": "name",
+   "page": 1,
+   "source": "Ziele",
+   "translation": "Objectifs",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Linie Ziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Ziel",
+   "translation": "Ligne objectif",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Termine",
+   "kind": "name",
+   "page": 1,
+   "source": "Termine",
+   "translation": "Dates importantes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Datum Termin",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum Termin",
+   "translation": "Date du rendez-vous",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Linie Termin",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Termin",
+   "translation": "Ligne rendez-vous",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Notizlinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Notizlinien",
+   "translation": "Lignes de notes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  }
+ ]
+}

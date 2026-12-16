@@ -1,0 +1,9 @@
+// Ressourcen des Hilfsprogramms für «Ändern» (tangenta-setup-helper.exe): Symbol und Manifest (asInvoker, Common
+// Controls 6 für die Aufgabendialoge, DPI-bewusst)
+#include <winuser.h>
+1 ICON "../../resources/brand/tangenta.ico"
+1 RT_MANIFEST "setup-helper.manifest"
+// Herausgeber und Copyright in den Dateieigenschaften (ROKA 15.12.2026)
+#define VEK_RC_FILE "tangenta-setup-helper.exe"
+#define VEK_RC_DESCRIPTION "TANGENTA Setup Helper"
+#include "setup-versioninfo.rc"

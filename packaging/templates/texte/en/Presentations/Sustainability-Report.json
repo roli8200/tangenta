@@ -1,0 +1,1961 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Nachhaltigkeitsbericht.vte",
+  "sourceHash": "c1e4269c7b00c53a",
+  "language": "en",
+  "title": {
+    "source": "Nachhaltigkeitsbericht (6 Folien)",
+    "translation": "Sustainability report (6 slides)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 14 pt fett #33472a"
+      ],
+      "source": [
+        "Bergholz AG"
+      ],
+      "translation": [
+        "Bergholz AG"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "BERICHT 2026"
+      ],
+      "translation": [
+        "REPORT 2026"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 98.67×36 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Bericht zur Nachhaltigkeit"
+      ],
+      "translation": [
+        "Sustainability report"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 98.67×26 mm",
+      "runs": [
+        "Work Sans 11.5 pt #66705c"
+      ],
+      "source": [
+        "Wie wir mit Holz, Sonne und Region Verantwortung übernehmen."
+      ],
+      "translation": [
+        "How we take responsibility with wood, sun and our region."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Firmenzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt #66705c"
+      ],
+      "source": [
+        "Holzbau und Schreinerei · Entlebuch"
+      ],
+      "translation": [
+        "Timber construction and joinery · Entlebuch"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "KENNZAHLEN 2026"
+      ],
+      "translation": [
+        "KEY FIGURES 2026"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Das Jahr in Zahlen"
+      ],
+      "translation": [
+        "The year in figures"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Bergholz AG · Sustainability report 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "2 / 6"
+      ],
+      "translation": [
+        "2 / 6"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #ffffff"
+      ],
+      "source": [
+        "−38 %"
+      ],
+      "translation": [
+        "−38%"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 1",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #e5ecdd"
+      ],
+      "source": [
+        "CO₂-Ausstoss seit 2020"
+      ],
+      "translation": [
+        "CO₂ emissions since 2020"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "100 %"
+      ],
+      "translation": [
+        "100%"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 2",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Strom aus erneuerbaren Quellen"
+      ],
+      "translation": [
+        "electricity from renewable sources"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "640 MWh"
+      ],
+      "translation": [
+        "640 MWh"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 3",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Solarstrom vom eigenen Dach"
+      ],
+      "translation": [
+        "solar power from our own roof"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "72 %"
+      ],
+      "translation": [
+        "72%"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 4",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Holz aus Wäldern im Umkreis von 50 km"
+      ],
+      "translation": [
+        "wood from forests within 50 km"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 5",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #e5ecdd"
+      ],
+      "source": [
+        "Lernende in Ausbildung"
+      ],
+      "translation": [
+        "apprentices in training"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "3,2 %"
+      ],
+      "translation": [
+        "3.2%"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 6",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Abfall, der nicht verwertet werden kann"
+      ],
+      "translation": [
+        "waste that cannot be recycled"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "KLIMA"
+      ],
+      "translation": [
+        "CLIMATE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "CO₂-Ausstoss in Tonnen pro Jahr"
+      ],
+      "translation": [
+        "CO₂ emissions in tonnes per year"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Bergholz AG · Sustainability report 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "3 / 6"
+      ],
+      "translation": [
+        "3 / 6"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2020",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2020"
+      ],
+      "translation": [
+        "2020"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2021",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2021"
+      ],
+      "translation": [
+        "2021"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2022",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2022"
+      ],
+      "translation": [
+        "2022"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2023",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2023"
+      ],
+      "translation": [
+        "2023"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2024",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2024"
+      ],
+      "translation": [
+        "2024"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2025",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2025"
+      ],
+      "translation": [
+        "2025"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2026",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt fett #66705c"
+      ],
+      "source": [
+        "2026"
+      ],
+      "translation": [
+        "2026"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Ziel Beschriftung",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt fett #4f6b3a"
+      ],
+      "source": [
+        "Ziel 2030: 410 t"
+      ],
+      "translation": [
+        "Target 2030: 410 t"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Rückgang",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 30 pt fett #4f6b3a"
+      ],
+      "source": [
+        "−38 %"
+      ],
+      "translation": [
+        "−38%"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Rückgang Text",
+      "info": "Mengentext 54.67×30 mm",
+      "runs": [
+        "Work Sans 11.5 pt #2a3122"
+      ],
+      "source": [
+        "weniger CO₂ als 2020 – bei 12 % mehr Aufträgen."
+      ],
+      "translation": [
+        "less CO₂ than in 2020 – with 12% more orders."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Erklärung",
+      "info": "Mengentext 54.67×46 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Grösste Hebel: eigener Solarstrom, die Holzheizung mit Resten aus der Werkstatt und die ersten elektrischen Lieferwagen."
+      ],
+      "translation": [
+        "Biggest levers: our own solar power, wood heating with workshop offcuts and our first electric vans."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "MASSNAHMEN"
+      ],
+      "translation": [
+        "MEASURES"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Was wir umgesetzt haben"
+      ],
+      "translation": [
+        "What we have done"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Bergholz AG · Sustainability report 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "4 / 6"
+      ],
+      "translation": [
+        "4 / 6"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 1",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Solarstrom vom Hallendach"
+      ],
+      "translation": [
+        "Solar power from the hall roof"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 1",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Auf 3800 m² Dachfläche erzeugen wir mehr Strom, als die Werkstatt im Jahr braucht."
+      ],
+      "translation": [
+        "3800 m² of roof produce more electricity than the workshop uses in a year."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 2",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Wärme aus Holzresten"
+      ],
+      "translation": [
+        "Heat from wood offcuts"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 2",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Späne und Abschnitte heizen Werkstatt und Büros – Heizöl brauchen wir keines mehr."
+      ],
+      "translation": [
+        "Shavings and offcuts heat the workshop and offices – we no longer need heating oil."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 3",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Elektrisch unterwegs"
+      ],
+      "translation": [
+        "On the road electrically"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 3",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Vier von zehn Lieferwagen fahren elektrisch und laden mit Strom vom eigenen Dach."
+      ],
+      "translation": [
+        "Four out of ten vans are electric and charge with power from our own roof."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 4",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Holz aus der Region"
+      ],
+      "translation": [
+        "Wood from the region"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 4",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Wir kaufen Rundholz bei Forstbetrieben im Umkreis von 50 km und sägen es selbst."
+      ],
+      "translation": [
+        "We buy logs from forestry businesses within 50 km and saw them ourselves."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "ZIELE 2030"
+      ],
+      "translation": [
+        "GOALS 2030"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Wohin wir wollen"
+      ],
+      "translation": [
+        "Where we are heading"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Bergholz AG · Sustainability report 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "5 / 6"
+      ],
+      "translation": [
+        "5 / 6"
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel CO₂-Ausstoss halbieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "CO₂-Ausstoss halbieren"
+      ],
+      "translation": [
+        "Halve CO₂ emissions"
+      ]
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand CO₂-Ausstoss halbieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "76 %"
+      ],
+      "translation": [
+        "76%"
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis CO₂-Ausstoss halbieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "gegenüber 2020"
+      ],
+      "translation": [
+        "compared with 2020"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel Alle Fahrzeuge elektrisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Alle Fahrzeuge elektrisch"
+      ],
+      "translation": [
+        "All vehicles electric"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand Alle Fahrzeuge elektrisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "40 %"
+      ],
+      "translation": [
+        "40%"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis Alle Fahrzeuge elektrisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "heute 4 von 10"
+      ],
+      "translation": [
+        "today 4 out of 10"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel 80 % Holz aus der Region",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "80 % Holz aus der Region"
+      ],
+      "translation": [
+        "80% wood from the region"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand 80 % Holz aus der Region",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "90 %"
+      ],
+      "translation": [
+        "90%"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis 80 % Holz aus der Region",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "heute 72 %"
+      ],
+      "translation": [
+        "today 72%"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel Keine Abfälle auf die Deponie",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Keine Abfälle auf die Deponie"
+      ],
+      "translation": [
+        "No waste to landfill"
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand Keine Abfälle auf die Deponie",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "60 %"
+      ],
+      "translation": [
+        "60%"
+      ]
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis Keine Abfälle auf die Deponie",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "heute 3,2 %"
+      ],
+      "translation": [
+        "today 3.2%"
+      ]
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Legende",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt kursiv #66705c"
+      ],
+      "source": [
+        "Balken: Stand Ende 2026 im Verhältnis zum Ziel"
+      ],
+      "translation": [
+        "Bars: status at the end of 2026 relative to the target"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #ebdccb"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTACT"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Titel",
+      "info": "Mengentext 160×40 mm",
+      "runs": [
+        "Alegreya 26 pt fett #ffffff"
+      ],
+      "source": [
+        "Fragen zum Bericht? Wir freuen uns auf Ihre Nachricht."
+      ],
+      "translation": [
+        "Questions about the report? We look forward to hearing from you."
+      ]
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Sandra Ming",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "Sandra Ming"
+      ],
+      "translation": [
+        "Sandra Ming"
+      ]
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Sandra Ming",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "Verantwortliche Nachhaltigkeit"
+      ],
+      "translation": [
+        "Head of sustainability"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "Telefon"
+      ],
+      "translation": [
+        "Phone"
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "041 480 22 70"
+      ],
+      "translation": [
+        "041 480 22 70"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "E-Mail"
+      ],
+      "translation": [
+        "Email"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "nachhaltigkeit@bergholz.ch"
+      ],
+      "translation": [
+        "sustainability@bergholz.ch"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "Web"
+      ],
+      "translation": [
+        "Web"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "www.bergholz.ch/bericht"
+      ],
+      "translation": [
+        "www.bergholz.ch/report"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #e5ecdd"
+      ],
+      "source": [
+        "Bergholz AG · Holzbau und Schreinerei · Entlebuch"
+      ],
+      "translation": [
+        "Bergholz AG · Timber construction and joinery · Entlebuch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (3×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Titelbild Solardach",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Solardach",
+      "translation": "Title image solar roof",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Akzentlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentlinie",
+      "translation": "Accent line",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Blatt Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt Logo",
+      "translation": "Logo leaf",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Company",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firmenzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzeile",
+      "translation": "Company line",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahlen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kennzahlen",
+      "translation": "Key figures",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Slide title",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Footer line",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Blatt Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Blatt Fusszeile",
+      "translation": "Footer leaf",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Slide number",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "names/Kachel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kachel {}",
+      "translation": "Tile {}",
+      "info": "Namensmuster für 6 Objekte (Kachel 1 … Kachel 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kachel Blatt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kachel Blatt {}",
+      "translation": "Tile leaf {}",
+      "info": "Namensmuster für 6 Objekte (Kachel Blatt 1 … Kachel Blatt 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl {}",
+      "translation": "Key figure {}",
+      "info": "Namensmuster für 6 Objekte (Kennzahl 1 … Kennzahl 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl Text {}",
+      "translation": "Key figure text {}",
+      "info": "Namensmuster für 6 Objekte (Kennzahl Text 1 … Kennzahl Text 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/CO2",
+      "kind": "name",
+      "page": 3,
+      "source": "CO2",
+      "translation": "CO2",
+      "info": "Seite"
+    },
+    {
+      "key": "names/Raster {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Raster {}",
+      "translation": "Grid {}",
+      "info": "Namensmuster für 4 Objekte (Raster 0 … Raster 900); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Achse {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Achse {}",
+      "translation": "Axis {}",
+      "info": "Namensmuster für 4 Objekte (Achse 0 … Achse 900); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Balken {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Balken {}",
+      "translation": "Bar {}",
+      "info": "Namensmuster für 7 Objekte (Balken 2020 … Balken 2026); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Wert {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Wert {}",
+      "translation": "Value {}",
+      "info": "Namensmuster für 7 Objekte (Wert 2020 … Wert 2026); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Jahr {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Jahr {}",
+      "translation": "Year {}",
+      "info": "Namensmuster für 7 Objekte (Jahr 2020 … Jahr 2026); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ziellinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Ziellinie",
+      "translation": "Target line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Legende Ziellinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Ziellinie",
+      "translation": "Legend target line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ziel Beschriftung",
+      "kind": "name",
+      "page": 3,
+      "source": "Ziel Beschriftung",
+      "translation": "Target label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückgang",
+      "kind": "name",
+      "page": 3,
+      "source": "Rückgang",
+      "translation": "Reduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückgang Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Rückgang Text",
+      "translation": "Reduction text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner",
+      "kind": "name",
+      "page": 3,
+      "source": "Trenner",
+      "translation": "Separator",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Erklärung",
+      "kind": "name",
+      "page": 3,
+      "source": "Erklärung",
+      "translation": "Explanation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massnahmen",
+      "kind": "name",
+      "page": 4,
+      "source": "Massnahmen",
+      "translation": "Measures",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Holzbau",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Holzbau",
+      "translation": "Image timber building",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Karte {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Karte {}",
+      "translation": "Card {}",
+      "info": "Namensmuster für 4 Objekte (Karte 1 … Karte 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Karte Kreis {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Karte Kreis {}",
+      "translation": "Card circle {}",
+      "info": "Namensmuster für 4 Objekte (Karte Kreis 1 … Karte Kreis 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Karte Blatt {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Karte Blatt {}",
+      "translation": "Card leaf {}",
+      "info": "Namensmuster für 4 Objekte (Karte Blatt 1 … Karte Blatt 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Massnahme {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Massnahme {}",
+      "translation": "Measure {}",
+      "info": "Namensmuster für 4 Objekte (Massnahme 1 … Massnahme 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Massnahme Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Massnahme Text {}",
+      "translation": "Measure text {}",
+      "info": "Namensmuster für 4 Objekte (Massnahme Text 1 … Massnahme Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ziele",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziele",
+      "translation": "Goals",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Blumenwiese",
+      "kind": "name",
+      "page": 5,
+      "source": "Bild Blumenwiese",
+      "translation": "Image flower meadow",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Ziel CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel CO₂-Ausstoss halbieren",
+      "translation": "Goal Halve CO₂ emissions",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand CO₂-Ausstoss halbieren",
+      "translation": "Status Halve CO₂ emissions",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur CO₂-Ausstoss halbieren",
+      "translation": "Track Halve CO₂ emissions",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt CO₂-Ausstoss halbieren",
+      "translation": "Progress Halve CO₂ emissions",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis CO₂-Ausstoss halbieren",
+      "translation": "Note Halve CO₂ emissions",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel Alle Fahrzeuge elektrisch",
+      "translation": "Goal All vehicles electric",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand Alle Fahrzeuge elektrisch",
+      "translation": "Status All vehicles electric",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur Alle Fahrzeuge elektrisch",
+      "translation": "Track All vehicles electric",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt Alle Fahrzeuge elektrisch",
+      "translation": "Progress All vehicles electric",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis Alle Fahrzeuge elektrisch",
+      "translation": "Note All vehicles electric",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel 80 % Holz aus der Region",
+      "translation": "Goal 80% wood from the region",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand 80 % Holz aus der Region",
+      "translation": "Status 80% wood from the region",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur 80 % Holz aus der Region",
+      "translation": "Track 80% wood from the region",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt 80 % Holz aus der Region",
+      "translation": "Progress 80% wood from the region",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis 80 % Holz aus der Region",
+      "translation": "Note 80% wood from the region",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel Keine Abfälle auf die Deponie",
+      "translation": "Goal No waste to landfill",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand Keine Abfälle auf die Deponie",
+      "translation": "Status No waste to landfill",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur Keine Abfälle auf die Deponie",
+      "translation": "Track No waste to landfill",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt Keine Abfälle auf die Deponie",
+      "translation": "Progress No waste to landfill",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis Keine Abfälle auf die Deponie",
+      "translation": "Note No waste to landfill",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende",
+      "kind": "name",
+      "page": 5,
+      "source": "Legende",
+      "translation": "Caption",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Wiese",
+      "kind": "name",
+      "page": 6,
+      "source": "Bild Wiese",
+      "translation": "Image meadow",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 6,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bezeichnung Sandra Ming",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Sandra Ming",
+      "translation": "Label Sandra Ming",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Sandra Ming",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Sandra Ming",
+      "translation": "Detail Sandra Ming",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Telefon",
+      "translation": "Label Phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Telefon",
+      "translation": "Detail Phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung E-Mail",
+      "translation": "Label Email",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe E-Mail",
+      "translation": "Detail Email",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Web",
+      "translation": "Label Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Web",
+      "translation": "Detail Web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Slide title"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Kicker"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Card title"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Card text"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Footer"
+    }
+  ]
+}

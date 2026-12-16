@@ -1,0 +1,1149 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Kaeseetikett-rund.vte",
+ "sourceHash": "9f1fd45ceb274967",
+ "language": "it",
+ "title": {
+  "source": "Käse-Etiketten Alpkäserei",
+  "translation": "Etichette per formaggio d’alpe"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Bitter 7.6 pt fett Sperrung 150 #f3e9d2"
+   ],
+   "source": [
+    "ALPKÄSE AUS ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE A LATTE CRUDO"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Bitter 6.4 pt fett Sperrung 120 #f3e9d2"
+   ],
+   "source": [
+    "VON HAND GEMACHT AUF 1680 M Ü. M."
+   ],
+   "translation": [
+    "FATTO A MANO A 1680 M S.L.M."
+   ],
+   "style": "Bogenschrift klein"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 17 pt fett #1e1a17"
+   ],
+   "source": [
+    "Alp Oberstafel"
+   ],
+   "translation": [
+    "Alpe Oberstafel"
+   ],
+   "style": "Alpname"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sommer",
+   "info": "Mengentext 50×6 mm",
+   "runs": [
+    "Bitter 8 pt kursiv #1e1a17"
+   ],
+   "source": [
+    "Sommer [YYYY]"
+   ],
+   "translation": [
+    "Estate [YYYY]"
+   ],
+   "style": "Sommer",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Bitter 7.6 pt fett Sperrung 150 #b22234"
+   ],
+   "source": [
+    "ALPKÄSE AUS ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE A LATTE CRUDO"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Bitter 6.4 pt fett Sperrung 120 #b22234"
+   ],
+   "source": [
+    "VON HAND GEMACHT AUF 1920 M Ü. M."
+   ],
+   "translation": [
+    "FATTO A MANO A 1920 M S.L.M."
+   ],
+   "style": "Bogenschrift klein"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 17 pt fett #f3e9d2"
+   ],
+   "source": [
+    "Alp Rotbach"
+   ],
+   "translation": [
+    "Alpe Rotbach"
+   ],
+   "style": "Alpname"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sommer",
+   "info": "Mengentext 50×6 mm",
+   "runs": [
+    "Bitter 8 pt kursiv #f3e9d2"
+   ],
+   "source": [
+    "Sommer [YYYY]"
+   ],
+   "translation": [
+    "Estate [YYYY]"
+   ],
+   "style": "Sommer",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 10.5 pt fett #1e1a17"
+   ],
+   "source": [
+    "Alp Oberstafel"
+   ],
+   "translation": [
+    "Alpe Oberstafel"
+   ],
+   "style": "Alpname klein"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 4.8 pt fett Sperrung 160 #b22234"
+   ],
+   "source": [
+    "ALPKÄSE · ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE · LATTE CRUDO"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Reifezeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #1e1a17"
+   ],
+   "source": [
+    "Reifezeit: 8 Monate"
+   ],
+   "translation": [
+    "Stagionatura: 8 mesi"
+   ],
+   "style": "Reifezeit"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Gewicht"
+   ],
+   "translation": [
+    "Peso"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Einheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "g"
+   ],
+   "translation": [
+    "g"
+   ],
+   "style": "Feldname links"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Preis CHF"
+   ],
+   "translation": [
+    "Prezzo CHF"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 10.5 pt fett #f3e9d2"
+   ],
+   "source": [
+    "Alp Oberstafel"
+   ],
+   "translation": [
+    "Alpe Oberstafel"
+   ],
+   "style": "Alpname klein"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 4.8 pt fett Sperrung 160 #f3e9d2"
+   ],
+   "source": [
+    "ALPKÄSE · ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE · LATTE CRUDO"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Reifezeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #f3e9d2"
+   ],
+   "source": [
+    "Reifezeit: 8 Monate"
+   ],
+   "translation": [
+    "Stagionatura: 8 mesi"
+   ],
+   "style": "Reifezeit"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #f3e9d2"
+   ],
+   "source": [
+    "Gewicht"
+   ],
+   "translation": [
+    "Peso"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Einheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #f3e9d2"
+   ],
+   "source": [
+    "g"
+   ],
+   "translation": [
+    "g"
+   ],
+   "style": "Feldname links"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #f3e9d2"
+   ],
+   "source": [
+    "Preis CHF"
+   ],
+   "translation": [
+    "Prezzo CHF"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 10.5 pt fett #1e1a17"
+   ],
+   "source": [
+    "Alp Rotbach"
+   ],
+   "translation": [
+    "Alpe Rotbach"
+   ],
+   "style": "Alpname klein"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 4.8 pt fett Sperrung 160 #b22234"
+   ],
+   "source": [
+    "ALPKÄSE · ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE · LATTE CRUDO"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Reifezeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #1e1a17"
+   ],
+   "source": [
+    "Reifezeit: 14 Monate"
+   ],
+   "translation": [
+    "Stagionatura: 14 mesi"
+   ],
+   "style": "Reifezeit"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Gewicht"
+   ],
+   "translation": [
+    "Peso"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Einheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "g"
+   ],
+   "translation": [
+    "g"
+   ],
+   "style": "Feldname links"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Preis CHF"
+   ],
+   "translation": [
+    "Prezzo CHF"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 10.5 pt fett #f3e9d2"
+   ],
+   "source": [
+    "Alp Rotbach"
+   ],
+   "translation": [
+    "Alpe Rotbach"
+   ],
+   "style": "Alpname klein"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 4.8 pt fett Sperrung 160 #f3e9d2"
+   ],
+   "source": [
+    "ALPKÄSE · ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE · LATTE CRUDO"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Reifezeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #f3e9d2"
+   ],
+   "source": [
+    "Reifezeit: 14 Monate"
+   ],
+   "translation": [
+    "Stagionatura: 14 mesi"
+   ],
+   "style": "Reifezeit"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #f3e9d2"
+   ],
+   "source": [
+    "Gewicht"
+   ],
+   "translation": [
+    "Peso"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Einheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #f3e9d2"
+   ],
+   "source": [
+    "g"
+   ],
+   "translation": [
+    "g"
+   ],
+   "style": "Feldname links"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #f3e9d2"
+   ],
+   "source": [
+    "Preis CHF"
+   ],
+   "translation": [
+    "Prezzo CHF"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 10.5 pt fett #1e1a17"
+   ],
+   "source": [
+    "Alp Oberstafel"
+   ],
+   "translation": [
+    "Alpe Oberstafel"
+   ],
+   "style": "Alpname klein"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 4.8 pt fett Sperrung 160 #b22234"
+   ],
+   "source": [
+    "ALPKÄSE · ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE · LATTE CRUDO"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Reifezeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #1e1a17"
+   ],
+   "source": [
+    "Reifezeit: 8 Monate"
+   ],
+   "translation": [
+    "Stagionatura: 8 mesi"
+   ],
+   "style": "Reifezeit"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Gewicht"
+   ],
+   "translation": [
+    "Peso"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Einheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "g"
+   ],
+   "translation": [
+    "g"
+   ],
+   "style": "Feldname links"
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Preis CHF"
+   ],
+   "translation": [
+    "Prezzo CHF"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alpname",
+   "info": "Grafiktext",
+   "runs": [
+    "Grenze Gotisch 10.5 pt fett #1e1a17"
+   ],
+   "source": [
+    "Alp Rotbach"
+   ],
+   "translation": [
+    "Alpe Rotbach"
+   ],
+   "style": "Alpname klein"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 4.8 pt fett Sperrung 160 #b22234"
+   ],
+   "source": [
+    "ALPKÄSE · ROHMILCH"
+   ],
+   "translation": [
+    "FORMAGGIO D’ALPE · LATTE CRUDO"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Reifezeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #1e1a17"
+   ],
+   "source": [
+    "Reifezeit: 14 Monate"
+   ],
+   "translation": [
+    "Stagionatura: 14 mesi"
+   ],
+   "style": "Reifezeit"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Gewicht"
+   ],
+   "translation": [
+    "Peso"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Einheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "g"
+   ],
+   "translation": [
+    "g"
+   ],
+   "style": "Feldname links"
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 5.4 pt #1e1a17"
+   ],
+   "source": [
+    "Preis CHF"
+   ],
+   "translation": [
+    "Prezzo CHF"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #8c877f"
+   ],
+   "source": [
+    "Käse-Etiketten · 2 Laibe Ø 100 mm"
+   ],
+   "translation": [
+    "Etichette formaggio · 2 forme Ø 100 mm"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/132/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 6 pt #8c877f"
+   ],
+   "source": [
+    "6 Stücke Ø 55 mm · Stanzlinie druckt nicht"
+   ],
+   "translation": [
+    "6 pezzi Ø 55 mm · la fustella non si stampa"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenbogen",
+   "translation": "Foglio di etichette",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Etiketten",
+   "kind": "name",
+   "page": 1,
+   "source": "Etiketten",
+   "translation": "Etichette",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Laib Oberstafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Laib Oberstafel",
+   "translation": "Forma Oberstafel",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Etikettengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettengrund",
+   "translation": "Sfondo etichetta",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Innenfläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Innenfläche",
+   "translation": "Superficie interna",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Innenring",
+   "kind": "name",
+   "page": 1,
+   "source": "Innenring",
+   "translation": "Anello interno",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift oben",
+   "translation": "Tracciato testo ad arco alto",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift unten",
+   "translation": "Tracciato testo ad arco basso",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift oben",
+   "translation": "Testo ad arco alto",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift unten",
+   "translation": "Testo ad arco basso",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Ringstern",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringstern",
+   "translation": "Stella dell’anello",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Kuh vor Alphütte",
+   "kind": "name",
+   "page": 1,
+   "source": "Kuh vor Alphütte",
+   "translation": "Mucca davanti alla baita",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Alpname",
+   "kind": "name",
+   "page": 1,
+   "source": "Alpname",
+   "translation": "Nome dell’alpe",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Sommer",
+   "kind": "name",
+   "page": 1,
+   "source": "Sommer",
+   "translation": "Estate",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Laib Rotbach",
+   "kind": "name",
+   "page": 1,
+   "source": "Laib Rotbach",
+   "translation": "Forma Rotbach",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stück Oberstafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stück Oberstafel",
+   "translation": "Pezzo Oberstafel",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Zierstern",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierstern",
+   "translation": "Stella decorativa",
+   "info": "Kurve (18×)"
+  },
+  {
+   "key": "name/Sorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte",
+   "translation": "Tipo",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Filetto decorativo",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Reifezeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Reifezeit",
+   "translation": "Stagionatura",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nome campo",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Linea del campo",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Einheit",
+   "kind": "name",
+   "page": 1,
+   "source": "Einheit",
+   "translation": "Unità",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Stück Rotbach",
+   "kind": "name",
+   "page": 1,
+   "source": "Stück Rotbach",
+   "translation": "Pezzo Rotbach",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Linea di fustella",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Contorno di fustella",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Nota del foglio",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Bogenschrift",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bogenschrift",
+   "translation": "Testo ad arco"
+  },
+  {
+   "key": "style/paragraph/Bogenschrift klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bogenschrift klein",
+   "translation": "Testo ad arco piccolo"
+  },
+  {
+   "key": "style/paragraph/Alpname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Alpname",
+   "translation": "Nome dell’alpe"
+  },
+  {
+   "key": "style/paragraph/Sommer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sommer",
+   "translation": "Estate"
+  },
+  {
+   "key": "style/paragraph/Alpname klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Alpname klein",
+   "translation": "Nome dell’alpe piccolo"
+  },
+  {
+   "key": "style/paragraph/Sorte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte",
+   "translation": "Tipo"
+  },
+  {
+   "key": "style/paragraph/Reifezeit",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Reifezeit",
+   "translation": "Stagionatura"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Nome campo"
+  },
+  {
+   "key": "style/paragraph/Feldname links",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname links",
+   "translation": "Nome campo a sinistra"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Nota"
+  }
+ ]
+}

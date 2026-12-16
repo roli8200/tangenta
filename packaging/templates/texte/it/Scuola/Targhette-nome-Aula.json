@@ -1,0 +1,708 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Namensschilder-Schulzimmer.vte",
+ "sourceHash": "530e66826e4d3652",
+ "language": "it",
+ "title": {
+  "source": "Namensschilder – Schulzimmer",
+  "translation": "Targhette con il nome – Aula"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Giulia"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #d9875a"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 2a · Scuola elementare Ai Ronchi"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Giulia"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #d9875a"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 2a · Scuola elementare Ai Ronchi"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Marco"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #a98557"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 2a · Scuola elementare Ai Ronchi"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Marco"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #a98557"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 2a · Scuola elementare Ai Ronchi"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 17 pt fett #3b3a4a"
+   ],
+   "source": [
+    "Garderoben- und Fachschilder"
+   ],
+   "translation": [
+    "Etichette per guardaroba e cassetti"
+   ]
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 10.5 pt #7a7889"
+   ],
+   "source": [
+    "Ausschneiden, laminieren und mit Klebeband befestigen."
+   ],
+   "translation": [
+    "Ritagliare, plastificare e fissare con il nastro adesivo."
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Giulia"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Marco"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Elin"
+   ],
+   "translation": [
+    "Sofia"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Leon"
+   ],
+   "translation": [
+    "Luca"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Sofia"
+   ],
+   "translation": [
+    "Aurora"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Matteo"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Emma"
+   ],
+   "translation": [
+    "Emma"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Jonas"
+   ],
+   "translation": [
+    "Elia"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Pult-Zeltkarten",
+   "kind": "name",
+   "page": 1,
+   "source": "Pult-Zeltkarten",
+   "translation": "Segnaposto da banco",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Zeltkarten",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarten",
+   "translation": "Segnaposto",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeltkarte Lena",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarte Lena",
+   "translation": "Segnaposto Giulia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche",
+   "translation": "Superficie",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Zierrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierrahmen",
+   "translation": "Cornice decorativa",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Bildkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildkreis",
+   "translation": "Cerchio immagine",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Fuchs",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuchs",
+   "translation": "Volpe",
+   "info": "SuperClip, Bild (6×)"
+  },
+  {
+   "key": "name/Fuchs Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuchs Rahmen",
+   "translation": "Cornice volpe",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Riga aggiuntiva",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zeltkarte Noah",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarte Noah",
+   "translation": "Segnaposto Marco",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Igel",
+   "kind": "name",
+   "page": 1,
+   "source": "Igel",
+   "translation": "Riccio",
+   "info": "SuperClip, Bild (6×)"
+  },
+  {
+   "key": "name/Igel Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Igel Rahmen",
+   "translation": "Cornice riccio",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Hilfslinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien",
+   "translation": "Guide",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Linea di piegatura",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Garderobenschilder",
+   "kind": "name",
+   "page": 2,
+   "source": "Garderobenschilder",
+   "translation": "Etichette guardaroba",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Schilder",
+   "kind": "name",
+   "page": 2,
+   "source": "Schilder",
+   "translation": "Etichette",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schild Lena",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Lena",
+   "translation": "Etichetta Giulia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Name Schild",
+   "kind": "name",
+   "page": 2,
+   "source": "Name Schild",
+   "translation": "Nome etichetta",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Schild Noah",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Noah",
+   "translation": "Etichetta Marco",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schild Elin",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Elin",
+   "translation": "Etichetta Sofia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Eule",
+   "kind": "name",
+   "page": 2,
+   "source": "Eule",
+   "translation": "Gufo",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Eule Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Eule Rahmen",
+   "translation": "Cornice gufo",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Leon",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Leon",
+   "translation": "Etichetta Luca",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hase",
+   "kind": "name",
+   "page": 2,
+   "source": "Hase",
+   "translation": "Coniglio",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Hase Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Hase Rahmen",
+   "translation": "Cornice coniglio",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Sofia",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Sofia",
+   "translation": "Etichetta Aurora",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bär",
+   "kind": "name",
+   "page": 2,
+   "source": "Bär",
+   "translation": "Orso",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bär Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bär Rahmen",
+   "translation": "Cornice orso",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Luca",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Luca",
+   "translation": "Etichetta Matteo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Reh",
+   "kind": "name",
+   "page": 2,
+   "source": "Reh",
+   "translation": "Cerbiatto",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Reh Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Reh Rahmen",
+   "translation": "Cornice cerbiatto",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Emma",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Emma",
+   "translation": "Etichetta Emma",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Frosch",
+   "kind": "name",
+   "page": 2,
+   "source": "Frosch",
+   "translation": "Rana",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Frosch Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Frosch Rahmen",
+   "translation": "Cornice rana",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Jonas",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Jonas",
+   "translation": "Etichetta Elia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schnecke",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnecke",
+   "translation": "Lumaca",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Schnecke Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnecke Rahmen",
+   "translation": "Cornice lumaca",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittmarken",
+   "translation": "Segni di taglio",
+   "info": "Ebene, Gruppe (9×)"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Nome"
+  },
+  {
+   "key": "style/paragraph/Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zusatz",
+   "translation": "Riga aggiuntiva"
+  },
+  {
+   "key": "style/paragraph/Name Schild",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name Schild",
+   "translation": "Nome etichetta"
+  }
+ ]
+}

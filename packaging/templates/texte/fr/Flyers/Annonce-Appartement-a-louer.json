@@ -1,0 +1,1048 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Aushang-Wohnung-zu-vermieten.vte",
+  "sourceHash": "28a2ee449f17b841",
+  "language": "fr",
+  "title": {
+    "source": "Aushang Wohnung zu vermieten (mit Abreisszetteln)",
+    "translation": "Annonce – Appartement à louer (languettes à détacher)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7 pt fett Sperrung 80 #1E2B2A"
+      ],
+      "source": [
+        "ZU VERMIETEN"
+      ],
+      "translation": [
+        "À LOUER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 25 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Helle 3½-Zimmer-Wohnung"
+      ],
+      "translation": [
+        "Lumineux 3½ pièces"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11.5 pt #CFE6E2"
+      ],
+      "source": [
+        "mit Balkon und Blick ins Grüne – ab 1. April"
+      ],
+      "translation": [
+        "avec balcon et vue sur la verdure – dès le 1er avril"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Preis Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.4 pt #1E2B2A"
+      ],
+      "source": [
+        "Miete pro Monat"
+      ],
+      "translation": [
+        "Loyer mensuel"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 16 pt fett #1E2B2A"
+      ],
+      "source": [
+        "CHF 1 890.–"
+      ],
+      "translation": [
+        "CHF 1’890.–"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Preis Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.6 pt #1E2B2A"
+      ],
+      "source": [
+        "inkl. Nebenkosten-Akonto"
+      ],
+      "translation": [
+        "acompte de charges compris"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 12.5 pt fett #17645F"
+      ],
+      "source": [
+        "3½"
+      ],
+      "translation": [
+        "3½"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.6 pt #5E6B6A"
+      ],
+      "source": [
+        "Zimmer"
+      ],
+      "translation": [
+        "Pièces"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 12.5 pt fett #17645F"
+      ],
+      "source": [
+        "78 m²"
+      ],
+      "translation": [
+        "78 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.6 pt #5E6B6A"
+      ],
+      "source": [
+        "Wohnfläche"
+      ],
+      "translation": [
+        "Surface habitable"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 12.5 pt fett #17645F"
+      ],
+      "source": [
+        "2. OG, Lift"
+      ],
+      "translation": [
+        "2e étage"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.6 pt #5E6B6A"
+      ],
+      "source": [
+        "Etage"
+      ],
+      "translation": [
+        "avec ascenseur"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 12.5 pt fett #17645F"
+      ],
+      "source": [
+        "1. April"
+      ],
+      "translation": [
+        "1er avril"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.6 pt #5E6B6A"
+      ],
+      "source": [
+        "Bezug"
+      ],
+      "translation": [
+        "Disponible"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 12.5 pt fett #17645F"
+      ],
+      "source": [
+        "CHF 120.–"
+      ],
+      "translation": [
+        "CHF 120.–"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kachel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.6 pt #5E6B6A"
+      ],
+      "source": [
+        "Parkplatz"
+      ],
+      "translation": [
+        "Place de parc"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zwischentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 12 pt fett #17645F"
+      ],
+      "source": [
+        "Das erwartet Sie"
+      ],
+      "translation": [
+        "Ce qui vous attend"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Beschreibung",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Poppins 9 pt #1E2B2A"
+      ],
+      "source": [
+        "Offene Küche mit Geschirrspüler und Glaskeramik"
+      ],
+      "translation": [
+        "Cuisine ouverte avec lave-vaisselle et vitrocéramique"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Beschreibung",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Poppins 9 pt #1E2B2A"
+      ],
+      "source": [
+        "Parkett im Wohnbereich, Plättli in Küche und Bad"
+      ],
+      "translation": [
+        "Parquet au séjour, carrelage en cuisine et salle de bains"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/35/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Beschreibung",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Poppins 9 pt #1E2B2A"
+      ],
+      "source": [
+        "Eigene Waschmaschine und Tumbler in der Wohnung"
+      ],
+      "translation": [
+        "Lave-linge et sèche-linge privés dans l’appartement"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/35/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Beschreibung",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Poppins 9 pt #1E2B2A"
+      ],
+      "source": [
+        "Kellerabteil, Veloraum, Spielplatz im Hof"
+      ],
+      "translation": [
+        "Cave, local à vélos, place de jeux dans la cour"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/35/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Beschreibung",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Poppins 9 pt #1E2B2A"
+      ],
+      "source": [
+        "5 Min. zu Bus, Primarschule und Einkauf"
+      ],
+      "translation": [
+        "À 5 min du bus, de l’école primaire et des commerces"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "qr/37/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "QR Fotos",
+      "info": "QR-Code (url): url",
+      "source": "https://www.beispiel.ch/wohnung-bachstrasse-9",
+      "translation": "https://www.exemple.ch/appartement-chemin-des-pres-9"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "QR Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7 pt #1E2B2A"
+      ],
+      "source": [
+        "Mehr Fotos & Grundriss"
+      ],
+      "translation": [
+        "Plus de photos et plan"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "QR Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.4 pt #5E6B6A"
+      ],
+      "source": [
+        "Bachstrasse 9, 8998 Lindenegg"
+      ],
+      "translation": [
+        "Chemin des Prés 9, 1036 Sullens"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "QR Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6.4 pt #5E6B6A"
+      ],
+      "source": [
+        "Besichtigung: Sa 10–12 Uhr"
+      ],
+      "translation": [
+        "Visite : samedi 10 h – 12 h"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 10 pt #1E2B2A"
+      ],
+      "source": [
+        "Lea & Marco Brunner · 079 555 41 27 (ab 17 Uhr)"
+      ],
+      "translation": [
+        "Léa et Marc Bovet · 079 555 41 27 (dès 17 h)"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 6 pt kursiv #5E6B6A"
+      ],
+      "source": [
+        "Bitte abreissen"
+      ],
+      "translation": [
+        "Servez-vous !"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.6 pt fett #17645F"
+      ],
+      "source": [
+        "3½-Zi.-Wohnung Bachstr. 9"
+      ],
+      "translation": [
+        "3½ pièces, ch. des Prés 9"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aushang",
+      "object": "Zettel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10.5 pt fett #1E2B2A"
+      ],
+      "source": [
+        "079 555 41 27"
+      ],
+      "translation": [
+        "079 555 41 27"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Aushang",
+      "kind": "name",
+      "page": 1,
+      "source": "Aushang",
+      "translation": "Annonce",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Bandeau de tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Étiquette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Texte étiquette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wohnzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Wohnzimmer",
+      "translation": "Séjour",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Balkon",
+      "kind": "name",
+      "page": 1,
+      "source": "Balkon",
+      "translation": "Balcon",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Preisfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Preisfeld",
+      "translation": "Cadre prix",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Preis Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Label",
+      "translation": "Libellé prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Zusatz",
+      "translation": "Note prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Eckdatum",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckdatum",
+      "translation": "Donnée clé",
+      "info": "Gruppe (5×)"
+    },
+    {
+      "key": "name/Kachel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel",
+      "translation": "Tuile",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Kachel Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert",
+      "translation": "Valeur tuile",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Kachel Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Text",
+      "translation": "Texte tuile",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Zwischentitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zwischentitel",
+      "translation": "Intertitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschreibung",
+      "translation": "Description",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Feld",
+      "translation": "Cadre QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Fotos",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Fotos",
+      "translation": "QR photos",
+      "info": "QR-Code"
+    },
+    {
+      "key": "names/QR Text {}",
+      "kind": "names",
+      "page": 1,
+      "source": "QR Text {}",
+      "translation": "Texte QR {}",
+      "info": "Namensmuster für 3 Objekte (QR Text 1 … QR Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnittlinie oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie oben",
+      "translation": "Ligne de coupe haut",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Remarque",
+      "info": "Text"
+    },
+    {
+      "key": "names/Abreisszettel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Abreisszettel {}",
+      "translation": "Languette {}",
+      "info": "Namensmuster für 8 Objekte (Abreisszettel 1 … Abreisszettel 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zettel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 1",
+      "translation": "Languette ligne 1",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Zettel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 2",
+      "translation": "Languette ligne 2",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Ligne de coupe",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "style/paragraph/Punkt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Punkt",
+      "translation": "Puce"
+    }
+  ]
+}

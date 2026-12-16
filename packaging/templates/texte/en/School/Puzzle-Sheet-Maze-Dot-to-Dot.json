@@ -1,0 +1,908 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Raetselblatt-Labyrinth.vte",
+ "sourceHash": "02d0302f336536dc",
+ "language": "en",
+ "title": {
+  "source": "Rätselblatt – Labyrinth und Punkte verbinden",
+  "translation": "Puzzle sheet with maze and dot-to-dot"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Titan One 32 pt #105e63"
+   ],
+   "source": [
+    "Rätselblatt"
+   ],
+   "translation": [
+    "Puzzle sheet"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 11 pt #1f9e9c"
+   ],
+   "source": [
+    "Knobeln · zählen · verbinden"
+   ],
+   "translation": [
+    "Think · count · connect"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Feld Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 10 pt #1e3a40"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Name"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Feld Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 10 pt #1e3a40"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Aufgabe",
+   "info": "Mengentext 154×13 mm",
+   "runs": [
+    "Lexend 12 pt fett #1e3a40"
+   ],
+   "source": [
+    "Hilf der Biene durch das Labyrinth zur Blume."
+   ],
+   "translation": [
+    "Help the bee through the maze to the flower."
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Aufgabe",
+   "info": "Mengentext 66.5×13 mm",
+   "runs": [
+    "Lexend 12 pt fett #1e3a40"
+   ],
+   "source": [
+    "Verbinde die Punkte 1 bis 30."
+   ],
+   "translation": [
+    "Join the dots from 1 to 30."
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Aufgabe",
+   "info": "Mengentext 66.5×13 mm",
+   "runs": [
+    "Lexend 12 pt fett #1e3a40"
+   ],
+   "source": [
+    "Welcher Schatten passt?"
+   ],
+   "translation": [
+    "Which shadow matches?"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/123/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Aufgabe",
+   "info": "Mengentext 66.5×13 mm",
+   "runs": [
+    "Lexend 10 pt #1e3a40"
+   ],
+   "source": [
+    "Verbinde mit einem Strich."
+   ],
+   "translation": [
+    "Draw a line to connect them."
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt #1f9e9c"
+   ],
+   "source": [
+    "Schulhaus Rebhalde · Rätselspass für die 1. und 2. Klasse"
+   ],
+   "translation": [
+    "Rebhalde School · Puzzle fun for grades 1 and 2"
+   ]
+  },
+  {
+   "key": "text/190/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rätsel",
+   "object": "Hinweis Lösungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt #1f9e9c"
+   ],
+   "source": [
+    "Lösungen auf Seite 2"
+   ],
+   "translation": [
+    "Answers on page 2"
+   ]
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Titan One 32 pt #105e63"
+   ],
+   "source": [
+    "Lösungen"
+   ],
+   "translation": [
+    "Answers"
+   ]
+  },
+  {
+   "key": "text/211/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 11 pt #1f9e9c"
+   ],
+   "source": [
+    "Hast du alles gefunden?"
+   ],
+   "translation": [
+    "Did you find everything?"
+   ]
+  },
+  {
+   "key": "text/217/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Mengentext 154×13 mm",
+   "runs": [
+    "Lexend 12 pt fett #1e3a40"
+   ],
+   "source": [
+    "Hilf der Biene durch das Labyrinth zur Blume."
+   ],
+   "translation": [
+    "Help the bee through the maze to the flower."
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/246/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Mengentext 66.5×13 mm",
+   "runs": [
+    "Lexend 12 pt fett #1e3a40"
+   ],
+   "source": [
+    "Verbinde die Punkte 1 bis 30."
+   ],
+   "translation": [
+    "Join the dots from 1 to 30."
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/257/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Mengentext 66.5×13 mm",
+   "runs": [
+    "Lexend 12 pt fett #1e3a40"
+   ],
+   "source": [
+    "Welcher Schatten passt?"
+   ],
+   "translation": [
+    "Which shadow matches?"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/257/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Mengentext 66.5×13 mm",
+   "runs": [
+    "Lexend 10 pt #1e3a40"
+   ],
+   "source": [
+    "Verbinde mit einem Strich."
+   ],
+   "translation": [
+    "Draw a line to connect them."
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/327/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt #1f9e9c"
+   ],
+   "source": [
+    "Schulhaus Rebhalde · Rätselspass für die 1. und 2. Klasse"
+   ],
+   "translation": [
+    "Rebhalde School · Puzzle fun for grades 1 and 2"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rätsel",
+   "kind": "name",
+   "page": 1,
+   "source": "Rätsel",
+   "translation": "Puzzles",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Band oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Band oben",
+   "translation": "Top band",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Welle",
+   "kind": "name",
+   "page": 1,
+   "source": "Welle",
+   "translation": "Wave",
+   "info": "Ellipse (28×)"
+  },
+  {
+   "key": "name/Feld Labyrinth",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Labyrinth",
+   "translation": "Maze panel",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Feld Punkte",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Punkte",
+   "translation": "Dots panel",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Feld Schatten",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Schatten",
+   "translation": "Shadows panel",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Content",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feld Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Name",
+   "translation": "Name field",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Writing line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Feld Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Datum",
+   "translation": "Date field",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Star",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Nummer Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer Kreis",
+   "translation": "Number circle",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Number",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufgabe",
+   "translation": "Task",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Labyrinth Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Labyrinth Fläche",
+   "translation": "Maze area",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Labyrinth Wände",
+   "kind": "name",
+   "page": 1,
+   "source": "Labyrinth Wände",
+   "translation": "Maze walls",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Biene",
+   "kind": "name",
+   "page": 1,
+   "source": "Biene",
+   "translation": "Bee",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Flügel",
+   "kind": "name",
+   "page": 1,
+   "source": "Flügel",
+   "translation": "Wing",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Körper",
+   "kind": "name",
+   "page": 1,
+   "source": "Körper",
+   "translation": "Body",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Stripes",
+   "info": "SuperClip, Rechteck (6×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Frame",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Kontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontur",
+   "translation": "Outline",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Header",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Auge",
+   "kind": "name",
+   "page": 1,
+   "source": "Auge",
+   "translation": "Eye",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Stachel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stachel",
+   "translation": "Sting",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Blume",
+   "kind": "name",
+   "page": 1,
+   "source": "Blume",
+   "translation": "Flower",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Stängel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stängel",
+   "translation": "Stem",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Sheet",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Blütenblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blütenblatt",
+   "translation": "Petal",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Blütenmitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Blütenmitte",
+   "translation": "Flower centre",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Punkte verbinden",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkte verbinden",
+   "translation": "Dot-to-dot",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Fenster",
+   "kind": "name",
+   "page": 1,
+   "source": "Fenster",
+   "translation": "Window",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Dot",
+   "info": "Ellipse (30×)"
+  },
+  {
+   "key": "name/Zahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahl",
+   "translation": "Number label",
+   "info": "Text (30×)"
+  },
+  {
+   "key": "name/Schattenbilder",
+   "kind": "name",
+   "page": 1,
+   "source": "Schattenbilder",
+   "translation": "Shadow puzzle",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Symbol Giesskanne",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Giesskanne",
+   "translation": "Icon watering can",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Handle",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Ausguss",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausguss",
+   "translation": "Spout",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Brause",
+   "kind": "name",
+   "page": 1,
+   "source": "Brause",
+   "translation": "Rose",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Kanne",
+   "kind": "name",
+   "page": 1,
+   "source": "Kanne",
+   "translation": "Can",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Band",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Tropfen",
+   "kind": "name",
+   "page": 1,
+   "source": "Tropfen",
+   "translation": "Drops",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Verbindungspunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Verbindungspunkt",
+   "translation": "Connection point",
+   "info": "Ellipse (16×)"
+  },
+  {
+   "key": "name/Symbol Garderobe",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Garderobe",
+   "translation": "Icon cloakroom",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 1,
+   "source": "Haken",
+   "translation": "Hook",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Bügel",
+   "kind": "name",
+   "page": 1,
+   "source": "Bügel",
+   "translation": "Hanger",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/T-Shirt",
+   "kind": "name",
+   "page": 1,
+   "source": "T-Shirt",
+   "translation": "T-shirt",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Symbol Licht",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Licht",
+   "translation": "Icon light",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Ray",
+   "info": "Kurve (20×)"
+  },
+  {
+   "key": "name/Glas",
+   "kind": "name",
+   "page": 1,
+   "source": "Glas",
+   "translation": "Glass",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Sockel",
+   "kind": "name",
+   "page": 1,
+   "source": "Sockel",
+   "translation": "Base",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Glühfaden",
+   "kind": "name",
+   "page": 1,
+   "source": "Glühfaden",
+   "translation": "Filament",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Symbol Stift",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Stift",
+   "translation": "Icon pencil",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Schaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Schaft",
+   "translation": "Body",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Spitze",
+   "translation": "Tip",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Mine",
+   "kind": "name",
+   "page": 1,
+   "source": "Mine",
+   "translation": "Lead",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Radierer",
+   "kind": "name",
+   "page": 1,
+   "source": "Radierer",
+   "translation": "Eraser",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Kante",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante",
+   "translation": "Edge",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Schatten",
+   "kind": "name",
+   "page": 1,
+   "source": "Schatten",
+   "translation": "Shadow",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Hinweis Lösungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Lösungen",
+   "translation": "Answers note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lösungen",
+   "kind": "name",
+   "page": 2,
+   "source": "Lösungen",
+   "translation": "Answers",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Lösungsweg",
+   "kind": "name",
+   "page": 2,
+   "source": "Lösungsweg",
+   "translation": "Solution path",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Flamme",
+   "kind": "name",
+   "page": 2,
+   "source": "Flamme",
+   "translation": "Flame",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rakete",
+   "kind": "name",
+   "page": 2,
+   "source": "Rakete",
+   "translation": "Rocket",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Flosse",
+   "kind": "name",
+   "page": 2,
+   "source": "Flosse",
+   "translation": "Fin",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Lösung",
+   "kind": "name",
+   "page": 2,
+   "source": "Lösung",
+   "translation": "Solution",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "style/paragraph/Aufgabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufgabe",
+   "translation": "Task"
+  },
+  {
+   "key": "style/paragraph/Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zusatz",
+   "translation": "Extra line"
+  }
+ ]
+}

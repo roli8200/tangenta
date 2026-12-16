@@ -1,0 +1,334 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Fotobuch-Umschlag-Familienjahr.vte",
+ "sourceHash": "e80a4bee51a95a29",
+ "language": "fr",
+ "title": {
+  "source": "Fotobuch-Umschlag Familienjahr",
+  "translation": "Couverture de livre photo – Année en famille"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Zeitraum",
+   "info": "Mengentext 190×8 mm",
+   "runs": [
+    "Red Hat Display 7 pt Sperrung 200 #2b2a28"
+   ],
+   "source": [
+    "JANUAR BIS DEZEMBER [YYYY]"
+   ],
+   "translation": [
+    "DE JANVIER À DÉCEMBRE [YYYY]"
+   ],
+   "style": "Klein",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Schlusszeile",
+   "info": "Mengentext 180×30 mm",
+   "runs": [
+    "Yellowtail 24 pt #2b2a28"
+   ],
+   "source": [
+    "Danke für ein Jahr voller kleiner Abenteuer."
+   ],
+   "translation": [
+    "Merci pour une année pleine de petites aventures."
+   ],
+   "style": "Schlusszeile"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Rückentitel",
+   "info": "Mengentext 136×8 mm",
+   "runs": [
+    "Red Hat Display 6.6 pt fett Sperrung 260 #2b2a28"
+   ],
+   "source": [
+    "UNSER JAHR [YYYY] · FAMILIE BRUNNER"
+   ],
+   "translation": [
+    "NOTRE ANNÉE [YYYY] · FAMILLE BOVET"
+   ],
+   "style": "Rücken",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Titel",
+   "info": "Mengentext 150×40 mm",
+   "runs": [
+    "Yellowtail 50 pt #2b2a28",
+    "Red Hat Display 26 pt fett #2b2a28"
+   ],
+   "source": [
+    "Unser Jahr ",
+    "[YYYY]"
+   ],
+   "translation": [
+    "Notre année ",
+    "[YYYY]"
+   ],
+   "style": "Titel",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Familie",
+   "info": "Mengentext 120×6 mm",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 300 #2b2a28"
+   ],
+   "source": [
+    "FAMILIE BRUNNER"
+   ],
+   "translation": [
+    "FAMILLE BOVET"
+   ],
+   "style": "Familie"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Umschlag",
+   "kind": "name",
+   "page": 1,
+   "source": "Umschlag",
+   "translation": "Couverture",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Weiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Weiss",
+   "translation": "Blanc",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Sonnenband",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonnenband",
+   "translation": "Bande soleil",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Foto Füsse im Gras",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Füsse im Gras",
+   "translation": "Photo pieds dans l’herbe",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Période",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlusszeile",
+   "translation": "Ligne finale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rücken",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücken",
+   "translation": "Dos",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rückentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückentitel",
+   "translation": "Titre du dos",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückenpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenpunkt",
+   "translation": "Point du dos",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Foto Waldspaziergang",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Waldspaziergang",
+   "translation": "Photo promenade en forêt",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Foto Steg am See",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Steg am See",
+   "translation": "Photo ponton",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Foto Erdbeeren",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Erdbeeren",
+   "translation": "Photo fraises",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Foto Geburtstagskuchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Geburtstagskuchen",
+   "translation": "Photo gâteau d’anniversaire",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Foto Schlittenhang",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Schlittenhang",
+   "translation": "Photo piste de luge",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Familie",
+   "kind": "name",
+   "page": 1,
+   "source": "Familie",
+   "translation": "Famille",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Repères (ne pas imprimer)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rückenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenlinie",
+   "translation": "Ligne de dos",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titre"
+  },
+  {
+   "key": "style/paragraph/Familie",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Familie",
+   "translation": "Famille"
+  },
+  {
+   "key": "style/paragraph/Schlusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlusszeile",
+   "translation": "Ligne finale"
+  },
+  {
+   "key": "style/paragraph/Rücken",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rücken",
+   "translation": "Dos"
+  },
+  {
+   "key": "style/paragraph/Klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Klein",
+   "translation": "Petit"
+  }
+ ]
+}

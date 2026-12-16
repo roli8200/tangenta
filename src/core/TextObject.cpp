@@ -32,6 +32,8 @@ constexpr int kSizePtProperty = QTextFormat::UserProperty + 1;
 constexpr int kTrackingProperty = QTextFormat::UserProperty + 2;
 constexpr int kCharStyleProperty = QTextFormat::UserProperty + 3;
 constexpr int kParagraphStyleProperty = QTextFormat::UserProperty + 4;
+// Farbstil der Textfarbe als «Name|#rrggbb»: wird die Farbe beim Bearbeiten geändert, gilt der Verweis nicht mehr
+constexpr int kColorStyleProperty = QTextFormat::UserProperty + 8;
 constexpr int kFieldProperty = TextObject::kFieldFormatProperty; // Feld (Seitenzahl …) beim Bearbeiten
 constexpr int kVariableProperty = TextObject::kVariableFormatProperty; // Textvariable beim Bearbeiten (Angabe)
 constexpr double kPtToUnits = 25.4 / 72.0 * TextObject::kUnitsPerMm;
@@ -120,6 +122,8 @@ QTextCharFormat toQtImpl(const CharFormat& f)
         cf.setProperty(kCharStyleProperty, f.style);
     if (f.color)
         cf.setForeground(f.color->toQColor());
+    if (!f.colorStyle.isEmpty())
+        cf.setProperty(kColorStyleProperty, f.colorStyle + QLatin1Char('|') + (f.color ? f.color->toHex() : QString()));
     return cf;
 }
 
@@ -138,6 +142,12 @@ CharFormat fromQtImpl(const QTextCharFormat& cf)
         f.color = Color::fromQColor(cf.foreground().color());
     f.tracking = cf.doubleProperty(kTrackingProperty);
     f.style = cf.stringProperty(kCharStyleProperty);
+    // Farbstil nur, solange die Farbe noch die des Farbstils ist (beim Bearbeiten umgefärbt: Wert statt Verweis)
+    if (const QString link = cf.stringProperty(kColorStyleProperty); !link.isEmpty()) {
+        const QString hex = link.section(QLatin1Char('|'), -1);
+        if (hex == (f.color ? f.color->toHex() : QString()))
+            f.colorStyle = link.section(QLatin1Char('|'), 0, -2);
+    }
     return f;
 }
 
@@ -243,6 +253,8 @@ QJsonObject formatToJson(const CharFormat& f)
         o[QStringLiteral("tracking")] = f.tracking;
     if (!f.style.isEmpty())
         o[QStringLiteral("charStyle")] = f.style;
+    if (!f.colorStyle.isEmpty())
+        o[QStringLiteral("colorStyle")] = f.colorStyle;
     return o;
 }
 
@@ -258,6 +270,7 @@ CharFormat formatFromJson(const QJsonObject& o)
         f.color = Color::fromHex(o.value(QStringLiteral("color")).toString());
     f.tracking = o.value(QStringLiteral("tracking")).toDouble();
     f.style = o.value(QStringLiteral("charStyle")).toString();
+    f.colorStyle = o.value(QStringLiteral("colorStyle")).toString();
     return f;
 }
 
@@ -646,6 +659,11 @@ QString TextObject::applyMerge(const QString& text, const MergeRecord& record)
     return out + text.mid(last);
 }
 
+QString TextObject::resolvedFamily(const QString& name)
+{
+    return resolveFamily(name).family;
+}
+
 QString TextObject::variableText(const QString& spec)
 {
     return QChar(kVariableStart) + spec + QChar(kVariableEnd);
@@ -679,6 +697,8 @@ QString TextObject::variableLabel(const QString& spec)
         name = QObject::tr("Querverweis");
     else if (kind == QLatin1String("fn"))
         name = QObject::tr("Fussnote: %1").arg(spec.mid(3).left(24) + (spec.size() > 27 ? QStringLiteral("…") : QString()));
+    else if (kind == QLatin1String("ci"))
+        name = spec.section(QLatin1Char(':'), 1); // Textvariable aus dem CI: ihr Name, z. B. «‹Impressum›»
     else
         name = kind;
     return QStringLiteral("\u2039") + name + QStringLiteral("\u203A");

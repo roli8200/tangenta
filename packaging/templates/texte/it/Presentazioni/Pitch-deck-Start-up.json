@@ -1,0 +1,3460 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Pitch-Deck-Startup.vte",
+  "sourceHash": "bc05cc0de7131dde",
+  "language": "it",
+  "title": {
+    "source": "Pitch-Deck – Start-up (8 Folien)",
+    "translation": "Pitch deck – start-up (8 slide)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 13 pt fett #ffffff"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "PITCH-DECK · SEED-RUNDE [YYYY]"
+      ],
+      "translation": [
+        "PITCH DECK · ROUND SEED [YYYY]"
+      ],
+      "style": "Kicker",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 170×31 mm",
+      "runs": [
+        "Unbounded 30 pt fett #ffffff"
+      ],
+      "source": [
+        "Das Haushaltsbudget, das mitdenkt."
+      ],
+      "translation": [
+        "Il budget familiare che pensa con te."
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 140×22 mm",
+      "runs": [
+        "Inter 14 pt #a9b3d6"
+      ],
+      "source": [
+        "Die App, die Fixkosten, Abos und Sparziele einer Familie an einem Ort zeigt."
+      ],
+      "translation": [
+        "L’app che riunisce costi fissi, abbonamenti e obiettivi di risparmio di una famiglia."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Referentin",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 10.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Selina Graf, Mitgründerin und CEO"
+      ],
+      "translation": [
+        "Serena Gallo, cofondatrice e CEO"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Ort und Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #7d88b0"
+      ],
+      "source": [
+        "Zürich, [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Lugano, [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "DAS PROBLEM"
+      ],
+      "translation": [
+        "IL PROBLEMA"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Folientitel",
+      "info": "Mengentext 250×24 mm",
+      "runs": [
+        "Unbounded 25 pt fett #ffffff"
+      ],
+      "source": [
+        "Am Monatsende fehlt der Überblick."
+      ],
+      "translation": [
+        "A fine mese manca la visione d’insieme."
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.06 pt fett #a9b3d6"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #7d88b0"
+      ],
+      "source": [
+        "Pitch-Deck · Seed-Runde [YYYY]"
+      ],
+      "translation": [
+        "Pitch deck · Round seed [YYYY]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett #3cf0c5"
+      ],
+      "source": [
+        "02 / 08"
+      ],
+      "translation": [
+        "02 / 08"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Grosse Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 66 pt fett #3cf0c5"
+      ],
+      "source": [
+        "41 %"
+      ],
+      "translation": [
+        "41%"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Text Zahl",
+      "info": "Mengentext 118×34 mm",
+      "runs": [
+        "Inter 13 pt #a9b3d6"
+      ],
+      "source": [
+        "der befragten Haushalte wissen nicht, wie viel sie jeden Monat für Abos und Kleinbeträge ausgeben."
+      ],
+      "translation": [
+        "delle famiglie intervistate non sa quanto spende ogni mese per abbonamenti e piccoli acquisti."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Quelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8.5 pt #7d88b0"
+      ],
+      "source": [
+        "Umfrage monivo bei 1200 Haushalten, [YYYY-1]"
+      ],
+      "translation": [
+        "Sondaggio monivo su 1200 famiglie, [YYYY-1]"
+      ],
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Problem 1",
+      "info": "Mengentext 126.67×9 mm",
+      "runs": [
+        "Inter 13.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Rechnungen kommen unregelmässig"
+      ],
+      "translation": [
+        "Fatture irregolari"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Problem Text 1",
+      "info": "Mengentext 126.67×15 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Steuern, Prämien und Nebenkosten fallen nicht jeden Monat an und reissen Löcher ins Budget."
+      ],
+      "translation": [
+        "Imposte, premi e spese accessorie non arrivano ogni mese e aprono buchi nel budget."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Problem 2",
+      "info": "Mengentext 126.67×9 mm",
+      "runs": [
+        "Inter 13.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Kleinbeträge summieren sich"
+      ],
+      "translation": [
+        "Le piccole spese si sommano"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Problem Text 2",
+      "info": "Mengentext 126.67×15 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Streaming, Apps und Mitgliedschaften laufen unbemerkt weiter."
+      ],
+      "translation": [
+        "Streaming, app e iscrizioni continuano senza che ce ne si accorga."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Problem 3",
+      "info": "Mengentext 126.67×9 mm",
+      "runs": [
+        "Inter 13.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Tabellen werden aufgegeben"
+      ],
+      "translation": [
+        "I fogli di calcolo vengono abbandonati"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Problem",
+      "object": "Problem Text 3",
+      "info": "Mengentext 126.67×15 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Ein Budget von Hand zu führen, hält kaum jemand länger als drei Wochen durch."
+      ],
+      "translation": [
+        "Quasi nessuno tiene un budget a mano per più di tre settimane."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "UNSERE LÖSUNG"
+      ],
+      "translation": [
+        "LA NOSTRA SOLUZIONE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Folientitel",
+      "info": "Mengentext 290×24 mm",
+      "runs": [
+        "Unbounded 25 pt fett #ffffff"
+      ],
+      "source": [
+        "monivo ordnet jeden Franken – automatisch."
+      ],
+      "translation": [
+        "monivo ordina ogni franco – automaticamente."
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.06 pt fett #a9b3d6"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #7d88b0"
+      ],
+      "source": [
+        "Pitch-Deck · Seed-Runde [YYYY]"
+      ],
+      "translation": [
+        "Pitch deck · Round seed [YYYY]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett #3cf0c5"
+      ],
+      "source": [
+        "03 / 08"
+      ],
+      "translation": [
+        "03 / 08"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Handy Bezeichnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 6.5 pt #7d88b0"
+      ],
+      "source": [
+        "Verfügbar im [MMM]"
+      ],
+      "translation": [
+        "Disponibile a [MMM]"
+      ],
+      "placeholders": [
+        "[MMM]"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Handy Betrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 11 pt fett #ffffff"
+      ],
+      "source": [
+        "CHF 1’240.–"
+      ],
+      "translation": [
+        "CHF 1’240.–"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Handy Prozent",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.5 pt fett #ffffff"
+      ],
+      "source": [
+        "68 %"
+      ],
+      "translation": [
+        "68%"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Funktion 1",
+      "info": "Mengentext 140×9 mm",
+      "runs": [
+        "Inter 13.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Konten automatisch einlesen"
+      ],
+      "translation": [
+        "Lettura automatica dei conti"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Funktion Text 1",
+      "info": "Mengentext 140×16 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Bankkonten und Karten verbinden: jede Zahlung landet von selbst in der richtigen Kategorie."
+      ],
+      "translation": [
+        "Collega conti e carte: ogni pagamento finisce da solo nella categoria giusta."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Funktion 2",
+      "info": "Mengentext 140×9 mm",
+      "runs": [
+        "Inter 13.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Fixkosten-Kalender"
+      ],
+      "translation": [
+        "Calendario dei costi fissi"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Funktion Text 2",
+      "info": "Mengentext 140×16 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Zeigt Wochen im Voraus, wann Steuern, Prämien und Miete fällig werden."
+      ],
+      "translation": [
+        "Mostra con settimane di anticipo quando scadono imposte, premi e affitto."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Funktion 3",
+      "info": "Mengentext 140×9 mm",
+      "runs": [
+        "Inter 13.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Gemeinsame Sparziele"
+      ],
+      "translation": [
+        "Obiettivi di risparmio comuni"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Lösung",
+      "object": "Funktion Text 3",
+      "info": "Mengentext 140×16 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Ferien, Velo oder Notgroschen: die ganze Familie sieht, wie weit sie schon ist."
+      ],
+      "translation": [
+        "Vacanze, bici o riserva per gli imprevisti: tutta la famiglia vede a che punto è."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "MARKT"
+      ],
+      "translation": [
+        "MERCATO"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Folientitel",
+      "info": "Mengentext 250×24 mm",
+      "runs": [
+        "Unbounded 25 pt fett #ffffff"
+      ],
+      "source": [
+        "Ein grosser Markt, der digital wird."
+      ],
+      "translation": [
+        "Un grande mercato che diventa digitale."
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.06 pt fett #a9b3d6"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #7d88b0"
+      ],
+      "source": [
+        "Pitch-Deck · Seed-Runde [YYYY]"
+      ],
+      "translation": [
+        "Pitch deck · Round seed [YYYY]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett #3cf0c5"
+      ],
+      "source": [
+        "04 / 08"
+      ],
+      "translation": [
+        "04 / 08"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Bezeichnung Gesamtmarkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett Sperrung 160 #3cf0c5"
+      ],
+      "source": [
+        "GESAMTMARKT"
+      ],
+      "translation": [
+        "MERCATO TOTALE"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Wert Gesamtmarkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 20 pt fett #ffffff"
+      ],
+      "source": [
+        "3,9 Mio."
+      ],
+      "translation": [
+        "3,9 milioni"
+      ]
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Text Gesamtmarkt",
+      "info": "Mengentext 120.67×14 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Haushalte in der Schweiz"
+      ],
+      "translation": [
+        "economie domestiche in Svizzera"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Bezeichnung Erreichbarer Markt",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett Sperrung 160 #3cf0c5"
+      ],
+      "source": [
+        "ERREICHBARER MARKT"
+      ],
+      "translation": [
+        "MERCATO RAGGIUNGIBILE"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Wert Erreichbarer Markt",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 20 pt fett #ffffff"
+      ],
+      "source": [
+        "1,6 Mio."
+      ],
+      "translation": [
+        "1,6 milioni"
+      ]
+    },
+    {
+      "key": "text/141/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Text Erreichbarer Markt",
+      "info": "Mengentext 120.67×14 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Haushalte, die ihre Bankgeschäfte am Handy erledigen"
+      ],
+      "translation": [
+        "famiglie che usano la banca sul telefonino"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Bezeichnung Unser Ziel",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett Sperrung 160 #3cf0c5"
+      ],
+      "source": [
+        "UNSER ZIEL"
+      ],
+      "translation": [
+        "IL NOSTRO OBIETTIVO"
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Wert Unser Ziel",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 20 pt fett #ffffff"
+      ],
+      "source": [
+        "60’000"
+      ],
+      "translation": [
+        "60’000"
+      ]
+    },
+    {
+      "key": "text/146/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Markt",
+      "object": "Text Unser Ziel",
+      "info": "Mengentext 120.67×14 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "zahlende Haushalte in drei Jahren"
+      ],
+      "translation": [
+        "famiglie paganti entro tre anni"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "GESCHÄFTSMODELL"
+      ],
+      "translation": [
+        "MODELLO DI BUSINESS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Folientitel",
+      "info": "Mengentext 290×24 mm",
+      "runs": [
+        "Unbounded 25 pt fett #ffffff"
+      ],
+      "source": [
+        "Gratis starten, für mehr Überblick bezahlen."
+      ],
+      "translation": [
+        "Si parte gratis, si paga per vedere più chiaro."
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.06 pt fett #a9b3d6"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #7d88b0"
+      ],
+      "source": [
+        "Pitch-Deck · Seed-Runde [YYYY]"
+      ],
+      "translation": [
+        "Pitch deck · Round seed [YYYY]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett #3cf0c5"
+      ],
+      "source": [
+        "05 / 08"
+      ],
+      "translation": [
+        "05 / 08"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Abo Basis",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Basis"
+      ],
+      "translation": [
+        "Base"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Preis Basis",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 22 pt fett #ffffff"
+      ],
+      "source": [
+        "Gratis"
+      ],
+      "translation": [
+        "Gratis"
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Basis",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Ein Konto verbinden"
+      ],
+      "translation": [
+        "Collegare un conto"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/168/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Basis",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Ausgaben nach Kategorien"
+      ],
+      "translation": [
+        "Spese per categoria"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/170/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Basis",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Monatsbericht als PDF"
+      ],
+      "translation": [
+        "Rapporto mensile in PDF"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 7.5 pt fett Sperrung 120 #0e1630"
+      ],
+      "source": [
+        "AM BELIEBTESTEN"
+      ],
+      "translation": [
+        "IL PIÙ SCELTO"
+      ]
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Abo Plus",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Plus"
+      ],
+      "translation": [
+        "Plus"
+      ]
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Preis Plus",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 22 pt fett #3cf0c5"
+      ],
+      "source": [
+        "CHF 4.90"
+      ],
+      "translation": [
+        "CHF 4.90"
+      ]
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Zeitraum Plus",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #7d88b0"
+      ],
+      "source": [
+        "pro Monat"
+      ],
+      "translation": [
+        "al mese"
+      ]
+    },
+    {
+      "key": "text/179/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Plus",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Beliebig viele Konten"
+      ],
+      "translation": [
+        "Conti illimitati"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Plus",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Fixkosten-Kalender"
+      ],
+      "translation": [
+        "Calendario dei costi fissi"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/183/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Plus",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Abo-Wächter mit Hinweis"
+      ],
+      "translation": [
+        "Avvisi sugli abbonamenti"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/185/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Abo Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Familie"
+      ],
+      "translation": [
+        "Famiglia"
+      ]
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Preis Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 22 pt fett #ffffff"
+      ],
+      "source": [
+        "CHF 7.90"
+      ],
+      "translation": [
+        "CHF 7.90"
+      ]
+    },
+    {
+      "key": "text/187/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Zeitraum Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #7d88b0"
+      ],
+      "source": [
+        "pro Monat"
+      ],
+      "translation": [
+        "al mese"
+      ]
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Familie",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Bis fünf Personen"
+      ],
+      "translation": [
+        "Fino a cinque persone"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/192/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Familie",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Gemeinsame Sparziele"
+      ],
+      "translation": [
+        "Obiettivi di risparmio comuni"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/194/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Leistung Familie",
+      "info": "Mengentext 66.2233×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Taschengeld für Kinder"
+      ],
+      "translation": [
+        "Paghetta per i figli"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/195/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Geschäftsmodell",
+      "object": "Hinweis B2B",
+      "info": "Mengentext 260×8 mm",
+      "runs": [
+        "Inter 9 pt #7d88b0"
+      ],
+      "source": [
+        "Dazu Lizenzen für Banken und Arbeitgeber, die monivo als Zusatzleistung anbieten."
+      ],
+      "translation": [
+        "Inoltre licenze per banche e datori di lavoro che offrono monivo come servizio aggiuntivo."
+      ]
+    },
+    {
+      "key": "text/202/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "TEAM"
+      ],
+      "translation": [
+        "TEAM"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/203/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Folientitel",
+      "info": "Mengentext 250×24 mm",
+      "runs": [
+        "Unbounded 25 pt fett #ffffff"
+      ],
+      "source": [
+        "Wer monivo baut."
+      ],
+      "translation": [
+        "Chi costruisce monivo."
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.06 pt fett #a9b3d6"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/208/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #7d88b0"
+      ],
+      "source": [
+        "Pitch-Deck · Seed-Runde [YYYY]"
+      ],
+      "translation": [
+        "Pitch deck · Round seed [YYYY]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett #3cf0c5"
+      ],
+      "source": [
+        "06 / 08"
+      ],
+      "translation": [
+        "06 / 08"
+      ]
+    },
+    {
+      "key": "text/214/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Name Selina Graf",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Selina Graf"
+      ],
+      "translation": [
+        "Serena Gallo"
+      ]
+    },
+    {
+      "key": "text/215/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Rolle Selina Graf",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #3cf0c5"
+      ],
+      "source": [
+        "Mitgründerin und CEO"
+      ],
+      "translation": [
+        "Cofondatrice e CEO"
+      ]
+    },
+    {
+      "key": "text/216/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Werdegang Selina Graf",
+      "info": "Mengentext 62.1675×22 mm",
+      "runs": [
+        "Inter 9.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Zehn Jahre im Retail-Banking, zuletzt Leiterin digitale Kanäle."
+      ],
+      "translation": [
+        "Dieci anni nel retail banking, da ultimo responsabile dei canali digitali."
+      ]
+    },
+    {
+      "key": "text/221/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Name Daniel Kälin",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Daniel Kälin"
+      ],
+      "translation": [
+        "Daniele Codoni"
+      ]
+    },
+    {
+      "key": "text/222/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Rolle Daniel Kälin",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #3cf0c5"
+      ],
+      "source": [
+        "Mitgründer und CTO"
+      ],
+      "translation": [
+        "Cofondatore e CTO"
+      ]
+    },
+    {
+      "key": "text/223/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Werdegang Daniel Kälin",
+      "info": "Mengentext 62.1675×22 mm",
+      "runs": [
+        "Inter 9.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Hat zwei Bezahl-Apps von der Idee bis zu einer Million Nutzern gebracht."
+      ],
+      "translation": [
+        "Ha portato due app di pagamento dall’idea a un milione di utenti."
+      ]
+    },
+    {
+      "key": "text/228/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Name Lea Fontana",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Lea Fontana"
+      ],
+      "translation": [
+        "Lea Fontana"
+      ]
+    },
+    {
+      "key": "text/229/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Rolle Lea Fontana",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #3cf0c5"
+      ],
+      "source": [
+        "Produkt und Design"
+      ],
+      "translation": [
+        "Prodotto e design"
+      ]
+    },
+    {
+      "key": "text/230/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Werdegang Lea Fontana",
+      "info": "Mengentext 62.1675×22 mm",
+      "runs": [
+        "Inter 9.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Gestaltet seit acht Jahren Apps, die man gerne jeden Tag öffnet."
+      ],
+      "translation": [
+        "Da otto anni progetta app che si aprono volentieri ogni giorno."
+      ]
+    },
+    {
+      "key": "text/235/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Name Peter Ammann",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Peter Ammann"
+      ],
+      "translation": [
+        "Pietro Ambrosetti"
+      ]
+    },
+    {
+      "key": "text/236/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Rolle Peter Ammann",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #3cf0c5"
+      ],
+      "source": [
+        "Finanzen"
+      ],
+      "translation": [
+        "Finanze"
+      ]
+    },
+    {
+      "key": "text/237/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Team",
+      "object": "Werdegang Peter Ammann",
+      "info": "Mengentext 62.1675×22 mm",
+      "runs": [
+        "Inter 9.5 pt #a9b3d6"
+      ],
+      "source": [
+        "Früher Finanzchef eines Versicherungs-KMU mit 200 Personen."
+      ],
+      "translation": [
+        "Già direttore finanziario di una PMI assicurativa con 200 persone."
+      ]
+    },
+    {
+      "key": "text/244/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "FINANZEN"
+      ],
+      "translation": [
+        "FINANZE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/245/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Folientitel",
+      "info": "Mengentext 250×24 mm",
+      "runs": [
+        "Unbounded 25 pt fett #ffffff"
+      ],
+      "source": [
+        "Gewinn ab dem dritten Jahr."
+      ],
+      "translation": [
+        "In utile dal terzo anno."
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/248/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 8.06 pt fett #a9b3d6"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/250/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #7d88b0"
+      ],
+      "source": [
+        "Pitch-Deck · Seed-Runde [YYYY]"
+      ],
+      "translation": [
+        "Pitch deck · Round seed [YYYY]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/251/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt fett #3cf0c5"
+      ],
+      "source": [
+        "07 / 08"
+      ],
+      "translation": [
+        "07 / 08"
+      ]
+    },
+    {
+      "key": "text/253/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Tabellentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9 pt #7d88b0"
+      ],
+      "source": [
+        "Planrechnung in CHF"
+      ],
+      "translation": [
+        "Piano finanziario in CHF"
+      ]
+    },
+    {
+      "key": "cell/254/0/1",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle B1",
+      "source": "Jahr 1",
+      "translation": "Anno 1"
+    },
+    {
+      "key": "cell/254/0/2",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle C1",
+      "source": "Jahr 2",
+      "translation": "Anno 2"
+    },
+    {
+      "key": "cell/254/0/3",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle D1",
+      "source": "Jahr 3",
+      "translation": "Anno 3"
+    },
+    {
+      "key": "cell/254/1/0",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle A2",
+      "source": "Zahlende Haushalte",
+      "translation": "Famiglie paganti"
+    },
+    {
+      "key": "cell/254/2/0",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle A3",
+      "source": "Umsatz (CHF)",
+      "translation": "Fatturato (CHF)"
+    },
+    {
+      "key": "cell/254/3/0",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle A4",
+      "source": "Ausgaben (CHF)",
+      "translation": "Costi (CHF)"
+    },
+    {
+      "key": "cell/254/4/0",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle A5",
+      "source": "Ergebnis (CHF)",
+      "translation": "Risultato (CHF)"
+    },
+    {
+      "key": "cell/254/4/1",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle B5",
+      "source": "–890’000",
+      "translation": "–890’000"
+    },
+    {
+      "key": "cell/254/4/2",
+      "kind": "cell",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Planrechnung",
+      "info": "Tabellenzelle C5",
+      "source": "–660’000",
+      "translation": "–660’000"
+    },
+    {
+      "key": "text/255/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Annahmen",
+      "info": "Mengentext 160×16 mm",
+      "runs": [
+        "Inter 9 pt #7d88b0"
+      ],
+      "source": [
+        "Annahme: durchschnittlich CHF 58 Umsatz pro Haushalt und Jahr, Abwanderung 3 % pro Monat."
+      ],
+      "translation": [
+        "Ipotesi: in media CHF 58 di fatturato per famiglia all’anno, abbandono del 3% al mese."
+      ]
+    },
+    {
+      "key": "text/257/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Bezeichnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8.5 pt fett Sperrung 180 #3cf0c5"
+      ],
+      "source": [
+        "WIR SUCHEN"
+      ],
+      "translation": [
+        "CERCHIAMO"
+      ]
+    },
+    {
+      "key": "text/258/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Betrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 22 pt fett #ffffff"
+      ],
+      "source": [
+        "CHF 1,5 Mio."
+      ],
+      "translation": [
+        "CHF 1,5 milioni"
+      ]
+    },
+    {
+      "key": "text/259/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Betrag Text",
+      "info": "Mengentext 93.67×9 mm",
+      "runs": [
+        "Inter 10.5 pt #a9b3d6"
+      ],
+      "source": [
+        "für 24 Monate Wachstum"
+      ],
+      "translation": [
+        "per 24 mesi di crescita"
+      ]
+    },
+    {
+      "key": "text/260/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Verwendung Produkt und Technik",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #ffffff"
+      ],
+      "source": [
+        "Produkt und Technik"
+      ],
+      "translation": [
+        "Prodotto e tecnologia"
+      ]
+    },
+    {
+      "key": "text/261/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Anteil Produkt und Technik",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "45 %"
+      ],
+      "translation": [
+        "45%"
+      ]
+    },
+    {
+      "key": "text/264/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Verwendung Marketing und Vertrieb",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #ffffff"
+      ],
+      "source": [
+        "Marketing und Vertrieb"
+      ],
+      "translation": [
+        "Marketing e vendite"
+      ]
+    },
+    {
+      "key": "text/265/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Anteil Marketing und Vertrieb",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "35 %"
+      ],
+      "translation": [
+        "35%"
+      ]
+    },
+    {
+      "key": "text/268/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Verwendung Team und Betrieb",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt #ffffff"
+      ],
+      "source": [
+        "Team und Betrieb"
+      ],
+      "translation": [
+        "Team e gestione"
+      ]
+    },
+    {
+      "key": "text/269/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Finanzen",
+      "object": "Anteil Team und Betrieb",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "20 %"
+      ],
+      "translation": [
+        "20%"
+      ]
+    },
+    {
+      "key": "text/279/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 13 pt fett #ffffff"
+      ],
+      "source": [
+        "monivo"
+      ],
+      "translation": [
+        "monivo"
+      ]
+    },
+    {
+      "key": "text/281/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Titel",
+      "info": "Mengentext 170×44 mm",
+      "runs": [
+        "Unbounded 30 pt fett #ffffff"
+      ],
+      "source": [
+        "Bauen wir das gemeinsam."
+      ],
+      "translation": [
+        "Costruiamolo insieme."
+      ]
+    },
+    {
+      "key": "text/282/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Untertitel",
+      "info": "Mengentext 150×16 mm",
+      "runs": [
+        "Inter 13 pt #a9b3d6"
+      ],
+      "source": [
+        "Wir freuen uns auf Ihre Fragen und ein zweites Gespräch."
+      ],
+      "translation": [
+        "Attendiamo con piacere le vostre domande e un secondo incontro."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/283/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 7.5 pt fett Sperrung 150 #3cf0c5"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTATTO"
+      ]
+    },
+    {
+      "key": "text/284/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Angabe Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "Selina Graf, CEO"
+      ],
+      "translation": [
+        "Serena Gallo, CEO"
+      ]
+    },
+    {
+      "key": "text/285/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 7.5 pt fett Sperrung 150 #3cf0c5"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ]
+    },
+    {
+      "key": "text/286/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Angabe E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "selina.graf@monivo.ch"
+      ],
+      "translation": [
+        "serena.gallo@monivo.ch"
+      ]
+    },
+    {
+      "key": "text/287/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 7.5 pt fett Sperrung 150 #3cf0c5"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TELEFONO"
+      ]
+    },
+    {
+      "key": "text/288/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Angabe Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "044 512 37 80"
+      ],
+      "translation": [
+        "091 922 37 80"
+      ]
+    },
+    {
+      "key": "text/289/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 7.5 pt fett Sperrung 150 #3cf0c5"
+      ],
+      "source": [
+        "WEB"
+      ],
+      "translation": [
+        "WEB"
+      ]
+    },
+    {
+      "key": "text/290/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "Angabe Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "www.monivo.ch"
+      ],
+      "translation": [
+        "www.monivo.ch"
+      ]
+    },
+    {
+      "key": "qr/292/url",
+      "kind": "code",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "QR-Code Unterlagen",
+      "info": "QR-Code (url): url",
+      "source": "https://www.monivo.ch/pitch",
+      "translation": "https://www.monivo.ch/it/pitch"
+    },
+    {
+      "key": "text/293/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Kontakt",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8 pt #a9b3d6"
+      ],
+      "source": [
+        "Datenraum"
+      ],
+      "translation": [
+        "Data room"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (3×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (8×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (8×)"
+    },
+    {
+      "key": "name/Titelbild Glasformen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Glasformen",
+      "translation": "Immagine del titolo forme di vetro",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Dissolvenza",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Logo monivo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo monivo",
+      "translation": "Logo monivo",
+      "info": "Gruppe (8×)"
+    },
+    {
+      "key": "name/Kreis Mint",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Mint",
+      "translation": "Cerchio menta",
+      "info": "Ellipse (8×)"
+    },
+    {
+      "key": "name/Kreis Violett",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Violett",
+      "translation": "Cerchio viola",
+      "info": "Ellipse (8×)"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotipo",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text (7×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Referentin",
+      "kind": "name",
+      "page": 1,
+      "source": "Referentin",
+      "translation": "Relatrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort und Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort und Datum",
+      "translation": "Luogo e data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Problem",
+      "kind": "name",
+      "page": 2,
+      "source": "Problem",
+      "translation": "Problema",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Lichtschein",
+      "kind": "name",
+      "page": 2,
+      "source": "Lichtschein",
+      "translation": "Alone",
+      "info": "SuperClip, Ellipse (12×)"
+    },
+    {
+      "key": "name/Rahmen Lichtschein",
+      "kind": "name",
+      "page": 2,
+      "source": "Rahmen Lichtschein",
+      "translation": "Cornice Alone",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titolo della slide",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numero della slide",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Grosse Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Grosse Zahl",
+      "translation": "Numero grande",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Text Zahl",
+      "translation": "Testo del numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Quelle",
+      "kind": "name",
+      "page": 2,
+      "source": "Quelle",
+      "translation": "Fonte",
+      "info": "Text"
+    },
+    {
+      "key": "names/Karte {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Karte {}",
+      "translation": "Scheda {}",
+      "info": "Namensmuster für 3 Objekte (Karte 1 … Karte 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kreis {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kreis {}",
+      "translation": "Cerchio {}",
+      "info": "Namensmuster für 3 Objekte (Kreis 1 … Kreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Numero {}",
+      "info": "Namensmuster für 3 Objekte (Nummer 1 … Nummer 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Problem {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Problem {}",
+      "translation": "Problema {}",
+      "info": "Namensmuster für 3 Objekte (Problem 1 … Problem 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Problem Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Problem Text {}",
+      "translation": "Problema testo {}",
+      "info": "Namensmuster für 3 Objekte (Problem Text 1 … Problem Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lösung",
+      "kind": "name",
+      "page": 3,
+      "source": "Lösung",
+      "translation": "Soluzione",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Schein Handy",
+      "kind": "name",
+      "page": 3,
+      "source": "Schein Handy",
+      "translation": "Alone del telefono",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Handy-Skizze",
+      "kind": "name",
+      "page": 3,
+      "source": "Handy-Skizze",
+      "translation": "Schizzo del telefono",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Gehäuse",
+      "kind": "name",
+      "page": 3,
+      "source": "Gehäuse",
+      "translation": "Scocca",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lautsprecher",
+      "kind": "name",
+      "page": 3,
+      "source": "Lautsprecher",
+      "translation": "Altoparlante",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Handy Bezeichnung",
+      "kind": "name",
+      "page": 3,
+      "source": "Handy Bezeichnung",
+      "translation": "Etichetta del telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Handy Betrag",
+      "kind": "name",
+      "page": 3,
+      "source": "Handy Betrag",
+      "translation": "Importo del telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Segment",
+      "kind": "name",
+      "page": 3,
+      "source": "Ring Segment",
+      "translation": "Segmento dell’anello",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Handy Prozent",
+      "kind": "name",
+      "page": 3,
+      "source": "Handy Prozent",
+      "translation": "Percentuale del telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 3,
+      "source": "Punkt",
+      "translation": "Punto",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Zeile",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeile",
+      "translation": "Riga",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Zeile klein",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeile klein",
+      "translation": "Riga piccola",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Betrag",
+      "kind": "name",
+      "page": 3,
+      "source": "Betrag",
+      "translation": "Importo",
+      "info": "Rechteck, Text (4×)"
+    },
+    {
+      "key": "name/Trenner",
+      "kind": "name",
+      "page": 3,
+      "source": "Trenner",
+      "translation": "Separatore",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 3,
+      "source": "Knopf",
+      "translation": "Pulsante",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Steg",
+      "kind": "name",
+      "page": 3,
+      "source": "Steg",
+      "translation": "Barra",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol",
+      "translation": "Icona",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Symbol Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Grund",
+      "translation": "Sfondo dell’icona",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Ring",
+      "kind": "name",
+      "page": 3,
+      "source": "Ring",
+      "translation": "Anello",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "names/Funktion {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Funktion {}",
+      "translation": "Funzione {}",
+      "info": "Namensmuster für 3 Objekte (Funktion 1 … Funktion 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Funktion Text {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Funktion Text {}",
+      "translation": "Funzione testo {}",
+      "info": "Namensmuster für 3 Objekte (Funktion Text 1 … Funktion Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Trenner 1",
+      "kind": "name",
+      "page": 3,
+      "source": "Trenner 1",
+      "translation": "Separatore 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 3,
+      "source": "Blatt",
+      "translation": "Foglio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 3,
+      "source": "Tag",
+      "translation": "Giorno",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Trenner 2",
+      "kind": "name",
+      "page": 3,
+      "source": "Trenner 2",
+      "translation": "Separatore 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Mitte",
+      "kind": "name",
+      "page": 3,
+      "source": "Mitte",
+      "translation": "Centro",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Markt",
+      "translation": "Mercato",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kreis Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis Gesamtmarkt",
+      "translation": "Cerchio mercato totale",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kontur Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontur Gesamtmarkt",
+      "translation": "Contorno mercato totale",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis Erreichbarer Markt",
+      "translation": "Cerchio mercato raggiungibile",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kontur Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontur Erreichbarer Markt",
+      "translation": "Contorno mercato raggiungibile",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis Zielmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis Zielmarkt",
+      "translation": "Cerchio mercato obiettivo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Punkt Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Punkt Gesamtmarkt",
+      "translation": "Punto mercato totale",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Linie Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Linie Gesamtmarkt",
+      "translation": "Linea mercato totale",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bezeichnung Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Bezeichnung Gesamtmarkt",
+      "translation": "Etichetta mercato totale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Gesamtmarkt",
+      "translation": "Valore mercato totale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Gesamtmarkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Text Gesamtmarkt",
+      "translation": "testo mercato totale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Punkt Erreichbarer Markt",
+      "translation": "Punto mercato raggiungibile",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Linie Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Linie Erreichbarer Markt",
+      "translation": "Linea mercato raggiungibile",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bezeichnung Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Bezeichnung Erreichbarer Markt",
+      "translation": "Etichetta mercato raggiungibile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Erreichbarer Markt",
+      "translation": "Valore mercato raggiungibile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Erreichbarer Markt",
+      "kind": "name",
+      "page": 4,
+      "source": "Text Erreichbarer Markt",
+      "translation": "testo mercato raggiungibile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Unser Ziel",
+      "kind": "name",
+      "page": 4,
+      "source": "Punkt Unser Ziel",
+      "translation": "Punto il nostro obiettivo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Linie Unser Ziel",
+      "kind": "name",
+      "page": 4,
+      "source": "Linie Unser Ziel",
+      "translation": "Linea il nostro obiettivo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bezeichnung Unser Ziel",
+      "kind": "name",
+      "page": 4,
+      "source": "Bezeichnung Unser Ziel",
+      "translation": "Etichetta il nostro obiettivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Unser Ziel",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Unser Ziel",
+      "translation": "Valore il nostro obiettivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Unser Ziel",
+      "kind": "name",
+      "page": 4,
+      "source": "Text Unser Ziel",
+      "translation": "testo il nostro obiettivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Geschäftsmodell",
+      "kind": "name",
+      "page": 5,
+      "source": "Geschäftsmodell",
+      "translation": "Modello di business",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Karte Basis",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Basis",
+      "translation": "Scheda Base",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abo Basis",
+      "kind": "name",
+      "page": 5,
+      "source": "Abo Basis",
+      "translation": "Piano Base",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Basis",
+      "kind": "name",
+      "page": 5,
+      "source": "Preis Basis",
+      "translation": "Prezzo Base",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner Basis",
+      "kind": "name",
+      "page": 5,
+      "source": "Trenner Basis",
+      "translation": "Separatore Base",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Häkchen",
+      "kind": "name",
+      "page": 5,
+      "source": "Häkchen",
+      "translation": "Segno di spunta",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/Leistung Basis",
+      "kind": "name",
+      "page": 5,
+      "source": "Leistung Basis",
+      "translation": "Prestazione Base",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Karte Plus",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Plus",
+      "translation": "Scheda Plus",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Grund",
+      "kind": "name",
+      "page": 5,
+      "source": "Etikett Grund",
+      "translation": "Sfondo del badge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 5,
+      "source": "Etikett",
+      "translation": "Badge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abo Plus",
+      "kind": "name",
+      "page": 5,
+      "source": "Abo Plus",
+      "translation": "Piano Plus",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Plus",
+      "kind": "name",
+      "page": 5,
+      "source": "Preis Plus",
+      "translation": "Prezzo Plus",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitraum Plus",
+      "kind": "name",
+      "page": 5,
+      "source": "Zeitraum Plus",
+      "translation": "Periodo Plus",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner Plus",
+      "kind": "name",
+      "page": 5,
+      "source": "Trenner Plus",
+      "translation": "Separatore Plus",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung Plus",
+      "kind": "name",
+      "page": 5,
+      "source": "Leistung Plus",
+      "translation": "Prestazione Plus",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Karte Familie",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Familie",
+      "translation": "Scheda Famiglia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abo Familie",
+      "kind": "name",
+      "page": 5,
+      "source": "Abo Familie",
+      "translation": "Piano Famiglia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Familie",
+      "kind": "name",
+      "page": 5,
+      "source": "Preis Familie",
+      "translation": "Prezzo Famiglia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitraum Familie",
+      "kind": "name",
+      "page": 5,
+      "source": "Zeitraum Familie",
+      "translation": "Periodo Famiglia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner Familie",
+      "kind": "name",
+      "page": 5,
+      "source": "Trenner Familie",
+      "translation": "Separatore Famiglia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung Familie",
+      "kind": "name",
+      "page": 5,
+      "source": "Leistung Familie",
+      "translation": "Prestazione Famiglia",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Hinweis B2B",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis B2B",
+      "translation": "Nota B2B",
+      "info": "Text"
+    },
+    {
+      "key": "name/Team",
+      "kind": "name",
+      "page": 6,
+      "source": "Team",
+      "translation": "Team",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ring Selina Graf",
+      "kind": "name",
+      "page": 6,
+      "source": "Ring Selina Graf",
+      "translation": "Anello Serena Gallo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto Selina Graf",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Selina Graf",
+      "translation": "Foto Serena Gallo",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Selina Graf Rahmen",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Selina Graf Rahmen",
+      "translation": "Foto Serena Gallo Cornice",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Name Selina Graf",
+      "kind": "name",
+      "page": 6,
+      "source": "Name Selina Graf",
+      "translation": "Nome Serena Gallo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Selina Graf",
+      "kind": "name",
+      "page": 6,
+      "source": "Rolle Selina Graf",
+      "translation": "Ruolo Serena Gallo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Werdegang Selina Graf",
+      "kind": "name",
+      "page": 6,
+      "source": "Werdegang Selina Graf",
+      "translation": "Percorso Serena Gallo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Daniel Kälin",
+      "kind": "name",
+      "page": 6,
+      "source": "Ring Daniel Kälin",
+      "translation": "Anello Daniele Codoni",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto Daniel Kälin",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Daniel Kälin",
+      "translation": "Foto Daniele Codoni",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Daniel Kälin Rahmen",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Daniel Kälin Rahmen",
+      "translation": "Foto Daniele Codoni Cornice",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Name Daniel Kälin",
+      "kind": "name",
+      "page": 6,
+      "source": "Name Daniel Kälin",
+      "translation": "Nome Daniele Codoni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Daniel Kälin",
+      "kind": "name",
+      "page": 6,
+      "source": "Rolle Daniel Kälin",
+      "translation": "Ruolo Daniele Codoni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Werdegang Daniel Kälin",
+      "kind": "name",
+      "page": 6,
+      "source": "Werdegang Daniel Kälin",
+      "translation": "Percorso Daniele Codoni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Lea Fontana",
+      "kind": "name",
+      "page": 6,
+      "source": "Ring Lea Fontana",
+      "translation": "Anello Lea Fontana",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto Lea Fontana",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Lea Fontana",
+      "translation": "Foto Lea Fontana",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Lea Fontana Rahmen",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Lea Fontana Rahmen",
+      "translation": "Foto Lea Fontana Cornice",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Name Lea Fontana",
+      "kind": "name",
+      "page": 6,
+      "source": "Name Lea Fontana",
+      "translation": "Nome Lea Fontana",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Lea Fontana",
+      "kind": "name",
+      "page": 6,
+      "source": "Rolle Lea Fontana",
+      "translation": "Ruolo Lea Fontana",
+      "info": "Text"
+    },
+    {
+      "key": "name/Werdegang Lea Fontana",
+      "kind": "name",
+      "page": 6,
+      "source": "Werdegang Lea Fontana",
+      "translation": "Percorso Lea Fontana",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Peter Ammann",
+      "kind": "name",
+      "page": 6,
+      "source": "Ring Peter Ammann",
+      "translation": "Anello Pietro Ambrosetti",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto Peter Ammann",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Peter Ammann",
+      "translation": "Foto Pietro Ambrosetti",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Peter Ammann Rahmen",
+      "kind": "name",
+      "page": 6,
+      "source": "Foto Peter Ammann Rahmen",
+      "translation": "Foto Pietro Ambrosetti Cornice",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Name Peter Ammann",
+      "kind": "name",
+      "page": 6,
+      "source": "Name Peter Ammann",
+      "translation": "Nome Pietro Ambrosetti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Peter Ammann",
+      "kind": "name",
+      "page": 6,
+      "source": "Rolle Peter Ammann",
+      "translation": "Ruolo Pietro Ambrosetti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Werdegang Peter Ammann",
+      "kind": "name",
+      "page": 6,
+      "source": "Werdegang Peter Ammann",
+      "translation": "Percorso Pietro Ambrosetti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Finanzen",
+      "kind": "name",
+      "page": 7,
+      "source": "Finanzen",
+      "translation": "Finanze",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Tabelle Grund",
+      "kind": "name",
+      "page": 7,
+      "source": "Tabelle Grund",
+      "translation": "Sfondo della tabella",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tabellentitel",
+      "kind": "name",
+      "page": 7,
+      "source": "Tabellentitel",
+      "translation": "Titolo della tabella",
+      "info": "Text"
+    },
+    {
+      "key": "name/Planrechnung",
+      "kind": "name",
+      "page": 7,
+      "source": "Planrechnung",
+      "translation": "Piano finanziario",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Annahmen",
+      "kind": "name",
+      "page": 7,
+      "source": "Annahmen",
+      "translation": "Ipotesi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Finanzierung",
+      "kind": "name",
+      "page": 7,
+      "source": "Karte Finanzierung",
+      "translation": "Scheda finanziamento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bezeichnung",
+      "kind": "name",
+      "page": 7,
+      "source": "Bezeichnung",
+      "translation": "Etichetta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Text",
+      "kind": "name",
+      "page": 7,
+      "source": "Betrag Text",
+      "translation": "Testo importo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verwendung Produkt und Technik",
+      "kind": "name",
+      "page": 7,
+      "source": "Verwendung Produkt und Technik",
+      "translation": "Impiego Prodotto e tecnologia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anteil Produkt und Technik",
+      "kind": "name",
+      "page": 7,
+      "source": "Anteil Produkt und Technik",
+      "translation": "Quota Prodotto e tecnologia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Spur",
+      "kind": "name",
+      "page": 7,
+      "source": "Balken Spur",
+      "translation": "Traccia barra",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Balken Produkt und Technik",
+      "kind": "name",
+      "page": 7,
+      "source": "Balken Produkt und Technik",
+      "translation": "Barra Prodotto e tecnologia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verwendung Marketing und Vertrieb",
+      "kind": "name",
+      "page": 7,
+      "source": "Verwendung Marketing und Vertrieb",
+      "translation": "Impiego Marketing e vendite",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anteil Marketing und Vertrieb",
+      "kind": "name",
+      "page": 7,
+      "source": "Anteil Marketing und Vertrieb",
+      "translation": "Quota Marketing e vendite",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Marketing und Vertrieb",
+      "kind": "name",
+      "page": 7,
+      "source": "Balken Marketing und Vertrieb",
+      "translation": "Barra Marketing e vendite",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verwendung Team und Betrieb",
+      "kind": "name",
+      "page": 7,
+      "source": "Verwendung Team und Betrieb",
+      "translation": "Impiego Team e gestione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anteil Team und Betrieb",
+      "kind": "name",
+      "page": 7,
+      "source": "Anteil Team und Betrieb",
+      "translation": "Quota Team e gestione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Team und Betrieb",
+      "kind": "name",
+      "page": 7,
+      "source": "Balken Team und Betrieb",
+      "translation": "Barra Team e gestione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 8,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Glasformen",
+      "kind": "name",
+      "page": 8,
+      "source": "Bild Glasformen",
+      "translation": "Immagine forme di vetro",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bezeichnung Kontakt",
+      "kind": "name",
+      "page": 8,
+      "source": "Bezeichnung Kontakt",
+      "translation": "Etichetta Contatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Kontakt",
+      "kind": "name",
+      "page": 8,
+      "source": "Angabe Kontakt",
+      "translation": "Dato Contatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung E-Mail",
+      "kind": "name",
+      "page": 8,
+      "source": "Bezeichnung E-Mail",
+      "translation": "Etichetta E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe E-Mail",
+      "kind": "name",
+      "page": 8,
+      "source": "Angabe E-Mail",
+      "translation": "Dato E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Telefon",
+      "kind": "name",
+      "page": 8,
+      "source": "Bezeichnung Telefon",
+      "translation": "Etichetta Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Telefon",
+      "kind": "name",
+      "page": 8,
+      "source": "Angabe Telefon",
+      "translation": "Dato Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Web",
+      "kind": "name",
+      "page": 8,
+      "source": "Bezeichnung Web",
+      "translation": "Etichetta Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Web",
+      "kind": "name",
+      "page": 8,
+      "source": "Angabe Web",
+      "translation": "Dato Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 8,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Unterlagen",
+      "kind": "name",
+      "page": 8,
+      "source": "QR-Code Unterlagen",
+      "translation": "Codice QR documenti",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 8,
+      "source": "QR Text",
+      "translation": "Testo QR",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Titolo della slide"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Occhiello"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titolo scheda"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Testo scheda"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Piè di pagina"
+    }
+  ]
+}

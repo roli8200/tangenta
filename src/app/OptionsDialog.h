@@ -47,6 +47,8 @@ public:
     QString currentPagePath() const;
     // Wert vormerken wie bei einer Eingabe im Feld
     void setPending(const QString& key, const QVariant& value);
+    // Pfad der Seite Global > QR-Rechnung (übersetzt), für selectPage
+    static QString qrBillPagePath();
 
     void accept() override;
     // Mit Hauptfenster: nicht modal, damit Befehle auf eigene Symbolleisten gezogen werden können
@@ -85,6 +87,7 @@ private:
     void buildDocument();
     void buildGuidePages();
     void buildGlobal();
+    void buildQrBill();
     QWidget* buildCommandsPage();
     void buildCustomBars(CustomToolbars* bars);
 

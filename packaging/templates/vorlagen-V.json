@@ -1,0 +1,413 @@
+[
+ {
+  "datei": "de/Einladungen/Einladung-Taufe.vte",
+  "titel_de": "Einladung zur Taufe",
+  "titel_en": "Christening invitation",
+  "titel_fr": "Invitation – Baptême",
+  "titel_it": "Invito – Battesimo",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Christening.vte",
+   "fr": "fr/Invitations/Invitation-Bapteme.vte",
+   "it": "it/Inviti/Invito-Battesimo.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A6 hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Alex Brush",
+   "Montserrat"
+  ],
+  "bilder": [
+   {
+    "datei": "v01-teil-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background, well separated from each other with generous white space: in the upper two thirds an open crescent-shaped half wreath made of two gracefully curved olive branches that meet at the bottom centre and open upwards like a U, with slender silvery sage-green leaves and a few small dark green olives; in the lower third, well separated, two small single olive sprigs lying horizontally, one on the left and one on the right. Soft muted sage green, olive green and silvery grey with tiny touches of warm gold ochre, transparent washes, delicate fine brushwork, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v01-teil-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background, well separated from each other with generous white space: in the upper two thirds an open crescent-shaped half wreath made of two gracefully curved olive branches that meet at the bottom centre and open upwards like a U, with slender silvery sage-green leaves and a few small dark green olives; in the lower third, well separated, two small single olive sprigs lying horizontally, one on the left and one on the right. Soft muted sage green, olive green and silvery grey with tiny touches of warm gold ochre, transparent washes, delicate fine brushwork, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v01-teil-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background, well separated from each other with generous white space: in the upper two thirds an open crescent-shaped half wreath made of two gracefully curved olive branches that meet at the bottom centre and open upwards like a U, with slender silvery sage-green leaves and a few small dark green olives; in the lower third, well separated, two small single olive sprigs lying horizontally, one on the left and one on the right. Soft muted sage green, olive green and silvery grey with tiny touches of warm gold ochre, transparent washes, delicate fine brushwork, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v01-teil-2-gespiegelt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background, well separated from each other with generous white space: in the upper two thirds an open crescent-shaped half wreath made of two gracefully curved olive branches that meet at the bottom centre and open upwards like a U, with slender silvery sage-green leaves and a few small dark green olives; in the lower third, well separated, two small single olive sprigs lying horizontally, one on the left and one on the right. Soft muted sage green, olive green and silvery grey with tiny touches of warm gold ochre, transparent washes, delicate fine brushwork, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva/Vista Einladungen; eigene Gestaltung",
+  "plan_id": "V01"
+ },
+ {
+  "datei": "de/Einladungen/Einladung-Konfirmation.vte",
+  "titel_de": "Einladung zur Konfirmation",
+  "titel_en": "Confirmation invitation",
+  "titel_fr": "Invitation – Confirmation",
+  "titel_it": "Invito – Confermazione",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Confirmation.vte",
+   "fr": "fr/Invitations/Invitation-Confirmation.vte",
+   "it": "it/Inviti/Invito-Confermazione.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A5 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Lora",
+   "Outfit"
+  ],
+  "bilder": [
+   {
+    "datei": "v02-bergweg.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Atmospheric fine-art landscape photograph in portrait format: a narrow gravel hiking path winding up through a green alpine meadow with small wildflowers towards a gentle mountain ridge, warm morning sun rays streaming through light mist from behind the ridge, soft golden backlight, a few larch trees on the side, a wide calm sky with soft light in the upper third of the image with plenty of empty space, no people, no buildings, no animals. Modern muted colour grading with deep teal shadows and warm copper highlights. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Einladungen; eigene Gestaltung",
+  "plan_id": "V02"
+ },
+ {
+  "datei": "de/Einladungen/Einladung-Junggesellenabschied.vte",
+  "titel_de": "Einladung Junggesellenabschied",
+  "titel_en": "Stag or hen party invitation",
+  "titel_fr": "Invitation – Enterrement de vie de célibataire",
+  "titel_it": "Invito – Addio al celibato o nubilato",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Stag-or-Hen-Party.vte",
+   "fr": "fr/Invitations/Invitation-Enterrement-de-vie-de-celibataire.vte",
+   "it": "it/Inviti/Invito-Addio-al-celibato-nubilato.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A6 hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Monoton",
+   "Outfit"
+  ],
+  "bilder": [
+   {
+    "datei": "v03-discokugel.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A mirrored disco ball hanging in the upper centre, glowing in neon pink and turquoise light against a deep midnight blue background, sparkling light reflections, small light spots scattered around and soft bokeh, 1980s retro neon party mood, the lower half of the image is calm dark midnight blue with only a few faint sparkles. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Einladungen; eigene Gestaltung",
+  "plan_id": "V03"
+ },
+ {
+  "datei": "de/Plakate/Hochzeit-Willkommen-Sitzplan.vte",
+  "titel_de": "Hochzeit: Willkommensschild und Sitzplan",
+  "titel_en": "Wedding welcome sign and seating chart",
+  "titel_fr": "Mariage : panneau de bienvenue et plan de table",
+  "titel_it": "Matrimonio: cartello di benvenuto e piano dei tavoli",
+  "dateien": {
+   "en": "en/Posters/Wedding-Welcome-Sign-Seating-Chart.vte",
+   "fr": "fr/Affiches/Mariage-Panneau-bienvenue-Plan-de-table.vte",
+   "it": "it/Manifesti/Matrimonio-Benvenuto-Piano-dei-tavoli.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A2 hoch (420 × 594 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Great Vibes",
+   "Libre Baskerville"
+  ],
+  "bilder": [
+   {
+    "datei": "v04-spray.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor floral corner arrangement isolated on a pure white background: a lush diagonal spray of silver dollar eucalyptus, seeded eucalyptus and soft grey-green leaves with two white garden roses and a few small cream blossoms, the spray starts in the top left corner and sweeps diagonally towards the centre of the image, its far end tapering into single delicate leaves; the bottom right half of the image is pure empty white paper. Soft muted eucalyptus green, sage and cream with tiny touches of gold ochre, transparent washes, fine botanical brushwork. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista Hochzeitseinladungen/Poster; eigene Gestaltung",
+  "plan_id": "V04"
+ },
+ {
+  "datei": "de/Einladungen/Einladung-Babyparty.vte",
+  "titel_de": "Einladung Babyparty",
+  "titel_en": "Baby shower invitation",
+  "titel_fr": "Invitation – Baby shower",
+  "titel_it": "Invito – Baby shower",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Baby-Shower.vte",
+   "fr": "fr/Invitations/Invitation-Baby-shower.vte",
+   "it": "it/Inviti/Invito-Baby-shower.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A6 hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Henny Penny",
+   "Nunito"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Einladungen; eigene Gestaltung",
+  "plan_id": "V05"
+ },
+ {
+  "datei": "de/Gutscheine-und-Urkunden/Festbons-Getraenkebons.vte",
+  "titel_de": "Festbons und Getränkebons",
+  "titel_en": "Festival food and drink tokens",
+  "titel_fr": "Bons de fête – boissons et repas",
+  "titel_it": "Buoni per feste – bevande e pasti",
+  "dateien": {
+   "en": "en/Vouchers-and-Certificates/Festival-Food-and-Drink-Tokens.vte",
+   "fr": "fr/Bons-et-diplômes/Bons-de-fete-boissons-repas.vte",
+   "it": "it/Buoni-e-attestati/Buoni-festa-bevande-pasti.vte"
+  },
+  "kategorie": "Gutscheine-und-Urkunden",
+  "format": "A4 hoch (Bogen: 40 Bons 52,5 × 29,7 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Barlow",
+   "League Gothic"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Coupons/Tickets; eigene Gestaltung",
+  "plan_id": "V06"
+ },
+ {
+  "datei": "de/Gutscheine-und-Urkunden/Gutscheinheft-Geschenk.vte",
+  "titel_de": "Gutscheinheft zum Verschenken",
+  "titel_en": "Gift coupon booklet",
+  "titel_fr": "Carnet de bons cadeaux",
+  "titel_it": "Libretto di buoni regalo",
+  "dateien": {
+   "en": "en/Vouchers-and-Certificates/Gift-Coupon-Booklet.vte",
+   "fr": "fr/Bons-et-diplômes/Carnet-de-bons-cadeaux.vte",
+   "it": "it/Buoni-e-attestati/Libretto-di-buoni-regalo.vte"
+  },
+  "kategorie": "Gutscheine-und-Urkunden",
+  "format": "A4 hoch (Bogen: 8 Felder 99 × 70 mm zum Ausschneiden und Heften)",
+  "seiten": 2,
+  "schriften": [
+   "Courgette",
+   "Ubuntu"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Coupons, Canva Gutscheine; eigene Gestaltung",
+  "plan_id": "V07"
+ },
+ {
+  "datei": "de/Einladungen/Einladung-Klassentreffen.vte",
+  "titel_de": "Einladung Klassentreffen",
+  "titel_en": "Class reunion invitation",
+  "titel_fr": "Invitation – Réunion de classe",
+  "titel_it": "Invito – Ritrovo di classe",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Class-Reunion.vte",
+   "fr": "fr/Invitations/Invitation-Reunion-de-classe.vte",
+   "it": "it/Inviti/Invito-Ritrovo-di-classe.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A5 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Courier Prime",
+   "Playwrite DE LA"
+  ],
+  "bilder": [
+   {
+    "datei": "v08-schulzimmer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Nostalgic analog photograph of an empty old village school classroom: rows of wooden school desks with attached wooden benches, a large dark green chalkboard that is completely blank and clean, tall windows with soft warm afternoon light, a globe on a wooden shelf, potted plants on the window sill, worn wooden floor, slightly faded film colours with warm tones and light grain, no people, no writing anywhere, no posters. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Einladungen; eigene Gestaltung",
+  "plan_id": "V08"
+ },
+ {
+  "datei": "de/Einladungen/Einladung-Goldene-Hochzeit.vte",
+  "titel_de": "Einladung Goldene Hochzeit",
+  "titel_en": "Golden wedding anniversary invitation",
+  "titel_fr": "Invitation – Noces d’or",
+  "titel_it": "Invito – Nozze d’oro",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Golden-Wedding.vte",
+   "fr": "fr/Invitations/Invitation-Noces-d-or.vte",
+   "it": "it/Inviti/Invito-Nozze-d-oro.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A6 hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Cinzel",
+   "Crimson Pro"
+  ],
+  "bilder": [
+   {
+    "datei": "v09-damals.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Faded 1970s analog wedding photograph with a warm orange-sepia colour cast, soft film grain and slightly soft focus: a young bride in a long white dress with a long veil and a groom in a brown 1970s suit walking away from the camera hand in hand along a tree-lined country lane in summer, both seen from behind, no faces visible, vintage print look with soft faded edges. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v09-heute.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm close-up photograph of two elderly hands gently holding each other on a cream linen tablecloth, both wearing plain simple gold wedding rings, soft natural window light, shallow depth of field, warm golden and ivory tones, tender and dignified mood, no faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista Einladungen; eigene Gestaltung",
+  "plan_id": "V09"
+ },
+ {
+  "datei": "de/Einladungen/Einladung-Diplomfeier.vte",
+  "titel_de": "Einladung Diplomfeier",
+  "titel_en": "Graduation party invitation",
+  "titel_fr": "Invitation – Fête de diplôme",
+  "titel_it": "Invito – Festa di laurea",
+  "dateien": {
+   "en": "en/Invitations/Invitation-Graduation-Party.vte",
+   "fr": "fr/Invitations/Invitation-Fete-de-diplome.vte",
+   "it": "it/Inviti/Invito-Festa-di-laurea.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A6 quer, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Bodoni Moda",
+   "Public Sans"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Einladungen; eigene Gestaltung",
+  "plan_id": "V10"
+ },
+ {
+  "datei": "de/Karten/Meilensteinkarten-Baby.vte",
+  "titel_de": "Meilensteinkarten Baby (12 Karten)",
+  "titel_en": "Baby milestone cards (12 cards)",
+  "titel_fr": "Cartes étapes de bébé (12 cartes)",
+  "titel_it": "Biglietti traguardi del bebè (12 biglietti)",
+  "dateien": {
+   "en": "en/Cards/Baby-Milestone-Cards.vte",
+   "fr": "fr/Cartes/Cartes-etapes-bebe.vte",
+   "it": "it/Biglietti/Biglietti-traguardi-bebe.vte"
+  },
+  "kategorie": "Karten",
+  "format": "A4 hoch, 2 Seiten (12 Karten 100 × 95 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Nunito",
+   "Sacramento"
+  ],
+  "bilder": [
+   {
+    "datei": "v11-tier-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-5.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-6.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-7.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-8.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-9.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-10.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-11.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v11-tier-12.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat sheet of twelve separate cute baby animal watercolor illustrations on a pure white background, arranged in an exact grid of four columns and three rows, each animal centred in its own cell with plenty of white space around it, none touching each other: a sleeping fox cub curled up, a little bear cub sitting, a bunny, a baby deer fawn lying down, a hedgehog, a small owl, a lamb, a squirrel holding a nut, a fluffy duckling, a baby marmot sitting upright, a little mouse, a young badger. Soft pastel nursery watercolor in mint, peach, light blue, sand and soft brown, delicate transparent washes, full body, sweet and simple. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Karten; eigene Gestaltung",
+  "plan_id": "V11"
+ },
+ {
+  "datei": "de/Plakate/Familienstammbaum.vte",
+  "titel_de": "Familienstammbaum",
+  "titel_en": "Family tree poster",
+  "titel_fr": "Arbre généalogique familial",
+  "titel_it": "Albero genealogico di famiglia",
+  "dateien": {
+   "en": "en/Posters/Family-Tree-Poster.vte",
+   "fr": "fr/Affiches/Arbre-genealogique-familial.vte",
+   "it": "it/Manifesti/Albero-genealogico-di-famiglia.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Herr Von Muellerhoff",
+   "Spectral"
+  ],
+  "bilder": [
+   {
+    "datei": "v12-baum-frei.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A large elegant watercolor tree isolated on a pure white background, painted in a classic botanical illustration style: a sturdy brown trunk with a few visible roots at the bottom, branching symmetrically into many slender spreading branches that form a wide rounded crown, the branches carry only small scattered clusters of soft green leaves mostly at their tips, leaving generous open white spaces between the branches, muted sage and olive greens, warm browns and beige, transparent washes, fine brushwork, centred, the whole tree visible with a white margin around it. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Poster; eigene Gestaltung",
+  "plan_id": "V12"
+ },
+ {
+  "datei": "de/Karten/Fotostreifen-Fotobox.vte",
+  "titel_de": "Fotostreifen für die Fotobox (2 Varianten)",
+  "titel_en": "Photo booth strips (2 variants)",
+  "titel_fr": "Bandes photo pour photobooth (2 variantes)",
+  "titel_it": "Strisce fotografiche per photo booth (2 varianti)",
+  "dateien": {
+   "en": "en/Cards/Photo-Booth-Strips.vte",
+   "fr": "fr/Cartes/Bandes-photo-photobooth.vte",
+   "it": "it/Biglietti/Strisce-foto-photo-booth.vte"
+  },
+  "kategorie": "Karten",
+  "format": "4 × 6 Zoll (101,6 × 152,4 mm), 2 Streifen je Seite",
+  "seiten": 2,
+  "schriften": [
+   "Outfit",
+   "Yellowtail"
+  ],
+  "bilder": [
+   {
+    "datei": "v13-foto-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Six separate bright party photographs arranged in an exact grid of three columns and two rows, each photo a complete scene filling its cell edge to edge, separated by thin straight pure white gaps. Top row, elegant wedding photos in white, cream and gold: two champagne glasses clinking in front of warm fairy lights; a bridal bouquet of white roses and eucalyptus held by hands, no face; a gold paper bow tie, a pair of golden paper lips and a small heart, all on sticks, lying on white linen. Bottom row, colourful birthday photos: a bunch of colourful balloons against a pastel wall; a birthday cake with lit candles and colourful sprinkles; colourful paper party hats, confetti and party horns on a table. Cheerful, high key, no people's faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v13-foto-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Six separate bright party photographs arranged in an exact grid of three columns and two rows, each photo a complete scene filling its cell edge to edge, separated by thin straight pure white gaps. Top row, elegant wedding photos in white, cream and gold: two champagne glasses clinking in front of warm fairy lights; a bridal bouquet of white roses and eucalyptus held by hands, no face; a gold paper bow tie, a pair of golden paper lips and a small heart, all on sticks, lying on white linen. Bottom row, colourful birthday photos: a bunch of colourful balloons against a pastel wall; a birthday cake with lit candles and colourful sprinkles; colourful paper party hats, confetti and party horns on a table. Cheerful, high key, no people's faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v13-foto-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Six separate bright party photographs arranged in an exact grid of three columns and two rows, each photo a complete scene filling its cell edge to edge, separated by thin straight pure white gaps. Top row, elegant wedding photos in white, cream and gold: two champagne glasses clinking in front of warm fairy lights; a bridal bouquet of white roses and eucalyptus held by hands, no face; a gold paper bow tie, a pair of golden paper lips and a small heart, all on sticks, lying on white linen. Bottom row, colourful birthday photos: a bunch of colourful balloons against a pastel wall; a birthday cake with lit candles and colourful sprinkles; colourful paper party hats, confetti and party horns on a table. Cheerful, high key, no people's faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v13-foto-4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Six separate bright party photographs arranged in an exact grid of three columns and two rows, each photo a complete scene filling its cell edge to edge, separated by thin straight pure white gaps. Top row, elegant wedding photos in white, cream and gold: two champagne glasses clinking in front of warm fairy lights; a bridal bouquet of white roses and eucalyptus held by hands, no face; a gold paper bow tie, a pair of golden paper lips and a small heart, all on sticks, lying on white linen. Bottom row, colourful birthday photos: a bunch of colourful balloons against a pastel wall; a birthday cake with lit candles and colourful sprinkles; colourful paper party hats, confetti and party horns on a table. Cheerful, high key, no people's faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v13-foto-5.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Six separate bright party photographs arranged in an exact grid of three columns and two rows, each photo a complete scene filling its cell edge to edge, separated by thin straight pure white gaps. Top row, elegant wedding photos in white, cream and gold: two champagne glasses clinking in front of warm fairy lights; a bridal bouquet of white roses and eucalyptus held by hands, no face; a gold paper bow tie, a pair of golden paper lips and a small heart, all on sticks, lying on white linen. Bottom row, colourful birthday photos: a bunch of colourful balloons against a pastel wall; a birthday cake with lit candles and colourful sprinkles; colourful paper party hats, confetti and party horns on a table. Cheerful, high key, no people's faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "v13-foto-6.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Six separate bright party photographs arranged in an exact grid of three columns and two rows, each photo a complete scene filling its cell edge to edge, separated by thin straight pure white gaps. Top row, elegant wedding photos in white, cream and gold: two champagne glasses clinking in front of warm fairy lights; a bridal bouquet of white roses and eucalyptus held by hands, no face; a gold paper bow tie, a pair of golden paper lips and a small heart, all on sticks, lying on white linen. Bottom row, colourful birthday photos: a bunch of colourful balloons against a pastel wall; a birthday cake with lit candles and colourful sprinkles; colourful paper party hats, confetti and party horns on a table. Cheerful, high key, no people's faces. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Fotostreifen; eigene Gestaltung",
+  "plan_id": "V13"
+ }
+]

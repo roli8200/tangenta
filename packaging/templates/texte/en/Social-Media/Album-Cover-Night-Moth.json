@@ -1,0 +1,186 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Album-Cover-Nachtfalter.vte",
+  "sourceHash": "d09c6f13e0396735",
+  "language": "en",
+  "title": {
+    "source": "Album-Cover Elektronik",
+    "translation": "Album cover for electronic music"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Künstlerin",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 72 pt fett #F4F1EE"
+      ],
+      "source": [
+        "ELA MOREAU"
+      ],
+      "translation": [
+        "ELA MOREAU"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 72 pt #8E8A96"
+      ],
+      "source": [
+        "LP 03"
+      ],
+      "translation": [
+        "LP 03"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Light 187.5 pt Sperrung 420 #F4F1EE"
+      ],
+      "source": [
+        "NACHTFALTER"
+      ],
+      "translation": [
+        "NIGHT MOTH"
+      ],
+      "tracking": 510
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 48 pt #F06BC0"
+      ],
+      "source": [
+        "Zehn Lieder für die blaue Stunde"
+      ],
+      "translation": [
+        "Ten songs for the blue hour"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Cover",
+      "kind": "name",
+      "page": 1,
+      "source": "Cover",
+      "translation": "Cover",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Nachtfalter",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Nachtfalter",
+      "translation": "Moth image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Künstlerin",
+      "kind": "name",
+      "page": 1,
+      "source": "Künstlerin",
+      "translation": "Artist",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie oben",
+      "translation": "Top rule",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie unten",
+      "translation": "Bottom rule",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Year",
+      "info": "Text"
+    }
+  ]
+}

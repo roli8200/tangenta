@@ -1,0 +1,893 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Weinetikett-Weingut.vte",
+ "sourceHash": "363d71e48de8ceea",
+ "language": "fr",
+ "title": {
+  "source": "Weinetiketten Weingut",
+  "translation": "Étiquettes de vin – Domaine viticole"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt Sperrung 420 #6d1a36"
+   ],
+   "source": [
+    "WEINGUT"
+   ],
+   "translation": [
+    "DOMAINE"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Weingut",
+   "info": "Grafiktext",
+   "runs": [
+    "Italianno 38 pt #6d1a36"
+   ],
+   "source": [
+    "Seeweid"
+   ],
+   "translation": [
+    "Seeweid"
+   ],
+   "style": "Weingut"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 15 pt fett Sperrung 160 #6d1a36"
+   ],
+   "source": [
+    "CHASSELAS"
+   ],
+   "translation": [
+    "CHASSELAS"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Herkunft",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 8.6 pt kursiv #6d1a36"
+   ],
+   "source": [
+    "Bielersee AOC"
+   ],
+   "translation": [
+    "Lac de Bienne AOC"
+   ],
+   "style": "Herkunft"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alkohol",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 7.4 pt #6d1a36"
+   ],
+   "source": [
+    "12,0 % vol"
+   ],
+   "translation": [
+    "12,0 % vol"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 7.4 pt #6d1a36"
+   ],
+   "source": [
+    "75 cl"
+   ],
+   "translation": [
+    "75 cl"
+   ],
+   "style": "Angabe rechts"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Weingut klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Italianno 24 pt #6d1a36"
+   ],
+   "source": [
+    "Seeweid"
+   ],
+   "translation": [
+    "Seeweid"
+   ],
+   "style": "Weingut klein"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte Jahrgang",
+   "info": "Mengentext 74×5 mm",
+   "runs": [
+    "TeX Gyre Pagella 8.4 pt fett Sperrung 140 #6d1a36"
+   ],
+   "source": [
+    "CHASSELAS · [YYYY-1]"
+   ],
+   "translation": [
+    "CHASSELAS · [YYYY-1]"
+   ],
+   "style": "Sorte klein",
+   "placeholders": [
+    "[YYYY-1]"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 70×33 mm",
+   "runs": [
+    "TeX Gyre Pagella 7.8 pt #3a2a2e"
+   ],
+   "source": [
+    "Frisch und mineralisch, mit Noten von Lindenblüten und reifer Birne. Gewachsen auf den Kalksteinterrassen über dem See, von Hand gelesen."
+   ],
+   "translation": [
+    "Frais et minéral, avec des notes de fleur de tilleul et de poire mûre. Issu des terrasses calcaires au-dessus du lac, vendangé à la main."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/23/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 70×33 mm",
+   "runs": [
+    "TeX Gyre Pagella 7.8 pt fett #6d1a36",
+    "TeX Gyre Pagella 7.8 pt #3a2a2e"
+   ],
+   "source": [
+    "Passt zu: ",
+    "Fondue, Felchen aus dem See, Ziegenkäse"
+   ],
+   "translation": [
+    "Accords : ",
+    "fondue, féra du lac, fromage de chèvre"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/23/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 70×33 mm",
+   "runs": [
+    "TeX Gyre Pagella 7.8 pt fett #6d1a36",
+    "TeX Gyre Pagella 7.8 pt #3a2a2e"
+   ],
+   "source": [
+    "Trinktemperatur: ",
+    "8–10 °C"
+   ],
+   "translation": [
+    "Température de service : ",
+    "8–10 °C"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 70×16 mm",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #3a2a2e"
+   ],
+   "source": [
+    "Weingut Seeweid · Ligerz am Bielersee"
+   ],
+   "translation": [
+    "Domaine Seeweid · Gléresse, lac de Bienne"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/39/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 70×16 mm",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #3a2a2e"
+   ],
+   "source": [
+    "seeweid-wein.ch · Enthält Sulfite"
+   ],
+   "translation": [
+    "seeweid-vin.ch · Contient des sulfites"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/39/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 70×16 mm",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #3a2a2e"
+   ],
+   "source": [
+    "12,0 % vol · 75 cl · Schweizer Wein"
+   ],
+   "translation": [
+    "12,0 % vol · 75 cl · Vin suisse"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt Sperrung 420 #f7f1e3"
+   ],
+   "source": [
+    "WEINGUT"
+   ],
+   "translation": [
+    "DOMAINE"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Weingut",
+   "info": "Grafiktext",
+   "runs": [
+    "Italianno 38 pt #f7f1e3"
+   ],
+   "source": [
+    "Seeweid"
+   ],
+   "translation": [
+    "Seeweid"
+   ],
+   "style": "Weingut"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 15 pt fett Sperrung 160 #f7f1e3"
+   ],
+   "source": [
+    "PINOT NOIR"
+   ],
+   "translation": [
+    "PINOT NOIR"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Herkunft",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 8.6 pt kursiv #f7f1e3"
+   ],
+   "source": [
+    "Bielersee AOC"
+   ],
+   "translation": [
+    "Lac de Bienne AOC"
+   ],
+   "style": "Herkunft"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Alkohol",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 7.4 pt #f7f1e3"
+   ],
+   "source": [
+    "13,0 % vol"
+   ],
+   "translation": [
+    "13,0 % vol"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 7.4 pt #f7f1e3"
+   ],
+   "source": [
+    "75 cl"
+   ],
+   "translation": [
+    "75 cl"
+   ],
+   "style": "Angabe rechts"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Weingut klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Italianno 24 pt #6d1a36"
+   ],
+   "source": [
+    "Seeweid"
+   ],
+   "translation": [
+    "Seeweid"
+   ],
+   "style": "Weingut klein"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte Jahrgang",
+   "info": "Mengentext 74×5 mm",
+   "runs": [
+    "TeX Gyre Pagella 8.4 pt fett Sperrung 140 #6d1a36"
+   ],
+   "source": [
+    "PINOT NOIR · [YYYY-1]"
+   ],
+   "translation": [
+    "PINOT NOIR · [YYYY-1]"
+   ],
+   "style": "Sorte klein",
+   "placeholders": [
+    "[YYYY-1]"
+   ]
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 70×33 mm",
+   "runs": [
+    "TeX Gyre Pagella 7.8 pt #3a2a2e"
+   ],
+   "source": [
+    "Samtig und fruchtig, mit Aromen von Kirschen und Waldbeeren und feinen Tanninen. Zwölf Monate im Eichenfass gereift."
+   ],
+   "translation": [
+    "Velouté et fruité, avec des arômes de cerise et de baies des bois et des tanins fins. Élevé douze mois en fût de chêne."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 70×33 mm",
+   "runs": [
+    "TeX Gyre Pagella 7.8 pt fett #6d1a36",
+    "TeX Gyre Pagella 7.8 pt #3a2a2e"
+   ],
+   "source": [
+    "Passt zu: ",
+    "Wild, Ente, gereifter Hartkäse"
+   ],
+   "translation": [
+    "Accords : ",
+    "gibier, canard, fromage à pâte dure affiné"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/64/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 70×33 mm",
+   "runs": [
+    "TeX Gyre Pagella 7.8 pt fett #6d1a36",
+    "TeX Gyre Pagella 7.8 pt #3a2a2e"
+   ],
+   "source": [
+    "Trinktemperatur: ",
+    "14–16 °C"
+   ],
+   "translation": [
+    "Température de service : ",
+    "14–16 °C"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 70×16 mm",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #3a2a2e"
+   ],
+   "source": [
+    "Weingut Seeweid · Ligerz am Bielersee"
+   ],
+   "translation": [
+    "Domaine Seeweid · Gléresse, lac de Bienne"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/80/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 70×16 mm",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #3a2a2e"
+   ],
+   "source": [
+    "seeweid-wein.ch · Enthält Sulfite"
+   ],
+   "translation": [
+    "seeweid-vin.ch · Contient des sulfites"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/80/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 70×16 mm",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #3a2a2e"
+   ],
+   "source": [
+    "13,0 % vol · 75 cl · Schweizer Wein"
+   ],
+   "translation": [
+    "13,0 % vol · 75 cl · Vin suisse"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Pagella 6.6 pt #8c877f"
+   ],
+   "source": [
+    "Weinetiketten Seeweid · Front 90 × 120 mm · Rücken 90 × 100 mm · Schnittlinie druckt nicht"
+   ],
+   "translation": [
+    "Étiquettes de vin Seeweid · face 90 × 120 mm · dos 90 × 100 mm · la ligne de coupe ne s’imprime pas"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenbogen",
+   "translation": "Planche d’étiquettes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Etiketten",
+   "kind": "name",
+   "page": 1,
+   "source": "Etiketten",
+   "translation": "Étiquettes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Front Chasselas",
+   "kind": "name",
+   "page": 1,
+   "source": "Front Chasselas",
+   "translation": "Face Chasselas",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Etikettengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettengrund",
+   "translation": "Fond d’étiquette",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Doppelrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Doppelrahmen",
+   "translation": "Double cadre",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Rahmen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen aussen",
+   "translation": "Cadre extérieur",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Rahmen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen innen",
+   "translation": "Cadre intérieur",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Weingut",
+   "kind": "name",
+   "page": 1,
+   "source": "Weingut",
+   "translation": "Domaine",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rebberg am See",
+   "kind": "name",
+   "page": 1,
+   "source": "Rebberg am See",
+   "translation": "Vignoble au bord du lac",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Filet décoratif",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Sorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte",
+   "translation": "Cépage",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Herkunft",
+   "kind": "name",
+   "page": 1,
+   "source": "Herkunft",
+   "translation": "Origine",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Jahrgangsband",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahrgangsband",
+   "translation": "Bandeau millésime",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Jahrgang",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahrgang",
+   "translation": "Millésime",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Alkohol",
+   "kind": "name",
+   "page": 1,
+   "source": "Alkohol",
+   "translation": "Alcool",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Contenu",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rücken Chasselas",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücken Chasselas",
+   "translation": "Dos Chasselas",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Weingut klein",
+   "kind": "name",
+   "page": 1,
+   "source": "Weingut klein",
+   "translation": "Domaine petit",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Sorte Jahrgang",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte Jahrgang",
+   "translation": "Cépage et millésime",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Beschreibung",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschreibung",
+   "translation": "Description",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Traube",
+   "kind": "name",
+   "page": 1,
+   "source": "Traube",
+   "translation": "Grappe",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Beere",
+   "kind": "name",
+   "page": 1,
+   "source": "Beere",
+   "translation": "Baie",
+   "info": "Ellipse (20×)"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Rafle",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Feuille",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Expéditeur",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Front Pinot Noir",
+   "kind": "name",
+   "page": 1,
+   "source": "Front Pinot Noir",
+   "translation": "Face Pinot Noir",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rücken Pinot Noir",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücken Pinot Noir",
+   "translation": "Dos Pinot Noir",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Ligne de découpe",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Ligne de coupe",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Note de planche",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung",
+   "translation": "Mention"
+  },
+  {
+   "key": "style/paragraph/Weingut",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Weingut",
+   "translation": "Domaine"
+  },
+  {
+   "key": "style/paragraph/Sorte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte",
+   "translation": "Cépage"
+  },
+  {
+   "key": "style/paragraph/Herkunft",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Herkunft",
+   "translation": "Origine"
+  },
+  {
+   "key": "style/paragraph/Jahrgang",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Jahrgang",
+   "translation": "Millésime"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Indication"
+  },
+  {
+   "key": "style/paragraph/Angabe rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe rechts",
+   "translation": "Indication à droite"
+  },
+  {
+   "key": "style/paragraph/Weingut klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Weingut klein",
+   "translation": "Domaine petit"
+  },
+  {
+   "key": "style/paragraph/Sorte klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte klein",
+   "translation": "Cépage petit"
+  },
+  {
+   "key": "style/paragraph/Beschreibung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschreibung",
+   "translation": "Description"
+  },
+  {
+   "key": "style/paragraph/Absender",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Absender",
+   "translation": "Expéditeur"
+  }
+ ]
+}

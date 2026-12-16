@@ -1,0 +1,1197 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Nachhilfe-Abreisszettel.vte",
+ "sourceHash": "a83b129687614640",
+ "language": "it",
+ "title": {
+  "source": "Aushang – Nachhilfe mit Abreisszetteln",
+  "translation": "Annuncio – Ripetizioni con linguette da strappare"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 60 pt #1f3a93"
+   ],
+   "source": [
+    "Nachhilfe"
+   ],
+   "translation": [
+    "Ripetizioni"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 15 pt fett #26314d"
+   ],
+   "source": [
+    "Mathematik, Deutsch und Englisch"
+   ],
+   "translation": [
+    "Matematica, italiano e tedesco"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Stufe",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 13 pt #26314d"
+   ],
+   "source": [
+    "für die 3. bis 9. Klasse"
+   ],
+   "translation": [
+    "dalla 3a elementare alla 4a media"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 26 pt #1f3a93"
+   ],
+   "source": [
+    "CHF 30.–"
+   ],
+   "translation": [
+    "CHF 30.–"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Preis Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7.5 pt #26314d"
+   ],
+   "source": [
+    "pro Lektion (45 Minuten)"
+   ],
+   "translation": [
+    "a lezione (45 minuti)"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Probelektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 12.5 pt #1f3a93"
+   ],
+   "source": [
+    "Probelektion gratis!"
+   ],
+   "translation": [
+    "Prima lezione gratis!"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zwischentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 21 pt #1f3a93"
+   ],
+   "source": [
+    "Das biete ich an:"
+   ],
+   "translation": [
+    "Cosa offro:"
+   ],
+   "style": "Handschrift Titel"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt #26314d"
+   ],
+   "source": [
+    "Hausaufgabenhilfe und Prüfungsvorbereitung"
+   ],
+   "translation": [
+    "Aiuto compiti e preparazione agli esami"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt #26314d"
+   ],
+   "source": [
+    "Lücken schliessen – Schritt für Schritt erklärt"
+   ],
+   "translation": [
+    "Colmare le lacune, passo dopo passo"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt #26314d"
+   ],
+   "source": [
+    "Lerntipps, damit es bald alleine klappt"
+   ],
+   "translation": [
+    "Consigli per farcela presto da solo"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt #26314d"
+   ],
+   "source": [
+    "Bei dir zu Hause oder online"
+   ],
+   "translation": [
+    "A domicilio oppure online"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zwischentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 21 pt #1f3a93"
+   ],
+   "source": [
+    "Über mich"
+   ],
+   "translation": [
+    "Chi sono"
+   ],
+   "style": "Handschrift Titel"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Über mich",
+   "info": "Mengentext 162×30 mm",
+   "runs": [
+    "Poppins 11 pt #26314d"
+   ],
+   "source": [
+    "Ich heisse Mira Keller, bin 22 Jahre alt und studiere Mathematik. Seit drei Jahren gebe ich Nachhilfe – geduldig, mit Humor und mit vielen Beispielen aus dem Alltag. Am liebsten erkläre ich so lange, bis es «Klick» macht."
+   ],
+   "translation": [
+    "Mi chiamo Mira Bernasconi, ho 22 anni e studio matematica. Da tre anni do ripetizioni – con pazienza, umorismo e tanti esempi presi dalla vita di tutti i giorni. Spiego volentieri finché non scatta la scintilla."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zwischentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 21 pt #1f3a93"
+   ],
+   "source": [
+    "Wo und wann?"
+   ],
+   "translation": [
+    "Dove e quando?"
+   ],
+   "style": "Handschrift Titel"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Wo und wann",
+   "info": "Mengentext 162×16 mm",
+   "runs": [
+    "Poppins 11 pt #26314d"
+   ],
+   "source": [
+    "In Seewil und Umgebung oder online · Montag bis Freitag ab 16 Uhr, Samstag nach Absprache"
+   ],
+   "translation": [
+    "A Sorengo e dintorni oppure online · da lunedì a venerdì dalle 16, sabato su appuntamento"
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Kontakt Aufruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Nothing You Could Do 17 pt #1f3a93"
+   ],
+   "source": [
+    "Ruf an oder schreib mir:"
+   ],
+   "translation": [
+    "Chiamami o scrivimi:"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 13 pt fett #26314d"
+   ],
+   "source": [
+    "079 412 38 57 · mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "079 412 38 57 · m.bernasconi@lezioni.ch"
+   ]
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt fett #26314d"
+   ],
+   "source": [
+    "Nachhilfe bei Mira"
+   ],
+   "translation": [
+    "Ripetizioni con Mira"
+   ],
+   "style": "Zettel"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt #1f3a93"
+   ],
+   "source": [
+    "079 412 38 57"
+   ],
+   "translation": [
+    "079 412 38 57"
+   ],
+   "style": "Zettel Telefon"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aushang",
+   "object": "Zettel E-Mail",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 7 pt #26314d"
+   ],
+   "source": [
+    "mira.keller@lernpost.ch"
+   ],
+   "translation": [
+    "m.bernasconi@lezioni.ch"
+   ],
+   "style": "Zettel E-Mail"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Aushang",
+   "kind": "name",
+   "page": 1,
+   "source": "Aushang",
+   "translation": "Annuncio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karomuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Karomuster",
+   "translation": "Quadrettatura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Randlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Randlinie",
+   "translation": "Linea del margine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Contenuto",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Leuchtstift",
+   "kind": "name",
+   "page": 1,
+   "source": "Leuchtstift",
+   "translation": "Evidenziatore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterstreichung",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterstreichung",
+   "translation": "Sottolineatura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stufe",
+   "kind": "name",
+   "page": 1,
+   "source": "Stufe",
+   "translation": "Classi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Haftnotiz Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Preis",
+   "translation": "Foglietto adesivo prezzo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Haftnotiz",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz",
+   "translation": "Foglietto adesivo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Klebestreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebestreifen",
+   "translation": "Striscia adesiva",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis",
+   "translation": "Prezzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Preis Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis Zusatz",
+   "translation": "Dettaglio prezzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Probelektion",
+   "kind": "name",
+   "page": 1,
+   "source": "Probelektion",
+   "translation": "Lezione di prova",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zwischentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Zwischentitel",
+   "translation": "Sottotitolo intermedio",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Häkchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Häkchen",
+   "translation": "Spunta",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Angebot",
+   "kind": "name",
+   "page": 1,
+   "source": "Angebot",
+   "translation": "Offerta",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Über mich",
+   "kind": "name",
+   "page": 1,
+   "source": "Über mich",
+   "translation": "Chi sono",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wo und wann",
+   "kind": "name",
+   "page": 1,
+   "source": "Wo und wann",
+   "translation": "Dove e quando",
+   "info": "Text"
+  },
+  {
+   "key": "name/Pfeil",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil",
+   "translation": "Freccia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilspitze",
+   "translation": "Punta della freccia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kontakt Aufruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt Aufruf",
+   "translation": "Invito",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Abreisszettel",
+   "kind": "name",
+   "page": 1,
+   "source": "Abreisszettel",
+   "translation": "Linguette da strappare",
+   "info": "Ebene, Gruppe (11×)"
+  },
+  {
+   "key": "name/Zettel Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Zettel Text",
+   "translation": "Testo linguetta",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Zettel Telefon",
+   "kind": "name",
+   "page": 1,
+   "source": "Zettel Telefon",
+   "translation": "Telefono linguetta",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Zettel E-Mail",
+   "kind": "name",
+   "page": 1,
+   "source": "Zettel E-Mail",
+   "translation": "E-mail linguetta",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Abrisslinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Abrisslinien",
+   "translation": "Linee di strappo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Abrisskante",
+   "kind": "name",
+   "page": 1,
+   "source": "Abrisskante",
+   "translation": "Bordo da strappare",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Schere",
+   "kind": "name",
+   "page": 1,
+   "source": "Schere",
+   "translation": "Forbici",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Manico",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Klinge",
+   "kind": "name",
+   "page": 1,
+   "source": "Klinge",
+   "translation": "Lama",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Kurve (9×)"
+  },
+  {
+   "key": "style/paragraph/Angebot",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angebot",
+   "translation": "Offerta"
+  },
+  {
+   "key": "style/paragraph/Handschrift Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Handschrift Titel",
+   "translation": "Titolo a mano"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Zettel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zettel",
+   "translation": "Linguetta"
+  },
+  {
+   "key": "style/paragraph/Zettel Telefon",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zettel Telefon",
+   "translation": "Telefono linguetta"
+  },
+  {
+   "key": "style/paragraph/Zettel E-Mail",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zettel E-Mail",
+   "translation": "E-mail linguetta"
+  }
+ ]
+}

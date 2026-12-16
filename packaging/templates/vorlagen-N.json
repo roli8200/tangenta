@@ -1,0 +1,379 @@
+[
+ {
+  "datei": "de/Bewerbung/Lebenslauf-Klassisch.vte",
+  "titel_de": "Lebenslauf klassisch",
+  "titel_en": "Classic CV",
+  "titel_fr": "Curriculum vitae – Classique",
+  "titel_it": "Curriculum vitae – Classico",
+  "dateien": {
+   "en": "en/Job-Applications/CV-Classic.vte",
+   "fr": "fr/Candidatures/CV-Classique.vte",
+   "it": "it/Candidature/CV-Classico.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Libertinus Serif",
+   "Source Sans 3"
+  ],
+  "bilder": [
+   {
+    "datei": "n01-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Classic CV headshot of a Swiss man in his mid-thirties, short dark-blond hair, clean-shaven, navy blue suit jacket, light blue shirt without tie, calm friendly smile with closed lips, chest-up, facing the camera slightly turned, plain warm light grey studio background, soft even daylight, sharp focus on the eyes. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Lebensläufe «einfach», Vista Lebenslauf-Generator, Wix Portfolio & Lebenslauf; eigene Gestaltung",
+  "plan_id": "N01"
+ },
+ {
+  "datei": "de/Bewerbung/Lebenslauf-Kreativ.vte",
+  "titel_de": "Lebenslauf kreativ",
+  "titel_en": "Creative CV",
+  "titel_fr": "Curriculum vitae – Créatif",
+  "titel_it": "Curriculum vitae – Creativo",
+  "dateien": {
+   "en": "en/Job-Applications/CV-Creative.vte",
+   "fr": "fr/Candidatures/CV-Creatif.vte",
+   "it": "it/Candidature/CV-Creativo.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Le Murmure",
+   "Rubik"
+  ],
+  "bilder": [
+   {
+    "datei": "n02-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Creative CV portrait of a woman in her late twenties with shoulder-length wavy auburn hair, small gold earrings, mustard yellow knit sweater over a white t-shirt, relaxed warm smile, chest-up, centred, plain muted teal-green studio backdrop, soft studio light, modern and friendly. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Lebensläufe kreativ, Vista Lebenslauf-Generator; eigene Gestaltung",
+  "plan_id": "N02"
+ },
+ {
+  "datei": "de/Bewerbung/Lebenslauf-Lehrstelle.vte",
+  "titel_de": "Lebenslauf für die Lehrstellensuche",
+  "titel_en": "CV for an apprenticeship application",
+  "titel_fr": "Curriculum vitae – Recherche d’apprentissage",
+  "titel_it": "Curriculum vitae – Ricerca di tirocinio",
+  "dateien": {
+   "en": "en/Job-Applications/CV-Apprenticeship.vte",
+   "fr": "fr/Candidatures/CV-Apprentissage.vte",
+   "it": "it/Candidature/CV-Apprendistato.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Signika",
+   "Varela Round"
+  ],
+  "bilder": [
+   {
+    "datei": "n03-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Neutral application photo of a fifteen-year-old girl, long dark brown hair tied back, neat light grey crew-neck sweater, friendly natural smile, chest-up, facing the camera, plain very light grey background, soft even daylight, simple and honest, no makeup look. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Lebensläufe Berufseinsteiger/Praktikum; eigene Gestaltung",
+  "plan_id": "N03"
+ },
+ {
+  "datei": "de/Bewerbung/Lebenslauf-Kader.vte",
+  "titel_de": "Lebenslauf Kader (2 Seiten)",
+  "titel_en": "Executive CV (2 pages)",
+  "titel_fr": "Curriculum vitae – Cadre (2 pages)",
+  "titel_it": "Curriculum vitae – Dirigente (2 pagine)",
+  "dateien": {
+   "en": "en/Job-Applications/CV-Executive.vte",
+   "fr": "fr/Candidatures/CV-Cadre.vte",
+   "it": "it/Candidature/CV-Dirigente.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "IBM Plex Sans",
+   "IBM Plex Serif"
+  ],
+  "bilder": [
+   {
+    "datei": "n04-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Executive portrait of a Swiss man in his early fifties with short greying hair and a neatly trimmed grey beard, charcoal suit, white shirt, no tie, confident calm expression with a slight smile, chest-up, softly blurred modern bright office with glass and wood in the background, shallow depth of field, elegant muted colours. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Lebensläufe professionell; eigene Gestaltung",
+  "plan_id": "N04"
+ },
+ {
+  "datei": "de/Bewerbung/Lebenslauf-International.vte",
+  "titel_de": "Lebenslauf international ohne Foto",
+  "titel_en": "International CV without photo",
+  "titel_fr": "Curriculum vitae – International sans photo",
+  "titel_it": "Curriculum vitae – Internazionale senza foto",
+  "dateien": {
+   "en": "en/Job-Applications/CV-International-No-Photo.vte",
+   "fr": "fr/Candidatures/CV-International-sans-photo.vte",
+   "it": "it/Candidature/CV-Internazionale-senza-foto.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "TeX Gyre Heros"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Lebensläufe einfach/ATS; eigene Gestaltung",
+  "plan_id": "N05"
+ },
+ {
+  "datei": "de/Bewerbung/Lebenslauf-Pflege.vte",
+  "titel_de": "Lebenslauf Pflege und Gesundheit",
+  "titel_en": "CV for nursing and healthcare",
+  "titel_fr": "Curriculum vitae – Soins et santé",
+  "titel_it": "Curriculum vitae – Cure e salute",
+  "dateien": {
+   "en": "en/Job-Applications/CV-Nursing-Healthcare.vte",
+   "fr": "fr/Candidatures/CV-Soins-et-sante.vte",
+   "it": "it/Candidature/CV-Cure-e-salute.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Lora",
+   "Mulish"
+  ],
+  "bilder": [
+   {
+    "datei": "n06-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Friendly portrait of a male registered nurse in his mid-thirties with short black hair and a short beard, wearing plain light sage-green hospital scrubs without any badge or print, warm open smile, chest-up, softly blurred bright hospital corridor in the background, natural light, shallow depth of field. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Lebensläufe Medizin; eigene Gestaltung",
+  "plan_id": "N06"
+ },
+ {
+  "datei": "de/Bewerbung/Bewerbung-Deckblatt-Motivationsschreiben.vte",
+  "titel_de": "Bewerbungsset Deckblatt und Motivationsschreiben",
+  "titel_en": "Application cover page and cover letter",
+  "titel_fr": "Candidature – Page de garde et lettre de motivation",
+  "titel_it": "Candidatura – Copertina e lettera di motivazione",
+  "dateien": {
+   "en": "en/Job-Applications/Application-Cover-Page-Cover-Letter.vte",
+   "fr": "fr/Candidatures/Candidature-Page-de-garde-Lettre.vte",
+   "it": "it/Candidature/Candidatura-Copertina-Lettera.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Figtree",
+   "Fraunces"
+  ],
+  "bilder": [
+   {
+    "datei": "n07-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Half-length portrait of a woman around thirty with dark curly shoulder-length hair, wearing a cream linen blouse and a dark green cardigan, arms relaxed, warm confident smile, standing near a large window with soft natural side light, softly blurred light interior with a plant, calm warm tones, vertical composition with some space above the head. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Lebensläufe/Anschreiben, Vista Briefköpfe; eigene Gestaltung",
+  "plan_id": "N07"
+ },
+ {
+  "datei": "de/Bewerbung/Portfolio-Gestaltung.vte",
+  "titel_de": "Bewerbungsportfolio Gestaltung (4 Seiten)",
+  "titel_en": "Design portfolio (4 pages)",
+  "titel_fr": "Portfolio de candidature – Graphisme (4 pages)",
+  "titel_it": "Portfolio di candidatura – Grafica (4 pagine)",
+  "dateien": {
+   "en": "en/Job-Applications/Portfolio-Graphic-Design.vte",
+   "fr": "fr/Candidatures/Portfolio-Graphisme.vte",
+   "it": "it/Candidature/Portfolio-Grafica.vte"
+  },
+  "kategorie": "Bewerbung",
+  "format": "A4 quer",
+  "seiten": 4,
+  "schriften": [
+   "Big Shoulders",
+   "Inter"
+  ],
+  "bilder": [
+   {
+    "datei": "n08-buecher.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Top-down photograph of four hardcover books lying slightly overlapping on a light oak table, the covers have bold abstract geometric designs in signal red, black, off-white and warm grey, without any title or lettering, a pencil and a small paper swatch fan beside them, soft natural daylight, editorial flat lay with generous empty table space on the left. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-portrait.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Portrait of a graphic designer in her late twenties with a short dark bob haircut, black turtleneck, calm confident look, sitting at a light desk in a bright studio with a pin board of abstract red and black sketches softly blurred behind her, natural light, editorial style, chest-up. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-plakat.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Photograph of a large printed art poster glued on a raw grey concrete wall in a city underpass, the poster shows only bold abstract geometric shapes in signal red, black and off-white (a big red circle cut by black diagonal bars), no lettering at all on the poster, soft daylight, slight paper texture and wrinkles, a strip of concrete wall around the poster, editorial architecture photography. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-plakat-details-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Three separate photographs side by side as a triptych with thin white gaps between them, each panel the same size: left, a close-up of a red and black abstract screen print with visible ink texture; centre, a stack of freshly printed abstract posters with red circles on a light table; right, a person's hand pressing a squeegee over a silkscreen frame with red ink. No lettering anywhere. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-plakat-details-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Three separate photographs side by side as a triptych with thin white gaps between them, each panel the same size: left, a close-up of a red and black abstract screen print with visible ink texture; centre, a stack of freshly printed abstract posters with red circles on a light table; right, a person's hand pressing a squeegee over a silkscreen frame with red ink. No lettering anywhere. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-plakat-details-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Three separate photographs side by side as a triptych with thin white gaps between them, each panel the same size: left, a close-up of a red and black abstract screen print with visible ink texture; centre, a stack of freshly printed abstract posters with red circles on a light table; right, a person's hand pressing a squeegee over a silkscreen frame with red ink. No lettering anywhere. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-verpackung.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Studio product photograph of a minimalist packaging series for a fictional herbal tea: three matte cardboard boxes of different heights and two small glass jars, each in off-white with a different bold abstract geometric pattern in signal red, black and warm grey, no labels, no lettering, arranged on a pale stone surface against an off-white wall, soft shadows, editorial still life. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-verpackung-details-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Three separate product close-up photographs side by side as a triptych with thin white gaps between them, each panel the same size: left, a hand holding a small off-white tea box with a red geometric pattern; centre, a top-down view of loose herbal tea in a glass jar with a black lid; right, a detail of embossed abstract shapes on matte cardboard in red and black. No lettering anywhere, no labels. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-verpackung-details-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Three separate product close-up photographs side by side as a triptych with thin white gaps between them, each panel the same size: left, a hand holding a small off-white tea box with a red geometric pattern; centre, a top-down view of loose herbal tea in a glass jar with a black lid; right, a detail of embossed abstract shapes on matte cardboard in red and black. No lettering anywhere, no labels. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n08-verpackung-details-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Three separate product close-up photographs side by side as a triptych with thin white gaps between them, each panel the same size: left, a hand holding a small off-white tea box with a red geometric pattern; centre, a top-down view of loose herbal tea in a glass jar with a black lid; right, a detail of embossed abstract shapes on matte cardboard in red and black. No lettering anywhere, no labels. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista Portfolio-Ersteller, Wix Portfolio & Lebenslauf; eigene Gestaltung",
+  "plan_id": "N08"
+ },
+ {
+  "datei": "de/Büro/Arbeitszeugnis-Firmenbriefbogen.vte",
+  "titel_de": "Arbeitszeugnis auf Firmenbriefbogen",
+  "titel_en": "Employment reference on company letterhead",
+  "titel_fr": "Certificat de travail sur papier à en-tête",
+  "titel_it": "Certificato di lavoro su carta intestata",
+  "dateien": {
+   "en": "en/Office/Employment-Reference-Letterhead.vte",
+   "fr": "fr/Bureau/Certificat-de-travail-Papier-a-en-tete.vte",
+   "it": "it/Ufficio/Certificato-di-lavoro-Carta-intestata.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Source Sans 3",
+   "Source Serif 4"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Dokumente/Briefköpfe, Vista Briefköpfe; eigene Gestaltung",
+  "plan_id": "N09"
+ },
+ {
+  "datei": "de/Broschüren/Willkommensmappe-Onboarding.vte",
+  "titel_de": "Willkommensmappe für neue Teammitglieder (4 Seiten)",
+  "titel_en": "Welcome booklet for new team members (4 pages)",
+  "titel_fr": "Dossier d’accueil pour nouveaux collaborateurs (4 pages)",
+  "titel_it": "Cartella di benvenuto per nuovi membri del team (4 pagine)",
+  "dateien": {
+   "en": "en/Brochures/Welcome-Booklet-Onboarding.vte",
+   "fr": "fr/Brochures/Dossier-d-accueil-Integration.vte",
+   "it": "it/Opuscoli/Cartella-di-benvenuto-Inserimento.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "A4 hoch",
+  "seiten": 4,
+  "schriften": [
+   "Barlow",
+   "Barlow Semi Condensed"
+  ],
+  "bilder": [
+   {
+    "datei": "n10-team.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Photograph of a small team of five colleagues in a bright modern Swiss office with large windows, plants and light wood furniture, seen from behind and from the side gathered around a table with laptops and coffee cups, one person pointing at a whiteboard sketch, no faces recognisable, warm morning light, relaxed collaborative mood, cobalt blue and sunny yellow accents in the interior. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n10-portraets-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Four separate friendly business headshot portraits arranged in a strict 2 by 2 grid with thin white gaps, each portrait centred in its own equal square cell with the same plain light blue-grey background: top left a woman in her forties with short grey hair and glasses; top right a young man in his twenties with curly black hair; bottom left a man in his fifties with a short beard and a light blue shirt; bottom right a woman in her thirties with a blond ponytail and a yellow blouse. All chest-up, smiling, facing the camera. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n10-portraets-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Four separate friendly business headshot portraits arranged in a strict 2 by 2 grid with thin white gaps, each portrait centred in its own equal square cell with the same plain light blue-grey background: top left a woman in her forties with short grey hair and glasses; top right a young man in his twenties with curly black hair; bottom left a man in his fifties with a short beard and a light blue shirt; bottom right a woman in her thirties with a blond ponytail and a yellow blouse. All chest-up, smiling, facing the camera. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n10-portraets-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Four separate friendly business headshot portraits arranged in a strict 2 by 2 grid with thin white gaps, each portrait centred in its own equal square cell with the same plain light blue-grey background: top left a woman in her forties with short grey hair and glasses; top right a young man in his twenties with curly black hair; bottom left a man in his fifties with a short beard and a light blue shirt; bottom right a woman in her thirties with a blond ponytail and a yellow blouse. All chest-up, smiling, facing the camera. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "n10-portraets-4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Realistic professional photograph, natural skin texture, fictional person who does not resemble any real or famous person. Four separate friendly business headshot portraits arranged in a strict 2 by 2 grid with thin white gaps, each portrait centred in its own equal square cell with the same plain light blue-grey background: top left a woman in her forties with short grey hair and glasses; top right a young man in his twenties with curly black hair; bottom left a man in his fifties with a short beard and a light blue shirt; bottom right a woman in her thirties with a blond ponytail and a yellow blouse. All chest-up, smiling, facing the camera. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Dokumente/Broschüren, Wix Business; eigene Gestaltung",
+  "plan_id": "N10"
+ },
+ {
+  "datei": "de/Gutscheine-und-Urkunden/Urkunde-Dienstjubilaeum.vte",
+  "titel_de": "Urkunde Dienstjubiläum",
+  "titel_en": "Service anniversary certificate",
+  "titel_fr": "Certificat – Jubilé de service",
+  "titel_it": "Attestato – Anniversario di servizio",
+  "dateien": {
+   "en": "en/Vouchers-and-Certificates/Certificate-Service-Anniversary.vte",
+   "fr": "fr/Bons-et-diplômes/Certificat-Jubile-de-service.vte",
+   "it": "it/Buoni-e-attestati/Attestato-Anniversario-di-servizio.vte"
+  },
+  "kategorie": "Gutscheine-und-Urkunden",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Cinzel",
+   "EB Garamond"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva/Vista Urkunden; eigene Gestaltung",
+  "plan_id": "N11"
+ },
+ {
+  "datei": "de/Büro/Sitzungsprotokoll-Traktanden.vte",
+  "titel_de": "Sitzungsprotokoll mit Traktandenliste",
+  "titel_en": "Meeting agenda and minutes",
+  "titel_fr": "Ordre du jour et procès-verbal de séance",
+  "titel_it": "Trattande e verbale di riunione",
+  "dateien": {
+   "en": "en/Office/Meeting-Agenda-Minutes.vte",
+   "fr": "fr/Bureau/Ordre-du-jour-Proces-verbal.vte",
+   "it": "it/Ufficio/Trattande-Verbale.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Hind",
+   "Literata"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Dokumente, Vista Terminplaner; eigene Gestaltung",
+  "plan_id": "N12"
+ },
+ {
+  "datei": "de/Büro/Lieferschein-Quittungen.vte",
+  "titel_de": "Lieferschein und Quittungsblock",
+  "titel_en": "Delivery note and receipt pad",
+  "titel_fr": "Bulletin de livraison et carnet de quittances",
+  "titel_it": "Bolla di consegna e blocchetto di ricevute",
+  "dateien": {
+   "en": "en/Office/Delivery-Note-Receipts.vte",
+   "fr": "fr/Bureau/Bulletin-de-livraison-Quittances.vte",
+   "it": "it/Ufficio/Bolla-di-consegna-Ricevute.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 hoch (S. 2: vier Quittungen 210 × 74,25 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Barlow Semi Condensed",
+   "Share Tech Mono"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Rechnungen/Quittungen; eigene Gestaltung",
+  "plan_id": "N13"
+ }
+]

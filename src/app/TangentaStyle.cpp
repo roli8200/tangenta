@@ -1,5 +1,7 @@
 #include "TangentaStyle.h"
 
+#include "Theme.h"
+
 #include <QActionGroup>
 #include <QCoreApplication>
 #include <QAbstractScrollArea>
@@ -97,14 +99,16 @@ void drawMdiButton(QPainter* p, const QRect& rect, QStyle::SubControl sub, bool 
     const bool close = sub == QStyle::SC_MdiCloseButton;
     if (hover || pressed) {
         QColor fill = close ? QColor(pressed ? 0xc4 : 0xe8, pressed ? 0x2b : 0x11, pressed ? 0x1c : 0x23)
-                            : QColor(pressed ? 0xd3e0f0 : 0xe4ecf6);
+                            : theme::color(pressed ? theme::Ui::Checked : theme::Ui::Hover);
         p->fillRect(rect.adjusted(1, 1, -1, -1), fill);
         if (!close) {
-            p->setPen(QColor(pressed ? 0x91afd6 : 0xb8cbe2));
+            p->setPen(theme::color(pressed ? theme::Ui::CheckedBorder : theme::Ui::HoverBorder));
             p->drawRect(rect.adjusted(1, 1, -2, -2));
         }
     }
-    QColor ink = !enabled ? QColor(0x9aa0a8) : (close && (hover || pressed)) ? QColor(Qt::white) : QColor(0x3a3d42);
+    QColor ink = !enabled ? theme::color(theme::Ui::DisabledText)
+                 : (close && (hover || pressed)) ? QColor(Qt::white)
+                                                 : theme::color(theme::Ui::BarText);
     const qreal dpr = p->device() ? p->device()->devicePixelRatioF() : 1.0;
     // Zeichen 10x10, auf Gerätepixel ausgerichtet, damit die Striche scharf bleiben
     const qreal g = 10.0;
@@ -185,7 +189,7 @@ void TangentaStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* 
         const bool horizontal = option->state & State_Horizontal;
         const QRect r = option->rect;
         painter->save();
-        painter->setPen(QPen(QColor(0x9aa0a8), 1.0));
+        painter->setPen(QPen(theme::pick(QColor(0x9aa0a8), QColor(0x6c7179)), 1.0));
         const int inset = 4;
         if (horizontal) {
             const int cx = r.center().x();
@@ -293,6 +297,17 @@ void drawMenuCheck(QPainter* painter, const QRect& rect, bool checked, bool excl
 
 void TangentaStyle::drawControl(ControlElement element, const QStyleOption* option, QPainter* painter, const QWidget* widget) const
 {
+    // Titel eines Andockfensters mit «?»-Knopf (HelpButtons): der Titel endet vor dem Knopf
+    if (const auto* title = qstyleoption_cast<const QStyleOptionDockWidget*>(option);
+        element == CE_DockWidgetTitle && title && widget && !title->verticalTitleBar) {
+        const QWidget* help = widget->findChild<QWidget*>(QStringLiteral("helpButton"), Qt::FindDirectChildrenOnly);
+        if (help && !help->isHidden()) {
+            QStyleOptionDockWidget shorter = *title;
+            shorter.rect.setRight(shorter.rect.right() - help->width() - 1);
+            QProxyStyle::drawControl(element, &shorter, painter, widget);
+            return;
+        }
+    }
     const auto* item = qstyleoption_cast<const QStyleOptionMenuItem*>(option);
     if (element != CE_MenuItem || !item || item->menuItemType == QStyleOptionMenuItem::Separator || !menuNeedsCheckColumn(widget)) {
         QProxyStyle::drawControl(element, option, painter, widget);
@@ -327,6 +342,7 @@ void TangentaStyle::drawControl(ControlElement element, const QStyleOption* opti
 
 // ROKA 28.11.: unter dem Windows-11-Stil verschwand markierter Text in Ausgabe- und Eingabefeldern
 // (Markierung und Schrift fast gleich hell). Die Markierungsfarben setzt TANGENTA darum selbst.
+// Im dunklen Schema ein etwas dunkleres Blau (weisse Schrift darauf mindestens 4.5:1) und gedämpft im inaktiven Fenster.
 bool TangentaStyle::fixSelection(QPalette& palette)
 {
     bool changed = false;
@@ -336,10 +352,11 @@ bool TangentaStyle::fixSelection(QPalette& palette)
             changed = true;
         }
     };
-    set(QPalette::Active, QPalette::Highlight, QColor(0x3d, 0x7b, 0xd6));
+    const bool dark = theme::isDark();
+    set(QPalette::Active, QPalette::Highlight, dark ? QColor(0x2f, 0x68, 0xc4) : QColor(0x3d, 0x7b, 0xd6));
     set(QPalette::Active, QPalette::HighlightedText, Qt::white);
-    set(QPalette::Inactive, QPalette::Highlight, QColor(0xc5, 0xd7, 0xee));
-    set(QPalette::Inactive, QPalette::HighlightedText, QColor(0x1d, 0x1d, 0x1d));
+    set(QPalette::Inactive, QPalette::Highlight, dark ? QColor(0x3a, 0x4a, 0x62) : QColor(0xc5, 0xd7, 0xee));
+    set(QPalette::Inactive, QPalette::HighlightedText, dark ? QColor(0xe3, 0xe5, 0xe8) : QColor(0x1d, 0x1d, 0x1d));
     return changed;
 }
 

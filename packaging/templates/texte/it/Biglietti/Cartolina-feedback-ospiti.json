@@ -1,0 +1,742 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Karten/Gaeste-Feedbackkarte.vte",
+ "sourceHash": "96e78e3ccb87f107",
+ "language": "it",
+ "title": {
+  "source": "Gäste-Feedbackkarte mit QR",
+  "translation": "Cartolina feedback ospiti con codice QR"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Domine 20 pt fett #ffffff"
+   ],
+   "source": [
+    "Wie war’s bei uns?"
+   ],
+   "translation": [
+    "Com’è andata da noi?"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Einladung",
+   "info": "Mengentext 84×22 mm",
+   "runs": [
+    "Lexend 8.5 pt #ffffff"
+   ],
+   "source": [
+    "Ihre Meinung hilft uns, jeden Tag ein wenig besser zu werden. Danke, dass Sie sich zwei Minuten Zeit nehmen."
+   ],
+   "translation": [
+    "La Sua opinione ci aiuta a migliorare un po’ ogni giorno. Grazie per averci dedicato due minuti."
+   ],
+   "style": "Einladung"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7.5 pt fett Sperrung 180 #e2a72e"
+   ],
+   "source": [
+    "BISTRO AM BRUNNEN"
+   ],
+   "translation": [
+    "BISTRÒ DELLA FONTANA"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7.5 pt #d9dfc3"
+   ],
+   "source": [
+    "Brunnengasse 4 · 5400 Baden"
+   ],
+   "translation": [
+    "Via della Fontana 4 · 6500 Bellinzona"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Abgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7.5 pt #ffffff"
+   ],
+   "source": [
+    "Karte bitte beim Service abgeben oder in die Box beim Ausgang legen."
+   ],
+   "translation": [
+    "Consegni la cartolina al servizio o la depositi nella cassetta all’uscita."
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "QR Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Domine 9.5 pt fett #5f6b2e"
+   ],
+   "source": [
+    "Lieber online?"
+   ],
+   "translation": [
+    "Preferisce online?"
+   ]
+  },
+  {
+   "key": "qr/18/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "QR-Code Bewertung",
+   "info": "QR-Code (url): url",
+   "source": "https://bistro-am-brunnen.ch/feedback",
+   "translation": "https://bistro-fontana.ch/valutazione"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "QR Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7.5 pt #2d311f"
+   ],
+   "source": [
+    "Scannen und"
+   ],
+   "translation": [
+    "Scansioni e"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "QR Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7.5 pt fett #2d311f"
+   ],
+   "source": [
+    "online bewerten"
+   ],
+   "translation": [
+    "ci valuti online"
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Domine 13 pt fett #5f6b2e"
+   ],
+   "source": [
+    "Ihre Bewertung"
+   ],
+   "translation": [
+    "La Sua valutazione"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7 pt #5f6b2e"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Data"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7 pt #5f6b2e"
+   ],
+   "source": [
+    "Tisch"
+   ],
+   "translation": [
+    "Tavolo"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Anleitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7 pt #5f6b2e"
+   ],
+   "source": [
+    "Bitte Sterne ausmalen"
+   ],
+   "translation": [
+    "Colori le stelle"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kriterium",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Essen"
+   ],
+   "translation": [
+    "Cucina"
+   ],
+   "style": "Kriterium"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kriterium",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Service"
+   ],
+   "translation": [
+    "Servizio"
+   ],
+   "style": "Kriterium"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kriterium",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Ambiente"
+   ],
+   "translation": [
+    "Ambiente"
+   ],
+   "style": "Kriterium"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kriterium",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Preis-Leistung"
+   ],
+   "translation": [
+    "Qualità-prezzo"
+   ],
+   "style": "Kriterium"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8 pt #2d311f"
+   ],
+   "source": [
+    "Ich war zum ersten Mal hier."
+   ],
+   "translation": [
+    "Era la mia prima visita."
+   ],
+   "style": "Auswahl"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 8 pt #2d311f"
+   ],
+   "source": [
+    "Ich komme gerne wieder."
+   ],
+   "translation": [
+    "Tornerò volentieri."
+   ],
+   "style": "Auswahl"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Frage Kommentar",
+   "info": "Mengentext 56×11 mm",
+   "runs": [
+    "Lexend 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Was hat Ihnen gefallen?"
+   ],
+   "translation": [
+    "Che cosa Le è piaciuto?"
+   ],
+   "style": "Kriterium"
+  },
+  {
+   "key": "text/76/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Frage Kommentar",
+   "info": "Mengentext 56×11 mm",
+   "runs": [
+    "Lexend 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Was können wir besser machen?"
+   ],
+   "translation": [
+    "Che cosa possiamo migliorare?"
+   ],
+   "style": "Kriterium"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7 pt #5f6b2e"
+   ],
+   "source": [
+    "E-Mail (freiwillig)"
+   ],
+   "translation": [
+    "E-mail (facoltativa)"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Dank",
+   "info": "Grafiktext",
+   "runs": [
+    "Domine 8.5 pt fett #2d311f"
+   ],
+   "source": [
+    "Herzlichen Dank für Ihren Besuch!"
+   ],
+   "translation": [
+    "Grazie della visita!"
+   ]
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 7.5 pt #2d311f"
+   ],
+   "source": [
+    "bistro-am-brunnen.ch · 056 555 31 20"
+   ],
+   "translation": [
+    "bistro-fontana.ch · 091 555 31 20"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund olive",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund olive",
+   "translation": "Sfondo oliva",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Forme",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Kreis gross",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis gross",
+   "translation": "Cerchio grande",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Kreis klein",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis klein",
+   "translation": "Cerchio piccolo",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Sterne Zier",
+   "kind": "name",
+   "page": 1,
+   "source": "Sterne Zier",
+   "translation": "Stelle decorative",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Stella",
+   "info": "Kurve (30×)"
+  },
+  {
+   "key": "name/Feld QR-Code",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld QR-Code",
+   "translation": "Riquadro codice QR",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Sterne QR",
+   "kind": "name",
+   "page": 1,
+   "source": "Sterne QR",
+   "translation": "Stelle QR",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Einladung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladung",
+   "translation": "Invito",
+   "info": "Text"
+  },
+  {
+   "key": "name/Restaurant",
+   "kind": "name",
+   "page": 1,
+   "source": "Restaurant",
+   "translation": "Ristorante",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Abgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Abgabe",
+   "translation": "Consegna",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "QR Titel",
+   "translation": "Titolo QR",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Bewertung",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code Bewertung",
+   "translation": "Codice QR valutazione",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR Text",
+   "kind": "name",
+   "page": 1,
+   "source": "QR Text",
+   "translation": "Testo QR",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 2,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 2,
+   "source": "Fussband",
+   "translation": "Fascia piè di pagina",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Riga di scrittura",
+   "info": "Kurve (9×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Zeile",
+   "translation": "Riga",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Sterne",
+   "kind": "name",
+   "page": 2,
+   "source": "Sterne",
+   "translation": "Stelle",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 2,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 2,
+   "source": "Feldname",
+   "translation": "Etichetta campo",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Anleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung",
+   "translation": "Istruzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kriterium",
+   "kind": "name",
+   "page": 2,
+   "source": "Kriterium",
+   "translation": "Criterio",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Auswahl",
+   "kind": "name",
+   "page": 2,
+   "source": "Auswahl",
+   "translation": "Opzione",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Frage Kommentar",
+   "kind": "name",
+   "page": 2,
+   "source": "Frage Kommentar",
+   "translation": "Domanda commento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Dank",
+   "kind": "name",
+   "page": 2,
+   "source": "Dank",
+   "translation": "Ringraziamento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Einladung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Einladung",
+   "translation": "Invito"
+  },
+  {
+   "key": "style/paragraph/Kriterium",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kriterium",
+   "translation": "Criterio"
+  },
+  {
+   "key": "style/paragraph/Auswahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Auswahl",
+   "translation": "Opzione"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Etichetta campo"
+  }
+ ]
+}

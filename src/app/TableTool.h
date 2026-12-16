@@ -1,5 +1,10 @@
 #pragma once
 
+#include <QLineF>
+#include <QRectF>
+
+#include <optional>
+
 #include "SnapEngine.h"
 #include "TableObject.h"
 #include "Tool.h"
@@ -34,6 +39,15 @@ public:
     void paintOverlay(QPainter& p) override;
 
     bool editing() const { return m_proto != nullptr; }
+    // Strg+A beim Schreiben in einer Zelle: der ganze Inhalt der Zelle ist markiert, die nächste Eingabe ersetzt ihn
+    bool cellContentSelected() const { return m_proto && m_contentSelected; }
+    // Schreibmarke (senkrechte Linie hinter dem Text, wie die Zelle ausgerichtet) und der markierte Inhalt (Strg+A),
+    // lokal in der Tabelle; leer ohne Bearbeitung oder ausserhalb des Ausschnitts
+    struct Caret {
+        QLineF line;
+        QRectF marked;
+    };
+    std::optional<Caret> cellCaret() const;
     NodeId target() const { return m_target; }
     int row() const { return m_row; }
     int column() const { return m_col; }
@@ -111,6 +125,7 @@ private:
     int m_col = 0;
     int m_anchorRow = 0; // anderes Ende des markierten Bereichs
     int m_anchorCol = 0;
+    bool m_contentSelected = false; // Inhalt der aktuellen Zelle markiert (Strg+A)
     bool m_selecting = false;
     bool m_dragging = false;
     QPointF m_start;

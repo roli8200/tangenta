@@ -38,6 +38,8 @@ public:
     QDoubleSpinBox* spaceBeforeBox() const { return m_before; }
     QLabel* summaryLabel() const { return m_summary; }
     QComboBox* gridAlignBox() const { return m_gridAlign; }
+    // Stil durch das CI gesperrt: alles ausgegraut, nur «Schliessen» (ROKA 07.12.2026)
+    bool isCiLocked() const { return m_ciLocked; }
     // Zeilenabstand so, dass eine Zeile genau einen Rasterschritt hoch ist (Knopf «Zeilenabstand = Raster»)
     void fitLineSpacingToGrid();
 
@@ -50,6 +52,7 @@ private:
     QString m_kind;
     QString m_original;
     std::optional<Color> m_color;
+    QString m_colorStyle; // Farbstil der Schriftfarbe (Verweis), leer = Farbe als Wert
     QLineEdit* m_name = nullptr;
     QComboBox* m_basedOn = nullptr;
     QComboBox* m_next = nullptr;
@@ -81,6 +84,7 @@ private:
     QLabel* m_preview = nullptr;
     QLabel* m_summary = nullptr;
     TextParagraph m_rest; // Felder ohne eigenes Bedienelement (Tabulatoren, Anker …)
+    bool m_ciLocked = false;
 };
 
 } // namespace vek

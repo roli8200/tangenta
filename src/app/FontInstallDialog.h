@@ -17,20 +17,27 @@ namespace vek {
 
 // Extras > Schriften installieren (ROKA 06.12.2026): die mitgelieferten Schriften nach Kategorien mit Haken,
 // Vorschau aller Schnitte (direkt aus der Datei, ohne sie zu installieren), Suche, Installation für alle Benutzer
-// (fragt nach Administratorrechten) oder nur für den angemeldeten Benutzer. Das Setup öffnet den Dialog am Ende.
+// (fragt nach Administratorrechten) oder nur für den angemeldeten Benutzer. Das Windows-Setup ab 0.95 öffnet ihn nicht
+// mehr: es installiert die gewählten Schriften selbst (tangenta --fonts-dialog gibt es weiterhin).
 class FontInstallDialog : public QDialog {
     Q_OBJECT
 
 public:
     explicit FontInstallDialog(QWidget* parent = nullptr);
 
-    // Gibt es mitgelieferte Schriften (Menüeintrag nur dann)?
+    // Gibt es mitgelieferte Schriften im Programmordner (fonts\)? Unter Windows ab dem Setup 0.95 nicht mehr: dort
+    // installiert das Setup die Schriften (Ändern in «Apps»), der Menüeintrag zeigt dann showSetupHint
     static bool available();
+    static void showSetupHint(QWidget* parent);
+    // Setup im Zwischenspeicher (%ProgramData%\TANGENTA-Setup), leer = keines
+    static QString setupProgram();
 
     // Für Tests und den Prüfstand
     QTreeWidget* tree() const { return m_tree; }
     QTreeWidgetItem* familyItem(const QString& family) const;
     void setAll(bool checked);
+    // Haken wie die empfohlenen Familien (Knopf «Empfohlen»)
+    void setRecommended();
     bool forAllUsers() const;
     void setForAllUsers(bool on);
     QString summaryText() const;

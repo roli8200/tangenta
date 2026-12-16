@@ -1,0 +1,514 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Klassenregeln-Poster.vte",
+ "sourceHash": "582519d869e682b9",
+ "language": "fr",
+ "title": {
+  "source": "Klassenregeln – Poster",
+  "translation": "Règles de classe – Affiche"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #c2694e"
+   ],
+   "source": [
+    "Wir sind freundlich zueinander."
+   ],
+   "translation": [
+    "Nous sommes gentils entre nous."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/22/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Wir grüssen uns, lachen miteinander und niemand wird ausgelacht."
+   ],
+   "translation": [
+    "Nous nous disons bonjour, nous rions ensemble et personne n’est moqué."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #c99a2e"
+   ],
+   "source": [
+    "Wir hören einander zu."
+   ],
+   "translation": [
+    "Nous nous écoutons."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/29/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Wer spricht, wird nicht unterbrochen. Wir schauen die Person an."
+   ],
+   "translation": [
+    "Nous n’interrompons pas la personne qui parle. Nous la regardons."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #6f9566"
+   ],
+   "source": [
+    "Wir melden uns, bevor wir sprechen."
+   ],
+   "translation": [
+    "Nous levons la main avant de parler."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/36/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Wir strecken auf und warten, bis wir an der Reihe sind."
+   ],
+   "translation": [
+    "Puis nous attendons que ce soit notre tour."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #4e8e91"
+   ],
+   "source": [
+    "Wir helfen einander."
+   ],
+   "translation": [
+    "Nous nous aidons."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Wer Hilfe braucht, darf fragen. Gemeinsam geht es leichter."
+   ],
+   "translation": [
+    "Qui a besoin d’aide peut demander. Ensemble, c’est plus facile."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #5f7bb0"
+   ],
+   "source": [
+    "Wir gehen sorgfältig mit dem Material um."
+   ],
+   "translation": [
+    "Nous prenons soin du matériel."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/50/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Stifte, Bücher und Spiele kommen nach dem Gebrauch zurück an ihren Platz."
+   ],
+   "translation": [
+    "Crayons, livres et jeux retournent à leur place après usage."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #8e5f84"
+   ],
+   "source": [
+    "Wir halten unseren Platz in Ordnung."
+   ],
+   "translation": [
+    "Nous gardons notre place en ordre."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/57/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Am Ende des Tages ist das Pult leer und der Stuhl versorgt."
+   ],
+   "translation": [
+    "À la fin de la journée, le pupitre est vide et la chaise rangée."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #c2694e"
+   ],
+   "source": [
+    "Wir gehen ruhig durch das Schulhaus."
+   ],
+   "translation": [
+    "Nous marchons calmement dans l’école."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Im Gang und auf der Treppe rennen wir nicht."
+   ],
+   "translation": [
+    "Dans le couloir et les escaliers, nous ne courons pas."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Lilita One 19 pt #c99a2e"
+   ],
+   "source": [
+    "Wir geben nicht auf."
+   ],
+   "translation": [
+    "Nous n’abandonnons pas."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/71/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Regel",
+   "info": "Mengentext 53.5×61 mm",
+   "runs": [
+    "Atkinson Hyperlegible 12.5 pt #33302e"
+   ],
+   "source": [
+    "Fehler sind erlaubt. Wir probieren es immer wieder."
+   ],
+   "translation": [
+    "Les erreurs sont permises. Nous essayons encore et encore."
+   ],
+   "style": "Erklärung"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 62 pt #33302e"
+   ],
+   "source": [
+    "Unsere Klassenregeln"
+   ],
+   "translation": [
+    "Nos règles de classe"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Atkinson Hyperlegible 19 pt #6e6862"
+   ],
+   "source": [
+    "So fühlen sich alle wohl in der Klasse 3a"
+   ],
+   "translation": [
+    "Pour que chacun se sente bien en 5P"
+   ]
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Klassenregeln",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Atkinson Hyperlegible 11 pt #6e6862"
+   ],
+   "source": [
+    "Klasse 3a · Schulhaus Rebhalde · Schuljahr [YYYY]/[YYYY+1]"
+   ],
+   "translation": [
+    "Classe 5P · École des Vignes · Année scolaire [YYYY]-[YYYY+1]"
+   ],
+   "placeholders": [
+    "[YYYY]",
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Klassenregeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Klassenregeln",
+   "translation": "Règles de classe",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbband",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbband",
+   "translation": "Bande de couleur",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Regeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Regeln",
+   "translation": "Règles",
+   "info": "Ebene"
+  },
+  {
+   "key": "names/Regel {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Regel {}",
+   "translation": "Règle {}",
+   "info": "Namensmuster für 8 Objekte (Regel 1 … Regel 8); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte",
+   "translation": "Carte",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Bildfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildfeld",
+   "translation": "Cadre image",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Illustration",
+   "kind": "name",
+   "page": 1,
+   "source": "Illustration",
+   "translation": "Illustration",
+   "info": "Bild (8×)"
+  },
+  {
+   "key": "name/Nummer Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer Kreis",
+   "translation": "Cercle numéro",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Regel",
+   "kind": "name",
+   "page": 1,
+   "source": "Regel",
+   "translation": "Règle",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Regel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Regel",
+   "translation": "Règle"
+  },
+  {
+   "key": "style/paragraph/Erklärung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Erklärung",
+   "translation": "Explication"
+  }
+ ]
+}

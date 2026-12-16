@@ -1,5 +1,7 @@
 #include "Icons.h"
 
+#include "Theme.h"
+
 #include <QFile>
 #include <QGuiApplication>
 #include <QScreen>
@@ -7,37 +9,77 @@
 #include <QIconEngine>
 #include <QPainter>
 #include <QPixmapCache>
+#include <QRegularExpression>
 #include <QSvgRenderer>
 
+#include <algorithm>
 #include <cmath>
 
 namespace vek {
 
 namespace {
 
-// Ausgegraut: Graustufen mit verminderter Deckkraft
-QImage disabled(QImage img)
+// Ausgegraut: Graustufen mit verminderter Deckkraft (im dunklen Schema gedämpfter, damit es nicht hell leuchtet)
+QImage disabled(QImage img, bool dark)
 {
     img = img.convertToFormat(QImage::Format_ARGB32);
     for (int y = 0; y < img.height(); ++y) {
         auto* line = reinterpret_cast<QRgb*>(img.scanLine(y));
         for (int x = 0; x < img.width(); ++x) {
             const int gray = qGray(line[x]);
-            const int light = 110 + gray * 120 / 255;
-            line[x] = qRgba(light, light, light, qAlpha(line[x]) * 55 / 100);
+            const int light = dark ? 60 + gray * 110 / 255 : 110 + gray * 120 / 255;
+            line[x] = qRgba(light, light, light, qAlpha(line[x]) * (dark ? 50 : 55) / 100);
         }
     }
     return img;
 }
 
+// Farbe eines Symbols im dunklen Schema. Die Symbole sind grau (dunkler Umriss, helle Flächen): die Helligkeit
+// wird gespiegelt, so werden dunkle Striche hell und weisse Flächen dunkelgrau, der Kontrast zwischen Umriss und
+// Fläche bleibt. Farbige Akzente behalten Farbton und Sättigung und werden nur so weit aufgehellt, dass sie auf
+// dunklem Grund sichtbar bleiben.
+QColor darkIconColor(const QColor& c)
+{
+    const int r = c.red(), g = c.green(), b = c.blue();
+    if (std::max({r, g, b}) - std::min({r, g, b}) < 24) {
+        const int v = (r + g + b) / 3;
+        const int out = std::clamp(int(std::lround(236 - 0.69 * v)), 0, 255);
+        return QColor(out, out, out);
+    }
+    float h = 0, sat = 0, l = 0;
+    c.getHslF(&h, &sat, &l);
+    return QColor::fromHslF(h, sat, std::clamp(0.4f + 0.45f * l, 0.0f, 1.0f)).toRgb();
+}
+
+QByteArray darkSvg(const QByteArray& svg)
+{
+    static const QRegularExpression hexColor(QStringLiteral("#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b"));
+    QString text = QString::fromUtf8(svg);
+    QString out;
+    out.reserve(text.size());
+    qsizetype last = 0;
+    for (auto it = hexColor.globalMatch(text); it.hasNext();) {
+        const QRegularExpressionMatch m = it.next();
+        out += QStringView(text).mid(last, m.capturedStart() - last);
+        out += darkIconColor(QColor(m.captured(0))).name();
+        last = m.capturedEnd();
+    }
+    out += QStringView(text).mid(last);
+    return out.toUtf8();
+}
+
 // Rendert das SVG erst, wenn eine Grösse gebraucht wird, und zwar in genau den
 // Bildschirmpixeln (Grösse × Skalierung). So bleiben die Symbole bei jeder Skalierung
 // scharf, auch bei 125 %, 150 % oder 175 %.
+// Im dunklen Schema mit umgefärbtem SVG (ausser original: Symbole über der Zeichnung, z.B. im Mauszeiger).
 class SvgIconEngine final : public QIconEngine {
 public:
-    SvgIconEngine(QString name, QByteArray svg) : m_name(std::move(name)), m_svg(std::move(svg)) {}
+    SvgIconEngine(QString name, QByteArray svg, bool original = false)
+        : m_name(std::move(name)), m_svg(std::move(svg)), m_original(original)
+    {
+    }
 
-    QIconEngine* clone() const override { return new SvgIconEngine(m_name, m_svg); }
+    QIconEngine* clone() const override { return new SvgIconEngine(m_name, m_svg, m_original); }
     QString key() const override { return QStringLiteral("vek-svg"); }
     QSize actualSize(const QSize& size, QIcon::Mode, QIcon::State) override { return size; }
     bool isNull() override { return m_svg.isEmpty(); }
@@ -56,19 +98,23 @@ public:
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State, qreal scale) override
     {
         const QSize pixels(int(std::ceil(size.width() * scale)), int(std::ceil(size.height() * scale)));
-        const QString cacheKey = QStringLiteral("vek-icon/%1/%2x%3/%4")
+        const bool dark = !m_original && theme::isDark();
+        const QString cacheKey = QStringLiteral("vek-icon/%1/%2x%3/%4%5")
                                      .arg(m_name)
                                      .arg(pixels.width())
                                      .arg(pixels.height())
-                                     .arg(mode == QIcon::Disabled ? 1 : 0);
+                                     .arg(mode == QIcon::Disabled ? 1 : 0)
+                                     .arg(dark ? QStringLiteral("d") : QString());
         QPixmap pm;
         if (!QPixmapCache::find(cacheKey, &pm)) {
+            if (dark && m_darkSvg.isEmpty())
+                m_darkSvg = darkSvg(m_svg);
             QImage img(pixels, QImage::Format_ARGB32_Premultiplied);
             img.fill(Qt::transparent);
             QPainter p(&img);
-            QSvgRenderer(m_svg).render(&p, QRectF(QPointF(), QSizeF(pixels)));
+            QSvgRenderer(dark ? m_darkSvg : m_svg).render(&p, QRectF(QPointF(), QSizeF(pixels)));
             p.end();
-            pm = QPixmap::fromImage(mode == QIcon::Disabled ? disabled(img) : img);
+            pm = QPixmap::fromImage(mode == QIcon::Disabled ? disabled(img, dark) : img);
             QPixmapCache::insert(cacheKey, pm);
         }
         pm.setDevicePixelRatio(scale);
@@ -78,6 +124,8 @@ public:
 private:
     QString m_name;
     QByteArray m_svg;
+    QByteArray m_darkSvg; // erst beim ersten dunklen Zeichnen umgefärbt
+    bool m_original = false;
 };
 
 } // namespace
@@ -96,6 +144,19 @@ QIcon icon(const QString& name)
     return result;
 }
 
+QIcon originalIcon(const QString& name)
+{
+    static QHash<QString, QIcon> cache;
+    if (auto it = cache.constFind(name); it != cache.constEnd())
+        return *it;
+    QFile file(QStringLiteral(":/icons/%1.svg").arg(name));
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    QIcon result(new SvgIconEngine(QStringLiteral("original/") + name, file.readAll(), true));
+    cache.insert(name, result);
+    return result;
+}
+
 QCursor arrowCursor(const QString& iconName)
 {
     const QScreen* screen = QGuiApplication::primaryScreen();
@@ -109,7 +170,7 @@ QCursor arrowCursor(const QString& iconName)
     p.setPen(QPen(Qt::black, 1.0));
     p.setBrush(Qt::white);
     p.drawPolygon(arrow, 7);
-    p.drawPixmap(QPointF(14, 14), icon(iconName).pixmap(QSize(16, 16), dpr));
+    p.drawPixmap(QPointF(14, 14), originalIcon(iconName).pixmap(QSize(16, 16), dpr));
     p.end();
     return QCursor(pm, 0, 0);
 }

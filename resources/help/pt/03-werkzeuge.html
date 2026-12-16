@@ -291,7 +291,40 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Todos os tipos têm <strong>Suavização à mão livre</strong> e <strong>Largura do traço</strong> (no pulverizador, <strong>Tamanho dos objetos</strong>).</p>
-<p>Abra a biblioteca com miniaturas em <strong>Janela &gt; Janelas de encaixe &gt; Mídia artística</strong>: um clique aplica um traço à seleção; com "Salvar", você guarda os objetos selecionados como pincelada própria ou como lista de pulverização. <code>Ctrl+K</code> (<strong>Separar</strong>) divide um traço de pincel ou de pulverizador nas partes coloridas e no caminho.</p>
+<p><code>Ctrl+K</code> (<strong>Separar</strong>) divide um traço de pincel ou de pulverizador nas partes coloridas e no caminho.</p>
+<h3 id="docker-artistic"><a name="docker-artistic"></a>Janela de encaixe Mídia artística</h3>
+<p><strong>Janela &gt; Janelas de encaixe &gt; Mídia artística</strong> mostra a biblioteca de traços com miniaturas.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seleção na parte superior</td>
+<td><strong>Usados recentemente</strong>, <strong>Predefinições</strong>, <strong>Pincéis</strong>, <strong>Listas de pulverização</strong> ou <strong>Traços personalizados</strong></td>
+</tr>
+<tr>
+<td>Lista</td>
+<td>um clique aplica o traço aos objetos selecionados; a barra de status indica o nome dele</td>
+</tr>
+<tr>
+<td><strong>Aplicar</strong></td>
+<td>o mesmo que um clique no traço marcado</td>
+</tr>
+<tr>
+<td><strong>Excluir</strong></td>
+<td>exclui um traço personalizado da biblioteca</td>
+</tr>
+<tr>
+<td><strong>Salvar os objetos selecionados como:</strong></td>
+<td><strong>Pincelada</strong> (os objetos são esticados ao longo do caminho) ou <strong>Lista de pulverização</strong> (os objetos são pulverizados ao longo do caminho), com <strong>Nome</strong> e <strong>Salvar</strong>; para isso, os objetos precisam ter preenchimento ou contorno</td>
+</tr>
+</tbody>
+</table>
+<p>Os traços personalizados aparecem depois em <strong>Traços personalizados</strong> e na barra de propriedades da ferramenta.</p>
 <h2 id="tool-rectangle"><a name="tool-rectangle"></a>Retângulo</h2>
 <ul>
 <li><strong>Retângulo</strong> (<code>F6</code>): arraste o retângulo. <code>Ctrl</code> cria um quadrado, <code>Shift</code> desenha a partir do centro. Os pontos inicial e final se ajustam. Em seguida, a ferramenta Seleção volta a ficar ativa e o novo retângulo fica selecionado.</li>
@@ -392,7 +425,8 @@ a { color: #1f5fae; }
 <h2 id="tool-table"><a name="tool-table"></a>Tabela</h2>
 <ul>
 <li>Arraste uma tabela com <strong>Tabela</strong>. As linhas e colunas vêm de <strong>Ferramentas &gt; Opções …</strong>, página <strong>Ferramenta Tabela</strong>.</li>
-<li>Um clique em uma célula inicia a edição; digite o texto.</li>
+<li>Um clique em uma célula inicia a edição; digite o texto. Com a ferramenta Seleção, basta um clique duplo na célula. O cursor fica no fim do conteúdo, e o que você digitar é acrescentado.</li>
+<li><code>Ctrl+A</code> seleciona todo o conteúdo da célula; a próxima digitação o substitui, <code>Backspace</code> ou <code>Del</code> esvazia a célula, uma tecla de seta desfaz a seleção.</li>
 <li>Dependendo da opção, <code>Tab</code> salta para a próxima célula ou insere um caractere de tabulação; <code>Shift+Tab</code> volta. As teclas de seta trocam de célula se a célula estiver vazia.</li>
 <li><code>Shift</code>+clique ou arrastar sobre as células seleciona um intervalo.</li>
 <li>Uma cor da paleta (clique esquerdo) colore o fundo da célula atual.</li>
@@ -406,6 +440,79 @@ a { color: #1f5fae; }
 <li><strong>Tabela em edição:</strong> os valores começam na célula atual; depois, o intervalo colado fica selecionado.</li>
 <li>Uma única célula sem tabela selecionada vira texto. <strong>Editar &gt; Colar especial …</strong> também oferece <strong>Tabela (Excel, Calc)</strong> ou <strong>Imagem</strong> para escolher.</li>
 </ul>
+<h3 id="dlg-new-table"><a name="dlg-new-table"></a>Criar nova tabela</h3>
+<p><strong>Tabela &gt; Criar nova tabela …</strong> cria uma tabela no centro da página atual, sem que você precise arrastá-la.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+<th>Padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Linhas:</strong></td>
+<td>número de linhas (1 a 200)</td>
+<td>como em <strong>Ferramentas &gt; Opções … &gt; Área de trabalho &gt; Caixa de ferramentas &gt; Ferramenta Tabela</strong></td>
+</tr>
+<tr>
+<td><strong>Colunas:</strong></td>
+<td>número de colunas (1 a 200)</td>
+<td>idem</td>
+</tr>
+<tr>
+<td><strong>Altura:</strong></td>
+<td>altura da tabela inteira em mm; as linhas a dividem igualmente</td>
+<td>60 mm</td>
+</tr>
+<tr>
+<td><strong>Largura:</strong></td>
+<td>largura da tabela inteira em mm; as colunas a dividem igualmente</td>
+<td>120 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Os campos aceitam cálculos (<code>297/2</code>). <strong>OK</strong> cria a tabela em um único passo de desfazer.</p>
+<h3 id="dlg-table-import"><a name="dlg-table-import"></a>Importar tabela</h3>
+<p>A caixa de diálogo <strong>Importar tabela</strong> aparece quando você cola células do Excel ou do Calc (<code>Ctrl+V</code>, nada selecionado), escolhe um arquivo de planilha com <strong>Tabela &gt; Importar tabela (CSV, Excel, Calc) …</strong> ou o abre com <strong>Arquivo &gt; Importar …</strong>. Na parte superior, ela indica o que será inserido ("Inserir … como tabela.").</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Planilha:</strong></td>
+<td>só em arquivos com várias planilhas: qual planilha</td>
+</tr>
+<tr>
+<td><strong>Importar: uma cópia dos dados, independente do arquivo</strong></td>
+<td>(padrão) os valores entram uma única vez no documento</td>
+</tr>
+<tr>
+<td><strong>Vincular: se o arquivo mudar, o TANGENTA aplica as alterações automaticamente</strong></td>
+<td>a tabela permanece ligada ao arquivo. Esta opção só existe ao importar um arquivo, não a partir da área de transferência</td>
+</tr>
+<tr>
+<td><strong>Área visível</strong></td>
+<td>qual parte da tabela fica visível na página, veja <a href="#dlg-table-window">Definir a seção visível</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inserir</strong> cria a tabela.</p>
+<h3 id="dlg-table-window"><a name="dlg-table-window"></a>Definir a seção visível</h3>
+<p>Uma tabela grande não precisa caber inteira na página: a seção visível determina quais linhas e colunas aparecem. Você a define na importação (área <strong>Área visível</strong>) ou depois, para uma tabela selecionada, com <strong>Tabela &gt; Seção &gt; Definir a seção visível …</strong> (também no menu de contexto da tabela). Os dois mostram o mesmo:</p>
+<ul>
+<li><strong>Visualização</strong> como em uma planilha, com letras de coluna e números de linha. Marque com o mouse a área que deve ficar visível. A área é um quadro com alças: arrastar os cantos e as bordas a altera, arrastar por dentro a move, arrastar por fora marca uma nova área. Um clique nas letras de coluna ou nos números de linha seleciona colunas ou linhas inteiras.</li>
+<li><strong>Visível de</strong> … <strong>até</strong> …: a mesma área como endereços de célula, por exemplo <code>A1</code> até <code>P34</code>.</li>
+<li><strong>Mostrar tudo</strong>: a tabela inteira.</li>
+<li><strong>Linhas de cabeçalho fixas:</strong> e <strong>Colunas fixas à esquerda:</strong> permanecem no lugar ao rolar (na visualização, com fundo azul), por exemplo a linha de títulos.</li>
+<li>Abaixo, um resumo, como "Visível: Linhas 1–20 de 300, mais a linha de cabeçalho 1; todas as 6 colunas." Se nem tudo estiver visível, role na página com a roda do mouse, <code>Shift</code>+roda do mouse ou as barras de rolagem da tabela.</li>
+</ul>
+<p><strong>Aplicar</strong> (ou <strong>Inserir</strong> na importação) define a seção visível.</p>
 <p>No menu <strong>Tabela</strong>, você encontra <strong>Criar nova tabela …</strong>, <strong>Converter texto em tabela …</strong>, inserir, selecionar e excluir linhas e colunas, <strong>Distribuir linhas uniformemente</strong>, <strong>Distribuir colunas uniformemente</strong> e <strong>Mesclar células</strong> (<code>Ctrl+M</code>).</p>
 <h2 id="tool-dimension"><a name="tool-dimension"></a>Cota</h2>
 <p>Três ferramentas no submenu: <strong>Cota paralela</strong>, <strong>Cota horizontal ou vertical</strong> e <strong>Cota angular</strong>.</p>

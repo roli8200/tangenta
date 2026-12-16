@@ -1,0 +1,716 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Referenzblatt-Case-Study.vte",
+  "sourceHash": "bd41b5a44fcb4ac4",
+  "language": "fr",
+  "title": {
+    "source": "Referenzblatt / Case Study",
+    "translation": "Fiche de référence – Étude de cas"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.5 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "REFERENZPROJEKT"
+      ],
+      "translation": [
+        "PROJET DE RÉFÉRENCE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projekttitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 24 pt fett #0F4C5C"
+      ],
+      "source": [
+        "Schulhaus Mattenhof, Bürglen"
+      ],
+      "translation": [
+        "Collège des Tilleuls, Échallens"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 10 pt #5F6B6D"
+      ],
+      "source": [
+        "Gesamtsanierung mit Holzfassade, Photovoltaik und Wärmepumpe – im laufenden Schulbetrieb"
+      ],
+      "translation": [
+        "Rénovation complète avec façade en bois, photovoltaïque et pompe à chaleur – en pleine année scolaire"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 6.8 pt fett Sperrung 120 #1B6B7D"
+      ],
+      "source": [
+        "BAUHERRSCHAFT"
+      ],
+      "translation": [
+        "MAÎTRE D’OUVRAGE"
+      ]
+    },
+    {
+      "key": "text/9/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 9 pt #1C2526"
+      ],
+      "source": [
+        "Primarschulgemeinde Bürglen"
+      ],
+      "translation": [
+        "Commune d’Échallens"
+      ]
+    },
+    {
+      "key": "text/9/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 6.8 pt fett Sperrung 120 #1B6B7D"
+      ],
+      "source": [
+        "ZEITRAUM"
+      ],
+      "translation": [
+        "PÉRIODE"
+      ]
+    },
+    {
+      "key": "text/9/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 9 pt #1C2526"
+      ],
+      "source": [
+        "Juni 2024 – August 2025"
+      ],
+      "translation": [
+        "Juin 2024 – août 2025"
+      ]
+    },
+    {
+      "key": "text/9/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 6.8 pt fett Sperrung 120 #1B6B7D"
+      ],
+      "source": [
+        "UNSERE LEISTUNGEN"
+      ],
+      "translation": [
+        "NOS PRESTATIONS"
+      ]
+    },
+    {
+      "key": "text/9/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 9 pt #1C2526"
+      ],
+      "source": [
+        "Energiekonzept, HLKS-Planung, Bauleitung Haustechnik"
+      ],
+      "translation": [
+        "Concept énergétique, planification CVCS, direction des travaux techniques"
+      ]
+    },
+    {
+      "key": "text/9/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 6.8 pt fett Sperrung 120 #1B6B7D"
+      ],
+      "source": [
+        "BAUSUMME"
+      ],
+      "translation": [
+        "COÛT DES TRAVAUX"
+      ]
+    },
+    {
+      "key": "text/9/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 9 pt #1C2526"
+      ],
+      "source": [
+        "CHF 8,4 Mio."
+      ],
+      "translation": [
+        "CHF 8,4 millions"
+      ]
+    },
+    {
+      "key": "text/9/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 6.8 pt fett Sperrung 120 #1B6B7D"
+      ],
+      "source": [
+        "ENERGIEBEZUGSFLÄCHE"
+      ],
+      "translation": [
+        "SURFACE DE RÉFÉRENCE"
+      ]
+    },
+    {
+      "key": "text/9/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 9 pt #1C2526"
+      ],
+      "source": [
+        "3 250 m²"
+      ],
+      "translation": [
+        "3 250 m²"
+      ]
+    },
+    {
+      "key": "text/9/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 6.8 pt fett Sperrung 120 #1B6B7D"
+      ],
+      "source": [
+        "ARCHITEKTUR"
+      ],
+      "translation": [
+        "ARCHITECTURE"
+      ]
+    },
+    {
+      "key": "text/9/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Steckbrief",
+      "info": "Mengentext 51×100 mm",
+      "runs": [
+        "PT Sans 9 pt #1C2526"
+      ],
+      "source": [
+        "Atelier Rheinblick, Kreuzlingen"
+      ],
+      "translation": [
+        "Atelier Belvédère, Yverdon-les-Bains"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projektbeschrieb",
+      "info": "Mengentext 116×106 mm",
+      "runs": [
+        "PT Sans 10 pt fett Sperrung 120 #0F4C5C"
+      ],
+      "source": [
+        "AUSGANGSLAGE"
+      ],
+      "translation": [
+        "SITUATION INITIALE"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projektbeschrieb",
+      "info": "Mengentext 116×106 mm",
+      "runs": [
+        "Vollkorn 10.2 pt #1C2526"
+      ],
+      "source": [
+        "Das 1964 erbaute Schulhaus verbrauchte jährlich rund 410 000 kWh Heizöl-Energie. Fenster und Fassade waren undicht, die Klassenzimmer im Sommer überhitzt. Der Umbau musste in zwei Sommerferien und ohne Unterbruch des Unterrichts gelingen."
+      ],
+      "translation": [
+        "Construit en 1964, le collège consommait chaque année environ 410 000 kWh de mazout. Les fenêtres et la façade n’étaient plus étanches, les salles de classe surchauffaient en été. Les travaux devaient se faire en deux vacances d’été, sans interrompre les cours."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/10/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projektbeschrieb",
+      "info": "Mengentext 116×106 mm",
+      "runs": [
+        "PT Sans 10 pt fett Sperrung 120 #0F4C5C"
+      ],
+      "source": [
+        "LÖSUNG"
+      ],
+      "translation": [
+        "SOLUTION"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/10/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projektbeschrieb",
+      "info": "Mengentext 116×106 mm",
+      "runs": [
+        "Vollkorn 10.2 pt #1C2526"
+      ],
+      "source": [
+        "Wir haben die Ölheizung durch zwei Sole-Wasser-Wärmepumpen mit 14 Erdsonden ersetzt und eine Komfortlüftung mit Wärmerückgewinnung eingebaut. Die neue Holzfassade aus einheimischer Lärche trägt 120 kWp Photovoltaik auf dem Dach. Alle Arbeiten mit Lärm und Staub fanden in den Ferien statt."
+      ],
+      "translation": [
+        "Nous avons remplacé le chauffage au mazout par deux pompes à chaleur sol-eau avec 14 sondes géothermiques et installé une ventilation douce avec récupération de chaleur. La nouvelle façade est en mélèze indigène, et 120 kWc de photovoltaïque couvrent le toit. Les travaux bruyants ou poussiéreux ont eu lieu pendant les vacances."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/10/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projektbeschrieb",
+      "info": "Mengentext 116×106 mm",
+      "runs": [
+        "PT Sans 10 pt fett Sperrung 120 #0F4C5C"
+      ],
+      "source": [
+        "ERGEBNIS"
+      ],
+      "translation": [
+        "RÉSULTAT"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/10/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Projektbeschrieb",
+      "info": "Mengentext 116×106 mm",
+      "runs": [
+        "Vollkorn 10.2 pt #1C2526"
+      ],
+      "source": [
+        "Seit der Inbetriebnahme deckt das Schulhaus über die Hälfte seines Strombedarfs selbst. Die Raumtemperaturen bleiben auch im Juni angenehm – und die Betriebskosten sind um fast zwei Drittel gesunken."
+      ],
+      "translation": [
+        "Depuis sa mise en service, le collège couvre lui-même plus de la moitié de ses besoins en électricité. Les températures restent agréables même en juin – et les frais d’exploitation ont baissé de près des deux tiers."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Kennzahl 1",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 24 pt fett #0F4C5C"
+      ],
+      "source": [
+        "–62 %"
+      ],
+      "translation": [
+        "–62 %"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Kennzahl Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 8.5 pt #5F6B6D"
+      ],
+      "source": [
+        "Energieverbrauch"
+      ],
+      "translation": [
+        "Consommation d’énergie"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Kennzahl 2",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 24 pt fett #0F4C5C"
+      ],
+      "source": [
+        "120 kWp"
+      ],
+      "translation": [
+        "120 kWc"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Kennzahl Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 8.5 pt #5F6B6D"
+      ],
+      "source": [
+        "Solarstrom auf dem Dach"
+      ],
+      "translation": [
+        "Photovoltaïque sur le toit"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Kennzahl Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 8.5 pt #5F6B6D"
+      ],
+      "source": [
+        "Schultage ausgefallen"
+      ],
+      "translation": [
+        "Jour de classe perdu"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Zitat",
+      "info": "Mengentext 128×16 mm",
+      "runs": [
+        "Vollkorn 9.2 pt kursiv #FFFFFF",
+        "PT Sans 7.5 pt fett #9BC53D"
+      ],
+      "source": [
+        "«Sauber geplant, pünktlich übergeben – die Lehrpersonen haben vom Umbau kaum etwas gemerkt.»  ",
+        "Stefan Rüegg, Schulpräsident"
+      ],
+      "translation": [
+        "« Bien planifié, livré dans les délais – les enseignants ont à peine remarqué les travaux. »  ",
+        "Stéphane Chevalley, directeur"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Lindenmann Energieplanung AG"
+      ],
+      "translation": [
+        "Jaccard Énergie SA"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Referenz",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.2 pt #BFD6D9"
+      ],
+      "source": [
+        "071 633 52 10 · www.lindenmann-energie.ch"
+      ],
+      "translation": [
+        "021 633 52 10 · www.jaccard-energie.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Referenz",
+      "kind": "name",
+      "page": 1,
+      "source": "Referenz",
+      "translation": "Référence",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Projektfoto",
+      "kind": "name",
+      "page": 1,
+      "source": "Projektfoto",
+      "translation": "Photo du projet",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Étiquette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Texte étiquette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Projekttitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Projekttitel",
+      "translation": "Titre du projet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Steckbrief Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Steckbrief Grund",
+      "translation": "Fond fiche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Steckbrief",
+      "kind": "name",
+      "page": 1,
+      "source": "Steckbrief",
+      "translation": "Fiche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Projektbeschrieb",
+      "kind": "name",
+      "page": 1,
+      "source": "Projektbeschrieb",
+      "translation": "Description du projet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Kennzahlen",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Kennzahlen",
+      "translation": "Filet chiffres clés",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kennzahl {}",
+      "translation": "Chiffre clé {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl 1 … Kennzahl 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Akzent {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Akzent {}",
+      "translation": "Accent {}",
+      "info": "Namensmuster für 3 Objekte (Akzent 1 … Akzent 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Text {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kennzahl Text {}",
+      "translation": "Texte chiffre clé {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl Text 1 … Kennzahl Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bande de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 1,
+      "source": "Zitat",
+      "translation": "Citation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Entreprise",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Innenbild Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Innenbild Rahmen",
+      "translation": "Cadre photo intérieure",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Innenbild Klassenzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Innenbild Klassenzimmer",
+      "translation": "Photo salle de classe",
+      "info": "Bild"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    }
+  ]
+}

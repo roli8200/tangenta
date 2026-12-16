@@ -218,7 +218,21 @@ Il tipo si sceglie nella barra delle proprietà:
 
 Tutti i tipi hanno **Smussatura a mano libera** e **Larghezza tratto** (per lo spruzzatore, **Dimensione oggetti**).
 
-La libreria con le miniature si apre con **Finestra > Finestre mobili > Supporto artistico**: un clic applica un tratto alla selezione; con «Salva» si memorizzano gli oggetti selezionati come pennellata propria o come elenco spruzzi. `Ctrl+K` (**Separa**) scompone un tratto di pennello o di spruzzo nelle parti colorate e nel tracciato.
+`Ctrl+K` (**Separa**) scompone un tratto di pennello o di spruzzo nelle parti colorate e nel tracciato.
+
+### Finestra mobile Supporto artistico {#docker-artistic}
+
+**Finestra > Finestre mobili > Supporto artistico** mostra la libreria dei tratti con le miniature.
+
+| Elemento | Effetto |
+|---|---|
+| Scelta in alto | **Usati di recente**, **Predefiniti**, **Pennelli**, **Elenchi spruzzi** o **Tratti personalizzati** |
+| Elenco | un clic applica il tratto agli oggetti selezionati; la barra di stato lo indica |
+| **Applica** | come un clic sul tratto evidenziato |
+| **Elimina** | elimina un tratto personalizzato dalla libreria |
+| **Salva gli oggetti selezionati come:** | **Pennellata** (gli oggetti vengono allungati lungo il tracciato) o **Elenco spruzzi** (gli oggetti vengono spruzzati lungo il tracciato), con **Nome** e **Salva**; a questo scopo gli oggetti devono avere un riempimento o un contorno |
+
+I tratti personalizzati compaiono poi sotto **Tratti personalizzati** e nella barra delle proprietà dello strumento.
 
 ## Rettangolo {#tool-rectangle}
 
@@ -279,7 +293,8 @@ Lo strumento **Testo** (`F8`):
 ## Tabella {#tool-table}
 
 - Con **Tabella** trascinare una tabella. Righe e colonne provengono da **Strumenti > Opzioni …**, pagina **Strumento Tabella**.
-- Un clic in una cella avvia la modifica; digitare il testo.
+- Un clic in una cella avvia la modifica; digitare il testo. Con lo strumento Puntatore basta un doppio clic nella cella. Il cursore si trova alla fine del contenuto e il testo digitato si aggiunge.
+- `Ctrl+A` seleziona l'intero contenuto della cella; il testo digitato dopo lo sostituisce, `Backspace` o `Del` svuota la cella, un tasto freccia annulla la selezione.
 - A seconda dell'opzione, `Tab` passa alla cella successiva o inserisce un carattere di tabulazione; `Shift+Tab` torna indietro. I tasti freccia cambiano cella se la cella è vuota.
 - `Shift`+clic o il trascinamento sulle celle seleziona un intervallo.
 - Un colore della tavolozza (clic sinistro) colora lo sfondo della cella corrente.
@@ -293,6 +308,44 @@ Copiare celle in Excel o LibreOffice Calc e incollarle in TANGENTA con `Ctrl+V`:
 - **Una tabella selezionata:** vengono sostituiti solo i valori, a partire dalla prima cella. Font, colori, bordi e larghezze delle colonne restano; le righe o colonne mancanti vengono aggiunte nel formato dell'ultima. In questo modo si aggiorna con nuovi numeri una tabella ben impaginata.
 - **Tabella in modifica:** i valori iniziano dalla cella corrente; al termine, l'intervallo incollato è selezionato.
 - Una singola cella senza una tabella selezionata diventa testo. **Modifica > Incolla speciale …** offre inoltre la scelta tra **Tabella (Excel, Calc)** e **Immagine**.
+
+### Crea nuova tabella {#dlg-new-table}
+
+**Tabella > Crea nuova tabella …** crea una tabella al centro della pagina corrente, senza doverla trascinare.
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Righe:** | numero di righe (da 1 a 200) | come in **Strumenti > Opzioni … > Area di lavoro > Casella degli strumenti > Strumento Tabella** |
+| **Colonne:** | numero di colonne (da 1 a 200) | idem |
+| **Altezza:** | altezza dell'intera tabella in mm; le righe la suddividono in parti uguali | 60 mm |
+| **Larghezza:** | larghezza dell'intera tabella in mm; le colonne la suddividono in parti uguali | 120 mm |
+
+I campi accettano calcoli (`297/2`). **OK** crea la tabella, con un solo passaggio di annullamento.
+
+### Importa tabella {#dlg-table-import}
+
+La finestra di dialogo **Importa tabella** compare quando si incollano celle da Excel o Calc (`Ctrl+V`, nulla selezionato), quando si sceglie un file di tabella con **Tabella > Importa tabella (CSV, Excel, Calc) …** o quando lo si apre con **File > Importa …**. In alto è indicato che cosa viene inserito («Inserisci … come tabella.»).
+
+| Campo | Effetto |
+|---|---|
+| **Foglio:** | solo per file con più fogli: quale foglio |
+| **Importa: una copia dei dati, indipendente dal file** | (predefinito) i valori entrano una sola volta nel documento |
+| **Collega: se il file cambia, TANGENTA applica le modifiche automaticamente** | la tabella resta collegata al file. Questa scelta esiste solo per l'importazione di un file, non dagli Appunti |
+| **Area visibile** | quale parte della tabella è visibile sulla pagina, vedere [Impostare la sezione visibile](#dlg-table-window) |
+
+**Inserisci** crea la tabella.
+
+### Impostare la sezione visibile {#dlg-table-window}
+
+Una tabella grande non deve stare tutta sulla pagina: la sezione determina quali righe e colonne sono visibili. La si imposta durante l'importazione (area **Area visibile**) oppure in seguito, per una tabella selezionata, con **Tabella > Sezione > Imposta la sezione visibile …** (anche nel menu contestuale della tabella). Entrambe mostrano la stessa cosa:
+
+- **Anteprima** come in un foglio di calcolo, con le lettere delle colonne e i numeri delle righe. Selezionare con il mouse l'area che deve essere visibile. L'area è una cornice con maniglie: trascinando gli angoli e i bordi la si modifica, trascinando all'interno la si sposta, trascinando all'esterno si seleziona di nuovo. Un clic sulle lettere delle colonne o sui numeri delle righe seleziona colonne o righe intere.
+- **Visibile da** … **a** …: la stessa area come indirizzi di cella, ad esempio `A1` a `P34`.
+- **Mostra tutto**: l'intera tabella.
+- **Righe di intestazione fisse:** e **Colonne fisse a sinistra:** restano ferme durante lo scorrimento (nell'anteprima con sfondo blu), ad esempio la riga dei titoli.
+- Sotto, un riepilogo, ad esempio «Visibile: Righe 1–20 di 300, più la riga di intestazione 1; tutte le 6 colonne.» Se non è visibile tutto, scorrere sulla pagina con la rotellina del mouse, `Shift`+rotellina o le barre di scorrimento della tabella.
+
+**Applica** (o **Inserisci** durante l'importazione) imposta la sezione.
 
 Nel menu **Tabella** si trovano **Crea nuova tabella …**, **Converti testo in tabella …**, l'inserimento, la selezione e l'eliminazione di righe e colonne, **Distribuisci righe uniformemente**, **Distribuisci colonne uniformemente** e **Unisci celle** (`Ctrl+M`).
 

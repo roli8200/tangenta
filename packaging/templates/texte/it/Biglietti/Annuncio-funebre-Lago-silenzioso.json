@@ -1,0 +1,413 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Trauerkarte-Stiller-See.vte",
+  "sourceHash": "5241d52c48e850a9",
+  "language": "it",
+  "title": {
+    "source": "Trauerkarte Stiller See",
+    "translation": "Annuncio funebre – Lago silenzioso"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Leitspruch",
+      "info": "Mengentext 77×20 mm",
+      "runs": [
+        "Crimson Pro 10.5 pt kursiv #2F3236"
+      ],
+      "source": [
+        "Still ist es geworden."
+      ],
+      "translation": [
+        "Ora tutto tace."
+      ]
+    },
+    {
+      "key": "text/5/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Leitspruch",
+      "info": "Mengentext 77×20 mm",
+      "runs": [
+        "Crimson Pro 10.5 pt kursiv #2F3236"
+      ],
+      "source": [
+        "Doch was du uns geschenkt hast, bleibt."
+      ],
+      "translation": [
+        "Ma ciò che ci hai donato resta."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 7.8 pt kursiv #6E7176"
+      ],
+      "source": [
+        "In Liebe und Dankbarkeit nehmen wir Abschied von"
+      ],
+      "translation": [
+        "Con amore e gratitudine diamo l’ultimo saluto a"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 15.5 pt fett #2F3236"
+      ],
+      "source": [
+        "Walter Hofstetter-Brunner"
+      ],
+      "translation": [
+        "Giovanni Bernasconi-Rossi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Daten",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 8.6 pt #6E7176"
+      ],
+      "source": [
+        "12. Mai 1941 – 27. November 2027"
+      ],
+      "translation": [
+        "12 maggio 1941 – 27 novembre 2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 8.2 pt #2F3236"
+      ],
+      "source": [
+        "Nach einem erfüllten Leben ist unser lieber Ehemann, Vater und Grossvater im Kreise seiner Familie friedlich eingeschlafen. Wir sind dankbar für die gemeinsamen Jahre und alles, was er uns geschenkt hat."
+      ],
+      "translation": [
+        "Dopo una vita piena, il nostro caro marito, papà e nonno si è spento serenamente circondato dall’affetto dei suoi cari. Siamo grati per gli anni trascorsi insieme e per tutto ciò che ci ha donato."
+      ],
+      "style": "Trauer Text"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 8.2 pt #2F3236"
+      ],
+      "source": [
+        "Die Abdankung findet am Freitag, 3. Dezember 2027, um 14 Uhr in der reformierten Kirche Talwil statt. Die Urnenbeisetzung erfolgt im engsten Familienkreis."
+      ],
+      "translation": [
+        "Il funerale avrà luogo venerdì 3 dicembre 2027 alle ore 14 nella chiesa parrocchiale di Sorengo. La deposizione dell’urna avverrà in forma strettamente privata."
+      ],
+      "style": "Trauer Text"
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Anstelle von Blumen gedenke man der Spitex Talwil,"
+      ],
+      "translation": [
+        "Anziché fiori, si ricordi il Servizio di cure a domicilio del Luganese,"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "IBAN CH00 0000 0000 0000 0000 0, Vermerk «Walter Hofstetter»."
+      ],
+      "translation": [
+        "IBAN CH00 0000 0000 0000 0000 0, causale «Giovanni Bernasconi»."
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "In stiller Trauer",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 6.6 pt fett Sperrung 260 #6E7176"
+      ],
+      "source": [
+        "IN STILLER TRAUER"
+      ],
+      "translation": [
+        "CON IMMENSO DOLORE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Familie",
+      "info": "Mengentext 83×20 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Margrit Hofstetter-Brunner"
+      ],
+      "translation": [
+        "Maria Bernasconi-Rossi"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Familie",
+      "info": "Mengentext 83×20 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Daniel und Karin Hofstetter mit Lea und Jan"
+      ],
+      "translation": [
+        "Daniele e Carla Bernasconi con Lea e Matteo"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Familie",
+      "info": "Mengentext 83×20 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Susanne und Peter Graf-Hofstetter mit Noah"
+      ],
+      "translation": [
+        "Silvia e Pietro Ferrari-Bernasconi con Noè"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Traueradresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 6.4 pt #9EA2A8"
+      ],
+      "source": [
+        "Traueradresse: Margrit Hofstetter, Lindenstrasse 8, 8634 Talwil"
+      ],
+      "translation": [
+        "Indirizzo per le condoglianze: Maria Bernasconi, Via dei Tigli 8, 6924 Sorengo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Carta",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Aquarell See",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell See",
+      "translation": "Lago ad acquerello",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bildrand",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrand",
+      "translation": "Bordo immagine",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Leitspruch",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitspruch",
+      "translation": "Motto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Innenseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Innenseite",
+      "translation": "Interno",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Daten",
+      "kind": "name",
+      "page": 2,
+      "source": "Daten",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/In stiller Trauer",
+      "kind": "name",
+      "page": 2,
+      "source": "In stiller Trauer",
+      "translation": "Con immenso dolore",
+      "info": "Text"
+    },
+    {
+      "key": "name/Familie",
+      "kind": "name",
+      "page": 2,
+      "source": "Familie",
+      "translation": "Famiglia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Traueradresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Traueradresse",
+      "translation": "Indirizzo condoglianze",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Trauer Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Trauer Text",
+      "translation": "Testo lutto"
+    },
+    {
+      "key": "style/paragraph/Trauer Klein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Trauer Klein",
+      "translation": "Lutto piccolo"
+    }
+  ]
+}

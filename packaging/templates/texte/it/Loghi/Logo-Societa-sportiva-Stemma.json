@@ -1,0 +1,2143 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-Sportverein-Wappen.vte",
+ "sourceHash": "1ac009cbb714bd99",
+ "language": "it",
+ "title": {
+  "source": "Logo-Entwurf Sportverein (Wappen)",
+  "translation": "Bozza di logo – Società sportiva (stemma)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 220 #1d3e9e"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "BOZZA DI LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 17 pt fett #13234f"
+   ],
+   "source": [
+    "FC Talwil · Fussballclub seit 1921"
+   ],
+   "translation": [
+    "FC Arbedo · Società calcistica dal 1921"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 220 #1d3e9e"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "LOGO PRINCIPALE"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 9 pt #5b6584"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Bozza 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 200 #1d3e9e"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "IDEA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Barlow Condensed 9 pt #13234f"
+   ],
+   "source": [
+    "Ein klassisches Wappenschild mit kräftiger Diagonale: Sie steht für Tempo und Zusammenhalt. Die Initialen in einer Schablonenschrift erinnern an Trikotnummern, das Schildhaupt trägt das Gründungsjahr."
+   ],
+   "translation": [
+    "Uno stemma classico con una decisa diagonale, simbolo di velocità e coesione. Le iniziali in stencil ricordano i numeri di maglia, il capo dello scudo porta l’anno di fondazione."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/24/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Barlow Condensed 9 pt #13234f"
+   ],
+   "source": [
+    "Königsblau und Gelb sind die Vereinsfarben, Weiss hält die Teile sauber auseinander."
+   ],
+   "translation": [
+    "Blu reale e giallo sono i colori della società; il bianco separa nettamente le parti."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 200 #1d3e9e"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "UTILIZZO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "Barlow Condensed 9 pt #13234f"
+   ],
+   "source": [
+    "Trikots, Trainingsanzüge, Matchplakate, Vereinsstempel, Website und Fahnen. Für Stickerei die Variante ohne Zusatzzeile verwenden."
+   ],
+   "translation": [
+    "Maglie, tute, locandine delle partite, timbro della società, sito web e bandiere. Per il ricamo usare la versione senza descrittore."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 28.2523 pt fett Sperrung 120 #1d3e9e"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 64.6764 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Vereinsname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 40.0241 pt fett Sperrung 80 #1d3e9e"
+   ],
+   "source": [
+    "FC TALWIL"
+   ],
+   "translation": [
+    "FC ARBEDO"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 16.0096 pt fett Sperrung 200 #5b6584"
+   ],
+   "source": [
+    "FUSSBALLCLUB · SEIT 1921"
+   ],
+   "translation": [
+    "SOCIETÀ CALCISTICA · DAL 1921"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 200 #1d3e9e"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COLORI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Königsblau"
+   ],
+   "translation": [
+    "Blu reale"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Königsblau",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "HEX  #1D3E9E"
+   ],
+   "translation": [
+    "HEX  #1D3E9E"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/32/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Königsblau",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "RGB  29  62  158"
+   ],
+   "translation": [
+    "RGB  29  62  158"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/32/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Königsblau",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "CMYK  84  66  13  29"
+   ],
+   "translation": [
+    "CMYK  84  66  13  29"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Gelb"
+   ],
+   "translation": [
+    "Giallo"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Gelb",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "HEX  #FFC20E"
+   ],
+   "translation": [
+    "HEX  #FFC20E"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/36/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Gelb",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "RGB  255  194  14"
+   ],
+   "translation": [
+    "RGB  255  194  14"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/36/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Gelb",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "CMYK  0  24  95  0"
+   ],
+   "translation": [
+    "CMYK  0  24  95  0"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Weiss"
+   ],
+   "translation": [
+    "Bianco"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "HEX  #FFFFFF"
+   ],
+   "translation": [
+    "HEX  #FFFFFF"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "RGB  255  255  255"
+   ],
+   "translation": [
+    "RGB  255  255  255"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/40/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Barlow Condensed 7.2 pt #13234f"
+   ],
+   "source": [
+    "CMYK  0  0  0  0"
+   ],
+   "translation": [
+    "CMYK  0  0  0  0"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 200 #1d3e9e"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "CARATTERI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 28 pt fett #13234f"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Saira Stencil Bold"
+   ],
+   "translation": [
+    "Saira Stencil Bold"
+   ]
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Initialen, Rückennummern"
+   ],
+   "translation": [
+    "Iniziali, numeri di maglia"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 28 pt fett #13234f"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Barlow Condensed Bold"
+   ],
+   "translation": [
+    "Barlow Condensed Bold"
+   ]
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Vereinsname, Titel und Texte"
+   ],
+   "translation": [
+    "Nome della società, titoli e testi"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 220 #1d3e9e"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "BOZZA DI LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 17 pt fett #13234f"
+   ],
+   "source": [
+    "FC Talwil · Fussballclub seit 1921"
+   ],
+   "translation": [
+    "FC Arbedo · Società calcistica dal 1921"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.5 pt fett Sperrung 220 #1d3e9e"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTI E APPLICAZIONI"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 9 pt #5b6584"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Bozza 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Negativo"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Auf Königsblau: Schild weiss umrandet, Name weiss."
+   ],
+   "translation": [
+    "Su blu reale: scudo e nome in bianco."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 12.996 pt fett Sperrung 120 #1d3e9e"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 29.7511 pt fett Sperrung 30 #1d3e9e"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Vereinsname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 18.4111 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "FC TALWIL"
+   ],
+   "translation": [
+    "FC ARBEDO"
+   ]
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.36443 pt fett Sperrung 200 #ffc20e"
+   ],
+   "source": [
+    "FUSSBALLCLUB · SEIT 1921"
+   ],
+   "translation": [
+    "SOCIETÀ CALCISTICA · DAL 1921"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Monocromatico"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Für Stempel, Stickerei und Fax: nur Königsblau."
+   ],
+   "translation": [
+    "Timbri e ricamo: solo blu reale."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 12.996 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 29.7511 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Vereinsname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 18.4111 pt fett Sperrung 80 #1d3e9e"
+   ],
+   "source": [
+    "FC TALWIL"
+   ],
+   "translation": [
+    "FC ARBEDO"
+   ]
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 7.36443 pt fett Sperrung 200 #1d3e9e"
+   ],
+   "source": [
+    "FUSSBALLCLUB · SEIT 1921"
+   ],
+   "translation": [
+    "SOCIETÀ CALCISTICA · DAL 1921"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Solo simbolo"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Das Wappen ohne Namen für Trikot und Wimpel."
+   ],
+   "translation": [
+    "Lo stemma senza nome per maglie e gagliardetti."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 17.4938 pt fett Sperrung 120 #1d3e9e"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 40.0476 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Dimensione minima 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Kleinste Höhe mit Name und Zusatz."
+   ],
+   "translation": [
+    "Altezza minima con nome e descrittore."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 4.52037 pt fett Sperrung 120 #1d3e9e"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 10.3482 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Vereinsname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.40385 pt fett Sperrung 80 #1d3e9e"
+   ],
+   "source": [
+    "FC TALWIL"
+   ],
+   "translation": [
+    "FC ARBEDO"
+   ]
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 2.56154 pt fett Sperrung 200 #5b6584"
+   ],
+   "source": [
+    "FUSSBALLCLUB · SEIT 1921"
+   ],
+   "translation": [
+    "SOCIETÀ CALCISTICA · DAL 1921"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.5 pt #5b6584"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Area di rispetto"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, die Versalhöhe des Namens."
+   ],
+   "translation": [
+    "Spazio libero di almeno x, l’altezza delle maiuscole."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 11.3009 pt fett Sperrung 120 #1d3e9e"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 25.8705 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Vereinsname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 16.0096 pt fett Sperrung 80 #1d3e9e"
+   ],
+   "source": [
+    "FC TALWIL"
+   ],
+   "translation": [
+    "FC ARBEDO"
+   ]
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.40385 pt fett Sperrung 200 #5b6584"
+   ],
+   "source": [
+    "FUSSBALLCLUB · SEIT 1921"
+   ],
+   "translation": [
+    "SOCIETÀ CALCISTICA · DAL 1921"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.5 pt #6f86c8"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.5 pt #6f86c8"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.5 pt #6f86c8"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.5 pt #6f86c8"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Anwendung Trikot"
+   ],
+   "translation": [
+    "Applicazione: maglia"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Wappen gestickt auf der Brust, Streifen in Gelb."
+   ],
+   "translation": [
+    "Stemma ricamato sul petto, striscia gialla."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 4.13048 pt fett Sperrung 120 #1d3e9e"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/187/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 9.45569 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "text/192/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 8.5 pt fett #13234f"
+   ],
+   "source": [
+    "Anwendung Stempel"
+   ],
+   "translation": [
+    "Applicazione: timbro"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/193/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Barlow Condensed 7.5 pt #5b6584"
+   ],
+   "source": [
+    "Gummistempel rund, 40 mm, Farbe Königsblau."
+   ],
+   "translation": [
+    "Timbro tondo, 40 mm, inchiostro blu reale."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/199/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Stempelschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Barlow Condensed 13.7683 pt fett Sperrung 160 #1d3e9e"
+   ],
+   "source": [
+    "FC TALWIL"
+   ],
+   "translation": [
+    "FC ARBEDO"
+   ]
+  },
+  {
+   "key": "text/200/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Stempelschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Barlow Condensed 13.7683 pt fett Sperrung 160 #1d3e9e"
+   ],
+   "source": [
+    "GEGRÜNDET 1921"
+   ],
+   "translation": [
+    "FONDATO NEL 1921"
+   ]
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gründungsjahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 6.07424 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "1921"
+   ],
+   "translation": [
+    "1921"
+   ]
+  },
+  {
+   "key": "text/213/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Initialen",
+   "info": "Grafiktext",
+   "runs": [
+    "Saira Stencil 13.9054 pt fett Sperrung 30 #ffffff"
+   ],
+   "source": [
+    "FCT"
+   ],
+   "translation": [
+    "FCA"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Logo principale",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Sfondo carta",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Etichetta pagina",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Bozza",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filetto intestazione",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Rubrica idea",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Testo idea",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Rubrica utilizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Testo utilizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Wappen",
+   "kind": "name",
+   "page": 1,
+   "source": "Wappen",
+   "translation": "Stemma",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Schild",
+   "kind": "name",
+   "page": 1,
+   "source": "Schild",
+   "translation": "Scudo",
+   "info": "SuperClip (8×)"
+  },
+  {
+   "key": "name/Schildrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Schildrand",
+   "translation": "Contorno scudo",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Schildfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Schildfeld",
+   "translation": "Campo dello scudo",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Diagonale",
+   "kind": "name",
+   "page": 1,
+   "source": "Diagonale",
+   "translation": "Diagonale",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Schildhaupt",
+   "kind": "name",
+   "page": 1,
+   "source": "Schildhaupt",
+   "translation": "Capo",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Trennlinie Haupt",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie Haupt",
+   "translation": "Filetto del capo",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Schildlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schildlinie",
+   "translation": "Filetto dello scudo",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Gründungsjahr",
+   "kind": "name",
+   "page": 1,
+   "source": "Gründungsjahr",
+   "translation": "Anno di fondazione",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Stella",
+   "info": "Kurve (18×)"
+  },
+  {
+   "key": "name/Initialen",
+   "kind": "name",
+   "page": 1,
+   "source": "Initialen",
+   "translation": "Iniziali",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Vereinsname",
+   "kind": "name",
+   "page": 1,
+   "source": "Vereinsname",
+   "translation": "Nome della società",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descrittore",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Rubrica colori",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Königsblau",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Königsblau",
+   "translation": "Colore blu reale",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Königsblau",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Königsblau",
+   "translation": "Campione blu reale",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Nome colore",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Königsblau",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Königsblau",
+   "translation": "Valori blu reale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Gelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Gelb",
+   "translation": "Colore giallo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Gelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Gelb",
+   "translation": "Campione giallo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Gelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Gelb",
+   "translation": "Valori giallo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Weiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Weiss",
+   "translation": "Colore bianco",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Weiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Weiss",
+   "translation": "Campione bianco",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Weiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Weiss",
+   "translation": "Valori bianco",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Rubrica caratteri",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Saira Stencil",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Saira Stencil",
+   "translation": "Carattere Saira Stencil",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Campione carattere",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Nome carattere",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Uso",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Barlow Condensed",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Barlow Condensed",
+   "translation": "Carattere Barlow Condensed",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Varianti",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variante negativo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Riquadro negativo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Titolo riquadro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Descrizione riquadro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variante monocromatico",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Riquadro monocromatico",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variante simbolo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Riquadro simbolo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variante dimensione minima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Riquadro dimensione minima",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Quota",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Valore quota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variante area di rispetto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Riquadro area di rispetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Area di rispetto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Cornice area di rispetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Riquadro logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Quota x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante Trikot",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Trikot",
+   "translation": "Variante maglia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Trikot",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Trikot",
+   "translation": "Riquadro maglia",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Trikot",
+   "kind": "name",
+   "page": 2,
+   "source": "Trikot",
+   "translation": "Maglia",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 2,
+   "source": "Streifen",
+   "translation": "Striscia",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Trikotform",
+   "kind": "name",
+   "page": 2,
+   "source": "Trikotform",
+   "translation": "Forma della maglia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Trikotstreifen",
+   "kind": "name",
+   "page": 2,
+   "source": "Trikotstreifen",
+   "translation": "Striscia della maglia",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kragen",
+   "kind": "name",
+   "page": 2,
+   "source": "Kragen",
+   "translation": "Colletto",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ärmelbund links",
+   "kind": "name",
+   "page": 2,
+   "source": "Ärmelbund links",
+   "translation": "Polsino sinistro",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ärmelbund rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Ärmelbund rechts",
+   "translation": "Polsino destro",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Variante Stempel",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Stempel",
+   "translation": "Variante timbro",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Stempel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Stempel",
+   "translation": "Riquadro timbro",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Stempel",
+   "kind": "name",
+   "page": 2,
+   "source": "Stempel",
+   "translation": "Timbro",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stempelrand aussen",
+   "kind": "name",
+   "page": 2,
+   "source": "Stempelrand aussen",
+   "translation": "Bordo esterno del timbro",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stempelrand innen",
+   "kind": "name",
+   "page": 2,
+   "source": "Stempelrand innen",
+   "translation": "Bordo interno del timbro",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stempelring",
+   "kind": "name",
+   "page": 2,
+   "source": "Stempelring",
+   "translation": "Anello del timbro",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Pfad Stempelschrift oben",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfad Stempelschrift oben",
+   "translation": "Tracciato scritta timbro sopra",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfad Stempelschrift unten",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfad Stempelschrift unten",
+   "translation": "Tracciato scritta timbro sotto",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Stempelschrift oben",
+   "kind": "name",
+   "page": 2,
+   "source": "Stempelschrift oben",
+   "translation": "Scritta timbro sopra",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stempelschrift unten",
+   "kind": "name",
+   "page": 2,
+   "source": "Stempelschrift unten",
+   "translation": "Scritta timbro sotto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Etichetta intestazione"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Titolo intestazione"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Titolo riquadro"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Testo riquadro"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Valori colore"
+  }
+ ]
+}

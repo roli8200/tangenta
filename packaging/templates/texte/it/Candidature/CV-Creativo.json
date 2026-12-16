@@ -1,0 +1,1485 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Lebenslauf-Kreativ.vte",
+ "sourceHash": "b702ce408c86c6ca",
+ "language": "it",
+ "title": {
+  "source": "Lebenslauf kreativ",
+  "translation": "Curriculum vitae – Creativo"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 17 pt #f6efe6"
+   ],
+   "source": [
+    "Kontakt"
+   ],
+   "translation": [
+    "Contatto"
+   ],
+   "style": "Leistentitel"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontaktangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "079 615 22 48"
+   ],
+   "translation": [
+    "079 615 22 48"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontaktangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "hallo@leagerber.ch"
+   ],
+   "translation": [
+    "ciao@leagalli.ch"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontaktangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "leagerber.ch"
+   ],
+   "translation": [
+    "leagalli.ch"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontaktangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Mühleweg 5, 4900 Aarbrugg"
+   ],
+   "translation": [
+    "Via del Mulino 5, 6900 Lugano"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Kompetenzen",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 17 pt #f6efe6"
+   ],
+   "source": [
+    "Kompetenzen"
+   ],
+   "translation": [
+    "Competenze"
+   ],
+   "style": "Leistentitel"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Editorial Design"
+   ],
+   "translation": [
+    "Design editoriale"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Typografie"
+   ],
+   "translation": [
+    "Tipografia"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Illustration"
+   ],
+   "translation": [
+    "Illustrazione"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Social Media"
+   ],
+   "translation": [
+    "Social media"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Bewegtbild"
+   ],
+   "translation": [
+    "Video e animazione"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Sprachen",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 17 pt #f6efe6"
+   ],
+   "source": [
+    "Sprachen"
+   ],
+   "translation": [
+    "Lingue"
+   ],
+   "style": "Leistentitel"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Deutsch"
+   ],
+   "translation": [
+    "Italiano"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Englisch"
+   ],
+   "translation": [
+    "Tedesco"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Französisch"
+   ],
+   "translation": [
+    "Inglese"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Italienisch"
+   ],
+   "translation": [
+    "Francese"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Interessen",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 17 pt #f6efe6"
+   ],
+   "source": [
+    "Interessen"
+   ],
+   "translation": [
+    "Interessi"
+   ],
+   "style": "Leistentitel"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Interessen",
+   "info": "Mengentext 48×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #f6efe6"
+   ],
+   "source": [
+    "Siebdruck, Bouldern, Flohmärkte und Kochen mit Freunden"
+   ],
+   "translation": [
+    "Serigrafia, arrampicata, mercatini e cucina con gli amici"
+   ],
+   "style": "Leistentext"
+  },
+  {
+   "key": "qr/74/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "QR-Code Portfolio",
+   "info": "QR-Code (url): url",
+   "source": "https://leagerber.ch",
+   "translation": "https://leagalli.ch"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Text Portfolio",
+   "info": "Mengentext 19×24 mm",
+   "runs": [
+    "Le Murmure 15 pt #1f5f5b"
+   ],
+   "source": [
+    "Portfolio"
+   ],
+   "translation": [
+    "Portfolio"
+   ]
+  },
+  {
+   "key": "text/75/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Text Portfolio",
+   "info": "Mengentext 19×24 mm",
+   "runs": [
+    "Rubik 7.6 pt #253331"
+   ],
+   "source": [
+    "Projekte und Arbeiten online"
+   ],
+   "translation": [
+    "Progetti e lavori online"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 64 pt #1f5f5b"
+   ],
+   "source": [
+    "Lea Gerber"
+   ],
+   "translation": [
+    "Lea Galli"
+   ]
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Beruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10 pt fett Sperrung 120 #c8553d"
+   ],
+   "source": [
+    "GRAFIKERIN UND CONTENT DESIGNERIN"
+   ],
+   "translation": [
+    "GRAFICA E CONTENT DESIGNER"
+   ]
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Über mich",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 21 pt #1f5f5b"
+   ],
+   "source": [
+    "Über mich"
+   ],
+   "translation": [
+    "Chi sono"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Profiltext",
+   "info": "Mengentext 106×21.7716 mm",
+   "runs": [
+    "Rubik 9.3 pt #253331"
+   ],
+   "source": [
+    "Ich gestalte Marken, Magazine und Kampagnen, die man gerne anschaut und sofort versteht. Gelernt habe ich in einer Druckerei; heute verbinde ich Typografie, Illustration und Bewegtbild und suche ein Team, in dem gute Ideen schnell sichtbar werden."
+   ],
+   "translation": [
+    "Progetto marchi, riviste e campagne che si guardano volentieri e si capiscono subito. Mi sono formata in una tipografia; oggi unisco tipografia, illustrazione e video e cerco un team in cui le buone idee prendano forma in fretta."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Berufserfahrung",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 21 pt #1f5f5b"
+   ],
+   "source": [
+    "Berufserfahrung"
+   ],
+   "translation": [
+    "Esperienza professionale"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.4 pt fett Sperrung 40 #c8553d"
+   ],
+   "source": [
+    "seit 2022"
+   ],
+   "translation": [
+    "dal 2022"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/97/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 10.4 pt fett #1f5f5b"
+   ],
+   "source": [
+    "Content Designerin"
+   ],
+   "translation": [
+    "Content designer"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/97/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.6 pt #5e6b69"
+   ],
+   "source": [
+    "Agentur Kornfeld, Aarbrugg"
+   ],
+   "translation": [
+    "Agenzia Campograno, Lugano"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/97/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.8 pt #253331"
+   ],
+   "source": [
+    "Kampagnen für Kultur und Tourismus, Serien für soziale Medien, kurze Filme für Websites und Messen."
+   ],
+   "translation": [
+    "Campagne per cultura e turismo, serie per i social media, brevi filmati per siti web e fiere."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.4 pt fett Sperrung 40 #c8553d"
+   ],
+   "source": [
+    "2019 – 2022"
+   ],
+   "translation": [
+    "2019 – 2022"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/99/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 10.4 pt fett #1f5f5b"
+   ],
+   "source": [
+    "Grafikerin"
+   ],
+   "translation": [
+    "Grafica"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/99/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.6 pt #5e6b69"
+   ],
+   "source": [
+    "Studio Mittelland, Seewil"
+   ],
+   "translation": [
+    "Studio Pianura, Bellinzona"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/99/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.8 pt #253331"
+   ],
+   "source": [
+    "Gestaltung von zwei Kundenmagazinen, Erscheinungsbilder für kleine Unternehmen, Illustrationen."
+   ],
+   "translation": [
+    "Grafica di due riviste clienti, immagini coordinate per piccole imprese, illustrazioni."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.4 pt fett Sperrung 40 #c8553d"
+   ],
+   "source": [
+    "2017 – 2019"
+   ],
+   "translation": [
+    "2017 – 2019"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/101/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 10.4 pt fett #1f5f5b"
+   ],
+   "source": [
+    "Junior-Grafikerin"
+   ],
+   "translation": [
+    "Grafica junior"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/101/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.6 pt #5e6b69"
+   ],
+   "source": [
+    "Druckerei Lindenhof AG, Bergmatt"
+   ],
+   "translation": [
+    "Tipografia Al Tiglio SA, Locarno"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/101/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 94×23.4965 mm",
+   "runs": [
+    "Rubik 8.8 pt #253331"
+   ],
+   "source": [
+    "Druckvorstufe, Layouts für Broschüren und Plakate, Beratung am Kundenschalter."
+   ],
+   "translation": [
+    "Prestampa, impaginazione di opuscoli e manifesti, consulenza allo sportello."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Ausbildung",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 21 pt #1f5f5b"
+   ],
+   "source": [
+    "Ausbildung"
+   ],
+   "translation": [
+    "Formazione"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×15.8447 mm",
+   "runs": [
+    "Rubik 8.4 pt fett Sperrung 40 #c8553d"
+   ],
+   "source": [
+    "2021 – 2023"
+   ],
+   "translation": [
+    "2021 – 2023"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/113/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×15.8447 mm",
+   "runs": [
+    "Rubik 10.4 pt fett #1f5f5b"
+   ],
+   "source": [
+    "Dipl. Gestalterin HF Visuelle Gestaltung"
+   ],
+   "translation": [
+    "Designer SSS in comunicazione visiva"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/113/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 94×15.8447 mm",
+   "runs": [
+    "Rubik 8.6 pt #5e6b69"
+   ],
+   "source": [
+    "Schule für Gestaltung Aarbrugg, berufsbegleitend"
+   ],
+   "translation": [
+    "Scuola d’arte applicata di Lugano, in parallelo al lavoro"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×15.8447 mm",
+   "runs": [
+    "Rubik 8.4 pt fett Sperrung 40 #c8553d"
+   ],
+   "source": [
+    "2013 – 2017"
+   ],
+   "translation": [
+    "2013 – 2017"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/115/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×15.8447 mm",
+   "runs": [
+    "Rubik 10.4 pt fett #1f5f5b"
+   ],
+   "source": [
+    "Grafikerin EFZ mit Berufsmaturität"
+   ],
+   "translation": [
+    "Grafica AFC con maturità professionale"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/115/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 94×15.8447 mm",
+   "runs": [
+    "Rubik 8.6 pt #5e6b69"
+   ],
+   "source": [
+    "Schule für Gestaltung Aarbrugg"
+   ],
+   "translation": [
+    "Scuola d’arte applicata di Lugano"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Auszeichnungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Le Murmure 21 pt #1f5f5b"
+   ],
+   "source": [
+    "Auszeichnungen"
+   ],
+   "translation": [
+    "Riconoscimenti"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Liste Auszeichnungen",
+   "info": "Mengentext 106×16 mm",
+   "runs": [
+    "Rubik 8.8 pt fett #c8553d",
+    "Rubik 8.8 pt #253331"
+   ],
+   "source": [
+    "2024  ",
+    "Anerkennungspreis im Plakatwettbewerb der Stadt Aarbrugg"
+   ],
+   "translation": [
+    "2024  ",
+    "Menzione al concorso di manifesti della Città di Lugano"
+   ]
+  },
+  {
+   "key": "text/124/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Liste Auszeichnungen",
+   "info": "Mengentext 106×16 mm",
+   "runs": [
+    "Rubik 8.8 pt fett #c8553d",
+    "Rubik 8.8 pt #253331"
+   ],
+   "source": [
+    "2023  ",
+    "Jurymitglied beim Jugend-Fotowettbewerb Seewil"
+   ],
+   "translation": [
+    "2023  ",
+    "Membro della giuria del concorso fotografico giovani"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lebenslauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebenslauf",
+   "translation": "CV",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Seitenleiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenleiste",
+   "translation": "Barra laterale",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Seitenleiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Seitenleiste",
+   "translation": "Fondo barra laterale",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kreis hinter Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis hinter Foto",
+   "translation": "Cerchio dietro la foto",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto",
+   "translation": "Foto",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Foto Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Rahmen",
+   "translation": "Cornice foto",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Titel Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Kontakt",
+   "translation": "Titolo contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Symbol Telefon",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Telefon",
+   "translation": "Icona telefono",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Gehäuse",
+   "kind": "name",
+   "page": 1,
+   "source": "Gehäuse",
+   "translation": "Scocca",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Taste",
+   "kind": "name",
+   "page": 1,
+   "source": "Taste",
+   "translation": "Tasto",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Kontaktangabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontaktangabe",
+   "translation": "Recapito",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Symbol E-Mail",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol E-Mail",
+   "translation": "Icona e-mail",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umschlag",
+   "kind": "name",
+   "page": 1,
+   "source": "Umschlag",
+   "translation": "Busta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Klappe",
+   "kind": "name",
+   "page": 1,
+   "source": "Klappe",
+   "translation": "Linguetta",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Symbol Web",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Web",
+   "translation": "Icona web",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel",
+   "translation": "Globo",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Meridian",
+   "kind": "name",
+   "page": 1,
+   "source": "Meridian",
+   "translation": "Meridiano",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Äquator",
+   "kind": "name",
+   "page": 1,
+   "source": "Äquator",
+   "translation": "Equatore",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Symbol Ort",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Ort",
+   "translation": "Icona luogo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Nadel",
+   "kind": "name",
+   "page": 1,
+   "source": "Nadel",
+   "translation": "Spillo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Intestazione",
+   "info": "Ellipse, Gruppe (3×)"
+  },
+  {
+   "key": "name/Titel Kompetenzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Kompetenzen",
+   "translation": "Titolo competenze",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kompetenz",
+   "kind": "name",
+   "page": 1,
+   "source": "Kompetenz",
+   "translation": "Competenza",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Balken leer",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken leer",
+   "translation": "Barra vuota",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Balken voll",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken voll",
+   "translation": "Barra piena",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Titel Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Sprachen",
+   "translation": "Titolo lingue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sprache",
+   "kind": "name",
+   "page": 1,
+   "source": "Sprache",
+   "translation": "Lingua",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Punkte",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkte",
+   "translation": "Punti",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (20×)"
+  },
+  {
+   "key": "name/Titel Interessen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Interessen",
+   "translation": "Titolo interessi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Interessen",
+   "kind": "name",
+   "page": 1,
+   "source": "Interessen",
+   "translation": "Interessi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Portfolio",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Portfolio",
+   "translation": "Fondo portfolio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/QR-Code Portfolio",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code Portfolio",
+   "translation": "Codice QR portfolio",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Text Portfolio",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Portfolio",
+   "translation": "Testo portfolio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Beruf",
+   "translation": "Professione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Tratto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Über mich",
+   "kind": "name",
+   "page": 1,
+   "source": "Über mich",
+   "translation": "Chi sono",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Abschnitt Über mich",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Über mich",
+   "translation": "Sezione chi sono",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Abschnitt",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Abschnitt",
+   "translation": "Icona sezione",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cerchio",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Körper",
+   "kind": "name",
+   "page": 1,
+   "source": "Körper",
+   "translation": "Corpo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel Über mich",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Über mich",
+   "translation": "Titolo chi sono",
+   "info": "Text"
+  },
+  {
+   "key": "name/Profiltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Profiltext",
+   "translation": "Testo profilo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Berufserfahrung",
+   "kind": "name",
+   "page": 1,
+   "source": "Berufserfahrung",
+   "translation": "Esperienza professionale",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Abschnitt Berufserfahrung",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Berufserfahrung",
+   "translation": "Sezione esperienza",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Koffer",
+   "kind": "name",
+   "page": 1,
+   "source": "Koffer",
+   "translation": "Valigetta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Maniglia",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Fascia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel Berufserfahrung",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Berufserfahrung",
+   "translation": "Titolo esperienza",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stationen Beruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Stationen Beruf",
+   "translation": "Posizioni lavorative",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeitleiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitleiste",
+   "translation": "Linea del tempo",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Punkt Zeitleiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt Zeitleiste",
+   "translation": "Punto linea del tempo",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "names/Station {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Station {}",
+   "translation": "Posizione {}",
+   "info": "Namensmuster für 5 Objekte (Station 1 … Station 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausbildung",
+   "translation": "Formazione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Abschnitt Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Ausbildung",
+   "translation": "Sezione formazione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hut",
+   "kind": "name",
+   "page": 1,
+   "source": "Hut",
+   "translation": "Tocco",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Krempe",
+   "kind": "name",
+   "page": 1,
+   "source": "Krempe",
+   "translation": "Tesa",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Quaste",
+   "kind": "name",
+   "page": 1,
+   "source": "Quaste",
+   "translation": "Nappa",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Ausbildung",
+   "translation": "Titolo formazione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stationen Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Stationen Ausbildung",
+   "translation": "Tappe formative",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Auszeichnungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Auszeichnungen",
+   "translation": "Riconoscimenti",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Abschnitt Auszeichnungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Auszeichnungen",
+   "translation": "Sezione riconoscimenti",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Stella",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel Auszeichnungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Auszeichnungen",
+   "translation": "Titolo riconoscimenti",
+   "info": "Text"
+  },
+  {
+   "key": "name/Liste Auszeichnungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Liste Auszeichnungen",
+   "translation": "Elenco riconoscimenti",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Abschnittstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnittstitel",
+   "translation": "Titolo sezione"
+  },
+  {
+   "key": "style/paragraph/Leistentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leistentitel",
+   "translation": "Titolo barra laterale"
+  },
+  {
+   "key": "style/paragraph/Zeitraum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeitraum",
+   "translation": "Periodo"
+  },
+  {
+   "key": "style/paragraph/Station",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Station",
+   "translation": "Posizione"
+  },
+  {
+   "key": "style/paragraph/Firma",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Firma",
+   "translation": "Azienda"
+  },
+  {
+   "key": "style/paragraph/Beschreibung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschreibung",
+   "translation": "Descrizione"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Leistentext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leistentext",
+   "translation": "Testo barra laterale"
+  }
+ ]
+}

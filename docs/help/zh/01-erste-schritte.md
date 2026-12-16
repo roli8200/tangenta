@@ -4,13 +4,13 @@
 
 ## 安装
 
-安装包可在下载页面（https://tangenta.ch/download.html）和 GitHub（https://github.com/roli8200/tangenta/releases/latest）上获取。在下面的示例中，`0.94` 代表版本号；请使用您所下载文件的版本号。
+安装包可在下载页面（https://tangenta.ch/download.html）和 GitHub（https://github.com/roli8200/tangenta/releases/latest）上获取。在下面的示例中，`0.95` 代表版本号；请使用您所下载文件的版本号。
 
 在每个系统上，TANGENTA 都附带三个附加组件，您可以选择安装或不安装：
 
 | 附加组件 | 内容 |
 |---|---|
-| 模板 | 156 个用于传单、卡片、日历、信函等的模板（参见[模板](12-dateien.md#templates)） |
+| 模板 | 156 个用于传单、卡片、日历、信函等的模板，每个都有德语、英语、法语和意大利语版本；您可以安装一种或多种语言（参见[模板](12-dateien.md#templates)） |
 | 字体 | 226 个模板所使用的免费字体系列；在 Windows 上，您可以在安装后选择要安装哪些字体 |
 | AI 模型 | 用于“抠图”和绘图风格的模型；如果不安装，TANGENTA 会在首次使用时从互联网下载 |
 
@@ -20,14 +20,18 @@
 
 | 文件 | 用途 |
 |---|---|
-| `TANGENTA-0.94-x64-setup.exe` | 通过向导安装；在安装过程中下载 AI 模型 |
-| `TANGENTA-0.94-x64-setup-offline.exe` | 同上，但已内置 AI 模型，无需联网 |
-| `TANGENTA-0.94-x64.msi` | 网络分发，例如通过 GPO、Intune 或脚本；包含 AI 模型 |
+| `TANGENTA-0.95-x64-setup.exe` | 通过向导安装；在安装过程中下载 AI 模型 |
+| `TANGENTA-0.95-x64-setup-offline.exe` | 同上，但已内置 AI 模型，无需联网 |
+| `TANGENTA-0.95-x64.msi` | 网络分发，例如通过 GPO、Intune 或脚本；包含 AI 模型 |
 
-1. 下载 `TANGENTA-0.94-x64-setup.exe`。
+1. 下载 `TANGENTA-0.95-x64-setup.exe`。
 2. 双击该文件并按照向导操作。
 3. 安装程序在结束时会打开附带字体的选择对话框。勾选要安装的字体，然后单击 **应用**（参见[安装附带的字体](06-text.md#dlg-fonts)）。您也可以关闭该对话框，稍后通过 **工具 > 安装字体** 进行选择。
 4. 从“开始”菜单启动 TANGENTA。
+
+安装程序会将 `.vek` 绘图和 `.vte` 模板与 TANGENTA 关联。资源管理器以 **缩略图** 形式并在 **预览窗格**（在资源管理器中按 `Alt+P`）中显示这两种文件，因此无需打开就能认出一幅绘图。
+
+**模板语言：** 安装程序按 Windows 的显示语言安装模板：德语、法语或意大利语；如果是其他任何语言，则安装英语模板。更新时保留已安装版本的语言。如需其他语言或多种语言，请使用 `TemplateLang`（安装程序）或 `TEMPLATELANG`（MSI）进行选择，见下文。模板位于全局模板文件夹中的 `C:\ProgramData\Tangenta\Vorlagen\<Sprache>\<Kategorie>` 下；TANGENTA 以界面语言显示模板。
 
 安装包目前尚未签名。如果 Windows 显示“Windows 已保护你的电脑”消息，请单击 **更多信息**，然后单击 **仍要运行**。
 
@@ -35,19 +39,34 @@
 
 | 任务 | 命令 |
 |---|---|
-| 安装程序，无提示 | `TANGENTA-0.94-x64-setup.exe /quiet` |
-| 安装程序，显示进度 | `TANGENTA-0.94-x64-setup.exe /passive` |
-| 目标文件夹和桌面快捷方式 | `TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1` |
-| 安装程序，不含绘图模型或抠图模型 | `TANGENTA-0.94-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
-| 卸载（安装程序） | `TANGENTA-0.94-x64-setup.exe /uninstall /quiet` |
-| MSI，无提示 | `msiexec /i TANGENTA-0.94-x64.msi /qn` |
-| MSI，指定目标文件夹 | `msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
-| MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None` |
-| MSI，仅含部分字体 | `msiexec /i TANGENTA-0.94-x64.msi /qn FONTS=Sans,Serif` |
-| MSI，生成日志文件 | `msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| 卸载（MSI） | `msiexec /x TANGENTA-0.94-x64.msi /qn` |
+| 安装程序，无提示 | `TANGENTA-0.95-x64-setup.exe /quiet` |
+| 安装程序，显示进度 | `TANGENTA-0.95-x64-setup.exe /passive` |
+| 目标文件夹和桌面快捷方式 | `TANGENTA-0.95-x64-setup.exe /quiet InstallFolder="D:\Programme\TANGENTA" DesktopShortcut=1` |
+| 安装程序，不含绘图模型或抠图模型 | `TANGENTA-0.95-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
+| 安装程序，仅含部分字体 | `TANGENTA-0.95-x64-setup.exe /quiet FONTS=Sans,Serif` |
+| 安装程序，含所有语言的模板 | `TANGENTA-0.95-x64-setup.exe /quiet TemplateLang=All` |
+| 卸载（安装程序） | `TANGENTA-0.95-x64-setup.exe /uninstall /quiet` |
+| MSI，无提示 | `msiexec /i TANGENTA-0.95-x64.msi /qn` |
+| MSI，指定目标文件夹 | `msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programme\TANGENTA" DESKTOPSHORTCUT=1` |
+| MSI，不含 AI 模型 | `msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None` |
+| MSI，仅含部分字体 | `msiexec /i TANGENTA-0.95-x64.msi /qn FONTS=Sans,Serif` |
+| MSI，含法语和意大利语模板 | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI，不含模板 | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=None` |
+| MSI，生成日志文件 | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| 卸载（MSI） | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
 
 **MODELS** 的取值：`All`（默认）、`None`、`Drawing`（绘图模型）、`Matting`（抠图）或 `Drawing,Matting`。**FONTS** 的取值（也适用于安装程序）：`Default`（静默安装时的默认值：只要该计算机上从未做过选择，就安装全部字体；更新时保留之前的选择）、`All`、`None`、`Ask`（安装后打开字体选择；以带界面的方式运行安装程序或 MSI 时的默认值）或由以下分组组成的列表：`Sans`、`Serif`、`Display`、`Script`、`Mono`、`Decorative`、`Historic`。所有字体文件都位于程序文件夹的 `fonts` 下；只安装所选的字体，并且为所有用户安装。TANGENTA 会跳过计算机上已有的字体。卸载 TANGENTA 时，TANGENTA 为所有用户安装的字体也会随之移除。
+
+**TEMPLATELANG**（MSI）或 **TemplateLang**（安装程序）的取值：
+
+| 值 | 效果 |
+|---|---|
+| 空（默认） | 更新时使用已安装版本的语言，否则使用 Windows 的显示语言：`de`、`fr`、`it`，其他任何语言均为 `en` |
+| `de`、`en`、`fr` 或 `it` | 该语言的模板 |
+| 列表，例如 `de,fr` | 这些语言的模板 |
+| `All`、`None` | 全部四种语言，或不安装模板 |
+
+> **注意：** 如果安装在系统账户下运行（Intune、组策略），则以该账户的语言为准，通常是安装 Windows 时所用的语言。因此请在这种情况下明确指定 `TEMPLATELANG`。所选语言保存在 `HKLM\Software\TANGENTA` 下的 `TemplateLanguages` 中。从 0.94（模板尚无语言文件夹）更新时，会替换旧的附带模板；IT 部门另外放入的文件会保留。
 
 ### macOS 13 或更高版本
 
@@ -55,8 +74,8 @@
 
 | 文件 | 用途 |
 |---|---|
-| `TANGENTA-0.94-macos.pkg` | 安装器；在 **自定** 下选择模板、字体和 AI 模型 |
-| `TANGENTA-0.94-macos.dmg` | 仅含程序，拖入 **应用程序** 文件夹即可 |
+| `TANGENTA-0.95-macos.pkg` | 安装器；在 **自定** 下选择模板、字体和 AI 模型 |
+| `TANGENTA-0.95-macos.dmg` | 仅含程序，拖入 **应用程序** 文件夹即可 |
 
 使用 `.pkg` 时，双击该文件并按照安装器操作。使用 `.dmg` 时，打开磁盘映像，将 TANGENTA 拖入 **应用程序** 文件夹，然后从那里启动。
 
@@ -74,52 +93,56 @@ xattr -dr com.apple.quarantine /Applications/TANGENTA.app
 面向 IT 部门的静默安装（包含所有组件）：
 
 ```sh
-sudo installer -pkg TANGENTA-0.94-macos.pkg -target /
+sudo installer -pkg TANGENTA-0.95-macos.pkg -target /
 ```
 
-如需选择组件，请使用 `installer -showChoiceChangesXML -pkg TANGENTA-0.94-macos.pkg > choices.xml` 将组件写入文件，修改后使用 `-applyChoiceChangesXML choices.xml` 进行安装。字体安装到 `/Library/Fonts/TANGENTA`，模板和模型安装到 `/Library/Application Support/Tangenta`。
+**模板** 组件包含全部四种语言；TANGENTA 以界面语言显示模板。如需选择组件，请使用 `installer -showChoiceChangesXML -pkg TANGENTA-0.95-macos.pkg > choices.xml` 将组件写入文件，修改后使用 `-applyChoiceChangesXML choices.xml` 进行安装。字体安装到 `/Library/Fonts/TANGENTA`，模板和模型安装到 `/Library/Application Support/Tangenta`。
 
 ### Debian 和 Ubuntu
 
-Debian 12、Debian 13、Ubuntu 24.04 和 Ubuntu 26.04 各有一个程序包，另外还有三个适用于所有这些系统的附加包：`tangenta-templates`、`tangenta-fonts` 和 `tangenta-models`。程序包中已包含 Qt 6.10。将这些包放在同一个文件夹中，然后在终端中安装：
+Debian 12、Debian 13、Ubuntu 24.04 和 Ubuntu 26.04 各有一个程序包，另外还有适用于所有这些系统的附加包：按语言划分的模板包（`tangenta-templates-de`、`tangenta-templates-en`、`tangenta-templates-fr`、`tangenta-templates-it`）、`tangenta-fonts` 和 `tangenta-models`。程序包中已包含 Qt 6.10。将这些包放在同一个文件夹中，然后在终端中安装，例如连同德语模板一起安装：
 
 ```sh
-sudo apt install ./tangenta_0.94-1.debian13_amd64.deb ./tangenta-templates_0.94-1_all.deb \
-     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
+sudo apt install ./tangenta_0.95-1~debian13_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
+     ./tangenta-fonts_0.95-1_all.deb ./tangenta-models_0.95-1_all.deb
 ```
 
-不需要的附加组件可省略。卸载：`sudo apt remove tangenta tangenta-templates tangenta-fonts tangenta-models`
+不需要的附加组件可在命令中省略。可以同时安装多种模板语言；TANGENTA 以界面语言显示模板（否则显示英语模板）。卸载：`sudo apt remove tangenta tangenta-templates-de tangenta-fonts tangenta-models`
+
+在 0.94 及更早的版本中，只有一个包含德语模板的 `tangenta-templates` 包。更新时（`apt upgrade`），同名的空过渡包会像以前一样安装德语模板；之后您可以将其卸载。
 
 ### Fedora、AlmaLinux、Rocky Linux、RHEL 和 openSUSE
 
-Fedora 43（`fc43`）、AlmaLinux、Rocky Linux 和 RHEL 9 与 10（`el9`、`el10`）、openSUSE Tumbleweed（`suse.tw`）以及 openSUSE Leap 16（`suse.lp160`）各有一个程序包，另外还有与 Debian 相同的三个附加包：
+Fedora 43（`fc43`）、AlmaLinux、Rocky Linux 和 RHEL 9 与 10（`el9`、`el10`）、openSUSE Tumbleweed（`suse.tw`）以及 openSUSE Leap 16（`suse.lp160`）各有一个程序包，另外还有与 Debian 相同的附加包（`tangenta-templates-de`、`-en`、`-fr`、`-it`、`tangenta-fonts`、`tangenta-models`）：
 
 ```sh
-sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
-     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
+sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
+     ./tangenta-fonts-0.95-1.noarch.rpm ./tangenta-models-0.95-1.noarch.rpm
 ```
 
 在 openSUSE 上，对相同的文件使用 `sudo zypper install`。卸载：`sudo dnf remove tangenta` 或 `sudo zypper remove tangenta`（附加包同理）。
 
+从软件源安装时，dnf 和 zypper 会自行选择模板语言：dnf 会为系统上已安装语言包（`langpacks-de` 等）的每种语言安装模板，zypper 则安装系统语言的模板，另外再加上英语模板。从 0.94 更新时，德语模板会保留在其新位置。
+
 ### 其他 Linux 系统（Flatpak）
 
-适用于 Arch、Mint 以及所有其他支持 Flatpak 的系统。模板、字体和风格迁移已包含在包中；这些字体仅对 TANGENTA 可见。共有两个包，二选一安装：
+适用于 Arch、Mint 以及所有其他支持 Flatpak 的系统。模板（全部四种语言）、字体和风格迁移已包含在包中；这些字体仅对 TANGENTA 可见。共有两个包，二选一安装：
 
 | 文件 | 内容 |
 |---|---|
-| `TANGENTA-0.94-x86_64.flatpak` | 需要时从互联网下载其他 AI 模型 |
-| `TANGENTA-0.94-x86_64-models.flatpak` | 包含所有 AI 模型，无需联网 |
+| `TANGENTA-0.95-x86_64.flatpak` | 需要时从互联网下载其他 AI 模型 |
+| `TANGENTA-0.95-x86_64-models.flatpak` | 包含所有 AI 模型，无需联网 |
 
 安装时，Flatpak 会从 Flathub 获取 KDE 运行时（Qt 6.10）。
 
 ```sh
-flatpak install --user TANGENTA-0.94-x86_64.flatpak
+flatpak install --user TANGENTA-0.95-x86_64.flatpak
 flatpak run ch.tangenta.Tangenta
 ```
 
 IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[模板文件夹](12-dateien.md#template-folders-linux-mac)。
 
-> **提示：** 要检查下载的文件是否未被更改，请使用校验和文件 `SHA256SUMS-0.94.txt`：`sha256sum --ignore-missing -c SHA256SUMS-0.94.txt`
+> **提示：** 要检查下载的文件是否未被更改，请使用校验和文件 `SHA256SUMS-0.95.txt`：`sha256sum --ignore-missing -c SHA256SUMS-0.95.txt`
 
 ## 首次启动 {#first-start}
 
@@ -143,7 +166,7 @@ IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[�
 
 有关菜单、各种栏和泊坞窗的概述，请参见[用户界面](02-oberflaeche.md)一章。
 
-## 创建新文档
+## 创建新文档 {#dlg-new-document}
 
 选择 **文件 > 新建**（`Ctrl+N`）。TANGENTA 会在单独的文档窗口中创建一个带有 A4 页面的新文档。
 
@@ -155,7 +178,7 @@ IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[�
 | 宽度、高度 | 以 mm 为单位的页面大小；字段可以计算（`297/2`） |
 | 横向 | 交换宽度和高度 |
 | 页数 | 新文档中的页数 |
-| 页面视图 | 单页视图或多页视图（所有页面并排显示） |
+| 页面视图 | **单页视图**、**多页视图**（所有页面并排显示）或 **书本视图（书籍、小册子）**（像打开的小册子那样显示对开页，参见[书本视图](11-seiten-ebenen.md#book-view)） |
 | 始终显示此对话框 | 关闭后，下次不再显示此对话框 |
 
 ## 更改页面大小
@@ -164,7 +187,7 @@ IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[�
 
 1. 选择选择工具，然后单击空白区域，使没有任何对象被选中。
 2. 此时属性栏显示页面字段：“纸张类型”、“页面宽度”、“页面高度”、“纵向”和“横向”按钮，以及“所有页面”或“当前页面”。
-3. 选择一种大小，或输入宽度和高度，然后按 `Enter` 确认。
+3. 选择一种大小，或输入宽度和高度，然后按 `Enter` 确认。页面会在四边同等地放大或缩小，内容保持居中。
 
 在同一状态下，可在“单位：”中设置标尺和所有长度字段的度量单位。如果您在长度字段中输入单位（`10 pt`、`2 in`、`3 cm`），TANGENTA 会自动换算数值。
 
@@ -179,8 +202,8 @@ IT 部门如何在 Linux 和 macOS 上设置共享模板文件夹，请参见[�
 
 1. 按 `F6` 或单击左侧工具箱中的矩形。
 2. 按住鼠标按钮，在页面上拖出一个矩形。
-   - 按住 `Ctrl`，会绘制正方形。
-   - 按住 `Shift`，会从中心向外绘制。
+    - 按住 `Ctrl`，会绘制正方形。
+    - 按住 `Shift`，会从中心向外绘制。
 3. 松开鼠标按钮。矩形保持选中状态。
 4. 用鼠标左键单击右侧边缘调色板中的色样：矩形获得该填充色。
 5. 用鼠标右键单击色样：这会更改轮廓颜色。
@@ -227,7 +250,7 @@ TANGENTA 通过两种方式保护您的工作。两者都在 **工具 > 选项 >
 
 有关格式、导入和导出的更多信息，请参见[文件](12-dateien.md#formats)一章。
 
-### 在 ThurWiki 中或在 SharePoint 服务器上编辑 {#remote}
+## 在 ThurWiki 中或在 SharePoint 服务器上编辑 {#remote}
 
 TANGENTA 可以直接编辑来自 **ThurWiki**、**本地部署的 SharePoint 服务器** 或其他 WebDAV 存储的绘图，并将其保存回原处——就像 Word 和 Excel 一样。
 
@@ -236,10 +259,22 @@ TANGENTA 可以直接编辑来自 **ThurWiki**、**本地部署的 SharePoint �
 
 在您工作期间，该绘图对其他人处于 **已锁定** 状态；标题栏显示服务器。**保存**（Ctrl+S）会将其写回；在 ThurWiki 中，每次保存都会创建一个新版本（“使用 TANGENTA 保存”）。关闭时，TANGENTA 会解除锁定。
 
-- **登录**：在公司网络中，TANGENTA 通常会使用您的 Windows 账户自动登录 SharePoint 服务器。否则它会询问用户名和密码——对于 ThurWiki，请使用您的用户名和个人资料中的 **应用密码**。**在此计算机上记住登录** 会将其存储在 Windows 凭据管理器中。
+- **登录**：在公司网络中，TANGENTA 通常会使用您的 Windows 账户自动登录 SharePoint 服务器。否则它会询问用户名和密码（见下文）。
 - **如果其他人正在编辑** 该绘图，TANGENTA 会提供以只读方式打开。请使用 **另存为** 将您的更改保存为单独的文件。
 - **另存为** 会将绘图变为您计算机上的单独文件，并解除服务器上的锁定。
 - **最近打开的文件** 列出该地址；单击它会再次从服务器打开绘图。
+
+### 登录 {#dlg-remote-login}
+
+如果服务器要求登录，TANGENTA 会打开 **登录** 对话框。顶部显示哪个服务器在为哪个绘图请求登录。
+
+| 字段 | 作用 |
+|---|---|
+| **用户：** | 您在服务器上的用户名 |
+| **密码：** | 密码。对于 ThurWiki：使用您的用户名和个人资料中的 **应用密码**，而不是您的账户密码 |
+| **在此计算机上记住登录** | 将用户名和密码存储在 Windows 凭据管理器中；下次 TANGENTA 不再询问 |
+
+**登录** 发送这些信息。如果信息有误，对话框会再次打开，并显示提示“用户名或密码错误。”。
 
 ## 撤销
 

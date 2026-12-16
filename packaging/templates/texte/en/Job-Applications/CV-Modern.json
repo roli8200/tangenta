@@ -1,0 +1,1251 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Bewerbung/Lebenslauf-Modern.vte",
+  "sourceHash": "7e41be9ec2d9242f",
+  "language": "en",
+  "title": {
+    "source": "Lebenslauf modern",
+    "translation": "Modern CV / résumé"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Titel Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 9 pt fett Sperrung 220 #9CC9CC"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTACT"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Kontakt",
+      "info": "Mengentext 48×28 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Rosenweg 14"
+      ],
+      "translation": [
+        "Rosenweg 14"
+      ]
+    },
+    {
+      "key": "text/8/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Kontakt",
+      "info": "Mengentext 48×28 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "8995 Aarbrugg"
+      ],
+      "translation": [
+        "8995 Aarbrugg"
+      ]
+    },
+    {
+      "key": "text/8/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Kontakt",
+      "info": "Mengentext 48×28 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "079 512 48 36"
+      ],
+      "translation": [
+        "+41 79 512 48 36"
+      ]
+    },
+    {
+      "key": "text/8/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Kontakt",
+      "info": "Mengentext 48×28 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "sandra.muster@beispiel.ch"
+      ],
+      "translation": [
+        "sandra.muster@example.ch"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Titel Fähigkeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 9 pt fett Sperrung 220 #9CC9CC"
+      ],
+      "source": [
+        "FÄHIGKEITEN"
+      ],
+      "translation": [
+        "SKILLS"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Fähigkeit Kampagnenplanung",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Kampagnenplanung"
+      ],
+      "translation": [
+        "Campaign planning"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Fähigkeit Projektleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Projektleitung"
+      ],
+      "translation": [
+        "Project management"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Fähigkeit Texten",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Texten"
+      ],
+      "translation": [
+        "Copywriting"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Fähigkeit Adobe InDesign",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Adobe InDesign"
+      ],
+      "translation": [
+        "Adobe InDesign"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Fähigkeit Datenanalyse",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Datenanalyse"
+      ],
+      "translation": [
+        "Data analysis"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Titel Sprachen",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 9 pt fett Sperrung 220 #9CC9CC"
+      ],
+      "source": [
+        "SPRACHEN"
+      ],
+      "translation": [
+        "LANGUAGES"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Sprache Deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Deutsch"
+      ],
+      "translation": [
+        "German"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Niveau Deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8 pt #B9C3CE"
+      ],
+      "source": [
+        "Muttersprache"
+      ],
+      "translation": [
+        "Native language"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Sprache Französisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Französisch"
+      ],
+      "translation": [
+        "French"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Niveau Französisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8 pt #B9C3CE"
+      ],
+      "source": [
+        "sehr gut (C1)"
+      ],
+      "translation": [
+        "very good (C1)"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Sprache Englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Englisch"
+      ],
+      "translation": [
+        "English"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Niveau Englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8 pt #B9C3CE"
+      ],
+      "source": [
+        "gut (B2)"
+      ],
+      "translation": [
+        "good (B2)"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Sprache Italienisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Italienisch"
+      ],
+      "translation": [
+        "Italian"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Niveau Italienisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 8 pt #B9C3CE"
+      ],
+      "source": [
+        "Grundkenntnisse"
+      ],
+      "translation": [
+        "basic knowledge"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Titel Persönlich",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 9 pt fett Sperrung 220 #9CC9CC"
+      ],
+      "source": [
+        "PERSÖNLICH"
+      ],
+      "translation": [
+        "PERSONAL"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Persönlich",
+      "info": "Mengentext 48×22 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Jahrgang 1994"
+      ],
+      "translation": [
+        "Born in 1994"
+      ]
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Persönlich",
+      "info": "Mengentext 48×22 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Schweizerin"
+      ],
+      "translation": [
+        "Swiss national"
+      ]
+    },
+    {
+      "key": "text/35/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Persönlich",
+      "info": "Mengentext 48×22 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Hobbys: Bergwandern, Chor"
+      ],
+      "translation": [
+        "Hobbies: mountain hiking, choir"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Lora 30 pt fett #1E2A38"
+      ],
+      "source": [
+        "Sandra Muster"
+      ],
+      "translation": [
+        "Sandra Muster"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Beruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Sans 3 SemiBold 9.5 pt Sperrung 260 #2B7F86"
+      ],
+      "source": [
+        "PROJEKTLEITERIN MARKETING"
+      ],
+      "translation": [
+        "MARKETING PROJECT MANAGER"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 10 pt fett Sperrung 220 #2B7F86"
+      ],
+      "source": [
+        "PROFIL"
+      ],
+      "translation": [
+        "PROFILE"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/39/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 9.5 pt #262A2F"
+      ],
+      "source": [
+        "Ich verbinde Ideen mit Zahlen: Seit über zehn Jahren plane und führe ich Kampagnen für Marken im Detailhandel – vom ersten Entwurf bis zur Auswertung. Ich arbeite gerne im Team, behalte auch unter Zeitdruck den Überblick und suche eine Stelle mit mehr Verantwortung."
+      ],
+      "translation": [
+        "I bring ideas and figures together: for more than ten years I have been planning and running campaigns for retail brands – from the first draft to the final evaluation. I enjoy working in a team, keep track of things even under time pressure and am looking for a position with more responsibility."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/39/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 10 pt fett Sperrung 220 #2B7F86"
+      ],
+      "source": [
+        "BERUFSERFAHRUNG"
+      ],
+      "translation": [
+        "WORK EXPERIENCE"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/39/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Projektleiterin Marketing"
+      ],
+      "translation": [
+        "Marketing project manager"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "Seit 2021 · Gartenwelt Holding AG, Aarbrugg"
+      ],
+      "translation": [
+        "Since 2021 · Gartenwelt Holding AG, Aarbrugg"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 9.5 pt #262A2F"
+      ],
+      "source": [
+        "Leitung von jährlich zwölf Kampagnen mit einem Budget von 1,8 Mio. Franken; Führung eines Teams von vier Personen; Einführung eines neuen Kundenmagazins."
+      ],
+      "translation": [
+        "Managing twelve campaigns a year with a budget of CHF 1.8 million; leading a team of four; launching a new customer magazine."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/39/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Marketing-Fachfrau"
+      ],
+      "translation": [
+        "Marketing specialist"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "2017–2021 · Velohaus Kunz GmbH, Seewil"
+      ],
+      "translation": [
+        "2017–2021 · Velohaus Kunz GmbH, Seewil"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 9.5 pt #262A2F"
+      ],
+      "source": [
+        "Planung von Online- und Printwerbung, Messeauftritte, Zusammenarbeit mit Agenturen und Fotografen."
+      ],
+      "translation": [
+        "Planning online and print advertising, trade fair appearances, working with agencies and photographers."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/39/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Kauffrau EFZ"
+      ],
+      "translation": [
+        "Commercial employee"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "2013–2017 · Druckerei Lindenhof AG, Bergmatt"
+      ],
+      "translation": [
+        "2013–2017 · Druckerei Lindenhof AG, Bergmatt"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 9.5 pt #262A2F"
+      ],
+      "source": [
+        "Auftragsabwicklung, Offerten und Kundenbetreuung in der Druckvorstufe."
+      ],
+      "translation": [
+        "Order processing, quotations and customer service in prepress."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/39/12",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 10 pt fett Sperrung 220 #2B7F86"
+      ],
+      "source": [
+        "AUSBILDUNG"
+      ],
+      "translation": [
+        "EDUCATION"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/39/13",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Eidg. Fachausweis Marketingfachfrau"
+      ],
+      "translation": [
+        "Marketing specialist, Federal PET Diploma"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/14",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "2019 · Höhere Fachschule Aarbrugg"
+      ],
+      "translation": [
+        "2019 · Aarbrugg College of Higher Education"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/15",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Kauffrau EFZ, Berufsmaturität"
+      ],
+      "translation": [
+        "Commercial employee, Federal VET Diploma"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/16",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "2013 · Wirtschaftsschule Seewil"
+      ],
+      "translation": [
+        "2013 · Seewil Business School"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/17",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 10 pt fett Sperrung 220 #2B7F86"
+      ],
+      "source": [
+        "WEITERBILDUNG"
+      ],
+      "translation": [
+        "FURTHER TRAINING"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/39/18",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Projektmanagement IPMA Level D"
+      ],
+      "translation": [
+        "Project management IPMA Level D"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/19",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "2023 · Kursreihe an der Höheren Fachschule Aarbrugg"
+      ],
+      "translation": [
+        "2023 · Course series at Aarbrugg College of Higher Education"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/20",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Lora 11 pt fett #262A2F"
+      ],
+      "source": [
+        "Grundlagen der Produktfotografie"
+      ],
+      "translation": [
+        "Basics of product photography"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/39/21",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 8.5 pt fett #2B7F86"
+      ],
+      "source": [
+        "2020 · Volkshochschule Seewil"
+      ],
+      "translation": [
+        "2020 · Seewil Adult Education Centre"
+      ],
+      "style": "Station Ort"
+    },
+    {
+      "key": "text/39/22",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 10 pt fett Sperrung 220 #2B7F86"
+      ],
+      "source": [
+        "REFERENZEN"
+      ],
+      "translation": [
+        "REFERENCES"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/39/23",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lebenslauf",
+      "object": "Lebenslauf Text",
+      "info": "Mengentext 114×220 mm",
+      "runs": [
+        "Source Sans 3 9.5 pt #262A2F"
+      ],
+      "source": [
+        "Gerne auf Anfrage."
+      ],
+      "translation": [
+        "Available on request."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Lebenslauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Lebenslauf",
+      "translation": "CV",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Seitenleiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Seitenleiste",
+      "translation": "Sidebar",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto rund",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto rund",
+      "translation": "Round photo",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Fotokreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotokreis",
+      "translation": "Photo circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Fotoring",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotoring",
+      "translation": "Photo ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Kontakt",
+      "translation": "Contact title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Fähigkeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Fähigkeiten",
+      "translation": "Skills title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fähigkeit Kampagnenplanung",
+      "kind": "name",
+      "page": 1,
+      "source": "Fähigkeit Kampagnenplanung",
+      "translation": "Skill campaign planning",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken leer Kampagnenplanung",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken leer Kampagnenplanung",
+      "translation": "Empty bar campaign planning",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Kampagnenplanung",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Kampagnenplanung",
+      "translation": "Bar campaign planning",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fähigkeit Projektleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Fähigkeit Projektleitung",
+      "translation": "Skill project management",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken leer Projektleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken leer Projektleitung",
+      "translation": "Empty bar project management",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Projektleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Projektleitung",
+      "translation": "Bar project management",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fähigkeit Texten",
+      "kind": "name",
+      "page": 1,
+      "source": "Fähigkeit Texten",
+      "translation": "Skill copywriting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken leer Texten",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken leer Texten",
+      "translation": "Empty bar copywriting",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Texten",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Texten",
+      "translation": "Bar copywriting",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fähigkeit Adobe InDesign",
+      "kind": "name",
+      "page": 1,
+      "source": "Fähigkeit Adobe InDesign",
+      "translation": "Skill adobe indesign",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken leer Adobe InDesign",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken leer Adobe InDesign",
+      "translation": "Empty bar adobe indesign",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Adobe InDesign",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Adobe InDesign",
+      "translation": "Bar adobe indesign",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fähigkeit Datenanalyse",
+      "kind": "name",
+      "page": 1,
+      "source": "Fähigkeit Datenanalyse",
+      "translation": "Skill data analysis",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken leer Datenanalyse",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken leer Datenanalyse",
+      "translation": "Empty bar data analysis",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Datenanalyse",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Datenanalyse",
+      "translation": "Bar data analysis",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Sprachen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Sprachen",
+      "translation": "Languages title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sprache Deutsch",
+      "kind": "name",
+      "page": 1,
+      "source": "Sprache Deutsch",
+      "translation": "Language German",
+      "info": "Text"
+    },
+    {
+      "key": "name/Niveau Deutsch",
+      "kind": "name",
+      "page": 1,
+      "source": "Niveau Deutsch",
+      "translation": "Level German",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sprache Französisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Sprache Französisch",
+      "translation": "Language French",
+      "info": "Text"
+    },
+    {
+      "key": "name/Niveau Französisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Niveau Französisch",
+      "translation": "Level French",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sprache Englisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Sprache Englisch",
+      "translation": "Language English",
+      "info": "Text"
+    },
+    {
+      "key": "name/Niveau Englisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Niveau Englisch",
+      "translation": "Level English",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sprache Italienisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Sprache Italienisch",
+      "translation": "Language Italian",
+      "info": "Text"
+    },
+    {
+      "key": "name/Niveau Italienisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Niveau Italienisch",
+      "translation": "Level Italian",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Persönlich",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Persönlich",
+      "translation": "Personal title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Persönlich",
+      "kind": "name",
+      "page": 1,
+      "source": "Persönlich",
+      "translation": "Personal",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Beruf",
+      "translation": "Profession",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lebenslauf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Lebenslauf Text",
+      "translation": "CV text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Abschnitt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Abschnitt",
+      "translation": "Section"
+    },
+    {
+      "key": "style/paragraph/Station",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Station",
+      "translation": "Position"
+    },
+    {
+      "key": "style/paragraph/Station Ort",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Station Ort",
+      "translation": "Position place"
+    },
+    {
+      "key": "style/paragraph/Lauftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Lauftext",
+      "translation": "Body text"
+    }
+  ]
+}

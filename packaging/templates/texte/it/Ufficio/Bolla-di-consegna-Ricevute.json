@@ -1,0 +1,1826 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Büro/Lieferschein-Quittungen.vte",
+ "sourceHash": "5b72fd47b2ba5fe1",
+ "language": "it",
+ "title": {
+  "source": "Lieferschein und Quittungsblock",
+  "translation": "Bolla di consegna e blocchetto di ricevute"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 17 pt fett Sperrung 40 #155e75"
+   ],
+   "source": [
+    "GETRÄNKE MOSER"
+   ],
+   "translation": [
+    "BEVANDE MOSER"
+   ]
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 9.4 pt #5e6b72"
+   ],
+   "source": [
+    "Getränkehandel und Hauslieferdienst"
+   ],
+   "translation": [
+    "Commercio di bevande e consegna a domicilio"
+   ]
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Firmenadresse",
+   "info": "Mengentext 70×20 mm",
+   "runs": [
+    "Barlow Semi Condensed 8.8 pt #1e2a30"
+   ],
+   "source": [
+    "Getränke Moser GmbH"
+   ],
+   "translation": [
+    "Bevande Moser Sagl"
+   ]
+  },
+  {
+   "key": "text/63/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Firmenadresse",
+   "info": "Mengentext 70×20 mm",
+   "runs": [
+    "Barlow Semi Condensed 8.8 pt #1e2a30"
+   ],
+   "source": [
+    "Lagerstrasse 7, 8957 Seeberg"
+   ],
+   "translation": [
+    "Via Magazzini 7, 6710 Biasca"
+   ]
+  },
+  {
+   "key": "text/63/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Firmenadresse",
+   "info": "Mengentext 70×20 mm",
+   "runs": [
+    "Barlow Semi Condensed 8.8 pt #1e2a30"
+   ],
+   "source": [
+    "056 418 30 40 · bestellung@getraenke-moser.ch"
+   ],
+   "translation": [
+    "091 862 30 40 · ordini@bevande-moser.ch"
+   ]
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 22 pt #155e75"
+   ],
+   "source": [
+    "LIEFERSCHEIN"
+   ],
+   "translation": [
+    "BOLLA DI CONSEGNA"
+   ]
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 12 pt #f97316"
+   ],
+   "source": [
+    "Nr. LS-2027-0418"
+   ],
+   "translation": [
+    "N. BC-2027-0418"
+   ]
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "LIEFERDATUM"
+   ],
+   "translation": [
+    "DATA DI CONSEGNA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/67/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Mittwoch, 14. April 2027"
+   ],
+   "translation": [
+    "Mercoledì 14 aprile 2027"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "BESTELLUNG VOM"
+   ],
+   "translation": [
+    "ORDINE DEL"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/69/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "12.04.2027"
+   ],
+   "translation": [
+    "12.04.2027"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "KUNDENNUMMER"
+   ],
+   "translation": [
+    "N. CLIENTE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/71/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "K-20418"
+   ],
+   "translation": [
+    "C-20418"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "TOUR / FAHRER"
+   ],
+   "translation": [
+    "GIRO / AUTISTA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/73/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Angabe",
+   "info": "Mengentext 35.5×12 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Tour 3 · Marco Keller"
+   ],
+   "translation": [
+    "Giro 3 · Marco Keller"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "LIEFERADRESSE"
+   ],
+   "translation": [
+    "INDIRIZZO DI CONSEGNA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/76/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Restaurant Linde"
+   ],
+   "translation": [
+    "Ristorante Al Tiglio"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/76/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Familie Hug"
+   ],
+   "translation": [
+    "Famiglia Hug"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/76/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Dorfstrasse 8"
+   ],
+   "translation": [
+    "Via Cantonale 8"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/76/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "8634 Talbrunn"
+   ],
+   "translation": [
+    "6742 Pollegio"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "RECHNUNGSADRESSE"
+   ],
+   "translation": [
+    "INDIRIZZO DI FATTURAZIONE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/79/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Linde Gastro GmbH"
+   ],
+   "translation": [
+    "Tiglio Gastro Sagl"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/79/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Buchhaltung"
+   ],
+   "translation": [
+    "Contabilità"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/79/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "Postfach 112"
+   ],
+   "translation": [
+    "Casella postale 112"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/79/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Adresse",
+   "info": "Mengentext 75×27 mm",
+   "runs": [
+    "Barlow Semi Condensed 10.5 pt #1e2a30"
+   ],
+   "source": [
+    "8634 Talbrunn"
+   ],
+   "translation": [
+    "6742 Pollegio"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "cell/80/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle A1",
+   "source": "Pos.",
+   "translation": "Pos."
+  },
+  {
+   "key": "cell/80/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B1",
+   "source": "Art.-Nr.",
+   "translation": "N. art."
+  },
+  {
+   "key": "cell/80/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C1",
+   "source": "Bezeichnung",
+   "translation": "Descrizione"
+  },
+  {
+   "key": "cell/80/0/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle D1",
+   "source": "Menge",
+   "translation": "Quantità"
+  },
+  {
+   "key": "cell/80/0/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E1",
+   "source": "Einheit",
+   "translation": "Unità"
+  },
+  {
+   "key": "cell/80/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B2",
+   "source": "MW-5024",
+   "translation": "MW-5024"
+  },
+  {
+   "key": "cell/80/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C2",
+   "source": "Mineralwasser mit Kohlensäure, 50 cl",
+   "translation": "Acqua minerale gasata, 50 cl"
+  },
+  {
+   "key": "cell/80/1/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E2",
+   "source": "Harass à 24",
+   "translation": "Cassa da 24"
+  },
+  {
+   "key": "cell/80/2/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B3",
+   "source": "MW-1012",
+   "translation": "MW-1012"
+  },
+  {
+   "key": "cell/80/2/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C3",
+   "source": "Mineralwasser ohne Kohlensäure, 1 l",
+   "translation": "Acqua minerale naturale, 1 l"
+  },
+  {
+   "key": "cell/80/2/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E3",
+   "source": "Harass à 12",
+   "translation": "Cassa da 12"
+  },
+  {
+   "key": "cell/80/3/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B4",
+   "source": "AS-1006",
+   "translation": "AS-1006"
+  },
+  {
+   "key": "cell/80/3/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C4",
+   "source": "Apfelsaft naturtrüb, 1 l",
+   "translation": "Succo di mela torbido, 1 l"
+  },
+  {
+   "key": "cell/80/3/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E4",
+   "source": "Harass à 6",
+   "translation": "Cassa da 6"
+  },
+  {
+   "key": "cell/80/4/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B5",
+   "source": "OS-2024",
+   "translation": "OS-2024"
+  },
+  {
+   "key": "cell/80/4/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C5",
+   "source": "Orangensaft, 20 cl",
+   "translation": "Succo d’arancia, 20 cl"
+  },
+  {
+   "key": "cell/80/4/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E5",
+   "source": "Harass à 24",
+   "translation": "Cassa da 24"
+  },
+  {
+   "key": "cell/80/5/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B6",
+   "source": "BL-3324",
+   "translation": "BL-3324"
+  },
+  {
+   "key": "cell/80/5/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C6",
+   "source": "Lagerbier hell, 33 cl",
+   "translation": "Birra chiara, 33 cl"
+  },
+  {
+   "key": "cell/80/5/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E6",
+   "source": "Harass à 24",
+   "translation": "Cassa da 24"
+  },
+  {
+   "key": "cell/80/6/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B7",
+   "source": "BF-2001",
+   "translation": "BF-2001"
+  },
+  {
+   "key": "cell/80/6/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C7",
+   "source": "Lagerbier hell im Fass, 20 l",
+   "translation": "Birra chiara in fusto, 20 l"
+  },
+  {
+   "key": "cell/80/6/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E7",
+   "source": "Fass",
+   "translation": "Fusto"
+  },
+  {
+   "key": "cell/80/7/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B8",
+   "source": "WW-7006",
+   "translation": "WW-7006"
+  },
+  {
+   "key": "cell/80/7/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C8",
+   "source": "Weisswein Chasselas, 70 cl",
+   "translation": "Vino bianco Chasselas, 70 cl"
+  },
+  {
+   "key": "cell/80/7/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E8",
+   "source": "Karton à 6",
+   "translation": "Cartone da 6"
+  },
+  {
+   "key": "cell/80/8/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle B9",
+   "source": "ET-5024",
+   "translation": "ET-5024"
+  },
+  {
+   "key": "cell/80/8/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle C9",
+   "source": "Eistee Pfirsich, 50 cl",
+   "translation": "Tè freddo alla pesca, 50 cl"
+  },
+  {
+   "key": "cell/80/8/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Positionen",
+   "info": "Tabellenzelle E9",
+   "source": "Harass à 24",
+   "translation": "Cassa da 24"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Titel Leergut",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 12 pt #155e75"
+   ],
+   "source": [
+    "LEERGUT"
+   ],
+   "translation": [
+    "VUOTI"
+   ]
+  },
+  {
+   "key": "cell/82/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Leergut",
+   "info": "Tabellenzelle A1",
+   "source": "Gebinde",
+   "translation": "Imballaggio"
+  },
+  {
+   "key": "cell/82/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Leergut",
+   "info": "Tabellenzelle B1",
+   "source": "Abgeholt",
+   "translation": "Ritirati"
+  },
+  {
+   "key": "cell/82/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Leergut",
+   "info": "Tabellenzelle C1",
+   "source": "Offen",
+   "translation": "In sospeso"
+  },
+  {
+   "key": "cell/82/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Leergut",
+   "info": "Tabellenzelle A2",
+   "source": "Harass leer",
+   "translation": "Casse vuote"
+  },
+  {
+   "key": "cell/82/2/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Leergut",
+   "info": "Tabellenzelle A3",
+   "source": "Mehrwegflaschen einzeln",
+   "translation": "Bottiglie a rendere"
+  },
+  {
+   "key": "cell/82/3/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Tabelle Leergut",
+   "info": "Tabellenzelle A4",
+   "source": "Fass 20 l",
+   "translation": "Fusto 20 l"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Bemerkungen",
+   "info": "Mengentext 36×32 mm",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "BEMERKUNGEN"
+   ],
+   "translation": [
+    "OSSERVAZIONI"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/83/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Bemerkungen",
+   "info": "Mengentext 36×32 mm",
+   "runs": [
+    "Barlow Semi Condensed 9.4 pt #1e2a30"
+   ],
+   "source": [
+    "Anlieferung über den Hintereingang, Fässer in den Kühlraum."
+   ],
+   "translation": [
+    "Consegna dall’entrata posteriore, fusti nella cella frigorifera."
+   ]
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Beschriftung Unterschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 8.4 pt #5e6b72"
+   ],
+   "source": [
+    "Ware erhalten und Menge geprüft: Unterschrift Empfang"
+   ],
+   "translation": [
+    "Merce ricevuta e controllata: firma del destinatario"
+   ]
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Beschriftung Unterschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 8.4 pt #5e6b72"
+   ],
+   "source": [
+    "Unterschrift Fahrer"
+   ],
+   "translation": [
+    "Firma dell’autista"
+   ]
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lieferschein",
+   "object": "Dank",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 9 pt fett #f97316"
+   ],
+   "source": [
+    "Danke für Ihre Bestellung!"
+   ],
+   "translation": [
+    "Grazie per la vostra ordinazione!"
+   ]
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Titel Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 16 pt #155e75"
+   ],
+   "source": [
+    "QUITTUNG"
+   ],
+   "translation": [
+    "RICEVUTA"
+   ]
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Nummer Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 11 pt #f97316"
+   ],
+   "source": [
+    "Nr. 0001"
+   ],
+   "translation": [
+    "N. 0001"
+   ]
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Betrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "BETRAG CHF"
+   ],
+   "translation": [
+    "IMPORTO CHF"
+   ]
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "erhalten von"
+   ],
+   "translation": [
+    "ricevuto da"
+   ]
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "für (Zweck)"
+   ],
+   "translation": [
+    "per (scopo)"
+   ]
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Ort, Datum"
+   ],
+   "translation": [
+    "Luogo, data"
+   ]
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Unterschrift"
+   ],
+   "translation": [
+    "Firma"
+   ]
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.4 pt #5e6b72"
+   ],
+   "source": [
+    "Getränke Moser GmbH · Lagerstrasse 7 · 8957 Seeberg · 056 418 30 40"
+   ],
+   "translation": [
+    "Bevande Moser Sagl · Via Magazzini 7 · 6710 Biasca · 091 862 30 40"
+   ]
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Titel Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 16 pt #155e75"
+   ],
+   "source": [
+    "QUITTUNG"
+   ],
+   "translation": [
+    "RICEVUTA"
+   ]
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Nummer Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 11 pt #f97316"
+   ],
+   "source": [
+    "Nr. 0002"
+   ],
+   "translation": [
+    "N. 0002"
+   ]
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Betrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "BETRAG CHF"
+   ],
+   "translation": [
+    "IMPORTO CHF"
+   ]
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "erhalten von"
+   ],
+   "translation": [
+    "ricevuto da"
+   ]
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "für (Zweck)"
+   ],
+   "translation": [
+    "per (scopo)"
+   ]
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Ort, Datum"
+   ],
+   "translation": [
+    "Luogo, data"
+   ]
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Unterschrift"
+   ],
+   "translation": [
+    "Firma"
+   ]
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.4 pt #5e6b72"
+   ],
+   "source": [
+    "Getränke Moser GmbH · Lagerstrasse 7 · 8957 Seeberg · 056 418 30 40"
+   ],
+   "translation": [
+    "Bevande Moser Sagl · Via Magazzini 7 · 6710 Biasca · 091 862 30 40"
+   ]
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Titel Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 16 pt #155e75"
+   ],
+   "source": [
+    "QUITTUNG"
+   ],
+   "translation": [
+    "RICEVUTA"
+   ]
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Nummer Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 11 pt #f97316"
+   ],
+   "source": [
+    "Nr. 0003"
+   ],
+   "translation": [
+    "N. 0003"
+   ]
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Betrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "BETRAG CHF"
+   ],
+   "translation": [
+    "IMPORTO CHF"
+   ]
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "erhalten von"
+   ],
+   "translation": [
+    "ricevuto da"
+   ]
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "für (Zweck)"
+   ],
+   "translation": [
+    "per (scopo)"
+   ]
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Ort, Datum"
+   ],
+   "translation": [
+    "Luogo, data"
+   ]
+  },
+  {
+   "key": "text/155/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Unterschrift"
+   ],
+   "translation": [
+    "Firma"
+   ]
+  },
+  {
+   "key": "text/156/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.4 pt #5e6b72"
+   ],
+   "source": [
+    "Getränke Moser GmbH · Lagerstrasse 7 · 8957 Seeberg · 056 418 30 40"
+   ],
+   "translation": [
+    "Bevande Moser Sagl · Via Magazzini 7 · 6710 Biasca · 091 862 30 40"
+   ]
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Titel Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 16 pt #155e75"
+   ],
+   "source": [
+    "QUITTUNG"
+   ],
+   "translation": [
+    "RICEVUTA"
+   ]
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Nummer Quittung",
+   "info": "Grafiktext",
+   "runs": [
+    "Share Tech Mono 11 pt #f97316"
+   ],
+   "source": [
+    "Nr. 0004"
+   ],
+   "translation": [
+    "N. 0004"
+   ]
+  },
+  {
+   "key": "text/170/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Betrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt fett Sperrung 80 #5e6b72"
+   ],
+   "source": [
+    "BETRAG CHF"
+   ],
+   "translation": [
+    "IMPORTO CHF"
+   ]
+  },
+  {
+   "key": "text/173/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "erhalten von"
+   ],
+   "translation": [
+    "ricevuto da"
+   ]
+  },
+  {
+   "key": "text/175/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "für (Zweck)"
+   ],
+   "translation": [
+    "per (scopo)"
+   ]
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Ort, Datum"
+   ],
+   "translation": [
+    "Luogo, data"
+   ]
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Beschriftung Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.8 pt #5e6b72"
+   ],
+   "source": [
+    "Unterschrift"
+   ],
+   "translation": [
+    "Firma"
+   ]
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Quittungen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 7.4 pt #5e6b72"
+   ],
+   "source": [
+    "Getränke Moser GmbH · Lagerstrasse 7 · 8957 Seeberg · 056 418 30 40"
+   ],
+   "translation": [
+    "Bevande Moser Sagl · Via Magazzini 7 · 6710 Biasca · 091 862 30 40"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lieferschein",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieferschein",
+   "translation": "Bolla di consegna",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Raster",
+   "translation": "Griglia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rasterlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rasterlinie",
+   "translation": "Linea griglia",
+   "info": "Kurve (52×)"
+  },
+  {
+   "key": "name/Linie Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Kopf",
+   "translation": "Linea intestazione",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Quadrato",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Flasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Flasche",
+   "translation": "Bottiglia",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Etikett",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett",
+   "translation": "Etichetta",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Azienda",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Complemento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Firmenadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Firmenadresse",
+   "translation": "Indirizzo azienda",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numero",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Angabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Angabe",
+   "translation": "Fondo dato",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Angabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Angabe",
+   "translation": "Dato",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Rahmen Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Adresse",
+   "translation": "Cornice indirizzo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kante Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante Adresse",
+   "translation": "Bordo indirizzo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Tabelle Positionen",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Positionen",
+   "translation": "Tabella posizioni",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Titel Leergut",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Leergut",
+   "translation": "Titolo vuoti",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabelle Leergut",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Leergut",
+   "translation": "Tabella vuoti",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Bemerkungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bemerkungen",
+   "translation": "Osservazioni",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Unterschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Unterschrift",
+   "translation": "Linea firma",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Beschriftung Unterschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftung Unterschrift",
+   "translation": "Didascalia firma",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Dank",
+   "kind": "name",
+   "page": 1,
+   "source": "Dank",
+   "translation": "Ringraziamento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Quittungen",
+   "kind": "name",
+   "page": 2,
+   "source": "Quittungen",
+   "translation": "Ricevute",
+   "info": "Seite"
+  },
+  {
+   "key": "names/Quittung {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Quittung {}",
+   "translation": "Ricevuta {}",
+   "info": "Namensmuster für 4 Objekte (Quittung 1 … Quittung 4); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Kante",
+   "kind": "name",
+   "page": 2,
+   "source": "Kante",
+   "translation": "Bordo",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Kante Akzent",
+   "kind": "name",
+   "page": 2,
+   "source": "Kante Akzent",
+   "translation": "Bordo d’accento",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Titel Quittung",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Quittung",
+   "translation": "Titolo ricevuta",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Nummer Quittung",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer Quittung",
+   "translation": "Numero ricevuta",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Fläche Betrag",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Betrag",
+   "translation": "Fondo importo",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Beschriftung Betrag",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Betrag",
+   "translation": "Didascalia importo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Feld Betrag",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld Betrag",
+   "translation": "Campo importo",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Linie Feld",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Feld",
+   "translation": "Linea campo",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Beschriftung Feld",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Feld",
+   "translation": "Didascalia campo",
+   "info": "Text (16×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 2,
+   "source": "Absender",
+   "translation": "Mittente",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittmarken",
+   "translation": "Crocini di taglio",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittmarke",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittmarke",
+   "translation": "Crocino",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Etichetta"
+  },
+  {
+   "key": "style/paragraph/Feldwert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldwert",
+   "translation": "Valore"
+  },
+  {
+   "key": "style/paragraph/Adresse",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Adresse",
+   "translation": "Indirizzo"
+  }
+ ]
+}

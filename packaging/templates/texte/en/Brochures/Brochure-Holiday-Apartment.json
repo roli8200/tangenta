@@ -1,0 +1,1551 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Prospekt-Ferienwohnung.vte",
+  "sourceHash": "9ea9a895e8263ef1",
+  "language": "en",
+  "title": {
+    "source": "Ferienwohnungs-Prospekt",
+    "translation": "Holiday apartment brochure"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Titel Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt kursiv #F4E9D8"
+      ],
+      "source": [
+        "Ferienwohnung"
+      ],
+      "translation": [
+        "Holiday apartment"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Titel Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 36 pt #FFFFFF"
+      ],
+      "source": [
+        "Arvenblick"
+      ],
+      "translation": [
+        "Arvenblick"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Titel Text",
+      "info": "Mengentext 120×24 mm",
+      "runs": [
+        "Work Sans 10.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "3½ Zimmer · 82 m² · bis 6 Personen"
+      ],
+      "translation": [
+        "3½ rooms · 82 m² · up to 6 people"
+      ]
+    },
+    {
+      "key": "text/9/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Titel Text",
+      "info": "Mengentext 120×24 mm",
+      "runs": [
+        "Work Sans 9 pt #DCE5DE"
+      ],
+      "source": [
+        "Ruhige Lage am Dorfrand von Arvenau, mit Balkon, Seesicht und Garten. Skilift, Badesee und Wanderwege in Gehdistanz."
+      ],
+      "translation": [
+        "Quiet location on the edge of Arvenau village, with balcony, lake view and garden. Ski lift, swimming lake and hiking trails within walking distance."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Titel Fuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt Sperrung 120 #BFD0C4"
+      ],
+      "source": [
+        "Familie Gisler · Arvenau"
+      ],
+      "translation": [
+        "The Gisler family · Arvenau"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Titel Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt Sperrung 60 #F2C9A3"
+      ],
+      "source": [
+        "arvenblick-ferien.ch"
+      ],
+      "translation": [
+        "arvenblick-holidays.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Kicker Lage",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett Sperrung 220 #B5733C"
+      ],
+      "source": [
+        "LAGE & ANREISE"
+      ],
+      "translation": [
+        "LOCATION & GETTING THERE"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Rück Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt #2E4A3B"
+      ],
+      "source": [
+        "Mitten in der Natur,"
+      ],
+      "translation": [
+        "In the heart of nature,"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Rück Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt kursiv #2E4A3B"
+      ],
+      "source": [
+        "nah am Dorf"
+      ],
+      "translation": [
+        "close to the village"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "See Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 7.5 pt kursiv #3D6672"
+      ],
+      "source": [
+        "Arvensee"
+      ],
+      "translation": [
+        "Lake Arven"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Bahnhof",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 6.5 pt #5E6762"
+      ],
+      "source": [
+        "Bahnhof"
+      ],
+      "translation": [
+        "Station"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Pin Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 7.5 pt fett #25302A"
+      ],
+      "source": [
+        "Arvenblick"
+      ],
+      "translation": [
+        "Arvenblick"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Skizze Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 5.5 pt kursiv #5E6762"
+      ],
+      "source": [
+        "Skizze, nicht massstäblich"
+      ],
+      "translation": [
+        "Sketch, not to scale"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Anreise Text",
+      "info": "Mengentext 116.5×40 mm",
+      "runs": [
+        "Work Sans 9 pt #25302A"
+      ],
+      "source": [
+        "Mit dem Zug bis Arvenau (stündlich ab Talwil), vom Bahnhof 8 Minuten zu Fuss oder mit dem Dorfbus bis «Sonnmatt». Mit dem Auto über die Kantonsstrasse, zwei gedeckte Parkplätze beim Haus."
+      ],
+      "translation": [
+        "By train to Arvenau (hourly from Talwil), then 8 minutes on foot from the station or by village bus to the “Sonnmatt” stop. By car via the main road; two covered parking spaces by the house."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/43/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Anreise Text",
+      "info": "Mengentext 116.5×40 mm",
+      "runs": [
+        "Work Sans 9 pt #25302A"
+      ],
+      "source": [
+        "Dorfladen 400 m · Restaurant 300 m · Bergbahn 1,2 km · Badesee 900 m"
+      ],
+      "translation": [
+        "Shop 400 m · Restaurant 300 m · Cable car 1.2 km · Lake 900 m"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Kontakt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 11 pt #2E4A3B"
+      ],
+      "source": [
+        "Buchung & Auskunft"
+      ],
+      "translation": [
+        "Booking & information"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Kontakt Text",
+      "info": "Mengentext 76×22 mm",
+      "runs": [
+        "Work Sans 8.8 pt fett #25302A"
+      ],
+      "source": [
+        "Sandra und Beat Gisler"
+      ],
+      "translation": [
+        "Sandra and Beat Gisler"
+      ]
+    },
+    {
+      "key": "text/46/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Kontakt Text",
+      "info": "Mengentext 76×22 mm",
+      "runs": [
+        "Work Sans 8.5 pt #5E6762"
+      ],
+      "source": [
+        "Sonnmattweg 7, 3799 Arvenau"
+      ],
+      "translation": [
+        "Sonnmattweg 7, 3799 Arvenau"
+      ]
+    },
+    {
+      "key": "text/46/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Kontakt Text",
+      "info": "Mengentext 76×22 mm",
+      "runs": [
+        "Work Sans 8.5 pt #5E6762"
+      ],
+      "source": [
+        "Telefon 033 555 41 27"
+      ],
+      "translation": [
+        "Phone +41 33 555 41 27"
+      ]
+    },
+    {
+      "key": "text/46/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "Kontakt Text",
+      "info": "Mengentext 76×22 mm",
+      "runs": [
+        "Work Sans 8.5 pt #5E6762"
+      ],
+      "source": [
+        "ferien@arvenblick-ferien.ch"
+      ],
+      "translation": [
+        "info@arvenblick-holidays.ch"
+      ]
+    },
+    {
+      "key": "qr/47/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "QR Buchung",
+      "info": "QR-Code (url): url",
+      "source": "https://arvenblick-ferien.ch/buchen",
+      "translation": "https://arvenblick-holidays.ch/book"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussen",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 6.5 pt #5E6762"
+      ],
+      "source": [
+        "online buchen"
+      ],
+      "translation": [
+        "book online"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Kicker Willkommen",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett Sperrung 220 #B5733C"
+      ],
+      "source": [
+        "WILLKOMMEN"
+      ],
+      "translation": [
+        "WELCOME"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Innen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 18 pt #2E4A3B"
+      ],
+      "source": [
+        "Ein Zuhause auf Zeit"
+      ],
+      "translation": [
+        "Your home away from home"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Willkommen Text",
+      "info": "Mengentext 116.5×38 mm",
+      "runs": [
+        "Work Sans 9 pt #25302A"
+      ],
+      "source": [
+        "Die Wohnung liegt im ersten Stock unseres Chalets und wurde 2023 sorgfältig renoviert: viel Arvenholz, grosse Fenster und ein Balkon mit Blick über den See bis zu den Gipfeln. Wir wohnen im Erdgeschoss und helfen gerne mit Tipps für Ausflüge, Wanderungen und Restaurants."
+      ],
+      "translation": [
+        "The apartment occupies the first floor of our chalet and was carefully renovated in 2023: lots of stone pine, large windows and a balcony with views across the lake to the peaks. We live on the ground floor and are happy to share tips for excursions, hikes and restaurants."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/55/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Willkommen Text",
+      "info": "Mengentext 116.5×38 mm",
+      "runs": [
+        "Work Sans 9 pt #25302A"
+      ],
+      "source": [
+        "Ideal für Familien, Paare und kleine Gruppen, die Ruhe suchen und trotzdem alles in der Nähe haben möchten."
+      ],
+      "translation": [
+        "Ideal for families, couples and small groups looking for peace and quiet with everything close at hand."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Bildlegende",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 6.8 pt kursiv #5E6762"
+      ],
+      "source": [
+        "Wohnküche mit Esstisch für sechs · Schlafzimmer mit Doppelbett · unser Chalet im Sommer"
+      ],
+      "translation": [
+        "Kitchen with dining table for six · bedroom with double bed · our chalet in summer"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Kicker Ausstattung",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett Sperrung 220 #B5733C"
+      ],
+      "source": [
+        "AUSSTATTUNG"
+      ],
+      "translation": [
+        "AMENITIES"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung 2 Schlafzimmer mit 4",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "2 Schlafzimmer mit 4 Betten"
+      ],
+      "translation": [
+        "2 bedrooms with 4 beds"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Schlafsofa im Wohnzi",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Schlafsofa im Wohnzimmer"
+      ],
+      "translation": [
+        "Sofa bed in the living room"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Wohnküche mit Geschi",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Wohnküche mit Geschirrspüler"
+      ],
+      "translation": [
+        "Kitchen with dishwasher"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Holzofen und Bodenhe",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Holzofen und Bodenheizung"
+      ],
+      "translation": [
+        "Wood stove, underfloor heating"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Bad mit Dusche, sepa",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Bad mit Dusche, separates WC"
+      ],
+      "translation": [
+        "Shower room, separate WC"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Balkon mit Seesicht",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Balkon mit Seesicht"
+      ],
+      "translation": [
+        "Balcony with lake view"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Gratis WLAN und Smar",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Gratis WLAN und Smart-TV"
+      ],
+      "translation": [
+        "Free Wi-Fi and smart TV"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Waschmaschine und Tu",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Waschmaschine und Tumbler"
+      ],
+      "translation": [
+        "Washing machine and dryer"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Gartensitzplatz mit ",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Gartensitzplatz mit Grill"
+      ],
+      "translation": [
+        "Garden seating with grill"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Kinderbett und Hochs",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Kinderbett und Hochstuhl"
+      ],
+      "translation": [
+        "Cot and high chair"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung 2 gedeckte Parkplätz",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "2 gedeckte Parkplätze"
+      ],
+      "translation": [
+        "2 covered parking spaces"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Ausstattung Skiraum und Velounte",
+      "info": "Mengentext 55×8 mm",
+      "runs": [
+        "Work Sans 8.8 pt #25302A"
+      ],
+      "source": [
+        "Skiraum und Velounterstand"
+      ],
+      "translation": [
+        "Ski room and bike shelter"
+      ],
+      "style": "Ausstattung"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Kicker Preise",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett Sperrung 220 #B5733C"
+      ],
+      "source": [
+        "PREISE [YYYY]"
+      ],
+      "translation": [
+        "PRICES [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "cell/86/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle A1",
+      "source": "Saison",
+      "translation": "Season"
+    },
+    {
+      "key": "cell/86/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle B1",
+      "source": "Zeitraum",
+      "translation": "Period"
+    },
+    {
+      "key": "cell/86/0/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle C1",
+      "source": "pro Nacht",
+      "translation": "per night"
+    },
+    {
+      "key": "cell/86/0/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle D1",
+      "source": "pro Woche",
+      "translation": "per week"
+    },
+    {
+      "key": "cell/86/1/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle A2",
+      "source": "Hochsaison",
+      "translation": "High season"
+    },
+    {
+      "key": "cell/86/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle B2",
+      "source": "Weihnachten, Februar, Juli, Aug.",
+      "translation": "Christmas, February, July, Aug."
+    },
+    {
+      "key": "cell/86/1/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle C2",
+      "source": "CHF 220.–",
+      "translation": "CHF 220.–"
+    },
+    {
+      "key": "cell/86/1/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle D2",
+      "source": "CHF 1350.–",
+      "translation": "CHF 1350.–"
+    },
+    {
+      "key": "cell/86/2/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle A3",
+      "source": "Zwischensaison",
+      "translation": "Mid-season"
+    },
+    {
+      "key": "cell/86/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle B3",
+      "source": "Januar, März, Juni, Sept.",
+      "translation": "January, March, June, Sept."
+    },
+    {
+      "key": "cell/86/2/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle C3",
+      "source": "CHF 180.–",
+      "translation": "CHF 180.–"
+    },
+    {
+      "key": "cell/86/2/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle D3",
+      "source": "CHF 1100.–",
+      "translation": "CHF 1100.–"
+    },
+    {
+      "key": "cell/86/3/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle A4",
+      "source": "Nebensaison",
+      "translation": "Low season"
+    },
+    {
+      "key": "cell/86/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle B4",
+      "source": "April, Mai, Oktober, November",
+      "translation": "April, May, October, November"
+    },
+    {
+      "key": "cell/86/3/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle C4",
+      "source": "CHF 140.–",
+      "translation": "CHF 140.–"
+    },
+    {
+      "key": "cell/86/3/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preistabelle",
+      "info": "Tabellenzelle D4",
+      "source": "CHF 850.–",
+      "translation": "CHF 850.–"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Preis Hinweise",
+      "info": "Mengentext 119×22 mm",
+      "runs": [
+        "Work Sans 7.8 pt #5E6762"
+      ],
+      "source": [
+        "Preise für bis zu 4 Personen, jede weitere Person CHF 20.– pro Nacht. Mindestaufenthalt 3 Nächte, in der Hochsaison 7 Nächte (Samstag bis Samstag). Endreinigung CHF 120.–, Bettwäsche und Handtücher inbegriffen. Kurtaxe CHF 3.– pro Person und Nacht."
+      ],
+      "translation": [
+        "Prices for up to 4 people, each additional person CHF 20.– per night. Minimum stay 3 nights, 7 nights in high season (Saturday to Saturday). Final cleaning CHF 120.–, bed linen and towels included. Tourist tax CHF 3.– per person per night."
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Gästekarte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Inklusive für unsere Gäste"
+      ],
+      "translation": [
+        "Included for our guests"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Gästekarte Text",
+      "info": "Mengentext 88×20 mm",
+      "runs": [
+        "Work Sans 8.2 pt #E3EBE5"
+      ],
+      "source": [
+        "Gästekarte Arvenau: freie Fahrt mit Dorfbus und Bergbahn im Sommer, Ermässigung im Hallenbad und auf dem Eisfeld. Frische Eier und Alpkäse vom Nachbarhof auf Bestellung."
+      ],
+      "translation": [
+        "Arvenau guest card: free village bus and cable car in summer, discounts at the indoor pool and ice rink. Fresh eggs and alpine cheese from the farm next door on request."
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innen",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 9.5 pt kursiv #2E4A3B"
+      ],
+      "source": [
+        "Wir freuen uns auf Ihren Besuch!"
+      ],
+      "translation": [
+        "We look forward to welcoming you!"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Aussen",
+      "translation": "Outside",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Wohnzimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Wohnzimmer",
+      "translation": "Living room photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf Titel",
+      "translation": "Title gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 1",
+      "translation": "Title line 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Name",
+      "translation": "Title name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Band",
+      "translation": "Title band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie",
+      "translation": "Decorative line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Text",
+      "translation": "Title text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Fuss",
+      "translation": "Title footer",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Webseite",
+      "translation": "Title website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker Lage",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker Lage",
+      "translation": "Location kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rück Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Rück Titel 1",
+      "translation": "Back title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rück Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Rück Titel 2",
+      "translation": "Back title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lageskizze",
+      "kind": "name",
+      "page": 1,
+      "source": "Lageskizze",
+      "translation": "Location sketch",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Skizze Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Skizze Grund",
+      "translation": "Sketch background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Skizze See",
+      "kind": "name",
+      "page": 1,
+      "source": "Skizze See",
+      "translation": "Sketch lake",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/See Ufer",
+      "kind": "name",
+      "page": 1,
+      "source": "See Ufer",
+      "translation": "Lake shore",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/See Name",
+      "kind": "name",
+      "page": 1,
+      "source": "See Name",
+      "translation": "Lake name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Skizze Strasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Skizze Strasse",
+      "translation": "Sketch road",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Skizze Bahn",
+      "kind": "name",
+      "page": 1,
+      "source": "Skizze Bahn",
+      "translation": "Sketch railway",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Baum {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Baum {}",
+      "translation": "Tree {}",
+      "info": "Namensmuster für 9 Objekte (Baum 1 … Baum 9); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Bahnhof",
+      "kind": "name",
+      "page": 1,
+      "source": "Bahnhof",
+      "translation": "Station",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bahnhof Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bahnhof Zeichen",
+      "translation": "Station symbol",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Berg",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Berg",
+      "translation": "Mountain symbol",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Symbol Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Ort",
+      "translation": "Location symbol",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke",
+      "translation": "Marker",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Marke Loch",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Loch",
+      "translation": "Marker hole",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Pin Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Pin Name",
+      "translation": "Pin name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Skizze Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Skizze Hinweis",
+      "translation": "Sketch note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anreise Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Anreise Text",
+      "translation": "Directions text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt Kasten",
+      "translation": "Contact box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt Titel",
+      "translation": "Contact title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt Text",
+      "translation": "Contact text",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Buchung",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Buchung",
+      "translation": "QR booking",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Text",
+      "translation": "QR text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Innen",
+      "kind": "name",
+      "page": 2,
+      "source": "Innen",
+      "translation": "Inside",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Fläche rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Fläche rechts",
+      "translation": "Right area",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kicker Willkommen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker Willkommen",
+      "translation": "Welcome kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Innen Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Innen Titel",
+      "translation": "Inside title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Willkommen Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Willkommen Text",
+      "translation": "Welcome text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Küche",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Küche",
+      "translation": "Kitchen photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Foto Schlafzimmer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Schlafzimmer",
+      "translation": "Bedroom photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Foto Haus",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Haus",
+      "translation": "Chalet photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bildlegende",
+      "kind": "name",
+      "page": 2,
+      "source": "Bildlegende",
+      "translation": "Caption",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker Ausstattung",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker Ausstattung",
+      "translation": "Amenities kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 2,
+      "source": "Haken",
+      "translation": "Tick",
+      "info": "Kurve (12×)"
+    },
+    {
+      "key": "name/Ausstattung 2 Schlafzimmer mit 4",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung 2 Schlafzimmer mit 4",
+      "translation": "Amenity bedrooms",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Schlafsofa im Wohnzi",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Schlafsofa im Wohnzi",
+      "translation": "Amenity sofa bed",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Wohnküche mit Geschi",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Wohnküche mit Geschi",
+      "translation": "Amenity kitchen",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Holzofen und Bodenhe",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Holzofen und Bodenhe",
+      "translation": "Amenity heating",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Bad mit Dusche, sepa",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Bad mit Dusche, sepa",
+      "translation": "Amenity bathroom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Balkon mit Seesicht",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Balkon mit Seesicht",
+      "translation": "Amenity balcony",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Gratis WLAN und Smar",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Gratis WLAN und Smar",
+      "translation": "Amenity Wi-Fi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Waschmaschine und Tu",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Waschmaschine und Tu",
+      "translation": "Amenity laundry",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Gartensitzplatz mit ",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Gartensitzplatz mit ",
+      "translation": "Amenity garden",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Kinderbett und Hochs",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Kinderbett und Hochs",
+      "translation": "Amenity cot",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung 2 gedeckte Parkplätz",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung 2 gedeckte Parkplätz",
+      "translation": "Amenity parking",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstattung Skiraum und Velounte",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstattung Skiraum und Velounte",
+      "translation": "Amenity ski room",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker Preise",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker Preise",
+      "translation": "Prices kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preistabelle",
+      "kind": "name",
+      "page": 2,
+      "source": "Preistabelle",
+      "translation": "Price table",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Preis Hinweise",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Hinweise",
+      "translation": "Price notes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Gästekarte",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Gästekarte",
+      "translation": "Guest card box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol WLAN",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol WLAN",
+      "translation": "Wi-Fi icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/WLAN Bogen",
+      "kind": "name",
+      "page": 2,
+      "source": "WLAN Bogen",
+      "translation": "Wi-Fi arc",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/WLAN Punkt",
+      "kind": "name",
+      "page": 2,
+      "source": "WLAN Punkt",
+      "translation": "Wi-Fi dot",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Gästekarte Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Gästekarte Titel",
+      "translation": "Guest card title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gästekarte Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Gästekarte Text",
+      "translation": "Guest card text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Greeting",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Subheading"
+    },
+    {
+      "key": "style/paragraph/Ausstattung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Ausstattung",
+      "translation": "Amenity"
+    }
+  ]
+}

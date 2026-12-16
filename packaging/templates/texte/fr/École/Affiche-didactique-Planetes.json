@@ -1,0 +1,1210 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Lernposter-Planeten.vte",
+ "sourceHash": "a82d95123535849c",
+ "language": "fr",
+ "title": {
+  "source": "Lernposter – Planeten",
+  "translation": "Affiche didactique – Les planètes"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/271/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 34 pt #ffffff"
+   ],
+   "source": [
+    "Unser Sonnensystem"
+   ],
+   "translation": [
+    "Notre système solaire"
+   ]
+  },
+  {
+   "key": "text/272/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 14 pt #b9c3f2"
+   ],
+   "source": [
+    "Acht Planeten kreisen um die Sonne."
+   ],
+   "translation": [
+    "Huit planètes tournent autour du Soleil."
+   ]
+  },
+  {
+   "key": "text/273/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Sonne Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 17 pt #3a1a00"
+   ],
+   "source": [
+    "Sonne"
+   ],
+   "translation": [
+    "Soleil"
+   ]
+  },
+  {
+   "key": "text/274/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Sonne Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #4a2400"
+   ],
+   "source": [
+    "Ø 1,4 Mio. km"
+   ],
+   "translation": [
+    "Ø 1,4 million de km"
+   ]
+  },
+  {
+   "key": "text/275/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9 pt #b9c3f2"
+   ],
+   "source": [
+    "Grössen und Abstände sind nicht massstabsgetreu."
+   ],
+   "translation": [
+    "Tailles et distances ne sont pas à l’échelle."
+   ]
+  },
+  {
+   "key": "text/276/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9 pt #b9c3f2"
+   ],
+   "source": [
+    "Lernposter Weltraum · 5. Klasse"
+   ],
+   "translation": [
+    "Affiche didactique L’espace · 7P"
+   ]
+  },
+  {
+   "key": "text/224/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #cfc8be"
+   ],
+   "source": [
+    "Merkur"
+   ],
+   "translation": [
+    "Mercure"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/225/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Der kleinste Planet"
+   ],
+   "translation": [
+    "La plus petite planète"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/226/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 4’879 km"
+   ],
+   "translation": [
+    "Ø 4’879 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/227/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "58 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 58 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/228/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 88 Tage"
+   ],
+   "translation": [
+    "1 tour : 88 jours"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/230/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #f2d59a"
+   ],
+   "source": [
+    "Venus"
+   ],
+   "translation": [
+    "Vénus"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/231/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Der heisseste Planet"
+   ],
+   "translation": [
+    "La planète la plus chaude"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/232/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 12’104 km"
+   ],
+   "translation": [
+    "Ø 12’104 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/233/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "108 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 108 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/234/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 225 Tage"
+   ],
+   "translation": [
+    "1 tour : 225 jours"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/236/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #86cdf2"
+   ],
+   "source": [
+    "Erde"
+   ],
+   "translation": [
+    "Terre"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/237/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Unser Zuhause"
+   ],
+   "translation": [
+    "Notre maison"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/238/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 12’742 km"
+   ],
+   "translation": [
+    "Ø 12’742 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/239/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "150 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 150 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/240/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 365 Tage"
+   ],
+   "translation": [
+    "1 tour : 365 jours"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/242/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #f28f62"
+   ],
+   "source": [
+    "Mars"
+   ],
+   "translation": [
+    "Mars"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/243/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Der rote Planet"
+   ],
+   "translation": [
+    "La planète rouge"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/244/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 6’779 km"
+   ],
+   "translation": [
+    "Ø 6’779 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/245/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "228 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 228 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/246/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 687 Tage"
+   ],
+   "translation": [
+    "1 tour : 687 jours"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/248/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #ebc7a2"
+   ],
+   "source": [
+    "Jupiter"
+   ],
+   "translation": [
+    "Jupiter"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/249/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Der grösste Planet"
+   ],
+   "translation": [
+    "La plus grande planète"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 139’820 km"
+   ],
+   "translation": [
+    "Ø 139’820 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/251/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "778 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 778 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/252/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 12 Jahre"
+   ],
+   "translation": [
+    "1 tour : 12 ans"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/254/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #f3de9c"
+   ],
+   "source": [
+    "Saturn"
+   ],
+   "translation": [
+    "Saturne"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/255/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Mit den grössten Ringen"
+   ],
+   "translation": [
+    "Avec les plus grands anneaux"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/256/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 116’460 km"
+   ],
+   "translation": [
+    "Ø 116’460 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/257/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1434 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 1434 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/258/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 29 Jahre"
+   ],
+   "translation": [
+    "1 tour : 29 ans"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/260/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #a2e6e8"
+   ],
+   "source": [
+    "Uranus"
+   ],
+   "translation": [
+    "Uranus"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/261/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Rollt auf der Seite"
+   ],
+   "translation": [
+    "Roule sur le côté"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/262/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 50’724 km"
+   ],
+   "translation": [
+    "Ø 50’724 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/263/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "2871 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 2871 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/264/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 84 Jahre"
+   ],
+   "translation": [
+    "1 tour : 84 ans"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/266/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Planet",
+   "info": "Grafiktext",
+   "runs": [
+    "Audiowide 15 pt #86a8f8"
+   ],
+   "source": [
+    "Neptun"
+   ],
+   "translation": [
+    "Neptune"
+   ],
+   "style": "Planet"
+  },
+  {
+   "key": "text/267/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Merksatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt kursiv #b9c3f2"
+   ],
+   "source": [
+    "Hier wehen starke Winde"
+   ],
+   "translation": [
+    "Des vents très violents"
+   ],
+   "style": "Merksatz"
+  },
+  {
+   "key": "text/268/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ø 49’244 km"
+   ],
+   "translation": [
+    "Ø 49’244 km"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/269/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "4495 Mio. km von der Sonne"
+   ],
+   "translation": [
+    "à 4495 millions de km du Soleil"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/270/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 9.5 pt #ffffff"
+   ],
+   "source": [
+    "1 Umlauf: 165 Jahre"
+   ],
+   "translation": [
+    "1 tour : 165 ans"
+   ],
+   "style": "Daten"
+  },
+  {
+   "key": "text/278/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Wusstest du",
+   "info": "Mengentext 138×18 mm",
+   "runs": [
+    "Audiowide 12 pt #ffc85a"
+   ],
+   "source": [
+    "Wusstest du?"
+   ],
+   "translation": [
+    "Le savais-tu ?"
+   ],
+   "style": "Info Titel"
+  },
+  {
+   "key": "text/278/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Sonnensystem",
+   "object": "Wusstest du",
+   "info": "Mengentext 138×18 mm",
+   "runs": [
+    "Ubuntu 10.5 pt #ffffff"
+   ],
+   "source": [
+    "Das Licht der Sonne braucht etwa 8 Minuten bis zur Erde und mehr als 4 Stunden bis zum Neptun."
+   ],
+   "translation": [
+    "La lumière du Soleil met environ 8 minutes pour atteindre la Terre et plus de 4 heures pour atteindre Neptune."
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Sonnensystem",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonnensystem",
+   "translation": "Système solaire",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Himmel",
+   "kind": "name",
+   "page": 1,
+   "source": "Himmel",
+   "translation": "Ciel",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Sterne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sterne",
+   "translation": "Étoiles",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Ellipse (212×)"
+  },
+  {
+   "key": "name/Funkelstern",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkelstern",
+   "translation": "Étoile scintillante",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Umlaufbahn Merkur",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Merkur",
+   "translation": "Orbite mercure",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Arc",
+   "info": "Kurve (31×)"
+  },
+  {
+   "key": "name/Umlaufbahn Venus",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Venus",
+   "translation": "Orbite vénus",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umlaufbahn Erde",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Erde",
+   "translation": "Orbite terre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umlaufbahn Mars",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Mars",
+   "translation": "Orbite mars",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umlaufbahn Jupiter",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Jupiter",
+   "translation": "Orbite jupiter",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umlaufbahn Saturn",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Saturn",
+   "translation": "Orbite saturne",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umlaufbahn Uranus",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Uranus",
+   "translation": "Orbite uranus",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Umlaufbahn Neptun",
+   "kind": "name",
+   "page": 1,
+   "source": "Umlaufbahn Neptun",
+   "translation": "Orbite neptune",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sonne und Planeten",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne und Planeten",
+   "translation": "Soleil et planètes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Merkur",
+   "kind": "name",
+   "page": 1,
+   "source": "Merkur",
+   "translation": "Mercure",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Venus",
+   "kind": "name",
+   "page": 1,
+   "source": "Venus",
+   "translation": "Vénus",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Erde",
+   "kind": "name",
+   "page": 1,
+   "source": "Erde",
+   "translation": "Terre",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Mars",
+   "kind": "name",
+   "page": 1,
+   "source": "Mars",
+   "translation": "Mars",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Jupiter",
+   "kind": "name",
+   "page": 1,
+   "source": "Jupiter",
+   "translation": "Jupiter",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Saturn",
+   "kind": "name",
+   "page": 1,
+   "source": "Saturn",
+   "translation": "Saturne",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Uranus",
+   "kind": "name",
+   "page": 1,
+   "source": "Uranus",
+   "translation": "Uranus",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Neptun",
+   "kind": "name",
+   "page": 1,
+   "source": "Neptun",
+   "translation": "Neptune",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sonne Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne Name",
+   "translation": "Nom du Soleil",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sonne Daten",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne Daten",
+   "translation": "Données du Soleil",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Remarque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text"
+  },
+  {
+   "key": "name/Planet",
+   "kind": "name",
+   "page": 1,
+   "source": "Planet",
+   "translation": "Planète",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Merksatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Merksatz",
+   "translation": "Fait marquant",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Daten",
+   "kind": "name",
+   "page": 1,
+   "source": "Daten",
+   "translation": "Données",
+   "info": "Text (24×)"
+  },
+  {
+   "key": "name/Infofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Infofeld",
+   "translation": "Encadré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Wusstest du",
+   "kind": "name",
+   "page": 1,
+   "source": "Wusstest du",
+   "translation": "Le savais-tu",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Planet",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Planet",
+   "translation": "Planète"
+  },
+  {
+   "key": "style/paragraph/Merksatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Merksatz",
+   "translation": "Fait marquant"
+  },
+  {
+   "key": "style/paragraph/Daten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Daten",
+   "translation": "Données"
+  },
+  {
+   "key": "style/paragraph/Info Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info Titel",
+   "translation": "Titre info"
+  },
+  {
+   "key": "style/paragraph/Info",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info",
+   "translation": "Info"
+  }
+ ]
+}

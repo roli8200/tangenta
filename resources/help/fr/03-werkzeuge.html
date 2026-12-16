@@ -291,7 +291,40 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Tous les types disposent du <strong>Lissage à main levée</strong> et de la <strong>Largeur du trait</strong> (pour le pulvérisateur, <strong>Taille des objets</strong>).</p>
-<p>Ouvrez la bibliothèque avec miniatures sous <strong>Fenêtre &gt; Menus fixes &gt; Média artistique</strong> : un clic applique un trait à la sélection ; avec « Enregistrer », vous enregistrez les objets sélectionnés comme coup de pinceau personnel ou comme liste de pulvérisation. <code>Ctrl+K</code> (<strong>Séparer</strong>) divise un trait de pinceau ou de pulvérisation en ses parties colorées et son trajet.</p>
+<p><code>Ctrl+K</code> (<strong>Séparer</strong>) divise un trait de pinceau ou de pulvérisation en ses parties colorées et son trajet.</p>
+<h3 id="docker-artistic"><a name="docker-artistic"></a>Menu fixe Média artistique</h3>
+<p><strong>Fenêtre &gt; Menus fixes &gt; Média artistique</strong> affiche la bibliothèque de traits avec miniatures.</p>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste déroulante en haut</td>
+<td><strong>Utilisés récemment</strong>, <strong>Préréglages</strong>, <strong>Pinceaux</strong>, <strong>Listes de pulvérisation</strong> ou <strong>Traits personnalisés</strong></td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>un clic applique le trait aux objets sélectionnés ; la barre d'état l'indique</td>
+</tr>
+<tr>
+<td><strong>Appliquer</strong></td>
+<td>comme un clic sur le trait sélectionné</td>
+</tr>
+<tr>
+<td><strong>Supprimer</strong></td>
+<td>supprime un trait personnalisé de la bibliothèque</td>
+</tr>
+<tr>
+<td><strong>Enregistrer les objets sélectionnés comme :</strong></td>
+<td><strong>Coup de pinceau</strong> (les objets sont étirés le long du trajet) ou <strong>Liste de pulvérisation</strong> (les objets sont pulvérisés le long du trajet), avec <strong>Nom</strong> et <strong>Enregistrer</strong> ; les objets doivent pour cela avoir un remplissage ou un contour</td>
+</tr>
+</tbody>
+</table>
+<p>Les traits personnalisés apparaissent ensuite sous <strong>Traits personnalisés</strong> et dans la barre de propriétés de l'outil.</p>
 <h2 id="tool-rectangle"><a name="tool-rectangle"></a>Rectangle</h2>
 <ul>
 <li><strong>Rectangle</strong> (<code>F6</code>) : tracez le rectangle. <code>Ctrl</code> crée un carré, <code>Shift</code> dessine à partir du centre. Les points de début et de fin s'alignent. Ensuite, l'outil Sélecteur est de nouveau actif et le nouveau rectangle est sélectionné.</li>
@@ -392,7 +425,8 @@ a { color: #1f5fae; }
 <h2 id="tool-table"><a name="tool-table"></a>Tableau</h2>
 <ul>
 <li>Tracez un tableau avec l'outil <strong>Tableau</strong>. Les lignes et les colonnes proviennent de <strong>Outils &gt; Options …</strong>, page <strong>Outil Tableau</strong>.</li>
-<li>Un clic dans une cellule commence la modification ; saisissez le texte.</li>
+<li>Un clic dans une cellule commence la modification ; saisissez le texte. Avec l'outil Sélecteur, un double-clic dans la cellule suffit. Le curseur se place à la fin du contenu ; ce que vous tapez s'y ajoute.</li>
+<li><code>Ctrl+A</code> sélectionne tout le contenu de la cellule ; la saisie suivante le remplace, <code>Backspace</code> ou <code>Del</code> vide la cellule, une touche fléchée annule la sélection.</li>
 <li>Selon l'option, <code>Tab</code> passe à la cellule suivante ou insère une tabulation ; <code>Shift+Tab</code> revient en arrière. Les touches fléchées changent de cellule si la cellule est vide.</li>
 <li><code>Shift</code>+clic ou un glissement sur plusieurs cellules sélectionne une plage.</li>
 <li>Une couleur de la palette (clic gauche) colore le fond de la cellule active.</li>
@@ -406,6 +440,79 @@ a { color: #1f5fae; }
 <li><strong>Tableau en cours de modification :</strong> les valeurs commencent à la cellule active ; ensuite, la plage collée est sélectionnée.</li>
 <li>Une cellule isolée sans tableau sélectionné devient du texte. <strong>Édition &gt; Collage spécial …</strong> propose aussi <strong>Tableau (Excel, Calc)</strong> ou <strong>Image</strong> au choix.</li>
 </ul>
+<h3 id="dlg-new-table"><a name="dlg-new-table"></a>Créer un nouveau tableau</h3>
+<p><strong>Tableau &gt; Créer un nouveau tableau …</strong> crée un tableau au milieu de la page active, sans avoir à le tracer.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lignes :</strong></td>
+<td>nombre de lignes (1 à 200)</td>
+<td>comme sous <strong>Outils &gt; Options … &gt; Espace de travail &gt; Boîte à outils &gt; Outil Tableau</strong></td>
+</tr>
+<tr>
+<td><strong>Colonnes :</strong></td>
+<td>nombre de colonnes (1 à 200)</td>
+<td>idem</td>
+</tr>
+<tr>
+<td><strong>Hauteur :</strong></td>
+<td>hauteur de l'ensemble du tableau en mm ; les lignes se la partagent à parts égales</td>
+<td>60 mm</td>
+</tr>
+<tr>
+<td><strong>Largeur :</strong></td>
+<td>largeur de l'ensemble du tableau en mm ; les colonnes se la partagent à parts égales</td>
+<td>120 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Les champs acceptent des calculs (<code>297/2</code>). <strong>OK</strong> crée le tableau, en une seule étape d'annulation.</p>
+<h3 id="dlg-table-import"><a name="dlg-table-import"></a>Importer un tableau</h3>
+<p>La boîte de dialogue <strong>Importer un tableau</strong> apparaît lorsque vous collez des cellules depuis Excel ou Calc (<code>Ctrl+V</code>, rien de sélectionné), lorsque vous choisissez un fichier de tableur avec <strong>Tableau &gt; Importer un tableau (CSV, Excel, Calc) …</strong> ou lorsque vous l'ouvrez avec <strong>Fichier &gt; Importer …</strong>. En haut figure ce qui est inséré (« Insérer … comme tableau. »).</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Feuille :</strong></td>
+<td>uniquement pour les fichiers à plusieurs feuilles : quelle feuille</td>
+</tr>
+<tr>
+<td><strong>Importer : une copie des données, indépendante du fichier</strong></td>
+<td>(par défaut) les valeurs sont reprises une seule fois dans le document</td>
+</tr>
+<tr>
+<td><strong>Lier : si le fichier change, TANGENTA reprend les modifications automatiquement</strong></td>
+<td>le tableau reste lié au fichier. Ce choix n'existe que pour l'importation d'un fichier, pas depuis le presse-papiers</td>
+</tr>
+<tr>
+<td><strong>Zone visible</strong></td>
+<td>quelle partie du tableau est visible sur la page, voir <a href="#dlg-table-window">Définir l'extrait visible</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Insérer</strong> crée le tableau.</p>
+<h3 id="dlg-table-window"><a name="dlg-table-window"></a>Définir l'extrait visible</h3>
+<p>Un grand tableau n'a pas besoin de figurer entièrement sur la page : l'extrait détermine quelles lignes et colonnes sont visibles. Vous le définissez lors de l'importation (partie <strong>Zone visible</strong>) ou plus tard pour un tableau sélectionné avec <strong>Tableau &gt; Extrait &gt; Définir l’extrait visible …</strong> (également dans le menu contextuel du tableau). Les deux affichent la même chose :</p>
+<ul>
+<li><strong>Aperçu</strong> comme dans un tableur, avec les lettres de colonne et les numéros de ligne. Sélectionnez avec la souris la zone qui doit être visible. La zone est un cadre avec des poignées : faire glisser les coins et les bords le modifie, faire glisser l'intérieur le déplace, faire glisser à l'extérieur crée une nouvelle sélection. Un clic sur les lettres de colonne ou les numéros de ligne sélectionne des colonnes ou des lignes entières.</li>
+<li><strong>Visible de</strong> … <strong>à</strong> … : la même zone sous forme d'adresses de cellules, par exemple <code>A1</code> à <code>P34</code>.</li>
+<li><strong>Tout afficher</strong> : le tableau entier.</li>
+<li><strong>Lignes d’en-tête fixes :</strong> et <strong>Colonnes fixes à gauche :</strong> restent en place lors du défilement (sur fond bleu dans l'aperçu), par exemple la ligne de titre.</li>
+<li>En dessous, un résumé, par exemple « Visible : Lignes 1–20 sur 300, plus la ligne d’en-tête 1 ; les 6 colonnes. ». Si tout n'est pas visible, faites défiler le tableau sur la page avec la molette, <code>Shift</code>+molette ou les barres de défilement du tableau.</li>
+</ul>
+<p><strong>Appliquer</strong> (ou <strong>Insérer</strong> lors de l'importation) définit l'extrait.</p>
 <p>Dans le menu <strong>Tableau</strong>, vous trouvez <strong>Créer un nouveau tableau …</strong>, <strong>Convertir le texte en tableau …</strong>, l'insertion, la sélection et la suppression de lignes et de colonnes, <strong>Répartir les lignes uniformément</strong>, <strong>Répartir les colonnes uniformément</strong> et <strong>Fusionner les cellules</strong> (<code>Ctrl+M</code>).</p>
 <h2 id="tool-dimension"><a name="tool-dimension"></a>Cote</h2>
 <p>Trois outils dans le menu déroulant : <strong>Cote parallèle</strong>, <strong>Cote horizontale ou verticale</strong> et <strong>Cote angulaire</strong>.</p>

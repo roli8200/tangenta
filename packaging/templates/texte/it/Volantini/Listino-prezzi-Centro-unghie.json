@@ -1,0 +1,622 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Preisliste-Nagelstudio.vte",
+  "sourceHash": "f4a86d603a29a150",
+  "language": "it",
+  "title": {
+    "source": "Preisliste Nagelstudio",
+    "translation": "Listino prezzi – Centro unghie"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Studioname",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 8.5 pt fett Sperrung 420 #7A4A55"
+      ],
+      "source": [
+        "ATELIER ROSÉ"
+      ],
+      "translation": [
+        "ATELIER ROSÉ"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Mrs Saint Delafield 50 pt #7A4A55"
+      ],
+      "source": [
+        "Preisliste"
+      ],
+      "translation": [
+        "Listino prezzi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 7 pt Sperrung 220 #8A7A7C"
+      ],
+      "source": [
+        "NAGELPFLEGE · NAGELDESIGN · PEDIKÜRE"
+      ],
+      "translation": [
+        "CURA DELLE UNGHIE · NAIL ART · PEDICURE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Maniküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 10.5 pt fett Sperrung 160 #7A4A55"
+      ],
+      "source": [
+        "MANIKÜRE"
+      ],
+      "translation": [
+        "MANICURE"
+      ],
+      "style": "Gruppe"
+    },
+    {
+      "key": "text/12/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Maniküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Express-Maniküre\t35"
+      ],
+      "translation": [
+        "Manicure express\t35"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/12/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Maniküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Maniküre klassisch\t55"
+      ],
+      "translation": [
+        "Manicure classica\t55"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/12/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Maniküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Maniküre mit Lack\t65"
+      ],
+      "translation": [
+        "Manicure con smalto\t65"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/12/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Maniküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Paraffin-Handbad\t20"
+      ],
+      "translation": [
+        "Bagno di paraffina mani\t20"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Gel-Lack",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 10.5 pt fett Sperrung 160 #7A4A55"
+      ],
+      "source": [
+        "GEL-LACK"
+      ],
+      "translation": [
+        "SMALTO GEL"
+      ],
+      "style": "Gruppe"
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Gel-Lack",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Gel-Lack Hände\t60"
+      ],
+      "translation": [
+        "Smalto gel mani\t60"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Gel-Lack",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Gel-Lack French\t70"
+      ],
+      "translation": [
+        "Smalto gel french\t70"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Gel-Lack",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Ablösen mit Pflege\t25"
+      ],
+      "translation": [
+        "Rimozione con trattamento\t25"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Nageldesign",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 10.5 pt fett Sperrung 160 #7A4A55"
+      ],
+      "source": [
+        "NAGELDESIGN"
+      ],
+      "translation": [
+        "NAIL ART"
+      ],
+      "style": "Gruppe"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Nageldesign",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Neumodellage Gel\t95"
+      ],
+      "translation": [
+        "Ricostruzione gel\t95"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Nageldesign",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Auffüllen ab 3 Wochen\t70"
+      ],
+      "translation": [
+        "Refill da 3 settimane\t70"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Nageldesign",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Nail-Art je Nagel\tab 5"
+      ],
+      "translation": [
+        "Nail art per unghia\tda 5"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Pediküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 10.5 pt fett Sperrung 160 #7A4A55"
+      ],
+      "source": [
+        "PEDIKÜRE"
+      ],
+      "translation": [
+        "PEDICURE"
+      ],
+      "style": "Gruppe"
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Pediküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Pediküre klassisch\t70"
+      ],
+      "translation": [
+        "Pedicure classica\t70"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/15/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Pediküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Pediküre mit Gel-Lack\t85"
+      ],
+      "translation": [
+        "Pedicure con smalto gel\t85"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/15/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Pediküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Fussbad mit Peeling\t30"
+      ],
+      "translation": [
+        "Pediluvio con scrub\t30"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/15/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gruppe Pediküre",
+      "info": "Mengentext 56×34 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #3A2B2E"
+      ],
+      "source": [
+        "Lackwechsel Füsse\t25"
+      ],
+      "translation": [
+        "Cambio smalto piedi\t25"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.6 pt #8A7A7C"
+      ],
+      "source": [
+        "Preise in CHF. Bitte sagen Sie Termine spätestens 24 Stunden im Voraus ab."
+      ],
+      "translation": [
+        "Prezzi in CHF. La preghiamo di disdire gli appuntamenti almeno 24 ore prima."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Termine 052 555 37 80 · Marktgasse 9, 8999 Seewilen · atelier-rose.ch"
+      ],
+      "translation": [
+        "Appuntamenti 091 555 37 80 · Via del Mercato 9, 6500 Bellinzona · atelier-rose.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Preisliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Preisliste",
+      "translation": "Listino prezzi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fläche oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche oben",
+      "translation": "Area superiore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Studioname",
+      "kind": "name",
+      "page": 1,
+      "source": "Studioname",
+      "translation": "Nome studio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie",
+      "translation": "Linea decorativa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bild im Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild im Bogen",
+      "translation": "Immagine nell’arco",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bogenrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenrahmen",
+      "translation": "Cornice arco",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hände",
+      "kind": "name",
+      "page": 1,
+      "source": "Hände",
+      "translation": "Mani",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bogenlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenlinie",
+      "translation": "Linea arco",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruppe Maniküre",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruppe Maniküre",
+      "translation": "Gruppo manicure",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruppe Gel-Lack",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruppe Gel-Lack",
+      "translation": "Gruppo smalto gel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruppe Nageldesign",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruppe Nageldesign",
+      "translation": "Gruppo nail art",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruppe Pediküre",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruppe Pediküre",
+      "translation": "Gruppo pedicure",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Fascia piè di pagina",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Gruppe",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gruppe",
+      "translation": "Gruppo"
+    },
+    {
+      "key": "style/paragraph/Preiszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Preiszeile",
+      "translation": "Riga prezzo"
+    }
+  ]
+}

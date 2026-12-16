@@ -1009,6 +1009,32 @@
         <source>Der Text lässt sich im PDF weder suchen noch kopieren.</source>
         <translation>O texto no PDF não pode ser pesquisado nem copiado.</translation>
     </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>Página %1: %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ungültige QR-Rechnung(en)</source>
+        <translation>
+            <numerusform>%n fatura QR inválida</numerusform>
+            <numerusform>%n faturas QR inválidas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Statt des Swiss QR Code steht eine Warnung. %1</source>
+        <translation>No lugar do Swiss QR Code aparece um aviso. %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QR-Rechnung(en) skaliert</source>
+        <translation>
+            <numerusform>%n fatura QR redimensionada</numerusform>
+            <numerusform>%n faturas QR redimensionadas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Zahlteil und Empfangsschein müssen genau 210 × 105 mm messen, der QR-Code 46 × 46 mm.</source>
+        <translation>A parte de pagamento e o recibo devem medir exatamente 210 × 105 mm, e o código QR 46 × 46 mm.</translation>
+    </message>
     <message numerus="yes">
         <source>%n Bitmap(s) mit weniger als 150 dpi</source>
         <translation>
@@ -1060,6 +1086,28 @@
     <message>
         <source>Leuchtende RGB-Farben können im Druck matter wirken.</source>
         <translation>Cores RGB vivas podem parecer mais opacas na impressão.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n): Datei fehlt</source>
+        <translation>
+            <numerusform>%n página colocada: arquivo ausente</numerusform>
+            <numerusform>%n páginas colocadas: arquivo ausente</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Ausgegeben wird der zuletzt gesehene Stand, gespeichert im Dokument.</source>
+        <translation>A saída usa o último estado visto, salvo no documento.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n) ohne Inhalt</source>
+        <translation>
+            <numerusform>%n página colocada sem conteúdo</numerusform>
+            <numerusform>%n páginas colocadas sem conteúdo</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.</source>
+        <translation>A página de origem está ausente ou a página mostra a si mesma; o objeto fica vazio.</translation>
     </message>
     <message>
         <source>Schrift fehlt: %1</source>
@@ -1546,8 +1594,28 @@
         <translation>Aplicar</translation>
     </message>
     <message>
+        <source>Die Ausgabe wurde abgebrochen.</source>
+        <translation>A saída foi cancelada.</translation>
+    </message>
+    <message>
+        <source>Das 3D-Objekt liess sich nicht rechnen.</source>
+        <translation>Não foi possível calcular o objeto 3D.</translation>
+    </message>
+    <message>
+        <source>3D-Objekte werden für die Ausgabe gerechnet …</source>
+        <translation>Calculando objetos 3D para a saída …</translation>
+    </message>
+    <message>
         <source>Abbrechen</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>3D-Objekte werden in Druckauflösung gerechnet …</source>
+        <translation>Calculando objetos 3D na resolução de impressão …</translation>
+    </message>
+    <message>
+        <source>Ausgabe vorbereiten</source>
+        <translation>Preparando a saída</translation>
     </message>
     <message>
         <source>Verschieben</source>
@@ -1664,6 +1732,14 @@
     <message>
         <source>Masterseite</source>
         <translation>Página mestre</translation>
+    </message>
+    <message>
+        <source>%1 aus diesem Dokument</source>
+        <translation>%1 deste documento</translation>
+    </message>
+    <message>
+        <source>%1 aus %2</source>
+        <translation>%1 de %2</translation>
     </message>
     <message>
         <source>Gruppe aus %1 Objekten</source>
@@ -1900,6 +1976,10 @@
     <message>
         <source>QR-Code</source>
         <translation>Código QR</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>Fatura QR</translation>
     </message>
     <message>
         <source>SuperClip</source>
@@ -2582,6 +2662,10 @@
         <translation>Não é possível criar a pasta %1.</translation>
     </message>
     <message>
+        <source>Verknüpfte Dokumente</source>
+        <translation>Documentos vinculados</translation>
+    </message>
+    <message>
         <source>Schriften</source>
         <translation>Fontes</translation>
     </message>
@@ -2624,6 +2708,14 @@
     <message>
         <source>Achtung, geringe Auflösung für den Druck:</source>
         <translation>Atenção, resolução baixa para impressão:</translation>
+    </message>
+    <message>
+        <source>Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):</source>
+        <translation>Páginas colocadas de outros documentos (pasta “%1”):</translation>
+    </message>
+    <message>
+        <source>%1 – Datei fehlt (im Dokument steht der zuletzt gesehene Stand)</source>
+        <translation>%1 – arquivo ausente (o documento guarda o último estado visto)</translation>
     </message>
     <message>
         <source>PDF: %1</source>
@@ -3016,6 +3108,370 @@
     <message>
         <source>Eigene Vorlagen</source>
         <translation>Meus modelos</translation>
+    </message>
+    <message>
+        <source>Der Betrag darf nicht negativ sein.</source>
+        <translation>O valor não pode ser negativo.</translation>
+    </message>
+    <message>
+        <source>«%1» ist kein Betrag.</source>
+        <translation>“%1” não é um valor.</translation>
+    </message>
+    <message>
+        <source>Der Betrag hat mehr als zwei Nachkommastellen.</source>
+        <translation>O valor tem mais de duas casas decimais.</translation>
+    </message>
+    <message>
+        <source>Der Betrag ist zu gross (höchstens 999 999 999.99).</source>
+        <translation>O valor é alto demais (no máximo 999 999 999.99).</translation>
+    </message>
+    <message>
+        <source>Der Name fehlt.</source>
+        <translation>Falta o nome.</translation>
+    </message>
+    <message>
+        <source>Der Name darf höchstens 70 Zeichen haben (jetzt %1).</source>
+        <translation>O nome pode ter no máximo 70 caracteres (agora %1).</translation>
+    </message>
+    <message>
+        <source>Die Strasse darf höchstens 70 Zeichen haben.</source>
+        <translation>A rua pode ter no máximo 70 caracteres.</translation>
+    </message>
+    <message>
+        <source>Die Hausnummer darf höchstens 16 Zeichen haben.</source>
+        <translation>O número pode ter no máximo 16 caracteres.</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl fehlt.</source>
+        <translation>Falta o código postal.</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl darf höchstens 16 Zeichen haben.</source>
+        <translation>O código postal pode ter no máximo 16 caracteres.</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl ohne Landeskennzeichen eingeben (z. B. 8000 statt CH-8000).</source>
+        <translation>Digite o código postal sem prefixo do país (por exemplo, 8000 em vez de CH-8000).</translation>
+    </message>
+    <message>
+        <source>Der Ort fehlt.</source>
+        <translation>Falta a localidade.</translation>
+    </message>
+    <message>
+        <source>Der Ort darf höchstens 35 Zeichen haben (jetzt %1).</source>
+        <translation>A localidade pode ter no máximo 35 caracteres (agora %1).</translation>
+    </message>
+    <message>
+        <source>Das Land fehlt (zweistelliger Code, z. B. CH).</source>
+        <translation>Falta o país (código de duas letras, por exemplo, CH).</translation>
+    </message>
+    <message>
+        <source>Das Land muss ein zweistelliger Code sein (z. B. CH, LI, DE).</source>
+        <translation>O país deve ser um código de duas letras (por exemplo, CH, LI, DE).</translation>
+    </message>
+    <message>
+        <source>Das Zeichen «%1» ist in der QR-Rechnung nicht erlaubt.</source>
+        <translation>O caractere “%1” não é permitido na fatura QR.</translation>
+    </message>
+    <message>
+        <source>Das Konto (IBAN) fehlt.</source>
+        <translation>Falta a conta (IBAN).</translation>
+    </message>
+    <message>
+        <source>Die IBAN muss mit CH oder LI beginnen.</source>
+        <translation>O IBAN deve começar com CH ou LI.</translation>
+    </message>
+    <message>
+        <source>Die IBAN muss 21 Zeichen lang sein (ohne Leerzeichen), sie hat %1.</source>
+        <translation>O IBAN deve ter 21 caracteres (sem espaços); tem %1.</translation>
+    </message>
+    <message>
+        <source>Die IBAN darf nur Buchstaben und Ziffern enthalten.</source>
+        <translation>O IBAN só pode conter letras e dígitos.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer der IBAN stimmt nicht – bitte die IBAN kontrollieren.</source>
+        <translation>O dígito verificador do IBAN está errado – verifique o IBAN.</translation>
+    </message>
+    <message>
+        <source>Zahlbar an</source>
+        <translation>Pagável a</translation>
+    </message>
+    <message>
+        <source>Als Währung sind nur CHF und EUR erlaubt.</source>
+        <translation>Só são permitidas as moedas CHF e EUR.</translation>
+    </message>
+    <message>
+        <source>Der Betrag muss mindestens 0.01 sein (0.00 nur mit der Mitteilung «NICHT ZUR ZAHLUNG VERWENDEN»).</source>
+        <translation>O valor deve ser de pelo menos 0.01 (0.00 só com a mensagem “DO NOT USE FOR PAYMENT”).</translation>
+    </message>
+    <message>
+        <source>Zahlbar durch</source>
+        <translation>Pagável por</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz (QRR) ist nur mit einer QR-IBAN erlaubt (Institut 30000–31999); mit dieser IBAN eine Creditor Reference (SCOR) oder keine Referenz wählen.</source>
+        <translation>A referência QR (QRR) só é permitida com um QR-IBAN (instituição 30000–31999); com este IBAN, escolha uma Creditor Reference (SCOR) ou nenhuma referência.</translation>
+    </message>
+    <message>
+        <source>QR-IBAN und QR-Referenz sind nur für Rechnungen in CHF erlaubt; für EUR eine IBAN mit Creditor Reference oder ohne Referenz verwenden.</source>
+        <translation>O QR-IBAN e a referência QR só são permitidos para faturas em CHF; para EUR, use um IBAN com Creditor Reference ou sem referência.</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz fehlt.</source>
+        <translation>Falta a referência QR.</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz muss aus 27 Ziffern bestehen (jetzt %1 Zeichen).</source>
+        <translation>A referência QR deve ter 27 dígitos (agora %1 caracteres).</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz darf nicht nur aus Nullen bestehen.</source>
+        <translation>A referência QR não pode ser composta só de zeros.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer der QR-Referenz stimmt nicht (richtig wäre %1).</source>
+        <translation>O dígito verificador da referência QR está errado (o correto seria %1).</translation>
+    </message>
+    <message>
+        <source>Mit einer QR-IBAN ist nur die QR-Referenz (QRR) erlaubt.</source>
+        <translation>Com um QR-IBAN só é permitida a referência QR (QRR).</translation>
+    </message>
+    <message>
+        <source>Die Creditor Reference fehlt.</source>
+        <translation>Falta a Creditor Reference.</translation>
+    </message>
+    <message>
+        <source>Die Creditor Reference muss mit RF beginnen und 5 bis 25 Buchstaben und Ziffern haben.</source>
+        <translation>A Creditor Reference deve começar com RF e ter de 5 a 25 letras e dígitos.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffern der Creditor Reference stimmen nicht.</source>
+        <translation>Os dígitos verificadores da Creditor Reference estão errados.</translation>
+    </message>
+    <message>
+        <source>Mit einer QR-IBAN ist eine QR-Referenz (QRR) nötig.</source>
+        <translation>Com um QR-IBAN é necessária uma referência QR (QRR).</translation>
+    </message>
+    <message>
+        <source>Ohne Referenz (NON) muss das Feld Referenz leer bleiben.</source>
+        <translation>Sem referência (NON), o campo Referência deve ficar vazio.</translation>
+    </message>
+    <message>
+        <source>Die Mitteilung darf höchstens 140 Zeichen haben (jetzt %1).</source>
+        <translation>A mensagem pode ter no máximo 140 caracteres (agora %1).</translation>
+    </message>
+    <message>
+        <source>Rechnungsinformationen beginnen mit «//» (z. B. //S1/10/2026-0147/11/261207).</source>
+        <translation>As informações de faturamento começam com “//” (por exemplo, //S1/10/2026-0147/11/261207).</translation>
+    </message>
+    <message>
+        <source>Mitteilung und Rechnungsinformationen zusammen dürfen höchstens 140 Zeichen haben (jetzt %1).</source>
+        <translation>A mensagem e as informações de faturamento juntas podem ter no máximo 140 caracteres (agora %1).</translation>
+    </message>
+    <message>
+        <source>Höchstens zwei alternative Verfahren sind erlaubt.</source>
+        <translation>São permitidos no máximo dois procedimentos alternativos.</translation>
+    </message>
+    <message>
+        <source>Ein alternatives Verfahren darf höchstens 100 Zeichen haben.</source>
+        <translation>Um procedimento alternativo pode ter no máximo 100 caracteres.</translation>
+    </message>
+    <message>
+        <source>Die QR-Rechnung hat zu viele Daten für den Swiss QR Code (höchstens %1 Zeichen).</source>
+        <translation>A fatura QR tem dados demais para o Swiss QR Code (no máximo %1 caracteres).</translation>
+    </message>
+    <message>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <source>Name (Zahlbar an)</source>
+        <translation>Nome (Pagável a)</translation>
+    </message>
+    <message>
+        <source>Strasse (Zahlbar an)</source>
+        <translation>Rua (Pagável a)</translation>
+    </message>
+    <message>
+        <source>Hausnummer (Zahlbar an)</source>
+        <translation>Número (Pagável a)</translation>
+    </message>
+    <message>
+        <source>PLZ (Zahlbar an)</source>
+        <translation>Código postal (Pagável a)</translation>
+    </message>
+    <message>
+        <source>Ort (Zahlbar an)</source>
+        <translation>Localidade (Pagável a)</translation>
+    </message>
+    <message>
+        <source>Land (Zahlbar an)</source>
+        <translation>País (Pagável a)</translation>
+    </message>
+    <message>
+        <source>Betrag</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Name (Zahlbar durch)</source>
+        <translation>Nome (Pagável por)</translation>
+    </message>
+    <message>
+        <source>Strasse (Zahlbar durch)</source>
+        <translation>Rua (Pagável por)</translation>
+    </message>
+    <message>
+        <source>Hausnummer (Zahlbar durch)</source>
+        <translation>Número (Pagável por)</translation>
+    </message>
+    <message>
+        <source>PLZ (Zahlbar durch)</source>
+        <translation>Código postal (Pagável por)</translation>
+    </message>
+    <message>
+        <source>Ort (Zahlbar durch)</source>
+        <translation>Localidade (Pagável por)</translation>
+    </message>
+    <message>
+        <source>Land (Zahlbar durch)</source>
+        <translation>País (Pagável por)</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>Referência</translation>
+    </message>
+    <message>
+        <source>Mitteilung</source>
+        <translation>Mensagem</translation>
+    </message>
+    <message>
+        <source>Rechnungsinformationen</source>
+        <translation>Informações de faturamento</translation>
+    </message>
+    <message>
+        <source>Alternatives Verfahren 1</source>
+        <translation>Procedimento alternativo 1</translation>
+    </message>
+    <message>
+        <source>Alternatives Verfahren 2</source>
+        <translation>Procedimento alternativo 2</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger fehlt – Extras › Optionen › Global › QR-Rechnung</source>
+        <translation>Falta o beneficiário – Ferramentas › Opções › Global › Fatura QR</translation>
+    </message>
+    <message>
+        <source>%1: Die verknüpfte Tabelle gibt es nicht mehr.</source>
+        <translation>%1: a tabela vinculada não existe mais.</translation>
+    </message>
+    <message>
+        <source>%1: Die Zelle %2 liegt ausserhalb der Tabelle.</source>
+        <translation>%1: a célula %2 está fora da tabela.</translation>
+    </message>
+    <message>
+        <source>%1: Die verknüpfte Tabelle ist nicht erreichbar.</source>
+        <translation>%1: a tabela vinculada não está acessível.</translation>
+    </message>
+    <message>
+        <source>%1: Das Seriendruckfeld {%2} hat hier keinen Wert; im Seriendruck setzt TANGENTA es je Datensatz ein.</source>
+        <translation>%1: o campo de impressão em série {%2} não tem valor aqui; na impressão em série, o TANGENTA o preenche para cada registro.</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>Amostra</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus den Optionen</source>
+        <translation>Conta e endereço das opções</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung ungültig</source>
+        <translation>Fatura QR inválida</translation>
+    </message>
+    <message>
+        <source>Der QR-Code liess sich nicht erzeugen.</source>
+        <translation>Não foi possível criar o código QR.</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung bearbeiten …</source>
+        <translation>Editar fatura QR …</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger aus den Optionen</source>
+        <translation>Beneficiário das opções</translation>
+    </message>
+    <message>
+        <source>Betrag (leer: der Zahler trägt ihn ein)</source>
+        <translation>Valor (vazio: o pagador preenche)</translation>
+    </message>
+    <message>
+        <source>Währung</source>
+        <translation>Moeda</translation>
+    </message>
+    <message>
+        <source>Sprache der Beschriftung</source>
+        <translation>Idioma dos rótulos</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>Idioma da página</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>Alemão</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>Francês</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>Italiano</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>Inglês</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>Romanche</translation>
+    </message>
+    <message>
+        <source>Trennlinien</source>
+        <translation>Linhas de separação</translation>
+    </message>
+    <message>
+        <source>Ohne Trennlinien (perforiertes Papier)</source>
+        <translation>Sem linhas de separação (papel perfurado)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Schere</source>
+        <translation>Linhas de separação com tesoura</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Hinweis</source>
+        <translation>Linhas de separação com indicação</translation>
+    </message>
+    <message>
+        <source>Schrift (erlaubt: Arial, Helvetica, Frutiger, Liberation Sans)</source>
+        <translation>Fonte (permitidas: Arial, Helvetica, Frutiger, Liberation Sans)</translation>
+    </message>
+    <message>
+        <source>Auf die Seite beschneiden (aus: auf den Inhalt)</source>
+        <translation>Recortar na página (desativado: no conteúdo)</translation>
+    </message>
+    <message>
+        <source>Objekte der Masterseite einbeziehen</source>
+        <translation>Incluir os objetos da página mestre</translation>
+    </message>
+    <message>
+        <source>Die Datei %1 fehlt.</source>
+        <translation>O arquivo %1 está ausente.</translation>
+    </message>
+    <message>
+        <source>Schlüssel %1</source>
+        <translation>Chave %1</translation>
     </message>
 </context>
 <context>
@@ -5222,12 +5678,36 @@ O valor da última expressão é devolvido (para dados usar JSON.stringify(...))
         <translation>eliminado no original</translation>
     </message>
     <message>
+        <source>Seite zeigt sich selbst</source>
+        <translation>A página mostra a si mesma</translation>
+    </message>
+    <message>
+        <source>Quellseite fehlt</source>
+        <translation>Página de origem ausente</translation>
+    </message>
+    <message>
+        <source>Datei fehlt: %1 (letzter Stand)</source>
+        <translation>Arquivo ausente: %1 (último estado)</translation>
+    </message>
+    <message>
+        <source>Datei fehlt: %1</source>
+        <translation>Arquivo ausente: %1</translation>
+    </message>
+    <message>
+        <source>Quelle nicht geladen: %1</source>
+        <translation>Origem não carregada: %1</translation>
+    </message>
+    <message>
         <source>Effekt wird berechnet …</source>
         <translation>Calculando o efeito …</translation>
     </message>
     <message>
         <source>Füllung</source>
         <translation>Preenchimento</translation>
+    </message>
+    <message>
+        <source>Objekte einfügen</source>
+        <translation>Inserir objetos</translation>
     </message>
     <message>
         <source>&lt;b&gt;Text im Original geändert&lt;/b&gt;</source>
@@ -5315,6 +5795,817 @@ O valor da última expressão é devolvido (para dados usar JSON.stringify(...))
     <message>
         <source>Zurücksetzen</source>
         <translation>Redefinir</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiCheckDialog</name>
+    <message>
+        <source>CI-Prüfung</source>
+        <translation>Verificação de CI</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Página</translation>
+    </message>
+    <message>
+        <source>Objekt</source>
+        <translation>Objeto</translation>
+    </message>
+    <message>
+        <source>Verstoss</source>
+        <translation>Violação</translation>
+    </message>
+    <message>
+        <source>Gehe zu</source>
+        <translation>Ir para</translation>
+    </message>
+    <message>
+        <source>Erneut prüfen</source>
+        <translation>Verificar novamente</translation>
+    </message>
+    <message>
+        <source>Trotzdem exportieren</source>
+        <translation>Exportar mesmo assim</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>CI-Prüfung vor dem PDF-Export</source>
+        <translation>Verificação de CI antes da exportação para PDF</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Página mestre</translation>
+    </message>
+    <message>
+        <source>Das Dokument ist mit keinem CI verknüpft.</source>
+        <translation>O documento não está vinculado a nenhum CI.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt fremde Farben und Schriften; es gibt nichts zu prüfen.</source>
+        <translation>O CI “%1” permite cores e fontes fora do CI; não há nada a verificar.</translation>
+    </message>
+    <message>
+        <source>Alles im CI «%1»: keine fremden Farben oder Schriften.</source>
+        <translation>Tudo dentro do CI “%1”: nenhuma cor ou fonte fora do CI.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Verstoss/Verstösse gegen das CI «%1». «Gehe zu» zeigt das Objekt.</source>
+        <translation>
+            <numerusform>%n violação do CI “%1”. “Ir para” mostra o objeto.</numerusform>
+            <numerusform>%n violações do CI “%1”. “Ir para” mostra o objeto.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiColorChooser</name>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine eigenen Farben.</source>
+        <translation>O CI “%1” só permite as próprias cores.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiEditorDialog</name>
+    <message>
+        <source>CI-Editor</source>
+        <translation>Editor de CI</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Öffnen …</source>
+        <translation>Abrir …</translation>
+    </message>
+    <message>
+        <source>CI-Paket öffnen</source>
+        <translation>Abrir pacote de CI</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>Pacotes de CI (*.vci)</translation>
+    </message>
+    <message>
+        <source>Speichern</source>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <source>Speichern unter …</source>
+        <translation>Salvar como …</translation>
+    </message>
+    <message>
+        <source>Aus aktuellem Dokument übernehmen …</source>
+        <translation>Copiar do documento atual …</translation>
+    </message>
+    <message>
+        <source>Aus aktuellem Dokument übernehmen</source>
+        <translation>Copiar do documento atual</translation>
+    </message>
+    <message>
+        <source>Was soll aus dem Dokument ins CI kommen? Gleichnamige Elemente werden ersetzt.</source>
+        <translation>O que deve passar do documento para o CI? Os elementos com o mesmo nome são substituídos.</translation>
+    </message>
+    <message>
+        <source>Farben (Farbstile und Dokumentpalette, %1)</source>
+        <translation>Cores (estilos de cor e paleta do documento, %1)</translation>
+    </message>
+    <message>
+        <source>Absatz- und Zeichenstile (%1)</source>
+        <translation>Estilos de parágrafo e de caractere (%1)</translation>
+    </message>
+    <message>
+        <source>Schriften der Stile</source>
+        <translation>Fontes dos estilos</translation>
+    </message>
+    <message>
+        <source>Seitenformat, Satzspiegel und Raster</source>
+        <translation>Formato de página, mancha gráfica e grade</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Página mestre</translation>
+    </message>
+    <message numerus="yes">
+        <source>Auswahl als Logo (%n Objekt(e))</source>
+        <translation>
+            <numerusform>Seleção como logotipo (%n objeto)</numerusform>
+            <numerusform>Seleção como logotipo (%n objetos)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Hauptlogo</source>
+        <translation>Logotipo principal</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Signiert speichern …</source>
+        <translation>Salvar assinado …</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugen …</source>
+        <translation>Gerar par de chaves …</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Cores</translation>
+    </message>
+    <message>
+        <source>Farben mit Namen bzw. Rolle («Hausrot»). Im Dokument werden sie zu Farbstilen und stehen vorne in der Dokumentpalette.</source>
+        <translation>Cores com nome ou função (“Vermelho da marca”). No documento, elas se tornam estilos de cor e aparecem no início da paleta do documento.</translation>
+    </message>
+    <message>
+        <source>Stile</source>
+        <translation>Estilos</translation>
+    </message>
+    <message>
+        <source>Absatz- und Zeichenstile. Gleichnamige Stile im Dokument werden ersetzt; gesperrte lassen sich dort nicht ändern.</source>
+        <translation>Estilos de parágrafo e de caractere. Os estilos com o mesmo nome no documento são substituídos; os bloqueados não podem ser alterados lá.</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fontes</translation>
+    </message>
+    <message>
+        <source>Erlaubte Schriften. Verbietet das CI fremde Schriften, bietet die Schriftliste nur diese und die Schriften der Stile an.</source>
+        <translation>Fontes permitidas. Se o CI proibir fontes fora do CI, a lista de fontes só oferece estas e as fontes dos estilos.</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>Logotipos</translation>
+    </message>
+    <message>
+        <source>Logos als Vektorobjekte oder Bilder. Im Andockfenster Projekt/CI lassen sie sich auf die Seite ziehen.</source>
+        <translation>Logotipos como objetos vetoriais ou imagens. Na janela de encaixe Projeto/CI, é possível arrastá-los para a página.</translation>
+    </message>
+    <message>
+        <source>Textvariablen</source>
+        <translation>Variáveis de texto</translation>
+    </message>
+    <message>
+        <source>Feste Texte wie Impressum oder Absender. Im Text stehen sie als Variable und folgen jeder Änderung des CI.</source>
+        <translation>Textos fixos como o expediente ou o remetente. No texto, aparecem como variáveis e acompanham cada alteração do CI.</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Página</translation>
+    </message>
+    <message>
+        <source>Seitenformat mit Satzspiegel und Raster, Masterseite und Vorlagen. Das Seitenformat der tiefsten Ebene gilt fürs Dokument.</source>
+        <translation>Formato de página com mancha gráfica e grade, página mestre e modelos. Para o documento vale o formato de página do nível mais baixo.</translation>
+    </message>
+    <message>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <source>z. B. Muster AG</source>
+        <translation>por exemplo, Exemplo Ltda.</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Ebene:</source>
+        <translation>Nível:</translation>
+    </message>
+    <message>
+        <source>Beschreibung:</source>
+        <translation>Descrição:</translation>
+    </message>
+    <message>
+        <source>Kennung:</source>
+        <translation>Identificador:</translation>
+    </message>
+    <message>
+        <source>Übergeordnetes CI</source>
+        <translation>CI superior</translation>
+    </message>
+    <message>
+        <source>Wählen …</source>
+        <translation>Escolher …</translation>
+    </message>
+    <message>
+        <source>Kein übergeordnetes CI</source>
+        <translation>Nenhum CI superior</translation>
+    </message>
+    <message>
+        <source>Regeln für Dokumente</source>
+        <translation>Regras para os documentos</translation>
+    </message>
+    <message>
+        <source>CI-fremde Farben erlaubt</source>
+        <translation>Cores fora do CI permitidas</translation>
+    </message>
+    <message>
+        <source>CI-fremde Schriften erlaubt</source>
+        <translation>Fontes fora do CI permitidas</translation>
+    </message>
+    <message>
+        <source>Grundstil für neuen Text:</source>
+        <translation>Estilo base para texto novo:</translation>
+    </message>
+    <message>
+        <source>Absatzstil, den neuer Text in Dokumenten mit diesem CI bekommt (Schrift, Grösse, Farbe)</source>
+        <translation>Estilo de parágrafo que o texto novo recebe nos documentos com este CI (fonte, tamanho, cor)</translation>
+    </message>
+    <message>
+        <source>Verboten heisst: Farbwahl und Schriftliste bieten nur CI-Werte an, und die CI-Prüfung meldet alles andere. Verbietet eine Ebene darüber, gilt das Verbot auch hier.</source>
+        <translation>Proibido significa: a escolha de cores e a lista de fontes só oferecem valores do CI, e a verificação de CI informa todo o resto. Se um nível acima proibir, a proibição também vale aqui.</translation>
+    </message>
+    <message>
+        <source>Signatur</source>
+        <translation>Assinatura</translation>
+    </message>
+    <message>
+        <source>Intake signiert das Paket mit dem privaten Schlüssel (Datei .vcikey, nur bei Intake). TANGENTA lehnt signierte Pakete ab, die danach verändert wurden. Den öffentlichen Schlüssel trägt die IT als TrustedCiKeys ein; mit RequireSignedCi = 1 gelten nur noch signierte Pakete mit bekanntem Schlüssel.</source>
+        <translation>A Intake assina o pacote com a chave privada (arquivo .vcikey, só na Intake). O TANGENTA rejeita pacotes assinados que tenham sido alterados depois. A TI registra a chave pública como TrustedCiKeys; com RequireSignedCi = 1, só valem pacotes assinados com uma chave conhecida.</translation>
+    </message>
+    <message>
+        <source>Vertrauenswürdige Schlüssel für die Ebenen darunter</source>
+        <translation>Chaves confiáveis para os níveis abaixo</translation>
+    </message>
+    <message>
+        <source>Schlüssel hinzufügen …</source>
+        <translation>Adicionar chave …</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Pakete darunter (z. B. das Projekt-CI einer Agentur), die mit einem dieser Schlüssel signiert sind, gelten als vertrauenswürdig.</source>
+        <translation>Os pacotes abaixo (por exemplo, o CI de projeto de uma agência) assinados com uma destas chaves são considerados confiáveis.</translation>
+    </message>
+    <message>
+        <source>Allgemein</source>
+        <translation>Geral</translation>
+    </message>
+    <message>
+        <source>Neues CI</source>
+        <translation>Novo CI</translation>
+    </message>
+    <message>
+        <source>%1
+
+%2</source>
+        <translation>%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>«%1» stammt selbst von diesem CI ab; das ergäbe einen Zyklus.</source>
+        <translation>“%1” deriva deste próprio CI; isso criaria um ciclo.</translation>
+    </message>
+    <message>
+        <source>Übergeordnetes CI wählen</source>
+        <translation>Escolher CI superior</translation>
+    </message>
+    <message>
+        <source>Keines: dieses CI steht zuoberst (Kunde).</source>
+        <translation>Nenhum: este CI está no topo (cliente).</translation>
+    </message>
+    <message>
+        <source>Verboten durch ein übergeordnetes CI</source>
+        <translation>Proibido por um CI superior</translation>
+    </message>
+    <message>
+        <source>(automatisch)</source>
+        <translation>(automático)</translation>
+    </message>
+    <message>
+        <source>Nicht signiert.</source>
+        <translation>Não assinado.</translation>
+    </message>
+    <message>
+        <source>Verändert – die Signatur ist ungültig.</source>
+        <translation>Alterado – a assinatura é inválida.</translation>
+    </message>
+    <message>
+        <source>Signiert von %1 am %2.&lt;br&gt;Schlüssel %3 – %4</source>
+        <translation>Assinado por %1 em %2.&lt;br&gt;Chave %3 – %4</translation>
+    </message>
+    <message>
+        <source>(ohne Namen)</source>
+        <translation>(sem nome)</translation>
+    </message>
+    <message>
+        <source>Geändert: beim nächsten Speichern ohne Schlüssel entfällt die Signatur.</source>
+        <translation>Alterado: ao salvar da próxima vez sem chave, a assinatura é removida.</translation>
+    </message>
+    <message>
+        <source>noch nicht gespeichert</source>
+        <translation>ainda não salvo</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Versão %1</translation>
+    </message>
+    <message>
+        <source>erbt von %1</source>
+        <translation>herda de %1</translation>
+    </message>
+    <message>
+        <source>%1 eigene Elemente, %2 gesperrt</source>
+        <translation>%1 elementos próprios, %2 bloqueados</translation>
+    </message>
+    <message>
+        <source>geändert</source>
+        <translation>alterado</translation>
+    </message>
+    <message>
+        <source>CI-Editor – %1</source>
+        <translation>Editor de CI – %1</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» wurde geändert. Speichern?</source>
+        <translation>O CI “%1” foi alterado. Salvar?</translation>
+    </message>
+    <message>
+        <source>CI-Paket speichern</source>
+        <translation>Salvar pacote de CI</translation>
+    </message>
+    <message>
+        <source>Signieren</source>
+        <translation>Assinar</translation>
+    </message>
+    <message>
+        <source>Privaten Schlüssel wählen</source>
+        <translation>Escolher chave privada</translation>
+    </message>
+    <message>
+        <source>CI-Schlüssel (*.vcikey)</source>
+        <translation>Chaves de CI (*.vcikey)</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugen</source>
+        <translation>Gerar par de chaves</translation>
+    </message>
+    <message>
+        <source>Name in der Signatur (z. B. «Intake Muster AG»):</source>
+        <translation>Nome na assinatura (por exemplo, “Intake Exemplo Ltda.”):</translation>
+    </message>
+    <message>
+        <source>Privaten Schlüssel speichern</source>
+        <translation>Salvar chave privada</translation>
+    </message>
+    <message>
+        <source>CI-Schluessel</source>
+        <translation>CI-chave</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugt</source>
+        <translation>Par de chaves gerado</translation>
+    </message>
+    <message>
+        <source>Der private Schlüssel liegt in %1. Geben Sie ihn nicht weiter und legen Sie ihn nie ins CI-Paket.
+
+Öffentlicher Schlüssel (in der Zwischenablage) für die IT (TrustedCiKeys) bzw. für das übergeordnete CI:
+%2
+
+Fingerabdruck: %3</source>
+        <translation>A chave privada está em %1. Não a repasse e nunca a coloque no pacote de CI.
+
+Chave pública (na área de transferência) para a TI (TrustedCiKeys) ou para o CI superior:
+%2
+
+Impressão digital: %3</translation>
+    </message>
+    <message>
+        <source>Vertrauenswürdiger Schlüssel</source>
+        <translation>Chave confiável</translation>
+    </message>
+    <message>
+        <source>Öffentlicher Schlüssel (Base64, wie ihn «Schlüsselpaar erzeugen» ausgibt):</source>
+        <translation>Chave pública (Base64, como a exibe “Gerar par de chaves”):</translation>
+    </message>
+    <message>
+        <source>Das ist kein gültiger öffentlicher Schlüssel.</source>
+        <translation>Esta não é uma chave pública válida.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiElementPage</name>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Wert</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Herkunft</source>
+        <translation>Origem</translation>
+    </message>
+    <message>
+        <source>Sperre</source>
+        <translation>Bloqueio</translation>
+    </message>
+    <message>
+        <source>Neu …</source>
+        <translation>Novo …</translation>
+    </message>
+    <message>
+        <source>Logo aus der Auswahl im Dokument …</source>
+        <translation>Logotipo a partir da seleção no documento …</translation>
+    </message>
+    <message>
+        <source>Logo aus einer Bilddatei …</source>
+        <translation>Logotipo a partir de um arquivo de imagem …</translation>
+    </message>
+    <message>
+        <source>Bearbeiten …</source>
+        <translation>Editar …</translation>
+    </message>
+    <message>
+        <source>Übersteuern</source>
+        <translation>Redefinir</translation>
+    </message>
+    <message>
+        <source>Geerbtes Element in dieses CI übernehmen und hier ändern</source>
+        <translation>Trazer o elemento herdado para este CI e alterá-lo aqui</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>dieses CI</source>
+        <translation>este CI</translation>
+    </message>
+    <message>
+        <source>gesperrt in %1 – wird nicht übernommen</source>
+        <translation>bloqueado em %1 – não é aplicado</translation>
+    </message>
+    <message>
+        <source>dieses CI (übersteuert %1 %2)</source>
+        <translation>este CI (redefine %1 %2)</translation>
+    </message>
+    <message>
+        <source>Gesperrt: darunter nicht übersteuerbar, im Dokument nicht änderbar</source>
+        <translation>Bloqueado: não pode ser redefinido abaixo nem alterado no documento</translation>
+    </message>
+    <message>
+        <source>Kein Element gewählt</source>
+        <translation>Nenhum elemento selecionado</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;%2&lt;br&gt;RGB %3, %4, %5</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;%2&lt;br&gt;RGB %3, %4, %5</translation>
+    </message>
+    <message>
+        <source>Schriftprobe</source>
+        <translation>Amostra da fonte</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; (%2)&lt;br&gt;%3</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; (%2)&lt;br&gt;%3</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Schrift: %2</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Fonte: %2</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Im Text als Variable «ci:%1»</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;No texto como variável “ci:%1”</translation>
+    </message>
+    <message>
+        <source>Keine Vorschau</source>
+        <translation>Sem visualização</translation>
+    </message>
+    <message>
+        <source>Logo aus einer Bilddatei</source>
+        <translation>Logotipo a partir de um arquivo de imagem</translation>
+    </message>
+    <message>
+        <source>Bilder (*.png *.jpg *.jpeg *.svg *.webp *.tif *.tiff)</source>
+        <translation>Imagens (*.png *.jpg *.jpeg *.svg *.webp *.tif *.tiff)</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logotipo</translation>
+    </message>
+    <message>
+        <source>%1 ist kein lesbares Bild.</source>
+        <translation>%1 não é uma imagem legível.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst im Dokument die Objekte des Logos aus.</source>
+        <translation>Selecione primeiro no documento os objetos do logotipo.</translation>
+    </message>
+    <message>
+        <source>Neues Logo</source>
+        <translation>Novo logotipo</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle (z. B. «Hauptlogo farbig»):</source>
+        <translation>Nome ou função (por exemplo, “Logotipo principal colorido”):</translation>
+    </message>
+    <message>
+        <source>Hauptlogo</source>
+        <translation>Logotipo principal</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>Cor</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle (z. B. «Hausrot»):</source>
+        <translation>Nome ou função (por exemplo, “Vermelho da marca”):</translation>
+    </message>
+    <message>
+        <source>CI-Farbe «%1»</source>
+        <translation>Cor de CI “%1”</translation>
+    </message>
+    <message>
+        <source>CI-Schrift</source>
+        <translation>Fonte de CI</translation>
+    </message>
+    <message>
+        <source>z. B. Hausschrift, Auszeichnung</source>
+        <translation>por exemplo, fonte da marca, destaque</translation>
+    </message>
+    <message>
+        <source>Rolle:</source>
+        <translation>Função:</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>Fonte:</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle:</source>
+        <translation>Nome ou função:</translation>
+    </message>
+    <message>
+        <source>Das Logo durch die Auswahl im Dokument ersetzen?</source>
+        <translation>Substituir o logotipo pela seleção no documento?</translation>
+    </message>
+    <message>
+        <source>Textvariable</source>
+        <translation>Variável de texto</translation>
+    </message>
+    <message>
+        <source>z. B. Impressum, Absender, Slogan</source>
+        <translation>por exemplo, expediente, remetente, slogan</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>Texto:</translation>
+    </message>
+    <message>
+        <source>Seite und Satzspiegel</source>
+        <translation>Página e mancha gráfica</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Página</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>Largura:</translation>
+    </message>
+    <message>
+        <source>Höhe:</source>
+        <translation>Altura:</translation>
+    </message>
+    <message>
+        <source>Rand oben:</source>
+        <translation>Margem superior:</translation>
+    </message>
+    <message>
+        <source>Rand unten:</source>
+        <translation>Margem inferior:</translation>
+    </message>
+    <message>
+        <source>Rand innen (links):</source>
+        <translation>Margem interna (esquerda):</translation>
+    </message>
+    <message>
+        <source>Rand aussen (rechts):</source>
+        <translation>Margem externa (direita):</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>Colunas:</translation>
+    </message>
+    <message>
+        <source>Spaltenabstand:</source>
+        <translation>Espaço entre colunas:</translation>
+    </message>
+    <message>
+        <source>Grundlinienraster:</source>
+        <translation>Grade de linha de base:</translation>
+    </message>
+    <message>
+        <source>Erste Grundlinie:</source>
+        <translation>Primeira linha de base:</translation>
+    </message>
+    <message>
+        <source>Dokumentraster:</source>
+        <translation>Grade do documento:</translation>
+    </message>
+    <message>
+        <source>0 = keine Angabe. Ränder werden im Dokument zu Hilfslinien (Satzspiegel).</source>
+        <translation>0 = não definido. No documento, as margens viram linhas-guia (mancha gráfica).</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Página mestre</translation>
+    </message>
+    <message>
+        <source>Die Masterseite des aktuellen Dokuments ist leer.</source>
+        <translation>A página mestre do documento atual está vazia.</translation>
+    </message>
+    <message>
+        <source>Vorlage wählen</source>
+        <translation>Escolher um modelo</translation>
+    </message>
+    <message>
+        <source>Vorlagen (*.vte)</source>
+        <translation>Modelos (*.vte)</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>Modelo</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiLinkDialog</name>
+    <message>
+        <source>CI verknüpfen</source>
+        <translation>Vincular CI</translation>
+    </message>
+    <message>
+        <source>Wählen Sie das CI des Dokuments. Das Dokument übernimmt dessen Stile, Farben und Seitenformat und merkt sich das Paket: Ändert es sich, fragt TANGENTA beim Öffnen, ob es die Änderungen übernehmen soll.</source>
+        <translation>Escolha o CI do documento. O documento adota seus estilos, cores e formato de página e memoriza o pacote: se ele mudar, o TANGENTA pergunta ao abrir se deve aplicar as alterações.</translation>
+    </message>
+    <message>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Nível</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Versão</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <source>Verknüpfen</source>
+        <translation>Vincular</translation>
+    </message>
+    <message>
+        <source>Andere Datei …</source>
+        <translation>Outro arquivo …</translation>
+    </message>
+    <message>
+        <source>CI-Paket wählen</source>
+        <translation>Escolher pacote de CI</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>Pacotes de CI (*.vci)</translation>
+    </message>
+    <message>
+        <source>Im globalen CI-Ordner (%1) liegen keine CI-Pakete. Wählen Sie «Andere Datei …».</source>
+        <translation>A pasta global de CI (%1) não contém pacotes de CI. Escolha “Outro arquivo …”.</translation>
+    </message>
+    <message>
+        <source>%1 Elemente, davon %2 gesperrt</source>
+        <translation>%1 elementos, %2 deles bloqueados</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiNoticeBar</name>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Änderungen …</source>
+        <translation>Alterações …</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>Mais tarde</translation>
+    </message>
+    <message numerus="yes">
+        <source>CI aktualisiert – übernehmen? %1: %n Änderung(en) seit dem letzten Übernehmen.</source>
+        <translation>
+            <numerusform>CI atualizado – aplicar? %1: %n alteração desde a última aplicação.</numerusform>
+            <numerusform>CI atualizado – aplicar? %1: %n alterações desde a última aplicação.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Fechar</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiUpdateDialog</name>
+    <message>
+        <source>CI aktualisiert</source>
+        <translation>CI atualizado</translation>
+    </message>
+    <message numerus="yes">
+        <source>&lt;b&gt;Geändert: %1&lt;/b&gt;&lt;br&gt;Das Dokument verwendet das CI «%2». %n Änderung(en); Übernehmen setzt die Stile, Farben und das Seitenformat des Dokuments auf den neuen Stand (ein Rückgängig-Schritt).</source>
+        <translation>
+            <numerusform>&lt;b&gt;Alterado: %1&lt;/b&gt;&lt;br&gt;O documento usa o CI “%2”. %n alteração; Aplicar atualiza os estilos, as cores e o formato de página do documento (uma etapa de desfazer).</numerusform>
+            <numerusform>&lt;b&gt;Alterado: %1&lt;/b&gt;&lt;br&gt;O documento usa o CI “%2”. %n alterações; Aplicar atualiza os estilos, as cores e o formato de página do documento (uma etapa de desfazer).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Änderung</source>
+        <translation>Alteração</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>Elemento</translation>
+    </message>
+    <message>
+        <source>Vorher</source>
+        <translation>Antes</translation>
+    </message>
+    <message>
+        <source>Nachher</source>
+        <translation>Depois</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>Novo</translation>
+    </message>
+    <message>
+        <source>Geändert</source>
+        <translation>Alterado</translation>
+    </message>
+    <message>
+        <source>Entfernt</source>
+        <translation>Removido</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>Mais tarde</translation>
     </message>
 </context>
 <context>
@@ -6392,8 +7683,20 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
         <translation>Contorno de texto</translation>
     </message>
     <message>
+        <source>«%1» ist gesperrt durch CI «%2» und bleibt in der Palette.</source>
+        <translation>“%1” está bloqueado pelo CI “%2” e permanece na paleta.</translation>
+    </message>
+    <message>
+        <source>Der Stil «%1» ist gesperrt durch CI «%2».</source>
+        <translation>O estilo “%1” está bloqueado pelo CI “%2”.</translation>
+    </message>
+    <message>
         <source>Stil festlegen</source>
         <translation>Definir estilo</translation>
+    </message>
+    <message>
+        <source>Die Farbe «%1» ist gesperrt durch CI «%2».</source>
+        <translation>A cor “%1” está bloqueada pelo CI “%2”.</translation>
     </message>
     <message>
         <source>Farbstil ändern</source>
@@ -6670,6 +7973,46 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
     <message>
         <source>3D ändern</source>
         <translation>Alterar 3D</translation>
+    </message>
+    <message>
+        <source>Diese Seite gibt es in der Quelle nicht.</source>
+        <translation>Esta página não existe na origem.</translation>
+    </message>
+    <message>
+        <source>Die Seite würde sich selbst zeigen (auch über eine andere Datei). Wählen Sie eine andere Seite.</source>
+        <translation>A página mostraria a si mesma (também por meio de outro arquivo). Escolha outra página.</translation>
+    </message>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>Colocar página</translation>
+    </message>
+    <message>
+        <source>Quellseite wählen</source>
+        <translation>Escolher página de origem</translation>
+    </message>
+    <message>
+        <source>Verknüpfung lösen</source>
+        <translation>Desvincular</translation>
+    </message>
+    <message>
+        <source>Gesperrt durch CI «%1»</source>
+        <translation>Bloqueado pelo CI “%1”</translation>
+    </message>
+    <message>
+        <source>Die Farbe %1 gehört nicht zum CI «%2». Es erlaubt nur seine eigenen Farben.</source>
+        <translation>A cor %1 não faz parte do CI “%2”. Ele só permite as próprias cores.</translation>
+    </message>
+    <message>
+        <source>Das Seitenformat ist gesperrt durch CI «%1».</source>
+        <translation>O formato de página está bloqueado pelo CI “%1”.</translation>
+    </message>
+    <message>
+        <source>«%1» ist gesperrt durch CI «%2» und bleibt, wie das CI es vorgibt.</source>
+        <translation>“%1” está bloqueado pelo CI “%2” e permanece como o CI define.</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung lösen</source>
+        <translation>Desvincular CI</translation>
     </message>
 </context>
 <context>
@@ -7301,6 +8644,21 @@ Clique esquerdo: remover preenchimento · Clique direito: remover contorno</tran
 Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>Clicar seleciona uma parada de cor, arrastar a move,
 clique duplo adiciona uma, Del a exclui</translation>
+    </message>
+</context>
+<context>
+    <name>vek::HelpButtons</name>
+    <message>
+        <source>Hilfe</source>
+        <translation>Ajuda</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Andockfenster (F1)</source>
+        <translation>Ajuda para esta janela de encaixe (F1)</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Dialog (F1)</source>
+        <translation>Ajuda para esta caixa de diálogo (F1)</translation>
     </message>
 </context>
 <context>
@@ -8409,6 +9767,17 @@ clique duplo adiciona uma, Del a exclui</translation>
         <source>Fortschritt</source>
         <translation>Progresso</translation>
     </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n) ohne Quelle (Datei oder Seite fehlt, oder Selbstbezug).</source>
+        <translation>
+            <numerusform>%n página colocada sem origem (arquivo ou página ausente, ou autorreferência).</numerusform>
+            <numerusform>%n páginas colocadas sem origem (arquivo ou página ausente, ou autorreferência).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>QR-Rechnung: %1</source>
+        <translation>Fatura QR: %1</translation>
+    </message>
     <message>
         <source>Waagrecht rollen</source>
         <translation>Rolar horizontalmente</translation>
@@ -8440,6 +9809,14 @@ clique duplo adiciona uma, Del a exclui</translation>
     <message>
         <source>Als Vorla&amp;ge speichern …</source>
         <translation>Salvar como mo&amp;delo …</translation>
+    </message>
+    <message>
+        <source>Seite pla&amp;tzieren …</source>
+        <translation>Co&amp;locar página …</translation>
+    </message>
+    <message>
+        <source>Eine Seite dieses oder eines anderen Dokuments als verknüpftes Objekt einfügen</source>
+        <translation>Inserir uma página deste ou de outro documento como objeto vinculado</translation>
     </message>
     <message>
         <source>Für Ausgabe &amp;sammeln …</source>
@@ -8590,6 +9967,10 @@ clique duplo adiciona uma, Del a exclui</translation>
     <message>
         <source>Strichcode einfügen</source>
         <translation>Inserir código de barras</translation>
+    </message>
+    <message>
+        <source>Schweizer QR-&amp;Rechnung …</source>
+        <translation>&amp;Fatura QR suíça …</translation>
     </message>
     <message>
         <source>&amp;Klonen</source>
@@ -8864,8 +10245,20 @@ O TANGENTA processa imagens internamente com 16 bits por canal (dados brutos de 
         <translation>Escolher, instalar ou remover as fontes incluídas</translation>
     </message>
     <message>
+        <source>Platzierte Seiten aktualisiert.</source>
+        <translation>Páginas colocadas atualizadas.</translation>
+    </message>
+    <message>
+        <source>Aktualisiert; bei einer platzierten Seite fehlt die Quelle.</source>
+        <translation>Atualizado; falta a origem de uma página colocada.</translation>
+    </message>
+    <message>
         <source>Anpassungen</source>
         <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>Projekt/CI</source>
+        <translation>Projeto/CI</translation>
     </message>
     <message>
         <source>%1 – %2 (nur lesen)</source>
@@ -8946,6 +10339,26 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Adresse des Dokuments (ThurWiki, SharePoint oder anderer WebDAV-Speicher):</source>
         <translation>Endereço do documento (ThurWiki, SharePoint ou outro armazenamento WebDAV):</translation>
+    </message>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>Colocar página</translation>
+    </message>
+    <message>
+        <source>Platzierte Seite aktualisiert: %1</source>
+        <translation>Página colocada atualizada: %1</translation>
+    </message>
+    <message>
+        <source>Quelle bearbeiten</source>
+        <translation>Editar origem</translation>
+    </message>
+    <message>
+        <source>Die Quellseite gibt es in diesem Dokument nicht mehr.</source>
+        <translation>A página de origem não existe mais neste documento.</translation>
+    </message>
+    <message>
+        <source>Die Datei %1 fehlt.</source>
+        <translation>O arquivo %1 está ausente.</translation>
     </message>
     <message>
         <source>Seitenzahl auf &amp;allen Seiten</source>
@@ -11489,6 +12902,14 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Inserir código QR</translation>
     </message>
     <message>
+        <source>QR-Rechnung einfügen</source>
+        <translation>Inserir fatura QR</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung bearbeiten</source>
+        <translation>Editar fatura QR</translation>
+    </message>
+    <message>
         <source>QR-Code bearbeiten</source>
         <translation>Editar código QR</translation>
     </message>
@@ -12330,6 +13751,142 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <source>Einfarbig (1/0):</source>
         <translation>Monocromático (1/0):</translation>
     </message>
+    <message>
+        <source>%1, Version %2</source>
+        <translation>%1, versão %2</translation>
+    </message>
+    <message>
+        <source>Neues &amp;Projekt …</source>
+        <translation>Novo &amp;projeto …</translation>
+    </message>
+    <message>
+        <source>Projektordner mit Dokumenten, Bildern, Ausgaben und eigenem CI anlegen</source>
+        <translation>Criar uma pasta de projeto com documentos, imagens, saídas e CI próprio</translation>
+    </message>
+    <message>
+        <source>Projekt ö&amp;ffnen …</source>
+        <translation>Abrir pro&amp;jeto …</translation>
+    </message>
+    <message>
+        <source>Projekt öffnen</source>
+        <translation>Abrir projeto</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Projekte (project.json)</source>
+        <translation>Projetos do TANGENTA (project.json)</translation>
+    </message>
+    <message>
+        <source>&amp;CI</source>
+        <translation>&amp;CI</translation>
+    </message>
+    <message>
+        <source>CI &amp;verknüpfen …</source>
+        <translation>&amp;Vincular CI …</translation>
+    </message>
+    <message>
+        <source>CI &amp;aktualisieren</source>
+        <translation>&amp;Atualizar CI</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» ist aktuell.</source>
+        <translation>O CI “%1” está atualizado.</translation>
+    </message>
+    <message>
+        <source>CI-&amp;Prüfung …</source>
+        <translation>Ve&amp;rificação de CI …</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung &amp;lösen</source>
+        <translation>&amp;Desvincular CI</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung lösen</source>
+        <translation>Desvincular CI</translation>
+    </message>
+    <message>
+        <source>Das Dokument behält Stile und Farben, aber Sperren und Aktualisierungen des CI «%1» entfallen.</source>
+        <translation>O documento mantém estilos e cores, mas os bloqueios e as atualizações do CI “%1” deixam de valer.</translation>
+    </message>
+    <message>
+        <source>CI-&amp;Editor …</source>
+        <translation>&amp;Editor de CI …</translation>
+    </message>
+    <message>
+        <source>Andockfenster Projekt/&amp;CI</source>
+        <translation>Janela de encaixe &amp;Projeto/CI</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>Modelo</translation>
+    </message>
+    <message>
+        <source>Die Vorlage %1 gibt es nicht.</source>
+        <translation>O modelo %1 não existe.</translation>
+    </message>
+    <message>
+        <source>Projekt-CI: %1</source>
+        <translation>CI do projeto: %1</translation>
+    </message>
+    <message>
+        <source>Projekt «%1» geöffnet.</source>
+        <translation>Projeto “%1” aberto.</translation>
+    </message>
+    <message>
+        <source>Neues Projekt</source>
+        <translation>Novo projeto</translation>
+    </message>
+    <message>
+        <source>Projekt-CI übernehmen</source>
+        <translation>Aplicar CI do projeto</translation>
+    </message>
+    <message>
+        <source>CI verknüpfen</source>
+        <translation>Vincular CI</translation>
+    </message>
+    <message>
+        <source>%1 «%2»: gesperrt in %3, die Abweichung in %4 gilt nicht</source>
+        <translation>%1 “%2”: bloqueado em %3, a variação em %4 não vale</translation>
+    </message>
+    <message>
+        <source>Mit dem CI «%1» verknüpft.</source>
+        <translation>Vinculado ao CI “%1”.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» wurde nicht gefunden. Das Dokument verwendet den gespeicherten Stand (Version %2).</source>
+        <translation>O pacote de CI “%1” não foi encontrado. O documento usa o estado salvo (versão %2).</translation>
+    </message>
+    <message>
+        <source>%1 Das Dokument verwendet den gespeicherten Stand.</source>
+        <translation>%1 O documento usa o estado salvo.</translation>
+    </message>
+    <message>
+        <source>Fremde Farben</source>
+        <translation>Cores fora do CI</translation>
+    </message>
+    <message>
+        <source>erlaubt</source>
+        <translation>permitido</translation>
+    </message>
+    <message>
+        <source>verboten</source>
+        <translation>proibido</translation>
+    </message>
+    <message>
+        <source>Fremde Schriften</source>
+        <translation>Fontes fora do CI</translation>
+    </message>
+    <message>
+        <source>CI aktualisieren</source>
+        <translation>Atualizar CI</translation>
+    </message>
+    <message>
+        <source>CI übernommen: %1</source>
+        <translation>CI aplicado: %1</translation>
+    </message>
+    <message>
+        <source>Export abgebrochen: Das gewählte Objekt verstösst gegen das CI. Nach dem Korrigieren erneut exportieren.</source>
+        <translation>Exportação cancelada: o objeto escolhido viola o CI. Exporte novamente depois de corrigi-lo.</translation>
+    </message>
 </context>
 <context>
     <name>vek::MaterialBrowser</name>
@@ -12599,6 +14156,65 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Download fehlgeschlagen: %1</source>
         <translation>Falha na transferência: %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::NewProjectDialog</name>
+    <message>
+        <source>Neues Projekt</source>
+        <translation>Novo projeto</translation>
+    </message>
+    <message>
+        <source>Ein Projekt ist ein Ordner mit Unterordnern für Dokumente, Bilder und Ausgaben und einem eigenen CI. Das Projekt-CI erbt alles vom Kunden-CI; Abweichungen tragen Sie im CI-Editor ein.</source>
+        <translation>Um projeto é uma pasta com subpastas para documentos, imagens e saídas e um CI próprio. O CI do projeto herda tudo do CI do cliente; as variações são inseridas no Editor de CI.</translation>
+    </message>
+    <message>
+        <source>z. B. Herbstkampagne 2027</source>
+        <translation>por exemplo, Campanha de outono 2027</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Durchsuchen …</source>
+        <translation>Procurar …</translation>
+    </message>
+    <message>
+        <source>Ort:</source>
+        <translation>Local:</translation>
+    </message>
+    <message>
+        <source>(ohne Kunden-CI)</source>
+        <translation>(sem CI do cliente)</translation>
+    </message>
+    <message>
+        <source>Andere Datei …</source>
+        <translation>Outro arquivo …</translation>
+    </message>
+    <message>
+        <source>Kunden-CI:</source>
+        <translation>CI do cliente:</translation>
+    </message>
+    <message>
+        <source>Anlegen</source>
+        <translation>Criar</translation>
+    </message>
+    <message>
+        <source>Ort des Projekts</source>
+        <translation>Local do projeto</translation>
+    </message>
+    <message>
+        <source>Kunden-CI wählen</source>
+        <translation>Escolher CI do cliente</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>Pacotes de CI (*.vci)</translation>
+    </message>
+    <message>
+        <source>Ordner: %1</source>
+        <translation>Pasta: %1</translation>
     </message>
 </context>
 <context>
@@ -13167,6 +14783,54 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Chão:</translation>
     </message>
     <message>
+        <source>Druck und Export</source>
+        <translation>Impressão e exportação</translation>
+    </message>
+    <message>
+        <source>Ausgabe:</source>
+        <translation>Saída:</translation>
+    </message>
+    <message>
+        <source>Raster hochauflösend</source>
+        <translation>Raster de alta resolução</translation>
+    </message>
+    <message>
+        <source>Vektor vereinfacht</source>
+        <translation>Vetorial simplificado</translation>
+    </message>
+    <message>
+        <source>Vektor vereinfacht: flache, nach dem Licht schattierte Flächen statt eines Bildes, der Schatten in Stufen. Nur für deckende, nicht spiegelnde Szenen ohne Glas, Feuer und Tiefenschärfe; sonst wird das Bild ausgegeben.</source>
+        <translation>Vetorial simplificado: superfícies planas sombreadas conforme a luz em vez de uma imagem, a sombra em degraus. Só para cenas opacas, sem reflexos, sem vidro, fogo nem profundidade de campo; caso contrário, é gerada a imagem.</translation>
+    </message>
+    <message>
+        <source>Auflösung höchstens:</source>
+        <translation>Resolução máxima:</translation>
+    </message>
+    <message>
+        <source>PDF, SVG und EPS rechnen das 3D-Bild in dieser Auflösung; Drucker und Bilder mit weniger dpi in ihrer eigenen. 600 dpi zeigen im Druck keine Bildpunkte mehr.</source>
+        <translation>PDF, SVG e EPS calculam a imagem 3D nesta resolução; impressoras e imagens com menos dpi, na sua própria. Com 600 dpi não se veem mais pixels na impressão.</translation>
+    </message>
+    <message>
+        <source>Abtastwerte:</source>
+        <translation>Amostras:</translation>
+    </message>
+    <message>
+        <source>wie Qualität</source>
+        <translation>conforme a qualidade</translation>
+    </message>
+    <message>
+        <source>Abtastwerte je Bildpunkt für Druck und Export; mehr = ruhigere weiche Schatten und Glas, aber länger</source>
+        <translation>Amostras por pixel para impressão e exportação; mais = sombras suaves e vidro mais uniformes, porém mais lento</translation>
+    </message>
+    <message>
+        <source>Kanten als Vektorpfad (scharf in jeder Vergrösserung)</source>
+        <translation>Bordas como caminho vetorial (nítidas em qualquer ampliação)</translation>
+    </message>
+    <message>
+        <source>Die Körper werden in PDF, SVG und im Druck mit ihrem Umriss als Vektorpfad beschnitten; Schatten auf der Seite und Schein bleiben weich</source>
+        <translation>Em PDF, SVG e na impressão, os corpos são recortados com seu contorno como caminho vetorial; sombras na página e brilho continuam suaves</translation>
+    </message>
+    <message>
         <source>Sonne</source>
         <translation>Sol</translation>
     </message>
@@ -13661,6 +15325,22 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Die Sprache gilt ab dem nächsten Start.</source>
         <translation>O idioma passa a valer na próxima vez que o programa for iniciado.</translation>
+    </message>
+    <message>
+        <source>Farbschema:</source>
+        <translation>Esquema de cores:</translation>
+    </message>
+    <message>
+        <source>Wie System</source>
+        <translation>Igual ao sistema</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Dunkel</source>
+        <translation>Escuro</translation>
     </message>
     <message>
         <source>Dialogfelder beim Anzeigen zentrieren</source>
@@ -15914,6 +17594,26 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
         <translation>Vazio = %1. Arquivo › Salvar como modelo salva aqui; as subpastas aparecem como categorias.</translation>
     </message>
     <message>
+        <source>CI-Pakete für alle Benutzer (global)</source>
+        <translation>Pacotes de CI para todos os usuários (global)</translation>
+    </message>
+    <message>
+        <source>Globaler CI-Ordner</source>
+        <translation>Pasta global de CI</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner unter HKLM\Software\TANGENTA (GlobalCiFolder, mit GlobalCiFolderHasPriority = 1 verbindlich) vorgeben, dazu TrustedCiKeys und RequireSignedCi.</source>
+        <translation>Vazio = %1. Aqui o TANGENTA procura os pacotes de CI (.vci) dos clientes; a TI pode definir a pasta em HKLM\Software\TANGENTA (GlobalCiFolder, obrigatória com GlobalCiFolderHasPriority = 1), além de TrustedCiKeys e RequireSignedCi.</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner mit einem Profil für ch.tangenta.Tangenta (GlobalCiFolder, TrustedCiKeys, RequireSignedCi) vorgeben.</source>
+        <translation>Vazio = %1. Aqui o TANGENTA procura os pacotes de CI (.vci) dos clientes; a TI pode definir a pasta com um perfil para ch.tangenta.Tangenta (GlobalCiFolder, TrustedCiKeys, RequireSignedCi).</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner in /etc/tangenta/tangenta.ini ([Ci] GlobalCiFolder=…, TrustedCiKeys=…, RequireSignedCi=1) vorgeben.</source>
+        <translation>Vazio = %1. Aqui o TANGENTA procura os pacotes de CI (.vci) dos clientes; a TI pode definir a pasta em /etc/tangenta/tangenta.ini ([Ci] GlobalCiFolder=…, TrustedCiKeys=…, RequireSignedCi=1).</translation>
+    </message>
+    <message>
         <source>/Filter</source>
         <translation>/Filtros</translation>
     </message>
@@ -15924,6 +17624,118 @@ Suas alterações continuam aí: salve novamente ou guarde-as com «Salvar como�
     <message>
         <source>Importieren kann TANGENTA alle Bildformate von Qt (PNG, JPEG, TIFF 16 Bit, WebP, GIF, BMP, …) und Kamera-Rohdaten (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</source>
         <translation>O TANGENTA pode importar todos os formatos de imagem do Qt (PNG, JPEG, TIFF de 16 bits, WebP, GIF, BMP, …) e dados brutos de câmera (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</translation>
+    </message>
+    <message>
+        <source>/QR-Rechnung</source>
+        <translation>/Fatura QR</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>Fatura QR</translation>
+    </message>
+    <message>
+        <source>Angaben für den Zahlteil der Schweizer QR-Rechnung (Bearbeiten › Schweizer QR-Rechnung …). QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» – neu eingefügte und die aus Vorlagen wie «Rechnung und Offerte (mit QR-Zahlteil)» – zeigen und drucken Konto und Adresse von hier. Die Angaben bleiben lokal bei diesem Benutzer; gespeicherte Dokumente enthalten eine Kopie.</source>
+        <translation>Dados para a parte de pagamento da fatura QR suíça (Editar › Fatura QR suíça …). As faturas QR com “Beneficiário das opções” – as recém-inseridas e as de modelos como “Invoice and quotation (Swiss QR bill)” – mostram e imprimem a conta e o endereço daqui. Os dados ficam locais para este usuário; os documentos salvos contêm uma cópia.</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger</source>
+        <translation>Beneficiário</translation>
+    </message>
+    <message>
+        <source>CH.. .... .... .... .... . (IBAN oder QR-IBAN)</source>
+        <translation>CH.. .... .... .... .... . (IBAN ou QR-IBAN)</translation>
+    </message>
+    <message>
+        <source>Konto (IBAN oder QR-IBAN):</source>
+        <translation>Conta (IBAN ou QR-IBAN):</translation>
+    </message>
+    <message>
+        <source>Inhaber des Kontos (Firma oder Name)</source>
+        <translation>Titular da conta (empresa ou nome)</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Strasse oder Postfach</source>
+        <translation>Rua ou caixa postal</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>N.º</translation>
+    </message>
+    <message>
+        <source>Strasse und Hausnummer:</source>
+        <translation>Rua e número:</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>Código postal</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Localidade</translation>
+    </message>
+    <message>
+        <source>PLZ und Ort:</source>
+        <translation>Código postal e localidade:</translation>
+    </message>
+    <message>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <source>Land als zweistelliger Code nach ISO 3166 (CH, LI, DE …)</source>
+        <translation>País como código de duas letras conforme a ISO 3166 (CH, LI, DE …)</translation>
+    </message>
+    <message>
+        <source>Land:</source>
+        <translation>País:</translation>
+    </message>
+    <message>
+        <source>Noch keine Angaben: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» zeigen «Zahlungsempfänger fehlt» statt des QR-Codes.</source>
+        <translation>Ainda não há dados: as faturas QR com “Beneficiário das opções” mostram “Falta o beneficiário” em vez do código QR.</translation>
+    </message>
+    <message>
+        <source>✔ Vollständig und gültig: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» verwenden diese Angaben.</source>
+        <translation>✔ Completo e válido: as faturas QR com “Beneficiário das opções” usam estes dados.</translation>
+    </message>
+    <message>
+        <source>Hinweis: Das ist eine QR-IBAN (Institut 30000–31999). Rechnungen damit brauchen eine QR-Referenz (27 Ziffern mit Prüfziffer) und die Währung CHF; neue QR-Rechnungen stellen die Referenzart darauf ein.</source>
+        <translation>Observação: este é um QR-IBAN (instituição 30000–31999). As faturas com ele precisam de uma referência QR (27 dígitos com dígito verificador) e da moeda CHF; as novas faturas QR ajustam o tipo de referência de acordo.</translation>
+    </message>
+    <message>
+        <source>Vorgaben für neue QR-Rechnungen</source>
+        <translation>Padrões para novas faturas QR</translation>
+    </message>
+    <message>
+        <source>Währung:</source>
+        <translation>Moeda:</translation>
+    </message>
+    <message>
+        <source>Sprache des Zahlteils:</source>
+        <translation>Idioma da parte de pagamento:</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>Idioma da página</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>Alemão</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>Italiano</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>Romanche</translation>
+    </message>
+    <message>
+        <source>Neu eingefügte QR-Rechnungen übernehmen Währung und Sprache von hier und haben «Zahlungsempfänger aus den Optionen» eingeschaltet, sobald Konto oder Adresse eingetragen sind. Bestehende QR-Rechnungen behalten ihre Währung und Sprache.</source>
+        <translation>As faturas QR recém-inseridas usam a moeda e o idioma daqui e têm “Beneficiário das opções” ativado assim que a conta ou o endereço forem preenchidos. As faturas QR existentes mantêm sua moeda e idioma.</translation>
     </message>
     <message>
         <source>frei, z.B. „%1 privat“</source>
@@ -17838,6 +19650,65 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     </message>
 </context>
 <context>
+    <name>vek::PlacePageDialog</name>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>Colocar página</translation>
+    </message>
+    <message>
+        <source>Die Seite erscheint als verknüpftes Objekt: Ändert sich die Quelle, folgt es von selbst.</source>
+        <translation>A página aparece como objeto vinculado: se a origem mudar, o objeto acompanha automaticamente.</translation>
+    </message>
+    <message>
+        <source>&amp;Dieses Dokument</source>
+        <translation>&amp;Este documento</translation>
+    </message>
+    <message>
+        <source>&amp;Andere Datei:</source>
+        <translation>&amp;Outro arquivo:</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Dokument (.vek) wählen …</source>
+        <translation>Escolha um documento do TANGENTA (.vek) …</translation>
+    </message>
+    <message>
+        <source>&amp;Durchsuchen …</source>
+        <translation>&amp;Procurar …</translation>
+    </message>
+    <message>
+        <source>&amp;Platzieren</source>
+        <translation>&amp;Colocar</translation>
+    </message>
+    <message>
+        <source>Seite platzieren: Dokument wählen</source>
+        <translation>Colocar página: escolher documento</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Dokumente (*.vek *.vte)</source>
+        <translation>Documentos do TANGENTA (*.vek *.vte)</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht lesen.</source>
+        <translation>Não é possível ler %1.</translation>
+    </message>
+    <message>
+        <source>Die Quelle lässt sich nicht lesen.</source>
+        <translation>Não é possível ler a origem.</translation>
+    </message>
+    <message>
+        <source>%1 – %2 × %3 mm</source>
+        <translation>%1 – %2 × %3 mm</translation>
+    </message>
+    <message>
+        <source>Diese Seite würde sich selbst zeigen.</source>
+        <translation>Esta página mostraria a si mesma.</translation>
+    </message>
+    <message>
+        <source>Gesperrt: Seiten, die sich selbst zeigen würden (die aktuelle Seite und Seiten, die sie schon zeigen).</source>
+        <translation>Bloqueadas: páginas que mostrariam a si mesmas (a página atual e as páginas que já a mostram).</translation>
+    </message>
+</context>
+<context>
     <name>vek::PointillizeDialog</name>
     <message>
         <source>Punktraster</source>
@@ -18056,6 +19927,113 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Seriendruck wird gedruckt …</source>
         <translation>Imprimindo a impressão em série …</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ProjectDocker</name>
+    <message>
+        <source>Neues Projekt …</source>
+        <translation>Novo projeto …</translation>
+    </message>
+    <message>
+        <source>Projekt öffnen …</source>
+        <translation>Abrir projeto …</translation>
+    </message>
+    <message>
+        <source>Projekt schliessen</source>
+        <translation>Fechar projeto</translation>
+    </message>
+    <message>
+        <source>Neues Dokument</source>
+        <translation>Novo documento</translation>
+    </message>
+    <message>
+        <source>Ordner</source>
+        <translation>Pasta</translation>
+    </message>
+    <message>
+        <source>Projektordner im Dateimanager öffnen</source>
+        <translation>Abrir a pasta do projeto no gerenciador de arquivos</translation>
+    </message>
+    <message>
+        <source>Verknüpfen …</source>
+        <translation>Vincular …</translation>
+    </message>
+    <message>
+        <source>Dokument mit einem CI-Paket verknüpfen</source>
+        <translation>Vincular o documento a um pacote de CI</translation>
+    </message>
+    <message>
+        <source>CI-Editor …</source>
+        <translation>Editor de CI …</translation>
+    </message>
+    <message>
+        <source>Prüfen …</source>
+        <translation>Verificar …</translation>
+    </message>
+    <message>
+        <source>CI-Prüfung: fremde Farben und Schriften im Dokument</source>
+        <translation>Verificação de CI: cores e fontes fora do CI no documento</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>Elemento</translation>
+    </message>
+    <message>
+        <source>Herkunft</source>
+        <translation>Origem</translation>
+    </message>
+    <message>
+        <source>Doppelklick verwendet ein Element: Farbe füllt die Auswahl, Stil weist zu, Textvariable kommt an die Schreibmarke, Logo auf die Seite (oder hineinziehen).</source>
+        <translation>Um clique duplo usa um elemento: uma cor preenche a seleção, um estilo é aplicado, uma variável de texto vai para o cursor, um logotipo para a página (ou arraste-o).</translation>
+    </message>
+    <message>
+        <source>Projekt: %1</source>
+        <translation>Projeto: %1</translation>
+    </message>
+    <message>
+        <source>Noch keine Dokumente: «Neues Dokument» legt eines im Projekt an.</source>
+        <translation>Ainda não há documentos: “Novo documento” cria um no projeto.</translation>
+    </message>
+    <message>
+        <source>Kein Projekt offen</source>
+        <translation>Nenhum projeto aberto</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;CI: %1&lt;/b&gt; (%2, Version %3)</source>
+        <translation>&lt;b&gt;CI: %1&lt;/b&gt; (%2, versão %3)</translation>
+    </message>
+    <message>
+        <source>Nur CI-Farben und CI-Schriften erlaubt</source>
+        <translation>Só são permitidas cores e fontes do CI</translation>
+    </message>
+    <message>
+        <source>Nur CI-Farben erlaubt</source>
+        <translation>Só são permitidas cores do CI</translation>
+    </message>
+    <message>
+        <source>Nur CI-Schriften erlaubt</source>
+        <translation>Só são permitidas fontes do CI</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Projekt-CI: %1&lt;/b&gt;&lt;br&gt;Das Dokument ist noch nicht verknüpft.</source>
+        <translation>&lt;b&gt;CI do projeto: %1&lt;/b&gt;&lt;br&gt;O documento ainda não está vinculado.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Kein CI&lt;/b&gt;&lt;br&gt;Verknüpfen Sie das Dokument mit einem CI-Paket.</source>
+        <translation>&lt;b&gt;Nenhum CI&lt;/b&gt;&lt;br&gt;Vincule o documento a um pacote de CI.</translation>
+    </message>
+    <message>
+        <source>Klicken Sie mit dem Textwerkzeug in einen Text; dann setzt ein Doppelklick die Textvariable «%1» an die Schreibmarke.</source>
+        <translation>Clique em um texto com a ferramenta Texto; depois, um clique duplo insere a variável de texto “%1” no cursor.</translation>
+    </message>
+    <message>
+        <source>Logo einfügen</source>
+        <translation>Inserir logotipo</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Fonte</translation>
     </message>
 </context>
 <context>
@@ -18953,6 +20931,62 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Quebrar texto de parágrafo – em breve</translation>
     </message>
     <message>
+        <source>Seite der Quelle, die das Objekt zeigt</source>
+        <translation>Página da origem que o objeto mostra</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument</source>
+        <translation>Este documento</translation>
+    </message>
+    <message>
+        <source>Die Datei fehlt; gezeigt wird der zuletzt gesehene Stand.</source>
+        <translation>O arquivo está ausente; é mostrado o último estado visto.</translation>
+    </message>
+    <message>
+        <source>Die Seite gibt es in der Quelle nicht mehr.</source>
+        <translation>A página não existe mais na origem.</translation>
+    </message>
+    <message>
+        <source>Die Seite zeigt sich selbst (auch über andere Dateien).</source>
+        <translation>A página mostra a si mesma (também por meio de outros arquivos).</translation>
+    </message>
+    <message>
+        <source>Seite aus diesem Dokument</source>
+        <translation>Página deste documento</translation>
+    </message>
+    <message>
+        <source>Seite %1 (fehlt)</source>
+        <translation>Página %1 (ausente)</translation>
+    </message>
+    <message>
+        <source>(fehlt)</source>
+        <translation>(ausente)</translation>
+    </message>
+    <message>
+        <source>Quelle bearbeiten</source>
+        <translation>Editar origem</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument: zur Seite springen; andere Datei: in TANGENTA öffnen (auch Doppelklick)</source>
+        <translation>Este documento: ir para a página; outro arquivo: abri-lo no TANGENTA (também com clique duplo)</translation>
+    </message>
+    <message>
+        <source>Aktualisieren</source>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <source>Quelldatei neu laden</source>
+        <translation>Recarregar o arquivo de origem</translation>
+    </message>
+    <message>
+        <source>Verknüpfung lösen</source>
+        <translation>Desvincular</translation>
+    </message>
+    <message>
+        <source>Durch eine Gruppe aus bearbeitbaren Kopien der Objekte ersetzen</source>
+        <translation>Substituir por um grupo de cópias editáveis dos objetos</translation>
+    </message>
+    <message>
         <source>Abstand</source>
         <translation>Espaçamento</translation>
     </message>
@@ -19215,6 +21249,377 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Pfeilspitze am Ende</source>
         <translation>Ponta de seta no fim</translation>
+    </message>
+</context>
+<context>
+    <name>vek::QrBillDialog</name>
+    <message>
+        <source>Schweizer QR-Rechnung einfügen</source>
+        <translation>Inserir fatura QR suíça</translation>
+    </message>
+    <message>
+        <source>Schweizer QR-Rechnung bearbeiten</source>
+        <translation>Editar fatura QR suíça</translation>
+    </message>
+    <message>
+        <source>IBAN:</source>
+        <translation>IBAN:</translation>
+    </message>
+    <message>
+        <source>CH.. .... .... .... .... . (IBAN oder QR-IBAN)</source>
+        <translation>CH.. .... .... .... .... . (IBAN ou QR-IBAN)</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Inhaber des Kontos</source>
+        <translation>Titular da conta</translation>
+    </message>
+    <message>
+        <source>Strasse, Nr.:</source>
+        <translation>Rua, n.º:</translation>
+    </message>
+    <message>
+        <source>Strasse oder Postfach</source>
+        <translation>Rua ou caixa postal</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>N.º</translation>
+    </message>
+    <message>
+        <source>PLZ, Ort:</source>
+        <translation>Código postal, localidade:</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>Código postal</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Localidade</translation>
+    </message>
+    <message>
+        <source>Land:</source>
+        <translation>País:</translation>
+    </message>
+    <message>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <source>Name und Adresse wie beim Konto hinterlegt. Seit November 2025 sind nur noch strukturierte Adressen erlaubt (Strasse, Nummer, PLZ und Ort getrennt).</source>
+        <translation>Nome e endereço como registrados na conta. Desde novembro de 2025 só são permitidos endereços estruturados (rua, número, código postal e localidade separados).</translation>
+    </message>
+    <message>
+        <source>Zahlungspflichtiger</source>
+        <translation>Pagador</translation>
+    </message>
+    <message>
+        <source>Felder dürfen Seriendruckfelder wie {Name} enthalten: Datei &gt; Seriendruck setzt je Datensatz die Werte ein. Ohne Zahler druckt der Zahlteil ein leeres Feld zum Ausfüllen von Hand.</source>
+        <translation>Os campos podem conter campos de impressão em série como {Nome}: Arquivo &gt; Impressão em série insere os valores de cada registro. Sem pagador, a parte de pagamento imprime um campo vazio para preencher à mão.</translation>
+    </message>
+    <message>
+        <source>Betrag und Referenz</source>
+        <translation>Valor e referência</translation>
+    </message>
+    <message>
+        <source>Betrag und Währung</source>
+        <translation>Valor e moeda</translation>
+    </message>
+    <message>
+        <source>Währung:</source>
+        <translation>Moeda:</translation>
+    </message>
+    <message>
+        <source>Betrag:</source>
+        <translation>Valor:</translation>
+    </message>
+    <message>
+        <source>leer: der Zahler trägt den Betrag ein</source>
+        <translation>vazio: o pagador preenche o valor</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>Referência</translation>
+    </message>
+    <message>
+        <source>Ohne Referenz (NON)</source>
+        <translation>Sem referência (NON)</translation>
+    </message>
+    <message>
+        <source>QR-Referenz (QRR, nur mit QR-IBAN)</source>
+        <translation>Referência QR (QRR, só com QR-IBAN)</translation>
+    </message>
+    <message>
+        <source>Creditor Reference (SCOR, ISO 11649)</source>
+        <translation>Creditor Reference (SCOR, ISO 11649)</translation>
+    </message>
+    <message>
+        <source>Referenzart:</source>
+        <translation>Tipo de referência:</translation>
+    </message>
+    <message>
+        <source>z. B. Rechnungsnummer, Prüfziffer ergänzen</source>
+        <translation>por exemplo, número da fatura e adicionar dígito verificador</translation>
+    </message>
+    <message>
+        <source>Prüfziffer ergänzen</source>
+        <translation>Adicionar dígito verificador</translation>
+    </message>
+    <message>
+        <source>QR-Referenz: mit Nullen auf 26 Ziffern auffüllen und die Prüfziffer anhängen; Creditor Reference: RF und die zwei Prüfziffern voranstellen</source>
+        <translation>Referência QR: completar com zeros até 26 dígitos e acrescentar o dígito verificador; Creditor Reference: antepor RF e os dois dígitos verificadores</translation>
+    </message>
+    <message>
+        <source>Referenz:</source>
+        <translation>Referência:</translation>
+    </message>
+    <message>
+        <source>QR-IBAN (Institut 30000–31999) nur mit QR-Referenz und nur in CHF; eine gewöhnliche IBAN mit Creditor Reference oder ohne Referenz.</source>
+        <translation>QR-IBAN (instituição 30000–31999) só com referência QR e só em CHF; um IBAN comum com Creditor Reference ou sem referência.</translation>
+    </message>
+    <message>
+        <source>Zahlbar durch</source>
+        <translation>Pagável por</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger</source>
+        <translation>Beneficiário</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus Extras › Optionen › Global › QR-Rechnung; die QR-Rechnung folgt jeder Änderung dort</source>
+        <translation>Conta e endereço de Ferramentas › Opções › Global › Fatura QR; a fatura QR acompanha cada alteração feita lá</translation>
+    </message>
+    <message>
+        <source>In den Optionen eintragen …</source>
+        <translation>Preencher nas opções …</translation>
+    </message>
+    <message>
+        <source>Extras › Optionen › Global › QR-Rechnung öffnen</source>
+        <translation>Abrir Ferramentas › Opções › Global › Fatura QR</translation>
+    </message>
+    <message>
+        <source>Aus den Optionen übernehmen</source>
+        <translation>Copiar das opções</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus den Optionen als eigene Angaben dieser QR-Rechnung einsetzen (spätere Änderungen der Optionen gelten dann nicht)</source>
+        <translation>Inserir a conta e o endereço das opções como dados próprios desta fatura QR (alterações posteriores nas opções deixam de valer)</translation>
+    </message>
+    <message>
+        <source>In den Optionen speichern</source>
+        <translation>Salvar nas opções</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse dieser QR-Rechnung unter Extras › Optionen › Global › QR-Rechnung speichern; neue QR-Rechnungen und Vorlagen verwenden sie dann</source>
+        <translation>Salvar a conta e o endereço desta fatura QR em Ferramentas › Opções › Global › Fatura QR; as novas faturas QR e os modelos passam a usá-los</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse</source>
+        <translation>Conta e endereço</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger aus den Optionen</source>
+        <translation>Beneficiário das opções</translation>
+    </message>
+    <message>
+        <source>leer: Feld zum Ausfüllen von Hand</source>
+        <translation>vazio: campo para preencher à mão</translation>
+    </message>
+    <message>
+        <source>Mitteilung</source>
+        <translation>Mensagem</translation>
+    </message>
+    <message>
+        <source>Mitteilung:</source>
+        <translation>Mensagem:</translation>
+    </message>
+    <message>
+        <source>z. B. Rechnung 2026-0147</source>
+        <translation>por exemplo, Fatura 2026-0147</translation>
+    </message>
+    <message>
+        <source>Rechnungsinfo:</source>
+        <translation>Info. fatura:</translation>
+    </message>
+    <message>
+        <source>//S1/10/… (optional, für die Buchhaltung)</source>
+        <translation>//S1/10/… (opcional, para a contabilidade)</translation>
+    </message>
+    <message>
+        <source>Alternative Verfahren</source>
+        <translation>Procedimentos alternativos</translation>
+    </message>
+    <message>
+        <source>Verfahren 1:</source>
+        <translation>Procedimento 1:</translation>
+    </message>
+    <message>
+        <source>alternatives Verfahren, z. B. eBill/B/…</source>
+        <translation>procedimento alternativo, por exemplo, eBill/B/…</translation>
+    </message>
+    <message>
+        <source>Verfahren 2:</source>
+        <translation>Procedimento 2:</translation>
+    </message>
+    <message>
+        <source>Mitteilung und Rechnungsinformationen zusammen höchstens 140 Zeichen.</source>
+        <translation>Mensagem e informações de faturamento juntas: no máximo 140 caracteres.</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Zahlteil</source>
+        <translation>Parte de pagamento</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>Idioma da página</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>Alemão</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>Francês</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>Italiano</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>Inglês</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>Romanche</translation>
+    </message>
+    <message>
+        <source>Sprache:</source>
+        <translation>Idioma:</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>Fonte:</translation>
+    </message>
+    <message>
+        <source>Ohne Trennlinien (perforiertes Papier)</source>
+        <translation>Sem linhas de separação (papel perfurado)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Schere (PDF)</source>
+        <translation>Linhas de separação com tesoura (PDF)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Hinweis «Vor der Einzahlung abzutrennen» (PDF)</source>
+        <translation>Linhas de separação com a indicação “Destacar antes de pagar” (PDF)</translation>
+    </message>
+    <message>
+        <source>Trennlinien:</source>
+        <translation>Linhas de separação:</translation>
+    </message>
+    <message>
+        <source>Weisser Hintergrund</source>
+        <translation>Fundo branco</translation>
+    </message>
+    <message>
+        <source>Zahlteil mit Empfangsschein gehört an den unteren Rand der Seite (210 × 105 mm, nicht skalieren).</source>
+        <translation>A parte de pagamento com o recibo fica na borda inferior da página (210 × 105 mm, não redimensionar).</translation>
+    </message>
+    <message>
+        <source>Vorschau des Zahlteils</source>
+        <translation>Visualização da parte de pagamento</translation>
+    </message>
+    <message>
+        <source>%1, Zelle %2: %3</source>
+        <translation>%1, célula %2: %3</translation>
+    </message>
+    <message>
+        <source>Tabelle fehlt (Zelle %1)</source>
+        <translation>Tabela ausente (célula %1)</translation>
+    </message>
+    <message>
+        <source>Verknüpfung mit der Tabelle lösen</source>
+        <translation>Desvincular da tabela</translation>
+    </message>
+    <message>
+        <source>Aus Tabelle … (Wert einer Tabellenzelle übernehmen; die QR-Rechnung folgt der Tabelle)</source>
+        <translation>Da tabela … (usar o valor de uma célula; a fatura QR acompanha a tabela)</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse kommen aus den Optionen</source>
+        <translation>A conta e o endereço vêm das opções</translation>
+    </message>
+    <message>
+        <source>In den Optionen gespeichert. Konto und Adresse kommen jetzt aus Extras › Optionen › Global › QR-Rechnung; neue QR-Rechnungen und Vorlagen verwenden sie ebenfalls.</source>
+        <translation>Salvo nas opções. A conta e o endereço agora vêm de Ferramentas › Opções › Global › Fatura QR; as novas faturas QR e os modelos também os usam.</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse kommen aus Extras › Optionen › Global › QR-Rechnung und folgen jeder Änderung dort. Gespeicherte Dokumente enthalten eine Kopie, damit andere Rechner dieselbe Rechnung zeigen.</source>
+        <translation>A conta e o endereço vêm de Ferramentas › Opções › Global › Fatura QR e acompanham cada alteração feita lá. Os documentos salvos contêm uma cópia para que outros computadores mostrem a mesma fatura.</translation>
+    </message>
+    <message>
+        <source>Auf diesem Rechner stehen in den Optionen noch keine Angaben: Die QR-Rechnung zeigt die mit dem Dokument gespeicherte Kopie.</source>
+        <translation>As opções deste computador ainda não contêm dados: a fatura QR mostra a cópia salva com o documento.</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger fehlt: Unter Extras › Optionen › Global › QR-Rechnung sind noch keine Angaben eingetragen.</source>
+        <translation>Falta o beneficiário: ainda não foram preenchidos dados em Ferramentas › Opções › Global › Fatura QR.</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse gelten nur für diese QR-Rechnung.</source>
+        <translation>A conta e o endereço valem apenas para esta fatura QR.</translation>
+    </message>
+    <message>
+        <source>Optionen ändern …</source>
+        <translation>Alterar opções …</translation>
+    </message>
+    <message>
+        <source>Die Angaben kommen schon aus den Optionen («Zahlungsempfänger aus den Optionen» ist an)</source>
+        <translation>Os dados já vêm das opções (“Beneficiário das opções” está ativado)</translation>
+    </message>
+    <message>
+        <source>In den Optionen stehen noch keine Angaben</source>
+        <translation>As opções ainda não contêm dados</translation>
+    </message>
+    <message>
+        <source>Erst gültige Angaben eintragen (Konto, Name, PLZ, Ort und Land)</source>
+        <translation>Preencha primeiro dados válidos (conta, nome, código postal, localidade e país)</translation>
+    </message>
+    <message>
+        <source>Die Angaben stehen schon so in den Optionen</source>
+        <translation>As opções já contêm estes dados</translation>
+    </message>
+    <message>
+        <source>Aus Extras › Optionen › Global › QR-Rechnung</source>
+        <translation>De Ferramentas › Opções › Global › Fatura QR</translation>
+    </message>
+    <message>
+        <source>Mit dem Dokument gespeicherte Kopie</source>
+        <translation>Cópia salva com o documento</translation>
+    </message>
+    <message>
+        <source>QR-IBAN gültig (nur mit QR-Referenz)</source>
+        <translation>QR-IBAN válido (só com referência QR)</translation>
+    </message>
+    <message>
+        <source>IBAN gültig</source>
+        <translation>IBAN válido</translation>
+    </message>
+    <message>
+        <source>Die QR-Rechnung ist gültig (Swiss QR Code Version %1, %2 × %2 Module, Fehlerkorrektur M).</source>
+        <translation>A fatura QR é válida (Swiss QR Code versão %1, %2 × %2 módulos, correção de erros M).</translation>
+    </message>
+    <message>
+        <source>Noch nicht gültig:</source>
+        <translation>Ainda não é válida:</translation>
     </message>
 </context>
 <context>
@@ -19911,6 +22316,10 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Valor negativo: recuo pendente</translation>
     </message>
     <message>
+        <source>Farbstil «%1»</source>
+        <translation>Estilo de cor “%1”</translation>
+    </message>
+    <message>
         <source>Zeilenabstand einfach</source>
         <translation>Espaçamento simples</translation>
     </message>
@@ -20051,6 +22460,14 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
         <translation>Caracteres</translation>
     </message>
     <message>
+        <source>%1. Der Stil lässt sich in diesem Dokument nicht ändern; Änderungen macht, wer das CI pflegt.</source>
+        <translation>%1. O estilo não pode ser alterado neste documento; as alterações são feitas por quem mantém o CI.</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
         <source>Schrift: %1, %2 pt</source>
         <translation>Tipo de letra: %1, %2 pt</translation>
     </message>
@@ -20065,6 +22482,10 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>unterstrichen</source>
         <translation>sublinhado</translation>
+    </message>
+    <message>
+        <source>Farbe «%1» (%2)</source>
+        <translation>Cor “%1” (%2)</translation>
     </message>
     <message>
         <source>Farbe %1</source>
@@ -20212,6 +22633,14 @@ Para alterar a tecla de atalho: à direita, em &apos;Teclas de atalho&apos;</tra
     <message>
         <source>Löschen</source>
         <translation>Excluir</translation>
+    </message>
+    <message>
+        <source> – nur ansehen</source>
+        <translation> – somente visualizar</translation>
+    </message>
+    <message>
+        <source>aus CI</source>
+        <translation>do CI</translation>
     </message>
     <message>
         <source>Als Füllung</source>
@@ -20417,6 +22846,45 @@ Baixar agora?</translation>
     <message>
         <source>Symbol</source>
         <translation>Símbolo</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TableCellPicker</name>
+    <message>
+        <source>Tabelle</source>
+        <translation>Tabela</translation>
+    </message>
+    <message>
+        <source>%1 (Masterseite)</source>
+        <translation>%1 (página mestre)</translation>
+    </message>
+    <message>
+        <source>%1 (Seite %2)</source>
+        <translation>%1 (página %2)</translation>
+    </message>
+    <message>
+        <source>Wert aus Tabelle</source>
+        <translation>Valor da tabela</translation>
+    </message>
+    <message>
+        <source>Zelle anklicken, deren Wert in die QR-Rechnung kommt. Ändert sich die Tabelle, folgt die QR-Rechnung.</source>
+        <translation>Clique na célula cujo valor vai para a fatura QR. Se a tabela mudar, a fatura QR acompanha.</translation>
+    </message>
+    <message>
+        <source>Tabelle:</source>
+        <translation>Tabela:</translation>
+    </message>
+    <message>
+        <source>Das Dokument enthält keine Tabelle.</source>
+        <translation>O documento não contém nenhuma tabela.</translation>
+    </message>
+    <message>
+        <source>Keine Zelle gewählt.</source>
+        <translation>Nenhuma célula selecionada.</translation>
+    </message>
+    <message>
+        <source>Zelle %1: %2</source>
+        <translation>Célula %1: %2</translation>
     </message>
 </context>
 <context>
@@ -21478,6 +23946,291 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     </message>
 </context>
 <context>
+    <name>vek::ci</name>
+    <message>
+        <source>Kunde</source>
+        <translation>Cliente</translation>
+    </message>
+    <message>
+        <source>Projekt</source>
+        <translation>Projeto</translation>
+    </message>
+    <message>
+        <source>Publikation</source>
+        <translation>Publicação</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>Cor</translation>
+    </message>
+    <message>
+        <source>Absatzstil</source>
+        <translation>Estilo de parágrafo</translation>
+    </message>
+    <message>
+        <source>Zeichenstil</source>
+        <translation>Estilo de caractere</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Fonte</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logotipo</translation>
+    </message>
+    <message>
+        <source>Textvariable</source>
+        <translation>Variável de texto</translation>
+    </message>
+    <message>
+        <source>Seite und Satzspiegel</source>
+        <translation>Página e mancha gráfica</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Página mestre</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>Modelo</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Cores</translation>
+    </message>
+    <message>
+        <source>Absatzstile</source>
+        <translation>Estilos de parágrafo</translation>
+    </message>
+    <message>
+        <source>Zeichenstile</source>
+        <translation>Estilos de caractere</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fontes</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>Logotipos</translation>
+    </message>
+    <message>
+        <source>Textvariablen</source>
+        <translation>Variáveis de texto</translation>
+    </message>
+    <message>
+        <source>Masterseiten</source>
+        <translation>Páginas mestre</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>Modelos</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Objekt(e)</source>
+        <translation>
+            <numerusform>%n objeto</numerusform>
+            <numerusform>%n objetos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Der private Schlüssel ist ungültig.</source>
+        <translation>A chave privada é inválida.</translation>
+    </message>
+    <message>
+        <source>ZIP-Container konnte nicht angelegt werden.</source>
+        <translation>Não foi possível criar o contêiner ZIP.</translation>
+    </message>
+    <message>
+        <source>ZIP-Container konnte nicht geschrieben werden.</source>
+        <translation>Não foi possível gravar o contêiner ZIP.</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein gültiger Container.</source>
+        <translation>O arquivo não é um contêiner válido.</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein TANGENTA-CI-Paket.</source>
+        <translation>O arquivo não é um pacote de CI do TANGENTA.</translation>
+    </message>
+    <message>
+        <source>Unbekannte Formatversion.</source>
+        <translation>Versão de formato desconhecida.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket stammt aus einer neueren Programmversion (Format %1).</source>
+        <translation>O pacote de CI vem de uma versão mais recente do programa (formato %1).</translation>
+    </message>
+    <message>
+        <source>ci.json fehlt oder ist beschädigt.</source>
+        <translation>ci.json está ausente ou danificado.</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein gültiger CI-Schlüssel.</source>
+        <translation>O arquivo não é uma chave de CI válida.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» wurde nach dem Signieren verändert und wird abgelehnt.</source>
+        <translation>O pacote de CI “%1” foi alterado após a assinatura e é rejeitado.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» ist nicht signiert. Die Richtlinie RequireSignedCi verlangt signierte Pakete.</source>
+        <translation>O pacote de CI “%1” não está assinado. A política RequireSignedCi exige pacotes assinados.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» ist mit einem unbekannten Schlüssel (%2) signiert. Die Richtlinie RequireSignedCi verlangt einen vertrauenswürdigen Schlüssel.</source>
+        <translation>O pacote de CI “%1” está assinado com uma chave desconhecida (%2). A política RequireSignedCi exige uma chave confiável.</translation>
+    </message>
+    <message>
+        <source>nicht signiert</source>
+        <translation>não assinado</translation>
+    </message>
+    <message>
+        <source>signiert, vertrauenswürdig</source>
+        <translation>assinado, confiável</translation>
+    </message>
+    <message>
+        <source>signiert, Schlüssel unbekannt</source>
+        <translation>assinado, chave desconhecida</translation>
+    </message>
+    <message>
+        <source>verändert – Signatur ungültig</source>
+        <translation>alterado – assinatura inválida</translation>
+    </message>
+    <message>
+        <source>gesperrt</source>
+        <translation>bloqueado</translation>
+    </message>
+    <message>
+        <source>Die CI-Kette enthält einen Zyklus: %1</source>
+        <translation>A cadeia de CI contém um ciclo: %1</translation>
+    </message>
+    <message>
+        <source>Das übergeordnete CI «%1» wurde nicht gefunden. %2</source>
+        <translation>O CI superior “%1” não foi encontrado. %2</translation>
+    </message>
+    <message>
+        <source>Die CI-Kette ist zu lang (mehr als 16 Ebenen).</source>
+        <translation>A cadeia de CI é longa demais (mais de 16 níveis).</translation>
+    </message>
+    <message>
+        <source>%1 ist ein anderes CI (Kennung passt nicht).</source>
+        <translation>%1 é outro CI (o identificador não corresponde).</translation>
+    </message>
+    <message>
+        <source>Gesucht: %1</source>
+        <translation>Procurado: %1</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket %1 lässt sich nicht lesen: %2</source>
+        <translation>Não é possível ler o pacote de CI %1: %2</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::ChainChange</name>
+    <message>
+        <source>%1 (%2) neu in der Kette, Version %3</source>
+        <translation>%1 (%2) novo na cadeia, versão %3</translation>
+    </message>
+    <message>
+        <source>%1 (%2) nicht mehr in der Kette</source>
+        <translation>%1 (%2) não está mais na cadeia</translation>
+    </message>
+    <message>
+        <source>%1 (%2), Version %3, geändert</source>
+        <translation>%1 (%2), versão %3, alterado</translation>
+    </message>
+    <message>
+        <source>%1 (%2), Version %3 → %4</source>
+        <translation>%1 (%2), versão %3 → %4</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Change</name>
+    <message>
+        <source>%1 «%2»</source>
+        <translation>%1 “%2”</translation>
+    </message>
+    <message>
+        <source>Neu: %1</source>
+        <translation>Novo: %1</translation>
+    </message>
+    <message>
+        <source>Neu: %1 (%2)</source>
+        <translation>Novo: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Entfernt: %1</source>
+        <translation>Removido: %1</translation>
+    </message>
+    <message>
+        <source>Geändert: %1</source>
+        <translation>Alterado: %1</translation>
+    </message>
+    <message>
+        <source>Geändert: %1 (%2 → %3)</source>
+        <translation>Alterado: %1 (%2 → %3)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Element</name>
+    <message>
+        <source>%1, %2 pt</source>
+        <translation>%1, %2 pt</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>, Ränder %1/%2/%3/%4 mm</source>
+        <translation>, margens %1/%2/%3/%4 mm</translation>
+    </message>
+    <message>
+        <source>, %1 Spalten</source>
+        <translation>, %1 colunas</translation>
+    </message>
+    <message>
+        <source>, Grundlinienraster %1 mm</source>
+        <translation>, grade de linha de base %1 mm</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::ResolvedElement</name>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>, gesperrt</source>
+        <translation>, bloqueado</translation>
+    </message>
+    <message>
+        <source> (übersteuert %1)</source>
+        <translation> (redefine %1)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Violation</name>
+    <message>
+        <source>Füllfarbe %1 gehört nicht zum CI</source>
+        <translation>A cor de preenchimento %1 não faz parte do CI</translation>
+    </message>
+    <message>
+        <source>Konturfarbe %1 gehört nicht zum CI</source>
+        <translation>A cor do contorno %1 não faz parte do CI</translation>
+    </message>
+    <message>
+        <source>Textfarbe %1 gehört nicht zum CI</source>
+        <translation>A cor do texto %1 não faz parte do CI</translation>
+    </message>
+    <message>
+        <source>Schrift «%1» gehört nicht zum CI</source>
+        <translation>A fonte “%1” não faz parte do CI</translation>
+    </message>
+</context>
+<context>
     <name>vek::fx</name>
     <message>
         <source>Gerissenes Papier</source>
@@ -21606,6 +24359,33 @@ Crie os seus com Arquivo › Salvar como modelo …</translation>
     <message>
         <source>Pinselstrich</source>
         <translation>Pincelada</translation>
+    </message>
+</context>
+<context>
+    <name>vek::project</name>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>Não é possível criar a pasta %1.</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht öffnen: %2</source>
+        <translation>Não é possível abrir %1: %2</translation>
+    </message>
+    <message>
+        <source>%1 ist keine TANGENTA-Projektdatei.</source>
+        <translation>%1 não é um arquivo de projeto do TANGENTA.</translation>
+    </message>
+    <message>
+        <source>Das Projekt stammt aus einer neueren Programmversion.</source>
+        <translation>O projeto vem de uma versão mais recente do programa.</translation>
+    </message>
+    <message>
+        <source>Das Projekt braucht einen Namen.</source>
+        <translation>O projeto precisa de um nome.</translation>
+    </message>
+    <message>
+        <source>In %1 gibt es schon ein Projekt.</source>
+        <translation>Já existe um projeto em %1.</translation>
     </message>
 </context>
 <context>

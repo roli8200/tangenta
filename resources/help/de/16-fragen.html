@@ -158,6 +158,37 @@ a { color: #1f5fae; }
 <p>Nur die Tastenkürzel setzen Sie einfacher zurück: <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Anpassung &gt; Befehle</strong>, Reiter Tastaturbefehle, <strong>Alle zurücksetzen</strong>.</p>
 <h3 id="ffnen-sich-vek-dateien-nicht-per-doppelklick"><a name="ffnen-sich-vek-dateien-nicht-per-doppelklick"></a>Öffnen sich .vek-Dateien nicht per Doppelklick?</h3>
 <p>Unter Windows verknüpfen Sie die Dateitypen unter <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong>. Ein Häkchen bei «VEK (TANGENTA)» macht TANGENTA zum Standardprogramm für <code>.vek</code>-Dateien. SVG, NEF und PNG erscheinen im Explorer unter «Öffnen mit», ohne das bisherige Standardprogramm zu ersetzen. Unter macOS und Linux ordnen das Programmpaket beziehungsweise die Desktop-Datei die Dateitypen zu.</p>
+<h3 id="zeigt-der-explorer-keine-vorschau-von-vek-dateien"><a name="zeigt-der-explorer-keine-vorschau-von-vek-dateien"></a>Zeigt der Explorer keine Vorschau von .vek-Dateien?</h3>
+<p>Das Setup richtet unter Windows Miniaturen und das Vorschaufenster (im Explorer <code>Alt+P</code>) für <code>.vek</code>-Zeichnungen und <code>.vte</code>-Vorlagen ein. Beide zeigen das Vorschaubild, das TANGENTA beim Speichern in die Datei schreibt. Dateien ohne Vorschaubild, etwa von Skripten erzeugte, zeigen im Vorschaufenster «Keine Vorschau gespeichert»; öffnen und speichern Sie sie einmal mit TANGENTA.</p>
+<h3 id="welche-befehlszeilen-optionen-gibt-es"><a name="welche-befehlszeilen-optionen-gibt-es"></a>Welche Befehlszeilen-Optionen gibt es?</h3>
+<p><code>tangenta --help</code> gibt die Optionen aus, ohne ein Fenster zu öffnen:</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tangenta Datei …</code></td>
+<td>öffnet die Dateien (auch <code>tangenta:</code>-Links)</td>
+</tr>
+<tr>
+<td><code>tangenta --mcp</code> bzw. <code>--mcp=PORT</code></td>
+<td>schaltet die <a href="09-ki.html#dlg-mcp">MCP-Schnittstelle</a> ein</td>
+</tr>
+<tr>
+<td><code>tangenta --template-refresh …</code></td>
+<td>Werkzeug für Vorlagen: Vorschaubild neu rechnen, Bericht schreiben; ohne Fenster</td>
+</tr>
+<tr>
+<td><code>tangenta --install-fonts</code>, <code>--remove-fonts</code>, <code>--apply-fonts</code></td>
+<td>Schriften installieren bzw. entfernen (für das Setup)</td>
+</tr>
+</tbody>
+</table>
+<p>Eine unbekannte Option meldet TANGENTA und beendet sich, statt sie als Dateinamen zu nehmen.</p>
 <h3 id="kann-ich-coreldraw-dateien-ffnen"><a name="kann-ich-coreldraw-dateien-ffnen"></a>Kann ich CorelDRAW-Dateien öffnen?</h3>
 <p>Ja. <strong>Datei &gt; Öffnen …</strong> liest CDR- und CMX-Dateien als bearbeitbare Kurven und Texte. Siehe <a href="12-dateien.html#cdr">Dateien</a>.</p>
 <h2 id="weitere-hilfe"><a name="weitere-hilfe"></a>Weitere Hilfe</h2>

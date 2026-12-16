@@ -1,0 +1,854 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Haushalt/Jahresziele-Vision-Board.vte",
+ "sourceHash": "aa06abf6711a842d",
+ "language": "it",
+ "title": {
+  "source": "Jahresziele mit Vision Board",
+  "translation": "Obiettivi dell’anno con vision board"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9 pt fett Sperrung 260 #2b2522"
+   ],
+   "source": [
+    "VISION BOARD"
+   ],
+   "translation": [
+    "VISION BOARD"
+   ]
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 30 pt #2b2522"
+   ],
+   "source": [
+    "Mein Jahr [YYYY]"
+   ],
+   "translation": [
+    "Il mio anno [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Jahresmotto",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 11 pt fett kursiv #2b2522"
+   ],
+   "source": [
+    "Motto: mutig, neugierig, gelassen"
+   ],
+   "translation": [
+    "Motto: coraggio, curiosità, calma"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Reisen"
+   ],
+   "translation": [
+    "Viaggi"
+   ]
+  },
+  {
+   "key": "text/157/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Garten"
+   ],
+   "translation": [
+    "Giardino"
+   ]
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Bewegung"
+   ],
+   "translation": [
+    "Movimento"
+   ]
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Lernen"
+   ],
+   "translation": [
+    "Imparare"
+   ]
+  },
+  {
+   "key": "text/172/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Genuss"
+   ],
+   "translation": [
+    "Gusto"
+   ]
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Ruhe"
+   ],
+   "translation": [
+    "Calma"
+   ]
+  },
+  {
+   "key": "text/182/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Familie"
+   ],
+   "translation": [
+    "Famiglia"
+   ]
+  },
+  {
+   "key": "text/187/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Beschriftung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 9 pt #2b2522"
+   ],
+   "source": [
+    "Kreativität"
+   ],
+   "translation": [
+    "Creatività"
+   ]
+  },
+  {
+   "key": "text/191/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rock Salt 13 pt #2b2522"
+   ],
+   "source": [
+    "Meine Ziele"
+   ],
+   "translation": [
+    "I miei obiettivi"
+   ]
+  },
+  {
+   "key": "text/193/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 8.4 pt fett Sperrung 140 #b8605c"
+   ],
+   "source": [
+    "GESUNDHEIT"
+   ],
+   "translation": [
+    "SALUTE"
+   ],
+   "style": "Bereich"
+  },
+  {
+   "key": "text/195/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Zweimal pro Woche laufen"
+   ],
+   "translation": [
+    "Correre due volte alla settimana"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Früher schlafen gehen"
+   ],
+   "translation": [
+    "Andare a letto prima"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/200/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 8.4 pt fett Sperrung 140 #d8a63a"
+   ],
+   "source": [
+    "FAMILIE UND FREUNDE"
+   ],
+   "translation": [
+    "FAMIGLIA E AMICI"
+   ],
+   "style": "Bereich"
+  },
+  {
+   "key": "text/202/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Jeden Monat ein Treffen"
+   ],
+   "translation": [
+    "Un incontro al mese"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Ein Wochenende zu zweit"
+   ],
+   "translation": [
+    "Un weekend in due"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/207/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 8.4 pt fett Sperrung 140 #b8605c"
+   ],
+   "source": [
+    "BERUF UND LERNEN"
+   ],
+   "translation": [
+    "LAVORO E FORMAZIONE"
+   ],
+   "style": "Bereich"
+  },
+  {
+   "key": "text/209/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Einen Kurs abschliessen"
+   ],
+   "translation": [
+    "Completare un corso"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/211/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Zwölf Bücher lesen"
+   ],
+   "translation": [
+    "Leggere dodici libri"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/214/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 8.4 pt fett Sperrung 140 #d8a63a"
+   ],
+   "source": [
+    "FINANZEN"
+   ],
+   "translation": [
+    "FINANZE"
+   ],
+   "style": "Bereich"
+  },
+  {
+   "key": "text/216/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Jeden Monat etwas sparen"
+   ],
+   "translation": [
+    "Risparmiare ogni mese"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/218/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Ausgaben im Blick behalten"
+   ],
+   "translation": [
+    "Tenere d’occhio le spese"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/221/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 8.4 pt fett Sperrung 140 #b8605c"
+   ],
+   "source": [
+    "FREIZEIT UND REISEN"
+   ],
+   "translation": [
+    "TEMPO LIBERO E VIAGGI"
+   ],
+   "style": "Bereich"
+  },
+  {
+   "key": "text/223/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Eine neue Region entdecken"
+   ],
+   "translation": [
+    "Scoprire una nuova regione"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/225/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Zehn Wanderungen machen"
+   ],
+   "translation": [
+    "Fare dieci escursioni"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/228/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 8.4 pt fett Sperrung 140 #d8a63a"
+   ],
+   "source": [
+    "ZUHAUSE"
+   ],
+   "translation": [
+    "CASA"
+   ],
+   "style": "Bereich"
+  },
+  {
+   "key": "text/230/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Balkon neu bepflanzen"
+   ],
+   "translation": [
+    "Rinverdire il balcone"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "text/232/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vision Board",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9.2 pt #2b2522"
+   ],
+   "source": [
+    "Keller ausmisten"
+   ],
+   "translation": [
+    "Sgomberare la cantina"
+   ],
+   "style": "Ziel"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vision Board",
+   "kind": "name",
+   "page": 1,
+   "source": "Vision Board",
+   "translation": "Vision board",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Papierfasern",
+   "kind": "name",
+   "page": 1,
+   "source": "Papierfasern",
+   "translation": "Fibre della carta",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Faser",
+   "kind": "name",
+   "page": 1,
+   "source": "Faser",
+   "translation": "Fibra",
+   "info": "Ellipse (140×)"
+  },
+  {
+   "key": "name/Klebeband Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebeband Kennung",
+   "translation": "Nastro etichetta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Papier Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier Titel",
+   "translation": "Carta titolo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Papier Motto",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier Motto",
+   "translation": "Carta motto",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Jahresmotto",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahresmotto",
+   "translation": "Motto dell’anno",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild Reisen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Reisen",
+   "translation": "Immagine viaggi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rahmen Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Foto",
+   "translation": "Cornice foto",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto",
+   "translation": "Foto",
+   "info": "Bild (8×)"
+  },
+  {
+   "key": "name/Beschriftung",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftung",
+   "translation": "Didascalia",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Klebeband",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebeband",
+   "translation": "Nastro adesivo",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Bild Garten",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Garten",
+   "translation": "Immagine giardino",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Bewegung",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Bewegung",
+   "translation": "Immagine movimento",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Lernen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Lernen",
+   "translation": "Immagine imparare",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Genuss",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Genuss",
+   "translation": "Immagine gusto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Ruhe",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Ruhe",
+   "translation": "Immagine calma",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Familie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Familie",
+   "translation": "Immagine famiglia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Kreativität",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Kreativität",
+   "translation": "Immagine creatività",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Papier Ziele",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier Ziele",
+   "translation": "Carta obiettivi",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bereich Gesundheit",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich Gesundheit",
+   "translation": "Area salute",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Papier Bereich",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier Bereich",
+   "translation": "Carta area",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Bereich",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich",
+   "translation": "Area",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Ziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Ziel",
+   "translation": "Obiettivo",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Bereich Familie Und Freunde",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich Familie Und Freunde",
+   "translation": "Area famiglia e amici",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bereich Beruf Und Lernen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich Beruf Und Lernen",
+   "translation": "Area lavoro e formazione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bereich Finanzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich Finanzen",
+   "translation": "Area finanze",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bereich Freizeit Und Reisen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich Freizeit Und Reisen",
+   "translation": "Area tempo libero e viaggi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bereich Zuhause",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich Zuhause",
+   "translation": "Area casa",
+   "info": "Gruppe"
+  },
+  {
+   "key": "style/paragraph/Bereich",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bereich",
+   "translation": "Area"
+  },
+  {
+   "key": "style/paragraph/Ziel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ziel",
+   "translation": "Obiettivo"
+  }
+ ]
+}

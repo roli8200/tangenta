@@ -26,7 +26,7 @@ Welche Leisten sichtbar sind, stellen Sie unter **Extras > Optionen > Arbeitsber
 | Menü | Inhalt |
 |---|---|
 | Datei | Neu, Öffnen, Schliessen, Speichern, Importieren, Bildersuche, Exportieren, Als PDF freigeben, Drucken, Druckvorschau, Ausschiessen, Beenden |
-| Bearbeiten | Rückgängig, Wiederholen, Zwischenablage, Symbol, QR-Code einfügen, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften |
+| Bearbeiten | Rückgängig, Wiederholen, Zwischenablage, Symbol, QR-Code, Strichcode und Schweizer QR-Rechnung einfügen, Duplizieren, Klonen, Vielfach duplizieren, Alles auswählen, Suchen und ersetzen, Objekteigenschaften |
 | Ansicht | Ansichtsarten, Mehrseitenansicht, Ganzseitenvorschau, Zoom, Lineale, Hilfslinien, Gitter, Ausrichten an, Oberflächengrösse, Sprache |
 | Layout | Seiten einfügen, duplizieren, umbenennen, löschen, verschieben, blättern, Ausrichtung wechseln |
 | Anordnen | Änderungen, Ausrichten und verteilen, Anordnung, Gruppieren, In Kurven konvertieren, Kombinieren, Formen, Sperren, Spiegeln, Füllung, Kontur |
@@ -110,21 +110,28 @@ Andockfenster sind Arbeitsfenster, die rechts neben der Zeichenfläche andocken.
 
 Ein- und ausblenden: **Fenster > Andockfenster** und dort den gewünschten Eintrag. Ein Häkchen zeigt, welche Fenster offen sind.
 
-| Andockfenster | Wofür | Kapitel |
+| Andockfenster | Wofür | Hilfe |
 |---|---|---|
-| Objekt-Manager | Seiten, Ebenen und Objekte als Baum | [Seiten und Ebenen](11-seiten-ebenen.md) |
-| Formen | Verschmelzen, Zuschneiden, Schnittmenge mit Vorschau | [Objekte bearbeiten](04-objekte.md) |
-| Objekteigenschaften | alle Eigenschaften der Auswahl (`Alt+Eingabe`) | [Objekte bearbeiten](04-objekte.md) |
-| Symbol-Manager | Symbole des Dokuments (`Strg+F3`) | [Objekte bearbeiten](04-objekte.md) |
-| Änderungen | Position, Drehen, Skalieren und spiegeln, Grösse, Neigung | [Objekte bearbeiten](04-objekte.md) |
-| Skripte | Skript-Editor für JavaScript | [Skripte](14-skripte.md) |
-| Linse | Linseneffekte (`Alt+F3`) | [Effekte](07-effekte.md) |
-| Hülle | Hüllen mit Vorlagen (`Strg+F7`) | [Effekte](07-effekte.md) |
-| Ecken | Ecken abrunden, auskehlen oder abschrägen | [Objekte bearbeiten](04-objekte.md) |
-| Effekte | Bitmap-Effekte eines Objekts als Stapel | [Bitmaps](08-bitmaps.md) |
-| Künstlerische Medien | Strichbibliothek für Pinsel und Sprühdose | [Werkzeuge](03-werkzeuge.md) |
-| Seiten | Vorschaubilder aller Seiten | [Seiten und Ebenen](11-seiten-ebenen.md) |
-| KI | KI-Assistent (`Strg+Alt+K`) | [KI-Assistent](09-ki.md) |
+| Objekt-Manager | Seiten, Ebenen und Objekte als Baum | [Objekt-Manager](11-seiten-ebenen.md#docker-objects) |
+| Formen | Verschmelzen, Zuschneiden, Schnittmenge mit Vorschau | [Andockfenster Formen](04-objekte.md#docker-shaping) |
+| Objekteigenschaften | alle Eigenschaften der Auswahl (`Alt+Eingabe`) | [Objekteigenschaften](05-fuellung-kontur.md#docker-properties) |
+| Symbol-Manager | Symbole des Dokuments (`Strg+F3`) | [Symbole und Klone](07-effekte.md#docker-symbols) |
+| Änderungen | Position, Drehen, Skalieren und spiegeln, Grösse, Neigung | [Andockfenster Änderungen](04-objekte.md#docker-transform) |
+| Skripte | Skript-Editor für JavaScript | [Skripte](14-skripte.md#docker-script) |
+| Linse | Linseneffekte (`Alt+F3`) | [Linse](07-effekte.md#docker-lens) |
+| Hülle | Hüllen mit Vorlagen (`Strg+F7`) | [Hülle](07-effekte.md#docker-envelope) |
+| Ecken | Ecken abrunden, auskehlen oder abschrägen | [Andockfenster Ecken](04-objekte.md#docker-corners) |
+| Texteigenschaften | Abstände, Einzüge, Spalten und Textumfluss | [Andockfenster Texteigenschaften](06-text.md#docker-text) |
+| Stile | Absatz-, Zeichen-, Objekt- und Farbstile | [Stile](06-text.md#docker-styles) |
+| Pfadeffekte | Pfadeffekte, Symmetrie- und Perspektivzeichnen | [Pfadeffekte](07-effekte.md#docker-path-effects) |
+| 3D | Form, Material, Licht und Szene echter 3D-Objekte | [Andockfenster 3D](07-effekte.md#docker-3d-settings) |
+| Effekte | Bitmap-Effekte eines Objekts als Stapel | [Bitmap-Effekte auf Vektorobjekten](07-effekte.md#docker-effects) |
+| Anpassungen | Bildkorrekturen mit Reglern | [Anpassungen](07-effekte.md#docker-adjustments) |
+| Künstlerische Medien | Strichbibliothek für Pinsel und Sprühdose | [Andockfenster Künstlerische Medien](03-werkzeuge.md#docker-artistic) |
+| Seiten | Vorschaubilder aller Seiten | [Andockfenster Seiten](11-seiten-ebenen.md#docker-pages) |
+| KI | KI-Assistent (`Strg+Alt+K`) | [KI-Assistent](09-ki.md#docker-ai) |
+
+In der Titelleiste jedes Andockfensters stehen rechts drei kleine Knöpfe: **?** öffnet die Hilfe zu diesem Andockfenster (wie `F1`, wenn Sie darin arbeiten), daneben Abdocken und Schliessen.
 
 Andockfenster verschieben:
 

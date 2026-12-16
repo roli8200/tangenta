@@ -1,0 +1,227 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Kinderbuch-Doppelseite.vte",
+  "sourceHash": "8511ea4bb1d1edbf",
+  "language": "it",
+  "title": {
+    "source": "Kinderbuch-Doppelseite",
+    "translation": "Libro per bambini – Doppia pagina"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 12",
+      "object": "Kapitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 15 pt #C8413A"
+      ],
+      "source": [
+        "Kapitel 3"
+      ],
+      "translation": [
+        "Capitolo 3"
+      ]
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 12",
+      "object": "Kapiteltitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 24 pt #6A3F6E"
+      ],
+      "source": [
+        "Die Reise über den Teich"
+      ],
+      "translation": [
+        "Il viaggio sullo stagno"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 12",
+      "object": "Erzähltext",
+      "info": "Mengentext 124×70 mm",
+      "runs": [
+        "Literata 15 pt #35263F"
+      ],
+      "source": [
+        "Am Abend war der Teich ganz still. Mila zog ihren roten Schal fest und schob die Nussschale ins Wasser. «Heute schaffe ich es bis zur grossen Seerose», flüsterte sie."
+      ],
+      "translation": [
+        "Quella sera lo stagno era immobile. Mila si strinse la sciarpa rossa e spinse il guscio di noce nell’acqua. «Oggi arrivo fino alla grande ninfea», sussurrò."
+      ]
+    },
+    {
+      "key": "text/5/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 12",
+      "object": "Erzähltext",
+      "info": "Mengentext 124×70 mm",
+      "runs": [
+        "Literata 15 pt #35263F"
+      ],
+      "source": [
+        "Der Wind blies sanft in das Blattsegel, und das kleine Boot glitt los."
+      ],
+      "translation": [
+        "Il vento soffiò piano nella vela di foglia e la barchetta partì scivolando."
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 13",
+      "object": "Dialog",
+      "info": "Mengentext 114×34 mm",
+      "runs": [
+        "Literata 13 pt #35263F"
+      ],
+      "source": [
+        "Auf einem Seerosenblatt sass Frosch Fridolin und staunte: «Eine Maus auf grosser Fahrt? Das habe ich noch nie gesehen!»"
+      ],
+      "translation": [
+        "Su una foglia di ninfea, il ranocchio Fridolino restò a bocca aperta: «Un topolino in gran viaggio? Non l’avevo mai visto!»"
+      ]
+    },
+    {
+      "key": "text/11/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 13",
+      "object": "Dialog",
+      "info": "Mengentext 114×34 mm",
+      "runs": [
+        "Literata 13 pt kursiv #35263F"
+      ],
+      "source": [
+        "Mila lachte. «Komm doch mit!»"
+      ],
+      "translation": [
+        "Mila rise. «Vieni con me!»"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Seite 12",
+      "kind": "name",
+      "page": 1,
+      "source": "Seite 12",
+      "translation": "Pagina 12",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Illustration links",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration links",
+      "translation": "Illustrazione sinistra",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kapitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kapitel",
+      "translation": "Capitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kapiteltitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kapiteltitel",
+      "translation": "Titolo capitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Erzähltext",
+      "kind": "name",
+      "page": 1,
+      "source": "Erzähltext",
+      "translation": "Racconto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl links",
+      "kind": "name",
+      "page": 1,
+      "source": "Seitenzahl links",
+      "translation": "Numero di pagina sinistra",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seite 13",
+      "kind": "name",
+      "page": 2,
+      "source": "Seite 13",
+      "translation": "Pagina 13",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Illustration rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Illustration rechts",
+      "translation": "Illustrazione destra",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Textfläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Textfläche",
+      "translation": "Fondo testo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dialog",
+      "kind": "name",
+      "page": 2,
+      "source": "Dialog",
+      "translation": "Dialogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl rechts",
+      "translation": "Numero di pagina destra",
+      "info": "Text"
+    }
+  ]
+}

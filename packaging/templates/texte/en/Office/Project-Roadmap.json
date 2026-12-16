@@ -1,0 +1,1342 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Projekt-Roadmap.vte",
+ "sourceHash": "5d7855f77e13a963",
+ "language": "en",
+ "title": {
+  "source": "Projekt-Roadmap",
+  "translation": "Project roadmap"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Quartal",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Q1 [YYYY]"
+   ],
+   "translation": [
+    "Q1 [YYYY]"
+   ],
+   "style": "Quartal",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Quartal",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Q2 [YYYY]"
+   ],
+   "translation": [
+    "Q2 [YYYY]"
+   ],
+   "style": "Quartal",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Quartal",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Q3 [YYYY]"
+   ],
+   "translation": [
+    "Q3 [YYYY]"
+   ],
+   "style": "Quartal",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Quartal",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Q4 [YYYY]"
+   ],
+   "translation": [
+    "Q4 [YYYY]"
+   ],
+   "style": "Quartal",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Januar"
+   ],
+   "translation": [
+    "January"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Februar"
+   ],
+   "translation": [
+    "February"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "März"
+   ],
+   "translation": [
+    "March"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "April"
+   ],
+   "translation": [
+    "April"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Mai"
+   ],
+   "translation": [
+    "May"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Juni"
+   ],
+   "translation": [
+    "June"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Juli"
+   ],
+   "translation": [
+    "July"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "August"
+   ],
+   "translation": [
+    "August"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "September"
+   ],
+   "translation": [
+    "September"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Oktober"
+   ],
+   "translation": [
+    "October"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "November"
+   ],
+   "translation": [
+    "November"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt #66717f"
+   ],
+   "source": [
+    "Dezember"
+   ],
+   "translation": [
+    "December"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Bahn",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 17 pt fett #ffffff"
+   ],
+   "source": [
+    "Bau"
+   ],
+   "translation": [
+    "Construction"
+   ],
+   "style": "Bahn"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Bahn Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8 pt #c9d4e5"
+   ],
+   "source": [
+    "Leitung: Daniel Bosshard"
+   ],
+   "translation": [
+    "Lead: Daniel Bosshard"
+   ],
+   "style": "Bahn Zusatz"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Baubewilligung"
+   ],
+   "translation": [
+    "Building permit"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Aushub und Fundament"
+   ],
+   "translation": [
+    "Excavation and foundations"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Rohbau"
+   ],
+   "translation": [
+    "Shell construction"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Innenausbau"
+   ],
+   "translation": [
+    "Interior fit-out"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Ausschreibung Haustechnik"
+   ],
+   "translation": [
+    "Building services tender"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Umgebung und Parkplatz"
+   ],
+   "translation": [
+    "Landscaping and parking"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Meilensteintext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #1b2433"
+   ],
+   "source": [
+    "Spatenstich"
+   ],
+   "translation": [
+    "Groundbreaking"
+   ],
+   "style": "Meilenstein"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Meilensteintext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #1b2433"
+   ],
+   "source": [
+    "Aufrichte"
+   ],
+   "translation": [
+    "Topping-out"
+   ],
+   "style": "Meilenstein"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Bahn",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 17 pt fett #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Bahn"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Bahn Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8 pt #c9d4e5"
+   ],
+   "source": [
+    "Leitung: Sabrina Zehnder"
+   ],
+   "translation": [
+    "Lead: Sabrina Zehnder"
+   ],
+   "style": "Bahn Zusatz"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Anforderungen"
+   ],
+   "translation": [
+    "Requirements"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Auswahl Software"
+   ],
+   "translation": [
+    "Software selection"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Netzwerk planen"
+   ],
+   "translation": [
+    "Network planning"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Testbetrieb"
+   ],
+   "translation": [
+    "Test operation"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Geräte beschaffen"
+   ],
+   "translation": [
+    "Buy devices"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Schulung Team"
+   ],
+   "translation": [
+    "Team training"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Meilensteintext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #1b2433"
+   ],
+   "source": [
+    "Vertrag unterschrieben"
+   ],
+   "translation": [
+    "Contract signed"
+   ],
+   "style": "Meilenstein"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Meilensteintext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #1b2433"
+   ],
+   "source": [
+    "Inbetriebnahme"
+   ],
+   "translation": [
+    "Go-live"
+   ],
+   "style": "Meilenstein"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Bahn",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 17 pt fett #ffffff"
+   ],
+   "source": [
+    "Kommunikation"
+   ],
+   "translation": [
+    "Communication"
+   ],
+   "style": "Bahn"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Bahn Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8 pt #c9d4e5"
+   ],
+   "source": [
+    "Leitung: Nora Keller"
+   ],
+   "translation": [
+    "Lead: Nora Keller"
+   ],
+   "style": "Bahn Zusatz"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Konzept"
+   ],
+   "translation": [
+    "Concept"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Website und Baublog"
+   ],
+   "translation": [
+    "Website and site blog"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Medienarbeit"
+   ],
+   "translation": [
+    "Media relations"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Eröffnungsfest planen"
+   ],
+   "translation": [
+    "Plan the opening party"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Balkentext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #13294b"
+   ],
+   "source": [
+    "Personalsuche Lager"
+   ],
+   "translation": [
+    "Warehouse recruitment"
+   ],
+   "style": "Balken"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Meilensteintext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #1b2433"
+   ],
+   "source": [
+    "Infoabend Nachbarschaft"
+   ],
+   "translation": [
+    "Neighbourhood info evening"
+   ],
+   "style": "Meilenstein"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Meilensteintext",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #1b2433"
+   ],
+   "source": [
+    "Eröffnung"
+   ],
+   "translation": [
+    "Opening"
+   ],
+   "style": "Meilenstein"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Stand Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7 pt fett Sperrung 150 #ffffff"
+   ],
+   "source": [
+    "STAND"
+   ],
+   "translation": [
+    "AS OF"
+   ]
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Fussnote",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt #66717f"
+   ],
+   "source": [
+    "Termine nach heutigem Planungsstand. Änderungen meldet die Gesamtleitung an der monatlichen Sitzung."
+   ],
+   "translation": [
+    "Dates reflect current planning. The programme lead reports changes at the monthly meeting."
+   ]
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt #66717f"
+   ],
+   "source": [
+    "Logistik Ost AG · Industriestrasse 12 · 9500 Wil"
+   ],
+   "translation": [
+    "Logistik Ost AG · Industriestrasse 12 · 9500 Wil"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett Sperrung 220 #f07d1a"
+   ],
+   "source": [
+    "PROJEKT-ROADMAP [YYYY]"
+   ],
+   "translation": [
+    "PROJECT ROADMAP [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Rajdhani 30 pt fett #ffffff"
+   ],
+   "source": [
+    "Neubau Logistikzentrum Ost"
+   ],
+   "translation": [
+    "New East Logistics Centre"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt #c9d4e5"
+   ],
+   "source": [
+    "Stand 15. Februar [YYYY] · Gesamtleitung: Martin Egli · nächste Aktualisierung Mai"
+   ],
+   "translation": [
+    "As of 15 February [YYYY] · Programme lead: Martin Egli · next update in May"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Legende Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.5 pt fett Sperrung 200 #c9d4e5"
+   ],
+   "source": [
+    "LEGENDE"
+   ],
+   "translation": [
+    "LEGEND"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt #ffffff"
+   ],
+   "source": [
+    "Abgeschlossen"
+   ],
+   "translation": [
+    "Completed"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt #ffffff"
+   ],
+   "source": [
+    "In Arbeit"
+   ],
+   "translation": [
+    "In progress"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt #ffffff"
+   ],
+   "source": [
+    "Geplant"
+   ],
+   "translation": [
+    "Planned"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Roadmap",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt #ffffff"
+   ],
+   "source": [
+    "Meilenstein"
+   ],
+   "translation": [
+    "Milestone"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Roadmap",
+   "kind": "name",
+   "page": 1,
+   "source": "Roadmap",
+   "translation": "Roadmap",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Raster",
+   "translation": "Grid",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Quartal Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Quartal Feld",
+   "translation": "Quarter cell",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Monatslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Monatslinie",
+   "translation": "Month line",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Bahn Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Bahn Fläche",
+   "translation": "Lane area",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Bahn Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Bahn Kopf",
+   "translation": "Lane header",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Stand Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stand Linie",
+   "translation": "Status line",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Bar",
+   "info": "Ebene, Rechteck (18×)"
+  },
+  {
+   "key": "name/Meilenstein Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Meilenstein Linie",
+   "translation": "Milestone line",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Meilenstein",
+   "kind": "name",
+   "page": 1,
+   "source": "Meilenstein",
+   "translation": "Milestone",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Stand Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Stand Marke",
+   "translation": "Status tag",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Texts",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Quartal",
+   "kind": "name",
+   "page": 1,
+   "source": "Quartal",
+   "translation": "Quarter",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Monat",
+   "translation": "Month",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Bahn",
+   "kind": "name",
+   "page": 1,
+   "source": "Bahn",
+   "translation": "Lane",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Bahn Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Bahn Zusatz",
+   "translation": "Lane note",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Balkentext",
+   "kind": "name",
+   "page": 1,
+   "source": "Balkentext",
+   "translation": "Bar text",
+   "info": "Text (17×)"
+  },
+  {
+   "key": "name/Meilensteintext",
+   "kind": "name",
+   "page": 1,
+   "source": "Meilensteintext",
+   "translation": "Milestone text",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Stand Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Stand Text",
+   "translation": "Status text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fussnote",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussnote",
+   "translation": "Footnote",
+   "info": "Text"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Company",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Header",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfband",
+   "translation": "Header band",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Legende Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Titel",
+   "translation": "Legend title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Legende Farbe",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Farbe",
+   "translation": "Legend swatch",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Legende Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Text",
+   "translation": "Legend text",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Legende Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Raute",
+   "translation": "Legend diamond",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Bahn",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bahn",
+   "translation": "Lane"
+  },
+  {
+   "key": "style/paragraph/Bahn Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bahn Zusatz",
+   "translation": "Lane note"
+  },
+  {
+   "key": "style/paragraph/Balken",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Balken",
+   "translation": "Bar"
+  },
+  {
+   "key": "style/paragraph/Meilenstein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Meilenstein",
+   "translation": "Milestone"
+  },
+  {
+   "key": "style/paragraph/Monat",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Monat",
+   "translation": "Month"
+  },
+  {
+   "key": "style/paragraph/Quartal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Quartal",
+   "translation": "Quarter"
+  }
+ ]
+}

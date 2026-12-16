@@ -22,7 +22,18 @@ Nach einer Suche über mehrere Archive können Sie die Anzeige unter **Anzeigen*
 ### Treffer ansehen
 
 - Ein Klick auf eine Kachel zeigt darunter Titel, Archiv, **Urheber**, **Lizenz**, Grösse und die Bedingung der Lizenz sowie einen Link **Seite beim Anbieter**.
-- Ein Doppelklick öffnet eine grössere Ansicht. Mit **◀** und **▶** blättern Sie, **Im Browser öffnen** zeigt die Seite beim Anbieter, **Einfügen** setzt das Bild ein, `Esc` oder **Schliessen** schliesst die Ansicht.
+- Ein Doppelklick öffnet eine grössere Ansicht, siehe unten.
+
+### Grosse Ansicht {#dlg-image-viewer}
+
+Ein Doppelklick auf eine Kachel öffnet das Bild in einem eigenen Fenster; das Bild passt sich der Fenstergrösse an. Darunter stehen dieselben Angaben wie unter den Kacheln (Titel, Archiv, Urheber, Lizenz).
+
+| Knopf | Wirkung |
+|---|---|
+| **◀**, **▶** | voriger bzw. nächster Treffer (auch mit den Pfeiltasten links und rechts) |
+| **Im Browser öffnen** | zeigt die Seite des Bildes beim Anbieter |
+| **Einfügen** | setzt das Bild ins Dokument, wie **Einfügen** in der Bildersuche |
+| **Schliessen** | schliesst die Ansicht (auch `Esc`) |
 
 ### Einfügen und Auflösung
 

@@ -1,0 +1,846 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Steckbrief-Das-bin-ich.vte",
+ "sourceHash": "ec8d89d45d071072",
+ "language": "en",
+ "title": {
+  "source": "Steckbrief – Das bin ich",
+  "translation": "All about me profile sheet"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 46 pt #ff6b6b"
+   ],
+   "source": [
+    "Das bin ich!"
+   ],
+   "translation": [
+    "All about me!"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Fotohinweis",
+   "info": "Mengentext 64×20 mm",
+   "runs": [
+    "Varela Round 10.5 pt #6b6880"
+   ],
+   "source": [
+    "Klebe hier ein Foto ein oder zeichne dich selbst."
+   ],
+   "translation": [
+    "Stick a photo here or draw yourself."
+   ]
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 12 pt #2b2d42"
+   ],
+   "source": [
+    "Ich heisse"
+   ],
+   "translation": [
+    "My name is"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 12 pt #2b2d42"
+   ],
+   "source": [
+    "Ich bin … Jahre alt"
+   ],
+   "translation": [
+    "I am … years old"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 12 pt #2b2d42"
+   ],
+   "source": [
+    "Mein Geburtstag"
+   ],
+   "translation": [
+    "My birthday"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 12 pt #2b2d42"
+   ],
+   "source": [
+    "Ich wohne in"
+   ],
+   "translation": [
+    "I live in"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 12 pt #2b2d42"
+   ],
+   "source": [
+    "Meine Klasse"
+   ],
+   "translation": [
+    "My class"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 17 pt #2b2d42"
+   ],
+   "source": [
+    "Das mag ich am liebsten:"
+   ],
+   "translation": [
+    "My favourites:"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Kästchen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #ffffff"
+   ],
+   "source": [
+    "Farbe"
+   ],
+   "translation": [
+    "Colour"
+   ]
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Kästchen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #ffffff"
+   ],
+   "source": [
+    "Essen"
+   ],
+   "translation": [
+    "Food"
+   ]
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Kästchen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #ffffff"
+   ],
+   "source": [
+    "Tier"
+   ],
+   "translation": [
+    "Animal"
+   ]
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Kästchen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #ffffff"
+   ],
+   "source": [
+    "Schulfach"
+   ],
+   "translation": [
+    "Subject"
+   ]
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Kästchen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #ffffff"
+   ],
+   "source": [
+    "Spiel"
+   ],
+   "translation": [
+    "Game"
+   ]
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Kästchen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #ffffff"
+   ],
+   "source": [
+    "Lied"
+   ],
+   "translation": [
+    "Song"
+   ]
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Abschnitt klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #2fb59c"
+   ],
+   "source": [
+    "Das kann ich gut:"
+   ],
+   "translation": [
+    "I am good at:"
+   ]
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Abschnitt klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #4d8df0"
+   ],
+   "source": [
+    "Das möchte ich lernen:"
+   ],
+   "translation": [
+    "I would like to learn:"
+   ]
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Abschnitt klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Luckiest Guy 13 pt #9b5de5"
+   ],
+   "source": [
+    "Meine Hand"
+   ],
+   "translation": [
+    "My hand"
+   ]
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Steckbrief",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #8a879c"
+   ],
+   "source": [
+    "Schulhaus Rebhalde · Klasse 2a · Schuljahr [YYYY]/[YYYY+1]"
+   ],
+   "translation": [
+    "Rebhalde School · Class 2a · School year [YYYY]/[YYYY+1]"
+   ],
+   "placeholders": [
+    "[YYYY]",
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Steckbrief",
+   "kind": "name",
+   "page": 1,
+   "source": "Steckbrief",
+   "translation": "Profile",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Konfetti",
+   "kind": "name",
+   "page": 1,
+   "source": "Konfetti",
+   "translation": "Confetti",
+   "info": "Ellipse (26×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Content",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Star",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Heart",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Spirale",
+   "kind": "name",
+   "page": 1,
+   "source": "Spirale",
+   "translation": "Spiral",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Fotofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Fotofeld",
+   "translation": "Photo area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kritzelrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kritzelrahmen",
+   "translation": "Doodle frame",
+   "info": "Gruppe, Kurve (3×)"
+  },
+  {
+   "key": "name/Symbol Stift",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Stift",
+   "translation": "Icon pencil",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Schaft",
+   "translation": "Body",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Spitze",
+   "translation": "Tip",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Mine",
+   "kind": "name",
+   "page": 1,
+   "source": "Mine",
+   "translation": "Lead",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Radierer",
+   "kind": "name",
+   "page": 1,
+   "source": "Radierer",
+   "translation": "Eraser",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kante",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante",
+   "translation": "Edge",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Fotohinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Fotohinweis",
+   "translation": "Photo note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld",
+   "translation": "Field",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Writing line",
+   "info": "Kurve (21×)"
+  },
+  {
+   "key": "name/Abschnitt",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt",
+   "translation": "Section",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lieblings Farbe",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieblings Farbe",
+   "translation": "Favourite colour",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Box",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Kästchen Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen Kopf",
+   "translation": "Box header",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Kästchen Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen Titel",
+   "translation": "Box title",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Symbolkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbolkreis",
+   "translation": "Icon circle",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Symbol Palette",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Palette",
+   "translation": "Icon palette",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Palette",
+   "kind": "name",
+   "page": 1,
+   "source": "Palette",
+   "translation": "Palette",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Farbtupfer",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbtupfer",
+   "translation": "Paint dot",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Daumenloch",
+   "kind": "name",
+   "page": 1,
+   "source": "Daumenloch",
+   "translation": "Thumb hole",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Lieblings Essen",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieblings Essen",
+   "translation": "Favourite food",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Apfel",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Apfel",
+   "translation": "Icon apple",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Apfel",
+   "kind": "name",
+   "page": 1,
+   "source": "Apfel",
+   "translation": "Apple",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Stem",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Leaf",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Lieblings Tier",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieblings Tier",
+   "translation": "Favourite animal",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Pfote",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Pfote",
+   "translation": "Icon paw",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ballen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ballen",
+   "translation": "Pad",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Zehe",
+   "kind": "name",
+   "page": 1,
+   "source": "Zehe",
+   "translation": "Toe",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Lieblings Schulfach",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieblings Schulfach",
+   "translation": "Favourite subject",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Bücher",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Bücher",
+   "translation": "Icon books",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Buch",
+   "kind": "name",
+   "page": 1,
+   "source": "Buch",
+   "translation": "Book",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Buch schräg",
+   "kind": "name",
+   "page": 1,
+   "source": "Buch schräg",
+   "translation": "Leaning book",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Regal",
+   "kind": "name",
+   "page": 1,
+   "source": "Regal",
+   "translation": "Shelf",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Lieblings Spiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieblings Spiel",
+   "translation": "Favourite game",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Würfel",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Würfel",
+   "translation": "Icon dice",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Würfel",
+   "kind": "name",
+   "page": 1,
+   "source": "Würfel",
+   "translation": "Dice",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Auge",
+   "kind": "name",
+   "page": 1,
+   "source": "Auge",
+   "translation": "Pip",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "name/Lieblings Lied",
+   "kind": "name",
+   "page": 1,
+   "source": "Lieblings Lied",
+   "translation": "Favourite song",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Noten",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Noten",
+   "translation": "Icon notes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Notenkopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Notenkopf",
+   "translation": "Note head",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Hals",
+   "kind": "name",
+   "page": 1,
+   "source": "Hals",
+   "translation": "Note stem",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Beam",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Feld Das kann ich gut",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Das kann ich gut",
+   "translation": "Field I am good at",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Abschnitt klein",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt klein",
+   "translation": "Small section",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Feld Das möchte ich lernen",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Das möchte ich lernen",
+   "translation": "Field I would like to learn",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Feld Hand",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Hand",
+   "translation": "Field hand",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Hand-Umriss",
+   "kind": "name",
+   "page": 1,
+   "source": "Hand-Umriss",
+   "translation": "Hand outline",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Feld",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feld",
+   "translation": "Field"
+  },
+  {
+   "key": "style/paragraph/Kästchen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kästchen",
+   "translation": "Box"
+  },
+  {
+   "key": "style/paragraph/Abschnitt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnitt",
+   "translation": "Section"
+  }
+ ]
+}

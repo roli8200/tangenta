@@ -1,0 +1,2859 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/GV-Praesentation-Verein.vte",
+  "sourceHash": "87fed93d6dafcb3c",
+  "language": "it",
+  "title": {
+    "source": "Präsentation – Generalversammlung Verein (7 Folien)",
+    "translation": "Presentazione – assemblea generale dell’associazione (7 slide)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Begrüssung",
+      "object": "Clubname",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10 pt fett Sperrung 200 #ffffff"
+      ],
+      "source": [
+        "SKICLUB WILDENEGG"
+      ],
+      "translation": [
+        "SCI CLUB VALFIORITA"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Begrüssung",
+      "object": "Gründung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #cfe2d8"
+      ],
+      "source": [
+        "gegründet 1938"
+      ],
+      "translation": [
+        "fondato nel 1938"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Begrüssung",
+      "object": "Titel",
+      "info": "Mengentext 240×32 mm",
+      "runs": [
+        "Bitter 26 pt fett #ffffff"
+      ],
+      "source": [
+        "Herzlich willkommen zur 87. Generalversammlung"
+      ],
+      "translation": [
+        "Benvenuti alla 87a assemblea generale"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Begrüssung",
+      "object": "Datum und Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11.5 pt #ffffff"
+      ],
+      "source": [
+        "Freitag, 7. Mai, 19.30 Uhr · Gemeindesaal Wildenegg"
+      ],
+      "translation": [
+        "Venerdì 7 maggio, ore 19.30 · sala multiuso di Valfiorita"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt fett Sperrung 150 #c8102e"
+      ],
+      "source": [
+        "TRAKTANDEN"
+      ],
+      "translation": [
+        "ORDINE DEL GIORNO"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Bitter 28 pt fett #1f5e46"
+      ],
+      "source": [
+        "Was heute auf dem Programm steht"
+      ],
+      "translation": [
+        "Il programma di oggi"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #cfe2d8"
+      ],
+      "source": [
+        "Skiclub Wildenegg · 87. Generalversammlung"
+      ],
+      "translation": [
+        "Sci Club Valfiorita · 87a assemblea generale"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt fett #ffffff"
+      ],
+      "source": [
+        "2 / 7"
+      ],
+      "translation": [
+        "2 / 7"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 1",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Begrüssung und Wahl der Stimmenzähler"
+      ],
+      "translation": [
+        "Saluto e nomina degli scrutatori"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 2",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Protokoll der 86. Generalversammlung"
+      ],
+      "translation": [
+        "Verbale della 86a assemblea generale"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 3",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Jahresbericht des Präsidiums"
+      ],
+      "translation": [
+        "Rapporto annuale della presidenza"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 4",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Jahresrechnung und Bericht der Revisionsstelle"
+      ],
+      "translation": [
+        "Conti annuali e rapporto dei revisori"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 5",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Budget und Mitgliederbeiträge"
+      ],
+      "translation": [
+        "Preventivo e quote sociali"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 6",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Wahlen in den Vorstand"
+      ],
+      "translation": [
+        "Elezioni del comitato"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 7",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Ehrungen und Verdankungen"
+      ],
+      "translation": [
+        "Onorificenze e ringraziamenti"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 8",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Tätigkeitsprogramm der Saison"
+      ],
+      "translation": [
+        "Programma di attività della stagione"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 9",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Anträge von Mitgliedern"
+      ],
+      "translation": [
+        "Proposte dei soci"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Traktandum 10",
+      "info": "Mengentext 119.335×12 mm",
+      "runs": [
+        "Cabin 13 pt #1e2a25"
+      ],
+      "source": [
+        "Varia"
+      ],
+      "translation": [
+        "Varie"
+      ],
+      "style": "Listentext"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Traktanden",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt #5e6b65"
+      ],
+      "source": [
+        "Rot markiert: Traktanden mit Abstimmung"
+      ],
+      "translation": [
+        "In rosso: trattande con votazione"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt fett Sperrung 150 #c8102e"
+      ],
+      "source": [
+        "JAHRESRÜCKBLICK"
+      ],
+      "translation": [
+        "RETROSPETTIVA"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Bitter 28 pt fett #1f5e46"
+      ],
+      "source": [
+        "Eine Saison in Bildern"
+      ],
+      "translation": [
+        "Una stagione in immagini"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #cfe2d8"
+      ],
+      "source": [
+        "Skiclub Wildenegg · 87. Generalversammlung"
+      ],
+      "translation": [
+        "Sci Club Valfiorita · 87a assemblea generale"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt fett #ffffff"
+      ],
+      "source": [
+        "3 / 7"
+      ],
+      "translation": [
+        "3 / 7"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Legende Tourenwoche im Februar",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Tourenwoche im Februar"
+      ],
+      "translation": [
+        "Settimana di scialpinismo a febbraio"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Legende Clubrennen im März",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Clubrennen im März"
+      ],
+      "translation": [
+        "Gara sociale a marzo"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Legende Sommerwanderung im August",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Sommerwanderung im August"
+      ],
+      "translation": [
+        "Escursione estiva ad agosto"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Legende Hüttenabend im Oktober",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Hüttenabend im Oktober"
+      ],
+      "translation": [
+        "Serata in capanna a ottobre"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Bezeichnung Mitglieder",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt #5e6b65"
+      ],
+      "source": [
+        "Mitglieder"
+      ],
+      "translation": [
+        "Soci"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Bezeichnung Anlässe",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt #5e6b65"
+      ],
+      "source": [
+        "Anlässe"
+      ],
+      "translation": [
+        "Eventi"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Bezeichnung Helferstunden",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt #5e6b65"
+      ],
+      "source": [
+        "Helferstunden"
+      ],
+      "translation": [
+        "Ore di volontariato"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rückblick",
+      "object": "Bezeichnung Kinder im Skikurs",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt #5e6b65"
+      ],
+      "source": [
+        "Kinder im Skikurs"
+      ],
+      "translation": [
+        "Bambini al corso di sci"
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt fett Sperrung 150 #c8102e"
+      ],
+      "source": [
+        "JAHRESRECHNUNG"
+      ],
+      "translation": [
+        "CONTI ANNUALI"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Bitter 28 pt fett #1f5e46"
+      ],
+      "source": [
+        "Rechnung [YYYY-1]: ein kleiner Gewinn"
+      ],
+      "translation": [
+        "Conti [YYYY-1]: un piccolo utile"
+      ],
+      "style": "Folientitel",
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #cfe2d8"
+      ],
+      "source": [
+        "Skiclub Wildenegg · 87. Generalversammlung"
+      ],
+      "translation": [
+        "Sci Club Valfiorita · 87a assemblea generale"
+      ]
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt fett #ffffff"
+      ],
+      "source": [
+        "4 / 7"
+      ],
+      "translation": [
+        "4 / 7"
+      ]
+    },
+    {
+      "key": "cell/131/0/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A1",
+      "source": "in CHF",
+      "translation": "in CHF"
+    },
+    {
+      "key": "cell/131/0/1",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle B1",
+      "source": "Budget [YYYY-1]",
+      "translation": "Preventivo [YYYY-1]",
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "cell/131/0/2",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle C1",
+      "source": "Rechnung [YYYY-1]",
+      "translation": "Consuntivo [YYYY-1]",
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "cell/131/1/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A2",
+      "source": "Einnahmen",
+      "translation": "Entrate"
+    },
+    {
+      "key": "cell/131/2/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A3",
+      "source": "Mitgliederbeiträge",
+      "translation": "Quote sociali"
+    },
+    {
+      "key": "cell/131/3/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A4",
+      "source": "Clubrennen",
+      "translation": "Gara sociale"
+    },
+    {
+      "key": "cell/131/4/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A5",
+      "source": "Hüttenbetrieb",
+      "translation": "Gestione della capanna"
+    },
+    {
+      "key": "cell/131/5/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A6",
+      "source": "Sponsoring und Gönner",
+      "translation": "Sponsor e sostenitori"
+    },
+    {
+      "key": "cell/131/6/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A7",
+      "source": "Total Einnahmen",
+      "translation": "Totale entrate"
+    },
+    {
+      "key": "cell/131/7/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A8",
+      "source": "Ausgaben",
+      "translation": "Uscite"
+    },
+    {
+      "key": "cell/131/8/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A9",
+      "source": "Unterhalt Hütte",
+      "translation": "Manutenzione capanna"
+    },
+    {
+      "key": "cell/131/9/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A10",
+      "source": "Rennen und Training",
+      "translation": "Gare e allenamento"
+    },
+    {
+      "key": "cell/131/10/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A11",
+      "source": "Anlässe",
+      "translation": "Eventi"
+    },
+    {
+      "key": "cell/131/11/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A12",
+      "source": "Verwaltung",
+      "translation": "Amministrazione"
+    },
+    {
+      "key": "cell/131/12/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A13",
+      "source": "Versicherungen",
+      "translation": "Assicurazioni"
+    },
+    {
+      "key": "cell/131/13/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A14",
+      "source": "Total Ausgaben",
+      "translation": "Totale uscite"
+    },
+    {
+      "key": "cell/131/14/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Jahresrechnung",
+      "info": "Tabellenzelle A15",
+      "source": "Ergebnis",
+      "translation": "Risultato"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Ergebnis Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt fett Sperrung 150 #cfe2d8"
+      ],
+      "source": [
+        "ERGEBNIS [YYYY-1]"
+      ],
+      "translation": [
+        "RISULTATO [YYYY-1]"
+      ],
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Ergebnis Betrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 24 pt fett #ffffff"
+      ],
+      "source": [
+        "+ CHF 3’750"
+      ],
+      "translation": [
+        "+ CHF 3’750"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Ergebnis Text",
+      "info": "Mengentext 100.67×20 mm",
+      "runs": [
+        "Cabin 11 pt #e4eee8"
+      ],
+      "source": [
+        "Der Gewinn geht in den Hüttenfonds."
+      ],
+      "translation": [
+        "L’utile va al fondo della capanna."
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Revision Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 12 pt fett #1f5e46"
+      ],
+      "source": [
+        "Bericht der Revisionsstelle"
+      ],
+      "translation": [
+        "Rapporto dei revisori"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Jahresrechnung",
+      "object": "Revision Text",
+      "info": "Mengentext 100.67×32 mm",
+      "runs": [
+        "Cabin 10.5 pt #1e2a25"
+      ],
+      "source": [
+        "Die Rechnung wurde am 12. April geprüft und ist korrekt geführt. Die Revisionsstelle beantragt, sie zu genehmigen."
+      ],
+      "translation": [
+        "I conti sono stati verificati il 12 aprile e sono tenuti correttamente. I revisori ne propongono l’approvazione."
+      ]
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt fett Sperrung 150 #c8102e"
+      ],
+      "source": [
+        "BUDGET UND BEITRÄGE"
+      ],
+      "translation": [
+        "PREVENTIVO E QUOTE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Bitter 28 pt fett #1f5e46"
+      ],
+      "source": [
+        "Budget [YYYY]: ausgeglichen planen"
+      ],
+      "translation": [
+        "Preventivo [YYYY]: in pareggio"
+      ],
+      "style": "Folientitel",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #cfe2d8"
+      ],
+      "source": [
+        "Skiclub Wildenegg · 87. Generalversammlung"
+      ],
+      "translation": [
+        "Sci Club Valfiorita · 87a assemblea generale"
+      ]
+    },
+    {
+      "key": "text/151/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt fett #ffffff"
+      ],
+      "source": [
+        "5 / 7"
+      ],
+      "translation": [
+        "5 / 7"
+      ]
+    },
+    {
+      "key": "cell/152/0/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A1",
+      "source": "in CHF",
+      "translation": "in CHF"
+    },
+    {
+      "key": "cell/152/0/1",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle B1",
+      "source": "Rechnung [YYYY-1]",
+      "translation": "Consuntivo [YYYY-1]",
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "cell/152/0/2",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle C1",
+      "source": "Budget [YYYY]",
+      "translation": "Preventivo [YYYY]",
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "cell/152/1/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A2",
+      "source": "Einnahmen",
+      "translation": "Entrate"
+    },
+    {
+      "key": "cell/152/2/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A3",
+      "source": "Mitgliederbeiträge",
+      "translation": "Quote sociali"
+    },
+    {
+      "key": "cell/152/3/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A4",
+      "source": "Clubrennen",
+      "translation": "Gara sociale"
+    },
+    {
+      "key": "cell/152/4/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A5",
+      "source": "Hüttenbetrieb",
+      "translation": "Gestione della capanna"
+    },
+    {
+      "key": "cell/152/5/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A6",
+      "source": "Sponsoring und Gönner",
+      "translation": "Sponsor e sostenitori"
+    },
+    {
+      "key": "cell/152/6/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A7",
+      "source": "Total Einnahmen",
+      "translation": "Totale entrate"
+    },
+    {
+      "key": "cell/152/7/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A8",
+      "source": "Ausgaben",
+      "translation": "Uscite"
+    },
+    {
+      "key": "cell/152/8/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A9",
+      "source": "Unterhalt Hütte",
+      "translation": "Manutenzione capanna"
+    },
+    {
+      "key": "cell/152/9/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A10",
+      "source": "Rennen und Training",
+      "translation": "Gare e allenamento"
+    },
+    {
+      "key": "cell/152/10/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A11",
+      "source": "Anlässe",
+      "translation": "Eventi"
+    },
+    {
+      "key": "cell/152/11/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A12",
+      "source": "Verwaltung",
+      "translation": "Amministrazione"
+    },
+    {
+      "key": "cell/152/12/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A13",
+      "source": "Versicherungen",
+      "translation": "Assicurazioni"
+    },
+    {
+      "key": "cell/152/13/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A14",
+      "source": "Total Ausgaben",
+      "translation": "Totale uscite"
+    },
+    {
+      "key": "cell/152/14/0",
+      "kind": "cell",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Budget",
+      "info": "Tabellenzelle A15",
+      "source": "Ergebnis",
+      "translation": "Risultato"
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beiträge Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 12 pt fett #1f5e46"
+      ],
+      "source": [
+        "Mitgliederbeiträge (unverändert)"
+      ],
+      "translation": [
+        "Quote sociali (invariate)"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Art Erwachsene",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #1e2a25"
+      ],
+      "source": [
+        "Erwachsene"
+      ],
+      "translation": [
+        "Adulti"
+      ]
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Betrag Erwachsene",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt fett #1f5e46"
+      ],
+      "source": [
+        "CHF 80.–"
+      ],
+      "translation": [
+        "CHF 80.–"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Art Jugendliche bis 20 Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #1e2a25"
+      ],
+      "source": [
+        "Jugendliche bis 20 Jahre"
+      ],
+      "translation": [
+        "Giovani fino a 20 anni"
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Betrag Jugendliche bis 20 Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt fett #1f5e46"
+      ],
+      "source": [
+        "CHF 40.–"
+      ],
+      "translation": [
+        "CHF 40.–"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Art Familien",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #1e2a25"
+      ],
+      "source": [
+        "Familien"
+      ],
+      "translation": [
+        "Famiglie"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Betrag Familien",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt fett #1f5e46"
+      ],
+      "source": [
+        "CHF 150.–"
+      ],
+      "translation": [
+        "CHF 150.–"
+      ]
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Art Gönnerbeitrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #1e2a25"
+      ],
+      "source": [
+        "Gönnerbeitrag"
+      ],
+      "translation": [
+        "Quota sostenitore"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Beitrag Betrag Gönnerbeitrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt fett #1f5e46"
+      ],
+      "source": [
+        "ab CHF 50.–"
+      ],
+      "translation": [
+        "da CHF 50.–"
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Budget",
+      "object": "Antrag",
+      "info": "Mengentext 116.67×20 mm",
+      "runs": [
+        "Cabin 10.5 pt fett #c8102e"
+      ],
+      "source": [
+        "Antrag des Vorstands: Budget und Beiträge genehmigen."
+      ],
+      "translation": [
+        "Proposta del comitato: approvare preventivo e quote."
+      ]
+    },
+    {
+      "key": "text/170/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt fett Sperrung 150 #c8102e"
+      ],
+      "source": [
+        "WAHLEN"
+      ],
+      "translation": [
+        "ELEZIONI"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Bitter 28 pt fett #1f5e46"
+      ],
+      "source": [
+        "Der Vorstand stellt sich zur Wahl"
+      ],
+      "translation": [
+        "Il comitato si presenta all’elezione"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #cfe2d8"
+      ],
+      "source": [
+        "Skiclub Wildenegg · 87. Generalversammlung"
+      ],
+      "translation": [
+        "Sci Club Valfiorita · 87a assemblea generale"
+      ]
+    },
+    {
+      "key": "text/179/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt fett #ffffff"
+      ],
+      "source": [
+        "6 / 7"
+      ],
+      "translation": [
+        "6 / 7"
+      ]
+    },
+    {
+      "key": "text/184/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Name 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11.5 pt fett #1e2a25"
+      ],
+      "source": [
+        "Thomas Zurbuchen"
+      ],
+      "translation": [
+        "Tommaso Zanini"
+      ]
+    },
+    {
+      "key": "text/185/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Amt 1",
+      "info": "Mengentext 47.334×12 mm",
+      "runs": [
+        "Cabin 10 pt #5e6b65"
+      ],
+      "source": [
+        "Präsidium"
+      ],
+      "translation": [
+        "Presidenza"
+      ]
+    },
+    {
+      "key": "text/187/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Status 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 120 #1f5e46"
+      ],
+      "source": [
+        "BISHER"
+      ],
+      "translation": [
+        "USCENTE"
+      ]
+    },
+    {
+      "key": "text/192/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11.5 pt fett #1e2a25"
+      ],
+      "source": [
+        "Ruth Kämpf"
+      ],
+      "translation": [
+        "Rita Pedrini"
+      ]
+    },
+    {
+      "key": "text/193/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Amt 2",
+      "info": "Mengentext 47.334×12 mm",
+      "runs": [
+        "Cabin 10 pt #5e6b65"
+      ],
+      "source": [
+        "Finanzen"
+      ],
+      "translation": [
+        "Finanze"
+      ]
+    },
+    {
+      "key": "text/195/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Status 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 120 #1f5e46"
+      ],
+      "source": [
+        "BISHER"
+      ],
+      "translation": [
+        "USCENTE"
+      ]
+    },
+    {
+      "key": "text/200/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Name 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11.5 pt fett #1e2a25"
+      ],
+      "source": [
+        "Nina Brand"
+      ],
+      "translation": [
+        "Nina Bernasconi"
+      ]
+    },
+    {
+      "key": "text/201/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Amt 3",
+      "info": "Mengentext 47.334×12 mm",
+      "runs": [
+        "Cabin 10 pt #5e6b65"
+      ],
+      "source": [
+        "Aktuariat"
+      ],
+      "translation": [
+        "Segretariato"
+      ]
+    },
+    {
+      "key": "text/203/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Status 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 120 #ffffff"
+      ],
+      "source": [
+        "NEU"
+      ],
+      "translation": [
+        "NUOVA"
+      ]
+    },
+    {
+      "key": "text/208/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Name 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11.5 pt fett #1e2a25"
+      ],
+      "source": [
+        "Marco Gisler"
+      ],
+      "translation": [
+        "Marco Gianella"
+      ]
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Amt 4",
+      "info": "Mengentext 47.334×12 mm",
+      "runs": [
+        "Cabin 10 pt #5e6b65"
+      ],
+      "source": [
+        "Rennen und Training"
+      ],
+      "translation": [
+        "Gare e allenamento"
+      ]
+    },
+    {
+      "key": "text/211/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Status 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 120 #1f5e46"
+      ],
+      "source": [
+        "BISHER"
+      ],
+      "translation": [
+        "USCENTE"
+      ]
+    },
+    {
+      "key": "text/216/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Name 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11.5 pt fett #1e2a25"
+      ],
+      "source": [
+        "Reto Abplanalp"
+      ],
+      "translation": [
+        "Remo Albertini"
+      ]
+    },
+    {
+      "key": "text/217/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Amt 5",
+      "info": "Mengentext 47.334×12 mm",
+      "runs": [
+        "Cabin 10 pt #5e6b65"
+      ],
+      "source": [
+        "Hütte"
+      ],
+      "translation": [
+        "Capanna"
+      ]
+    },
+    {
+      "key": "text/219/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Status 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 120 #1f5e46"
+      ],
+      "source": [
+        "BISHER"
+      ],
+      "translation": [
+        "USCENTE"
+      ]
+    },
+    {
+      "key": "text/221/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Revisionsstelle Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 12 pt fett #1f5e46"
+      ],
+      "source": [
+        "Revisionsstelle"
+      ],
+      "translation": [
+        "Revisori dei conti"
+      ]
+    },
+    {
+      "key": "text/222/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Revisionsstelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #1e2a25"
+      ],
+      "source": [
+        "Hans Zimmermann und Sandra Kunz (beide bisher)"
+      ],
+      "translation": [
+        "Giovanni Zappa e Sandra Cattaneo (entrambi uscenti)"
+      ]
+    },
+    {
+      "key": "text/223/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Wahlen",
+      "object": "Wahlverfahren",
+      "info": "Mengentext 112.67×22 mm",
+      "runs": [
+        "Cabin 10.5 pt #5e6b65"
+      ],
+      "source": [
+        "Gewählt wird offen mit Handerheben. Das einfache Mehr der Anwesenden entscheidet."
+      ],
+      "translation": [
+        "Si vota per alzata di mano. Decide la maggioranza semplice dei presenti."
+      ]
+    },
+    {
+      "key": "text/231/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt fett Sperrung 150 #f3b1bc"
+      ],
+      "source": [
+        "VARIA"
+      ],
+      "translation": [
+        "VARIE"
+      ]
+    },
+    {
+      "key": "text/232/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Titel",
+      "info": "Mengentext 120×30 mm",
+      "runs": [
+        "Bitter 26 pt fett #ffffff"
+      ],
+      "source": [
+        "Fragen, Wünsche, Anregungen?"
+      ],
+      "translation": [
+        "Domande, desideri, proposte?"
+      ]
+    },
+    {
+      "key": "text/233/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Apéro Text",
+      "info": "Mengentext 112×16 mm",
+      "runs": [
+        "Cabin 12 pt #e4eee8"
+      ],
+      "source": [
+        "Danach offeriert der Club einen Apéro. Herzlichen Dank fürs Mitmachen!"
+      ],
+      "translation": [
+        "Segue un aperitivo offerto dal club. Grazie per la partecipazione!"
+      ]
+    },
+    {
+      "key": "text/234/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Anlässe Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Nächste Anlässe"
+      ],
+      "translation": [
+        "Prossimi eventi"
+      ]
+    },
+    {
+      "key": "text/236/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Datum Sommerwanderung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10.5 pt fett #f3b1bc"
+      ],
+      "source": [
+        "Sa 21. August"
+      ],
+      "translation": [
+        "sa 21 agosto"
+      ]
+    },
+    {
+      "key": "text/237/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Anlass Sommerwanderung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #ffffff"
+      ],
+      "source": [
+        "Sommerwanderung"
+      ],
+      "translation": [
+        "Escursione estiva"
+      ]
+    },
+    {
+      "key": "text/239/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Datum Hüttenfest",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10.5 pt fett #f3b1bc"
+      ],
+      "source": [
+        "Sa 9. Oktober"
+      ],
+      "translation": [
+        "sa 9 ottobre"
+      ]
+    },
+    {
+      "key": "text/240/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Anlass Hüttenfest",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #ffffff"
+      ],
+      "source": [
+        "Hüttenfest"
+      ],
+      "translation": [
+        "Festa in capanna"
+      ]
+    },
+    {
+      "key": "text/242/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Datum Skiweekend",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10.5 pt fett #f3b1bc"
+      ],
+      "source": [
+        "Sa/So 11./12. Dez."
+      ],
+      "translation": [
+        "sa/do 11–12 dic."
+      ]
+    },
+    {
+      "key": "text/243/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Anlass Skiweekend",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 11 pt #ffffff"
+      ],
+      "source": [
+        "Skiweekend"
+      ],
+      "translation": [
+        "Weekend sugli sci"
+      ]
+    },
+    {
+      "key": "text/249/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Varia und Apéro",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #cfe2d8"
+      ],
+      "source": [
+        "Skiclub Wildenegg · www.sc-wildenegg.ch"
+      ],
+      "translation": [
+        "Sci Club Valfiorita · www.sc-valfiorita.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Begrüssung",
+      "kind": "name",
+      "page": 1,
+      "source": "Begrüssung",
+      "translation": "Benvenuto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (7×)"
+    },
+    {
+      "key": "name/Titelbild Clubhütte",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Clubhütte",
+      "translation": "Immagine del titolo capanna",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Sfumatura",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Clubemblem",
+      "kind": "name",
+      "page": 1,
+      "source": "Clubemblem",
+      "translation": "Emblema del club",
+      "info": "Gruppe (7×)"
+    },
+    {
+      "key": "name/Emblem Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Emblem Grund",
+      "translation": "Sfondo dell’emblema",
+      "info": "Ellipse (7×)"
+    },
+    {
+      "key": "name/Emblem Berg",
+      "kind": "name",
+      "page": 1,
+      "source": "Emblem Berg",
+      "translation": "Montagna dell’emblema",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "name/Emblem Schnee",
+      "kind": "name",
+      "page": 1,
+      "source": "Emblem Schnee",
+      "translation": "Neve dell’emblema",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "name/Emblem Spur",
+      "kind": "name",
+      "page": 1,
+      "source": "Emblem Spur",
+      "translation": "Traccia dell’emblema",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "name/Clubname",
+      "kind": "name",
+      "page": 1,
+      "source": "Clubname",
+      "translation": "Nome del club",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gründung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gründung",
+      "translation": "Fondazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum und Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum und Ort",
+      "translation": "Data e luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Traktanden",
+      "kind": "name",
+      "page": 2,
+      "source": "Traktanden",
+      "translation": "Ordine del giorno",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titolo della slide",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 2,
+      "source": "Fussband",
+      "translation": "Fascia piè di pagina",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numero della slide",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "names/Nummer Grund {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer Grund {}",
+      "translation": "Sfondo del numero {}",
+      "info": "Namensmuster für 10 Objekte (Nummer Grund 1 … Nummer Grund 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Numero {}",
+      "info": "Namensmuster für 10 Objekte (Nummer 1 … Nummer 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Traktandum {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Traktandum {}",
+      "translation": "Trattanda {}",
+      "info": "Namensmuster für 10 Objekte (Traktandum 1 … Traktandum 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Linie {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Linie {}",
+      "translation": "Linea {}",
+      "info": "Namensmuster für 10 Objekte (Linie 1 … Linie 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Hinweis Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Marke",
+      "translation": "Segno nota",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückblick",
+      "kind": "name",
+      "page": 3,
+      "source": "Rückblick",
+      "translation": "Retrospettiva",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto Tourenwoche im Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Tourenwoche im Februar",
+      "translation": "Foto Settimana di scialpinismo a febbraio",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Tourenwoche im Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Rahmen Tourenwoche im Februar",
+      "translation": "Cornice Settimana di scialpinismo a febbraio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Tourenwoche im Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Tourenwoche im Februar",
+      "translation": "Immagine Settimana di scialpinismo a febbraio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band Tourenwoche im Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Band Tourenwoche im Februar",
+      "translation": "Fascia Settimana di scialpinismo a febbraio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Marke Tourenwoche im Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Marke Tourenwoche im Februar",
+      "translation": "Segno Settimana di scialpinismo a febbraio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Tourenwoche im Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Tourenwoche im Februar",
+      "translation": "Didascalia Settimana di scialpinismo a febbraio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Clubrennen im März",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Clubrennen im März",
+      "translation": "Foto Gara sociale a marzo",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Clubrennen im März",
+      "kind": "name",
+      "page": 3,
+      "source": "Rahmen Clubrennen im März",
+      "translation": "Cornice Gara sociale a marzo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Clubrennen im März",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Clubrennen im März",
+      "translation": "Immagine Gara sociale a marzo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band Clubrennen im März",
+      "kind": "name",
+      "page": 3,
+      "source": "Band Clubrennen im März",
+      "translation": "Fascia Gara sociale a marzo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Marke Clubrennen im März",
+      "kind": "name",
+      "page": 3,
+      "source": "Marke Clubrennen im März",
+      "translation": "Segno Gara sociale a marzo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Clubrennen im März",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Clubrennen im März",
+      "translation": "Didascalia Gara sociale a marzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Sommerwanderung im August",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Sommerwanderung im August",
+      "translation": "Foto Escursione estiva ad agosto",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Sommerwanderung im August",
+      "kind": "name",
+      "page": 3,
+      "source": "Rahmen Sommerwanderung im August",
+      "translation": "Cornice Escursione estiva ad agosto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Sommerwanderung im August",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Sommerwanderung im August",
+      "translation": "Immagine Escursione estiva ad agosto",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band Sommerwanderung im August",
+      "kind": "name",
+      "page": 3,
+      "source": "Band Sommerwanderung im August",
+      "translation": "Fascia Escursione estiva ad agosto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Marke Sommerwanderung im August",
+      "kind": "name",
+      "page": 3,
+      "source": "Marke Sommerwanderung im August",
+      "translation": "Segno Escursione estiva ad agosto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Sommerwanderung im August",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Sommerwanderung im August",
+      "translation": "Didascalia Escursione estiva ad agosto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Hüttenabend im Oktober",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Hüttenabend im Oktober",
+      "translation": "Foto Serata in capanna a ottobre",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen Hüttenabend im Oktober",
+      "kind": "name",
+      "page": 3,
+      "source": "Rahmen Hüttenabend im Oktober",
+      "translation": "Cornice Serata in capanna a ottobre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Hüttenabend im Oktober",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Hüttenabend im Oktober",
+      "translation": "Immagine Serata in capanna a ottobre",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band Hüttenabend im Oktober",
+      "kind": "name",
+      "page": 3,
+      "source": "Band Hüttenabend im Oktober",
+      "translation": "Fascia Serata in capanna a ottobre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Marke Hüttenabend im Oktober",
+      "kind": "name",
+      "page": 3,
+      "source": "Marke Hüttenabend im Oktober",
+      "translation": "Segno Serata in capanna a ottobre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Hüttenabend im Oktober",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Hüttenabend im Oktober",
+      "translation": "Didascalia Serata in capanna a ottobre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Mitglieder",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Mitglieder",
+      "translation": "Cifra chiave Soci",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Mitglieder",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Mitglieder",
+      "translation": "Valore Soci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Mitglieder",
+      "kind": "name",
+      "page": 3,
+      "source": "Bezeichnung Mitglieder",
+      "translation": "Etichetta Soci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Anlässe",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Anlässe",
+      "translation": "Cifra chiave Eventi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Anlässe",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Anlässe",
+      "translation": "Valore Eventi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Anlässe",
+      "kind": "name",
+      "page": 3,
+      "source": "Bezeichnung Anlässe",
+      "translation": "Etichetta Eventi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Helferstunden",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Helferstunden",
+      "translation": "Cifra chiave Ore di volontariato",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Helferstunden",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Helferstunden",
+      "translation": "Valore Ore di volontariato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Helferstunden",
+      "kind": "name",
+      "page": 3,
+      "source": "Bezeichnung Helferstunden",
+      "translation": "Etichetta Ore di volontariato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Kinder im Skikurs",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Kinder im Skikurs",
+      "translation": "Cifra chiave Bambini al corso di sci",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Kinder im Skikurs",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Kinder im Skikurs",
+      "translation": "Valore Bambini al corso di sci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Kinder im Skikurs",
+      "kind": "name",
+      "page": 3,
+      "source": "Bezeichnung Kinder im Skikurs",
+      "translation": "Etichetta Bambini al corso di sci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahresrechnung",
+      "kind": "name",
+      "page": 4,
+      "source": "Jahresrechnung",
+      "translation": "Conti annuali",
+      "info": "Seite, Tabelle (2×)"
+    },
+    {
+      "key": "name/Ergebnis Karte",
+      "kind": "name",
+      "page": 4,
+      "source": "Ergebnis Karte",
+      "translation": "Scheda risultato",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ergebnis Kicker",
+      "kind": "name",
+      "page": 4,
+      "source": "Ergebnis Kicker",
+      "translation": "Occhiello risultato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ergebnis Betrag",
+      "kind": "name",
+      "page": 4,
+      "source": "Ergebnis Betrag",
+      "translation": "Importo risultato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ergebnis Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Ergebnis Text",
+      "translation": "Testo risultato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Revision Karte",
+      "kind": "name",
+      "page": 4,
+      "source": "Revision Karte",
+      "translation": "Scheda revisione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Revision Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Revision Titel",
+      "translation": "Titolo revisione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Revision Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Revision Text",
+      "translation": "Testo revisione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Budget",
+      "kind": "name",
+      "page": 5,
+      "source": "Budget",
+      "translation": "Preventivo",
+      "info": "Seite, Tabelle (2×)"
+    },
+    {
+      "key": "name/Beiträge Titel",
+      "kind": "name",
+      "page": 5,
+      "source": "Beiträge Titel",
+      "translation": "Titolo quote",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Erwachsene",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Erwachsene",
+      "translation": "Quota Adulti",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beitrag Art Erwachsene",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Art Erwachsene",
+      "translation": "Tipo di quota Adulti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Betrag Erwachsene",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Betrag Erwachsene",
+      "translation": "Importo della quota Adulti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Jugendliche bis 20 Jahre",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Jugendliche bis 20 Jahre",
+      "translation": "Quota Giovani fino a 20 anni",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beitrag Art Jugendliche bis 20 Jahre",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Art Jugendliche bis 20 Jahre",
+      "translation": "Tipo di quota Giovani fino a 20 anni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Betrag Jugendliche bis 20 Jahre",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Betrag Jugendliche bis 20 Jahre",
+      "translation": "Importo della quota Giovani fino a 20 anni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Familien",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Familien",
+      "translation": "Quota Famiglie",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beitrag Art Familien",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Art Familien",
+      "translation": "Tipo di quota Famiglie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Betrag Familien",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Betrag Familien",
+      "translation": "Importo della quota Famiglie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Gönnerbeitrag",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Gönnerbeitrag",
+      "translation": "Quota Quota sostenitore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beitrag Art Gönnerbeitrag",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Art Gönnerbeitrag",
+      "translation": "Tipo di quota Quota sostenitore",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Betrag Gönnerbeitrag",
+      "kind": "name",
+      "page": 5,
+      "source": "Beitrag Betrag Gönnerbeitrag",
+      "translation": "Importo della quota Quota sostenitore",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antrag",
+      "kind": "name",
+      "page": 5,
+      "source": "Antrag",
+      "translation": "Proposta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wahlen",
+      "kind": "name",
+      "page": 6,
+      "source": "Wahlen",
+      "translation": "Elezioni",
+      "info": "Seite"
+    },
+    {
+      "key": "names/Karte {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Karte {}",
+      "translation": "Scheda {}",
+      "info": "Namensmuster für 5 Objekte (Karte 1 … Karte 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kreis {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Kreis {}",
+      "translation": "Cerchio {}",
+      "info": "Namensmuster für 5 Objekte (Kreis 1 … Kreis 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kopf {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Kopf {}",
+      "translation": "Testa {}",
+      "info": "Namensmuster für 5 Objekte (Kopf 1 … Kopf 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schultern {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Schultern {}",
+      "translation": "Spalle {}",
+      "info": "Namensmuster für 5 Objekte (Schultern 1 … Schultern 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Name {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Name {}",
+      "translation": "Nome {}",
+      "info": "Namensmuster für 5 Objekte (Name 1 … Name 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Amt {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Amt {}",
+      "translation": "Carica {}",
+      "info": "Namensmuster für 5 Objekte (Amt 1 … Amt 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Status Grund {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Status Grund {}",
+      "translation": "Sfondo stato {}",
+      "info": "Namensmuster für 5 Objekte (Status Grund 1 … Status Grund 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Status {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Status {}",
+      "translation": "Stato {}",
+      "info": "Namensmuster für 5 Objekte (Status 1 … Status 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Revision Grund",
+      "kind": "name",
+      "page": 6,
+      "source": "Revision Grund",
+      "translation": "Sfondo revisione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Revisionsstelle Titel",
+      "kind": "name",
+      "page": 6,
+      "source": "Revisionsstelle Titel",
+      "translation": "Titolo revisori",
+      "info": "Text"
+    },
+    {
+      "key": "name/Revisionsstelle",
+      "kind": "name",
+      "page": 6,
+      "source": "Revisionsstelle",
+      "translation": "Revisori dei conti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wahlverfahren",
+      "kind": "name",
+      "page": 6,
+      "source": "Wahlverfahren",
+      "translation": "Modalità di voto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Varia und Apéro",
+      "kind": "name",
+      "page": 7,
+      "source": "Varia und Apéro",
+      "translation": "Varie e aperitivo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Apéro",
+      "kind": "name",
+      "page": 7,
+      "source": "Bild Apéro",
+      "translation": "Immagine aperitivo",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bild Apéro Rahmen",
+      "kind": "name",
+      "page": 7,
+      "source": "Bild Apéro Rahmen",
+      "translation": "Cornice immagine aperitivo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Apéro",
+      "kind": "name",
+      "page": 7,
+      "source": "Apéro",
+      "translation": "Aperitivo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Rote Linie",
+      "kind": "name",
+      "page": 7,
+      "source": "Rote Linie",
+      "translation": "Linea rossa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Apéro Text",
+      "kind": "name",
+      "page": 7,
+      "source": "Apéro Text",
+      "translation": "Testo aperitivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlässe Titel",
+      "kind": "name",
+      "page": 7,
+      "source": "Anlässe Titel",
+      "translation": "Titolo eventi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Sommerwanderung",
+      "kind": "name",
+      "page": 7,
+      "source": "Linie Sommerwanderung",
+      "translation": "Linea Escursione estiva",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Sommerwanderung",
+      "kind": "name",
+      "page": 7,
+      "source": "Datum Sommerwanderung",
+      "translation": "Data Escursione estiva",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Sommerwanderung",
+      "kind": "name",
+      "page": 7,
+      "source": "Anlass Sommerwanderung",
+      "translation": "Evento Escursione estiva",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Hüttenfest",
+      "kind": "name",
+      "page": 7,
+      "source": "Linie Hüttenfest",
+      "translation": "Linea Festa in capanna",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Hüttenfest",
+      "kind": "name",
+      "page": 7,
+      "source": "Datum Hüttenfest",
+      "translation": "Data Festa in capanna",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Hüttenfest",
+      "kind": "name",
+      "page": 7,
+      "source": "Anlass Hüttenfest",
+      "translation": "Evento Festa in capanna",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Skiweekend",
+      "kind": "name",
+      "page": 7,
+      "source": "Linie Skiweekend",
+      "translation": "Linea Weekend sugli sci",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Skiweekend",
+      "kind": "name",
+      "page": 7,
+      "source": "Datum Skiweekend",
+      "translation": "Data Weekend sugli sci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Skiweekend",
+      "kind": "name",
+      "page": 7,
+      "source": "Anlass Skiweekend",
+      "translation": "Evento Weekend sugli sci",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Titolo della slide"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Occhiello"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Listentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Listentext",
+      "translation": "Testo elenco"
+    },
+    {
+      "key": "style/paragraph/Kleintext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kleintext",
+      "translation": "Testo piccolo"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Piè di pagina"
+    }
+  ]
+}

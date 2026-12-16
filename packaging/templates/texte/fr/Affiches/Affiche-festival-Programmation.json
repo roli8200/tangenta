@@ -1,0 +1,922 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Festivalplakat-Lineup.vte",
+  "sourceHash": "6ac96a7303c880ba",
+  "language": "fr",
+  "title": {
+    "source": "Festival-Lineup-Plakat",
+    "translation": "Affiche de festival – Programmation"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 11 pt fett Sperrung 260 #33194A"
+      ],
+      "source": [
+        "8. AUSGABE · SEEWIESE ALTWIL"
+      ],
+      "translation": [
+        "8E ÉDITION · PRÉ DU LAC, PORT-DORÉ"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Festivalname",
+      "info": "Grafiktext",
+      "runs": [
+        "Passion One 120 pt fett Sperrung 10 #FFF3DF"
+      ],
+      "source": [
+        "UFERKLANG"
+      ],
+      "translation": [
+        "RIVAGES"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 17 pt fett Sperrung 180 #FFC845"
+      ],
+      "source": [
+        "OPEN AIR AM SEE  ·  9.–11. JULI [YYYY]"
+      ],
+      "translation": [
+        "OPEN AIR AU BORD DU LAC  ·  9–11 JUILLET [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt fett Sperrung 120 #FFF3DF"
+      ],
+      "source": [
+        "FREITAG  9. JULI"
+      ],
+      "translation": [
+        "VENDREDI  9 JUILLET"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Freitag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 33 pt fett #FFC845"
+      ],
+      "source": [
+        "VELVET HAGEL"
+      ],
+      "translation": [
+        "GRÊLE DE SOIE"
+      ],
+      "style": "Headliner"
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Freitag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 21 pt #FFF3DF"
+      ],
+      "source": [
+        "Mira & die Möwen"
+      ],
+      "translation": [
+        "Mira & les Mouettes"
+      ],
+      "style": "Zweite Reihe"
+    },
+    {
+      "key": "text/10/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Freitag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 21 pt #FFF3DF"
+      ],
+      "source": [
+        "Kollektiv Ufer"
+      ],
+      "translation": [
+        "Collectif Rivage"
+      ],
+      "style": "Zweite Reihe"
+    },
+    {
+      "key": "text/10/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Freitag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Tram Elf"
+      ],
+      "translation": [
+        "Tram Onze"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/10/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Freitag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Lou Zehnder"
+      ],
+      "translation": [
+        "Lou Chappuis"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/10/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Freitag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "DJ Zitronenfalter"
+      ],
+      "translation": [
+        "DJ Citronnelle"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt fett Sperrung 120 #FFF3DF"
+      ],
+      "source": [
+        "SAMSTAG  10. JULI"
+      ],
+      "translation": [
+        "SAMEDI  10 JUILLET"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 33 pt fett #FFC845"
+      ],
+      "source": [
+        "LUFTSCHLOSS"
+      ],
+      "translation": [
+        "MIRAGE"
+      ],
+      "style": "Headliner"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 21 pt #FFF3DF"
+      ],
+      "source": [
+        "Nina Gerber Trio"
+      ],
+      "translation": [
+        "Nina Perrin Trio"
+      ],
+      "style": "Zweite Reihe"
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 21 pt #FFF3DF"
+      ],
+      "source": [
+        "Bananafisch Club"
+      ],
+      "translation": [
+        "Club Poisson-Banane"
+      ],
+      "style": "Zweite Reihe"
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Seegras"
+      ],
+      "translation": [
+        "Algues"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/14/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Mondkalb"
+      ],
+      "translation": [
+        "Veau de Lune"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/14/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Fräulein Funk"
+      ],
+      "translation": [
+        "Mademoiselle Funk"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/14/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Samstag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "DJ Kiesel"
+      ],
+      "translation": [
+        "DJ Galet"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt fett Sperrung 120 #FFF3DF"
+      ],
+      "source": [
+        "SONNTAG  11. JULI"
+      ],
+      "translation": [
+        "DIMANCHE  11 JUILLET"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Sonntag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 33 pt fett #FFC845"
+      ],
+      "source": [
+        "WOLKENBRUCH"
+      ],
+      "translation": [
+        "AVERSE"
+      ],
+      "style": "Headliner"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Sonntag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 21 pt #FFF3DF"
+      ],
+      "source": [
+        "Les Grillons"
+      ],
+      "translation": [
+        "Les Grillons"
+      ],
+      "style": "Zweite Reihe"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Sonntag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Passion One 21 pt #FFF3DF"
+      ],
+      "source": [
+        "Schwanensee Brass"
+      ],
+      "translation": [
+        "Cygnes Brass Band"
+      ],
+      "style": "Zweite Reihe"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Sonntag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Anouk Bärtschi"
+      ],
+      "translation": [
+        "Anouk Rochat"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/18/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lineup Sonntag",
+      "info": "Mengentext 79×88 mm",
+      "runs": [
+        "Titillium Web 12.5 pt #E6D3F0"
+      ],
+      "source": [
+        "Familienkonzert: Zirkus Zwiebel"
+      ],
+      "translation": [
+        "Concert famille : Cirque Oignon"
+      ],
+      "style": "Acts"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Angebot",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt Sperrung 40 #D7C3E6"
+      ],
+      "source": [
+        "Foodtrucks · Kinderinsel · Badeplatz · Silent Disco · Velo-Parking"
+      ],
+      "translation": [
+        "Food trucks · Espace enfants · Baignade · Silent disco · Parking vélos"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tickets Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Passion One 30 pt fett #33194A"
+      ],
+      "source": [
+        "TICKETS"
+      ],
+      "translation": [
+        "BILLETS"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ticket 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt #33194A"
+      ],
+      "source": [
+        "Tagespass"
+      ],
+      "translation": [
+        "Pass journée"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt fett #33194A"
+      ],
+      "source": [
+        "CHF 59.–"
+      ],
+      "translation": [
+        "CHF 59.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ticket 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt #33194A"
+      ],
+      "source": [
+        "Festivalpass"
+      ],
+      "translation": [
+        "Pass festival"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt fett #33194A"
+      ],
+      "source": [
+        "CHF 129.–"
+      ],
+      "translation": [
+        "CHF 129.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ticket 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt #33194A"
+      ],
+      "source": [
+        "Kinder bis 12"
+      ],
+      "translation": [
+        "Enfants jusqu’à 12 ans"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 12 pt fett #33194A"
+      ],
+      "source": [
+        "gratis"
+      ],
+      "translation": [
+        "gratuit"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Anreise",
+      "info": "Mengentext 132×50 mm",
+      "runs": [
+        "Titillium Web 12 pt fett #33194A"
+      ],
+      "source": [
+        "Anreise"
+      ],
+      "translation": [
+        "Accès"
+      ]
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Anreise",
+      "info": "Mengentext 132×50 mm",
+      "runs": [
+        "Titillium Web 10.5 pt #33194A"
+      ],
+      "source": [
+        "Gratis-Shuttle ab Bahnhof Altwil alle 15 Minuten. Bitte mit Velo oder ÖV anreisen, es gibt keine Parkplätze beim Gelände."
+      ],
+      "translation": [
+        "Navette gratuite depuis la gare de Port-Doré toutes les 15 minutes. Merci de venir à vélo ou en transports publics, il n’y a pas de places de parc sur le site."
+      ]
+    },
+    {
+      "key": "text/28/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Anreise",
+      "info": "Mengentext 132×50 mm",
+      "runs": [
+        "Titillium Web 10.5 pt fett #33194A"
+      ],
+      "source": [
+        "Vorverkauf ab 1. März auf uferklang.ch und im Dorfladen Altwil"
+      ],
+      "translation": [
+        "Prévente dès le 1er mars sur festival-rivages.ch et à l’épicerie du village"
+      ]
+    },
+    {
+      "key": "qr/30/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "QR Tickets",
+      "info": "QR-Code (url): url",
+      "source": "https://uferklang.ch/tickets",
+      "translation": "https://festival-rivages.ch/billets"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 10 pt fett #33194A"
+      ],
+      "source": [
+        "uferklang.ch"
+      ],
+      "translation": [
+        "festival-rivages.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Unterstützung",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 8 pt #4A2766"
+      ],
+      "source": [
+        "Unterstützt von der Gemeinde Altwil, der Kulturförderung Seeland-Ost und dem Fischerverein Altwil"
+      ],
+      "translation": [
+        "Avec le soutien de la commune de Port-Doré, de la Promotion culturelle Lac-Ouest et de la Société de pêche de Port-Doré"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Affiche",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Illustration",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration",
+      "translation": "Illustration",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Dégradé",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Ligne d’en-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Festivalname",
+      "kind": "name",
+      "page": 1,
+      "source": "Festivalname",
+      "translation": "Nom du festival",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "names/Tag Etikett {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tag Etikett {}",
+      "translation": "Étiquette jour {}",
+      "info": "Namensmuster für 3 Objekte (Tag Etikett 1 … Tag Etikett 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tag {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tag {}",
+      "translation": "Jour {}",
+      "info": "Namensmuster für 3 Objekte (Tag 1 … Tag 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lineup Freitag",
+      "kind": "name",
+      "page": 1,
+      "source": "Lineup Freitag",
+      "translation": "Programme vendredi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner 1",
+      "translation": "Séparateur 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lineup Samstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Lineup Samstag",
+      "translation": "Programme samedi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner 2",
+      "translation": "Séparateur 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lineup Sonntag",
+      "kind": "name",
+      "page": 1,
+      "source": "Lineup Sonntag",
+      "translation": "Programme dimanche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot",
+      "translation": "Offre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ticketband",
+      "kind": "name",
+      "page": 1,
+      "source": "Ticketband",
+      "translation": "Bandeau billets",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tickets Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Tickets Titel",
+      "translation": "Titre billets",
+      "info": "Text"
+    },
+    {
+      "key": "names/Ticket {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Ticket {}",
+      "translation": "Billet {}",
+      "info": "Namensmuster für 3 Objekte (Ticket 1 … Ticket 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Preis {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Preis {}",
+      "translation": "Prix {}",
+      "info": "Namensmuster für 3 Objekte (Preis 1 … Preis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Anreise",
+      "kind": "name",
+      "page": 1,
+      "source": "Anreise",
+      "translation": "Accès",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Tickets",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Tickets",
+      "translation": "QR billets",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Site web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterstützung",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterstützung",
+      "translation": "Soutien",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Headliner",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Headliner",
+      "translation": "Tête d’affiche"
+    },
+    {
+      "key": "style/paragraph/Zweite Reihe",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zweite Reihe",
+      "translation": "Deuxième rang"
+    },
+    {
+      "key": "style/paragraph/Acts",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Acts",
+      "translation": "Artistes"
+    }
+  ]
+}

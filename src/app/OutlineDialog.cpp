@@ -1,4 +1,5 @@
 #include "OutlineDialog.h"
+#include "Theme.h"
 #include <QSignalBlocker>
 #include <QMouseEvent>
 
@@ -34,6 +35,8 @@ public:
         : QWidget(parent), m_paint(std::move(paint))
     {
         setFixedSize(size);
+        // zeigt die Kontur wie auf dem Papier: bleibt im dunklen Farbschema weiss
+        setProperty("documentPreview", true);
     }
 
 protected:
@@ -67,7 +70,7 @@ QIcon drawnIcon(const std::function<void(QPainter&)>& draw)
 QIcon joinIcon(Qt::PenJoinStyle join)
 {
     return drawnIcon([join](QPainter& p) {
-        QPen pen(QColor(0x30, 0x30, 0x30), 6);
+        QPen pen(theme::pick(QColor(0x30, 0x30, 0x30), QColor(0xdc, 0xdf, 0xe4)), 6);
         pen.setJoinStyle(join);
         p.setPen(pen);
         p.drawPolyline(QPolygonF({QPointF(5, 17), QPointF(14, 5), QPointF(23, 17)}));
@@ -77,7 +80,7 @@ QIcon joinIcon(Qt::PenJoinStyle join)
 QIcon capIcon(Qt::PenCapStyle cap)
 {
     return drawnIcon([cap](QPainter& p) {
-        QPen pen(QColor(0x30, 0x30, 0x30), 8);
+        QPen pen(theme::pick(QColor(0x30, 0x30, 0x30), QColor(0xdc, 0xdf, 0xe4)), 8);
         pen.setCapStyle(cap);
         p.setPen(pen);
         p.drawLine(QPointF(6, 10), QPointF(18, 10));
@@ -91,7 +94,7 @@ QIcon positionIcon(int position)
     return drawnIcon([position](QPainter& p) {
         const QRectF r(8, 5, 12, 10);
         const double off = position == 2 ? -2 : position == 1 ? 2 : 0; // 2 = aussen, 1 = innen
-        p.setPen(QPen(QColor(0x30, 0x30, 0x30), 4));
+        p.setPen(QPen(theme::pick(QColor(0x30, 0x30, 0x30), QColor(0xdc, 0xdf, 0xe4)), 4));
         p.setBrush(Qt::NoBrush);
         p.drawRect(r.adjusted(-off, -off, off, off));
         p.setPen(QPen(Qt::red, 1));
@@ -104,7 +107,7 @@ QIcon dashIcon(int index)
     QPixmap pm(90, 12);
     pm.fill(Qt::transparent);
     QPainter p(&pm);
-    QPen pen(Qt::black, 2);
+    QPen pen(theme::pick(Qt::black, QColor(0xdc, 0xdf, 0xe4)), 2);
     pen.setCapStyle(Qt::FlatCap);
     if (const QList<double> d = outline::dashPattern(index); !d.isEmpty())
         pen.setDashPattern(d);

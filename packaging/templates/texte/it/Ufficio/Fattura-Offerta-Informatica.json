@@ -1,0 +1,1706 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Rechnung-Offerte-Informatik.vte",
+  "sourceHash": "7ea157b652df28e7",
+  "language": "it",
+  "title": {
+    "source": "Rechnung und Offerte (mit QR-Zahlteil)",
+    "translation": "Fattura e offerta (con sezione di pagamento QR)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 17 pt fett #14232E",
+        "IBM Plex Sans 17 pt #0F5A6B"
+      ],
+      "source": [
+        "kessler",
+        " informatik"
+      ],
+      "translation": [
+        "rusconi",
+        " informatica"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 6.5 pt Sperrung 140 #5E6B75"
+      ],
+      "source": [
+        "IT FÜR KMU · NETZWERK · SUPPORT"
+      ],
+      "translation": [
+        "IT PER PMI · RETE · SUPPORTO"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt fett #14232E"
+      ],
+      "source": [
+        "Kessler Informatik GmbH"
+      ],
+      "translation": [
+        "Rusconi Informatica Sagl"
+      ]
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt #5E6B75"
+      ],
+      "source": [
+        "Seestrasse 48 · 8999 Talwil"
+      ],
+      "translation": [
+        "Via al Lago 48 · 6600 Locarno"
+      ]
+    },
+    {
+      "key": "text/10/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt #5E6B75"
+      ],
+      "source": [
+        "044 555 27 80 · info@kessler-it.ch"
+      ],
+      "translation": [
+        "091 555 27 80 · info@rusconi-it.ch"
+      ]
+    },
+    {
+      "key": "text/10/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt fett #0F5A6B"
+      ],
+      "source": [
+        "kessler-it.ch"
+      ],
+      "translation": [
+        "rusconi-it.ch"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Absenderzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 6.5 pt #5E6B75"
+      ],
+      "source": [
+        "Kessler Informatik GmbH · Seestrasse 48 · 8999 Talwil"
+      ],
+      "translation": [
+        "Rusconi Informatica Sagl · Via al Lago 48 · 6600 Locarno"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt fett #14232E"
+      ],
+      "source": [
+        "Bäckerei Konditorei Sonnhalde AG"
+      ],
+      "translation": [
+        "Panetteria Pasticceria Bellavista SA"
+      ]
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt #14232E"
+      ],
+      "source": [
+        "Frau Claudia Meier"
+      ],
+      "translation": [
+        "Signora Claudia Monti"
+      ]
+    },
+    {
+      "key": "text/13/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt #14232E"
+      ],
+      "source": [
+        "Dorfstrasse 7"
+      ],
+      "translation": [
+        "Via Cantonale 7"
+      ]
+    },
+    {
+      "key": "text/13/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt #14232E"
+      ],
+      "source": [
+        "8997 Oberwilen"
+      ],
+      "translation": [
+        "6616 Losone"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Rechnung Nr."
+      ],
+      "translation": [
+        "Fattura n."
+      ]
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ]
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Kunden-Nr."
+      ],
+      "translation": [
+        "N. cliente"
+      ]
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Zahlbar"
+      ],
+      "translation": [
+        "Pagabile"
+      ]
+    },
+    {
+      "key": "text/14/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "MWST-Nr."
+      ],
+      "translation": [
+        "N. IVA"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt fett #14232E"
+      ],
+      "source": [
+        "2027-0147"
+      ],
+      "translation": [
+        "2027-0147"
+      ]
+    },
+    {
+      "key": "text/15/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #14232E"
+      ],
+      "source": [
+        "K-1083"
+      ],
+      "translation": [
+        "K-1083"
+      ]
+    },
+    {
+      "key": "text/15/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #14232E"
+      ],
+      "source": [
+        "innert 30 Tagen netto"
+      ],
+      "translation": [
+        "netto entro 30 giorni"
+      ]
+    },
+    {
+      "key": "text/15/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #14232E"
+      ],
+      "source": [
+        "CHE-123.456.789 MWST"
+      ],
+      "translation": [
+        "CHE-123.456.789 IVA"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 24 pt fett #0F5A6B"
+      ],
+      "source": [
+        "Rechnung"
+      ],
+      "translation": [
+        "Fattura"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Betreff",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 10.5 pt fett #14232E"
+      ],
+      "source": [
+        "IT-Erneuerung Laden und Büro"
+      ],
+      "translation": [
+        "Rinnovo informatico negozio e ufficio"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Einleitung",
+      "info": "Mengentext 170×11 mm",
+      "runs": [
+        "IBM Plex Sans 9 pt #14232E"
+      ],
+      "source": [
+        "Sehr geehrte Frau Meier, besten Dank für Ihren Auftrag. Für die ausgeführten Arbeiten erlauben wir uns, folgende Leistungen in Rechnung zu stellen:"
+      ],
+      "translation": [
+        "Gentile Signora Monti, La ringraziamo per l’incarico. Per i lavori eseguiti ci permettiamo di fatturarLe le seguenti prestazioni:"
+      ]
+    },
+    {
+      "key": "cell/19/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle A1",
+      "source": "Pos.",
+      "translation": "Pos."
+    },
+    {
+      "key": "cell/19/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B1",
+      "source": "Beschreibung",
+      "translation": "Descrizione"
+    },
+    {
+      "key": "cell/19/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle C1",
+      "source": "Menge",
+      "translation": "Qtà"
+    },
+    {
+      "key": "cell/19/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle D1",
+      "source": "Einheit",
+      "translation": "Unità"
+    },
+    {
+      "key": "cell/19/0/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle E1",
+      "source": "Preis CHF",
+      "translation": "Prezzo CHF"
+    },
+    {
+      "key": "cell/19/0/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle F1",
+      "source": "Betrag CHF",
+      "translation": "Importo CHF"
+    },
+    {
+      "key": "cell/19/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B2",
+      "source": "Arbeitsplatz-Notebook einrichten und übergeben",
+      "translation": "Configurazione e consegna notebook di lavoro"
+    },
+    {
+      "key": "cell/19/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle D2",
+      "source": "Stk.",
+      "translation": "pz."
+    },
+    {
+      "key": "cell/19/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B3",
+      "source": "Netzwerk-Switch 24 Port inkl. Konfiguration",
+      "translation": "Switch di rete 24 porte, configurazione incl."
+    },
+    {
+      "key": "cell/19/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle D3",
+      "source": "Stk.",
+      "translation": "pz."
+    },
+    {
+      "key": "cell/19/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B4",
+      "source": "Support vor Ort",
+      "translation": "Supporto in loco"
+    },
+    {
+      "key": "cell/19/3/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle D4",
+      "source": "Std.",
+      "translation": "h"
+    },
+    {
+      "key": "cell/19/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B5",
+      "source": "Datensicherung auf NAS einrichten",
+      "translation": "Configurazione backup su NAS"
+    },
+    {
+      "key": "cell/19/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle D5",
+      "source": "Pausch.",
+      "translation": "forfait"
+    },
+    {
+      "key": "cell/19/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B6",
+      "source": "Anfahrt Region Talwil",
+      "translation": "Trasferta regione Locarno"
+    },
+    {
+      "key": "cell/19/5/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle D6",
+      "source": "Pausch.",
+      "translation": "forfait"
+    },
+    {
+      "key": "cell/19/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B7",
+      "source": "Zwischentotal",
+      "translation": "Subtotale"
+    },
+    {
+      "key": "cell/19/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B8",
+      "source": "MWST 8.1 %",
+      "translation": "IVA 8,1%"
+    },
+    {
+      "key": "cell/19/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Positionen",
+      "info": "Tabellenzelle B9",
+      "source": "Total CHF",
+      "translation": "Totale CHF"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "Dank",
+      "info": "Mengentext 170×7 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt fett #14232E",
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Herzlichen Dank für Ihr Vertrauen. ",
+        "Bitte begleichen Sie den Betrag mit dem QR-Zahlteil unten."
+      ],
+      "translation": [
+        "Grazie per la fiducia. ",
+        "La preghiamo di pagare l’importo con la sezione di pagamento QR qui sotto."
+      ]
+    },
+    {
+      "key": "qrbill/72/debtorBuilding",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "QR-Rechnung",
+      "info": "QR-Rechnung: debtorBuilding",
+      "source": "7",
+      "translation": "7",
+      "note": "gleich wie die Angaben im Rechnungstext; Konto, Betrag (verknüpfte Tabellenzelle) und Referenz bleiben, die Beschriftung des Zahlteils setzt apply auf die Zielsprache"
+    },
+    {
+      "key": "qrbill/72/debtorName",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "QR-Rechnung",
+      "info": "QR-Rechnung: debtorName",
+      "source": "Bäckerei Konditorei Sonnhalde AG",
+      "translation": "Panetteria Pasticceria Bellavista SA",
+      "note": "gleich wie die Angaben im Rechnungstext; Konto, Betrag (verknüpfte Tabellenzelle) und Referenz bleiben, die Beschriftung des Zahlteils setzt apply auf die Zielsprache"
+    },
+    {
+      "key": "qrbill/72/debtorPostalCode",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "QR-Rechnung",
+      "info": "QR-Rechnung: debtorPostalCode",
+      "source": "8997",
+      "translation": "6616",
+      "note": "gleich wie die Angaben im Rechnungstext; Konto, Betrag (verknüpfte Tabellenzelle) und Referenz bleiben, die Beschriftung des Zahlteils setzt apply auf die Zielsprache"
+    },
+    {
+      "key": "qrbill/72/debtorStreet",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "QR-Rechnung",
+      "info": "QR-Rechnung: debtorStreet",
+      "source": "Dorfstrasse",
+      "translation": "Via Cantonale",
+      "note": "gleich wie die Angaben im Rechnungstext; Konto, Betrag (verknüpfte Tabellenzelle) und Referenz bleiben, die Beschriftung des Zahlteils setzt apply auf die Zielsprache"
+    },
+    {
+      "key": "qrbill/72/debtorTown",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "QR-Rechnung",
+      "info": "QR-Rechnung: debtorTown",
+      "source": "Oberwilen",
+      "translation": "Losone",
+      "note": "gleich wie die Angaben im Rechnungstext; Konto, Betrag (verknüpfte Tabellenzelle) und Referenz bleiben, die Beschriftung des Zahlteils setzt apply auf die Zielsprache"
+    },
+    {
+      "key": "qrbill/72/message",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Rechnung",
+      "object": "QR-Rechnung",
+      "info": "QR-Rechnung: message",
+      "source": "Rechnung 2027-0147",
+      "translation": "Fattura 2027-0147",
+      "note": "gleich wie die Angaben im Rechnungstext; Konto, Betrag (verknüpfte Tabellenzelle) und Referenz bleiben, die Beschriftung des Zahlteils setzt apply auf die Zielsprache"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 17 pt fett #14232E",
+        "IBM Plex Sans 17 pt #0F5A6B"
+      ],
+      "source": [
+        "kessler",
+        " informatik"
+      ],
+      "translation": [
+        "rusconi",
+        " informatica"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 6.5 pt Sperrung 140 #5E6B75"
+      ],
+      "source": [
+        "IT FÜR KMU · NETZWERK · SUPPORT"
+      ],
+      "translation": [
+        "IT PER PMI · RETE · SUPPORTO"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt fett #14232E"
+      ],
+      "source": [
+        "Kessler Informatik GmbH"
+      ],
+      "translation": [
+        "Rusconi Informatica Sagl"
+      ]
+    },
+    {
+      "key": "text/49/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt #5E6B75"
+      ],
+      "source": [
+        "Seestrasse 48 · 8999 Talwil"
+      ],
+      "translation": [
+        "Via al Lago 48 · 6600 Locarno"
+      ]
+    },
+    {
+      "key": "text/49/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt #5E6B75"
+      ],
+      "source": [
+        "044 555 27 80 · info@kessler-it.ch"
+      ],
+      "translation": [
+        "091 555 27 80 · info@rusconi-it.ch"
+      ]
+    },
+    {
+      "key": "text/49/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Absender",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "IBM Plex Sans 8 pt fett #0F5A6B"
+      ],
+      "source": [
+        "kessler-it.ch"
+      ],
+      "translation": [
+        "rusconi-it.ch"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Absenderzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 6.5 pt #5E6B75"
+      ],
+      "source": [
+        "Kessler Informatik GmbH · Seestrasse 48 · 8999 Talwil"
+      ],
+      "translation": [
+        "Rusconi Informatica Sagl · Via al Lago 48 · 6600 Locarno"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt fett #14232E"
+      ],
+      "source": [
+        "Garage Hofmann AG"
+      ],
+      "translation": [
+        "Garage Pedrazzi SA"
+      ]
+    },
+    {
+      "key": "text/52/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt #14232E"
+      ],
+      "source": [
+        "Herr Daniel Hofmann"
+      ],
+      "translation": [
+        "Signor Daniele Pedrazzi"
+      ]
+    },
+    {
+      "key": "text/52/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt #14232E"
+      ],
+      "source": [
+        "Industriestrasse 15"
+      ],
+      "translation": [
+        "Via Industria 15"
+      ]
+    },
+    {
+      "key": "text/52/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Empfänger",
+      "info": "Mengentext 72×26 mm",
+      "runs": [
+        "IBM Plex Sans 10 pt #14232E"
+      ],
+      "source": [
+        "8996 Niederbach"
+      ],
+      "translation": [
+        "6512 Giubiasco"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Offerte Nr."
+      ],
+      "translation": [
+        "Offerta n."
+      ]
+    },
+    {
+      "key": "text/53/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ]
+    },
+    {
+      "key": "text/53/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Gültig bis"
+      ],
+      "translation": [
+        "Valida fino al"
+      ]
+    },
+    {
+      "key": "text/53/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Ihr Kontakt"
+      ],
+      "translation": [
+        "Il Suo contatto"
+      ]
+    },
+    {
+      "key": "text/53/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Bezeichnungen",
+      "info": "Mengentext 28×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #5E6B75"
+      ],
+      "source": [
+        "Telefon"
+      ],
+      "translation": [
+        "Telefono"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt fett #14232E"
+      ],
+      "source": [
+        "O-2027-052"
+      ],
+      "translation": [
+        "O-2027-052"
+      ]
+    },
+    {
+      "key": "text/54/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #14232E"
+      ],
+      "source": [
+        "30 Tage ab Datum"
+      ],
+      "translation": [
+        "30 giorni dalla data"
+      ]
+    },
+    {
+      "key": "text/54/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #14232E"
+      ],
+      "source": [
+        "Marco Kessler"
+      ],
+      "translation": [
+        "Marco Rusconi"
+      ]
+    },
+    {
+      "key": "text/54/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Angaben Werte",
+      "info": "Mengentext 58×30 mm",
+      "runs": [
+        "IBM Plex Sans 8.5 pt #14232E"
+      ],
+      "source": [
+        "044 555 27 81"
+      ],
+      "translation": [
+        "091 555 27 81"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 24 pt fett #0F5A6B"
+      ],
+      "source": [
+        "Offerte"
+      ],
+      "translation": [
+        "Offerta"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Betreff",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 10.5 pt fett #14232E"
+      ],
+      "source": [
+        "Sicheres Netzwerk für Werkstatt und Büro"
+      ],
+      "translation": [
+        "Rete sicura per officina e ufficio"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Einleitung",
+      "info": "Mengentext 170×11 mm",
+      "runs": [
+        "IBM Plex Sans 9 pt #14232E"
+      ],
+      "source": [
+        "Sehr geehrter Herr Hofmann, vielen Dank für das angenehme Gespräch. Gerne unterbreiten wir Ihnen folgende Offerte:"
+      ],
+      "translation": [
+        "Egregio Signor Pedrazzi, La ringraziamo per il piacevole colloquio. Con piacere Le sottoponiamo la seguente offerta:"
+      ]
+    },
+    {
+      "key": "cell/58/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle A1",
+      "source": "Pos.",
+      "translation": "Pos."
+    },
+    {
+      "key": "cell/58/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B1",
+      "source": "Beschreibung",
+      "translation": "Descrizione"
+    },
+    {
+      "key": "cell/58/0/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle C1",
+      "source": "Menge",
+      "translation": "Qtà"
+    },
+    {
+      "key": "cell/58/0/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D1",
+      "source": "Einheit",
+      "translation": "Unità"
+    },
+    {
+      "key": "cell/58/0/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle E1",
+      "source": "Preis CHF",
+      "translation": "Prezzo CHF"
+    },
+    {
+      "key": "cell/58/0/5",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle F1",
+      "source": "Betrag CHF",
+      "translation": "Importo CHF"
+    },
+    {
+      "key": "cell/58/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B2",
+      "source": "Firewall-Gerät für KMU inkl. Lizenz 3 Jahre",
+      "translation": "Firewall per PMI, licenza 3 anni incl."
+    },
+    {
+      "key": "cell/58/1/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D2",
+      "source": "Stk.",
+      "translation": "pz."
+    },
+    {
+      "key": "cell/58/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B3",
+      "source": "Einrichtung Firewall und VPN-Zugänge",
+      "translation": "Configurazione firewall e accessi VPN"
+    },
+    {
+      "key": "cell/58/2/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D3",
+      "source": "Std.",
+      "translation": "h"
+    },
+    {
+      "key": "cell/58/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B4",
+      "source": "WLAN-Zugangspunkte Werkstatt und Büro",
+      "translation": "Access point Wi-Fi officina e ufficio"
+    },
+    {
+      "key": "cell/58/3/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D4",
+      "source": "Stk.",
+      "translation": "pz."
+    },
+    {
+      "key": "cell/58/4/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B5",
+      "source": "Verkabelung Werkstatt (Material und Arbeit)",
+      "translation": "Cablaggio officina (materiale e lavoro)"
+    },
+    {
+      "key": "cell/58/4/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D5",
+      "source": "Pausch.",
+      "translation": "forfait"
+    },
+    {
+      "key": "cell/58/5/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B6",
+      "source": "Schulung Mitarbeitende, halber Tag",
+      "translation": "Formazione del personale, mezza giornata"
+    },
+    {
+      "key": "cell/58/5/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D6",
+      "source": "Pausch.",
+      "translation": "forfait"
+    },
+    {
+      "key": "cell/58/6/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B7",
+      "source": "Wartungsvertrag Basis, erstes Jahr",
+      "translation": "Contratto di manutenzione base, primo anno"
+    },
+    {
+      "key": "cell/58/6/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle D7",
+      "source": "Mt.",
+      "translation": "mese"
+    },
+    {
+      "key": "cell/58/7/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B8",
+      "source": "Zwischentotal",
+      "translation": "Subtotale"
+    },
+    {
+      "key": "cell/58/8/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B9",
+      "source": "Rabatt 5 %",
+      "translation": "Sconto 5%"
+    },
+    {
+      "key": "cell/58/9/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B10",
+      "source": "MWST 8.1 %",
+      "translation": "IVA 8,1%"
+    },
+    {
+      "key": "cell/58/10/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Positionen",
+      "info": "Tabellenzelle B11",
+      "source": "Total CHF",
+      "translation": "Totale CHF"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Konditionen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 10.5 pt fett #0F5A6B"
+      ],
+      "source": [
+        "Konditionen"
+      ],
+      "translation": [
+        "Condizioni"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Konditionen",
+      "info": "Mengentext 170×26 mm",
+      "runs": [
+        "IBM Plex Sans 8.8 pt #14232E"
+      ],
+      "source": [
+        "Ausführung nach Absprache, voraussichtlich innert drei Wochen nach Auftragserteilung."
+      ],
+      "translation": [
+        "Esecuzione previo accordo, presumibilmente entro tre settimane dall’ordine."
+      ]
+    },
+    {
+      "key": "text/60/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Konditionen",
+      "info": "Mengentext 170×26 mm",
+      "runs": [
+        "IBM Plex Sans 8.8 pt #14232E"
+      ],
+      "source": [
+        "Zahlung: 50 % bei Auftragserteilung, Rest innert 30 Tagen nach Abschluss."
+      ],
+      "translation": [
+        "Pagamento: 50% all’ordine, saldo entro 30 giorni dalla conclusione."
+      ]
+    },
+    {
+      "key": "text/60/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Konditionen",
+      "info": "Mengentext 170×26 mm",
+      "runs": [
+        "IBM Plex Sans 8.8 pt #14232E"
+      ],
+      "source": [
+        "Zusätzlicher Aufwand wird nach Rücksprache zum Stundenansatz von CHF 135.– verrechnet."
+      ],
+      "translation": [
+        "Eventuale lavoro supplementare sarà fatturato previo accordo alla tariffa oraria di CHF 135.–."
+      ]
+    },
+    {
+      "key": "text/60/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Konditionen",
+      "info": "Mengentext 170×26 mm",
+      "runs": [
+        "IBM Plex Sans 8.8 pt #14232E"
+      ],
+      "source": [
+        "Alle Preise in CHF, Hardware mit 2 Jahren Garantie."
+      ],
+      "translation": [
+        "Tutti i prezzi in CHF, hardware con 2 anni di garanzia."
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 15 pt #0F5A6B"
+      ],
+      "source": [
+        "Marco Kessler"
+      ],
+      "translation": [
+        "Marco Rusconi"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Unterschrift 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 7.5 pt #5E6B75"
+      ],
+      "source": [
+        "Für die Kessler Informatik GmbH: Marco Kessler, Geschäftsführer"
+      ],
+      "translation": [
+        "Per Rusconi Informatica Sagl: Marco Rusconi, direttore"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Unterschrift 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 7.5 pt #5E6B75"
+      ],
+      "source": [
+        "Auftrag erteilt: Ort, Datum, Unterschrift"
+      ],
+      "translation": [
+        "Ordine conferito: luogo, data, firma"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Offerte",
+      "object": "Fusszeile",
+      "info": "Mengentext 170×8 mm",
+      "runs": [
+        "IBM Plex Sans 7 pt #5E6B75"
+      ],
+      "source": [
+        "Kessler Informatik GmbH · Seestrasse 48 · 8999 Talwil · CHE-123.456.789 MWST · IBAN CH68 1234 5678 9012 3456 7 · Bank Talwil"
+      ],
+      "translation": [
+        "Rusconi Informatica Sagl · Via al Lago 48 · 6600 Locarno · CHE-123.456.789 IVA · IBAN CH68 1234 5678 9012 3456 7 · Banca di Locarno"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Rechnung",
+      "kind": "name",
+      "page": 1,
+      "source": "Rechnung",
+      "translation": "Fattura",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Kopfleiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfleiste",
+      "translation": "Barra intestazione",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzent",
+      "translation": "Accento",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Simbolo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "names/Balken {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Balken {}",
+      "translation": "Barra {}",
+      "info": "Namensmuster für 6 Objekte (Balken 1 … Balken 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotipo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Slogan",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Absenderzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Absenderzeile",
+      "translation": "Riga mittente",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Linie Absenderzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Absenderzeile",
+      "translation": "Filetto mittente",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Empfänger",
+      "kind": "name",
+      "page": 1,
+      "source": "Empfänger",
+      "translation": "Destinatario",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Angaben Bezeichnungen",
+      "kind": "name",
+      "page": 1,
+      "source": "Angaben Bezeichnungen",
+      "translation": "Etichette dati",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Angaben Werte",
+      "kind": "name",
+      "page": 1,
+      "source": "Angaben Werte",
+      "translation": "Valori dati",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Betreff",
+      "kind": "name",
+      "page": 1,
+      "source": "Betreff",
+      "translation": "Oggetto",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Positionen",
+      "kind": "name",
+      "page": 1,
+      "source": "Positionen",
+      "translation": "Posizioni",
+      "info": "Tabelle (2×)"
+    },
+    {
+      "key": "name/Dank",
+      "kind": "name",
+      "page": 1,
+      "source": "Dank",
+      "translation": "Ringraziamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR-Rechnung",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Rechnung",
+      "translation": "QR-fattura",
+      "info": "QR-Rechnung"
+    },
+    {
+      "key": "name/Offerte",
+      "kind": "name",
+      "page": 2,
+      "source": "Offerte",
+      "translation": "Offerta",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Konditionen Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Konditionen Titel",
+      "translation": "Titolo condizioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Konditionen",
+      "kind": "name",
+      "page": 2,
+      "source": "Konditionen",
+      "translation": "Condizioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Unterschrift 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Unterschrift 1",
+      "translation": "Linea firma 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Linie Unterschrift 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Unterschrift 2",
+      "translation": "Linea firma 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift",
+      "translation": "Firma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 1 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift 1 Text",
+      "translation": "Testo firma 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 2 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift 2 Text",
+      "translation": "Testo firma 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Linea piè di pagina",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text"
+    }
+  ]
+}

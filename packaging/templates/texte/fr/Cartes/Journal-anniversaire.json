@@ -1,0 +1,2349 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Karten/Jubilaeumszeitung.vte",
+ "sourceHash": "94fc1b98ae14595d",
+ "language": "fr",
+ "title": {
+  "source": "Jubiläumszeitung zum Geburtstag",
+  "translation": "Journal d’anniversaire"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Kopfzeile links",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt fett Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "SONDERAUSGABE · NR. 70"
+   ],
+   "translation": [
+    "ÉDITION SPÉCIALE · N° 70"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Kopfzeile rechts",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt fett Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "PREIS: EIN LÄCHELN"
+   ],
+   "translation": [
+    "PRIX : UN SOURIRE"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeitungskopf",
+   "info": "Grafiktext",
+   "runs": [
+    "UnifrakturMaguntia 71.5 pt #1d1b18"
+   ],
+   "source": [
+    "Der Geburtstags-Bote"
+   ],
+   "translation": [
+    "La Gazette d’anniversaire"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Ausgabe links",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 8.6 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Sonderausgabe zum 70. Geburtstag"
+   ],
+   "translation": [
+    "Édition spéciale pour un 70e anniversaire"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Ausgabe Mitte",
+   "info": "Mengentext 147×5 mm",
+   "runs": [
+    "PT Serif 8.6 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Seegarten, Samstag, 12. Juni"
+   ],
+   "translation": [
+    "Jardin du Lac, samedi 12 juin"
+   ],
+   "style": "Ausgabe Mitte"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Ausgabe rechts",
+   "info": "Mengentext 60×5 mm",
+   "runs": [
+    "PT Serif 8.6 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Ausgabe [YYYY]"
+   ],
+   "translation": [
+    "Édition [YYYY]"
+   ],
+   "style": "Ausgabe rechts",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Schlagzeile",
+   "info": "Mengentext 267×38 mm",
+   "runs": [
+    "PT Serif 40 pt fett #1d1b18"
+   ],
+   "source": [
+    "Ruth wird 70 – und das ganze Dorf feiert mit!"
+   ],
+   "translation": [
+    "Monique a 70 ans – et tout le village fait la fête !"
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Unterzeile",
+   "info": "Mengentext 267×14 mm",
+   "runs": [
+    "PT Serif 14 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Vom Dreirad auf dem Hof bis zur grössten Familie am See: ein Rückblick auf sieben Jahrzehnte voller Geschichten."
+   ],
+   "translation": [
+    "Du tricycle à la ferme à la plus grande famille du bord du lac : sept décennies pleines d’histoires."
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Bildlegende Aufmacher",
+   "info": "Mengentext 199×10 mm",
+   "runs": [
+    "PT Serif 8.2 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Mit dem ersten Lohn gekauft: Ruth auf ihrem Moped am See, Anfang der Siebzigerjahre."
+   ],
+   "translation": [
+    "Acheté avec son premier salaire : Monique sur son vélomoteur au bord du lac, au début des années septante."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief Titel",
+   "info": "Mengentext 55×12 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Steckbrief"
+   ],
+   "translation": [
+    "Portrait"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Name: ",
+    "Ruth Baumann"
+   ],
+   "translation": [
+    "Nom : ",
+    "Monique Favre"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/20/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Geboren: ",
+    "an einem Sonntag im Juni"
+   ],
+   "translation": [
+    "Née : ",
+    "un dimanche de juin"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/20/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Sternzeichen: ",
+    "Zwillinge"
+   ],
+   "translation": [
+    "Signe : ",
+    "Gémeaux"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/20/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Beruf: ",
+    "Postangestellte, später Wirtin im «Seegarten»"
+   ],
+   "translation": [
+    "Métier : ",
+    "employée postale, puis aubergiste au « Jardin du Lac »"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/20/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Leibspeise: ",
+    "Fischknusperli mit Kartoffelsalat"
+   ],
+   "translation": [
+    "Plat préféré : ",
+    "filets de perche et salade de pommes de terre"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/20/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Hobbys: ",
+    "Garten, Jassen, Wandern"
+   ],
+   "translation": [
+    "Loisirs : ",
+    "jardin, jass, randonnée"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/20/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Steckbrief",
+   "info": "Mengentext 55×85 mm",
+   "runs": [
+    "PT Serif 9.4 pt fett #1d1b18",
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "Motto: ",
+    "«Zuerst ein Kaffee, dann sehen wir weiter.»"
+   ],
+   "translation": [
+    "Devise : ",
+    "« D’abord un café, on verra ensuite. »"
+   ],
+   "style": "Steckbrief"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Artikeltitel",
+   "info": "Mengentext 131×12 mm",
+   "runs": [
+    "PT Serif 20 pt fett #1d1b18"
+   ],
+   "source": [
+    "Ein Leben mit Aussicht"
+   ],
+   "translation": [
+    "Une vie avec vue"
+   ],
+   "style": "Artikeltitel"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Wer Ruth kennt, weiss: Langweilig wird es mit ihr nie. Aufgewachsen ist sie auf dem Hof ihrer Eltern oberhalb des Dorfes, als jüngstes von vier Kindern. Schon mit fünf Jahren fuhr sie jeden Morgen mit dem Dreirad zum Hühnerstall – und wieder zurück, so oft, bis die Mutter rief."
+   ],
+   "translation": [
+    "Qui connaît Monique le sait : avec elle, on ne s’ennuie jamais. Elle a grandi à la ferme de ses parents, au-dessus du village, cadette de quatre enfants. À cinq ans déjà, elle allait chaque matin en tricycle jusqu’au poulailler – et revenait, encore et encore, jusqu’à ce que sa mère l’appelle."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/23/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Nach der Schule machte Ruth die Lehre bei der Post. Mit dem ersten Lohn kaufte sie sich ein gebrauchtes Moped, auf das sie bis heute stolz ist. Am Seenachtsfest lernte sie Hans kennen; er bat sie um einen Tanz und trat ihr zweimal auf die Füsse. Ein Jahr später läuteten die Hochzeitsglocken."
+   ],
+   "translation": [
+    "Après l’école, Monique a fait son apprentissage à la poste. Avec son premier salaire, elle s’est offert un vélomoteur d’occasion, dont elle est fière aujourd’hui encore. À la fête du lac, elle a rencontré Jean ; il l’a invitée à danser et lui a marché deux fois sur les pieds. Un an plus tard, on sonnait les cloches."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/23/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Viele Jahre führten die beiden das Gasthaus «Seegarten». Wer dort einkehrte, bekam nicht nur Fischknusperli, sondern auch einen guten Rat – und manchmal ein Stück Kuchen, das gar nicht bestellt war."
+   ],
+   "translation": [
+    "Pendant de longues années, ils ont tenu l’auberge du « Jardin du Lac ». On y recevait des filets de perche, mais aussi un bon conseil – et parfois une part de gâteau que personne n’avait commandée."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/23/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Im Dorf erzählt man sich noch heute vom Winter, als der See zufror und Ruth Glühwein auf dem Eis ausschenkte. Oder vom Sommer, als sie mit dem Moped bis ans Meer fahren wollte – und zwei Tage später mit Sonnenbrand und vielen Geschichten zurückkam."
+   ],
+   "translation": [
+    "Au village, on parle encore de l’hiver où le lac a gelé et où Monique servait du vin chaud sur la glace. Ou de l’été où elle voulait rejoindre la mer en vélomoteur – et est revenue deux jours plus tard avec un coup de soleil et mille histoires."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/23/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Als die Kinder grösser wurden, begann Ruth zu wandern. Jeden Sommer nimmt sie sich einen neuen Gipfel vor, und wer mitkommt, muss früh aufstehen: Abmarsch ist um sechs, Znüni gibt es erst oben."
+   ],
+   "translation": [
+    "Quand les enfants ont grandi, Monique s’est mise à la randonnée. Chaque été, elle vise un nouveau sommet, et qui l’accompagne doit se lever tôt : départ à six heures, casse-croûte seulement en haut."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/23/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Heute halten drei Kinder und vier Enkel Ruth auf Trab. Sie jasst jeden Dienstag, pflegt den schönsten Geranienbalkon im Dorf und kennt jeden Wanderweg rund um den See."
+   ],
+   "translation": [
+    "Aujourd’hui, trois enfants et quatre petits-enfants la tiennent en haleine. Elle joue au jass chaque mardi, soigne le plus beau balcon fleuri du village et connaît chaque sentier autour du lac."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/23/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Hauptartikel",
+   "info": "Mengentext 131×128 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Heute feiern wir dich, liebe Ruth: mit Musik, Torte und allen, die dich gern haben. Auf die nächsten Jahrzehnte!"
+   ],
+   "translation": [
+    "Aujourd’hui, nous te fêtons, chère Monique : avec de la musique, du gâteau et tous ceux qui t’aiment. Aux prochaines décennies !"
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahlen Titel",
+   "info": "Mengentext 63×12 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Ruth in Zahlen"
+   ],
+   "translation": [
+    "Monique en chiffres"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahl Text",
+   "info": "Mengentext 63×11 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Jahre voller Geschichten"
+   ],
+   "translation": [
+    "ans pleins d’histoires"
+   ],
+   "style": "Zahl Text"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahl Text",
+   "info": "Mengentext 63×11 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Kinder"
+   ],
+   "translation": [
+    "enfants"
+   ],
+   "style": "Zahl Text"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahl Text",
+   "info": "Mengentext 63×11 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Enkel, die sie auf Trab halten"
+   ],
+   "translation": [
+    "petits-enfants qui l’occupent"
+   ],
+   "style": "Zahl Text"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahl Text",
+   "info": "Mengentext 63×11 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Moped, immer noch fahrbereit"
+   ],
+   "translation": [
+    "vélomoteur, toujours en état de marche"
+   ],
+   "style": "Zahl Text"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahl",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 26 pt fett #87562f"
+   ],
+   "source": [
+    "2500"
+   ],
+   "translation": [
+    "2500"
+   ],
+   "style": "Zahl"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zahl Text",
+   "info": "Mengentext 63×11 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Sonntagszöpfe, geschätzt"
+   ],
+   "translation": [
+    "tresses du dimanche, environ"
+   ],
+   "style": "Zahl Text"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Programm Titel",
+   "info": "Mengentext 63×12 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Festprogramm"
+   ],
+   "translation": [
+    "Programme"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Festprogramm",
+   "info": "Mengentext 63×46 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "14.00 Uhr ",
+    "Apéro im Garten"
+   ],
+   "translation": [
+    "14 h ",
+    "Apéritif au jardin"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Festprogramm",
+   "info": "Mengentext 63×46 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "16.00 Uhr ",
+    "Kaffee und Geburtstagstorte"
+   ],
+   "translation": [
+    "16 h ",
+    "Café et gâteau d’anniversaire"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/43/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Festprogramm",
+   "info": "Mengentext 63×46 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "18.30 Uhr ",
+    "Festessen im Saal"
+   ],
+   "translation": [
+    "18 h 30 ",
+    "Repas de fête à la salle"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/43/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Festprogramm",
+   "info": "Mengentext 63×46 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "21.00 Uhr ",
+    "Tanz mit der Kapelle Seewind"
+   ],
+   "translation": [
+    "21 h ",
+    "Bal avec l’orchestre Vent du Lac"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Wetter Titel",
+   "info": "Mengentext 63×12 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Das Wetter"
+   ],
+   "translation": [
+    "La météo"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Wetterbericht",
+   "info": "Mengentext 63×26 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Heute: sonnig mit Aussicht auf Torte. Am Abend vereinzelt Tanzschritte, gegen Mitternacht Wolken aus Konfetti. Morgen: leichter Muskelkater."
+   ],
+   "translation": [
+    "Aujourd’hui : soleil, avec perspective de gâteau. Le soir, pas de danse isolés, vers minuit nuages de confettis. Demain : légères courbatures."
+   ],
+   "style": "Grundtext links"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Verkehr Titel",
+   "info": "Mengentext 63×12 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Verkehr"
+   ],
+   "translation": [
+    "Circulation"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Verkehrshinweis",
+   "info": "Mengentext 63×20 mm",
+   "runs": [
+    "PT Serif 9.2 pt #1d1b18"
+   ],
+   "source": [
+    "Rund um den «Seegarten» ist heute Abend mit tanzenden Gästen auf der Strasse zu rechnen. Bitte langsam fahren!"
+   ],
+   "translation": [
+    "Ce soir, autour du « Jardin du Lac », attention aux invités qui dansent sur la route. Roulez doucement !"
+   ],
+   "style": "Grundtext links"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Der Geburtstags-Bote · Sonderausgabe für Ruth Baumann"
+   ],
+   "translation": [
+    "La Gazette d’anniversaire · Édition spéciale pour Monique Favre"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Seite 1"
+   ],
+   "translation": [
+    "Page 1"
+   ],
+   "style": "Seitenzahl"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Seitenzahl links",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Seite 2"
+   ],
+   "translation": [
+    "Page 2"
+   ],
+   "style": "Seitenzahl"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Zeitungskopf klein",
+   "info": "Mengentext 147×8 mm",
+   "runs": [
+    "UnifrakturMaguntia 14 pt #1d1b18"
+   ],
+   "source": [
+    "Der Geburtstags-Bote"
+   ],
+   "translation": [
+    "La Gazette d’anniversaire"
+   ],
+   "style": "Kopf klein"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Ausgabe klein",
+   "info": "Mengentext 60×5 mm",
+   "runs": [
+    "PT Serif 7.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Ausgabe [YYYY]"
+   ],
+   "translation": [
+    "Édition [YYYY]"
+   ],
+   "style": "Ausgabe klein",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Rubrik Damals",
+   "info": "Mengentext 267×16 mm",
+   "runs": [
+    "UnifrakturMaguntia 36 pt #1d1b18"
+   ],
+   "source": [
+    "Damals"
+   ],
+   "translation": [
+    "Autrefois"
+   ],
+   "style": "Rubrik gross"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Unterzeile Damals",
+   "info": "Mengentext 267×7 mm",
+   "runs": [
+    "PT Serif 10 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Aus dem Familienalbum: drei Augenblicke, die alle kennen, die Ruth kennen."
+   ],
+   "translation": [
+    "Tiré de l’album de famille : trois moments que connaissent tous ceux qui connaissent Monique."
+   ],
+   "style": "Unterzeile klein"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Bildlegende 1",
+   "info": "Mengentext 63×16 mm",
+   "runs": [
+    "PT Serif 8.2 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Die Sechzigerjahre: Klein-Ruth auf dem Dreirad vor dem Hof der Eltern. Die Katze schaut zu."
+   ],
+   "translation": [
+    "Les années soixante : la petite Monique en tricycle devant la ferme de ses parents. Le chat regarde."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Bildlegende 2",
+   "info": "Mengentext 63×16 mm",
+   "runs": [
+    "PT Serif 8.2 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Ja, ich will! Ruth und Hans vor der Dorfkirche – mit Reis, Margriten und viel Glück."
+   ],
+   "translation": [
+    "Oui, je le veux ! Monique et Jean devant l’église du village – avec du riz, des marguerites et beaucoup de bonheur."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Bildlegende 3",
+   "info": "Mengentext 131×16 mm",
+   "runs": [
+    "PT Serif 8.2 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Sommerferien am See: Zelt, Klapptisch und karierte Decke. Die Kinder waren immer zuerst im Wasser."
+   ],
+   "translation": [
+    "Vacances d’été au bord du lac : tente, table pliante et nappe à carreaux. Les enfants étaient toujours les premiers à l’eau."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Rubrik Rätselecke",
+   "info": "Mengentext 267×14 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Rätselecke"
+   ],
+   "translation": [
+    "Coin des jeux"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 11 pt fett kursiv #1d1b18"
+   ],
+   "source": [
+    "Wie gut kennen Sie Ruth?"
+   ],
+   "translation": [
+    "Connaissez-vous bien Monique ?"
+   ],
+   "style": "Quiz Titel"
+  },
+  {
+   "key": "text/81/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt fett #1d1b18"
+   ],
+   "source": [
+    "1. ",
+    "Wo hat Ruth ihren Hans kennengelernt?"
+   ],
+   "translation": [
+    "1. ",
+    "Où Monique a-t-elle rencontré Jean ?"
+   ],
+   "style": "Quizfrage"
+  },
+  {
+   "key": "text/81/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "a) in der Tanzschule  b) am Seenachtsfest  c) auf der Post"
+   ],
+   "translation": [
+    "a) au cours de danse  b) à la fête du lac  c) à la poste"
+   ],
+   "style": "Quizantwort"
+  },
+  {
+   "key": "text/81/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt fett #1d1b18"
+   ],
+   "source": [
+    "2. ",
+    "Was backt Ruth jeden Sonntag?"
+   ],
+   "translation": [
+    "2. ",
+    "Que prépare Monique chaque dimanche ?"
+   ],
+   "style": "Quizfrage"
+  },
+  {
+   "key": "text/81/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "a) Zopf  b) Apfelkuchen  c) Nussgipfel"
+   ],
+   "translation": [
+    "a) une tresse  b) un gâteau aux pommes  c) des croissants aux noisettes"
+   ],
+   "style": "Quizantwort"
+  },
+  {
+   "key": "text/81/5",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt fett #1d1b18"
+   ],
+   "source": [
+    "3. ",
+    "Wie hiess ihr erstes Moped?"
+   ],
+   "translation": [
+    "3. ",
+    "Comment s’appelait son premier vélomoteur ?"
+   ],
+   "style": "Quizfrage"
+  },
+  {
+   "key": "text/81/6",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "a) Flitzer  b) Susi  c) Blitz"
+   ],
+   "translation": [
+    "a) Fusée  b) Susi  c) Éclair"
+   ],
+   "style": "Quizantwort"
+  },
+  {
+   "key": "text/81/7",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt fett #1d1b18"
+   ],
+   "source": [
+    "4. ",
+    "Welche Blumen blühen auf ihrem Balkon?"
+   ],
+   "translation": [
+    "4. ",
+    "Quelles fleurs ornent son balcon ?"
+   ],
+   "style": "Quizfrage"
+  },
+  {
+   "key": "text/81/8",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "a) Geranien  b) Petunien  c) Fuchsien"
+   ],
+   "translation": [
+    "a) des géraniums  b) des pétunias  c) des fuchsias"
+   ],
+   "style": "Quizantwort"
+  },
+  {
+   "key": "text/81/9",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt fett #87562f",
+    "PT Serif 9 pt fett #1d1b18"
+   ],
+   "source": [
+    "5. ",
+    "Wie viele Enkel hat Ruth?"
+   ],
+   "translation": [
+    "5. ",
+    "Combien de petits-enfants Monique a-t-elle ?"
+   ],
+   "style": "Quizfrage"
+  },
+  {
+   "key": "text/81/10",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Quiz",
+   "info": "Mengentext 131×76 mm",
+   "runs": [
+    "PT Serif 9 pt #1d1b18"
+   ],
+   "source": [
+    "a) drei  b) vier  c) fünf"
+   ],
+   "translation": [
+    "a) trois  b) quatre  c) cinq"
+   ],
+   "style": "Quizantwort"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Auflösung",
+   "info": "Mengentext 131×6 mm",
+   "runs": [
+    "PT Serif 7.4 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Auflösung: 1 b, 2 a, 3 b, 4 a, 5 b"
+   ],
+   "translation": [
+    "Solutions : 1 b, 2 a, 3 b, 4 a, 5 b"
+   ],
+   "style": "Auflösung"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Sudoku Hinweis",
+   "info": "Mengentext 48.6×60 mm",
+   "runs": [
+    "PT Serif 11 pt fett kursiv #1d1b18"
+   ],
+   "source": [
+    "Sudoku"
+   ],
+   "translation": [
+    "Sudoku"
+   ],
+   "style": "Quiz Titel"
+  },
+  {
+   "key": "text/83/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Sudoku Hinweis",
+   "info": "Mengentext 48.6×60 mm",
+   "runs": [
+    "PT Serif 8.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Jede Ziffer von 1 bis 9 steht in jeder Zeile, jeder Spalte und jedem Block genau einmal."
+   ],
+   "translation": [
+    "Chaque chiffre de 1 à 9 figure une seule fois dans chaque ligne, colonne et bloc."
+   ],
+   "style": "Sudoku Hinweis"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Rubrik Glückwünsche",
+   "info": "Mengentext 199×14 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Glückwünsche"
+   ],
+   "translation": [
+    "Vœux"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 1",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "UnifrakturMaguntia 17 pt #87562f"
+   ],
+   "source": [
+    "Liebe Mami,"
+   ],
+   "translation": [
+    "Chère maman,"
+   ],
+   "style": "Wunsch Anrede"
+  },
+  {
+   "key": "text/141/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 1",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "danke für alles – fürs Zuhören, fürs Zopfbacken und fürs Dasein. Wir haben dich lieb!"
+   ],
+   "translation": [
+    "merci pour tout – pour ton écoute, tes tresses et ta présence. Nous t’aimons !"
+   ],
+   "style": "Wunsch"
+  },
+  {
+   "key": "text/141/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 1",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #87562f"
+   ],
+   "source": [
+    "Barbara, Thomas und Sandra"
+   ],
+   "translation": [
+    "Céline, Marc et Sophie"
+   ],
+   "style": "Wunsch Absender"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 2",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "UnifrakturMaguntia 17 pt #87562f"
+   ],
+   "source": [
+    "Liebes Grosi,"
+   ],
+   "translation": [
+    "Chère grand-maman,"
+   ],
+   "style": "Wunsch Anrede"
+  },
+  {
+   "key": "text/144/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 2",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "du bist die Beste im Jassen (aber wir holen auf). Alles Gute zum Geburtstag!"
+   ],
+   "translation": [
+    "tu es la championne du jass (mais on progresse). Joyeux anniversaire !"
+   ],
+   "style": "Wunsch"
+  },
+  {
+   "key": "text/144/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 2",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #87562f"
+   ],
+   "source": [
+    "Lina, Noah, Mia und Elias"
+   ],
+   "translation": [
+    "Léa, Noé, Mia et Élias"
+   ],
+   "style": "Wunsch Absender"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 3",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "UnifrakturMaguntia 17 pt #87562f"
+   ],
+   "source": [
+    "Liebe Ruth,"
+   ],
+   "translation": [
+    "Chère Monique,"
+   ],
+   "style": "Wunsch Anrede"
+  },
+  {
+   "key": "text/147/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 3",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "PT Serif 9.4 pt #1d1b18"
+   ],
+   "source": [
+    "siebzig Jahre und kein bisschen leise. Auf viele weitere gemeinsame Wanderungen!"
+   ],
+   "translation": [
+    "septante ans et toujours pleine d’entrain. À nos prochaines randonnées !"
+   ],
+   "style": "Wunsch"
+  },
+  {
+   "key": "text/147/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Glückwunsch 3",
+   "info": "Mengentext 53×43 mm",
+   "runs": [
+    "PT Serif 9 pt kursiv #87562f"
+   ],
+   "source": [
+    "Deine Freundinnen vom Dienstagsjass"
+   ],
+   "translation": [
+    "Tes amies du jass du mardi"
+   ],
+   "style": "Wunsch Absender"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Gästebuch Titel",
+   "info": "Mengentext 199×7 mm",
+   "runs": [
+    "PT Serif 10 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Hier ist Platz für deinen Glückwunsch an Ruth:"
+   ],
+   "translation": [
+    "Ici, la place pour tes vœux à Monique :"
+   ],
+   "style": "Unterzeile klein"
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Rubrik Kleinanzeigen",
+   "info": "Mengentext 63×14 mm",
+   "runs": [
+    "UnifrakturMaguntia 22 pt #1d1b18"
+   ],
+   "source": [
+    "Kleinanzeigen"
+   ],
+   "translation": [
+    "Petites annonces"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/155/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Kleinanzeigen",
+   "info": "Mengentext 63×60 mm",
+   "runs": [
+    "PT Serif 8.6 pt fett #1d1b18",
+    "PT Serif 8.6 pt #1d1b18"
+   ],
+   "source": [
+    "Zu verschenken: ",
+    "70 Jahre Erfahrung im Zopfbacken. Anfragen direkt an die Jubilarin."
+   ],
+   "translation": [
+    "À donner : ",
+    "70 ans d’expérience en tresses au beurre. S’adresser à la jubilaire."
+   ],
+   "style": "Anzeige"
+  },
+  {
+   "key": "text/155/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Kleinanzeigen",
+   "info": "Mengentext 63×60 mm",
+   "runs": [
+    "PT Serif 8.6 pt fett #1d1b18",
+    "PT Serif 8.6 pt #1d1b18"
+   ],
+   "source": [
+    "Gesucht: ",
+    "Tanzpartner mit sicheren Füssen. Hans hat sich gebessert, braucht aber Pausen."
+   ],
+   "translation": [
+    "Cherche : ",
+    "cavalier au pied sûr. Jean a fait des progrès, mais a besoin de pauses."
+   ],
+   "style": "Anzeige"
+  },
+  {
+   "key": "text/155/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Kleinanzeigen",
+   "info": "Mengentext 63×60 mm",
+   "runs": [
+    "PT Serif 8.6 pt fett #1d1b18",
+    "PT Serif 8.6 pt #1d1b18"
+   ],
+   "source": [
+    "Gefunden: ",
+    "ein Lächeln am Kuchenbuffet. Abzuholen bei Ruth."
+   ],
+   "translation": [
+    "Trouvé : ",
+    "un sourire au buffet des desserts. À récupérer chez Monique."
+   ],
+   "style": "Anzeige"
+  },
+  {
+   "key": "text/157/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Impressum",
+   "info": "Mengentext 56×28 mm",
+   "runs": [
+    "PT Serif 8.6 pt fett #1d1b18"
+   ],
+   "source": [
+    "Impressum"
+   ],
+   "translation": [
+    "Impressum"
+   ],
+   "style": "Impressum Titel"
+  },
+  {
+   "key": "text/157/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Impressum",
+   "info": "Mengentext 56×28 mm",
+   "runs": [
+    "PT Serif 8 pt kursiv #1d1b18"
+   ],
+   "source": [
+    "Redaktion: die ganze Familie. Druck: Stubentisch. Auflage: so viele wie Gäste. Nachdruck ausdrücklich erwünscht."
+   ],
+   "translation": [
+    "Rédaction : toute la famille. Impression : table du salon. Tirage : un par invité. Reproduction bienvenue."
+   ],
+   "style": "Impressum"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Der Geburtstags-Bote · Sonderausgabe für Ruth Baumann"
+   ],
+   "translation": [
+    "La Gazette d’anniversaire · Édition spéciale pour Monique Favre"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Serif 7.6 pt kursiv #5e5950"
+   ],
+   "source": [
+    "Seite 2"
+   ],
+   "translation": [
+    "Page 2"
+   ],
+   "style": "Seitenzahl"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Seite 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite 1",
+   "translation": "Page 1",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Zeitungspapier",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitungspapier",
+   "translation": "Papier journal",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Filet",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Kopfzeile links",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile links",
+   "translation": "En-tête gauche",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopfzeile rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile rechts",
+   "translation": "En-tête droite",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeitungskopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitungskopf",
+   "translation": "Titre du journal",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ausgabe links",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausgabe links",
+   "translation": "Édition gauche",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ausgabe Mitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausgabe Mitte",
+   "translation": "Édition centre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ausgabe rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausgabe rechts",
+   "translation": "Édition droite",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile",
+   "translation": "Gros titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Aufmacherbild Moped",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufmacherbild Moped",
+   "translation": "Photo principale vélomoteur",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bildlegende Aufmacher",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildlegende Aufmacher",
+   "translation": "Légende photo principale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Steckbrief Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Steckbrief Fläche",
+   "translation": "Fond portrait",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Steckbrief Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Steckbrief Titel",
+   "translation": "Titre portrait",
+   "info": "Text"
+  },
+  {
+   "key": "name/Steckbrief",
+   "kind": "name",
+   "page": 1,
+   "source": "Steckbrief",
+   "translation": "Portrait",
+   "info": "Text"
+  },
+  {
+   "key": "name/Artikeltitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Artikeltitel",
+   "translation": "Titre d’article",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hauptartikel",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptartikel",
+   "translation": "Article principal",
+   "info": "Text"
+  },
+  {
+   "key": "name/Spaltenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltenlinie",
+   "translation": "Filet de colonne",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Zahlen Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahlen Titel",
+   "translation": "Titre chiffres",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahl",
+   "translation": "Chiffre",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Zahl Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahl Text",
+   "translation": "Texte chiffre",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Filet décoratif",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Programm Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Programm Titel",
+   "translation": "Titre programme",
+   "info": "Text"
+  },
+  {
+   "key": "name/Festprogramm",
+   "kind": "name",
+   "page": 1,
+   "source": "Festprogramm",
+   "translation": "Programme",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Wetter",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Wetter",
+   "translation": "Filet météo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Wetter Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Wetter Titel",
+   "translation": "Titre météo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wettersymbol",
+   "kind": "name",
+   "page": 1,
+   "source": "Wettersymbol",
+   "translation": "Pictogramme météo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Rayon",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Wetterbericht",
+   "kind": "name",
+   "page": 1,
+   "source": "Wetterbericht",
+   "translation": "Bulletin météo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Verkehr",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Verkehr",
+   "translation": "Filet circulation",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Verkehr Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Verkehr Titel",
+   "translation": "Titre circulation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Verkehrshinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Verkehrshinweis",
+   "translation": "Info circulation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numéro de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seite 2",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite 2",
+   "translation": "Page 2",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Seitenzahl links",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenzahl links",
+   "translation": "Numéro de page gauche",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeitungskopf klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Zeitungskopf klein",
+   "translation": "Titre du journal petit",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ausgabe klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Ausgabe klein",
+   "translation": "Édition petit",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Damals",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Damals",
+   "translation": "Rubrique autrefois",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile Damals",
+   "kind": "name",
+   "page": 2,
+   "source": "Unterzeile Damals",
+   "translation": "Sous-titre autrefois",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild Dreirad",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Dreirad",
+   "translation": "Photo tricycle",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Hochzeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Hochzeit",
+   "translation": "Photo mariage",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Zelten",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Zelten",
+   "translation": "Photo camping",
+   "info": "Bild"
+  },
+  {
+   "key": "names/Bildlegende {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Bildlegende {}",
+   "translation": "Légende {}",
+   "info": "Namensmuster für 3 Objekte (Bildlegende 1 … Bildlegende 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Rubrik Rätselecke",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Rätselecke",
+   "translation": "Rubrique jeux",
+   "info": "Text"
+  },
+  {
+   "key": "name/Quiz",
+   "kind": "name",
+   "page": 2,
+   "source": "Quiz",
+   "translation": "Quiz",
+   "info": "Text"
+  },
+  {
+   "key": "name/Auflösung",
+   "kind": "name",
+   "page": 2,
+   "source": "Auflösung",
+   "translation": "Solutions",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sudoku Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Sudoku Hinweis",
+   "translation": "Consigne sudoku",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sudoku",
+   "kind": "name",
+   "page": 2,
+   "source": "Sudoku",
+   "translation": "Sudoku",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sudoku Feld",
+   "kind": "name",
+   "page": 2,
+   "source": "Sudoku Feld",
+   "translation": "Grille sudoku",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Gitterlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Gitterlinie",
+   "translation": "Ligne de grille",
+   "info": "Kurve (20×)"
+  },
+  {
+   "key": "name/Ziffer",
+   "kind": "name",
+   "page": 2,
+   "source": "Ziffer",
+   "translation": "Chiffre sudoku",
+   "info": "Text (31×)"
+  },
+  {
+   "key": "name/Rubrik Glückwünsche",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Glückwünsche",
+   "translation": "Rubrique vœux",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rahmen Glückwunsch",
+   "kind": "name",
+   "page": 2,
+   "source": "Rahmen Glückwunsch",
+   "translation": "Cadre vœux",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Rahmen innen",
+   "kind": "name",
+   "page": 2,
+   "source": "Rahmen innen",
+   "translation": "Cadre intérieur",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "names/Glückwunsch {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Glückwunsch {}",
+   "translation": "Vœu {}",
+   "info": "Namensmuster für 3 Objekte (Glückwunsch 1 … Glückwunsch 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Gästebuch Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Gästebuch Titel",
+   "translation": "Titre livre d’or",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Rubrik Kleinanzeigen",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Kleinanzeigen",
+   "translation": "Rubrique petites annonces",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kleinanzeigen",
+   "kind": "name",
+   "page": 2,
+   "source": "Kleinanzeigen",
+   "translation": "Petites annonces",
+   "info": "Text"
+  },
+  {
+   "key": "name/Impressum Fläche",
+   "kind": "name",
+   "page": 2,
+   "source": "Impressum Fläche",
+   "translation": "Fond impressum",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Impressum",
+   "kind": "name",
+   "page": 2,
+   "source": "Impressum",
+   "translation": "Impressum",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kopfzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopfzeile",
+   "translation": "Surtitre"
+  },
+  {
+   "key": "style/paragraph/Ausgabe Mitte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ausgabe Mitte",
+   "translation": "Édition centre"
+  },
+  {
+   "key": "style/paragraph/Ausgabe rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ausgabe rechts",
+   "translation": "Édition droite"
+  },
+  {
+   "key": "style/paragraph/Schlagzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagzeile",
+   "translation": "Gros titre"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Sous-titre"
+  },
+  {
+   "key": "style/paragraph/Unterzeile klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile klein",
+   "translation": "Sous-titre petit"
+  },
+  {
+   "key": "style/paragraph/Bildlegende",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildlegende",
+   "translation": "Légende"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Rubrik gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik gross",
+   "translation": "Rubrique grande"
+  },
+  {
+   "key": "style/paragraph/Steckbrief",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Steckbrief",
+   "translation": "Portrait"
+  },
+  {
+   "key": "style/paragraph/Artikeltitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Artikeltitel",
+   "translation": "Titre d’article"
+  },
+  {
+   "key": "style/paragraph/Zahl Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zahl Text",
+   "translation": "Texte chiffre"
+  },
+  {
+   "key": "style/paragraph/Grundtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Grundtext",
+   "translation": "Texte courant"
+  },
+  {
+   "key": "style/paragraph/Grundtext links",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Grundtext links",
+   "translation": "Texte courant gauche"
+  },
+  {
+   "key": "style/paragraph/Programm",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Programm",
+   "translation": "Programme"
+  },
+  {
+   "key": "style/paragraph/Fusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fusszeile",
+   "translation": "Pied de page"
+  },
+  {
+   "key": "style/paragraph/Kopf klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf klein",
+   "translation": "Titre petit"
+  },
+  {
+   "key": "style/paragraph/Ausgabe klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ausgabe klein",
+   "translation": "Édition petit"
+  },
+  {
+   "key": "style/paragraph/Quiz Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Quiz Titel",
+   "translation": "Titre quiz"
+  },
+  {
+   "key": "style/paragraph/Quizfrage",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Quizfrage",
+   "translation": "Question quiz"
+  },
+  {
+   "key": "style/paragraph/Quizantwort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Quizantwort",
+   "translation": "Réponse quiz"
+  },
+  {
+   "key": "style/paragraph/Auflösung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Auflösung",
+   "translation": "Solutions"
+  },
+  {
+   "key": "style/paragraph/Sudoku Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sudoku Hinweis",
+   "translation": "Consigne sudoku"
+  },
+  {
+   "key": "style/paragraph/Wunsch Anrede",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wunsch Anrede",
+   "translation": "Vœu salutation"
+  },
+  {
+   "key": "style/paragraph/Wunsch",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wunsch",
+   "translation": "Vœu"
+  },
+  {
+   "key": "style/paragraph/Wunsch Absender",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wunsch Absender",
+   "translation": "Vœu signature"
+  },
+  {
+   "key": "style/paragraph/Anzeige",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Anzeige",
+   "translation": "Annonce"
+  },
+  {
+   "key": "style/paragraph/Zahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zahl",
+   "translation": "Chiffre"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl",
+   "translation": "Numéro de page"
+  },
+  {
+   "key": "style/paragraph/Ziffer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ziffer",
+   "translation": "Chiffre sudoku"
+  }
+ ]
+}

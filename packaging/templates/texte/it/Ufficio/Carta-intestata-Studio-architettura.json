@@ -1,0 +1,790 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Briefpapier-Architekturbuero.vte",
+  "sourceHash": "dd7cc0f6073289d3",
+  "language": "it",
+  "title": {
+    "source": "Briefpapier Firma",
+    "translation": "Carta intestata – Studio di architettura"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 19 pt #2F3E4C"
+      ],
+      "source": [
+        "Atelier Brunnhalde"
+      ],
+      "translation": [
+        "Atelier Fontanella"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Firmenzusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter SemiBold 6.8 pt Sperrung 320 #C2643C"
+      ],
+      "source": [
+        "ARCHITEKTEN AG"
+      ],
+      "translation": [
+        "ARCHITETTI SA"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Absender rechts",
+      "info": "Mengentext 50×20 mm",
+      "runs": [
+        "Inter 7.5 pt #7A7F86"
+      ],
+      "source": [
+        "Brunnhaldenstrasse 18"
+      ],
+      "translation": [
+        "Via alla Fontana 18"
+      ]
+    },
+    {
+      "key": "text/9/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Absender rechts",
+      "info": "Mengentext 50×20 mm",
+      "runs": [
+        "Inter 7.5 pt #7A7F86"
+      ],
+      "source": [
+        "8997 Rorschwil"
+      ],
+      "translation": [
+        "6949 Comano"
+      ]
+    },
+    {
+      "key": "text/9/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Absender rechts",
+      "info": "Mengentext 50×20 mm",
+      "runs": [
+        "Inter 7.5 pt #7A7F86"
+      ],
+      "source": [
+        "052 641 18 30"
+      ],
+      "translation": [
+        "091 641 18 30"
+      ]
+    },
+    {
+      "key": "text/9/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Absender rechts",
+      "info": "Mengentext 50×20 mm",
+      "runs": [
+        "Inter SemiBold 7.5 pt #C2643C"
+      ],
+      "source": [
+        "brunnhalde-architekten.ch"
+      ],
+      "translation": [
+        "atelier-fontanella.ch"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Rücksendeadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 6 pt #7A7F86"
+      ],
+      "source": [
+        "Atelier Brunnhalde · Brunnhaldenstrasse 18 · 8997 Rorschwil"
+      ],
+      "translation": [
+        "Atelier Fontanella · Via alla Fontana 18 · 6949 Comano"
+      ],
+      "style": "Absender klein"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 68×30 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Frau"
+      ],
+      "translation": [
+        "Signora"
+      ]
+    },
+    {
+      "key": "text/12/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 68×30 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Andrea Muster"
+      ],
+      "translation": [
+        "Andrea Bernasconi"
+      ]
+    },
+    {
+      "key": "text/12/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 68×30 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Rebbergstrasse 9"
+      ],
+      "translation": [
+        "Via ai Vigneti 9"
+      ]
+    },
+    {
+      "key": "text/12/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 68×30 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "8996 Oberlinden"
+      ],
+      "translation": [
+        "6950 Tesserete"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Ort und Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Rorschwil, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Comano, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 162×120 mm",
+      "runs": [
+        "Inter SemiBold 10.5 pt #22262B"
+      ],
+      "source": [
+        "Ihr Umbau an der Rebbergstrasse 9 – Offerte für die Vorprojektphase"
+      ],
+      "translation": [
+        "Ristrutturazione Via ai Vigneti 9 – offerta per il progetto di massima"
+      ],
+      "style": "Betreff"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 162×120 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Sehr geehrte Frau Muster"
+      ],
+      "translation": [
+        "Gentile Signora Bernasconi,"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 162×120 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Vielen Dank für das angenehme Gespräch auf der Baustelle. Gerne senden wir Ihnen unsere Offerte für das Vorprojekt. Sie umfasst die Bestandesaufnahme, zwei Varianten für den Grundriss im Erdgeschoss und eine erste Kostenschätzung mit einer Genauigkeit von ±25 Prozent."
+      ],
+      "translation": [
+        "La ringraziamo per il piacevole colloquio in cantiere. Con piacere Le inviamo la nostra offerta per il progetto di massima. Comprende il rilievo dello stato attuale, due varianti di pianta per il pianterreno e una prima stima dei costi con una precisione del ±25 per cento."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 162×120 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Bis Ende des nächsten Monats legen wir Ihnen die Varianten mit Skizzen und Modellfotos vor. Danach entscheiden Sie in Ruhe, mit welcher Lösung wir weiterarbeiten."
+      ],
+      "translation": [
+        "Entro la fine del mese prossimo Le presenteremo le varianti con schizzi e foto del plastico. In seguito potrà decidere con calma con quale soluzione proseguire."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/14/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 162×120 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Für Fragen bin ich jederzeit für Sie da. Ersetzen Sie diesen Text einfach durch Ihren eigenen Brief – der Absatzstil «Brieftext» sorgt für einheitliche Abstände."
+      ],
+      "translation": [
+        "Resto volentieri a Sua disposizione per qualsiasi domanda. Sostituisca semplicemente questo testo con la Sua lettera – lo stile di paragrafo «Testo lettera» garantisce spaziature uniformi."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/14/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 162×120 mm",
+      "runs": [
+        "Inter 10 pt #22262B"
+      ],
+      "source": [
+        "Freundliche Grüsse"
+      ],
+      "translation": [
+        "Cordiali saluti"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Unterschrift Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter SemiBold 10 pt #22262B"
+      ],
+      "source": [
+        "Markus Beispiel"
+      ],
+      "translation": [
+        "Marco Pedrazzini"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Unterschrift Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 8.5 pt #7A7F86"
+      ],
+      "source": [
+        "dipl. Architekt ETH SIA, Partner"
+      ],
+      "translation": [
+        "architetto dipl. PF SIA, socio"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss ADRESSE",
+      "info": "Mengentext 34×14 mm",
+      "runs": [
+        "Inter SemiBold 6 pt Sperrung 200 #C2643C"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "INDIRIZZO"
+      ]
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss ADRESSE",
+      "info": "Mengentext 34×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "Brunnhaldenstrasse 18"
+      ],
+      "translation": [
+        "Via alla Fontana 18"
+      ]
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss ADRESSE",
+      "info": "Mengentext 34×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "8997 Rorschwil"
+      ],
+      "translation": [
+        "6949 Comano"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss KONTAKT",
+      "info": "Mengentext 42×14 mm",
+      "runs": [
+        "Inter SemiBold 6 pt Sperrung 200 #C2643C"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTATTO"
+      ]
+    },
+    {
+      "key": "text/22/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss KONTAKT",
+      "info": "Mengentext 42×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "052 641 18 30"
+      ],
+      "translation": [
+        "091 641 18 30"
+      ]
+    },
+    {
+      "key": "text/22/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss KONTAKT",
+      "info": "Mengentext 42×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "info@brunnhalde-architekten.ch"
+      ],
+      "translation": [
+        "info@atelier-fontanella.ch"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss BANK",
+      "info": "Mengentext 46×14 mm",
+      "runs": [
+        "Inter SemiBold 6 pt Sperrung 200 #C2643C"
+      ],
+      "source": [
+        "BANK"
+      ],
+      "translation": [
+        "BANCA"
+      ]
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss BANK",
+      "info": "Mengentext 46×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "Regionalbank Rorschwil"
+      ],
+      "translation": [
+        "Banca regionale Ceresio"
+      ]
+    },
+    {
+      "key": "text/23/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss BANK",
+      "info": "Mengentext 46×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "IBAN CH00 0000 0000 0000 0000 0"
+      ],
+      "translation": [
+        "IBAN CH00 0000 0000 0000 0000 0"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss MWST",
+      "info": "Mengentext 34×14 mm",
+      "runs": [
+        "Inter SemiBold 6 pt Sperrung 200 #C2643C"
+      ],
+      "source": [
+        "MWST"
+      ],
+      "translation": [
+        "IVA"
+      ]
+    },
+    {
+      "key": "text/24/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss MWST",
+      "info": "Mengentext 34×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "CHE-000.000.000 MWST"
+      ],
+      "translation": [
+        "CHE-000.000.000 IVA"
+      ]
+    },
+    {
+      "key": "text/24/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss MWST",
+      "info": "Mengentext 34×14 mm",
+      "runs": [
+        "Inter 6.5 pt #7A7F86"
+      ],
+      "source": [
+        "Mitglied SIA"
+      ],
+      "translation": [
+        "Membro SIA"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Brief",
+      "kind": "name",
+      "page": 1,
+      "source": "Brief",
+      "translation": "Lettera",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Randleiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Randleiste",
+      "translation": "Banda laterale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Logo Block {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Logo Block {}",
+      "translation": "Blocco logo {}",
+      "info": "Namensmuster für 3 Objekte (Logo Block 1 … Logo Block 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Società",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firmenzusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzusatz",
+      "translation": "Complemento società",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender rechts",
+      "translation": "Mittente destra",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rücksendeadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Rücksendeadresse",
+      "translation": "Indirizzo di ritorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Rücksendeadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Rücksendeadresse",
+      "translation": "Linea indirizzo di ritorno",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Empfängeradresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Empfängeradresse",
+      "translation": "Indirizzo destinatario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort und Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort und Datum",
+      "translation": "Luogo e data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Brieftext",
+      "kind": "name",
+      "page": 1,
+      "source": "Brieftext",
+      "translation": "Testo lettera",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Name",
+      "translation": "Nome firmatario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Funktion",
+      "translation": "Funzione firmatario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Falzmarke oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Falzmarke oben",
+      "translation": "Segno di piega alto",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lochmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Lochmarke",
+      "translation": "Segno di foratura",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Falzmarke unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Falzmarke unten",
+      "translation": "Segno di piega basso",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusslinie",
+      "translation": "Linea piè di pagina",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fuss ADRESSE",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss ADRESSE",
+      "translation": "Piede INDIRIZZO",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss KONTAKT",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss KONTAKT",
+      "translation": "Piede CONTATTO",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss BANK",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss BANK",
+      "translation": "Piede BANCA",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss MWST",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss MWST",
+      "translation": "Piede IVA",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Brieftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Brieftext",
+      "translation": "Testo lettera"
+    },
+    {
+      "key": "style/paragraph/Betreff",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Betreff",
+      "translation": "Oggetto"
+    },
+    {
+      "key": "style/paragraph/Absender klein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Absender klein",
+      "translation": "Mittente piccolo"
+    }
+  ]
+}

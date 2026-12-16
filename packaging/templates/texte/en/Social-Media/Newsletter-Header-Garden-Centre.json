@@ -1,0 +1,433 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Newsletter-Kopf-Gaertnerei.vte",
+  "sourceHash": "650bbd49dbd3ee73",
+  "language": "en",
+  "title": {
+    "source": "Newsletter-Kopf Gärtnerei (2 Varianten)",
+    "translation": "Email newsletter header, garden centre (2 variants)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.5 pt fett Sperrung 220 #E7A6A1"
+      ],
+      "source": [
+        "NEWSLETTER"
+      ],
+      "translation": [
+        "NEWSLETTER"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Ausgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 9 pt #E4EDE3"
+      ],
+      "source": [
+        "Ausgabe [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Issue [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 50 pt #FBF6EC"
+      ],
+      "source": [
+        "Gartenpost"
+      ],
+      "translation": [
+        "Garden Post"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 13 pt #E4EDE3"
+      ],
+      "source": [
+        "Tipps, Aktionen und Neues aus der Gärtnerei"
+      ],
+      "translation": [
+        "Tips, offers and news from the garden centre"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Knopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.5 pt fett #24452F"
+      ],
+      "source": [
+        "Zum Gartenkalender  →"
+      ],
+      "translation": [
+        "Garden calendar  →"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 11 pt fett Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "GRÜNWERK"
+      ],
+      "translation": [
+        "VERDANT"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kopf mit Foto",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Gärtnerei & Gartenbau"
+      ],
+      "translation": [
+        "Nursery & landscaping"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kopf ohne Foto",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 11 pt fett Sperrung 180 #24452F"
+      ],
+      "source": [
+        "GRÜNWERK"
+      ],
+      "translation": [
+        "VERDANT"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kopf ohne Foto",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7 pt #24452F"
+      ],
+      "source": [
+        "Gärtnerei & Gartenbau"
+      ],
+      "translation": [
+        "Nursery & landscaping"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kopf ohne Foto",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 50 pt #24452F"
+      ],
+      "source": [
+        "Gartenpost"
+      ],
+      "translation": [
+        "Garden Post"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kopf ohne Foto",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 12 pt #1D2B22"
+      ],
+      "source": [
+        "Ausgabe [MMM] [YYYY]  ·  Tipps, Aktionen und Neues aus der Gärtnerei"
+      ],
+      "translation": [
+        "Issue [MMM] [YYYY]  ·  Tips, offers and news from the garden centre"
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Kopf mit Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf mit Foto",
+      "translation": "Header with photo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Gartenfoto",
+      "kind": "name",
+      "page": 1,
+      "source": "Gartenfoto",
+      "translation": "Garden photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausgabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausgabe",
+      "translation": "Issue",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf",
+      "translation": "Button",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Knopf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf Text",
+      "translation": "Button text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grund",
+      "translation": "Logo background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Grünwerk",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grünwerk",
+      "translation": "Logo Verdant",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Logo Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Kreis",
+      "translation": "Logo circle",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Logo Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Blatt",
+      "translation": "Logo leaf",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Ader",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Ader",
+      "translation": "Logo vein",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Logo name",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Logo tagline",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Kopf ohne Foto",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopf ohne Foto",
+      "translation": "Header without photo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zweig",
+      "kind": "name",
+      "page": 2,
+      "source": "Zweig",
+      "translation": "Branch",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Muster Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Rahmen",
+      "translation": "Pattern frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zweig Stiel",
+      "kind": "name",
+      "page": 2,
+      "source": "Zweig Stiel",
+      "translation": "Branch stem",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Blatt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Blatt {}",
+      "translation": "Leaf {}",
+      "info": "Namensmuster für 12 Objekte (Blatt 1 … Blatt 12); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Blüte",
+      "kind": "name",
+      "page": 2,
+      "source": "Blüte",
+      "translation": "Blossom",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Blüte Mitte",
+      "kind": "name",
+      "page": 2,
+      "source": "Blüte Mitte",
+      "translation": "Blossom centre",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Grundlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Grundlinie",
+      "translation": "Base line",
+      "info": "Rechteck"
+    }
+  ]
+}

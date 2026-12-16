@@ -1,0 +1,1508 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Schulreise-Infoblatt.vte",
+  "sourceHash": "34e50fab751faa5f",
+  "language": "it",
+  "title": {
+    "source": "Schulreise-Infoblatt mit Packliste",
+    "translation": "Scheda informativa – Gita scolastica"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Klasse",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.2 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Klasse 4a · Schule Mattenhof"
+      ],
+      "translation": [
+        "Classe 4A · Scuola Al Ronco"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 27 pt fett #174A63"
+      ],
+      "source": [
+        "Schulreise auf die Rietalp"
+      ],
+      "translation": [
+        "Gita scolastica all’Alpe Fiorita"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.6 pt #5F6E78"
+      ],
+      "source": [
+        "Liebe Eltern, am Donnerstag geht es mit Zug und Gondelbahn in die Berge. Hier finden Sie alles Wichtige."
+      ],
+      "translation": [
+        "Cari genitori, giovedì andiamo in montagna in treno e in cabinovia. Qui trovate tutto l’essenziale."
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Titel Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 90 #1DA1B5"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATA"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Wert Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 10 pt fett #22303A"
+      ],
+      "source": [
+        "Donnerstag, 17. Juni"
+      ],
+      "translation": [
+        "Giovedì 17 giugno"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Zusatz Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.4 pt #5F6E78"
+      ],
+      "source": [
+        "Verschiebedatum: Di 22. Juni"
+      ],
+      "translation": [
+        "Data di riserva: ma 22 giugno"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Titel Treffpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 90 #D64A3A"
+      ],
+      "source": [
+        "TREFFPUNKT"
+      ],
+      "translation": [
+        "RITROVO"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Wert Treffpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11.5 pt fett #22303A"
+      ],
+      "source": [
+        "07.45 Uhr"
+      ],
+      "translation": [
+        "ore 7.45"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Zusatz Treffpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.4 pt #5F6E78"
+      ],
+      "source": [
+        "Bahnhof Seeberg, Perron 2"
+      ],
+      "translation": [
+        "Montelago, binario 2"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Titel Rückkehr",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 90 #6BAF5B"
+      ],
+      "source": [
+        "RÜCKKEHR"
+      ],
+      "translation": [
+        "RIENTRO"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Wert Rückkehr",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11.5 pt fett #22303A"
+      ],
+      "source": [
+        "ca. 17.15 Uhr"
+      ],
+      "translation": [
+        "verso le ore 17.15"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Zusatz Rückkehr",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.4 pt #5F6E78"
+      ],
+      "source": [
+        "am gleichen Ort"
+      ],
+      "translation": [
+        "allo stesso posto"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Titel Kosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 90 #F4B740"
+      ],
+      "source": [
+        "KOSTEN"
+      ],
+      "translation": [
+        "COSTO"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Wert Kosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11.5 pt fett #22303A"
+      ],
+      "source": [
+        "Fr. 15.–"
+      ],
+      "translation": [
+        "CHF 15.–"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Kachel Zusatz Kosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.4 pt #5F6E78"
+      ],
+      "source": [
+        "bitte bis 11. Juni in bar"
+      ],
+      "translation": [
+        "in contanti entro l’11 giugno"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Titel Programm",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 15 pt fett #174A63"
+      ],
+      "source": [
+        "Programm"
+      ],
+      "translation": [
+        "Programma"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 07.45",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "07.45"
+      ],
+      "translation": [
+        "07.45"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 07.45",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Treffpunkt Bahnhof, Zug nach Rietbach"
+      ],
+      "translation": [
+        "Ritrovo in stazione, treno per Valfonte"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 09.10",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "09.10"
+      ],
+      "translation": [
+        "09.10"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 09.10",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Gondelbahn auf die Rietalp"
+      ],
+      "translation": [
+        "Cabinovia fino all’Alpe Fiorita"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 09.45",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "09.45"
+      ],
+      "translation": [
+        "09.45"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 09.45",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Znüni beim Alpspielplatz"
+      ],
+      "translation": [
+        "Spuntino al parco giochi dell’alpe"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 10.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "10.30"
+      ],
+      "translation": [
+        "10.30"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 10.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Wanderung zum Alpsee (ca. 1¼ Std.)"
+      ],
+      "translation": [
+        "Escursione al laghetto (ca. 1¼ ore)"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 12.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "12.00"
+      ],
+      "translation": [
+        "12.00"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 12.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Grillieren und Spielen am See"
+      ],
+      "translation": [
+        "Grigliata e giochi al lago"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 14.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "14.30"
+      ],
+      "translation": [
+        "14.30"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 14.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Abstieg zur Gondelbahn"
+      ],
+      "translation": [
+        "Discesa alla cabinovia"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Zeit 17.15",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #1DA1B5"
+      ],
+      "source": [
+        "17.15"
+      ],
+      "translation": [
+        "17.15"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Programmpunkt 17.15",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Ankunft Bahnhof Seeberg"
+      ],
+      "translation": [
+        "Arrivo alla stazione di Montelago"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Titel Packliste",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11.5 pt fett #174A63"
+      ],
+      "source": [
+        "Das kommt in den Rucksack"
+      ],
+      "translation": [
+        "Nello zaino"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste gute Wanderschuhe",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "gute Wanderschuhe"
+      ],
+      "translation": [
+        "buone scarpe da escursione"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Regenjacke",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Regenjacke"
+      ],
+      "translation": [
+        "giacca antipioggia"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Sonnenhut, Sonnencreme",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Sonnenhut, Sonnencreme"
+      ],
+      "translation": [
+        "cappello e crema solare"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Trinkflasche (mind. 1 l)",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Trinkflasche (mind. 1 l)"
+      ],
+      "translation": [
+        "borraccia (almeno 1 l)"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Znüni und Zmittag",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Znüni und Zmittag"
+      ],
+      "translation": [
+        "spuntino e pranzo al sacco"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Wurst zum Grillieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Wurst zum Grillieren"
+      ],
+      "translation": [
+        "cervelat da grigliare"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Pflaster, ev. Medikamente",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Pflaster, ev. Medikamente"
+      ],
+      "translation": [
+        "cerotti, ev. medicamenti"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Badesachen (freiwillig)",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Badesachen (freiwillig)"
+      ],
+      "translation": [
+        "costume da bagno (facoltativo)"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Packliste Halbtax/Junior-Karte",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Halbtax/Junior-Karte"
+      ],
+      "translation": [
+        "metà-prezzo/carta Junior"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Titel Wetter",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11 pt fett #174A63"
+      ],
+      "source": [
+        "Unsicheres Wetter?"
+      ],
+      "translation": [
+        "Tempo incerto?"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Text Wetter",
+      "info": "Mengentext 120×12 mm",
+      "runs": [
+        "Atkinson Hyperlegible 8.8 pt #22303A",
+        "Atkinson Hyperlegible 8.8 pt fett #D64A3A",
+        "Atkinson Hyperlegible 8.8 pt #22303A"
+      ],
+      "source": [
+        "Ab 06.30 Uhr steht auf unserer Website, ob die Reise stattfindet. Im Notfall erreichen Sie uns unter ",
+        "079 555 23 41",
+        " (Frau Keller)."
+      ],
+      "translation": [
+        "Dalle ore 6.30 il nostro sito indica se la gita ha luogo. In caso d’urgenza potete raggiungerci al numero ",
+        "079 555 23 41",
+        " (signora Pedrazzini)."
+      ]
+    },
+    {
+      "key": "qr/80/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "QR Wetterinfo",
+      "info": "QR-Code (url): url",
+      "source": "https://www.schule-mattenhof.ch/schulreise",
+      "translation": "https://www.scuola-alronco.ch/gita"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "QR Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #5F6E78"
+      ],
+      "source": [
+        "aktuelle"
+      ],
+      "translation": [
+        "info"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/81/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "QR Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #5F6E78"
+      ],
+      "source": [
+        "Info"
+      ],
+      "translation": [
+        "attuali"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Hinweis abtrennen",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #5F6E78"
+      ],
+      "source": [
+        "hier abtrennen"
+      ],
+      "translation": [
+        "da staccare"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Talon Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11 pt fett #D64A3A"
+      ],
+      "source": [
+        "Rückmeldung bis Freitag, 11. Juni"
+      ],
+      "translation": [
+        "Risposta entro venerdì 11 giugno"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Talon Teilnahme",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Unser Kind nimmt an der Schulreise teil."
+      ],
+      "translation": [
+        "L’allievo partecipa alla gita scolastica."
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Talon Baden",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9 pt #22303A"
+      ],
+      "source": [
+        "Es darf unter Aufsicht im See baden."
+      ],
+      "translation": [
+        "Può fare il bagno nel lago sotto sorveglianza."
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Talon Allergien",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8.5 pt #5F6E78"
+      ],
+      "source": [
+        "Allergien / Medikamente:"
+      ],
+      "translation": [
+        "Allergie / medicamenti:"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Beschriftung Name des Kindes",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.2 pt #5F6E78"
+      ],
+      "source": [
+        "Name des Kindes"
+      ],
+      "translation": [
+        "Nome dell’allievo"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schulreise",
+      "object": "Beschriftung Unterschrift Eltern",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.2 pt #5F6E78"
+      ],
+      "source": [
+        "Unterschrift Eltern"
+      ],
+      "translation": [
+        "Firma dei genitori"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Schulreise",
+      "kind": "name",
+      "page": 1,
+      "source": "Schulreise",
+      "translation": "Gita scolastica",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bergsee",
+      "kind": "name",
+      "page": 1,
+      "source": "Bergsee",
+      "translation": "Lago alpino",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schräge Kante",
+      "kind": "name",
+      "page": 1,
+      "source": "Schräge Kante",
+      "translation": "Bordo obliquo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Etichetta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Klasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Klasse",
+      "translation": "Classe",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Datum",
+      "translation": "Riquadro data",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Marke Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Marke Datum",
+      "translation": "Segno riquadro data",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kachel Titel Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Datum",
+      "translation": "Titolo riquadro data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Datum",
+      "translation": "Valore riquadro data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Datum",
+      "translation": "Nota riquadro data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Treffpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Treffpunkt",
+      "translation": "Riquadro ritrovo",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Marke Treffpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Marke Treffpunkt",
+      "translation": "Segno riquadro ritrovo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kachel Titel Treffpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Treffpunkt",
+      "translation": "Titolo riquadro ritrovo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Treffpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Treffpunkt",
+      "translation": "Valore riquadro ritrovo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Treffpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Treffpunkt",
+      "translation": "Nota riquadro ritrovo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Rückkehr",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Rückkehr",
+      "translation": "Riquadro rientro",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Marke Rückkehr",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Marke Rückkehr",
+      "translation": "Segno riquadro rientro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kachel Titel Rückkehr",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Rückkehr",
+      "translation": "Titolo riquadro rientro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Rückkehr",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Rückkehr",
+      "translation": "Valore riquadro rientro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Rückkehr",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Rückkehr",
+      "translation": "Nota riquadro rientro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Kosten",
+      "translation": "Riquadro costo",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Marke Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Marke Kosten",
+      "translation": "Segno riquadro costo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kachel Titel Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Kosten",
+      "translation": "Titolo riquadro costo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Kosten",
+      "translation": "Valore riquadro costo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Kosten",
+      "translation": "Nota riquadro costo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Programm",
+      "translation": "Titolo programma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm",
+      "translation": "Programma",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Zeitleiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeitleiste",
+      "translation": "Linea del tempo",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zeit {}",
+      "translation": "Ora {}",
+      "info": "Namensmuster für 7 Objekte (Zeit 07.45 … Zeit 17.15); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Punkt {}",
+      "translation": "Punto {}",
+      "info": "Namensmuster für 7 Objekte (Punkt 07.45 … Punkt 17.15); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Programmpunkt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Programmpunkt {}",
+      "translation": "Tappa {}",
+      "info": "Namensmuster für 7 Objekte (Programmpunkt 07.45 … Programmpunkt 17.15); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Packliste Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Fläche",
+      "translation": "Riquadro lista",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Packliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Packliste",
+      "translation": "Titolo lista",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen gute Wanderschuhe",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen gute Wanderschuhe",
+      "translation": "Casella buone scarpe da escursione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste gute Wanderschuhe",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste gute Wanderschuhe",
+      "translation": "Lista buone scarpe da escursione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Regenjacke",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Regenjacke",
+      "translation": "Casella giacca antipioggia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Regenjacke",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Regenjacke",
+      "translation": "Lista giacca antipioggia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Sonnenhut, Sonnencreme",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Sonnenhut, Sonnencreme",
+      "translation": "Casella cappello e crema solare",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Sonnenhut, Sonnencreme",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Sonnenhut, Sonnencreme",
+      "translation": "Lista cappello e crema solare",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Trinkflasche (mind. 1 l)",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Trinkflasche (mind. 1 l)",
+      "translation": "Casella borraccia (almeno 1 l)",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Trinkflasche (mind. 1 l)",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Trinkflasche (mind. 1 l)",
+      "translation": "Lista borraccia (almeno 1 l)",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Znüni und Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Znüni und Zmittag",
+      "translation": "Casella spuntino e pranzo al sacco",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Znüni und Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Znüni und Zmittag",
+      "translation": "Lista spuntino e pranzo al sacco",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Wurst zum Grillieren",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Wurst zum Grillieren",
+      "translation": "Casella cervelat da grigliare",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Wurst zum Grillieren",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Wurst zum Grillieren",
+      "translation": "Lista cervelat da grigliare",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Pflaster, ev. Medikamente",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Pflaster, ev. Medikamente",
+      "translation": "Casella cerotti, ev. medicamenti",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Pflaster, ev. Medikamente",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Pflaster, ev. Medikamente",
+      "translation": "Lista cerotti, ev. medicamenti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Badesachen (freiwillig)",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Badesachen (freiwillig)",
+      "translation": "Casella costume da bagno (facoltativo)",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Badesachen (freiwillig)",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Badesachen (freiwillig)",
+      "translation": "Lista costume da bagno (facoltativo)",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Halbtax/Junior-Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Halbtax/Junior-Karte",
+      "translation": "Casella metà-prezzo/carta Junior",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packliste Halbtax/Junior-Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste Halbtax/Junior-Karte",
+      "translation": "Lista metà-prezzo/carta Junior",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wetter Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Wetter Fläche",
+      "translation": "Riquadro meteo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Wetter",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Wetter",
+      "translation": "Titolo meteo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Wetter",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Wetter",
+      "translation": "Testo meteo",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Wetterinfo",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Wetterinfo",
+      "translation": "QR info meteo",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Hinweis",
+      "translation": "Indicazione QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hinweis Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Fläche",
+      "translation": "Riquadro indicazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis abtrennen",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis abtrennen",
+      "translation": "Indicazione da staccare",
+      "info": "Text"
+    },
+    {
+      "key": "name/Talon Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Talon Titel",
+      "translation": "Titolo tagliando",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Teilnahme",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Teilnahme",
+      "translation": "Casella partecipazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Talon Teilnahme",
+      "kind": "name",
+      "page": 1,
+      "source": "Talon Teilnahme",
+      "translation": "Tagliando partecipazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Baden",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Baden",
+      "translation": "Casella bagno",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Talon Baden",
+      "kind": "name",
+      "page": 1,
+      "source": "Talon Baden",
+      "translation": "Tagliando bagno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Talon Allergien",
+      "kind": "name",
+      "page": 1,
+      "source": "Talon Allergien",
+      "translation": "Tagliando allergie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Allergien",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Allergien",
+      "translation": "Linea allergie",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Linie Name des Kindes",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name des Kindes",
+      "translation": "Linea nome dell’allievo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beschriftung Name des Kindes",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschriftung Name des Kindes",
+      "translation": "Didascalia nome dell’allievo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Unterschrift Eltern",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Unterschrift Eltern",
+      "translation": "Linea firma dei genitori",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beschriftung Unterschrift Eltern",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschriftung Unterschrift Eltern",
+      "translation": "Didascalia firma dei genitori",
+      "info": "Text"
+    }
+  ]
+}

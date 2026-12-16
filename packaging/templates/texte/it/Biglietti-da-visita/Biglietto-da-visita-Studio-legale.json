@@ -1,0 +1,401 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Anwaltskanzlei.vte",
+ "sourceHash": "f233447a1d666f5f",
+ "language": "it",
+ "title": {
+  "source": "Visitenkarte Anwaltskanzlei",
+  "translation": "Biglietto da visita – Studio legale"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kanzleiname",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Caslon Text 10.5 pt Sperrung 220 #b39555"
+   ],
+   "source": [
+    "KELLER IMHOF"
+   ],
+   "translation": [
+    "BIANCHI RUSCA"
+   ],
+   "style": "Kanzlei"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kanzleizusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.6 pt fett Sperrung 260 #f7f2e6"
+   ],
+   "source": [
+    "RECHTSANWÄLTE · NOTARE"
+   ],
+   "translation": [
+    "AVVOCATI · NOTAI"
+   ]
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Caslon Text 11 pt #183a2e"
+   ],
+   "source": [
+    "Dr. iur. Anna Keller"
+   ],
+   "translation": [
+    "Avv. dott. Anna Bianchi"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.6 pt fett Sperrung 220 #8c7038"
+   ],
+   "source": [
+    "RECHTSANWÄLTIN · PARTNERIN"
+   ],
+   "translation": [
+    "AVVOCATA · SOCIA"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Fachgebiete",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.6 pt fett Sperrung 220 #8c7038"
+   ],
+   "source": [
+    "FACHGEBIETE"
+   ],
+   "translation": [
+    "SETTORI"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Fachgebiete",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Caslon Text 7.2 pt kursiv #183a2e"
+   ],
+   "source": [
+    "Familienrecht · Erbrecht · Vertragsrecht"
+   ],
+   "translation": [
+    "Diritto di famiglia · Successioni · Contratti"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 70×14 mm",
+   "runs": [
+    "Source Sans 3 6.6 pt #183a2e"
+   ],
+   "source": [
+    "Bahnhofstrasse 21, 8400 Winterthur"
+   ],
+   "translation": [
+    "Viale Stazione 21, 6500 Bellinzona"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/42/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 70×14 mm",
+   "runs": [
+    "Source Sans 3 6.6 pt #183a2e"
+   ],
+   "source": [
+    "052 555 31 70 · anna.keller@keller-imhof.ch"
+   ],
+   "translation": [
+    "091 555 31 70 · anna.bianchi@bianchi-rusca.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/42/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 70×14 mm",
+   "runs": [
+    "Source Sans 3 6.6 pt #183a2e"
+   ],
+   "source": [
+    "keller-imhof.ch"
+   ],
+   "translation": [
+    "bianchi-rusca.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Grafica",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen",
+   "translation": "Cornice dorata",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Säule",
+   "kind": "name",
+   "page": 1,
+   "source": "Säule",
+   "translation": "Colonna",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Deckplatte",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckplatte",
+   "translation": "Abaco",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kapitell",
+   "kind": "name",
+   "page": 1,
+   "source": "Kapitell",
+   "translation": "Capitello",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Volute",
+   "kind": "name",
+   "page": 1,
+   "source": "Volute",
+   "translation": "Voluta",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Volutenauge",
+   "kind": "name",
+   "page": 1,
+   "source": "Volutenauge",
+   "translation": "Occhio della voluta",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Schaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Schaft",
+   "translation": "Fusto",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kannelur",
+   "kind": "name",
+   "page": 1,
+   "source": "Kannelur",
+   "translation": "Scanalatura",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Basis oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Basis oben",
+   "translation": "Base sopra",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Basis unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Basis unten",
+   "translation": "Base sotto",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kanzleiname",
+   "kind": "name",
+   "page": 1,
+   "source": "Kanzleiname",
+   "translation": "Nome dello studio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Goldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldlinie",
+   "translation": "Filetto dorato",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kanzleizusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Kanzleizusatz",
+   "translation": "Descrittore dello studio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Text",
+   "translation": "Testo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Randstreifen",
+   "kind": "name",
+   "page": 2,
+   "source": "Randstreifen",
+   "translation": "Striscia laterale",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 2,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Fachgebiete",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Fachgebiete",
+   "translation": "Rubrica settori",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fachgebiete",
+   "kind": "name",
+   "page": 2,
+   "source": "Fachgebiete",
+   "translation": "Settori",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kanzlei",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kanzlei",
+   "translation": "Studio"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Riga etichetta"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contatto"
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kunstdrucke-Botanik.vte",
+ "sourceHash": "b0202a9f021ab1db",
+ "language": "it",
+ "title": {
+  "source": "Botanische Kunstdrucke (3 Blätter)",
+  "translation": "Stampe botaniche (3 fogli)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel I",
+   "object": "Kopfzeile",
+   "info": "Mengentext 170×6 mm",
+   "runs": [
+    "EB Garamond 8.5 pt Sperrung 320 #4d6a45"
+   ],
+   "source": [
+    "ALPENFLORA · TAFEL I"
+   ],
+   "translation": [
+    "FLORA ALPINA · TAVOLA I"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel I",
+   "object": "Lateinischer Name",
+   "info": "Mengentext 174×12 mm",
+   "runs": [
+    "EB Garamond 21 pt kursiv #3a3127"
+   ],
+   "source": [
+    "Gentiana acaulis L."
+   ],
+   "translation": [
+    "Gentiana acaulis L."
+   ],
+   "style": "Lateinischer Name"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel I",
+   "object": "Deutscher Name",
+   "info": "Mengentext 174×7 mm",
+   "runs": [
+    "EB Garamond 11.5 pt Sperrung 220 #4d6a45"
+   ],
+   "source": [
+    "STÄNGELLOSER ENZIAN"
+   ],
+   "translation": [
+    "GENZIANA DI KOCH"
+   ],
+   "style": "Deutscher Name"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel I",
+   "object": "Familie",
+   "info": "Mengentext 174×6 mm",
+   "runs": [
+    "EB Garamond 9.5 pt kursiv #8a6a43"
+   ],
+   "source": [
+    "Gentianaceae · Enziangewächse"
+   ],
+   "translation": [
+    "Gentianaceae · Genzianacee"
+   ],
+   "style": "Familie"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel I",
+   "object": "Blühzeit",
+   "info": "Mengentext 174×6 mm",
+   "runs": [
+    "EB Garamond 8.5 pt #3a3127"
+   ],
+   "source": [
+    "Blüht von Mai bis August auf Bergwiesen, 1400 bis 3000 m ü. M."
+   ],
+   "translation": [
+    "Fiorisce da maggio ad agosto nei prati di montagna, da 1400 a 3000 m di quota."
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tafel II",
+   "object": "Kopfzeile",
+   "info": "Mengentext 170×6 mm",
+   "runs": [
+    "EB Garamond 8.5 pt Sperrung 320 #4d6a45"
+   ],
+   "source": [
+    "ALPENFLORA · TAFEL II"
+   ],
+   "translation": [
+    "FLORA ALPINA · TAVOLA II"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tafel II",
+   "object": "Lateinischer Name",
+   "info": "Mengentext 174×12 mm",
+   "runs": [
+    "EB Garamond 21 pt kursiv #3a3127"
+   ],
+   "source": [
+    "Leontopodium nivale subsp. alpinum"
+   ],
+   "translation": [
+    "Leontopodium nivale subsp. alpinum"
+   ],
+   "style": "Lateinischer Name"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tafel II",
+   "object": "Deutscher Name",
+   "info": "Mengentext 174×7 mm",
+   "runs": [
+    "EB Garamond 11.5 pt Sperrung 220 #4d6a45"
+   ],
+   "source": [
+    "EDELWEISS"
+   ],
+   "translation": [
+    "STELLA ALPINA"
+   ],
+   "style": "Deutscher Name"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tafel II",
+   "object": "Familie",
+   "info": "Mengentext 174×6 mm",
+   "runs": [
+    "EB Garamond 9.5 pt kursiv #8a6a43"
+   ],
+   "source": [
+    "Asteraceae · Korbblütler"
+   ],
+   "translation": [
+    "Asteraceae · Asteracee"
+   ],
+   "style": "Familie"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tafel II",
+   "object": "Blühzeit",
+   "info": "Mengentext 174×6 mm",
+   "runs": [
+    "EB Garamond 8.5 pt #3a3127"
+   ],
+   "source": [
+    "Blüht von Juli bis September auf Kalkfelsen, 1800 bis 3000 m ü. M."
+   ],
+   "translation": [
+    "Fiorisce da luglio a settembre sulle rocce calcaree, da 1800 a 3000 m di quota."
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Tafel III",
+   "object": "Kopfzeile",
+   "info": "Mengentext 170×6 mm",
+   "runs": [
+    "EB Garamond 8.5 pt Sperrung 320 #4d6a45"
+   ],
+   "source": [
+    "ALPENFLORA · TAFEL III"
+   ],
+   "translation": [
+    "FLORA ALPINA · TAVOLA III"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Tafel III",
+   "object": "Lateinischer Name",
+   "info": "Mengentext 174×12 mm",
+   "runs": [
+    "EB Garamond 21 pt kursiv #3a3127"
+   ],
+   "source": [
+    "Rhododendron ferrugineum L."
+   ],
+   "translation": [
+    "Rhododendron ferrugineum L."
+   ],
+   "style": "Lateinischer Name"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Tafel III",
+   "object": "Deutscher Name",
+   "info": "Mengentext 174×7 mm",
+   "runs": [
+    "EB Garamond 11.5 pt Sperrung 220 #4d6a45"
+   ],
+   "source": [
+    "ROSTBLÄTTRIGE ALPENROSE"
+   ],
+   "translation": [
+    "RODODENDRO ROSSO"
+   ],
+   "style": "Deutscher Name"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Tafel III",
+   "object": "Familie",
+   "info": "Mengentext 174×6 mm",
+   "runs": [
+    "EB Garamond 9.5 pt kursiv #8a6a43"
+   ],
+   "source": [
+    "Ericaceae · Heidekrautgewächse"
+   ],
+   "translation": [
+    "Ericaceae · Ericacee"
+   ],
+   "style": "Familie"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Tafel III",
+   "object": "Blühzeit",
+   "info": "Mengentext 174×6 mm",
+   "runs": [
+    "EB Garamond 8.5 pt #3a3127"
+   ],
+   "source": [
+    "Blüht von Juni bis August in Zwergstrauchheiden, 1500 bis 2500 m ü. M."
+   ],
+   "translation": [
+    "Fiorisce da giugno ad agosto nelle brughiere di arbusti nani, da 1500 a 2500 m di quota."
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Tafel I",
+   "kind": "name",
+   "page": 1,
+   "source": "Tafel I",
+   "translation": "Tavola I",
+   "info": "Seite, Bild (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (3×)"
+  },
+  {
+   "key": "name/Rahmen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen aussen",
+   "translation": "Cornice esterna",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Rahmen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen innen",
+   "translation": "Cornice interna",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Occhiello",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Filetto decorativo",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Lateinischer Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Lateinischer Name",
+   "translation": "Nome latino",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Deutscher Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Deutscher Name",
+   "translation": "Nome comune",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Zierpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierpunkt",
+   "translation": "Punto decorativo",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Familie",
+   "kind": "name",
+   "page": 1,
+   "source": "Familie",
+   "translation": "Famiglia",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Blühzeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Blühzeit",
+   "translation": "Fioritura",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Tafel II",
+   "kind": "name",
+   "page": 2,
+   "source": "Tafel II",
+   "translation": "Tavola II",
+   "info": "Seite, Bild (2×)"
+  },
+  {
+   "key": "name/Tafel III",
+   "kind": "name",
+   "page": 3,
+   "source": "Tafel III",
+   "translation": "Tavola III",
+   "info": "Seite, Bild (2×)"
+  },
+  {
+   "key": "style/paragraph/Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf",
+   "translation": "Intestazione"
+  },
+  {
+   "key": "style/paragraph/Lateinischer Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lateinischer Name",
+   "translation": "Nome latino"
+  },
+  {
+   "key": "style/paragraph/Deutscher Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Deutscher Name",
+   "translation": "Nome comune"
+  },
+  {
+   "key": "style/paragraph/Familie",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Familie",
+   "translation": "Famiglia"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Indicazione"
+  }
+ ]
+}

@@ -1005,6 +1005,30 @@
         <source>Der Text lässt sich im PDF weder suchen noch kopieren.</source>
         <translation>PDF 中的文本既无法搜索也无法复制。</translation>
     </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>第 %1 页：%2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ungültige QR-Rechnung(en)</source>
+        <translation>
+            <numerusform>%n 个无效的 QR 账单</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Statt des Swiss QR Code steht eine Warnung. %1</source>
+        <translation>Swiss QR Code 的位置显示警告。%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QR-Rechnung(en) skaliert</source>
+        <translation>
+            <numerusform>%n 个 QR 账单被缩放</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Zahlteil und Empfangsschein müssen genau 210 × 105 mm messen, der QR-Code 46 × 46 mm.</source>
+        <translation>付款部分和收据必须正好为 210 × 105 mm，二维码为 46 × 46 mm。</translation>
+    </message>
     <message numerus="yes">
         <source>%n Bitmap(s) mit weniger als 150 dpi</source>
         <translation>
@@ -1052,6 +1076,26 @@
     <message>
         <source>Leuchtende RGB-Farben können im Druck matter wirken.</source>
         <translation>鲜艳的 RGB 颜色在印刷中可能显得较暗淡。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n): Datei fehlt</source>
+        <translation>
+            <numerusform>%n 个置入的页面：文件缺失</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Ausgegeben wird der zuletzt gesehene Stand, gespeichert im Dokument.</source>
+        <translation>输出使用保存在文档中的最后所见版本。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n) ohne Inhalt</source>
+        <translation>
+            <numerusform>%n 个置入的页面没有内容</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.</source>
+        <translation>源页面缺失或页面显示自身；对象保持为空。</translation>
     </message>
     <message>
         <source>Schrift fehlt: %1</source>
@@ -1538,8 +1582,28 @@
         <translation>应用</translation>
     </message>
     <message>
+        <source>Die Ausgabe wurde abgebrochen.</source>
+        <translation>输出已取消。</translation>
+    </message>
+    <message>
+        <source>Das 3D-Objekt liess sich nicht rechnen.</source>
+        <translation>无法渲染 3D 对象。</translation>
+    </message>
+    <message>
+        <source>3D-Objekte werden für die Ausgabe gerechnet …</source>
+        <translation>正在为输出渲染 3D 对象…</translation>
+    </message>
+    <message>
         <source>Abbrechen</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>3D-Objekte werden in Druckauflösung gerechnet …</source>
+        <translation>正在以打印分辨率渲染 3D 对象…</translation>
+    </message>
+    <message>
+        <source>Ausgabe vorbereiten</source>
+        <translation>准备输出</translation>
     </message>
     <message>
         <source>Verschieben</source>
@@ -1656,6 +1720,14 @@
     <message>
         <source>Masterseite</source>
         <translation>主页面</translation>
+    </message>
+    <message>
+        <source>%1 aus diesem Dokument</source>
+        <translation>此文档中的%1</translation>
+    </message>
+    <message>
+        <source>%1 aus %2</source>
+        <translation>%2 中的%1</translation>
     </message>
     <message>
         <source>Gruppe aus %1 Objekten</source>
@@ -1892,6 +1964,10 @@
     <message>
         <source>QR-Code</source>
         <translation>二维码</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>QR 账单</translation>
     </message>
     <message>
         <source>SuperClip</source>
@@ -2574,6 +2650,10 @@
         <translation>无法创建文件夹 %1。</translation>
     </message>
     <message>
+        <source>Verknüpfte Dokumente</source>
+        <translation>链接的文档</translation>
+    </message>
+    <message>
         <source>Schriften</source>
         <translation>字体</translation>
     </message>
@@ -2616,6 +2696,14 @@
     <message>
         <source>Achtung, geringe Auflösung für den Druck:</source>
         <translation>注意，打印分辨率过低：</translation>
+    </message>
+    <message>
+        <source>Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):</source>
+        <translation>来自其他文档的置入页面（文件夹「%1」）：</translation>
+    </message>
+    <message>
+        <source>%1 – Datei fehlt (im Dokument steht der zuletzt gesehene Stand)</source>
+        <translation>%1 – 文件缺失（文档中保存的是最后所见版本）</translation>
     </message>
     <message>
         <source>PDF: %1</source>
@@ -3008,6 +3096,370 @@
     <message>
         <source>Eigene Vorlagen</source>
         <translation>我的模板</translation>
+    </message>
+    <message>
+        <source>Der Betrag darf nicht negativ sein.</source>
+        <translation>金额不能为负数。</translation>
+    </message>
+    <message>
+        <source>«%1» ist kein Betrag.</source>
+        <translation>「%1」不是有效金额。</translation>
+    </message>
+    <message>
+        <source>Der Betrag hat mehr als zwei Nachkommastellen.</source>
+        <translation>金额的小数位超过两位。</translation>
+    </message>
+    <message>
+        <source>Der Betrag ist zu gross (höchstens 999 999 999.99).</source>
+        <translation>金额过大（最多 999 999 999.99）。</translation>
+    </message>
+    <message>
+        <source>Der Name fehlt.</source>
+        <translation>缺少名称。</translation>
+    </message>
+    <message>
+        <source>Der Name darf höchstens 70 Zeichen haben (jetzt %1).</source>
+        <translation>名称最多 70 个字符（当前 %1 个）。</translation>
+    </message>
+    <message>
+        <source>Die Strasse darf höchstens 70 Zeichen haben.</source>
+        <translation>街道最多 70 个字符。</translation>
+    </message>
+    <message>
+        <source>Die Hausnummer darf höchstens 16 Zeichen haben.</source>
+        <translation>门牌号最多 16 个字符。</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl fehlt.</source>
+        <translation>缺少邮编。</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl darf höchstens 16 Zeichen haben.</source>
+        <translation>邮编最多 16 个字符。</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl ohne Landeskennzeichen eingeben (z. B. 8000 statt CH-8000).</source>
+        <translation>输入邮编时不要带国家前缀（例如 8000 而不是 CH-8000）。</translation>
+    </message>
+    <message>
+        <source>Der Ort fehlt.</source>
+        <translation>缺少城市。</translation>
+    </message>
+    <message>
+        <source>Der Ort darf höchstens 35 Zeichen haben (jetzt %1).</source>
+        <translation>城市最多 35 个字符（当前 %1 个）。</translation>
+    </message>
+    <message>
+        <source>Das Land fehlt (zweistelliger Code, z. B. CH).</source>
+        <translation>缺少国家（两位字母代码，例如 CH）。</translation>
+    </message>
+    <message>
+        <source>Das Land muss ein zweistelliger Code sein (z. B. CH, LI, DE).</source>
+        <translation>国家必须是两位字母代码（例如 CH、LI、DE）。</translation>
+    </message>
+    <message>
+        <source>Das Zeichen «%1» ist in der QR-Rechnung nicht erlaubt.</source>
+        <translation>QR 账单中不允许使用字符「%1」。</translation>
+    </message>
+    <message>
+        <source>Das Konto (IBAN) fehlt.</source>
+        <translation>缺少账户 (IBAN)。</translation>
+    </message>
+    <message>
+        <source>Die IBAN muss mit CH oder LI beginnen.</source>
+        <translation>IBAN 必须以 CH 或 LI 开头。</translation>
+    </message>
+    <message>
+        <source>Die IBAN muss 21 Zeichen lang sein (ohne Leerzeichen), sie hat %1.</source>
+        <translation>IBAN 必须为 21 个字符（不含空格），当前为 %1 个。</translation>
+    </message>
+    <message>
+        <source>Die IBAN darf nur Buchstaben und Ziffern enthalten.</source>
+        <translation>IBAN 只能包含字母和数字。</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer der IBAN stimmt nicht – bitte die IBAN kontrollieren.</source>
+        <translation>IBAN 校验位不正确，请检查 IBAN。</translation>
+    </message>
+    <message>
+        <source>Zahlbar an</source>
+        <translation>收款方</translation>
+    </message>
+    <message>
+        <source>Als Währung sind nur CHF und EUR erlaubt.</source>
+        <translation>货币只能为 CHF 或 EUR。</translation>
+    </message>
+    <message>
+        <source>Der Betrag muss mindestens 0.01 sein (0.00 nur mit der Mitteilung «NICHT ZUR ZAHLUNG VERWENDEN»).</source>
+        <translation>金额至少为 0.01（0.00 仅可与附言「DO NOT USE FOR PAYMENT」一起使用）。</translation>
+    </message>
+    <message>
+        <source>Zahlbar durch</source>
+        <translation>付款方</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz (QRR) ist nur mit einer QR-IBAN erlaubt (Institut 30000–31999); mit dieser IBAN eine Creditor Reference (SCOR) oder keine Referenz wählen.</source>
+        <translation>QR 参考号 (QRR) 只能与 QR-IBAN（机构号 30000–31999）一起使用；此 IBAN 请选择 Creditor Reference (SCOR) 或无参考号。</translation>
+    </message>
+    <message>
+        <source>QR-IBAN und QR-Referenz sind nur für Rechnungen in CHF erlaubt; für EUR eine IBAN mit Creditor Reference oder ohne Referenz verwenden.</source>
+        <translation>QR-IBAN 和 QR 参考号仅允许用于 CHF 账单；EUR 请使用带 Creditor Reference 或无参考号的 IBAN。</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz fehlt.</source>
+        <translation>缺少 QR 参考号。</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz muss aus 27 Ziffern bestehen (jetzt %1 Zeichen).</source>
+        <translation>QR 参考号必须由 27 位数字组成（当前 %1 个字符）。</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz darf nicht nur aus Nullen bestehen.</source>
+        <translation>QR 参考号不能全为零。</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer der QR-Referenz stimmt nicht (richtig wäre %1).</source>
+        <translation>QR 参考号的校验位不正确（正确值应为 %1）。</translation>
+    </message>
+    <message>
+        <source>Mit einer QR-IBAN ist nur die QR-Referenz (QRR) erlaubt.</source>
+        <translation>使用 QR-IBAN 时只允许 QR 参考号 (QRR)。</translation>
+    </message>
+    <message>
+        <source>Die Creditor Reference fehlt.</source>
+        <translation>缺少 Creditor Reference。</translation>
+    </message>
+    <message>
+        <source>Die Creditor Reference muss mit RF beginnen und 5 bis 25 Buchstaben und Ziffern haben.</source>
+        <translation>Creditor Reference 必须以 RF 开头，由 5 到 25 个字母和数字组成。</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffern der Creditor Reference stimmen nicht.</source>
+        <translation>Creditor Reference 的校验位不正确。</translation>
+    </message>
+    <message>
+        <source>Mit einer QR-IBAN ist eine QR-Referenz (QRR) nötig.</source>
+        <translation>使用 QR-IBAN 时必须有 QR 参考号 (QRR)。</translation>
+    </message>
+    <message>
+        <source>Ohne Referenz (NON) muss das Feld Referenz leer bleiben.</source>
+        <translation>无参考号 (NON) 时，「参考号」字段必须为空。</translation>
+    </message>
+    <message>
+        <source>Die Mitteilung darf höchstens 140 Zeichen haben (jetzt %1).</source>
+        <translation>附言最多 140 个字符（当前 %1 个）。</translation>
+    </message>
+    <message>
+        <source>Rechnungsinformationen beginnen mit «//» (z. B. //S1/10/2026-0147/11/261207).</source>
+        <translation>账单信息以「//」开头（例如 //S1/10/2026-0147/11/261207）。</translation>
+    </message>
+    <message>
+        <source>Mitteilung und Rechnungsinformationen zusammen dürfen höchstens 140 Zeichen haben (jetzt %1).</source>
+        <translation>附言和账单信息合计最多 140 个字符（当前 %1 个）。</translation>
+    </message>
+    <message>
+        <source>Höchstens zwei alternative Verfahren sind erlaubt.</source>
+        <translation>最多允许两个替代方案。</translation>
+    </message>
+    <message>
+        <source>Ein alternatives Verfahren darf höchstens 100 Zeichen haben.</source>
+        <translation>每个替代方案最多 100 个字符。</translation>
+    </message>
+    <message>
+        <source>Die QR-Rechnung hat zu viele Daten für den Swiss QR Code (höchstens %1 Zeichen).</source>
+        <translation>QR 账单的数据超出 Swiss QR Code 的容量（最多 %1 个字符）。</translation>
+    </message>
+    <message>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <source>Name (Zahlbar an)</source>
+        <translation>名称（收款方）</translation>
+    </message>
+    <message>
+        <source>Strasse (Zahlbar an)</source>
+        <translation>街道（收款方）</translation>
+    </message>
+    <message>
+        <source>Hausnummer (Zahlbar an)</source>
+        <translation>门牌号（收款方）</translation>
+    </message>
+    <message>
+        <source>PLZ (Zahlbar an)</source>
+        <translation>邮编（收款方）</translation>
+    </message>
+    <message>
+        <source>Ort (Zahlbar an)</source>
+        <translation>城市（收款方）</translation>
+    </message>
+    <message>
+        <source>Land (Zahlbar an)</source>
+        <translation>国家（收款方）</translation>
+    </message>
+    <message>
+        <source>Betrag</source>
+        <translation>金额</translation>
+    </message>
+    <message>
+        <source>Name (Zahlbar durch)</source>
+        <translation>名称（付款方）</translation>
+    </message>
+    <message>
+        <source>Strasse (Zahlbar durch)</source>
+        <translation>街道（付款方）</translation>
+    </message>
+    <message>
+        <source>Hausnummer (Zahlbar durch)</source>
+        <translation>门牌号（付款方）</translation>
+    </message>
+    <message>
+        <source>PLZ (Zahlbar durch)</source>
+        <translation>邮编（付款方）</translation>
+    </message>
+    <message>
+        <source>Ort (Zahlbar durch)</source>
+        <translation>城市（付款方）</translation>
+    </message>
+    <message>
+        <source>Land (Zahlbar durch)</source>
+        <translation>国家（付款方）</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>参考号</translation>
+    </message>
+    <message>
+        <source>Mitteilung</source>
+        <translation>附言</translation>
+    </message>
+    <message>
+        <source>Rechnungsinformationen</source>
+        <translation>账单信息</translation>
+    </message>
+    <message>
+        <source>Alternatives Verfahren 1</source>
+        <translation>替代方案 1</translation>
+    </message>
+    <message>
+        <source>Alternatives Verfahren 2</source>
+        <translation>替代方案 2</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger fehlt – Extras › Optionen › Global › QR-Rechnung</source>
+        <translation>缺少收款人 – 工具 › 选项 › 全局 › QR 账单</translation>
+    </message>
+    <message>
+        <source>%1: Die verknüpfte Tabelle gibt es nicht mehr.</source>
+        <translation>%1：链接的表格已不存在。</translation>
+    </message>
+    <message>
+        <source>%1: Die Zelle %2 liegt ausserhalb der Tabelle.</source>
+        <translation>%1：单元格 %2 位于表格之外。</translation>
+    </message>
+    <message>
+        <source>%1: Die verknüpfte Tabelle ist nicht erreichbar.</source>
+        <translation>%1：无法访问链接的表格。</translation>
+    </message>
+    <message>
+        <source>%1: Das Seriendruckfeld {%2} hat hier keinen Wert; im Seriendruck setzt TANGENTA es je Datensatz ein.</source>
+        <translation>%1：套打字段 {%2} 在此没有值；套打时 TANGENTA 会按每条记录填入。</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>示例</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus den Optionen</source>
+        <translation>账户和地址来自选项</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung ungültig</source>
+        <translation>QR 账单无效</translation>
+    </message>
+    <message>
+        <source>Der QR-Code liess sich nicht erzeugen.</source>
+        <translation>无法生成二维码。</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung bearbeiten …</source>
+        <translation>编辑 QR 账单…</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger aus den Optionen</source>
+        <translation>使用选项中的收款人</translation>
+    </message>
+    <message>
+        <source>Betrag (leer: der Zahler trägt ihn ein)</source>
+        <translation>金额（留空：由付款人填写）</translation>
+    </message>
+    <message>
+        <source>Währung</source>
+        <translation>货币</translation>
+    </message>
+    <message>
+        <source>Sprache der Beschriftung</source>
+        <translation>标签语言</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>页面语言</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>德语</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>法语</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>意大利语</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>英语</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>罗曼什语</translation>
+    </message>
+    <message>
+        <source>Trennlinien</source>
+        <translation>分隔线</translation>
+    </message>
+    <message>
+        <source>Ohne Trennlinien (perforiertes Papier)</source>
+        <translation>无分隔线（打孔纸）</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Schere</source>
+        <translation>带剪刀的分隔线</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Hinweis</source>
+        <translation>带提示的分隔线</translation>
+    </message>
+    <message>
+        <source>Schrift (erlaubt: Arial, Helvetica, Frutiger, Liberation Sans)</source>
+        <translation>字体（允许：Arial、Helvetica、Frutiger、Liberation Sans）</translation>
+    </message>
+    <message>
+        <source>Auf die Seite beschneiden (aus: auf den Inhalt)</source>
+        <translation>按页面裁剪（关闭：按内容）</translation>
+    </message>
+    <message>
+        <source>Objekte der Masterseite einbeziehen</source>
+        <translation>包含主页面对象</translation>
+    </message>
+    <message>
+        <source>Die Datei %1 fehlt.</source>
+        <translation>文件 %1 缺失。</translation>
+    </message>
+    <message>
+        <source>Schlüssel %1</source>
+        <translation>密钥 %1</translation>
     </message>
 </context>
 <context>
@@ -5211,12 +5663,36 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
         <translation>原文中已删除</translation>
     </message>
     <message>
+        <source>Seite zeigt sich selbst</source>
+        <translation>页面显示自身</translation>
+    </message>
+    <message>
+        <source>Quellseite fehlt</source>
+        <translation>源页面缺失</translation>
+    </message>
+    <message>
+        <source>Datei fehlt: %1 (letzter Stand)</source>
+        <translation>文件缺失：%1（最后版本）</translation>
+    </message>
+    <message>
+        <source>Datei fehlt: %1</source>
+        <translation>文件缺失：%1</translation>
+    </message>
+    <message>
+        <source>Quelle nicht geladen: %1</source>
+        <translation>来源未加载：%1</translation>
+    </message>
+    <message>
         <source>Effekt wird berechnet …</source>
         <translation>正在计算效果…</translation>
     </message>
     <message>
         <source>Füllung</source>
         <translation>填充</translation>
+    </message>
+    <message>
+        <source>Objekte einfügen</source>
+        <translation>插入对象</translation>
     </message>
     <message>
         <source>&lt;b&gt;Text im Original geändert&lt;/b&gt;</source>
@@ -5304,6 +5780,813 @@ tg.objects()（当前页面的顶层，从后到前）、tg.find(id)、tg.select
     <message>
         <source>Zurücksetzen</source>
         <translation>重置</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiCheckDialog</name>
+    <message>
+        <source>CI-Prüfung</source>
+        <translation>CI 检查</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Objekt</source>
+        <translation>对象</translation>
+    </message>
+    <message>
+        <source>Verstoss</source>
+        <translation>违规</translation>
+    </message>
+    <message>
+        <source>Gehe zu</source>
+        <translation>转到</translation>
+    </message>
+    <message>
+        <source>Erneut prüfen</source>
+        <translation>重新检查</translation>
+    </message>
+    <message>
+        <source>Trotzdem exportieren</source>
+        <translation>仍然导出</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>CI-Prüfung vor dem PDF-Export</source>
+        <translation>导出 PDF 前的 CI 检查</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>主页面</translation>
+    </message>
+    <message>
+        <source>Das Dokument ist mit keinem CI verknüpft.</source>
+        <translation>文档未链接任何 CI。</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt fremde Farben und Schriften; es gibt nichts zu prüfen.</source>
+        <translation>CI「%1」允许使用 CI 以外的颜色和字体；无需检查。</translation>
+    </message>
+    <message>
+        <source>Alles im CI «%1»: keine fremden Farben oder Schriften.</source>
+        <translation>全部符合 CI「%1」：没有 CI 以外的颜色或字体。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Verstoss/Verstösse gegen das CI «%1». «Gehe zu» zeigt das Objekt.</source>
+        <translation>
+            <numerusform>违反 CI「%1」%n 处。「转到」可显示该对象。</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiColorChooser</name>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine eigenen Farben.</source>
+        <translation>CI「%1」只允许使用其自身的颜色。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiEditorDialog</name>
+    <message>
+        <source>CI-Editor</source>
+        <translation>CI 编辑器</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Öffnen …</source>
+        <translation>打开…</translation>
+    </message>
+    <message>
+        <source>CI-Paket öffnen</source>
+        <translation>打开 CI 包</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>CI 包 (*.vci)</translation>
+    </message>
+    <message>
+        <source>Speichern</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Speichern unter …</source>
+        <translation>另存为…</translation>
+    </message>
+    <message>
+        <source>Aus aktuellem Dokument übernehmen …</source>
+        <translation>从当前文档获取…</translation>
+    </message>
+    <message>
+        <source>Aus aktuellem Dokument übernehmen</source>
+        <translation>从当前文档获取</translation>
+    </message>
+    <message>
+        <source>Was soll aus dem Dokument ins CI kommen? Gleichnamige Elemente werden ersetzt.</source>
+        <translation>要将文档中的哪些内容放入 CI？同名元素将被替换。</translation>
+    </message>
+    <message>
+        <source>Farben (Farbstile und Dokumentpalette, %1)</source>
+        <translation>颜色（颜色样式和文档调色板，%1）</translation>
+    </message>
+    <message>
+        <source>Absatz- und Zeichenstile (%1)</source>
+        <translation>段落样式和字符样式（%1）</translation>
+    </message>
+    <message>
+        <source>Schriften der Stile</source>
+        <translation>样式所用的字体</translation>
+    </message>
+    <message>
+        <source>Seitenformat, Satzspiegel und Raster</source>
+        <translation>页面格式、版心和网格</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>主页面</translation>
+    </message>
+    <message numerus="yes">
+        <source>Auswahl als Logo (%n Objekt(e))</source>
+        <translation>
+            <numerusform>将所选内容作为徽标（%n 个对象）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Hauptlogo</source>
+        <translation>主徽标</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Signiert speichern …</source>
+        <translation>签名保存…</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugen …</source>
+        <translation>生成密钥对…</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Farben mit Namen bzw. Rolle («Hausrot»). Im Dokument werden sie zu Farbstilen und stehen vorne in der Dokumentpalette.</source>
+        <translation>带名称或用途的颜色（「企业红」）。在文档中它们成为颜色样式，并排在文档调色板的最前面。</translation>
+    </message>
+    <message>
+        <source>Stile</source>
+        <translation>样式</translation>
+    </message>
+    <message>
+        <source>Absatz- und Zeichenstile. Gleichnamige Stile im Dokument werden ersetzt; gesperrte lassen sich dort nicht ändern.</source>
+        <translation>段落样式和字符样式。文档中的同名样式将被替换；已锁定的样式在文档中无法更改。</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Erlaubte Schriften. Verbietet das CI fremde Schriften, bietet die Schriftliste nur diese und die Schriften der Stile an.</source>
+        <translation>允许的字体。如果 CI 禁止使用 CI 以外的字体，字体列表中只提供这些字体和样式所用的字体。</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>徽标</translation>
+    </message>
+    <message>
+        <source>Logos als Vektorobjekte oder Bilder. Im Andockfenster Projekt/CI lassen sie sich auf die Seite ziehen.</source>
+        <translation>徽标可以是矢量对象或图像。可从「项目/CI」泊坞窗将其拖到页面上。</translation>
+    </message>
+    <message>
+        <source>Textvariablen</source>
+        <translation>文本变量</translation>
+    </message>
+    <message>
+        <source>Feste Texte wie Impressum oder Absender. Im Text stehen sie als Variable und folgen jeder Änderung des CI.</source>
+        <translation>固定文本，例如版权信息或发件人。它们在文本中作为变量出现，并随 CI 的每次更改而更新。</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Seitenformat mit Satzspiegel und Raster, Masterseite und Vorlagen. Das Seitenformat der tiefsten Ebene gilt fürs Dokument.</source>
+        <translation>带版心和网格的页面格式、主页面和模板。文档采用最低一级的页面格式。</translation>
+    </message>
+    <message>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <source>z. B. Muster AG</source>
+        <translation>例如 示例公司</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Ebene:</source>
+        <translation>级别：</translation>
+    </message>
+    <message>
+        <source>Beschreibung:</source>
+        <translation>说明：</translation>
+    </message>
+    <message>
+        <source>Kennung:</source>
+        <translation>标识：</translation>
+    </message>
+    <message>
+        <source>Übergeordnetes CI</source>
+        <translation>上级 CI</translation>
+    </message>
+    <message>
+        <source>Wählen …</source>
+        <translation>选择…</translation>
+    </message>
+    <message>
+        <source>Kein übergeordnetes CI</source>
+        <translation>无上级 CI</translation>
+    </message>
+    <message>
+        <source>Regeln für Dokumente</source>
+        <translation>文档规则</translation>
+    </message>
+    <message>
+        <source>CI-fremde Farben erlaubt</source>
+        <translation>允许 CI 以外的颜色</translation>
+    </message>
+    <message>
+        <source>CI-fremde Schriften erlaubt</source>
+        <translation>允许 CI 以外的字体</translation>
+    </message>
+    <message>
+        <source>Grundstil für neuen Text:</source>
+        <translation>新文本的基本样式：</translation>
+    </message>
+    <message>
+        <source>Absatzstil, den neuer Text in Dokumenten mit diesem CI bekommt (Schrift, Grösse, Farbe)</source>
+        <translation>使用此 CI 的文档中新文本所用的段落样式（字体、大小、颜色）</translation>
+    </message>
+    <message>
+        <source>Verboten heisst: Farbwahl und Schriftliste bieten nur CI-Werte an, und die CI-Prüfung meldet alles andere. Verbietet eine Ebene darüber, gilt das Verbot auch hier.</source>
+        <translation>禁止表示：颜色选择和字体列表只提供 CI 中的值，CI 检查会报告其他所有内容。如果上一级禁止，此处同样禁止。</translation>
+    </message>
+    <message>
+        <source>Signatur</source>
+        <translation>签名</translation>
+    </message>
+    <message>
+        <source>Intake signiert das Paket mit dem privaten Schlüssel (Datei .vcikey, nur bei Intake). TANGENTA lehnt signierte Pakete ab, die danach verändert wurden. Den öffentlichen Schlüssel trägt die IT als TrustedCiKeys ein; mit RequireSignedCi = 1 gelten nur noch signierte Pakete mit bekanntem Schlüssel.</source>
+        <translation>Intake 使用私钥（.vcikey 文件，仅保存在 Intake）为包签名。TANGENTA 会拒绝签名后又被修改的包。IT 将公钥填入 TrustedCiKeys；若 RequireSignedCi = 1，则只接受使用已知密钥签名的包。</translation>
+    </message>
+    <message>
+        <source>Vertrauenswürdige Schlüssel für die Ebenen darunter</source>
+        <translation>下级的受信任密钥</translation>
+    </message>
+    <message>
+        <source>Schlüssel hinzufügen …</source>
+        <translation>添加密钥…</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Pakete darunter (z. B. das Projekt-CI einer Agentur), die mit einem dieser Schlüssel signiert sind, gelten als vertrauenswürdig.</source>
+        <translation>使用其中某个密钥签名的下级包（例如代理机构的项目 CI）被视为受信任。</translation>
+    </message>
+    <message>
+        <source>Allgemein</source>
+        <translation>常规</translation>
+    </message>
+    <message>
+        <source>Neues CI</source>
+        <translation>新建 CI</translation>
+    </message>
+    <message>
+        <source>%1
+
+%2</source>
+        <translation>%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>«%1» stammt selbst von diesem CI ab; das ergäbe einen Zyklus.</source>
+        <translation>「%1」本身派生自此 CI；这会形成循环。</translation>
+    </message>
+    <message>
+        <source>Übergeordnetes CI wählen</source>
+        <translation>选择上级 CI</translation>
+    </message>
+    <message>
+        <source>Keines: dieses CI steht zuoberst (Kunde).</source>
+        <translation>无：此 CI 位于最顶层（客户）。</translation>
+    </message>
+    <message>
+        <source>Verboten durch ein übergeordnetes CI</source>
+        <translation>被上级 CI 禁止</translation>
+    </message>
+    <message>
+        <source>(automatisch)</source>
+        <translation>（自动）</translation>
+    </message>
+    <message>
+        <source>Nicht signiert.</source>
+        <translation>未签名。</translation>
+    </message>
+    <message>
+        <source>Verändert – die Signatur ist ungültig.</source>
+        <translation>已更改 – 签名无效。</translation>
+    </message>
+    <message>
+        <source>Signiert von %1 am %2.&lt;br&gt;Schlüssel %3 – %4</source>
+        <translation>由 %1 于 %2 签名。&lt;br&gt;密钥 %3 – %4</translation>
+    </message>
+    <message>
+        <source>(ohne Namen)</source>
+        <translation>（无名称）</translation>
+    </message>
+    <message>
+        <source>Geändert: beim nächsten Speichern ohne Schlüssel entfällt die Signatur.</source>
+        <translation>已更改：下次不使用密钥保存时，签名将被移除。</translation>
+    </message>
+    <message>
+        <source>noch nicht gespeichert</source>
+        <translation>尚未保存</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>erbt von %1</source>
+        <translation>继承自 %1</translation>
+    </message>
+    <message>
+        <source>%1 eigene Elemente, %2 gesperrt</source>
+        <translation>%1 个自有元素，%2 个已锁定</translation>
+    </message>
+    <message>
+        <source>geändert</source>
+        <translation>已更改</translation>
+    </message>
+    <message>
+        <source>CI-Editor – %1</source>
+        <translation>CI 编辑器 – %1</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» wurde geändert. Speichern?</source>
+        <translation>CI「%1」已更改。是否保存？</translation>
+    </message>
+    <message>
+        <source>CI-Paket speichern</source>
+        <translation>保存 CI 包</translation>
+    </message>
+    <message>
+        <source>Signieren</source>
+        <translation>签名</translation>
+    </message>
+    <message>
+        <source>Privaten Schlüssel wählen</source>
+        <translation>选择私钥</translation>
+    </message>
+    <message>
+        <source>CI-Schlüssel (*.vcikey)</source>
+        <translation>CI 密钥 (*.vcikey)</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugen</source>
+        <translation>生成密钥对</translation>
+    </message>
+    <message>
+        <source>Name in der Signatur (z. B. «Intake Muster AG»):</source>
+        <translation>签名中的名称（例如「Intake 示例公司」）：</translation>
+    </message>
+    <message>
+        <source>Privaten Schlüssel speichern</source>
+        <translation>保存私钥</translation>
+    </message>
+    <message>
+        <source>CI-Schluessel</source>
+        <translation>CI-key</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugt</source>
+        <translation>已生成密钥对</translation>
+    </message>
+    <message>
+        <source>Der private Schlüssel liegt in %1. Geben Sie ihn nicht weiter und legen Sie ihn nie ins CI-Paket.
+
+Öffentlicher Schlüssel (in der Zwischenablage) für die IT (TrustedCiKeys) bzw. für das übergeordnete CI:
+%2
+
+Fingerabdruck: %3</source>
+        <translation>私钥位于 %1。请勿外传，也切勿放入 CI 包中。
+
+公钥（已复制到剪贴板）供 IT（TrustedCiKeys）或上级 CI 使用：
+%2
+
+指纹：%3</translation>
+    </message>
+    <message>
+        <source>Vertrauenswürdiger Schlüssel</source>
+        <translation>受信任的密钥</translation>
+    </message>
+    <message>
+        <source>Öffentlicher Schlüssel (Base64, wie ihn «Schlüsselpaar erzeugen» ausgibt):</source>
+        <translation>公钥（Base64，即「生成密钥对」输出的格式）：</translation>
+    </message>
+    <message>
+        <source>Das ist kein gültiger öffentlicher Schlüssel.</source>
+        <translation>这不是有效的公钥。</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiElementPage</name>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Wert</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <source>Herkunft</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Sperre</source>
+        <translation>锁定</translation>
+    </message>
+    <message>
+        <source>Neu …</source>
+        <translation>新建…</translation>
+    </message>
+    <message>
+        <source>Logo aus der Auswahl im Dokument …</source>
+        <translation>从文档中的所选内容创建徽标…</translation>
+    </message>
+    <message>
+        <source>Logo aus einer Bilddatei …</source>
+        <translation>从图像文件创建徽标…</translation>
+    </message>
+    <message>
+        <source>Bearbeiten …</source>
+        <translation>编辑…</translation>
+    </message>
+    <message>
+        <source>Übersteuern</source>
+        <translation>覆盖</translation>
+    </message>
+    <message>
+        <source>Geerbtes Element in dieses CI übernehmen und hier ändern</source>
+        <translation>将继承的元素复制到此 CI 并在此处更改</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>dieses CI</source>
+        <translation>此 CI</translation>
+    </message>
+    <message>
+        <source>gesperrt in %1 – wird nicht übernommen</source>
+        <translation>已在 %1 中锁定 – 不会采用</translation>
+    </message>
+    <message>
+        <source>dieses CI (übersteuert %1 %2)</source>
+        <translation>此 CI（覆盖 %1 %2）</translation>
+    </message>
+    <message>
+        <source>Gesperrt: darunter nicht übersteuerbar, im Dokument nicht änderbar</source>
+        <translation>已锁定：下级无法覆盖，文档中无法更改</translation>
+    </message>
+    <message>
+        <source>Kein Element gewählt</source>
+        <translation>未选择元素</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;%2&lt;br&gt;RGB %3, %4, %5</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;%2&lt;br&gt;RGB %3, %4, %5</translation>
+    </message>
+    <message>
+        <source>Schriftprobe</source>
+        <translation>字体样例</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; (%2)&lt;br&gt;%3</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;（%2）&lt;br&gt;%3</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Schrift: %2</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;字体：%2</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Im Text als Variable «ci:%1»</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;在文本中作为变量「ci:%1」</translation>
+    </message>
+    <message>
+        <source>Keine Vorschau</source>
+        <translation>无预览</translation>
+    </message>
+    <message>
+        <source>Logo aus einer Bilddatei</source>
+        <translation>从图像文件创建徽标</translation>
+    </message>
+    <message>
+        <source>Bilder (*.png *.jpg *.jpeg *.svg *.webp *.tif *.tiff)</source>
+        <translation>图像 (*.png *.jpg *.jpeg *.svg *.webp *.tif *.tiff)</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>徽标</translation>
+    </message>
+    <message>
+        <source>%1 ist kein lesbares Bild.</source>
+        <translation>%1 不是可读取的图像。</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst im Dokument die Objekte des Logos aus.</source>
+        <translation>请先在文档中选择徽标的对象。</translation>
+    </message>
+    <message>
+        <source>Neues Logo</source>
+        <translation>新建徽标</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle (z. B. «Hauptlogo farbig»):</source>
+        <translation>名称或用途（例如「彩色主徽标」）：</translation>
+    </message>
+    <message>
+        <source>Hauptlogo</source>
+        <translation>主徽标</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle (z. B. «Hausrot»):</source>
+        <translation>名称或用途（例如「企业红」）：</translation>
+    </message>
+    <message>
+        <source>CI-Farbe «%1»</source>
+        <translation>CI 颜色「%1」</translation>
+    </message>
+    <message>
+        <source>CI-Schrift</source>
+        <translation>CI 字体</translation>
+    </message>
+    <message>
+        <source>z. B. Hausschrift, Auszeichnung</source>
+        <translation>例如 企业字体、强调</translation>
+    </message>
+    <message>
+        <source>Rolle:</source>
+        <translation>用途：</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>字体：</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle:</source>
+        <translation>名称或用途：</translation>
+    </message>
+    <message>
+        <source>Das Logo durch die Auswahl im Dokument ersetzen?</source>
+        <translation>用文档中的所选内容替换徽标？</translation>
+    </message>
+    <message>
+        <source>Textvariable</source>
+        <translation>文本变量</translation>
+    </message>
+    <message>
+        <source>z. B. Impressum, Absender, Slogan</source>
+        <translation>例如 版权信息、发件人、标语</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>文本：</translation>
+    </message>
+    <message>
+        <source>Seite und Satzspiegel</source>
+        <translation>页面和版心</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>页面</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>宽度：</translation>
+    </message>
+    <message>
+        <source>Höhe:</source>
+        <translation>高度：</translation>
+    </message>
+    <message>
+        <source>Rand oben:</source>
+        <translation>上边距：</translation>
+    </message>
+    <message>
+        <source>Rand unten:</source>
+        <translation>下边距：</translation>
+    </message>
+    <message>
+        <source>Rand innen (links):</source>
+        <translation>内边距（左）：</translation>
+    </message>
+    <message>
+        <source>Rand aussen (rechts):</source>
+        <translation>外边距（右）：</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>栏数：</translation>
+    </message>
+    <message>
+        <source>Spaltenabstand:</source>
+        <translation>栏间距：</translation>
+    </message>
+    <message>
+        <source>Grundlinienraster:</source>
+        <translation>基线网格：</translation>
+    </message>
+    <message>
+        <source>Erste Grundlinie:</source>
+        <translation>首条基线：</translation>
+    </message>
+    <message>
+        <source>Dokumentraster:</source>
+        <translation>文档网格：</translation>
+    </message>
+    <message>
+        <source>0 = keine Angabe. Ränder werden im Dokument zu Hilfslinien (Satzspiegel).</source>
+        <translation>0 = 未指定。在文档中，边距会成为辅助线（版心）。</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>主页面</translation>
+    </message>
+    <message>
+        <source>Die Masterseite des aktuellen Dokuments ist leer.</source>
+        <translation>当前文档的主页面为空。</translation>
+    </message>
+    <message>
+        <source>Vorlage wählen</source>
+        <translation>选择模板</translation>
+    </message>
+    <message>
+        <source>Vorlagen (*.vte)</source>
+        <translation>模板 (*.vte)</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>模板</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiLinkDialog</name>
+    <message>
+        <source>CI verknüpfen</source>
+        <translation>链接 CI</translation>
+    </message>
+    <message>
+        <source>Wählen Sie das CI des Dokuments. Das Dokument übernimmt dessen Stile, Farben und Seitenformat und merkt sich das Paket: Ändert es sich, fragt TANGENTA beim Öffnen, ob es die Änderungen übernehmen soll.</source>
+        <translation>选择文档的 CI。文档将采用其样式、颜色和页面格式，并记住该包：包发生更改时，TANGENTA 会在打开时询问是否应用更改。</translation>
+    </message>
+    <message>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>级别</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>版本</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Verknüpfen</source>
+        <translation>链接</translation>
+    </message>
+    <message>
+        <source>Andere Datei …</source>
+        <translation>其他文件…</translation>
+    </message>
+    <message>
+        <source>CI-Paket wählen</source>
+        <translation>选择 CI 包</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>CI 包 (*.vci)</translation>
+    </message>
+    <message>
+        <source>Im globalen CI-Ordner (%1) liegen keine CI-Pakete. Wählen Sie «Andere Datei …».</source>
+        <translation>全局 CI 文件夹 (%1) 中没有 CI 包。请选择「其他文件…」。</translation>
+    </message>
+    <message>
+        <source>%1 Elemente, davon %2 gesperrt</source>
+        <translation>%1 个元素，其中 %2 个已锁定</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiNoticeBar</name>
+    <message>
+        <source>Übernehmen</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Änderungen …</source>
+        <translation>更改…</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>稍后</translation>
+    </message>
+    <message numerus="yes">
+        <source>CI aktualisiert – übernehmen? %1: %n Änderung(en) seit dem letzten Übernehmen.</source>
+        <translation>
+            <numerusform>CI 已更新 – 是否应用？%1：自上次应用以来有 %n 处更改。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiUpdateDialog</name>
+    <message>
+        <source>CI aktualisiert</source>
+        <translation>CI 已更新</translation>
+    </message>
+    <message numerus="yes">
+        <source>&lt;b&gt;Geändert: %1&lt;/b&gt;&lt;br&gt;Das Dokument verwendet das CI «%2». %n Änderung(en); Übernehmen setzt die Stile, Farben und das Seitenformat des Dokuments auf den neuen Stand (ein Rückgängig-Schritt).</source>
+        <translation>
+            <numerusform>&lt;b&gt;已更改：%1&lt;/b&gt;&lt;br&gt;文档使用 CI「%2」。%n 处更改；「应用」会将文档的样式、颜色和页面格式更新到新状态（一个撤销步骤）。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Änderung</source>
+        <translation>更改</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>元素</translation>
+    </message>
+    <message>
+        <source>Vorher</source>
+        <translation>之前</translation>
+    </message>
+    <message>
+        <source>Nachher</source>
+        <translation>之后</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>新建</translation>
+    </message>
+    <message>
+        <source>Geändert</source>
+        <translation>已更改</translation>
+    </message>
+    <message>
+        <source>Entfernt</source>
+        <translation>已删除</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>稍后</translation>
     </message>
 </context>
 <context>
@@ -6381,8 +7664,20 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
         <translation>文本绕排</translation>
     </message>
     <message>
+        <source>«%1» ist gesperrt durch CI «%2» und bleibt in der Palette.</source>
+        <translation>「%1」已被 CI「%2」锁定，保留在调色板中。</translation>
+    </message>
+    <message>
+        <source>Der Stil «%1» ist gesperrt durch CI «%2».</source>
+        <translation>样式「%1」已被 CI「%2」锁定。</translation>
+    </message>
+    <message>
         <source>Stil festlegen</source>
         <translation>定义样式</translation>
+    </message>
+    <message>
+        <source>Die Farbe «%1» ist gesperrt durch CI «%2».</source>
+        <translation>颜色「%1」已被 CI「%2」锁定。</translation>
     </message>
     <message>
         <source>Farbstil ändern</source>
@@ -6659,6 +7954,46 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
     <message>
         <source>3D ändern</source>
         <translation>更改 3D</translation>
+    </message>
+    <message>
+        <source>Diese Seite gibt es in der Quelle nicht.</source>
+        <translation>来源中不存在此页面。</translation>
+    </message>
+    <message>
+        <source>Die Seite würde sich selbst zeigen (auch über eine andere Datei). Wählen Sie eine andere Seite.</source>
+        <translation>该页面会显示自身（也可能经由其他文件）。请选择其他页面。</translation>
+    </message>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>置入页面</translation>
+    </message>
+    <message>
+        <source>Quellseite wählen</source>
+        <translation>选择源页面</translation>
+    </message>
+    <message>
+        <source>Verknüpfung lösen</source>
+        <translation>取消链接</translation>
+    </message>
+    <message>
+        <source>Gesperrt durch CI «%1»</source>
+        <translation>已被 CI「%1」锁定</translation>
+    </message>
+    <message>
+        <source>Die Farbe %1 gehört nicht zum CI «%2». Es erlaubt nur seine eigenen Farben.</source>
+        <translation>颜色 %1 不属于 CI「%2」。该 CI 只允许使用其自身的颜色。</translation>
+    </message>
+    <message>
+        <source>Das Seitenformat ist gesperrt durch CI «%1».</source>
+        <translation>页面格式已被 CI「%1」锁定。</translation>
+    </message>
+    <message>
+        <source>«%1» ist gesperrt durch CI «%2» und bleibt, wie das CI es vorgibt.</source>
+        <translation>「%1」已被 CI「%2」锁定，保持 CI 规定的设置。</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung lösen</source>
+        <translation>取消 CI 链接</translation>
     </message>
 </context>
 <context>
@@ -7285,6 +8620,21 @@ Linksklick: Füllung entfernen · Rechtsklick: Kontur entfernen</source>
 Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>单击选择一个色标，拖动可移动它，
 双击添加色标，按 Del 删除它</translation>
+    </message>
+</context>
+<context>
+    <name>vek::HelpButtons</name>
+    <message>
+        <source>Hilfe</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Andockfenster (F1)</source>
+        <translation>此泊坞窗的帮助 (F1)</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Dialog (F1)</source>
+        <translation>此对话框的帮助 (F1)</translation>
     </message>
 </context>
 <context>
@@ -8392,6 +9742,16 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <source>Fortschritt</source>
         <translation>进度</translation>
     </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n) ohne Quelle (Datei oder Seite fehlt, oder Selbstbezug).</source>
+        <translation>
+            <numerusform>%n 个置入的页面没有来源（文件或页面缺失，或自我引用）。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>QR-Rechnung: %1</source>
+        <translation>QR 账单：%1</translation>
+    </message>
     <message>
         <source>Waagrecht rollen</source>
         <translation>水平滚动</translation>
@@ -8423,6 +9783,14 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>Als Vorla&amp;ge speichern …</source>
         <translation>另存为模板(&amp;G) …</translation>
+    </message>
+    <message>
+        <source>Seite pla&amp;tzieren …</source>
+        <translation>置入页面(&amp;G)…</translation>
+    </message>
+    <message>
+        <source>Eine Seite dieses oder eines anderen Dokuments als verknüpftes Objekt einfügen</source>
+        <translation>将此文档或其他文档的页面作为链接对象插入</translation>
     </message>
     <message>
         <source>Für Ausgabe &amp;sammeln …</source>
@@ -8573,6 +9941,10 @@ Doppelklick fügt einen hinzu, Entf löscht ihn</source>
     <message>
         <source>Strichcode einfügen</source>
         <translation>插入条形码</translation>
+    </message>
+    <message>
+        <source>Schweizer QR-&amp;Rechnung …</source>
+        <translation>瑞士 QR 账单(&amp;B)…</translation>
     </message>
     <message>
         <source>&amp;Klonen</source>
@@ -8847,8 +10219,20 @@ TANGENTA 在内部以每通道 16 位处理图像（相机原始数据、16 位 
         <translation>选择、安装或移除附带的字体</translation>
     </message>
     <message>
+        <source>Platzierte Seiten aktualisiert.</source>
+        <translation>置入的页面已更新。</translation>
+    </message>
+    <message>
+        <source>Aktualisiert; bei einer platzierten Seite fehlt die Quelle.</source>
+        <translation>已更新；某个置入的页面缺少来源。</translation>
+    </message>
+    <message>
         <source>Anpassungen</source>
         <translation>调整</translation>
+    </message>
+    <message>
+        <source>Projekt/CI</source>
+        <translation>项目/CI</translation>
     </message>
     <message>
         <source>%1 – %2 (nur lesen)</source>
@@ -8929,6 +10313,26 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Adresse des Dokuments (ThurWiki, SharePoint oder anderer WebDAV-Speicher):</source>
         <translation>文档地址（ThurWiki、SharePoint 或其他 WebDAV 存储）：</translation>
+    </message>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>置入页面</translation>
+    </message>
+    <message>
+        <source>Platzierte Seite aktualisiert: %1</source>
+        <translation>置入的页面已更新：%1</translation>
+    </message>
+    <message>
+        <source>Quelle bearbeiten</source>
+        <translation>编辑来源</translation>
+    </message>
+    <message>
+        <source>Die Quellseite gibt es in diesem Dokument nicht mehr.</source>
+        <translation>此文档中已不存在源页面。</translation>
+    </message>
+    <message>
+        <source>Die Datei %1 fehlt.</source>
+        <translation>文件 %1 缺失。</translation>
     </message>
     <message>
         <source>Seitenzahl auf &amp;allen Seiten</source>
@@ -11470,6 +12874,14 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>插入二维码</translation>
     </message>
     <message>
+        <source>QR-Rechnung einfügen</source>
+        <translation>插入 QR 账单</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung bearbeiten</source>
+        <translation>编辑 QR 账单</translation>
+    </message>
+    <message>
         <source>QR-Code bearbeiten</source>
         <translation>编辑二维码</translation>
     </message>
@@ -12307,6 +13719,142 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <source>Einfarbig (1/0):</source>
         <translation>单色（1/0）：</translation>
     </message>
+    <message>
+        <source>%1, Version %2</source>
+        <translation>%1，版本 %2</translation>
+    </message>
+    <message>
+        <source>Neues &amp;Projekt …</source>
+        <translation>新建项目(&amp;P)…</translation>
+    </message>
+    <message>
+        <source>Projektordner mit Dokumenten, Bildern, Ausgaben und eigenem CI anlegen</source>
+        <translation>创建包含文档、图像、输出和独立 CI 的项目文件夹</translation>
+    </message>
+    <message>
+        <source>Projekt ö&amp;ffnen …</source>
+        <translation>打开项目(&amp;F)…</translation>
+    </message>
+    <message>
+        <source>Projekt öffnen</source>
+        <translation>打开项目</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Projekte (project.json)</source>
+        <translation>TANGENTA 项目 (project.json)</translation>
+    </message>
+    <message>
+        <source>&amp;CI</source>
+        <translation>CI(&amp;C)</translation>
+    </message>
+    <message>
+        <source>CI &amp;verknüpfen …</source>
+        <translation>链接 CI(&amp;V)…</translation>
+    </message>
+    <message>
+        <source>CI &amp;aktualisieren</source>
+        <translation>更新 CI(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» ist aktuell.</source>
+        <translation>CI「%1」已是最新。</translation>
+    </message>
+    <message>
+        <source>CI-&amp;Prüfung …</source>
+        <translation>CI 检查(&amp;P)…</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung &amp;lösen</source>
+        <translation>取消 CI 链接(&amp;L)</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung lösen</source>
+        <translation>取消 CI 链接</translation>
+    </message>
+    <message>
+        <source>Das Dokument behält Stile und Farben, aber Sperren und Aktualisierungen des CI «%1» entfallen.</source>
+        <translation>文档保留样式和颜色，但 CI「%1」的锁定和更新将不再适用。</translation>
+    </message>
+    <message>
+        <source>CI-&amp;Editor …</source>
+        <translation>CI 编辑器(&amp;E)…</translation>
+    </message>
+    <message>
+        <source>Andockfenster Projekt/&amp;CI</source>
+        <translation>项目/CI 泊坞窗(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Die Vorlage %1 gibt es nicht.</source>
+        <translation>模板 %1 不存在。</translation>
+    </message>
+    <message>
+        <source>Projekt-CI: %1</source>
+        <translation>项目 CI：%1</translation>
+    </message>
+    <message>
+        <source>Projekt «%1» geöffnet.</source>
+        <translation>已打开项目「%1」。</translation>
+    </message>
+    <message>
+        <source>Neues Projekt</source>
+        <translation>新建项目</translation>
+    </message>
+    <message>
+        <source>Projekt-CI übernehmen</source>
+        <translation>应用项目 CI</translation>
+    </message>
+    <message>
+        <source>CI verknüpfen</source>
+        <translation>链接 CI</translation>
+    </message>
+    <message>
+        <source>%1 «%2»: gesperrt in %3, die Abweichung in %4 gilt nicht</source>
+        <translation>%1「%2」：已在 %3 中锁定，%4 中的偏差无效</translation>
+    </message>
+    <message>
+        <source>Mit dem CI «%1» verknüpft.</source>
+        <translation>已链接到 CI「%1」。</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» wurde nicht gefunden. Das Dokument verwendet den gespeicherten Stand (Version %2).</source>
+        <translation>未找到 CI 包「%1」。文档使用已保存的状态（版本 %2）。</translation>
+    </message>
+    <message>
+        <source>%1 Das Dokument verwendet den gespeicherten Stand.</source>
+        <translation>%1 文档使用已保存的状态。</translation>
+    </message>
+    <message>
+        <source>Fremde Farben</source>
+        <translation>CI 以外的颜色</translation>
+    </message>
+    <message>
+        <source>erlaubt</source>
+        <translation>允许</translation>
+    </message>
+    <message>
+        <source>verboten</source>
+        <translation>禁止</translation>
+    </message>
+    <message>
+        <source>Fremde Schriften</source>
+        <translation>CI 以外的字体</translation>
+    </message>
+    <message>
+        <source>CI aktualisieren</source>
+        <translation>更新 CI</translation>
+    </message>
+    <message>
+        <source>CI übernommen: %1</source>
+        <translation>已应用 CI：%1</translation>
+    </message>
+    <message>
+        <source>Export abgebrochen: Das gewählte Objekt verstösst gegen das CI. Nach dem Korrigieren erneut exportieren.</source>
+        <translation>导出已取消：所选对象违反 CI。更正后请重新导出。</translation>
+    </message>
 </context>
 <context>
     <name>vek::MaterialBrowser</name>
@@ -12576,6 +14124,65 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Download fehlgeschlagen: %1</source>
         <translation>下载失败：%1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::NewProjectDialog</name>
+    <message>
+        <source>Neues Projekt</source>
+        <translation>新建项目</translation>
+    </message>
+    <message>
+        <source>Ein Projekt ist ein Ordner mit Unterordnern für Dokumente, Bilder und Ausgaben und einem eigenen CI. Das Projekt-CI erbt alles vom Kunden-CI; Abweichungen tragen Sie im CI-Editor ein.</source>
+        <translation>项目是一个文件夹，包含存放文档、图像和输出的子文件夹以及独立的 CI。项目 CI 从客户 CI 继承所有内容；差异部分在 CI 编辑器中填写。</translation>
+    </message>
+    <message>
+        <source>z. B. Herbstkampagne 2027</source>
+        <translation>例如 2027 秋季宣传活动</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Durchsuchen …</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>Ort:</source>
+        <translation>位置：</translation>
+    </message>
+    <message>
+        <source>(ohne Kunden-CI)</source>
+        <translation>（无客户 CI）</translation>
+    </message>
+    <message>
+        <source>Andere Datei …</source>
+        <translation>其他文件…</translation>
+    </message>
+    <message>
+        <source>Kunden-CI:</source>
+        <translation>客户 CI：</translation>
+    </message>
+    <message>
+        <source>Anlegen</source>
+        <translation>创建</translation>
+    </message>
+    <message>
+        <source>Ort des Projekts</source>
+        <translation>项目位置</translation>
+    </message>
+    <message>
+        <source>Kunden-CI wählen</source>
+        <translation>选择客户 CI</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>CI 包 (*.vci)</translation>
+    </message>
+    <message>
+        <source>Ordner: %1</source>
+        <translation>文件夹：%1</translation>
     </message>
 </context>
 <context>
@@ -13144,6 +14751,54 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>地面：</translation>
     </message>
     <message>
+        <source>Druck und Export</source>
+        <translation>打印与导出</translation>
+    </message>
+    <message>
+        <source>Ausgabe:</source>
+        <translation>输出：</translation>
+    </message>
+    <message>
+        <source>Raster hochauflösend</source>
+        <translation>高分辨率栅格</translation>
+    </message>
+    <message>
+        <source>Vektor vereinfacht</source>
+        <translation>简化矢量</translation>
+    </message>
+    <message>
+        <source>Vektor vereinfacht: flache, nach dem Licht schattierte Flächen statt eines Bildes, der Schatten in Stufen. Nur für deckende, nicht spiegelnde Szenen ohne Glas, Feuer und Tiefenschärfe; sonst wird das Bild ausgegeben.</source>
+        <translation>简化矢量：用按光照着色的平面代替图像，阴影分级显示。仅适用于不透明、无反射且没有玻璃、火焰和景深的场景；否则输出图像。</translation>
+    </message>
+    <message>
+        <source>Auflösung höchstens:</source>
+        <translation>最高分辨率：</translation>
+    </message>
+    <message>
+        <source>PDF, SVG und EPS rechnen das 3D-Bild in dieser Auflösung; Drucker und Bilder mit weniger dpi in ihrer eigenen. 600 dpi zeigen im Druck keine Bildpunkte mehr.</source>
+        <translation>PDF、SVG 和 EPS 以此分辨率渲染 3D 图像；dpi 更低的打印机和图像使用各自的分辨率。600 dpi 时打印中已看不到像素点。</translation>
+    </message>
+    <message>
+        <source>Abtastwerte:</source>
+        <translation>采样：</translation>
+    </message>
+    <message>
+        <source>wie Qualität</source>
+        <translation>同质量设置</translation>
+    </message>
+    <message>
+        <source>Abtastwerte je Bildpunkt für Druck und Export; mehr = ruhigere weiche Schatten und Glas, aber länger</source>
+        <translation>打印和导出时每像素的采样数；越多则柔和阴影和玻璃越平滑，但耗时更长</translation>
+    </message>
+    <message>
+        <source>Kanten als Vektorpfad (scharf in jeder Vergrösserung)</source>
+        <translation>边缘作为矢量路径（任意放大都清晰）</translation>
+    </message>
+    <message>
+        <source>Die Körper werden in PDF, SVG und im Druck mit ihrem Umriss als Vektorpfad beschnitten; Schatten auf der Seite und Schein bleiben weich</source>
+        <translation>在 PDF、SVG 和打印中，物体按其轮廓以矢量路径裁剪；页面上的阴影和光晕保持柔和</translation>
+    </message>
+    <message>
         <source>Sonne</source>
         <translation>太阳</translation>
     </message>
@@ -13638,6 +15293,22 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Die Sprache gilt ab dem nächsten Start.</source>
         <translation>语言将在下次启动程序时生效。</translation>
+    </message>
+    <message>
+        <source>Farbschema:</source>
+        <translation>配色方案：</translation>
+    </message>
+    <message>
+        <source>Wie System</source>
+        <translation>跟随系统</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>Dunkel</source>
+        <translation>深色</translation>
     </message>
     <message>
         <source>Dialogfelder beim Anzeigen zentrieren</source>
@@ -15275,7 +16946,7 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     </message>
     <message>
         <source>Anordnung:</source>
-        <translation>版式：</translation>
+        <translation>排列：</translation>
     </message>
     <message>
         <source>Raster</source>
@@ -15891,6 +17562,26 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
         <translation>为空 = %1。“文件 › 另存为模板”保存到这里；子文件夹在模板对话框中显示为类别。</translation>
     </message>
     <message>
+        <source>CI-Pakete für alle Benutzer (global)</source>
+        <translation>所有用户的 CI 包（全局）</translation>
+    </message>
+    <message>
+        <source>Globaler CI-Ordner</source>
+        <translation>全局 CI 文件夹</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner unter HKLM\Software\TANGENTA (GlobalCiFolder, mit GlobalCiFolderHasPriority = 1 verbindlich) vorgeben, dazu TrustedCiKeys und RequireSignedCi.</source>
+        <translation>为空 = %1。TANGENTA 在此查找客户的 CI 包 (.vci)；IT 可以在 HKLM\Software\TANGENTA 下指定该文件夹（GlobalCiFolder，若 GlobalCiFolderHasPriority = 1 则为强制），并可设置 TrustedCiKeys 和 RequireSignedCi。</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner mit einem Profil für ch.tangenta.Tangenta (GlobalCiFolder, TrustedCiKeys, RequireSignedCi) vorgeben.</source>
+        <translation>为空 = %1。TANGENTA 在此查找客户的 CI 包 (.vci)；IT 可以通过 ch.tangenta.Tangenta 的配置描述文件指定该文件夹（GlobalCiFolder、TrustedCiKeys、RequireSignedCi）。</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner in /etc/tangenta/tangenta.ini ([Ci] GlobalCiFolder=…, TrustedCiKeys=…, RequireSignedCi=1) vorgeben.</source>
+        <translation>为空 = %1。TANGENTA 在此查找客户的 CI 包 (.vci)；IT 可以在 /etc/tangenta/tangenta.ini 中指定该文件夹（[Ci] GlobalCiFolder=…、TrustedCiKeys=…、RequireSignedCi=1）。</translation>
+    </message>
+    <message>
         <source>/Filter</source>
         <translation>/过滤器</translation>
     </message>
@@ -15901,6 +17592,118 @@ Ihre Änderungen sind noch da: erneut speichern oder mit «Speichern unter» als
     <message>
         <source>Importieren kann TANGENTA alle Bildformate von Qt (PNG, JPEG, TIFF 16 Bit, WebP, GIF, BMP, …) und Kamera-Rohdaten (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</source>
         <translation>TANGENTA 可以导入 Qt 支持的所有图像格式（PNG、JPEG、16 位 TIFF、WebP、GIF、BMP …）以及相机原始数据（NEF、CR2、CR3、ARW、DNG、RAF、ORF …）。</translation>
+    </message>
+    <message>
+        <source>/QR-Rechnung</source>
+        <translation>/QR 账单</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>QR 账单</translation>
+    </message>
+    <message>
+        <source>Angaben für den Zahlteil der Schweizer QR-Rechnung (Bearbeiten › Schweizer QR-Rechnung …). QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» – neu eingefügte und die aus Vorlagen wie «Rechnung und Offerte (mit QR-Zahlteil)» – zeigen und drucken Konto und Adresse von hier. Die Angaben bleiben lokal bei diesem Benutzer; gespeicherte Dokumente enthalten eine Kopie.</source>
+        <translation>瑞士 QR 账单付款部分的信息（编辑 › 瑞士 QR 账单…）。启用「使用选项中的收款人」的 QR 账单（新插入的，以及来自「Invoice and quotation (Swiss QR bill)」等模板的）会显示并打印此处的账户和地址。这些信息只保存在本机的当前用户下；已保存的文档包含一份副本。</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger</source>
+        <translation>收款人</translation>
+    </message>
+    <message>
+        <source>CH.. .... .... .... .... . (IBAN oder QR-IBAN)</source>
+        <translation>CH.. .... .... .... .... . （IBAN 或 QR-IBAN）</translation>
+    </message>
+    <message>
+        <source>Konto (IBAN oder QR-IBAN):</source>
+        <translation>账户（IBAN 或 QR-IBAN）：</translation>
+    </message>
+    <message>
+        <source>Inhaber des Kontos (Firma oder Name)</source>
+        <translation>账户持有人（公司或姓名）</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Strasse oder Postfach</source>
+        <translation>街道或邮政信箱</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>门牌号</translation>
+    </message>
+    <message>
+        <source>Strasse und Hausnummer:</source>
+        <translation>街道和门牌号：</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>邮编</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>城市</translation>
+    </message>
+    <message>
+        <source>PLZ und Ort:</source>
+        <translation>邮编和城市：</translation>
+    </message>
+    <message>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <source>Land als zweistelliger Code nach ISO 3166 (CH, LI, DE …)</source>
+        <translation>国家，使用 ISO 3166 两位字母代码（CH、LI、DE…）</translation>
+    </message>
+    <message>
+        <source>Land:</source>
+        <translation>国家：</translation>
+    </message>
+    <message>
+        <source>Noch keine Angaben: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» zeigen «Zahlungsempfänger fehlt» statt des QR-Codes.</source>
+        <translation>尚无信息：启用「使用选项中的收款人」的 QR 账单会显示「缺少收款人」，而不是二维码。</translation>
+    </message>
+    <message>
+        <source>✔ Vollständig und gültig: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» verwenden diese Angaben.</source>
+        <translation>✔ 完整且有效：启用「使用选项中的收款人」的 QR 账单使用这些信息。</translation>
+    </message>
+    <message>
+        <source>Hinweis: Das ist eine QR-IBAN (Institut 30000–31999). Rechnungen damit brauchen eine QR-Referenz (27 Ziffern mit Prüfziffer) und die Währung CHF; neue QR-Rechnungen stellen die Referenzart darauf ein.</source>
+        <translation>提示：这是一个 QR-IBAN（机构号 30000–31999）。使用它的账单需要 QR 参考号（27 位数字，含校验位）和货币 CHF；新的 QR 账单会相应设置参考号类型。</translation>
+    </message>
+    <message>
+        <source>Vorgaben für neue QR-Rechnungen</source>
+        <translation>新 QR 账单的默认设置</translation>
+    </message>
+    <message>
+        <source>Währung:</source>
+        <translation>货币：</translation>
+    </message>
+    <message>
+        <source>Sprache des Zahlteils:</source>
+        <translation>付款部分语言：</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>页面语言</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>德语</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>意大利语</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>罗曼什语</translation>
+    </message>
+    <message>
+        <source>Neu eingefügte QR-Rechnungen übernehmen Währung und Sprache von hier und haben «Zahlungsempfänger aus den Optionen» eingeschaltet, sobald Konto oder Adresse eingetragen sind. Bestehende QR-Rechnungen behalten ihre Währung und Sprache.</source>
+        <translation>新插入的 QR 账单采用此处的货币和语言，并在填写账户或地址后启用「使用选项中的收款人」。现有 QR 账单保留其货币和语言。</translation>
     </message>
     <message>
         <source>frei, z.B. „%1 privat“</source>
@@ -16539,7 +18342,7 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
     <message>
         <source>Layout:</source>
-        <translation>版式：</translation>
+        <translation>排列：</translation>
     </message>
     <message>
         <source>Spalten:</source>
@@ -17812,6 +19615,65 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     </message>
 </context>
 <context>
+    <name>vek::PlacePageDialog</name>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>置入页面</translation>
+    </message>
+    <message>
+        <source>Die Seite erscheint als verknüpftes Objekt: Ändert sich die Quelle, folgt es von selbst.</source>
+        <translation>页面以链接对象的形式出现：来源更改时，对象会自动跟随。</translation>
+    </message>
+    <message>
+        <source>&amp;Dieses Dokument</source>
+        <translation>此文档(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Andere Datei:</source>
+        <translation>其他文件(&amp;O)：</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Dokument (.vek) wählen …</source>
+        <translation>选择 TANGENTA 文档 (.vek)…</translation>
+    </message>
+    <message>
+        <source>&amp;Durchsuchen …</source>
+        <translation>浏览(&amp;B)…</translation>
+    </message>
+    <message>
+        <source>&amp;Platzieren</source>
+        <translation>置入(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Seite platzieren: Dokument wählen</source>
+        <translation>置入页面：选择文档</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Dokumente (*.vek *.vte)</source>
+        <translation>TANGENTA 文档 (*.vek *.vte)</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht lesen.</source>
+        <translation>无法读取 %1。</translation>
+    </message>
+    <message>
+        <source>Die Quelle lässt sich nicht lesen.</source>
+        <translation>无法读取来源。</translation>
+    </message>
+    <message>
+        <source>%1 – %2 × %3 mm</source>
+        <translation>%1 – %2 × %3 mm</translation>
+    </message>
+    <message>
+        <source>Diese Seite würde sich selbst zeigen.</source>
+        <translation>此页面会显示自身。</translation>
+    </message>
+    <message>
+        <source>Gesperrt: Seiten, die sich selbst zeigen würden (die aktuelle Seite und Seiten, die sie schon zeigen).</source>
+        <translation>已锁定：会显示自身的页面（当前页面以及已显示当前页面的页面）。</translation>
+    </message>
+</context>
+<context>
     <name>vek::PointillizeDialog</name>
     <message>
         <source>Punktraster</source>
@@ -18029,6 +19891,113 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Seriendruck wird gedruckt …</source>
         <translation>正在打印套打…</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ProjectDocker</name>
+    <message>
+        <source>Neues Projekt …</source>
+        <translation>新建项目…</translation>
+    </message>
+    <message>
+        <source>Projekt öffnen …</source>
+        <translation>打开项目…</translation>
+    </message>
+    <message>
+        <source>Projekt schliessen</source>
+        <translation>关闭项目</translation>
+    </message>
+    <message>
+        <source>Neues Dokument</source>
+        <translation>新建文档</translation>
+    </message>
+    <message>
+        <source>Ordner</source>
+        <translation>文件夹</translation>
+    </message>
+    <message>
+        <source>Projektordner im Dateimanager öffnen</source>
+        <translation>在文件管理器中打开项目文件夹</translation>
+    </message>
+    <message>
+        <source>Verknüpfen …</source>
+        <translation>链接…</translation>
+    </message>
+    <message>
+        <source>Dokument mit einem CI-Paket verknüpfen</source>
+        <translation>将文档链接到 CI 包</translation>
+    </message>
+    <message>
+        <source>CI-Editor …</source>
+        <translation>CI 编辑器…</translation>
+    </message>
+    <message>
+        <source>Prüfen …</source>
+        <translation>检查…</translation>
+    </message>
+    <message>
+        <source>CI-Prüfung: fremde Farben und Schriften im Dokument</source>
+        <translation>CI 检查：文档中 CI 以外的颜色和字体</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>元素</translation>
+    </message>
+    <message>
+        <source>Herkunft</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Doppelklick verwendet ein Element: Farbe füllt die Auswahl, Stil weist zu, Textvariable kommt an die Schreibmarke, Logo auf die Seite (oder hineinziehen).</source>
+        <translation>双击即可使用元素：颜色填充所选对象，样式被应用，文本变量插入到光标处，徽标放到页面上（也可拖入）。</translation>
+    </message>
+    <message>
+        <source>Projekt: %1</source>
+        <translation>项目：%1</translation>
+    </message>
+    <message>
+        <source>Noch keine Dokumente: «Neues Dokument» legt eines im Projekt an.</source>
+        <translation>尚无文档：「新建文档」会在项目中创建一个。</translation>
+    </message>
+    <message>
+        <source>Kein Projekt offen</source>
+        <translation>未打开项目</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;CI: %1&lt;/b&gt; (%2, Version %3)</source>
+        <translation>&lt;b&gt;CI：%1&lt;/b&gt;（%2，版本 %3）</translation>
+    </message>
+    <message>
+        <source>Nur CI-Farben und CI-Schriften erlaubt</source>
+        <translation>仅允许 CI 颜色和 CI 字体</translation>
+    </message>
+    <message>
+        <source>Nur CI-Farben erlaubt</source>
+        <translation>仅允许 CI 颜色</translation>
+    </message>
+    <message>
+        <source>Nur CI-Schriften erlaubt</source>
+        <translation>仅允许 CI 字体</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Projekt-CI: %1&lt;/b&gt;&lt;br&gt;Das Dokument ist noch nicht verknüpft.</source>
+        <translation>&lt;b&gt;项目 CI：%1&lt;/b&gt;&lt;br&gt;文档尚未链接。</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Kein CI&lt;/b&gt;&lt;br&gt;Verknüpfen Sie das Dokument mit einem CI-Paket.</source>
+        <translation>&lt;b&gt;无 CI&lt;/b&gt;&lt;br&gt;请将文档链接到 CI 包。</translation>
+    </message>
+    <message>
+        <source>Klicken Sie mit dem Textwerkzeug in einen Text; dann setzt ein Doppelklick die Textvariable «%1» an die Schreibmarke.</source>
+        <translation>用文本工具单击文本内部；然后双击即可将文本变量「%1」插入到光标处。</translation>
+    </message>
+    <message>
+        <source>Logo einfügen</source>
+        <translation>插入徽标</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>字体</translation>
     </message>
 </context>
 <context>
@@ -18926,6 +20895,62 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>段落文本换行 – 即将推出</translation>
     </message>
     <message>
+        <source>Seite der Quelle, die das Objekt zeigt</source>
+        <translation>对象显示的来源页面</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument</source>
+        <translation>此文档</translation>
+    </message>
+    <message>
+        <source>Die Datei fehlt; gezeigt wird der zuletzt gesehene Stand.</source>
+        <translation>文件缺失；显示的是最后所见版本。</translation>
+    </message>
+    <message>
+        <source>Die Seite gibt es in der Quelle nicht mehr.</source>
+        <translation>来源中已不存在该页面。</translation>
+    </message>
+    <message>
+        <source>Die Seite zeigt sich selbst (auch über andere Dateien).</source>
+        <translation>页面显示自身（也可能经由其他文件）。</translation>
+    </message>
+    <message>
+        <source>Seite aus diesem Dokument</source>
+        <translation>此文档中的页面</translation>
+    </message>
+    <message>
+        <source>Seite %1 (fehlt)</source>
+        <translation>第 %1 页（缺失）</translation>
+    </message>
+    <message>
+        <source>(fehlt)</source>
+        <translation>（缺失）</translation>
+    </message>
+    <message>
+        <source>Quelle bearbeiten</source>
+        <translation>编辑来源</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument: zur Seite springen; andere Datei: in TANGENTA öffnen (auch Doppelklick)</source>
+        <translation>此文档：跳转到该页；其他文件：在 TANGENTA 中打开（也可双击）</translation>
+    </message>
+    <message>
+        <source>Aktualisieren</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Quelldatei neu laden</source>
+        <translation>重新加载源文件</translation>
+    </message>
+    <message>
+        <source>Verknüpfung lösen</source>
+        <translation>取消链接</translation>
+    </message>
+    <message>
+        <source>Durch eine Gruppe aus bearbeitbaren Kopien der Objekte ersetzen</source>
+        <translation>替换为由对象的可编辑副本组成的组合</translation>
+    </message>
+    <message>
         <source>Abstand</source>
         <translation>间距</translation>
     </message>
@@ -19188,6 +21213,377 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Pfeilspitze am Ende</source>
         <translation>终止箭头</translation>
+    </message>
+</context>
+<context>
+    <name>vek::QrBillDialog</name>
+    <message>
+        <source>Schweizer QR-Rechnung einfügen</source>
+        <translation>插入瑞士 QR 账单</translation>
+    </message>
+    <message>
+        <source>Schweizer QR-Rechnung bearbeiten</source>
+        <translation>编辑瑞士 QR 账单</translation>
+    </message>
+    <message>
+        <source>IBAN:</source>
+        <translation>IBAN：</translation>
+    </message>
+    <message>
+        <source>CH.. .... .... .... .... . (IBAN oder QR-IBAN)</source>
+        <translation>CH.. .... .... .... .... . （IBAN 或 QR-IBAN）</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Inhaber des Kontos</source>
+        <translation>账户持有人</translation>
+    </message>
+    <message>
+        <source>Strasse, Nr.:</source>
+        <translation>街道、门牌号：</translation>
+    </message>
+    <message>
+        <source>Strasse oder Postfach</source>
+        <translation>街道或邮政信箱</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>门牌号</translation>
+    </message>
+    <message>
+        <source>PLZ, Ort:</source>
+        <translation>邮编、城市：</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>邮编</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>城市</translation>
+    </message>
+    <message>
+        <source>Land:</source>
+        <translation>国家：</translation>
+    </message>
+    <message>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <source>Name und Adresse wie beim Konto hinterlegt. Seit November 2025 sind nur noch strukturierte Adressen erlaubt (Strasse, Nummer, PLZ und Ort getrennt).</source>
+        <translation>姓名和地址须与账户登记的一致。自 2025 年 11 月起只允许结构化地址（街道、门牌号、邮编和城市分开填写）。</translation>
+    </message>
+    <message>
+        <source>Zahlungspflichtiger</source>
+        <translation>付款人</translation>
+    </message>
+    <message>
+        <source>Felder dürfen Seriendruckfelder wie {Name} enthalten: Datei &gt; Seriendruck setzt je Datensatz die Werte ein. Ohne Zahler druckt der Zahlteil ein leeres Feld zum Ausfüllen von Hand.</source>
+        <translation>字段可以包含套打字段，例如 {姓名}：「文件 &gt; 套打」会按每条记录填入值。没有付款人时，付款部分会打印一个供手写填写的空白栏。</translation>
+    </message>
+    <message>
+        <source>Betrag und Referenz</source>
+        <translation>金额与参考号</translation>
+    </message>
+    <message>
+        <source>Betrag und Währung</source>
+        <translation>金额与货币</translation>
+    </message>
+    <message>
+        <source>Währung:</source>
+        <translation>货币：</translation>
+    </message>
+    <message>
+        <source>Betrag:</source>
+        <translation>金额：</translation>
+    </message>
+    <message>
+        <source>leer: der Zahler trägt den Betrag ein</source>
+        <translation>留空：由付款人填写金额</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>参考号</translation>
+    </message>
+    <message>
+        <source>Ohne Referenz (NON)</source>
+        <translation>无参考号 (NON)</translation>
+    </message>
+    <message>
+        <source>QR-Referenz (QRR, nur mit QR-IBAN)</source>
+        <translation>QR 参考号（QRR，仅限 QR-IBAN）</translation>
+    </message>
+    <message>
+        <source>Creditor Reference (SCOR, ISO 11649)</source>
+        <translation>Creditor Reference（SCOR，ISO 11649）</translation>
+    </message>
+    <message>
+        <source>Referenzart:</source>
+        <translation>参考号类型：</translation>
+    </message>
+    <message>
+        <source>z. B. Rechnungsnummer, Prüfziffer ergänzen</source>
+        <translation>例如发票号，然后补全校验位</translation>
+    </message>
+    <message>
+        <source>Prüfziffer ergänzen</source>
+        <translation>补全校验位</translation>
+    </message>
+    <message>
+        <source>QR-Referenz: mit Nullen auf 26 Ziffern auffüllen und die Prüfziffer anhängen; Creditor Reference: RF und die zwei Prüfziffern voranstellen</source>
+        <translation>QR 参考号：用零补足到 26 位并附加校验位；Creditor Reference：在前面加上 RF 和两位校验位</translation>
+    </message>
+    <message>
+        <source>Referenz:</source>
+        <translation>参考号：</translation>
+    </message>
+    <message>
+        <source>QR-IBAN (Institut 30000–31999) nur mit QR-Referenz und nur in CHF; eine gewöhnliche IBAN mit Creditor Reference oder ohne Referenz.</source>
+        <translation>QR-IBAN（机构号 30000–31999）只能使用 QR 参考号且仅限 CHF；普通 IBAN 使用 Creditor Reference 或无参考号。</translation>
+    </message>
+    <message>
+        <source>Zahlbar durch</source>
+        <translation>付款方</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger</source>
+        <translation>收款人</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus Extras › Optionen › Global › QR-Rechnung; die QR-Rechnung folgt jeder Änderung dort</source>
+        <translation>账户和地址来自 工具 › 选项 › 全局 › QR 账单；QR 账单会随那里的每次更改而更新</translation>
+    </message>
+    <message>
+        <source>In den Optionen eintragen …</source>
+        <translation>在选项中填写…</translation>
+    </message>
+    <message>
+        <source>Extras › Optionen › Global › QR-Rechnung öffnen</source>
+        <translation>打开 工具 › 选项 › 全局 › QR 账单</translation>
+    </message>
+    <message>
+        <source>Aus den Optionen übernehmen</source>
+        <translation>从选项中复制</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus den Optionen als eigene Angaben dieser QR-Rechnung einsetzen (spätere Änderungen der Optionen gelten dann nicht)</source>
+        <translation>将选项中的账户和地址作为此 QR 账单自己的信息填入（之后对选项的更改不再生效）</translation>
+    </message>
+    <message>
+        <source>In den Optionen speichern</source>
+        <translation>保存到选项</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse dieser QR-Rechnung unter Extras › Optionen › Global › QR-Rechnung speichern; neue QR-Rechnungen und Vorlagen verwenden sie dann</source>
+        <translation>将此 QR 账单的账户和地址保存到 工具 › 选项 › 全局 › QR 账单；之后新的 QR 账单和模板将使用它们</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse</source>
+        <translation>账户和地址</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger aus den Optionen</source>
+        <translation>使用选项中的收款人</translation>
+    </message>
+    <message>
+        <source>leer: Feld zum Ausfüllen von Hand</source>
+        <translation>留空：留出手写填写的栏位</translation>
+    </message>
+    <message>
+        <source>Mitteilung</source>
+        <translation>附言</translation>
+    </message>
+    <message>
+        <source>Mitteilung:</source>
+        <translation>附言：</translation>
+    </message>
+    <message>
+        <source>z. B. Rechnung 2026-0147</source>
+        <translation>例如 发票 2026-0147</translation>
+    </message>
+    <message>
+        <source>Rechnungsinfo:</source>
+        <translation>账单信息：</translation>
+    </message>
+    <message>
+        <source>//S1/10/… (optional, für die Buchhaltung)</source>
+        <translation>//S1/10/…（可选，供会计使用）</translation>
+    </message>
+    <message>
+        <source>Alternative Verfahren</source>
+        <translation>替代方案</translation>
+    </message>
+    <message>
+        <source>Verfahren 1:</source>
+        <translation>方案 1：</translation>
+    </message>
+    <message>
+        <source>alternatives Verfahren, z. B. eBill/B/…</source>
+        <translation>替代方案，例如 eBill/B/…</translation>
+    </message>
+    <message>
+        <source>Verfahren 2:</source>
+        <translation>方案 2：</translation>
+    </message>
+    <message>
+        <source>Mitteilung und Rechnungsinformationen zusammen höchstens 140 Zeichen.</source>
+        <translation>附言和账单信息合计最多 140 个字符。</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Zahlteil</source>
+        <translation>付款部分</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>页面语言</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>德语</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>法语</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>意大利语</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>英语</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>罗曼什语</translation>
+    </message>
+    <message>
+        <source>Sprache:</source>
+        <translation>语言：</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>字体：</translation>
+    </message>
+    <message>
+        <source>Ohne Trennlinien (perforiertes Papier)</source>
+        <translation>无分隔线（打孔纸）</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Schere (PDF)</source>
+        <translation>带剪刀的分隔线 (PDF)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Hinweis «Vor der Einzahlung abzutrennen» (PDF)</source>
+        <translation>带「付款前撕下」提示的分隔线 (PDF)</translation>
+    </message>
+    <message>
+        <source>Trennlinien:</source>
+        <translation>分隔线：</translation>
+    </message>
+    <message>
+        <source>Weisser Hintergrund</source>
+        <translation>白色背景</translation>
+    </message>
+    <message>
+        <source>Zahlteil mit Empfangsschein gehört an den unteren Rand der Seite (210 × 105 mm, nicht skalieren).</source>
+        <translation>带收据的付款部分应位于页面底边（210 × 105 mm，请勿缩放）。</translation>
+    </message>
+    <message>
+        <source>Vorschau des Zahlteils</source>
+        <translation>付款部分预览</translation>
+    </message>
+    <message>
+        <source>%1, Zelle %2: %3</source>
+        <translation>%1，单元格 %2：%3</translation>
+    </message>
+    <message>
+        <source>Tabelle fehlt (Zelle %1)</source>
+        <translation>表格缺失（单元格 %1）</translation>
+    </message>
+    <message>
+        <source>Verknüpfung mit der Tabelle lösen</source>
+        <translation>取消与表格的链接</translation>
+    </message>
+    <message>
+        <source>Aus Tabelle … (Wert einer Tabellenzelle übernehmen; die QR-Rechnung folgt der Tabelle)</source>
+        <translation>来自表格…（采用表格单元格的值；QR 账单随表格更新）</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse kommen aus den Optionen</source>
+        <translation>账户和地址来自选项</translation>
+    </message>
+    <message>
+        <source>In den Optionen gespeichert. Konto und Adresse kommen jetzt aus Extras › Optionen › Global › QR-Rechnung; neue QR-Rechnungen und Vorlagen verwenden sie ebenfalls.</source>
+        <translation>已保存到选项。账户和地址现在来自 工具 › 选项 › 全局 › QR 账单；新的 QR 账单和模板也会使用它们。</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse kommen aus Extras › Optionen › Global › QR-Rechnung und folgen jeder Änderung dort. Gespeicherte Dokumente enthalten eine Kopie, damit andere Rechner dieselbe Rechnung zeigen.</source>
+        <translation>账户和地址来自 工具 › 选项 › 全局 › QR 账单，并随那里的每次更改而更新。已保存的文档包含一份副本，以便其他计算机显示相同的账单。</translation>
+    </message>
+    <message>
+        <source>Auf diesem Rechner stehen in den Optionen noch keine Angaben: Die QR-Rechnung zeigt die mit dem Dokument gespeicherte Kopie.</source>
+        <translation>此计算机的选项中尚无信息：QR 账单显示随文档保存的副本。</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger fehlt: Unter Extras › Optionen › Global › QR-Rechnung sind noch keine Angaben eingetragen.</source>
+        <translation>缺少收款人：尚未在 工具 › 选项 › 全局 › QR 账单 中填写信息。</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse gelten nur für diese QR-Rechnung.</source>
+        <translation>账户和地址仅适用于此 QR 账单。</translation>
+    </message>
+    <message>
+        <source>Optionen ändern …</source>
+        <translation>更改选项…</translation>
+    </message>
+    <message>
+        <source>Die Angaben kommen schon aus den Optionen («Zahlungsempfänger aus den Optionen» ist an)</source>
+        <translation>信息已来自选项（「使用选项中的收款人」已开启）</translation>
+    </message>
+    <message>
+        <source>In den Optionen stehen noch keine Angaben</source>
+        <translation>选项中尚无信息</translation>
+    </message>
+    <message>
+        <source>Erst gültige Angaben eintragen (Konto, Name, PLZ, Ort und Land)</source>
+        <translation>请先填写有效信息（账户、名称、邮编、城市和国家）</translation>
+    </message>
+    <message>
+        <source>Die Angaben stehen schon so in den Optionen</source>
+        <translation>选项中已有相同的信息</translation>
+    </message>
+    <message>
+        <source>Aus Extras › Optionen › Global › QR-Rechnung</source>
+        <translation>来自 工具 › 选项 › 全局 › QR 账单</translation>
+    </message>
+    <message>
+        <source>Mit dem Dokument gespeicherte Kopie</source>
+        <translation>随文档保存的副本</translation>
+    </message>
+    <message>
+        <source>QR-IBAN gültig (nur mit QR-Referenz)</source>
+        <translation>QR-IBAN 有效（仅限 QR 参考号）</translation>
+    </message>
+    <message>
+        <source>IBAN gültig</source>
+        <translation>IBAN 有效</translation>
+    </message>
+    <message>
+        <source>Die QR-Rechnung ist gültig (Swiss QR Code Version %1, %2 × %2 Module, Fehlerkorrektur M).</source>
+        <translation>QR 账单有效（Swiss QR Code 版本 %1，%2 × %2 个模块，纠错级别 M）。</translation>
+    </message>
+    <message>
+        <source>Noch nicht gültig:</source>
+        <translation>尚无效：</translation>
     </message>
 </context>
 <context>
@@ -19884,6 +22280,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>负值：悬挂缩进</translation>
     </message>
     <message>
+        <source>Farbstil «%1»</source>
+        <translation>颜色样式「%1」</translation>
+    </message>
+    <message>
         <source>Zeilenabstand einfach</source>
         <translation>单倍行距</translation>
     </message>
@@ -20024,6 +22424,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
         <translation>字符</translation>
     </message>
     <message>
+        <source>%1. Der Stil lässt sich in diesem Dokument nicht ändern; Änderungen macht, wer das CI pflegt.</source>
+        <translation>%1。此样式在本文档中无法更改；更改由维护 CI 的人员进行。</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
         <source>Schrift: %1, %2 pt</source>
         <translation>字体：%1，%2 pt</translation>
     </message>
@@ -20038,6 +22446,10 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>unterstrichen</source>
         <translation>下划线</translation>
+    </message>
+    <message>
+        <source>Farbe «%1» (%2)</source>
+        <translation>颜色「%1」（%2）</translation>
     </message>
     <message>
         <source>Farbe %1</source>
@@ -20185,6 +22597,14 @@ Tastaturbefehl ändern: rechts unter &apos;Tastaturbefehle&apos;</source>
     <message>
         <source>Löschen</source>
         <translation>删除</translation>
+    </message>
+    <message>
+        <source> – nur ansehen</source>
+        <translation> – 仅查看</translation>
+    </message>
+    <message>
+        <source>aus CI</source>
+        <translation>来自 CI</translation>
     </message>
     <message>
         <source>Als Füllung</source>
@@ -20390,6 +22810,45 @@ gespeichert. Jetzt herunterladen?</source>
     <message>
         <source>Symbol</source>
         <translation>符号</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TableCellPicker</name>
+    <message>
+        <source>Tabelle</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>%1 (Masterseite)</source>
+        <translation>%1（主页面）</translation>
+    </message>
+    <message>
+        <source>%1 (Seite %2)</source>
+        <translation>%1（第 %2 页）</translation>
+    </message>
+    <message>
+        <source>Wert aus Tabelle</source>
+        <translation>来自表格的值</translation>
+    </message>
+    <message>
+        <source>Zelle anklicken, deren Wert in die QR-Rechnung kommt. Ändert sich die Tabelle, folgt die QR-Rechnung.</source>
+        <translation>单击要将其值写入 QR 账单的单元格。表格更改时，QR 账单随之更新。</translation>
+    </message>
+    <message>
+        <source>Tabelle:</source>
+        <translation>表格：</translation>
+    </message>
+    <message>
+        <source>Das Dokument enthält keine Tabelle.</source>
+        <translation>文档中没有表格。</translation>
+    </message>
+    <message>
+        <source>Keine Zelle gewählt.</source>
+        <translation>未选择单元格。</translation>
+    </message>
+    <message>
+        <source>Zelle %1: %2</source>
+        <translation>单元格 %1：%2</translation>
     </message>
 </context>
 <context>
@@ -21449,6 +23908,290 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     </message>
 </context>
 <context>
+    <name>vek::ci</name>
+    <message>
+        <source>Kunde</source>
+        <translation>客户</translation>
+    </message>
+    <message>
+        <source>Projekt</source>
+        <translation>项目</translation>
+    </message>
+    <message>
+        <source>Publikation</source>
+        <translation>出版物</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Absatzstil</source>
+        <translation>段落样式</translation>
+    </message>
+    <message>
+        <source>Zeichenstil</source>
+        <translation>字符样式</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>徽标</translation>
+    </message>
+    <message>
+        <source>Textvariable</source>
+        <translation>文本变量</translation>
+    </message>
+    <message>
+        <source>Seite und Satzspiegel</source>
+        <translation>页面和版心</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>主页面</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>模板</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <source>Absatzstile</source>
+        <translation>段落样式</translation>
+    </message>
+    <message>
+        <source>Zeichenstile</source>
+        <translation>字符样式</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>字体</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>徽标</translation>
+    </message>
+    <message>
+        <source>Textvariablen</source>
+        <translation>文本变量</translation>
+    </message>
+    <message>
+        <source>Masterseiten</source>
+        <translation>主页面</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>模板</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Objekt(e)</source>
+        <translation>
+            <numerusform>%n 个对象</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Der private Schlüssel ist ungültig.</source>
+        <translation>私钥无效。</translation>
+    </message>
+    <message>
+        <source>ZIP-Container konnte nicht angelegt werden.</source>
+        <translation>无法创建 ZIP 容器。</translation>
+    </message>
+    <message>
+        <source>ZIP-Container konnte nicht geschrieben werden.</source>
+        <translation>无法写入 ZIP 容器。</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein gültiger Container.</source>
+        <translation>该文件不是有效的容器。</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein TANGENTA-CI-Paket.</source>
+        <translation>该文件不是 TANGENTA CI 包。</translation>
+    </message>
+    <message>
+        <source>Unbekannte Formatversion.</source>
+        <translation>未知的格式版本。</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket stammt aus einer neueren Programmversion (Format %1).</source>
+        <translation>该 CI 包来自较新的程序版本（格式 %1）。</translation>
+    </message>
+    <message>
+        <source>ci.json fehlt oder ist beschädigt.</source>
+        <translation>ci.json 缺失或已损坏。</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein gültiger CI-Schlüssel.</source>
+        <translation>该文件不是有效的 CI 密钥。</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» wurde nach dem Signieren verändert und wird abgelehnt.</source>
+        <translation>CI 包「%1」在签名后被修改，已被拒绝。</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» ist nicht signiert. Die Richtlinie RequireSignedCi verlangt signierte Pakete.</source>
+        <translation>CI 包「%1」未签名。RequireSignedCi 策略要求使用已签名的包。</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» ist mit einem unbekannten Schlüssel (%2) signiert. Die Richtlinie RequireSignedCi verlangt einen vertrauenswürdigen Schlüssel.</source>
+        <translation>CI 包「%1」使用未知密钥 (%2) 签名。RequireSignedCi 策略要求使用受信任的密钥。</translation>
+    </message>
+    <message>
+        <source>nicht signiert</source>
+        <translation>未签名</translation>
+    </message>
+    <message>
+        <source>signiert, vertrauenswürdig</source>
+        <translation>已签名，受信任</translation>
+    </message>
+    <message>
+        <source>signiert, Schlüssel unbekannt</source>
+        <translation>已签名，密钥未知</translation>
+    </message>
+    <message>
+        <source>verändert – Signatur ungültig</source>
+        <translation>已更改 – 签名无效</translation>
+    </message>
+    <message>
+        <source>gesperrt</source>
+        <translation>已锁定</translation>
+    </message>
+    <message>
+        <source>Die CI-Kette enthält einen Zyklus: %1</source>
+        <translation>CI 链包含循环：%1</translation>
+    </message>
+    <message>
+        <source>Das übergeordnete CI «%1» wurde nicht gefunden. %2</source>
+        <translation>未找到上级 CI「%1」。%2</translation>
+    </message>
+    <message>
+        <source>Die CI-Kette ist zu lang (mehr als 16 Ebenen).</source>
+        <translation>CI 链过长（超过 16 级）。</translation>
+    </message>
+    <message>
+        <source>%1 ist ein anderes CI (Kennung passt nicht).</source>
+        <translation>%1 是另一个 CI（标识不匹配）。</translation>
+    </message>
+    <message>
+        <source>Gesucht: %1</source>
+        <translation>查找位置：%1</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket %1 lässt sich nicht lesen: %2</source>
+        <translation>无法读取 CI 包 %1：%2</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::ChainChange</name>
+    <message>
+        <source>%1 (%2) neu in der Kette, Version %3</source>
+        <translation>%1（%2）新加入链，版本 %3</translation>
+    </message>
+    <message>
+        <source>%1 (%2) nicht mehr in der Kette</source>
+        <translation>%1（%2）已不在链中</translation>
+    </message>
+    <message>
+        <source>%1 (%2), Version %3, geändert</source>
+        <translation>%1（%2），版本 %3，已更改</translation>
+    </message>
+    <message>
+        <source>%1 (%2), Version %3 → %4</source>
+        <translation>%1（%2），版本 %3 → %4</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Change</name>
+    <message>
+        <source>%1 «%2»</source>
+        <translation>%1「%2」</translation>
+    </message>
+    <message>
+        <source>Neu: %1</source>
+        <translation>新增：%1</translation>
+    </message>
+    <message>
+        <source>Neu: %1 (%2)</source>
+        <translation>新增：%1（%2）</translation>
+    </message>
+    <message>
+        <source>Entfernt: %1</source>
+        <translation>已删除：%1</translation>
+    </message>
+    <message>
+        <source>Geändert: %1</source>
+        <translation>已更改：%1</translation>
+    </message>
+    <message>
+        <source>Geändert: %1 (%2 → %3)</source>
+        <translation>已更改：%1（%2 → %3）</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Element</name>
+    <message>
+        <source>%1, %2 pt</source>
+        <translation>%1，%2 pt</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>, Ränder %1/%2/%3/%4 mm</source>
+        <translation>，边距 %1/%2/%3/%4 mm</translation>
+    </message>
+    <message>
+        <source>, %1 Spalten</source>
+        <translation>，%1 栏</translation>
+    </message>
+    <message>
+        <source>, Grundlinienraster %1 mm</source>
+        <translation>，基线网格 %1 mm</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::ResolvedElement</name>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>, gesperrt</source>
+        <translation>，已锁定</translation>
+    </message>
+    <message>
+        <source> (übersteuert %1)</source>
+        <translation>（覆盖 %1）</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Violation</name>
+    <message>
+        <source>Füllfarbe %1 gehört nicht zum CI</source>
+        <translation>填充颜色 %1 不属于 CI</translation>
+    </message>
+    <message>
+        <source>Konturfarbe %1 gehört nicht zum CI</source>
+        <translation>轮廓颜色 %1 不属于 CI</translation>
+    </message>
+    <message>
+        <source>Textfarbe %1 gehört nicht zum CI</source>
+        <translation>文本颜色 %1 不属于 CI</translation>
+    </message>
+    <message>
+        <source>Schrift «%1» gehört nicht zum CI</source>
+        <translation>字体「%1」不属于 CI</translation>
+    </message>
+</context>
+<context>
     <name>vek::fx</name>
     <message>
         <source>Gerissenes Papier</source>
@@ -21576,6 +24319,33 @@ Mit Datei › Als Vorlage speichern … legen Sie eigene an.</source>
     <message>
         <source>Pinselstrich</source>
         <translation>笔刷笔触</translation>
+    </message>
+</context>
+<context>
+    <name>vek::project</name>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>无法创建文件夹 %1。</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht öffnen: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>%1 ist keine TANGENTA-Projektdatei.</source>
+        <translation>%1 不是 TANGENTA 项目文件。</translation>
+    </message>
+    <message>
+        <source>Das Projekt stammt aus einer neueren Programmversion.</source>
+        <translation>该项目来自较新的程序版本。</translation>
+    </message>
+    <message>
+        <source>Das Projekt braucht einen Namen.</source>
+        <translation>项目需要名称。</translation>
+    </message>
+    <message>
+        <source>In %1 gibt es schon ein Projekt.</source>
+        <translation>%1 中已有项目。</translation>
     </message>
 </context>
 <context>

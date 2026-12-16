@@ -1,0 +1,797 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Produktbilder-Onlineshop.vte",
+  "sourceHash": "3873e3b1a2845b34",
+  "language": "it",
+  "title": {
+    "source": "Produktbilder für den Onlineshop – Trinkflasche",
+    "translation": "Immagini prodotto per negozio online – Borraccia"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Hauptbild",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 25.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Hauptbild: nur Produkt auf Weiss, kein Text (Regel der Marktplätze)"
+      ],
+      "translation": [
+        "Immagine principale: solo prodotto su bianco, senza testo (regola dei marketplace)"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 33 pt fett Sperrung 240 #3f7cb5"
+      ],
+      "source": [
+        "VALMORA 750"
+      ],
+      "translation": [
+        "VALMORA 750"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Titel",
+      "info": "Mengentext 227.542×79.375 mm",
+      "runs": [
+        "Encode Sans 78 pt fett #33373d"
+      ],
+      "source": [
+        "Gemacht für unterwegs"
+      ],
+      "translation": [
+        "Fatta per muoversi"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 43.5 pt fett #33373d"
+      ],
+      "source": [
+        "24 h kalt, 12 h heiss"
+      ],
+      "translation": [
+        "24 h fredda, 12 h calda"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 30 pt #7a808a"
+      ],
+      "source": [
+        "Doppelwandig und vakuumisoliert"
+      ],
+      "translation": [
+        "Doppia parete isolata sottovuoto"
+      ],
+      "style": "Vorteil Text"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 43.5 pt fett #33373d"
+      ],
+      "source": [
+        "Auslaufsicher"
+      ],
+      "translation": [
+        "A prova di perdite"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 30 pt #7a808a"
+      ],
+      "source": [
+        "Deckel mit Silikondichtung"
+      ],
+      "translation": [
+        "Tappo con guarnizione in silicone"
+      ],
+      "style": "Vorteil Text"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 43.5 pt fett #33373d"
+      ],
+      "source": [
+        "Ohne BPA"
+      ],
+      "translation": [
+        "Senza BPA"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 30 pt #7a808a"
+      ],
+      "source": [
+        "Edelstahl 18/8, geschmacksneutral"
+      ],
+      "translation": [
+        "Acciaio inox 18/8, senza retrogusto"
+      ],
+      "style": "Vorteil Text"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 43.5 pt fett #33373d"
+      ],
+      "source": [
+        "Leicht und robust"
+      ],
+      "translation": [
+        "Leggera e robusta"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorteile",
+      "object": "Vorteil Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 30 pt #7a808a"
+      ],
+      "source": [
+        "Nur 420 g, pulverbeschichtet"
+      ],
+      "translation": [
+        "Solo 420 g, verniciata a polvere"
+      ],
+      "style": "Vorteil Text"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 78 pt fett #33373d"
+      ],
+      "source": [
+        "Masse und Inhalt"
+      ],
+      "translation": [
+        "Dimensioni e capacità"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 33 pt #7a808a"
+      ],
+      "source": [
+        "VALMORA 750  ·  Edelstahl, doppelwandig"
+      ],
+      "translation": [
+        "VALMORA 750  ·  acciaio inox, doppia parete"
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Mass",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 36 pt fett #3f7cb5"
+      ],
+      "source": [
+        "Ø 7,4 cm"
+      ],
+      "translation": [
+        "Ø 7,4 cm"
+      ],
+      "style": "Mass"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Mass",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 36 pt fett #3f7cb5"
+      ],
+      "source": [
+        "Ø 5,6 cm"
+      ],
+      "translation": [
+        "Ø 5,6 cm"
+      ],
+      "style": "Mass"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Mass",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 36 pt fett #3f7cb5"
+      ],
+      "source": [
+        "26,5 cm"
+      ],
+      "translation": [
+        "26,5 cm"
+      ],
+      "style": "Mass"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Angabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 33 pt #7a808a"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Capacità"
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 52.5 pt fett #33373d"
+      ],
+      "source": [
+        "750 ml"
+      ],
+      "translation": [
+        "750 ml"
+      ],
+      "style": "Wert"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Angabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 33 pt #7a808a"
+      ],
+      "source": [
+        "Gewicht"
+      ],
+      "translation": [
+        "Peso"
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 52.5 pt fett #33373d"
+      ],
+      "source": [
+        "420 g"
+      ],
+      "translation": [
+        "420 g"
+      ],
+      "style": "Wert"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Angabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 33 pt #7a808a"
+      ],
+      "source": [
+        "Material"
+      ],
+      "translation": [
+        "Materiale"
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 52.5 pt fett #33373d"
+      ],
+      "source": [
+        "Edelstahl 18/8"
+      ],
+      "translation": [
+        "Acciaio inox 18/8"
+      ],
+      "style": "Wert"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Angabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 33 pt #7a808a"
+      ],
+      "source": [
+        "Kalt / heiss"
+      ],
+      "translation": [
+        "Freddo / caldo"
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Masse",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 52.5 pt fett #33373d"
+      ],
+      "source": [
+        "24 h / 12 h"
+      ],
+      "translation": [
+        "24 h / 12 h"
+      ],
+      "style": "Wert"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hauptbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Hauptbild",
+      "translation": "Immagine principale",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Grafica",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Foto Flasche",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Flasche",
+      "translation": "Foto borraccia",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 1,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Guide (non stampare)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Produktfläche 85 %",
+      "kind": "name",
+      "page": 1,
+      "source": "Produktfläche 85 %",
+      "translation": "Area prodotto 85%",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Nota guide",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteile",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorteile",
+      "translation": "Vantaggi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Foto See",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto See",
+      "translation": "Foto lago",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto See Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto See Rahmen",
+      "translation": "Cornice foto lago",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Dachzeile",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Symbol",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol",
+      "translation": "Icona",
+      "info": "Gruppe (4×)"
+    },
+    {
+      "key": "name/Symbol Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol Kreis",
+      "translation": "Cerchio icona",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Strahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Strahl",
+      "translation": "Raggio",
+      "info": "Kurve (15×)"
+    },
+    {
+      "key": "name/Vorteil",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorteil",
+      "translation": "Vantaggio",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Vorteil Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorteil Text",
+      "translation": "Testo vantaggio",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Tropfen",
+      "kind": "name",
+      "page": 2,
+      "source": "Tropfen",
+      "translation": "Goccia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Häkchen",
+      "kind": "name",
+      "page": 2,
+      "source": "Häkchen",
+      "translation": "Spunta",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Schild",
+      "kind": "name",
+      "page": 2,
+      "source": "Schild",
+      "translation": "Scudo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Berge",
+      "kind": "name",
+      "page": 2,
+      "source": "Berge",
+      "translation": "Montagne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Masse",
+      "kind": "name",
+      "page": 3,
+      "source": "Masse",
+      "translation": "Dimensioni",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 3,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Skizze Flasche",
+      "kind": "name",
+      "page": 3,
+      "source": "Skizze Flasche",
+      "translation": "Schizzo borraccia",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Deckel",
+      "kind": "name",
+      "page": 3,
+      "source": "Deckel",
+      "translation": "Tappo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tragschlaufe",
+      "kind": "name",
+      "page": 3,
+      "source": "Tragschlaufe",
+      "translation": "Ansa",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Hals",
+      "kind": "name",
+      "page": 3,
+      "source": "Hals",
+      "translation": "Collo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Körper",
+      "kind": "name",
+      "page": 3,
+      "source": "Körper",
+      "translation": "Corpo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Farbband",
+      "kind": "name",
+      "page": 3,
+      "source": "Farbband",
+      "translation": "Fascia colorata",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Glanz",
+      "kind": "name",
+      "page": 3,
+      "source": "Glanz",
+      "translation": "Riflesso",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Masslinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Masslinie",
+      "translation": "Linea di quota",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Begrenzung",
+      "kind": "name",
+      "page": 3,
+      "source": "Begrenzung",
+      "translation": "Riferimento quota",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Mass",
+      "kind": "name",
+      "page": 3,
+      "source": "Mass",
+      "translation": "Quota",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Feld Angabe",
+      "kind": "name",
+      "page": 3,
+      "source": "Feld Angabe",
+      "translation": "Riquadro dato",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Angabe",
+      "kind": "name",
+      "page": 3,
+      "source": "Angabe",
+      "translation": "Dato",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Wert",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert",
+      "translation": "Valore",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Titolo"
+    },
+    {
+      "key": "style/paragraph/Vorteil",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorteil",
+      "translation": "Vantaggio"
+    },
+    {
+      "key": "style/paragraph/Vorteil Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorteil Text",
+      "translation": "Testo vantaggio"
+    },
+    {
+      "key": "style/paragraph/Untertitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Untertitel",
+      "translation": "Sottotitolo"
+    },
+    {
+      "key": "style/paragraph/Mass",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Mass",
+      "translation": "Quota"
+    },
+    {
+      "key": "style/paragraph/Wert",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Wert",
+      "translation": "Valore"
+    }
+  ]
+}

@@ -1009,6 +1009,32 @@
         <source>Der Text lässt sich im PDF weder suchen noch kopieren.</source>
         <translation>The text in the PDF can be neither searched nor copied.</translation>
     </message>
+    <message>
+        <source>Seite %1: %2</source>
+        <translation>Page %1: %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n ungültige QR-Rechnung(en)</source>
+        <translation>
+            <numerusform>%n invalid QR-bill</numerusform>
+            <numerusform>%n invalid QR-bills</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Statt des Swiss QR Code steht eine Warnung. %1</source>
+        <translation>A warning appears instead of the Swiss QR Code. %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n QR-Rechnung(en) skaliert</source>
+        <translation>
+            <numerusform>%n QR-bill scaled</numerusform>
+            <numerusform>%n QR-bills scaled</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Zahlteil und Empfangsschein müssen genau 210 × 105 mm messen, der QR-Code 46 × 46 mm.</source>
+        <translation>The payment part with receipt must measure exactly 210 × 105 mm, the QR code 46 × 46 mm.</translation>
+    </message>
     <message numerus="yes">
         <source>%n Bitmap(s) mit weniger als 150 dpi</source>
         <translation>
@@ -1060,6 +1086,28 @@
     <message>
         <source>Leuchtende RGB-Farben können im Druck matter wirken.</source>
         <translation>Bright RGB colors may look duller in print.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n): Datei fehlt</source>
+        <translation>
+            <numerusform>%n placed page: file missing</numerusform>
+            <numerusform>%n placed pages: file missing</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Ausgegeben wird der zuletzt gesehene Stand, gespeichert im Dokument.</source>
+        <translation>The output uses the last seen version stored in the document.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n) ohne Inhalt</source>
+        <translation>
+            <numerusform>%n placed page without content</numerusform>
+            <numerusform>%n placed pages without content</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.</source>
+        <translation>The source page is missing or the page shows itself; the object stays empty.</translation>
     </message>
     <message>
         <source>Schrift fehlt: %1</source>
@@ -1546,8 +1594,28 @@
         <translation>Apply</translation>
     </message>
     <message>
+        <source>Die Ausgabe wurde abgebrochen.</source>
+        <translation>The output was cancelled.</translation>
+    </message>
+    <message>
+        <source>Das 3D-Objekt liess sich nicht rechnen.</source>
+        <translation>The 3D object could not be rendered.</translation>
+    </message>
+    <message>
+        <source>3D-Objekte werden für die Ausgabe gerechnet …</source>
+        <translation>Rendering 3D objects for output …</translation>
+    </message>
+    <message>
         <source>Abbrechen</source>
         <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>3D-Objekte werden in Druckauflösung gerechnet …</source>
+        <translation>Rendering 3D objects at print resolution …</translation>
+    </message>
+    <message>
+        <source>Ausgabe vorbereiten</source>
+        <translation>Preparing output</translation>
     </message>
     <message>
         <source>Verschieben</source>
@@ -1664,6 +1732,14 @@
     <message>
         <source>Masterseite</source>
         <translation>Master Page</translation>
+    </message>
+    <message>
+        <source>%1 aus diesem Dokument</source>
+        <translation>%1 from this document</translation>
+    </message>
+    <message>
+        <source>%1 aus %2</source>
+        <translation>%1 from %2</translation>
     </message>
     <message>
         <source>Gruppe aus %1 Objekten</source>
@@ -1900,6 +1976,10 @@
     <message>
         <source>QR-Code</source>
         <translation>QR code</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>QR-bill</translation>
     </message>
     <message>
         <source>SuperClip</source>
@@ -2582,6 +2662,10 @@
         <translation>The folder %1 cannot be created.</translation>
     </message>
     <message>
+        <source>Verknüpfte Dokumente</source>
+        <translation>Linked documents</translation>
+    </message>
+    <message>
         <source>Schriften</source>
         <translation>Fonts</translation>
     </message>
@@ -2624,6 +2708,14 @@
     <message>
         <source>Achtung, geringe Auflösung für den Druck:</source>
         <translation>Warning, low resolution for printing:</translation>
+    </message>
+    <message>
+        <source>Platzierte Seiten aus anderen Dokumenten (Ordner «%1»):</source>
+        <translation>Placed pages from other documents (folder “%1”):</translation>
+    </message>
+    <message>
+        <source>%1 – Datei fehlt (im Dokument steht der zuletzt gesehene Stand)</source>
+        <translation>%1 – file missing (the document holds the last seen version)</translation>
     </message>
     <message>
         <source>PDF: %1</source>
@@ -3016,6 +3108,370 @@
     <message>
         <source>Eigene Vorlagen</source>
         <translation>My templates</translation>
+    </message>
+    <message>
+        <source>Der Betrag darf nicht negativ sein.</source>
+        <translation>The amount must not be negative.</translation>
+    </message>
+    <message>
+        <source>«%1» ist kein Betrag.</source>
+        <translation>“%1” is not an amount.</translation>
+    </message>
+    <message>
+        <source>Der Betrag hat mehr als zwei Nachkommastellen.</source>
+        <translation>The amount has more than two decimal places.</translation>
+    </message>
+    <message>
+        <source>Der Betrag ist zu gross (höchstens 999 999 999.99).</source>
+        <translation>The amount is too large (at most 999 999 999.99).</translation>
+    </message>
+    <message>
+        <source>Der Name fehlt.</source>
+        <translation>The name is missing.</translation>
+    </message>
+    <message>
+        <source>Der Name darf höchstens 70 Zeichen haben (jetzt %1).</source>
+        <translation>The name may have at most 70 characters (now %1).</translation>
+    </message>
+    <message>
+        <source>Die Strasse darf höchstens 70 Zeichen haben.</source>
+        <translation>The street may have at most 70 characters.</translation>
+    </message>
+    <message>
+        <source>Die Hausnummer darf höchstens 16 Zeichen haben.</source>
+        <translation>The building number may have at most 16 characters.</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl fehlt.</source>
+        <translation>The postal code is missing.</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl darf höchstens 16 Zeichen haben.</source>
+        <translation>The postal code may have at most 16 characters.</translation>
+    </message>
+    <message>
+        <source>Die Postleitzahl ohne Landeskennzeichen eingeben (z. B. 8000 statt CH-8000).</source>
+        <translation>Enter the postal code without a country prefix (e.g. 8000 instead of CH-8000).</translation>
+    </message>
+    <message>
+        <source>Der Ort fehlt.</source>
+        <translation>The town is missing.</translation>
+    </message>
+    <message>
+        <source>Der Ort darf höchstens 35 Zeichen haben (jetzt %1).</source>
+        <translation>The town may have at most 35 characters (now %1).</translation>
+    </message>
+    <message>
+        <source>Das Land fehlt (zweistelliger Code, z. B. CH).</source>
+        <translation>The country is missing (two-letter code, e.g. CH).</translation>
+    </message>
+    <message>
+        <source>Das Land muss ein zweistelliger Code sein (z. B. CH, LI, DE).</source>
+        <translation>The country must be a two-letter code (e.g. CH, LI, DE).</translation>
+    </message>
+    <message>
+        <source>Das Zeichen «%1» ist in der QR-Rechnung nicht erlaubt.</source>
+        <translation>The character “%1” is not allowed in the QR-bill.</translation>
+    </message>
+    <message>
+        <source>Das Konto (IBAN) fehlt.</source>
+        <translation>The account (IBAN) is missing.</translation>
+    </message>
+    <message>
+        <source>Die IBAN muss mit CH oder LI beginnen.</source>
+        <translation>The IBAN must start with CH or LI.</translation>
+    </message>
+    <message>
+        <source>Die IBAN muss 21 Zeichen lang sein (ohne Leerzeichen), sie hat %1.</source>
+        <translation>The IBAN must be 21 characters long (without spaces); it has %1.</translation>
+    </message>
+    <message>
+        <source>Die IBAN darf nur Buchstaben und Ziffern enthalten.</source>
+        <translation>The IBAN may only contain letters and digits.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer der IBAN stimmt nicht – bitte die IBAN kontrollieren.</source>
+        <translation>The IBAN check digits are wrong – please check the IBAN.</translation>
+    </message>
+    <message>
+        <source>Zahlbar an</source>
+        <translation>Payable to</translation>
+    </message>
+    <message>
+        <source>Als Währung sind nur CHF und EUR erlaubt.</source>
+        <translation>Only CHF and EUR are allowed as currency.</translation>
+    </message>
+    <message>
+        <source>Der Betrag muss mindestens 0.01 sein (0.00 nur mit der Mitteilung «NICHT ZUR ZAHLUNG VERWENDEN»).</source>
+        <translation>The amount must be at least 0.01 (0.00 only with the message “DO NOT USE FOR PAYMENT”).</translation>
+    </message>
+    <message>
+        <source>Zahlbar durch</source>
+        <translation>Payable by</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz (QRR) ist nur mit einer QR-IBAN erlaubt (Institut 30000–31999); mit dieser IBAN eine Creditor Reference (SCOR) oder keine Referenz wählen.</source>
+        <translation>The QR reference (QRR) is only allowed with a QR-IBAN (institution 30000–31999); with this IBAN, choose a Creditor Reference (SCOR) or no reference.</translation>
+    </message>
+    <message>
+        <source>QR-IBAN und QR-Referenz sind nur für Rechnungen in CHF erlaubt; für EUR eine IBAN mit Creditor Reference oder ohne Referenz verwenden.</source>
+        <translation>QR-IBAN and QR reference are only allowed for bills in CHF; for EUR, use an IBAN with Creditor Reference or without reference.</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz fehlt.</source>
+        <translation>The QR reference is missing.</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz muss aus 27 Ziffern bestehen (jetzt %1 Zeichen).</source>
+        <translation>The QR reference must consist of 27 digits (now %1 characters).</translation>
+    </message>
+    <message>
+        <source>Die QR-Referenz darf nicht nur aus Nullen bestehen.</source>
+        <translation>The QR reference must not consist of zeros only.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffer der QR-Referenz stimmt nicht (richtig wäre %1).</source>
+        <translation>The check digit of the QR reference is wrong (it should be %1).</translation>
+    </message>
+    <message>
+        <source>Mit einer QR-IBAN ist nur die QR-Referenz (QRR) erlaubt.</source>
+        <translation>With a QR-IBAN, only the QR reference (QRR) is allowed.</translation>
+    </message>
+    <message>
+        <source>Die Creditor Reference fehlt.</source>
+        <translation>The Creditor Reference is missing.</translation>
+    </message>
+    <message>
+        <source>Die Creditor Reference muss mit RF beginnen und 5 bis 25 Buchstaben und Ziffern haben.</source>
+        <translation>The Creditor Reference must start with RF and have 5 to 25 letters and digits.</translation>
+    </message>
+    <message>
+        <source>Die Prüfziffern der Creditor Reference stimmen nicht.</source>
+        <translation>The check digits of the Creditor Reference are wrong.</translation>
+    </message>
+    <message>
+        <source>Mit einer QR-IBAN ist eine QR-Referenz (QRR) nötig.</source>
+        <translation>A QR-IBAN requires a QR reference (QRR).</translation>
+    </message>
+    <message>
+        <source>Ohne Referenz (NON) muss das Feld Referenz leer bleiben.</source>
+        <translation>Without reference (NON), the Reference field must stay empty.</translation>
+    </message>
+    <message>
+        <source>Die Mitteilung darf höchstens 140 Zeichen haben (jetzt %1).</source>
+        <translation>The message may have at most 140 characters (now %1).</translation>
+    </message>
+    <message>
+        <source>Rechnungsinformationen beginnen mit «//» (z. B. //S1/10/2026-0147/11/261207).</source>
+        <translation>Billing information starts with “//” (e.g. //S1/10/2026-0147/11/261207).</translation>
+    </message>
+    <message>
+        <source>Mitteilung und Rechnungsinformationen zusammen dürfen höchstens 140 Zeichen haben (jetzt %1).</source>
+        <translation>Message and billing information together may have at most 140 characters (now %1).</translation>
+    </message>
+    <message>
+        <source>Höchstens zwei alternative Verfahren sind erlaubt.</source>
+        <translation>At most two alternative schemes are allowed.</translation>
+    </message>
+    <message>
+        <source>Ein alternatives Verfahren darf höchstens 100 Zeichen haben.</source>
+        <translation>An alternative scheme may have at most 100 characters.</translation>
+    </message>
+    <message>
+        <source>Die QR-Rechnung hat zu viele Daten für den Swiss QR Code (höchstens %1 Zeichen).</source>
+        <translation>The QR-bill has too much data for the Swiss QR Code (at most %1 characters).</translation>
+    </message>
+    <message>
+        <source>IBAN</source>
+        <translation>IBAN</translation>
+    </message>
+    <message>
+        <source>Name (Zahlbar an)</source>
+        <translation>Name (Payable to)</translation>
+    </message>
+    <message>
+        <source>Strasse (Zahlbar an)</source>
+        <translation>Street (Payable to)</translation>
+    </message>
+    <message>
+        <source>Hausnummer (Zahlbar an)</source>
+        <translation>Building number (Payable to)</translation>
+    </message>
+    <message>
+        <source>PLZ (Zahlbar an)</source>
+        <translation>Postal code (Payable to)</translation>
+    </message>
+    <message>
+        <source>Ort (Zahlbar an)</source>
+        <translation>Town (Payable to)</translation>
+    </message>
+    <message>
+        <source>Land (Zahlbar an)</source>
+        <translation>Country (Payable to)</translation>
+    </message>
+    <message>
+        <source>Betrag</source>
+        <translation>Amount</translation>
+    </message>
+    <message>
+        <source>Name (Zahlbar durch)</source>
+        <translation>Name (Payable by)</translation>
+    </message>
+    <message>
+        <source>Strasse (Zahlbar durch)</source>
+        <translation>Street (Payable by)</translation>
+    </message>
+    <message>
+        <source>Hausnummer (Zahlbar durch)</source>
+        <translation>Building number (Payable by)</translation>
+    </message>
+    <message>
+        <source>PLZ (Zahlbar durch)</source>
+        <translation>Postal code (Payable by)</translation>
+    </message>
+    <message>
+        <source>Ort (Zahlbar durch)</source>
+        <translation>Town (Payable by)</translation>
+    </message>
+    <message>
+        <source>Land (Zahlbar durch)</source>
+        <translation>Country (Payable by)</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>Reference</translation>
+    </message>
+    <message>
+        <source>Mitteilung</source>
+        <translation>Message</translation>
+    </message>
+    <message>
+        <source>Rechnungsinformationen</source>
+        <translation>Billing information</translation>
+    </message>
+    <message>
+        <source>Alternatives Verfahren 1</source>
+        <translation>Alternative scheme 1</translation>
+    </message>
+    <message>
+        <source>Alternatives Verfahren 2</source>
+        <translation>Alternative scheme 2</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger fehlt – Extras › Optionen › Global › QR-Rechnung</source>
+        <translation>Creditor missing – Tools › Options › Global › QR-bill</translation>
+    </message>
+    <message>
+        <source>%1: Die verknüpfte Tabelle gibt es nicht mehr.</source>
+        <translation>%1: The linked table no longer exists.</translation>
+    </message>
+    <message>
+        <source>%1: Die Zelle %2 liegt ausserhalb der Tabelle.</source>
+        <translation>%1: Cell %2 is outside the table.</translation>
+    </message>
+    <message>
+        <source>%1: Die verknüpfte Tabelle ist nicht erreichbar.</source>
+        <translation>%1: The linked table cannot be reached.</translation>
+    </message>
+    <message>
+        <source>%1: Das Seriendruckfeld {%2} hat hier keinen Wert; im Seriendruck setzt TANGENTA es je Datensatz ein.</source>
+        <translation>%1: The print merge field {%2} has no value here; in print merge, TANGENTA fills it in for each record.</translation>
+    </message>
+    <message>
+        <source>Muster</source>
+        <translation>Specimen</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus den Optionen</source>
+        <translation>Account and address from the options</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung ungültig</source>
+        <translation>QR-bill invalid</translation>
+    </message>
+    <message>
+        <source>Der QR-Code liess sich nicht erzeugen.</source>
+        <translation>The QR code could not be created.</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung bearbeiten …</source>
+        <translation>Edit QR-bill …</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger aus den Optionen</source>
+        <translation>Creditor from the options</translation>
+    </message>
+    <message>
+        <source>Betrag (leer: der Zahler trägt ihn ein)</source>
+        <translation>Amount (empty: the payer fills it in)</translation>
+    </message>
+    <message>
+        <source>Währung</source>
+        <translation>Currency</translation>
+    </message>
+    <message>
+        <source>Sprache der Beschriftung</source>
+        <translation>Label language</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>Language of the page</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>German</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>French</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>Italian</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>English</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>Romansh</translation>
+    </message>
+    <message>
+        <source>Trennlinien</source>
+        <translation>Separator lines</translation>
+    </message>
+    <message>
+        <source>Ohne Trennlinien (perforiertes Papier)</source>
+        <translation>No separator lines (perforated paper)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Schere</source>
+        <translation>Separator lines with scissors</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Hinweis</source>
+        <translation>Separator lines with note</translation>
+    </message>
+    <message>
+        <source>Schrift (erlaubt: Arial, Helvetica, Frutiger, Liberation Sans)</source>
+        <translation>Font (allowed: Arial, Helvetica, Frutiger, Liberation Sans)</translation>
+    </message>
+    <message>
+        <source>Auf die Seite beschneiden (aus: auf den Inhalt)</source>
+        <translation>Clip to the page (off: to the content)</translation>
+    </message>
+    <message>
+        <source>Objekte der Masterseite einbeziehen</source>
+        <translation>Include master page objects</translation>
+    </message>
+    <message>
+        <source>Die Datei %1 fehlt.</source>
+        <translation>The file %1 is missing.</translation>
+    </message>
+    <message>
+        <source>Schlüssel %1</source>
+        <translation>Key %1</translation>
     </message>
 </context>
 <context>
@@ -5222,12 +5678,36 @@ The value of the last expression is returned (use JSON.stringify(...) for data).
         <translation>deleted in the original</translation>
     </message>
     <message>
+        <source>Seite zeigt sich selbst</source>
+        <translation>Page shows itself</translation>
+    </message>
+    <message>
+        <source>Quellseite fehlt</source>
+        <translation>Source page missing</translation>
+    </message>
+    <message>
+        <source>Datei fehlt: %1 (letzter Stand)</source>
+        <translation>File missing: %1 (last version)</translation>
+    </message>
+    <message>
+        <source>Datei fehlt: %1</source>
+        <translation>File missing: %1</translation>
+    </message>
+    <message>
+        <source>Quelle nicht geladen: %1</source>
+        <translation>Source not loaded: %1</translation>
+    </message>
+    <message>
         <source>Effekt wird berechnet …</source>
         <translation>Computing effect …</translation>
     </message>
     <message>
         <source>Füllung</source>
         <translation>Fill</translation>
+    </message>
+    <message>
+        <source>Objekte einfügen</source>
+        <translation>Insert objects</translation>
     </message>
     <message>
         <source>&lt;b&gt;Text im Original geändert&lt;/b&gt;</source>
@@ -5315,6 +5795,817 @@ The value of the last expression is returned (use JSON.stringify(...) for data).
     <message>
         <source>Zurücksetzen</source>
         <translation>Reset</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiCheckDialog</name>
+    <message>
+        <source>CI-Prüfung</source>
+        <translation>CI Check</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <source>Objekt</source>
+        <translation>Object</translation>
+    </message>
+    <message>
+        <source>Verstoss</source>
+        <translation>Violation</translation>
+    </message>
+    <message>
+        <source>Gehe zu</source>
+        <translation>Go to</translation>
+    </message>
+    <message>
+        <source>Erneut prüfen</source>
+        <translation>Check again</translation>
+    </message>
+    <message>
+        <source>Trotzdem exportieren</source>
+        <translation>Export anyway</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>CI-Prüfung vor dem PDF-Export</source>
+        <translation>CI check before PDF export</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Master Page</translation>
+    </message>
+    <message>
+        <source>Das Dokument ist mit keinem CI verknüpft.</source>
+        <translation>The document is not linked to a CI.</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» erlaubt fremde Farben und Schriften; es gibt nichts zu prüfen.</source>
+        <translation>The CI “%1” allows non-CI colors and fonts; there is nothing to check.</translation>
+    </message>
+    <message>
+        <source>Alles im CI «%1»: keine fremden Farben oder Schriften.</source>
+        <translation>Everything within the CI “%1”: no non-CI colors or fonts.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Verstoss/Verstösse gegen das CI «%1». «Gehe zu» zeigt das Objekt.</source>
+        <translation>
+            <numerusform>%n violation of the CI “%1”. “Go to” shows the object.</numerusform>
+            <numerusform>%n violations of the CI “%1”. “Go to” shows the object.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiColorChooser</name>
+    <message>
+        <source>Das CI «%1» erlaubt nur seine eigenen Farben.</source>
+        <translation>The CI “%1” only allows its own colors.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiEditorDialog</name>
+    <message>
+        <source>CI-Editor</source>
+        <translation>CI Editor</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Öffnen …</source>
+        <translation>Open …</translation>
+    </message>
+    <message>
+        <source>CI-Paket öffnen</source>
+        <translation>Open CI Package</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>CI packages (*.vci)</translation>
+    </message>
+    <message>
+        <source>Speichern</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>Speichern unter …</source>
+        <translation>Save As …</translation>
+    </message>
+    <message>
+        <source>Aus aktuellem Dokument übernehmen …</source>
+        <translation>Take from Current Document …</translation>
+    </message>
+    <message>
+        <source>Aus aktuellem Dokument übernehmen</source>
+        <translation>Take from Current Document</translation>
+    </message>
+    <message>
+        <source>Was soll aus dem Dokument ins CI kommen? Gleichnamige Elemente werden ersetzt.</source>
+        <translation>What should go from the document into the CI? Elements with the same name are replaced.</translation>
+    </message>
+    <message>
+        <source>Farben (Farbstile und Dokumentpalette, %1)</source>
+        <translation>Colors (color styles and document palette, %1)</translation>
+    </message>
+    <message>
+        <source>Absatz- und Zeichenstile (%1)</source>
+        <translation>Paragraph and character styles (%1)</translation>
+    </message>
+    <message>
+        <source>Schriften der Stile</source>
+        <translation>Fonts of the styles</translation>
+    </message>
+    <message>
+        <source>Seitenformat, Satzspiegel und Raster</source>
+        <translation>Page format, type area and grid</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Master Page</translation>
+    </message>
+    <message numerus="yes">
+        <source>Auswahl als Logo (%n Objekt(e))</source>
+        <translation>
+            <numerusform>Selection as logo (%n object)</numerusform>
+            <numerusform>Selection as logo (%n objects)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Hauptlogo</source>
+        <translation>Main logo</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <source>Signiert speichern …</source>
+        <translation>Save Signed …</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugen …</source>
+        <translation>Generate Key Pair …</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Colors</translation>
+    </message>
+    <message>
+        <source>Farben mit Namen bzw. Rolle («Hausrot»). Im Dokument werden sie zu Farbstilen und stehen vorne in der Dokumentpalette.</source>
+        <translation>Colors with a name or role (“Corporate red”). In the document they become color styles and appear at the front of the document palette.</translation>
+    </message>
+    <message>
+        <source>Stile</source>
+        <translation>Styles</translation>
+    </message>
+    <message>
+        <source>Absatz- und Zeichenstile. Gleichnamige Stile im Dokument werden ersetzt; gesperrte lassen sich dort nicht ändern.</source>
+        <translation>Paragraph and character styles. Styles with the same name in the document are replaced; locked ones cannot be changed there.</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fonts</translation>
+    </message>
+    <message>
+        <source>Erlaubte Schriften. Verbietet das CI fremde Schriften, bietet die Schriftliste nur diese und die Schriften der Stile an.</source>
+        <translation>Allowed fonts. If the CI forbids non-CI fonts, the font list only offers these and the fonts of the styles.</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>Logos</translation>
+    </message>
+    <message>
+        <source>Logos als Vektorobjekte oder Bilder. Im Andockfenster Projekt/CI lassen sie sich auf die Seite ziehen.</source>
+        <translation>Logos as vector objects or images. You can drag them onto the page from the Project/CI docker.</translation>
+    </message>
+    <message>
+        <source>Textvariablen</source>
+        <translation>Text variables</translation>
+    </message>
+    <message>
+        <source>Feste Texte wie Impressum oder Absender. Im Text stehen sie als Variable und folgen jeder Änderung des CI.</source>
+        <translation>Fixed texts such as the imprint or sender. In the text they appear as variables and follow every change to the CI.</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <source>Seitenformat mit Satzspiegel und Raster, Masterseite und Vorlagen. Das Seitenformat der tiefsten Ebene gilt fürs Dokument.</source>
+        <translation>Page format with type area and grid, master page and templates. The page format of the lowest level applies to the document.</translation>
+    </message>
+    <message>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <source>z. B. Muster AG</source>
+        <translation>e.g. Example Ltd</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Ebene:</source>
+        <translation>Level:</translation>
+    </message>
+    <message>
+        <source>Beschreibung:</source>
+        <translation>Description:</translation>
+    </message>
+    <message>
+        <source>Kennung:</source>
+        <translation>ID:</translation>
+    </message>
+    <message>
+        <source>Übergeordnetes CI</source>
+        <translation>Parent CI</translation>
+    </message>
+    <message>
+        <source>Wählen …</source>
+        <translation>Choose …</translation>
+    </message>
+    <message>
+        <source>Kein übergeordnetes CI</source>
+        <translation>No parent CI</translation>
+    </message>
+    <message>
+        <source>Regeln für Dokumente</source>
+        <translation>Rules for documents</translation>
+    </message>
+    <message>
+        <source>CI-fremde Farben erlaubt</source>
+        <translation>Non-CI colors allowed</translation>
+    </message>
+    <message>
+        <source>CI-fremde Schriften erlaubt</source>
+        <translation>Non-CI fonts allowed</translation>
+    </message>
+    <message>
+        <source>Grundstil für neuen Text:</source>
+        <translation>Base style for new text:</translation>
+    </message>
+    <message>
+        <source>Absatzstil, den neuer Text in Dokumenten mit diesem CI bekommt (Schrift, Grösse, Farbe)</source>
+        <translation>Paragraph style that new text gets in documents with this CI (font, size, color)</translation>
+    </message>
+    <message>
+        <source>Verboten heisst: Farbwahl und Schriftliste bieten nur CI-Werte an, und die CI-Prüfung meldet alles andere. Verbietet eine Ebene darüber, gilt das Verbot auch hier.</source>
+        <translation>Forbidden means: the color picker and the font list only offer CI values, and the CI check reports everything else. If a level above forbids it, the ban applies here too.</translation>
+    </message>
+    <message>
+        <source>Signatur</source>
+        <translation>Signature</translation>
+    </message>
+    <message>
+        <source>Intake signiert das Paket mit dem privaten Schlüssel (Datei .vcikey, nur bei Intake). TANGENTA lehnt signierte Pakete ab, die danach verändert wurden. Den öffentlichen Schlüssel trägt die IT als TrustedCiKeys ein; mit RequireSignedCi = 1 gelten nur noch signierte Pakete mit bekanntem Schlüssel.</source>
+        <translation>Intake signs the package with the private key (.vcikey file, kept only at Intake). TANGENTA rejects signed packages that were changed afterwards. IT enters the public key as TrustedCiKeys; with RequireSignedCi = 1, only signed packages with a known key are accepted.</translation>
+    </message>
+    <message>
+        <source>Vertrauenswürdige Schlüssel für die Ebenen darunter</source>
+        <translation>Trusted keys for the levels below</translation>
+    </message>
+    <message>
+        <source>Schlüssel hinzufügen …</source>
+        <translation>Add Key …</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Pakete darunter (z. B. das Projekt-CI einer Agentur), die mit einem dieser Schlüssel signiert sind, gelten als vertrauenswürdig.</source>
+        <translation>Packages below (e.g. an agency’s project CI) that are signed with one of these keys are trusted.</translation>
+    </message>
+    <message>
+        <source>Allgemein</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>Neues CI</source>
+        <translation>New CI</translation>
+    </message>
+    <message>
+        <source>%1
+
+%2</source>
+        <translation>%1
+
+%2</translation>
+    </message>
+    <message>
+        <source>«%1» stammt selbst von diesem CI ab; das ergäbe einen Zyklus.</source>
+        <translation>“%1” itself derives from this CI; that would create a cycle.</translation>
+    </message>
+    <message>
+        <source>Übergeordnetes CI wählen</source>
+        <translation>Choose Parent CI</translation>
+    </message>
+    <message>
+        <source>Keines: dieses CI steht zuoberst (Kunde).</source>
+        <translation>None: this CI is at the top (customer).</translation>
+    </message>
+    <message>
+        <source>Verboten durch ein übergeordnetes CI</source>
+        <translation>Forbidden by a parent CI</translation>
+    </message>
+    <message>
+        <source>(automatisch)</source>
+        <translation>(automatic)</translation>
+    </message>
+    <message>
+        <source>Nicht signiert.</source>
+        <translation>Not signed.</translation>
+    </message>
+    <message>
+        <source>Verändert – die Signatur ist ungültig.</source>
+        <translation>Changed – the signature is invalid.</translation>
+    </message>
+    <message>
+        <source>Signiert von %1 am %2.&lt;br&gt;Schlüssel %3 – %4</source>
+        <translation>Signed by %1 on %2.&lt;br&gt;Key %3 – %4</translation>
+    </message>
+    <message>
+        <source>(ohne Namen)</source>
+        <translation>(no name)</translation>
+    </message>
+    <message>
+        <source>Geändert: beim nächsten Speichern ohne Schlüssel entfällt die Signatur.</source>
+        <translation>Changed: the signature is dropped the next time you save without a key.</translation>
+    </message>
+    <message>
+        <source>noch nicht gespeichert</source>
+        <translation>not saved yet</translation>
+    </message>
+    <message>
+        <source>Version %1</source>
+        <translation>Version %1</translation>
+    </message>
+    <message>
+        <source>erbt von %1</source>
+        <translation>inherits from %1</translation>
+    </message>
+    <message>
+        <source>%1 eigene Elemente, %2 gesperrt</source>
+        <translation>%1 own elements, %2 locked</translation>
+    </message>
+    <message>
+        <source>geändert</source>
+        <translation>changed</translation>
+    </message>
+    <message>
+        <source>CI-Editor – %1</source>
+        <translation>CI Editor – %1</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» wurde geändert. Speichern?</source>
+        <translation>The CI “%1” has been changed. Save?</translation>
+    </message>
+    <message>
+        <source>CI-Paket speichern</source>
+        <translation>Save CI Package</translation>
+    </message>
+    <message>
+        <source>Signieren</source>
+        <translation>Sign</translation>
+    </message>
+    <message>
+        <source>Privaten Schlüssel wählen</source>
+        <translation>Choose Private Key</translation>
+    </message>
+    <message>
+        <source>CI-Schlüssel (*.vcikey)</source>
+        <translation>CI keys (*.vcikey)</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugen</source>
+        <translation>Generate Key Pair</translation>
+    </message>
+    <message>
+        <source>Name in der Signatur (z. B. «Intake Muster AG»):</source>
+        <translation>Name in the signature (e.g. “Intake Example Ltd”):</translation>
+    </message>
+    <message>
+        <source>Privaten Schlüssel speichern</source>
+        <translation>Save Private Key</translation>
+    </message>
+    <message>
+        <source>CI-Schluessel</source>
+        <translation>CI-key</translation>
+    </message>
+    <message>
+        <source>Schlüsselpaar erzeugt</source>
+        <translation>Key Pair Generated</translation>
+    </message>
+    <message>
+        <source>Der private Schlüssel liegt in %1. Geben Sie ihn nicht weiter und legen Sie ihn nie ins CI-Paket.
+
+Öffentlicher Schlüssel (in der Zwischenablage) für die IT (TrustedCiKeys) bzw. für das übergeordnete CI:
+%2
+
+Fingerabdruck: %3</source>
+        <translation>The private key is in %1. Do not pass it on and never put it in the CI package.
+
+Public key (in the clipboard) for IT (TrustedCiKeys) or for the parent CI:
+%2
+
+Fingerprint: %3</translation>
+    </message>
+    <message>
+        <source>Vertrauenswürdiger Schlüssel</source>
+        <translation>Trusted Key</translation>
+    </message>
+    <message>
+        <source>Öffentlicher Schlüssel (Base64, wie ihn «Schlüsselpaar erzeugen» ausgibt):</source>
+        <translation>Public key (Base64, as output by “Generate Key Pair”):</translation>
+    </message>
+    <message>
+        <source>Das ist kein gültiger öffentlicher Schlüssel.</source>
+        <translation>This is not a valid public key.</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiElementPage</name>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Wert</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <source>Herkunft</source>
+        <translation>Origin</translation>
+    </message>
+    <message>
+        <source>Sperre</source>
+        <translation>Lock</translation>
+    </message>
+    <message>
+        <source>Neu …</source>
+        <translation>New …</translation>
+    </message>
+    <message>
+        <source>Logo aus der Auswahl im Dokument …</source>
+        <translation>Logo from the Selection in the Document …</translation>
+    </message>
+    <message>
+        <source>Logo aus einer Bilddatei …</source>
+        <translation>Logo from an Image File …</translation>
+    </message>
+    <message>
+        <source>Bearbeiten …</source>
+        <translation>Edit …</translation>
+    </message>
+    <message>
+        <source>Übersteuern</source>
+        <translation>Override</translation>
+    </message>
+    <message>
+        <source>Geerbtes Element in dieses CI übernehmen und hier ändern</source>
+        <translation>Take the inherited element into this CI and change it here</translation>
+    </message>
+    <message>
+        <source>Entfernen</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>dieses CI</source>
+        <translation>this CI</translation>
+    </message>
+    <message>
+        <source>gesperrt in %1 – wird nicht übernommen</source>
+        <translation>locked in %1 – not applied</translation>
+    </message>
+    <message>
+        <source>dieses CI (übersteuert %1 %2)</source>
+        <translation>this CI (overrides %1 %2)</translation>
+    </message>
+    <message>
+        <source>Gesperrt: darunter nicht übersteuerbar, im Dokument nicht änderbar</source>
+        <translation>Locked: cannot be overridden below or changed in the document</translation>
+    </message>
+    <message>
+        <source>Kein Element gewählt</source>
+        <translation>No element selected</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;%2&lt;br&gt;RGB %3, %4, %5</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;%2&lt;br&gt;RGB %3, %4, %5</translation>
+    </message>
+    <message>
+        <source>Schriftprobe</source>
+        <translation>Font sample</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; (%2)&lt;br&gt;%3</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; (%2)&lt;br&gt;%3</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Schrift: %2</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Font: %2</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;Im Text als Variable «ci:%1»</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;In the text as the variable “ci:%1”</translation>
+    </message>
+    <message>
+        <source>Keine Vorschau</source>
+        <translation>No preview</translation>
+    </message>
+    <message>
+        <source>Logo aus einer Bilddatei</source>
+        <translation>Logo from an Image File</translation>
+    </message>
+    <message>
+        <source>Bilder (*.png *.jpg *.jpeg *.svg *.webp *.tif *.tiff)</source>
+        <translation>Images (*.png *.jpg *.jpeg *.svg *.webp *.tif *.tiff)</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logo</translation>
+    </message>
+    <message>
+        <source>%1 ist kein lesbares Bild.</source>
+        <translation>%1 is not a readable image.</translation>
+    </message>
+    <message>
+        <source>Wählen Sie zuerst im Dokument die Objekte des Logos aus.</source>
+        <translation>First select the logo’s objects in the document.</translation>
+    </message>
+    <message>
+        <source>Neues Logo</source>
+        <translation>New Logo</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle (z. B. «Hauptlogo farbig»):</source>
+        <translation>Name or role (e.g. “Main logo color”):</translation>
+    </message>
+    <message>
+        <source>Hauptlogo</source>
+        <translation>Main logo</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle (z. B. «Hausrot»):</source>
+        <translation>Name or role (e.g. “Corporate red”):</translation>
+    </message>
+    <message>
+        <source>CI-Farbe «%1»</source>
+        <translation>CI color “%1”</translation>
+    </message>
+    <message>
+        <source>CI-Schrift</source>
+        <translation>CI Font</translation>
+    </message>
+    <message>
+        <source>z. B. Hausschrift, Auszeichnung</source>
+        <translation>e.g. corporate font, emphasis</translation>
+    </message>
+    <message>
+        <source>Rolle:</source>
+        <translation>Role:</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>Font:</translation>
+    </message>
+    <message>
+        <source>Name bzw. Rolle:</source>
+        <translation>Name or role:</translation>
+    </message>
+    <message>
+        <source>Das Logo durch die Auswahl im Dokument ersetzen?</source>
+        <translation>Replace the logo with the selection in the document?</translation>
+    </message>
+    <message>
+        <source>Textvariable</source>
+        <translation>Text variable</translation>
+    </message>
+    <message>
+        <source>z. B. Impressum, Absender, Slogan</source>
+        <translation>e.g. imprint, sender, slogan</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>Text:</translation>
+    </message>
+    <message>
+        <source>Seite und Satzspiegel</source>
+        <translation>Page and type area</translation>
+    </message>
+    <message>
+        <source>Seite</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <source>Breite:</source>
+        <translation>Width:</translation>
+    </message>
+    <message>
+        <source>Höhe:</source>
+        <translation>Height:</translation>
+    </message>
+    <message>
+        <source>Rand oben:</source>
+        <translation>Top margin:</translation>
+    </message>
+    <message>
+        <source>Rand unten:</source>
+        <translation>Bottom margin:</translation>
+    </message>
+    <message>
+        <source>Rand innen (links):</source>
+        <translation>Inside margin (left):</translation>
+    </message>
+    <message>
+        <source>Rand aussen (rechts):</source>
+        <translation>Outside margin (right):</translation>
+    </message>
+    <message>
+        <source>Spalten:</source>
+        <translation>Columns:</translation>
+    </message>
+    <message>
+        <source>Spaltenabstand:</source>
+        <translation>Column gap:</translation>
+    </message>
+    <message>
+        <source>Grundlinienraster:</source>
+        <translation>Baseline grid:</translation>
+    </message>
+    <message>
+        <source>Erste Grundlinie:</source>
+        <translation>First baseline:</translation>
+    </message>
+    <message>
+        <source>Dokumentraster:</source>
+        <translation>Document grid:</translation>
+    </message>
+    <message>
+        <source>0 = keine Angabe. Ränder werden im Dokument zu Hilfslinien (Satzspiegel).</source>
+        <translation>0 = not specified. In the document, margins become guidelines (type area).</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Master Page</translation>
+    </message>
+    <message>
+        <source>Die Masterseite des aktuellen Dokuments ist leer.</source>
+        <translation>The master page of the current document is empty.</translation>
+    </message>
+    <message>
+        <source>Vorlage wählen</source>
+        <translation>Choose a template</translation>
+    </message>
+    <message>
+        <source>Vorlagen (*.vte)</source>
+        <translation>Templates (*.vte)</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>Template</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiLinkDialog</name>
+    <message>
+        <source>CI verknüpfen</source>
+        <translation>Link CI</translation>
+    </message>
+    <message>
+        <source>Wählen Sie das CI des Dokuments. Das Dokument übernimmt dessen Stile, Farben und Seitenformat und merkt sich das Paket: Ändert es sich, fragt TANGENTA beim Öffnen, ob es die Änderungen übernehmen soll.</source>
+        <translation>Choose the document’s CI. The document takes over its styles, colors and page format and remembers the package: if it changes, TANGENTA asks when opening whether to apply the changes.</translation>
+    </message>
+    <message>
+        <source>CI</source>
+        <translation>CI</translation>
+    </message>
+    <message>
+        <source>Ebene</source>
+        <translation>Level</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <source>Verknüpfen</source>
+        <translation>Link</translation>
+    </message>
+    <message>
+        <source>Andere Datei …</source>
+        <translation>Other File …</translation>
+    </message>
+    <message>
+        <source>CI-Paket wählen</source>
+        <translation>Choose CI Package</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>CI packages (*.vci)</translation>
+    </message>
+    <message>
+        <source>Im globalen CI-Ordner (%1) liegen keine CI-Pakete. Wählen Sie «Andere Datei …».</source>
+        <translation>There are no CI packages in the global CI folder (%1). Choose “Other File …”.</translation>
+    </message>
+    <message>
+        <source>%1 Elemente, davon %2 gesperrt</source>
+        <translation>%1 elements, %2 of them locked</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiNoticeBar</name>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <source>Änderungen …</source>
+        <translation>Changes …</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>Later</translation>
+    </message>
+    <message numerus="yes">
+        <source>CI aktualisiert – übernehmen? %1: %n Änderung(en) seit dem letzten Übernehmen.</source>
+        <translation>
+            <numerusform>CI updated – apply? %1: %n change since it was last applied.</numerusform>
+            <numerusform>CI updated – apply? %1: %n changes since it was last applied.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>vek::CiUpdateDialog</name>
+    <message>
+        <source>CI aktualisiert</source>
+        <translation>CI Updated</translation>
+    </message>
+    <message numerus="yes">
+        <source>&lt;b&gt;Geändert: %1&lt;/b&gt;&lt;br&gt;Das Dokument verwendet das CI «%2». %n Änderung(en); Übernehmen setzt die Stile, Farben und das Seitenformat des Dokuments auf den neuen Stand (ein Rückgängig-Schritt).</source>
+        <translation>
+            <numerusform>&lt;b&gt;Changed: %1&lt;/b&gt;&lt;br&gt;The document uses the CI “%2”. %n change; Apply brings the document’s styles, colors and page format up to date (one undo step).</numerusform>
+            <numerusform>&lt;b&gt;Changed: %1&lt;/b&gt;&lt;br&gt;The document uses the CI “%2”. %n changes; Apply brings the document’s styles, colors and page format up to date (one undo step).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Änderung</source>
+        <translation>Change</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>Element</translation>
+    </message>
+    <message>
+        <source>Vorher</source>
+        <translation>Before</translation>
+    </message>
+    <message>
+        <source>Nachher</source>
+        <translation>After</translation>
+    </message>
+    <message>
+        <source>Neu</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Geändert</source>
+        <translation>Changed</translation>
+    </message>
+    <message>
+        <source>Entfernt</source>
+        <translation>Removed</translation>
+    </message>
+    <message>
+        <source>Übernehmen</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <source>Später</source>
+        <translation>Later</translation>
     </message>
 </context>
 <context>
@@ -6392,8 +7683,20 @@ Left-click: remove fill · Right-click: remove outline</translation>
         <translation>Text wrap</translation>
     </message>
     <message>
+        <source>«%1» ist gesperrt durch CI «%2» und bleibt in der Palette.</source>
+        <translation>“%1” is locked by the CI “%2” and stays in the palette.</translation>
+    </message>
+    <message>
+        <source>Der Stil «%1» ist gesperrt durch CI «%2».</source>
+        <translation>The style “%1” is locked by the CI “%2”.</translation>
+    </message>
+    <message>
         <source>Stil festlegen</source>
         <translation>Define style</translation>
+    </message>
+    <message>
+        <source>Die Farbe «%1» ist gesperrt durch CI «%2».</source>
+        <translation>The color “%1” is locked by the CI “%2”.</translation>
     </message>
     <message>
         <source>Farbstil ändern</source>
@@ -6670,6 +7973,46 @@ Left-click: remove fill · Right-click: remove outline</translation>
     <message>
         <source>3D ändern</source>
         <translation>Change 3D</translation>
+    </message>
+    <message>
+        <source>Diese Seite gibt es in der Quelle nicht.</source>
+        <translation>This page does not exist in the source.</translation>
+    </message>
+    <message>
+        <source>Die Seite würde sich selbst zeigen (auch über eine andere Datei). Wählen Sie eine andere Seite.</source>
+        <translation>The page would show itself (even via another file). Choose a different page.</translation>
+    </message>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>Place Page</translation>
+    </message>
+    <message>
+        <source>Quellseite wählen</source>
+        <translation>Choose source page</translation>
+    </message>
+    <message>
+        <source>Verknüpfung lösen</source>
+        <translation>Unlink</translation>
+    </message>
+    <message>
+        <source>Gesperrt durch CI «%1»</source>
+        <translation>Locked by the CI “%1”</translation>
+    </message>
+    <message>
+        <source>Die Farbe %1 gehört nicht zum CI «%2». Es erlaubt nur seine eigenen Farben.</source>
+        <translation>The color %1 is not part of the CI “%2”. It only allows its own colors.</translation>
+    </message>
+    <message>
+        <source>Das Seitenformat ist gesperrt durch CI «%1».</source>
+        <translation>The page format is locked by the CI “%1”.</translation>
+    </message>
+    <message>
+        <source>«%1» ist gesperrt durch CI «%2» und bleibt, wie das CI es vorgibt.</source>
+        <translation>“%1” is locked by the CI “%2” and stays as the CI specifies.</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung lösen</source>
+        <translation>Unlink CI</translation>
     </message>
 </context>
 <context>
@@ -7301,6 +8644,21 @@ Left-click: remove fill · Right-click: remove outline</translation>
 Doppelklick fügt einen hinzu, Entf löscht ihn</source>
         <translation>Click selects a color stop, dragging moves it,
 double-click adds one, Del deletes it</translation>
+    </message>
+</context>
+<context>
+    <name>vek::HelpButtons</name>
+    <message>
+        <source>Hilfe</source>
+        <translation>Help</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Andockfenster (F1)</source>
+        <translation>Help for this docker (F1)</translation>
+    </message>
+    <message>
+        <source>Hilfe zu diesem Dialog (F1)</source>
+        <translation>Help for this dialog (F1)</translation>
     </message>
 </context>
 <context>
@@ -8908,6 +10266,26 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Address of the document (ThurWiki, SharePoint or another WebDAV store):</translation>
     </message>
     <message>
+        <source>Seite platzieren</source>
+        <translation>Place Page</translation>
+    </message>
+    <message>
+        <source>Platzierte Seite aktualisiert: %1</source>
+        <translation>Placed page updated: %1</translation>
+    </message>
+    <message>
+        <source>Quelle bearbeiten</source>
+        <translation>Edit source</translation>
+    </message>
+    <message>
+        <source>Die Quellseite gibt es in diesem Dokument nicht mehr.</source>
+        <translation>The source page no longer exists in this document.</translation>
+    </message>
+    <message>
+        <source>Die Datei %1 fehlt.</source>
+        <translation>The file %1 is missing.</translation>
+    </message>
+    <message>
         <source>Seitenzahl auf &amp;allen Seiten</source>
         <translation>Page number on &amp;all pages</translation>
     </message>
@@ -9018,6 +10396,17 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <source>Dokumentpalette ändern</source>
         <translation>Change document palette</translation>
     </message>
+    <message numerus="yes">
+        <source>%n platzierte Seite(n) ohne Quelle (Datei oder Seite fehlt, oder Selbstbezug).</source>
+        <translation>
+            <numerusform>%n placed page without source (file or page missing, or self-reference).</numerusform>
+            <numerusform>%n placed pages without source (file or page missing, or self-reference).</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>QR-Rechnung: %1</source>
+        <translation>QR-bill: %1</translation>
+    </message>
     <message>
         <source>Von &amp;Adresse öffnen …</source>
         <translation>Open from &amp;address …</translation>
@@ -9025,6 +10414,18 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Dokument aus ThurWiki, SharePoint oder einem anderen WebDAV-Speicher bearbeiten und dorthin zurückspeichern</source>
         <translation>Edit a document from ThurWiki, SharePoint or another WebDAV store and save it back there</translation>
+    </message>
+    <message>
+        <source>Seite pla&amp;tzieren …</source>
+        <translation>Place Pa&amp;ge …</translation>
+    </message>
+    <message>
+        <source>Eine Seite dieses oder eines anderen Dokuments als verknüpftes Objekt einfügen</source>
+        <translation>Insert a page of this or another document as a linked object</translation>
+    </message>
+    <message>
+        <source>Schweizer QR-&amp;Rechnung …</source>
+        <translation>Swiss QR-&amp;bill …</translation>
     </message>
     <message>
         <source>Auswahl auf&amp;heben</source>
@@ -9464,6 +10865,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>&amp;About TANGENTA …</translation>
     </message>
     <message>
+        <source>Platzierte Seiten aktualisiert.</source>
+        <translation>Placed pages updated.</translation>
+    </message>
+    <message>
+        <source>Aktualisiert; bei einer platzierten Seite fehlt die Quelle.</source>
+        <translation>Updated; a placed page is missing its source.</translation>
+    </message>
+    <message>
         <source>LiveSketch</source>
         <translation>LiveSketch</translation>
     </message>
@@ -9490,6 +10899,10 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Anpassungen</source>
         <translation>Adjustments</translation>
+    </message>
+    <message>
+        <source>Projekt/CI</source>
+        <translation>Project/CI</translation>
     </message>
     <message>
         <source>Wieder&amp;herstellen: %1</source>
@@ -9754,6 +11167,14 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>QR-Code einfügen</source>
         <translation>Insert QR code</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung einfügen</source>
+        <translation>Insert QR-bill</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung bearbeiten</source>
+        <translation>Edit QR-bill</translation>
     </message>
     <message>
         <source>QR-Code bearbeiten</source>
@@ -12330,6 +13751,142 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <source>Einfarbig (1/0):</source>
         <translation>Monochrome (1/0):</translation>
     </message>
+    <message>
+        <source>%1, Version %2</source>
+        <translation>%1, version %2</translation>
+    </message>
+    <message>
+        <source>Neues &amp;Projekt …</source>
+        <translation>New &amp;Project …</translation>
+    </message>
+    <message>
+        <source>Projektordner mit Dokumenten, Bildern, Ausgaben und eigenem CI anlegen</source>
+        <translation>Create a project folder with documents, images, output and its own CI</translation>
+    </message>
+    <message>
+        <source>Projekt ö&amp;ffnen …</source>
+        <translation>Open Pro&amp;ject …</translation>
+    </message>
+    <message>
+        <source>Projekt öffnen</source>
+        <translation>Open Project</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Projekte (project.json)</source>
+        <translation>TANGENTA projects (project.json)</translation>
+    </message>
+    <message>
+        <source>&amp;CI</source>
+        <translation>&amp;CI</translation>
+    </message>
+    <message>
+        <source>CI &amp;verknüpfen …</source>
+        <translation>&amp;Link CI …</translation>
+    </message>
+    <message>
+        <source>CI &amp;aktualisieren</source>
+        <translation>U&amp;pdate CI</translation>
+    </message>
+    <message>
+        <source>Das CI «%1» ist aktuell.</source>
+        <translation>The CI “%1” is up to date.</translation>
+    </message>
+    <message>
+        <source>CI-&amp;Prüfung …</source>
+        <translation>CI C&amp;heck …</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung &amp;lösen</source>
+        <translation>U&amp;nlink CI</translation>
+    </message>
+    <message>
+        <source>CI-Verknüpfung lösen</source>
+        <translation>Unlink CI</translation>
+    </message>
+    <message>
+        <source>Das Dokument behält Stile und Farben, aber Sperren und Aktualisierungen des CI «%1» entfallen.</source>
+        <translation>The document keeps its styles and colors, but the locks and updates of the CI “%1” no longer apply.</translation>
+    </message>
+    <message>
+        <source>CI-&amp;Editor …</source>
+        <translation>CI &amp;Editor …</translation>
+    </message>
+    <message>
+        <source>Andockfenster Projekt/&amp;CI</source>
+        <translation>Project/&amp;CI Docker</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>Template</translation>
+    </message>
+    <message>
+        <source>Die Vorlage %1 gibt es nicht.</source>
+        <translation>The template %1 does not exist.</translation>
+    </message>
+    <message>
+        <source>Projekt-CI: %1</source>
+        <translation>Project CI: %1</translation>
+    </message>
+    <message>
+        <source>Projekt «%1» geöffnet.</source>
+        <translation>Project “%1” opened.</translation>
+    </message>
+    <message>
+        <source>Neues Projekt</source>
+        <translation>New Project</translation>
+    </message>
+    <message>
+        <source>Projekt-CI übernehmen</source>
+        <translation>Apply Project CI</translation>
+    </message>
+    <message>
+        <source>CI verknüpfen</source>
+        <translation>Link CI</translation>
+    </message>
+    <message>
+        <source>%1 «%2»: gesperrt in %3, die Abweichung in %4 gilt nicht</source>
+        <translation>%1 “%2”: locked in %3, the deviation in %4 does not apply</translation>
+    </message>
+    <message>
+        <source>Mit dem CI «%1» verknüpft.</source>
+        <translation>Linked to the CI “%1”.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» wurde nicht gefunden. Das Dokument verwendet den gespeicherten Stand (Version %2).</source>
+        <translation>The CI package “%1” was not found. The document uses the saved state (version %2).</translation>
+    </message>
+    <message>
+        <source>%1 Das Dokument verwendet den gespeicherten Stand.</source>
+        <translation>%1 The document uses the saved state.</translation>
+    </message>
+    <message>
+        <source>Fremde Farben</source>
+        <translation>Non-CI colors</translation>
+    </message>
+    <message>
+        <source>erlaubt</source>
+        <translation>allowed</translation>
+    </message>
+    <message>
+        <source>verboten</source>
+        <translation>forbidden</translation>
+    </message>
+    <message>
+        <source>Fremde Schriften</source>
+        <translation>Non-CI fonts</translation>
+    </message>
+    <message>
+        <source>CI aktualisieren</source>
+        <translation>Update CI</translation>
+    </message>
+    <message>
+        <source>CI übernommen: %1</source>
+        <translation>CI applied: %1</translation>
+    </message>
+    <message>
+        <source>Export abgebrochen: Das gewählte Objekt verstösst gegen das CI. Nach dem Korrigieren erneut exportieren.</source>
+        <translation>Export cancelled: the selected object violates the CI. Export again after correcting it.</translation>
+    </message>
 </context>
 <context>
     <name>vek::MaterialBrowser</name>
@@ -12599,6 +14156,65 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Download fehlgeschlagen: %1</source>
         <translation>Download failed: %1</translation>
+    </message>
+</context>
+<context>
+    <name>vek::NewProjectDialog</name>
+    <message>
+        <source>Neues Projekt</source>
+        <translation>New Project</translation>
+    </message>
+    <message>
+        <source>Ein Projekt ist ein Ordner mit Unterordnern für Dokumente, Bilder und Ausgaben und einem eigenen CI. Das Projekt-CI erbt alles vom Kunden-CI; Abweichungen tragen Sie im CI-Editor ein.</source>
+        <translation>A project is a folder with subfolders for documents, images and output and its own CI. The project CI inherits everything from the customer CI; you enter deviations in the CI Editor.</translation>
+    </message>
+    <message>
+        <source>z. B. Herbstkampagne 2027</source>
+        <translation>e.g. Autumn campaign 2027</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Durchsuchen …</source>
+        <translation>Browse …</translation>
+    </message>
+    <message>
+        <source>Ort:</source>
+        <translation>Location:</translation>
+    </message>
+    <message>
+        <source>(ohne Kunden-CI)</source>
+        <translation>(no customer CI)</translation>
+    </message>
+    <message>
+        <source>Andere Datei …</source>
+        <translation>Other File …</translation>
+    </message>
+    <message>
+        <source>Kunden-CI:</source>
+        <translation>Customer CI:</translation>
+    </message>
+    <message>
+        <source>Anlegen</source>
+        <translation>Create</translation>
+    </message>
+    <message>
+        <source>Ort des Projekts</source>
+        <translation>Project Location</translation>
+    </message>
+    <message>
+        <source>Kunden-CI wählen</source>
+        <translation>Choose Customer CI</translation>
+    </message>
+    <message>
+        <source>CI-Pakete (*.vci)</source>
+        <translation>CI packages (*.vci)</translation>
+    </message>
+    <message>
+        <source>Ordner: %1</source>
+        <translation>Folder: %1</translation>
     </message>
 </context>
 <context>
@@ -13167,6 +14783,54 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Floor:</translation>
     </message>
     <message>
+        <source>Druck und Export</source>
+        <translation>Print and export</translation>
+    </message>
+    <message>
+        <source>Ausgabe:</source>
+        <translation>Output:</translation>
+    </message>
+    <message>
+        <source>Raster hochauflösend</source>
+        <translation>High-resolution raster</translation>
+    </message>
+    <message>
+        <source>Vektor vereinfacht</source>
+        <translation>Simplified vector</translation>
+    </message>
+    <message>
+        <source>Vektor vereinfacht: flache, nach dem Licht schattierte Flächen statt eines Bildes, der Schatten in Stufen. Nur für deckende, nicht spiegelnde Szenen ohne Glas, Feuer und Tiefenschärfe; sonst wird das Bild ausgegeben.</source>
+        <translation>Simplified vector: flat areas shaded by the lights instead of an image, the shadow in steps. Only for opaque, non-reflective scenes without glass, fire and depth of field; otherwise the image is output.</translation>
+    </message>
+    <message>
+        <source>Auflösung höchstens:</source>
+        <translation>Maximum resolution:</translation>
+    </message>
+    <message>
+        <source>PDF, SVG und EPS rechnen das 3D-Bild in dieser Auflösung; Drucker und Bilder mit weniger dpi in ihrer eigenen. 600 dpi zeigen im Druck keine Bildpunkte mehr.</source>
+        <translation>PDF, SVG and EPS render the 3D image at this resolution; printers and images with fewer dpi at their own. At 600 dpi no pixels are visible in print.</translation>
+    </message>
+    <message>
+        <source>Abtastwerte:</source>
+        <translation>Samples:</translation>
+    </message>
+    <message>
+        <source>wie Qualität</source>
+        <translation>as quality</translation>
+    </message>
+    <message>
+        <source>Abtastwerte je Bildpunkt für Druck und Export; mehr = ruhigere weiche Schatten und Glas, aber länger</source>
+        <translation>Samples per pixel for print and export; more = smoother soft shadows and glass, but slower</translation>
+    </message>
+    <message>
+        <source>Kanten als Vektorpfad (scharf in jeder Vergrösserung)</source>
+        <translation>Edges as vector path (sharp at any magnification)</translation>
+    </message>
+    <message>
+        <source>Die Körper werden in PDF, SVG und im Druck mit ihrem Umriss als Vektorpfad beschnitten; Schatten auf der Seite und Schein bleiben weich</source>
+        <translation>In PDF, SVG and print, the bodies are clipped with their outline as a vector path; shadows on the page and glow stay soft</translation>
+    </message>
+    <message>
         <source>Sonne</source>
         <translation>Sun</translation>
     </message>
@@ -13661,6 +15325,22 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Die Sprache gilt ab dem nächsten Start.</source>
         <translation>The language takes effect the next time you start the program.</translation>
+    </message>
+    <message>
+        <source>Farbschema:</source>
+        <translation>Color scheme:</translation>
+    </message>
+    <message>
+        <source>Wie System</source>
+        <translation>Same as system</translation>
+    </message>
+    <message>
+        <source>Hell</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <source>Dunkel</source>
+        <translation>Dark</translation>
     </message>
     <message>
         <source>Dialogfelder beim Anzeigen zentrieren</source>
@@ -15298,7 +16978,7 @@ Your changes are still there: save again or keep them with “Save as” as a se
     </message>
     <message>
         <source>Anordnung:</source>
-        <translation>Layout:</translation>
+        <translation>Arrangement:</translation>
     </message>
     <message>
         <source>Raster</source>
@@ -15914,6 +17594,26 @@ Your changes are still there: save again or keep them with “Save as” as a se
         <translation>Empty = %1. File › Save as template stores here; subfolders appear as categories in the template dialog.</translation>
     </message>
     <message>
+        <source>CI-Pakete für alle Benutzer (global)</source>
+        <translation>CI packages for all users (global)</translation>
+    </message>
+    <message>
+        <source>Globaler CI-Ordner</source>
+        <translation>Global CI Folder</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner unter HKLM\Software\TANGENTA (GlobalCiFolder, mit GlobalCiFolderHasPriority = 1 verbindlich) vorgeben, dazu TrustedCiKeys und RequireSignedCi.</source>
+        <translation>Empty = %1. TANGENTA looks for the customers’ CI packages (.vci) here; IT can set the folder under HKLM\Software\TANGENTA (GlobalCiFolder, binding with GlobalCiFolderHasPriority = 1), plus TrustedCiKeys and RequireSignedCi.</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner mit einem Profil für ch.tangenta.Tangenta (GlobalCiFolder, TrustedCiKeys, RequireSignedCi) vorgeben.</source>
+        <translation>Empty = %1. TANGENTA looks for the customers’ CI packages (.vci) here; IT can set the folder with a profile for ch.tangenta.Tangenta (GlobalCiFolder, TrustedCiKeys, RequireSignedCi).</translation>
+    </message>
+    <message>
+        <source>Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner in /etc/tangenta/tangenta.ini ([Ci] GlobalCiFolder=…, TrustedCiKeys=…, RequireSignedCi=1) vorgeben.</source>
+        <translation>Empty = %1. TANGENTA looks for the customers’ CI packages (.vci) here; IT can set the folder in /etc/tangenta/tangenta.ini ([Ci] GlobalCiFolder=…, TrustedCiKeys=…, RequireSignedCi=1).</translation>
+    </message>
+    <message>
         <source>/Filter</source>
         <translation>/Filters</translation>
     </message>
@@ -15924,6 +17624,118 @@ Your changes are still there: save again or keep them with “Save as” as a se
     <message>
         <source>Importieren kann TANGENTA alle Bildformate von Qt (PNG, JPEG, TIFF 16 Bit, WebP, GIF, BMP, …) und Kamera-Rohdaten (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</source>
         <translation>TANGENTA can import all image formats supported by Qt (PNG, JPEG, 16-bit TIFF, WebP, GIF, BMP, …) and camera raw data (NEF, CR2, CR3, ARW, DNG, RAF, ORF, …).</translation>
+    </message>
+    <message>
+        <source>/QR-Rechnung</source>
+        <translation>/QR-bill</translation>
+    </message>
+    <message>
+        <source>QR-Rechnung</source>
+        <translation>QR-bill</translation>
+    </message>
+    <message>
+        <source>Angaben für den Zahlteil der Schweizer QR-Rechnung (Bearbeiten › Schweizer QR-Rechnung …). QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» – neu eingefügte und die aus Vorlagen wie «Rechnung und Offerte (mit QR-Zahlteil)» – zeigen und drucken Konto und Adresse von hier. Die Angaben bleiben lokal bei diesem Benutzer; gespeicherte Dokumente enthalten eine Kopie.</source>
+        <translation>Details for the payment part of the Swiss QR-bill (Edit › Swiss QR-bill …). QR-bills with “Creditor from the options” – newly inserted ones and those from templates such as “Invoice and quotation (Swiss QR bill)” – show and print the account and address from here. The details stay local to this user; saved documents contain a copy.</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger</source>
+        <translation>Creditor</translation>
+    </message>
+    <message>
+        <source>CH.. .... .... .... .... . (IBAN oder QR-IBAN)</source>
+        <translation>CH.. .... .... .... .... . (IBAN or QR-IBAN)</translation>
+    </message>
+    <message>
+        <source>Konto (IBAN oder QR-IBAN):</source>
+        <translation>Account (IBAN or QR-IBAN):</translation>
+    </message>
+    <message>
+        <source>Inhaber des Kontos (Firma oder Name)</source>
+        <translation>Account holder (company or name)</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Strasse oder Postfach</source>
+        <translation>Street or P.O. box</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>No.</translation>
+    </message>
+    <message>
+        <source>Strasse und Hausnummer:</source>
+        <translation>Street and building number:</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>Postal code</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Town</translation>
+    </message>
+    <message>
+        <source>PLZ und Ort:</source>
+        <translation>Postal code and town:</translation>
+    </message>
+    <message>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <source>Land als zweistelliger Code nach ISO 3166 (CH, LI, DE …)</source>
+        <translation>Country as a two-letter code according to ISO 3166 (CH, LI, DE …)</translation>
+    </message>
+    <message>
+        <source>Land:</source>
+        <translation>Country:</translation>
+    </message>
+    <message>
+        <source>Noch keine Angaben: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» zeigen «Zahlungsempfänger fehlt» statt des QR-Codes.</source>
+        <translation>No details yet: QR-bills with “Creditor from the options” show “Creditor missing” instead of the QR code.</translation>
+    </message>
+    <message>
+        <source>✔ Vollständig und gültig: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» verwenden diese Angaben.</source>
+        <translation>✔ Complete and valid: QR-bills with “Creditor from the options” use these details.</translation>
+    </message>
+    <message>
+        <source>Hinweis: Das ist eine QR-IBAN (Institut 30000–31999). Rechnungen damit brauchen eine QR-Referenz (27 Ziffern mit Prüfziffer) und die Währung CHF; neue QR-Rechnungen stellen die Referenzart darauf ein.</source>
+        <translation>Note: This is a QR-IBAN (institution 30000–31999). Bills with it need a QR reference (27 digits with check digit) and the currency CHF; new QR-bills set the reference type accordingly.</translation>
+    </message>
+    <message>
+        <source>Vorgaben für neue QR-Rechnungen</source>
+        <translation>Defaults for new QR-bills</translation>
+    </message>
+    <message>
+        <source>Währung:</source>
+        <translation>Currency:</translation>
+    </message>
+    <message>
+        <source>Sprache des Zahlteils:</source>
+        <translation>Payment part language:</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>Language of the page</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>German</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>Italian</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>Romansh</translation>
+    </message>
+    <message>
+        <source>Neu eingefügte QR-Rechnungen übernehmen Währung und Sprache von hier und haben «Zahlungsempfänger aus den Optionen» eingeschaltet, sobald Konto oder Adresse eingetragen sind. Bestehende QR-Rechnungen behalten ihre Währung und Sprache.</source>
+        <translation>Newly inserted QR-bills take the currency and language from here and have “Creditor from the options” switched on as soon as an account or address is entered. Existing QR-bills keep their currency and language.</translation>
     </message>
     <message>
         <source>frei, z.B. „%1 privat“</source>
@@ -16563,7 +18375,7 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     </message>
     <message>
         <source>Layout:</source>
-        <translation>Layout:</translation>
+        <translation>Arrangement:</translation>
     </message>
     <message>
         <source>Spalten:</source>
@@ -17838,6 +19650,65 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     </message>
 </context>
 <context>
+    <name>vek::PlacePageDialog</name>
+    <message>
+        <source>Seite platzieren</source>
+        <translation>Place Page</translation>
+    </message>
+    <message>
+        <source>Die Seite erscheint als verknüpftes Objekt: Ändert sich die Quelle, folgt es von selbst.</source>
+        <translation>The page appears as a linked object: if the source changes, the object follows automatically.</translation>
+    </message>
+    <message>
+        <source>&amp;Dieses Dokument</source>
+        <translation>&amp;This document</translation>
+    </message>
+    <message>
+        <source>&amp;Andere Datei:</source>
+        <translation>&amp;Other file:</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Dokument (.vek) wählen …</source>
+        <translation>Choose a TANGENTA document (.vek) …</translation>
+    </message>
+    <message>
+        <source>&amp;Durchsuchen …</source>
+        <translation>&amp;Browse …</translation>
+    </message>
+    <message>
+        <source>&amp;Platzieren</source>
+        <translation>&amp;Place</translation>
+    </message>
+    <message>
+        <source>Seite platzieren: Dokument wählen</source>
+        <translation>Place Page: Choose Document</translation>
+    </message>
+    <message>
+        <source>TANGENTA-Dokumente (*.vek *.vte)</source>
+        <translation>TANGENTA documents (*.vek *.vte)</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht lesen.</source>
+        <translation>%1 cannot be read.</translation>
+    </message>
+    <message>
+        <source>Die Quelle lässt sich nicht lesen.</source>
+        <translation>The source cannot be read.</translation>
+    </message>
+    <message>
+        <source>%1 – %2 × %3 mm</source>
+        <translation>%1 – %2 × %3 mm</translation>
+    </message>
+    <message>
+        <source>Diese Seite würde sich selbst zeigen.</source>
+        <translation>This page would show itself.</translation>
+    </message>
+    <message>
+        <source>Gesperrt: Seiten, die sich selbst zeigen würden (die aktuelle Seite und Seiten, die sie schon zeigen).</source>
+        <translation>Locked: pages that would show themselves (the current page and pages that already show it).</translation>
+    </message>
+</context>
+<context>
     <name>vek::PointillizeDialog</name>
     <message>
         <source>Punktraster</source>
@@ -18056,6 +19927,113 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Seriendruck wird gedruckt …</source>
         <translation>Printing print merge …</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ProjectDocker</name>
+    <message>
+        <source>Neues Projekt …</source>
+        <translation>New Project …</translation>
+    </message>
+    <message>
+        <source>Projekt öffnen …</source>
+        <translation>Open Project …</translation>
+    </message>
+    <message>
+        <source>Projekt schliessen</source>
+        <translation>Close Project</translation>
+    </message>
+    <message>
+        <source>Neues Dokument</source>
+        <translation>New Document</translation>
+    </message>
+    <message>
+        <source>Ordner</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Projektordner im Dateimanager öffnen</source>
+        <translation>Open the project folder in the file manager</translation>
+    </message>
+    <message>
+        <source>Verknüpfen …</source>
+        <translation>Link …</translation>
+    </message>
+    <message>
+        <source>Dokument mit einem CI-Paket verknüpfen</source>
+        <translation>Link the document to a CI package</translation>
+    </message>
+    <message>
+        <source>CI-Editor …</source>
+        <translation>CI Editor …</translation>
+    </message>
+    <message>
+        <source>Prüfen …</source>
+        <translation>Check …</translation>
+    </message>
+    <message>
+        <source>CI-Prüfung: fremde Farben und Schriften im Dokument</source>
+        <translation>CI check: non-CI colors and fonts in the document</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>Element</translation>
+    </message>
+    <message>
+        <source>Herkunft</source>
+        <translation>Origin</translation>
+    </message>
+    <message>
+        <source>Doppelklick verwendet ein Element: Farbe füllt die Auswahl, Stil weist zu, Textvariable kommt an die Schreibmarke, Logo auf die Seite (oder hineinziehen).</source>
+        <translation>Double-click uses an element: a color fills the selection, a style is applied, a text variable goes to the text cursor, a logo onto the page (or drag it in).</translation>
+    </message>
+    <message>
+        <source>Projekt: %1</source>
+        <translation>Project: %1</translation>
+    </message>
+    <message>
+        <source>Noch keine Dokumente: «Neues Dokument» legt eines im Projekt an.</source>
+        <translation>No documents yet: “New Document” creates one in the project.</translation>
+    </message>
+    <message>
+        <source>Kein Projekt offen</source>
+        <translation>No project open</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;CI: %1&lt;/b&gt; (%2, Version %3)</source>
+        <translation>&lt;b&gt;CI: %1&lt;/b&gt; (%2, version %3)</translation>
+    </message>
+    <message>
+        <source>Nur CI-Farben und CI-Schriften erlaubt</source>
+        <translation>Only CI colors and CI fonts allowed</translation>
+    </message>
+    <message>
+        <source>Nur CI-Farben erlaubt</source>
+        <translation>Only CI colors allowed</translation>
+    </message>
+    <message>
+        <source>Nur CI-Schriften erlaubt</source>
+        <translation>Only CI fonts allowed</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Projekt-CI: %1&lt;/b&gt;&lt;br&gt;Das Dokument ist noch nicht verknüpft.</source>
+        <translation>&lt;b&gt;Project CI: %1&lt;/b&gt;&lt;br&gt;The document is not linked yet.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Kein CI&lt;/b&gt;&lt;br&gt;Verknüpfen Sie das Dokument mit einem CI-Paket.</source>
+        <translation>&lt;b&gt;No CI&lt;/b&gt;&lt;br&gt;Link the document to a CI package.</translation>
+    </message>
+    <message>
+        <source>Klicken Sie mit dem Textwerkzeug in einen Text; dann setzt ein Doppelklick die Textvariable «%1» an die Schreibmarke.</source>
+        <translation>Click into a text with the Text tool; then a double-click inserts the text variable “%1” at the text cursor.</translation>
+    </message>
+    <message>
+        <source>Logo einfügen</source>
+        <translation>Insert Logo</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Font</translation>
     </message>
 </context>
 <context>
@@ -18953,6 +20931,62 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Wrap Paragraph Text – coming soon</translation>
     </message>
     <message>
+        <source>Seite der Quelle, die das Objekt zeigt</source>
+        <translation>Page of the source that the object shows</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument</source>
+        <translation>This document</translation>
+    </message>
+    <message>
+        <source>Die Datei fehlt; gezeigt wird der zuletzt gesehene Stand.</source>
+        <translation>The file is missing; the last seen version is shown.</translation>
+    </message>
+    <message>
+        <source>Die Seite gibt es in der Quelle nicht mehr.</source>
+        <translation>The page no longer exists in the source.</translation>
+    </message>
+    <message>
+        <source>Die Seite zeigt sich selbst (auch über andere Dateien).</source>
+        <translation>The page shows itself (also via other files).</translation>
+    </message>
+    <message>
+        <source>Seite aus diesem Dokument</source>
+        <translation>Page from this document</translation>
+    </message>
+    <message>
+        <source>Seite %1 (fehlt)</source>
+        <translation>Page %1 (missing)</translation>
+    </message>
+    <message>
+        <source>(fehlt)</source>
+        <translation>(missing)</translation>
+    </message>
+    <message>
+        <source>Quelle bearbeiten</source>
+        <translation>Edit source</translation>
+    </message>
+    <message>
+        <source>Dieses Dokument: zur Seite springen; andere Datei: in TANGENTA öffnen (auch Doppelklick)</source>
+        <translation>This document: go to the page; other file: open it in TANGENTA (also double-click)</translation>
+    </message>
+    <message>
+        <source>Aktualisieren</source>
+        <translation>Update</translation>
+    </message>
+    <message>
+        <source>Quelldatei neu laden</source>
+        <translation>Reload source file</translation>
+    </message>
+    <message>
+        <source>Verknüpfung lösen</source>
+        <translation>Unlink</translation>
+    </message>
+    <message>
+        <source>Durch eine Gruppe aus bearbeitbaren Kopien der Objekte ersetzen</source>
+        <translation>Replace with a group of editable copies of the objects</translation>
+    </message>
+    <message>
         <source>Abstand</source>
         <translation>Spacing</translation>
     </message>
@@ -19215,6 +21249,377 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Pfeilspitze am Ende</source>
         <translation>Arrowhead at end</translation>
+    </message>
+</context>
+<context>
+    <name>vek::QrBillDialog</name>
+    <message>
+        <source>Schweizer QR-Rechnung einfügen</source>
+        <translation>Insert Swiss QR-bill</translation>
+    </message>
+    <message>
+        <source>Schweizer QR-Rechnung bearbeiten</source>
+        <translation>Edit Swiss QR-bill</translation>
+    </message>
+    <message>
+        <source>IBAN:</source>
+        <translation>IBAN:</translation>
+    </message>
+    <message>
+        <source>CH.. .... .... .... .... . (IBAN oder QR-IBAN)</source>
+        <translation>CH.. .... .... .... .... . (IBAN or QR-IBAN)</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Inhaber des Kontos</source>
+        <translation>Account holder</translation>
+    </message>
+    <message>
+        <source>Strasse, Nr.:</source>
+        <translation>Street, no.:</translation>
+    </message>
+    <message>
+        <source>Strasse oder Postfach</source>
+        <translation>Street or P.O. box</translation>
+    </message>
+    <message>
+        <source>Nr.</source>
+        <translation>No.</translation>
+    </message>
+    <message>
+        <source>PLZ, Ort:</source>
+        <translation>Postal code, town:</translation>
+    </message>
+    <message>
+        <source>PLZ</source>
+        <translation>Postal code</translation>
+    </message>
+    <message>
+        <source>Ort</source>
+        <translation>Town</translation>
+    </message>
+    <message>
+        <source>Land:</source>
+        <translation>Country:</translation>
+    </message>
+    <message>
+        <source>CH</source>
+        <translation>CH</translation>
+    </message>
+    <message>
+        <source>Name und Adresse wie beim Konto hinterlegt. Seit November 2025 sind nur noch strukturierte Adressen erlaubt (Strasse, Nummer, PLZ und Ort getrennt).</source>
+        <translation>Name and address as registered for the account. Since November 2025, only structured addresses are allowed (street, number, postal code and town separately).</translation>
+    </message>
+    <message>
+        <source>Zahlungspflichtiger</source>
+        <translation>Debtor</translation>
+    </message>
+    <message>
+        <source>Felder dürfen Seriendruckfelder wie {Name} enthalten: Datei &gt; Seriendruck setzt je Datensatz die Werte ein. Ohne Zahler druckt der Zahlteil ein leeres Feld zum Ausfüllen von Hand.</source>
+        <translation>Fields may contain print merge fields such as {Name}: File &gt; Print merge fills in the values for each record. Without a payer, the payment part prints an empty field to fill in by hand.</translation>
+    </message>
+    <message>
+        <source>Betrag und Referenz</source>
+        <translation>Amount and reference</translation>
+    </message>
+    <message>
+        <source>Betrag und Währung</source>
+        <translation>Amount and currency</translation>
+    </message>
+    <message>
+        <source>Währung:</source>
+        <translation>Currency:</translation>
+    </message>
+    <message>
+        <source>Betrag:</source>
+        <translation>Amount:</translation>
+    </message>
+    <message>
+        <source>leer: der Zahler trägt den Betrag ein</source>
+        <translation>empty: the payer fills in the amount</translation>
+    </message>
+    <message>
+        <source>Referenz</source>
+        <translation>Reference</translation>
+    </message>
+    <message>
+        <source>Ohne Referenz (NON)</source>
+        <translation>Without reference (NON)</translation>
+    </message>
+    <message>
+        <source>QR-Referenz (QRR, nur mit QR-IBAN)</source>
+        <translation>QR reference (QRR, only with QR-IBAN)</translation>
+    </message>
+    <message>
+        <source>Creditor Reference (SCOR, ISO 11649)</source>
+        <translation>Creditor Reference (SCOR, ISO 11649)</translation>
+    </message>
+    <message>
+        <source>Referenzart:</source>
+        <translation>Reference type:</translation>
+    </message>
+    <message>
+        <source>z. B. Rechnungsnummer, Prüfziffer ergänzen</source>
+        <translation>e.g. invoice number, then add check digit</translation>
+    </message>
+    <message>
+        <source>Prüfziffer ergänzen</source>
+        <translation>Add check digit</translation>
+    </message>
+    <message>
+        <source>QR-Referenz: mit Nullen auf 26 Ziffern auffüllen und die Prüfziffer anhängen; Creditor Reference: RF und die zwei Prüfziffern voranstellen</source>
+        <translation>QR reference: pad with zeros to 26 digits and append the check digit; Creditor Reference: prefix RF and the two check digits</translation>
+    </message>
+    <message>
+        <source>Referenz:</source>
+        <translation>Reference:</translation>
+    </message>
+    <message>
+        <source>QR-IBAN (Institut 30000–31999) nur mit QR-Referenz und nur in CHF; eine gewöhnliche IBAN mit Creditor Reference oder ohne Referenz.</source>
+        <translation>QR-IBAN (institution 30000–31999) only with QR reference and only in CHF; a regular IBAN with Creditor Reference or without reference.</translation>
+    </message>
+    <message>
+        <source>Zahlbar durch</source>
+        <translation>Payable by</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger</source>
+        <translation>Creditor</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus Extras › Optionen › Global › QR-Rechnung; die QR-Rechnung folgt jeder Änderung dort</source>
+        <translation>Account and address from Tools › Options › Global › QR-bill; the QR-bill follows every change there</translation>
+    </message>
+    <message>
+        <source>In den Optionen eintragen …</source>
+        <translation>Enter in the options …</translation>
+    </message>
+    <message>
+        <source>Extras › Optionen › Global › QR-Rechnung öffnen</source>
+        <translation>Open Tools › Options › Global › QR-bill</translation>
+    </message>
+    <message>
+        <source>Aus den Optionen übernehmen</source>
+        <translation>Copy from the options</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse aus den Optionen als eigene Angaben dieser QR-Rechnung einsetzen (spätere Änderungen der Optionen gelten dann nicht)</source>
+        <translation>Insert the account and address from the options as this QR-bill’s own details (later changes to the options then do not apply)</translation>
+    </message>
+    <message>
+        <source>In den Optionen speichern</source>
+        <translation>Save in the options</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse dieser QR-Rechnung unter Extras › Optionen › Global › QR-Rechnung speichern; neue QR-Rechnungen und Vorlagen verwenden sie dann</source>
+        <translation>Save this QR-bill’s account and address under Tools › Options › Global › QR-bill; new QR-bills and templates then use them</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse</source>
+        <translation>Account and address</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger aus den Optionen</source>
+        <translation>Creditor from the options</translation>
+    </message>
+    <message>
+        <source>leer: Feld zum Ausfüllen von Hand</source>
+        <translation>empty: field to fill in by hand</translation>
+    </message>
+    <message>
+        <source>Mitteilung</source>
+        <translation>Message</translation>
+    </message>
+    <message>
+        <source>Mitteilung:</source>
+        <translation>Message:</translation>
+    </message>
+    <message>
+        <source>z. B. Rechnung 2026-0147</source>
+        <translation>e.g. Invoice 2026-0147</translation>
+    </message>
+    <message>
+        <source>Rechnungsinfo:</source>
+        <translation>Billing info:</translation>
+    </message>
+    <message>
+        <source>//S1/10/… (optional, für die Buchhaltung)</source>
+        <translation>//S1/10/… (optional, for accounting)</translation>
+    </message>
+    <message>
+        <source>Alternative Verfahren</source>
+        <translation>Alternative schemes</translation>
+    </message>
+    <message>
+        <source>Verfahren 1:</source>
+        <translation>Scheme 1:</translation>
+    </message>
+    <message>
+        <source>alternatives Verfahren, z. B. eBill/B/…</source>
+        <translation>alternative scheme, e.g. eBill/B/…</translation>
+    </message>
+    <message>
+        <source>Verfahren 2:</source>
+        <translation>Scheme 2:</translation>
+    </message>
+    <message>
+        <source>Mitteilung und Rechnungsinformationen zusammen höchstens 140 Zeichen.</source>
+        <translation>Message and billing information together at most 140 characters.</translation>
+    </message>
+    <message>
+        <source>Darstellung</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <source>Zahlteil</source>
+        <translation>Payment part</translation>
+    </message>
+    <message>
+        <source>Sprache der Seite</source>
+        <translation>Language of the page</translation>
+    </message>
+    <message>
+        <source>Deutsch</source>
+        <translation>German</translation>
+    </message>
+    <message>
+        <source>Französisch</source>
+        <translation>French</translation>
+    </message>
+    <message>
+        <source>Italienisch</source>
+        <translation>Italian</translation>
+    </message>
+    <message>
+        <source>Englisch</source>
+        <translation>English</translation>
+    </message>
+    <message>
+        <source>Rätoromanisch</source>
+        <translation>Romansh</translation>
+    </message>
+    <message>
+        <source>Sprache:</source>
+        <translation>Language:</translation>
+    </message>
+    <message>
+        <source>Schrift:</source>
+        <translation>Font:</translation>
+    </message>
+    <message>
+        <source>Ohne Trennlinien (perforiertes Papier)</source>
+        <translation>No separator lines (perforated paper)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Schere (PDF)</source>
+        <translation>Separator lines with scissors (PDF)</translation>
+    </message>
+    <message>
+        <source>Trennlinien mit Hinweis «Vor der Einzahlung abzutrennen» (PDF)</source>
+        <translation>Separator lines with the note “Separate before paying in” (PDF)</translation>
+    </message>
+    <message>
+        <source>Trennlinien:</source>
+        <translation>Separator lines:</translation>
+    </message>
+    <message>
+        <source>Weisser Hintergrund</source>
+        <translation>White background</translation>
+    </message>
+    <message>
+        <source>Zahlteil mit Empfangsschein gehört an den unteren Rand der Seite (210 × 105 mm, nicht skalieren).</source>
+        <translation>The payment part with receipt belongs at the bottom edge of the page (210 × 105 mm, do not scale).</translation>
+    </message>
+    <message>
+        <source>Vorschau des Zahlteils</source>
+        <translation>Payment part preview</translation>
+    </message>
+    <message>
+        <source>%1, Zelle %2: %3</source>
+        <translation>%1, cell %2: %3</translation>
+    </message>
+    <message>
+        <source>Tabelle fehlt (Zelle %1)</source>
+        <translation>Table missing (cell %1)</translation>
+    </message>
+    <message>
+        <source>Verknüpfung mit der Tabelle lösen</source>
+        <translation>Unlink from the table</translation>
+    </message>
+    <message>
+        <source>Aus Tabelle … (Wert einer Tabellenzelle übernehmen; die QR-Rechnung folgt der Tabelle)</source>
+        <translation>From table … (take the value of a table cell; the QR-bill follows the table)</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse kommen aus den Optionen</source>
+        <translation>Account and address come from the options</translation>
+    </message>
+    <message>
+        <source>In den Optionen gespeichert. Konto und Adresse kommen jetzt aus Extras › Optionen › Global › QR-Rechnung; neue QR-Rechnungen und Vorlagen verwenden sie ebenfalls.</source>
+        <translation>Saved in the options. The account and address now come from Tools › Options › Global › QR-bill; new QR-bills and templates use them as well.</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse kommen aus Extras › Optionen › Global › QR-Rechnung und folgen jeder Änderung dort. Gespeicherte Dokumente enthalten eine Kopie, damit andere Rechner dieselbe Rechnung zeigen.</source>
+        <translation>The account and address come from Tools › Options › Global › QR-bill and follow every change there. Saved documents contain a copy so that other computers show the same bill.</translation>
+    </message>
+    <message>
+        <source>Auf diesem Rechner stehen in den Optionen noch keine Angaben: Die QR-Rechnung zeigt die mit dem Dokument gespeicherte Kopie.</source>
+        <translation>The options on this computer contain no details yet: the QR-bill shows the copy saved with the document.</translation>
+    </message>
+    <message>
+        <source>Zahlungsempfänger fehlt: Unter Extras › Optionen › Global › QR-Rechnung sind noch keine Angaben eingetragen.</source>
+        <translation>Creditor missing: no details have been entered under Tools › Options › Global › QR-bill yet.</translation>
+    </message>
+    <message>
+        <source>Konto und Adresse gelten nur für diese QR-Rechnung.</source>
+        <translation>The account and address apply to this QR-bill only.</translation>
+    </message>
+    <message>
+        <source>Optionen ändern …</source>
+        <translation>Change options …</translation>
+    </message>
+    <message>
+        <source>Die Angaben kommen schon aus den Optionen («Zahlungsempfänger aus den Optionen» ist an)</source>
+        <translation>The details already come from the options (“Creditor from the options” is on)</translation>
+    </message>
+    <message>
+        <source>In den Optionen stehen noch keine Angaben</source>
+        <translation>The options contain no details yet</translation>
+    </message>
+    <message>
+        <source>Erst gültige Angaben eintragen (Konto, Name, PLZ, Ort und Land)</source>
+        <translation>First enter valid details (account, name, postal code, town and country)</translation>
+    </message>
+    <message>
+        <source>Die Angaben stehen schon so in den Optionen</source>
+        <translation>The options already contain these details</translation>
+    </message>
+    <message>
+        <source>Aus Extras › Optionen › Global › QR-Rechnung</source>
+        <translation>From Tools › Options › Global › QR-bill</translation>
+    </message>
+    <message>
+        <source>Mit dem Dokument gespeicherte Kopie</source>
+        <translation>Copy saved with the document</translation>
+    </message>
+    <message>
+        <source>QR-IBAN gültig (nur mit QR-Referenz)</source>
+        <translation>QR-IBAN valid (only with QR reference)</translation>
+    </message>
+    <message>
+        <source>IBAN gültig</source>
+        <translation>IBAN valid</translation>
+    </message>
+    <message>
+        <source>Die QR-Rechnung ist gültig (Swiss QR Code Version %1, %2 × %2 Module, Fehlerkorrektur M).</source>
+        <translation>The QR-bill is valid (Swiss QR Code version %1, %2 × %2 modules, error correction M).</translation>
+    </message>
+    <message>
+        <source>Noch nicht gültig:</source>
+        <translation>Not valid yet:</translation>
     </message>
 </context>
 <context>
@@ -19911,6 +22316,10 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Negative value: hanging indent</translation>
     </message>
     <message>
+        <source>Farbstil «%1»</source>
+        <translation>Color style “%1”</translation>
+    </message>
+    <message>
         <source>Zeilenabstand einfach</source>
         <translation>Single line spacing</translation>
     </message>
@@ -20051,6 +22460,14 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
         <translation>Characters</translation>
     </message>
     <message>
+        <source>%1. Der Stil lässt sich in diesem Dokument nicht ändern; Änderungen macht, wer das CI pflegt.</source>
+        <translation>%1. The style cannot be changed in this document; changes are made by whoever maintains the CI.</translation>
+    </message>
+    <message>
+        <source>Schliessen</source>
+        <translation>Close</translation>
+    </message>
+    <message>
         <source>Schrift: %1, %2 pt</source>
         <translation>Font: %1, %2 pt</translation>
     </message>
@@ -20065,6 +22482,10 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>unterstrichen</source>
         <translation>underlined</translation>
+    </message>
+    <message>
+        <source>Farbe «%1» (%2)</source>
+        <translation>Color “%1” (%2)</translation>
     </message>
     <message>
         <source>Farbe %1</source>
@@ -20212,6 +22633,14 @@ To change the shortcut key: on the right under &apos;Shortcut Keys&apos;</transl
     <message>
         <source>Löschen</source>
         <translation>Delete</translation>
+    </message>
+    <message>
+        <source> – nur ansehen</source>
+        <translation> – view only</translation>
+    </message>
+    <message>
+        <source>aus CI</source>
+        <translation>from CI</translation>
     </message>
     <message>
         <source>Als Füllung</source>
@@ -20417,6 +22846,45 @@ Download now?</translation>
     <message>
         <source>Symbol</source>
         <translation>Symbol</translation>
+    </message>
+</context>
+<context>
+    <name>vek::TableCellPicker</name>
+    <message>
+        <source>Tabelle</source>
+        <translation>Table</translation>
+    </message>
+    <message>
+        <source>%1 (Masterseite)</source>
+        <translation>%1 (master page)</translation>
+    </message>
+    <message>
+        <source>%1 (Seite %2)</source>
+        <translation>%1 (page %2)</translation>
+    </message>
+    <message>
+        <source>Wert aus Tabelle</source>
+        <translation>Value from Table</translation>
+    </message>
+    <message>
+        <source>Zelle anklicken, deren Wert in die QR-Rechnung kommt. Ändert sich die Tabelle, folgt die QR-Rechnung.</source>
+        <translation>Click the cell whose value goes into the QR-bill. If the table changes, the QR-bill follows.</translation>
+    </message>
+    <message>
+        <source>Tabelle:</source>
+        <translation>Table:</translation>
+    </message>
+    <message>
+        <source>Das Dokument enthält keine Tabelle.</source>
+        <translation>The document contains no table.</translation>
+    </message>
+    <message>
+        <source>Keine Zelle gewählt.</source>
+        <translation>No cell selected.</translation>
+    </message>
+    <message>
+        <source>Zelle %1: %2</source>
+        <translation>Cell %1: %2</translation>
     </message>
 </context>
 <context>
@@ -21478,6 +23946,291 @@ Create your own with File › Save as template …</translation>
     </message>
 </context>
 <context>
+    <name>vek::ci</name>
+    <message>
+        <source>Kunde</source>
+        <translation>Customer</translation>
+    </message>
+    <message>
+        <source>Projekt</source>
+        <translation>Project</translation>
+    </message>
+    <message>
+        <source>Publikation</source>
+        <translation>Publication</translation>
+    </message>
+    <message>
+        <source>Farbe</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <source>Absatzstil</source>
+        <translation>Paragraph style</translation>
+    </message>
+    <message>
+        <source>Zeichenstil</source>
+        <translation>Character style</translation>
+    </message>
+    <message>
+        <source>Schrift</source>
+        <translation>Font</translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation>Logo</translation>
+    </message>
+    <message>
+        <source>Textvariable</source>
+        <translation>Text variable</translation>
+    </message>
+    <message>
+        <source>Seite und Satzspiegel</source>
+        <translation>Page and type area</translation>
+    </message>
+    <message>
+        <source>Masterseite</source>
+        <translation>Master Page</translation>
+    </message>
+    <message>
+        <source>Vorlage</source>
+        <translation>Template</translation>
+    </message>
+    <message>
+        <source>Farben</source>
+        <translation>Colors</translation>
+    </message>
+    <message>
+        <source>Absatzstile</source>
+        <translation>Paragraph styles</translation>
+    </message>
+    <message>
+        <source>Zeichenstile</source>
+        <translation>Character styles</translation>
+    </message>
+    <message>
+        <source>Schriften</source>
+        <translation>Fonts</translation>
+    </message>
+    <message>
+        <source>Logos</source>
+        <translation>Logos</translation>
+    </message>
+    <message>
+        <source>Textvariablen</source>
+        <translation>Text variables</translation>
+    </message>
+    <message>
+        <source>Masterseiten</source>
+        <translation>Master pages</translation>
+    </message>
+    <message>
+        <source>Vorlagen</source>
+        <translation>Templates</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Objekt(e)</source>
+        <translation>
+            <numerusform>%n object</numerusform>
+            <numerusform>%n objects</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Der private Schlüssel ist ungültig.</source>
+        <translation>The private key is invalid.</translation>
+    </message>
+    <message>
+        <source>ZIP-Container konnte nicht angelegt werden.</source>
+        <translation>Could not create the ZIP container.</translation>
+    </message>
+    <message>
+        <source>ZIP-Container konnte nicht geschrieben werden.</source>
+        <translation>Could not write the ZIP container.</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein gültiger Container.</source>
+        <translation>The file is not a valid container.</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein TANGENTA-CI-Paket.</source>
+        <translation>The file is not a TANGENTA CI package.</translation>
+    </message>
+    <message>
+        <source>Unbekannte Formatversion.</source>
+        <translation>Unknown format version.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket stammt aus einer neueren Programmversion (Format %1).</source>
+        <translation>The CI package comes from a newer program version (format %1).</translation>
+    </message>
+    <message>
+        <source>ci.json fehlt oder ist beschädigt.</source>
+        <translation>ci.json is missing or damaged.</translation>
+    </message>
+    <message>
+        <source>Die Datei ist kein gültiger CI-Schlüssel.</source>
+        <translation>The file is not a valid CI key.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» wurde nach dem Signieren verändert und wird abgelehnt.</source>
+        <translation>The CI package “%1” was changed after signing and is rejected.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» ist nicht signiert. Die Richtlinie RequireSignedCi verlangt signierte Pakete.</source>
+        <translation>The CI package “%1” is not signed. The RequireSignedCi policy requires signed packages.</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket «%1» ist mit einem unbekannten Schlüssel (%2) signiert. Die Richtlinie RequireSignedCi verlangt einen vertrauenswürdigen Schlüssel.</source>
+        <translation>The CI package “%1” is signed with an unknown key (%2). The RequireSignedCi policy requires a trusted key.</translation>
+    </message>
+    <message>
+        <source>nicht signiert</source>
+        <translation>not signed</translation>
+    </message>
+    <message>
+        <source>signiert, vertrauenswürdig</source>
+        <translation>signed, trusted</translation>
+    </message>
+    <message>
+        <source>signiert, Schlüssel unbekannt</source>
+        <translation>signed, key unknown</translation>
+    </message>
+    <message>
+        <source>verändert – Signatur ungültig</source>
+        <translation>changed – signature invalid</translation>
+    </message>
+    <message>
+        <source>gesperrt</source>
+        <translation>locked</translation>
+    </message>
+    <message>
+        <source>Die CI-Kette enthält einen Zyklus: %1</source>
+        <translation>The CI chain contains a cycle: %1</translation>
+    </message>
+    <message>
+        <source>Das übergeordnete CI «%1» wurde nicht gefunden. %2</source>
+        <translation>The parent CI “%1” was not found. %2</translation>
+    </message>
+    <message>
+        <source>Die CI-Kette ist zu lang (mehr als 16 Ebenen).</source>
+        <translation>The CI chain is too long (more than 16 levels).</translation>
+    </message>
+    <message>
+        <source>%1 ist ein anderes CI (Kennung passt nicht).</source>
+        <translation>%1 is a different CI (ID does not match).</translation>
+    </message>
+    <message>
+        <source>Gesucht: %1</source>
+        <translation>Looked for: %1</translation>
+    </message>
+    <message>
+        <source>Das CI-Paket %1 lässt sich nicht lesen: %2</source>
+        <translation>The CI package %1 cannot be read: %2</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::ChainChange</name>
+    <message>
+        <source>%1 (%2) neu in der Kette, Version %3</source>
+        <translation>%1 (%2) new in the chain, version %3</translation>
+    </message>
+    <message>
+        <source>%1 (%2) nicht mehr in der Kette</source>
+        <translation>%1 (%2) no longer in the chain</translation>
+    </message>
+    <message>
+        <source>%1 (%2), Version %3, geändert</source>
+        <translation>%1 (%2), version %3, changed</translation>
+    </message>
+    <message>
+        <source>%1 (%2), Version %3 → %4</source>
+        <translation>%1 (%2), version %3 → %4</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Change</name>
+    <message>
+        <source>%1 «%2»</source>
+        <translation>%1 “%2”</translation>
+    </message>
+    <message>
+        <source>Neu: %1</source>
+        <translation>New: %1</translation>
+    </message>
+    <message>
+        <source>Neu: %1 (%2)</source>
+        <translation>New: %1 (%2)</translation>
+    </message>
+    <message>
+        <source>Entfernt: %1</source>
+        <translation>Removed: %1</translation>
+    </message>
+    <message>
+        <source>Geändert: %1</source>
+        <translation>Changed: %1</translation>
+    </message>
+    <message>
+        <source>Geändert: %1 (%2 → %3)</source>
+        <translation>Changed: %1 (%2 → %3)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Element</name>
+    <message>
+        <source>%1, %2 pt</source>
+        <translation>%1, %2 pt</translation>
+    </message>
+    <message>
+        <source>%1 × %2 mm</source>
+        <translation>%1 × %2 mm</translation>
+    </message>
+    <message>
+        <source>, Ränder %1/%2/%3/%4 mm</source>
+        <translation>, margins %1/%2/%3/%4 mm</translation>
+    </message>
+    <message>
+        <source>, %1 Spalten</source>
+        <translation>, %1 columns</translation>
+    </message>
+    <message>
+        <source>, Grundlinienraster %1 mm</source>
+        <translation>, baseline grid %1 mm</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::ResolvedElement</name>
+    <message>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <source>, gesperrt</source>
+        <translation>, locked</translation>
+    </message>
+    <message>
+        <source> (übersteuert %1)</source>
+        <translation> (overrides %1)</translation>
+    </message>
+</context>
+<context>
+    <name>vek::ci::Violation</name>
+    <message>
+        <source>Füllfarbe %1 gehört nicht zum CI</source>
+        <translation>Fill color %1 is not part of the CI</translation>
+    </message>
+    <message>
+        <source>Konturfarbe %1 gehört nicht zum CI</source>
+        <translation>Outline color %1 is not part of the CI</translation>
+    </message>
+    <message>
+        <source>Textfarbe %1 gehört nicht zum CI</source>
+        <translation>Text color %1 is not part of the CI</translation>
+    </message>
+    <message>
+        <source>Schrift «%1» gehört nicht zum CI</source>
+        <translation>Font “%1” is not part of the CI</translation>
+    </message>
+</context>
+<context>
     <name>vek::fx</name>
     <message>
         <source>Gerissenes Papier</source>
@@ -21606,6 +24359,33 @@ Create your own with File › Save as template …</translation>
     <message>
         <source>Pinselstrich</source>
         <translation>Brush stroke</translation>
+    </message>
+</context>
+<context>
+    <name>vek::project</name>
+    <message>
+        <source>Der Ordner %1 lässt sich nicht anlegen.</source>
+        <translation>The folder %1 cannot be created.</translation>
+    </message>
+    <message>
+        <source>%1 lässt sich nicht öffnen: %2</source>
+        <translation>%1 cannot be opened: %2</translation>
+    </message>
+    <message>
+        <source>%1 ist keine TANGENTA-Projektdatei.</source>
+        <translation>%1 is not a TANGENTA project file.</translation>
+    </message>
+    <message>
+        <source>Das Projekt stammt aus einer neueren Programmversion.</source>
+        <translation>The project comes from a newer program version.</translation>
+    </message>
+    <message>
+        <source>Das Projekt braucht einen Namen.</source>
+        <translation>The project needs a name.</translation>
+    </message>
+    <message>
+        <source>In %1 gibt es schon ein Projekt.</source>
+        <translation>There is already a project in %1.</translation>
     </message>
 </context>
 <context>

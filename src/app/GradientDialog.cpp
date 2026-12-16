@@ -1,4 +1,5 @@
 #include "GradientDialog.h"
+#include "Theme.h"
 
 #include "ColorDialog.h"
 #include "ExpressionSpinBox.h"
@@ -157,7 +158,8 @@ void GradientStopBar::paintEvent(QPaintEvent*)
         const double x = r.left() + m_stops[i].position * r.width();
         const QPolygonF marker{QPointF(x, r.bottom() - 3), QPointF(x - kMarker, r.bottom() + 2 * kMarker),
                                QPointF(x + kMarker, r.bottom() + 2 * kMarker)};
-        p.setPen(QPen(i == m_current ? palette().color(QPalette::Highlight) : QColor(60, 60, 60), i == m_current ? 2 : 1));
+        p.setPen(QPen(i == m_current ? palette().color(QPalette::Highlight) : theme::pick(QColor(60, 60, 60), QColor(0xc8, 0xcc, 0xd2)),
+                      i == m_current ? 2 : 1));
         p.setBrush(m_stops[i].color.toQColor());
         p.drawPolygon(marker);
     }

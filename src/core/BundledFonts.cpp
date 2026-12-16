@@ -441,20 +441,6 @@ QString summary(const Result& r)
     return QStringLiteral("installiert %1, entfernt %2, übersprungen %3, Fehler %4").arg(r.installed).arg(r.removed).arg(r.skipped).arg(r.errors.size());
 }
 
-Face faceFromJson(const QJsonObject& o, const QString& folder)
-{
-    Face f;
-    f.family = o.value(QStringLiteral("family")).toString();
-    f.style = o.value(QStringLiteral("style")).toString();
-    f.fullName = o.value(QStringLiteral("fullname")).toString();
-    f.kind = o.value(QStringLiteral("kind")).toString(QStringLiteral("TrueType"));
-    f.file = o.value(QStringLiteral("file")).toString();
-    f.license = o.value(QStringLiteral("license")).toString();
-    f.category = o.value(QStringLiteral("category")).toString();
-    f.bytes = QFileInfo(QDir(folder).filePath(f.file)).size();
-    return f;
-}
-
 } // namespace
 
 QString folder()
@@ -467,87 +453,6 @@ QString folder()
         if (QFileInfo::exists(QDir(candidate).filePath(kIndex)))
             return QDir::cleanPath(candidate);
     return {};
-}
-
-QStringList categories()
-{
-    return {QStringLiteral("san"), QStringLiteral("ser"), QStringLiteral("dis"), QStringLiteral("hand"),
-            QStringLiteral("tech"), QStringLiteral("dek"), QStringLiteral("hist")};
-}
-
-QString categoryKey(const QString& category)
-{
-    static const QHash<QString, QString> keys = {
-        {QStringLiteral("san"), QStringLiteral("Sans")},     {QStringLiteral("ser"), QStringLiteral("Serif")},
-        {QStringLiteral("dis"), QStringLiteral("Display")},  {QStringLiteral("hand"), QStringLiteral("Script")},
-        {QStringLiteral("tech"), QStringLiteral("Mono")},    {QStringLiteral("dek"), QStringLiteral("Decorative")},
-        {QStringLiteral("hist"), QStringLiteral("Historic")}};
-    return keys.value(category);
-}
-
-QList<Family> families(const QString& folder)
-{
-    QList<Family> out;
-    if (folder.isEmpty())
-        return out;
-    QFile file(QDir(folder).filePath(kIndex));
-    if (!file.open(QIODevice::ReadOnly))
-        return out;
-    // Freigegebene Familien (ROKA 03.12.): «Barlow Condensed Black» gehört zur längsten passenden, «Barlow Condensed»
-    QList<QPair<QString, QString>> approved; // Name, Kategorie
-    QFile approvedFile(QDir(folder).filePath(QStringLiteral("fonts-approved.json")));
-    if (approvedFile.open(QIODevice::ReadOnly))
-        for (const QJsonValue& v : QJsonDocument::fromJson(approvedFile.readAll()).array())
-            approved.append({v.toObject().value(QStringLiteral("family")).toString(), v.toObject().value(QStringLiteral("category")).toString()});
-    const auto groupOf = [&approved](const QString& family) -> QPair<QString, QString> {
-        QPair<QString, QString> best;
-        for (const auto& a : std::as_const(approved)) {
-            const bool hit = family.compare(a.first, Qt::CaseInsensitive) == 0
-                             || (family.startsWith(a.first + QLatin1Char(' '), Qt::CaseInsensitive));
-            if (hit && a.first.size() > best.first.size())
-                best = a;
-        }
-        return best;
-    };
-    QHash<QString, int> byName;
-    for (const QJsonValue& v : QJsonDocument::fromJson(file.readAll()).array()) {
-        Face face = faceFromJson(v.toObject(), folder);
-        if (face.fullName.isEmpty() || face.bytes <= 0)
-            continue; // Datei fehlt (z.B. nicht geladen): nicht anbieten
-        QString group = face.family;
-        const QPair<QString, QString> a = groupOf(face.family);
-        if (!a.first.isEmpty()) {
-            group = a.first;
-            if (!a.second.isEmpty())
-                face.category = a.second;
-        }
-        // Schnitt innerhalb der Familie: Rest des Windows-Familiennamens + Stil («Black Italic», «Condensed Light»)
-        const QString rest = face.family.mid(group.size()).trimmed();
-        if (rest.isEmpty())
-            face.label = face.style;
-        else
-            face.label = face.style.compare(QLatin1String("Regular"), Qt::CaseInsensitive) == 0 ? rest : rest + QLatin1Char(' ') + face.style;
-        int i = byName.value(group.toLower(), -1);
-        if (i < 0) {
-            i = int(out.size());
-            byName.insert(group.toLower(), i);
-            Family f;
-            f.name = group;
-            f.category = face.category;
-            f.license = face.license;
-            out << f;
-        }
-        out[i].faces << face;
-        out[i].bytes += face.bytes;
-    }
-    const QStringList order = categories();
-    std::stable_sort(out.begin(), out.end(), [&order](const Family& a, const Family& b) {
-        const qsizetype ca = order.indexOf(a.category), cb = order.indexOf(b.category);
-        if (ca != cb)
-            return ca < cb;
-        return a.name.compare(b.name, Qt::CaseInsensitive) < 0;
-    });
-    return out;
 }
 
 FaceState state(const Face& face)
@@ -647,17 +552,13 @@ Result removeAll(Scope scope)
 
 QList<Face> select(const QList<Family>& all, const QString& spec, Scope scope)
 {
-    const QString s = spec.trimmed();
+    QStringList unknown;
+    const QStringList names = familiesForSpec(all, spec, !chosen(scope), &unknown);
+    if (!unknown.isEmpty())
+        log(QStringLiteral("FONTS: unbekannt %1").arg(unknown.join(QStringLiteral(", "))));
     QList<Face> out;
-    bool everything = s.compare(QLatin1String("All"), Qt::CaseInsensitive) == 0;
-    if (s.compare(QLatin1String("Default"), Qt::CaseInsensitive) == 0 || s.isEmpty())
-        everything = !chosen(scope);
-    QSet<QString> wanted;
-    if (!everything)
-        for (const QString& part : s.split(QLatin1Char(','), Qt::SkipEmptyParts))
-            wanted.insert(part.trimmed().toLower());
     for (const Family& family : all)
-        if (everything || wanted.contains(categoryKey(family.category).toLower()))
+        if (names.contains(family.name))
             out += family.faces;
     return out;
 }
@@ -739,7 +640,17 @@ int loadForDocument(const QSet<QString>& wanted)
     QSet<QString> available;
     int count = 0;
     for (const QString& family : wanted) {
-        const QString key = family.toLower();
+        QString key = family.toLower();
+        // «Inter SemiBold», «Red Hat Display Black Italic»: der Index kennt nur die Familie; der Satz nimmt dann die
+        // Familie in dieser Stärke (TextObject::resolvedFamily), also die ganze Familie laden
+        static const QStringList styleWords{QStringLiteral("thin"),     QStringLiteral("hairline"), QStringLiteral("extralight"),
+                                            QStringLiteral("ultralight"), QStringLiteral("light"),  QStringLiteral("regular"),
+                                            QStringLiteral("book"),     QStringLiteral("normal"),   QStringLiteral("medium"),
+                                            QStringLiteral("semibold"), QStringLiteral("demibold"), QStringLiteral("bold"),
+                                            QStringLiteral("extrabold"), QStringLiteral("ultrabold"), QStringLiteral("black"),
+                                            QStringLiteral("heavy"),    QStringLiteral("italic"),   QStringLiteral("oblique")};
+        while (!files.contains(key) && key.contains(QLatin1Char(' ')) && styleWords.contains(key.section(QLatin1Char(' '), -1)))
+            key = key.section(QLatin1Char(' '), 0, -2);
         if (loaded.contains(key) || !files.contains(key))
             continue;
         if (available.isEmpty())

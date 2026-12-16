@@ -1,0 +1,2129 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Broschüren/Willkommensmappe-Onboarding.vte",
+ "sourceHash": "cd96ae2b3c877a90",
+ "language": "fr",
+ "title": {
+  "source": "Willkommensmappe für neue Teammitglieder (4 Seiten)",
+  "translation": "Dossier d’accueil pour nouveaux collaborateurs (4 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 8.6 pt fett Sperrung 220 #ffc845"
+   ],
+   "source": [
+    "NORDWIND SOFTWARE AG"
+   ],
+   "translation": [
+    "NORDWIND SOFTWARE SA"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Titel",
+   "info": "Mengentext 125×40 mm",
+   "runs": [
+    "Barlow Semi Condensed 40 pt fett #ffffff"
+   ],
+   "source": [
+    "Willkommen im Team!"
+   ],
+   "translation": [
+    "Bienvenue dans l’équipe !"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Alles für deine ersten Wochen bei uns"
+   ],
+   "translation": [
+    "Tout pour tes premières semaines chez nous"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Text Kreis",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 7.6 pt fett Sperrung 200 #2f5dde"
+   ],
+   "source": [
+    "TAG"
+   ],
+   "translation": [
+    "JOUR"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Titel Grusswort",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 17 pt fett #2f5dde"
+   ],
+   "source": [
+    "Schön, dass du da bist"
+   ],
+   "translation": [
+    "Ravis de t’accueillir"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Grusswort",
+   "info": "Mengentext 80×54 mm",
+   "runs": [
+    "Barlow 10 pt #1d2433"
+   ],
+   "source": [
+    "Herzlich willkommen bei Nordwind Software! Ab heute gehörst du zu einem Team von 68 Menschen, die Software für Spitäler, Gemeinden und kleine Unternehmen entwickeln. Wir freuen uns sehr, dass du mit deinem Wissen und deinen Ideen dazukommst."
+   ],
+   "translation": [
+    "Bienvenue chez Nordwind Software ! Dès aujourd’hui, tu fais partie d’une équipe de 68 personnes qui développent des logiciels pour des hôpitaux, des communes et des PME. Nous nous réjouissons que tu nous rejoignes avec tes connaissances et tes idées."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Grusswort",
+   "info": "Mengentext 80×54 mm",
+   "runs": [
+    "Barlow 10 pt #1d2433"
+   ],
+   "source": [
+    "Diese Mappe hilft dir, dich in den ersten Tagen zurechtzufinden: Wer ist für was da, wie funktionieren Laptop und WLAN, und wo gibt es den besten Kaffee? Frag jederzeit nach – bei uns gibt es keine dummen Fragen."
+   ],
+   "translation": [
+    "Ce dossier t’aide à t’orienter pendant les premiers jours : qui fait quoi, comment fonctionnent l’ordinateur et le wifi, et où boire le meilleur café ? Demande sans hésiter – chez nous, il n’y a pas de questions bêtes."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Name Geschäftsleitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt fett #1d2433"
+   ],
+   "source": [
+    "Andrea Fischer"
+   ],
+   "translation": [
+    "Andrea Fischer"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Funktion Geschäftsleitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9 pt #5f6676"
+   ],
+   "source": [
+    "Geschäftsführerin"
+   ],
+   "translation": [
+    "Directrice"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 7.4 pt fett Sperrung 160 #5f6676"
+   ],
+   "source": [
+    "NORDWIND SOFTWARE · WILLKOMMEN"
+   ],
+   "translation": [
+    "NORDWIND SOFTWARE · BIENVENUE"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Seitentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 28 pt fett #2f5dde"
+   ],
+   "source": [
+    "Deine erste Woche"
+   ],
+   "translation": [
+    "Ta première semaine"
+   ],
+   "style": "Seitentitel"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10.5 pt #5f6676"
+   ],
+   "source": [
+    "So sieht dein Programm von Montag bis Freitag aus."
+   ],
+   "translation": [
+    "Voici ton programme du lundi au vendredi."
+   ]
+  },
+  {
+   "key": "cell/24/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle A1",
+   "source": "Tag",
+   "translation": "Jour"
+  },
+  {
+   "key": "cell/24/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle B1",
+   "source": "Programm",
+   "translation": "Programme"
+  },
+  {
+   "key": "cell/24/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle C1",
+   "source": "Mit wem",
+   "translation": "Avec qui"
+  },
+  {
+   "key": "cell/24/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle A2",
+   "source": "Montag",
+   "translation": "Lundi"
+  },
+  {
+   "key": "cell/24/1/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle B2",
+   "source": "Begrüssung, Rundgang durch das Haus, Laptop und Badge abholen",
+   "translation": "Accueil, visite des locaux, remise de l’ordinateur et du badge"
+  },
+  {
+   "key": "cell/24/1/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle C2",
+   "source": "Lukas Meier, Empfang",
+   "translation": "Luc Meier, réception"
+  },
+  {
+   "key": "cell/24/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle A3",
+   "source": "Dienstag",
+   "translation": "Mardi"
+  },
+  {
+   "key": "cell/24/2/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle B3",
+   "source": "Einführung in unsere Produkte und Arbeitsweise, Mittagessen mit dem Team",
+   "translation": "Présentation de nos produits et méthodes de travail, repas avec l’équipe"
+  },
+  {
+   "key": "cell/24/2/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle C3",
+   "source": "Teamleitung",
+   "translation": "Responsable d’équipe"
+  },
+  {
+   "key": "cell/24/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle A4",
+   "source": "Mittwoch",
+   "translation": "Mercredi"
+  },
+  {
+   "key": "cell/24/3/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle B4",
+   "source": "Erste eigene Aufgabe zusammen mit deiner Bezugsperson im Team",
+   "translation": "Première tâche personnelle avec ta personne de référence"
+  },
+  {
+   "key": "cell/24/3/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle C4",
+   "source": "Bezugsperson",
+   "translation": "Personne de référence"
+  },
+  {
+   "key": "cell/24/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle A5",
+   "source": "Donnerstag",
+   "translation": "Jeudi"
+  },
+  {
+   "key": "cell/24/4/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle B5",
+   "source": "Sicherheit und Datenschutz, Kurs Ersthilfe im Büro",
+   "translation": "Sécurité et protection des données, cours de premiers secours"
+  },
+  {
+   "key": "cell/24/4/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle C5",
+   "source": "Ruth Gerber, Personal",
+   "translation": "Ruth Gerber, personnel"
+  },
+  {
+   "key": "cell/24/5/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle A6",
+   "source": "Freitag",
+   "translation": "Vendredi"
+  },
+  {
+   "key": "cell/24/5/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle B6",
+   "source": "Wochenrückblick bei Kaffee und Gipfeli, Fragen und Wünsche",
+   "translation": "Bilan de la semaine autour d’un café et de croissants, questions et souhaits"
+  },
+  {
+   "key": "cell/24/5/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Tabelle erste Woche",
+   "info": "Tabellenzelle C6",
+   "source": "Teamleitung",
+   "translation": "Responsable d’équipe"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Titel Ansprechpersonen",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 17 pt fett #2f5dde"
+   ],
+   "source": [
+    "Deine Ansprechpersonen"
+   ],
+   "translation": [
+    "Tes personnes de contact"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 10 pt fett #1d2433"
+   ],
+   "source": [
+    "Ruth Gerber"
+   ],
+   "translation": [
+    "Ruth Gerber"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/30/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8.8 pt #5f6676"
+   ],
+   "source": [
+    "Personal und Lohn"
+   ],
+   "translation": [
+    "Personnel et salaires"
+   ],
+   "style": "Rolle"
+  },
+  {
+   "key": "text/30/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8 pt #2f5dde"
+   ],
+   "source": [
+    "Intern 210 · r.gerber@nordwind.ch"
+   ],
+   "translation": [
+    "Interne 210 · r.gerber@nordwind.ch"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 10 pt fett #1d2433"
+   ],
+   "source": [
+    "Samuel Okafor"
+   ],
+   "translation": [
+    "Samuel Okafor"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/35/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8.8 pt #5f6676"
+   ],
+   "source": [
+    "Informatik-Support"
+   ],
+   "translation": [
+    "Support informatique"
+   ],
+   "style": "Rolle"
+  },
+  {
+   "key": "text/35/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8 pt #2f5dde"
+   ],
+   "source": [
+    "Intern 200 · support@nordwind.ch"
+   ],
+   "translation": [
+    "Interne 200 · support@nordwind.ch"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 10 pt fett #1d2433"
+   ],
+   "source": [
+    "Peter Brunner"
+   ],
+   "translation": [
+    "Peter Brunner"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8.8 pt #5f6676"
+   ],
+   "source": [
+    "Teamleitung Entwicklung"
+   ],
+   "translation": [
+    "Responsable du développement"
+   ],
+   "style": "Rolle"
+  },
+  {
+   "key": "text/40/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8 pt #2f5dde"
+   ],
+   "source": [
+    "Intern 240 · p.brunner@nordwind.ch"
+   ],
+   "translation": [
+    "Interne 240 · p.brunner@nordwind.ch"
+   ]
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 10 pt fett #1d2433"
+   ],
+   "source": [
+    "Lena Hofer"
+   ],
+   "translation": [
+    "Lena Hofer"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/45/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8.8 pt #5f6676"
+   ],
+   "source": [
+    "Empfang und Kantine"
+   ],
+   "translation": [
+    "Réception et cafétéria"
+   ],
+   "style": "Rolle"
+  },
+  {
+   "key": "text/45/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Kontakt Person",
+   "info": "Mengentext 41×28 mm",
+   "runs": [
+    "Barlow 8 pt #2f5dde"
+   ],
+   "source": [
+    "Intern 100 · empfang@nordwind.ch"
+   ],
+   "translation": [
+    "Interne 100 · reception@nordwind.ch"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Hinweis",
+   "info": "Mengentext 154×18 mm",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "Gut zu wissen"
+   ],
+   "translation": [
+    "Bon à savoir"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/47/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Hinweis",
+   "info": "Mengentext 154×18 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Nach sechs Wochen führen wir ein erstes Standortgespräch. Die Probezeit dauert drei Monate."
+   ],
+   "translation": [
+    "Après six semaines, nous faisons un premier point de situation. Le temps d’essai dure trois mois."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Erste Woche",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 7.4 pt fett Sperrung 160 #5f6676"
+   ],
+   "source": [
+    "NORDWIND SOFTWARE · WILLKOMMEN"
+   ],
+   "translation": [
+    "NORDWIND SOFTWARE · BIENVENUE"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Seitentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 28 pt fett #2f5dde"
+   ],
+   "source": [
+    "Gut vorbereitet"
+   ],
+   "translation": [
+    "Bien se préparer"
+   ],
+   "style": "Seitentitel"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10.5 pt #5f6676"
+   ],
+   "source": [
+    "Hake ab, was erledigt ist – so verpasst du nichts."
+   ],
+   "translation": [
+    "Coche ce qui est fait – ainsi, tu n’oublies rien."
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Titel Liste",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "Vor dem ersten Tag"
+   ],
+   "translation": [
+    "Avant le premier jour"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Arbeitsvertrag unterschrieben zurückgeschickt"
+   ],
+   "translation": [
+    "Contrat de travail signé et renvoyé"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Personalbogen und Bankangaben ausgefüllt"
+   ],
+   "translation": [
+    "Fiche personnelle et données bancaires remplies"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Foto für den Badge gesendet"
+   ],
+   "translation": [
+    "Photo pour le badge envoyée"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Anreise und Parkplatz geklärt"
+   ],
+   "translation": [
+    "Trajet et place de parc organisés"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Titel Liste",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "In der ersten Woche"
+   ],
+   "translation": [
+    "Pendant la première semaine"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Badge und Schlüssel abgeholt"
+   ],
+   "translation": [
+    "Badge et clés récupérés"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Laptop eingerichtet und Passwort geändert"
+   ],
+   "translation": [
+    "Ordinateur configuré et mot de passe changé"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Kurs Datenschutz besucht"
+   ],
+   "translation": [
+    "Cours sur la protection des données suivi"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Notausgänge und Sammelplatz angeschaut"
+   ],
+   "translation": [
+    "Sorties de secours et point de rassemblement repérés"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Mit allen Ansprechpersonen gesprochen"
+   ],
+   "translation": [
+    "Parlé à toutes les personnes de contact"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Checkpunkt",
+   "info": "Mengentext 72×10 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Ziele für die Probezeit besprochen"
+   ],
+   "translation": [
+    "Objectifs du temps d’essai discutés"
+   ],
+   "style": "Checkpunkt"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info Arbeitsplatz",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "Arbeitsplatz"
+   ],
+   "translation": [
+    "Poste de travail"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/80/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info Arbeitsplatz",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Wir arbeiten mit flexiblen Plätzen. Dein Schrank hat die Nummer auf deinem Badge."
+   ],
+   "translation": [
+    "Nous travaillons avec des places flexibles. Ton casier porte le numéro de ton badge."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/80/2",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info Arbeitsplatz",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Bildschirm, Tastatur und Headset stehen an jedem Platz bereit."
+   ],
+   "translation": [
+    "Écran, clavier et casque sont prêts à chaque place."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info Informatik",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "Informatik"
+   ],
+   "translation": [
+    "Informatique"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/83/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info Informatik",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Laptop und Zugangsdaten bekommst du am Montag beim Support."
+   ],
+   "translation": [
+    "Tu reçois ton ordinateur et tes accès lundi auprès du support."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/83/2",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info Informatik",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Bei Problemen: Intern 200 oder support@nordwind.ch"
+   ],
+   "translation": [
+    "En cas de problème : interne 200 ou support@nordwind.ch"
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info WLAN",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "WLAN"
+   ],
+   "translation": [
+    "Wifi"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/86/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info WLAN",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Netz: Nordwind-Team"
+   ],
+   "translation": [
+    "Réseau : Nordwind-Team"
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/86/2",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info WLAN",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Passwort: steht auf der Rückseite deines Badges."
+   ],
+   "translation": [
+    "Mot de passe : au dos de ton badge."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/86/3",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Info WLAN",
+   "info": "Mengentext 40.6667×57 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Gäste nutzen das Netz Nordwind-Gast."
+   ],
+   "translation": [
+    "Les visiteurs utilisent le réseau Nordwind-Gast."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Arbeitszeit",
+   "info": "Mengentext 154×30 mm",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "Arbeitszeit und Pausen"
+   ],
+   "translation": [
+    "Horaires et pauses"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/88/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Arbeitszeit",
+   "info": "Mengentext 154×30 mm",
+   "runs": [
+    "Barlow 10 pt #1d2433"
+   ],
+   "source": [
+    "Wir arbeiten mit Gleitzeit zwischen 7 und 19 Uhr. Kernzeit ist von 9 bis 11.30 und von 14 bis 16 Uhr. Deine Zeit erfasst du jeden Tag in der Zeiterfassung."
+   ],
+   "translation": [
+    "Nous travaillons en horaire variable entre 7 h et 19 h. Les heures bloquées vont de 9 h à 11 h 30 et de 14 h à 16 h. Tu saisis ton temps chaque jour."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Checkliste",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 7.4 pt fett Sperrung 160 #5f6676"
+   ],
+   "source": [
+    "NORDWIND SOFTWARE · WILLKOMMEN"
+   ],
+   "translation": [
+    "NORDWIND SOFTWARE · BIENVENUE"
+   ]
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Seitentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 28 pt fett #2f5dde"
+   ],
+   "source": [
+    "So findest du dich zurecht"
+   ],
+   "translation": [
+    "Pour t’orienter"
+   ],
+   "style": "Seitentitel"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10.5 pt #5f6676"
+   ],
+   "source": [
+    "Erdgeschoss, Industriestrasse 9, Seeberg"
+   ],
+   "translation": [
+    "Rez-de-chaussée, Rue de l’Industrie 9, Bulle"
+   ]
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 42×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Empfang"
+   ],
+   "translation": [
+    "Réception"
+   ]
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 62×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Grossraumbüro"
+   ],
+   "translation": [
+    "Bureau paysager"
+   ]
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 42×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Sitzungszimmer"
+   ],
+   "translation": [
+    "Salle de réunion"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 42×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Kantine"
+   ],
+   "translation": [
+    "Cafétéria"
+   ]
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 32×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Küche"
+   ],
+   "translation": [
+    "Cuisine"
+   ]
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 32×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Ruheraum"
+   ],
+   "translation": [
+    "Salle de repos"
+   ]
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 32×10 mm",
+   "runs": [
+    "Barlow 9 pt fett #1d2433"
+   ],
+   "source": [
+    "Toiletten"
+   ],
+   "translation": [
+    "Toilettes"
+   ]
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Raumname",
+   "info": "Mengentext 50×8 mm",
+   "runs": [
+    "Barlow 8.4 pt #5f6676"
+   ],
+   "source": [
+    "Gang"
+   ],
+   "translation": [
+    "Couloir"
+   ]
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9 pt #1d2433"
+   ],
+   "source": [
+    "Du bist hier"
+   ],
+   "translation": [
+    "Tu es ici"
+   ]
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9 pt #1d2433"
+   ],
+   "source": [
+    "Notausgang"
+   ],
+   "translation": [
+    "Sortie de secours"
+   ]
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9 pt #1d2433"
+   ],
+   "source": [
+    "Empfang, Badge und Post"
+   ],
+   "translation": [
+    "Réception, badge et courrier"
+   ]
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Titel Notfall",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 17 pt fett #ffffff"
+   ],
+   "source": [
+    "Im Notfall"
+   ],
+   "translation": [
+    "En cas d’urgence"
+   ]
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Notfall",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #ffffff"
+   ],
+   "source": [
+    "Sanität"
+   ],
+   "translation": [
+    "Ambulance"
+   ]
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Notfall",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #ffffff"
+   ],
+   "source": [
+    "Feuerwehr"
+   ],
+   "translation": [
+    "Pompiers"
+   ]
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Notfall",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #ffffff"
+   ],
+   "source": [
+    "Polizei"
+   ],
+   "translation": [
+    "Police"
+   ]
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Notfall",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #ffffff"
+   ],
+   "source": [
+    "Vergiftungen"
+   ],
+   "translation": [
+    "Intoxications"
+   ]
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Notfall",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #ffffff"
+   ],
+   "source": [
+    "Ersthilfe intern"
+   ],
+   "translation": [
+    "Premiers secours"
+   ]
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Sammelplatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 8.6 pt #dce6fb"
+   ],
+   "source": [
+    "Sammelplatz: Parkplatz Nord"
+   ],
+   "translation": [
+    "Rassemblement : parking nord"
+   ]
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Kantine",
+   "info": "Mengentext 64×82 mm",
+   "runs": [
+    "Barlow Semi Condensed 15 pt fett #2f5dde"
+   ],
+   "source": [
+    "Kantine «Leuchtturm»"
+   ],
+   "translation": [
+    "Cafétéria « Le Phare »"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/139/1",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Kantine",
+   "info": "Mengentext 64×82 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Montag bis Freitag, 7.30 bis 14 Uhr"
+   ],
+   "translation": [
+    "Du lundi au vendredi, de 7 h 30 à 14 h"
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/139/2",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Kantine",
+   "info": "Mengentext 64×82 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Täglich zwei Menüs, eines davon vegetarisch, für CHF 11.50. Bezahlt wird mit dem Badge."
+   ],
+   "translation": [
+    "Deux menus par jour, dont un végétarien, à CHF 11.50. On paie avec le badge."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/139/3",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Kantine",
+   "info": "Mengentext 64×82 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Kaffee, Tee und Früchte sind für alle gratis."
+   ],
+   "translation": [
+    "Café, thé et fruits sont gratuits pour tous."
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/139/4",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Kantine",
+   "info": "Mengentext 64×82 mm",
+   "runs": [
+    "Barlow 9.8 pt #1d2433"
+   ],
+   "source": [
+    "Am letzten Freitag im Monat feiern wir gemeinsam die Geburtstage des Monats – du bist herzlich eingeladen!"
+   ],
+   "translation": [
+    "Le dernier vendredi du mois, nous fêtons ensemble les anniversaires du mois – rejoins-nous !"
+   ],
+   "style": "Kleintext"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Lageplan",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 7.4 pt fett Sperrung 160 #5f6676"
+   ],
+   "source": [
+    "NORDWIND SOFTWARE · WILLKOMMEN"
+   ],
+   "translation": [
+    "NORDWIND SOFTWARE · BIENVENUE"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Willkommen",
+   "kind": "name",
+   "page": 1,
+   "source": "Willkommen",
+   "translation": "Bienvenue",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Teamfoto",
+   "kind": "name",
+   "page": 1,
+   "source": "Teamfoto",
+   "translation": "Photo d’équipe",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Fläche Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Titel",
+   "translation": "Fond titre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Entreprise",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cercle",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Text Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Kreis",
+   "translation": "Texte cercle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zahl Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahl Kreis",
+   "translation": "Chiffre cercle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel Grusswort",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Grusswort",
+   "translation": "Titre mot de bienvenue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Grusswort",
+   "kind": "name",
+   "page": 1,
+   "source": "Grusswort",
+   "translation": "Mot de bienvenue",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Name Geschäftsleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Name Geschäftsleitung",
+   "translation": "Nom direction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Funktion Geschäftsleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Funktion Geschäftsleitung",
+   "translation": "Fonction direction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numéro de page",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Erste Woche",
+   "kind": "name",
+   "page": 2,
+   "source": "Erste Woche",
+   "translation": "Première semaine",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 2,
+   "source": "Strich",
+   "translation": "Trait",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Seitentitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitentitel",
+   "translation": "Titre de page",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Tabelle erste Woche",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle erste Woche",
+   "translation": "Tableau première semaine",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Titel Ansprechpersonen",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Ansprechpersonen",
+   "translation": "Titre contacts",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Person",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Person",
+   "translation": "Fond personne",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Foto Person",
+   "kind": "name",
+   "page": 2,
+   "source": "Foto Person",
+   "translation": "Photo personne",
+   "info": "SuperClip, Bild (8×)"
+  },
+  {
+   "key": "name/Foto Person Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Foto Person Rahmen",
+   "translation": "Cadre photo personne",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Kontakt Person",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt Person",
+   "translation": "Contact personne",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Fläche Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Hinweis",
+   "translation": "Fond remarque",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Remarque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Checkliste",
+   "kind": "name",
+   "page": 3,
+   "source": "Checkliste",
+   "translation": "Liste de contrôle",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Titel Liste",
+   "kind": "name",
+   "page": 3,
+   "source": "Titel Liste",
+   "translation": "Titre liste",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 3,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Checkpunkt",
+   "kind": "name",
+   "page": 3,
+   "source": "Checkpunkt",
+   "translation": "Point à cocher",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Fläche Info",
+   "kind": "name",
+   "page": 3,
+   "source": "Fläche Info",
+   "translation": "Fond info",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Kante Info",
+   "kind": "name",
+   "page": 3,
+   "source": "Kante Info",
+   "translation": "Bord info",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Info Arbeitsplatz",
+   "kind": "name",
+   "page": 3,
+   "source": "Info Arbeitsplatz",
+   "translation": "Info poste de travail",
+   "info": "Text"
+  },
+  {
+   "key": "name/Info Informatik",
+   "kind": "name",
+   "page": 3,
+   "source": "Info Informatik",
+   "translation": "Info informatique",
+   "info": "Text"
+  },
+  {
+   "key": "name/Info WLAN",
+   "kind": "name",
+   "page": 3,
+   "source": "Info WLAN",
+   "translation": "Info wifi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Arbeitszeit",
+   "kind": "name",
+   "page": 3,
+   "source": "Fläche Arbeitszeit",
+   "translation": "Fond horaires",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Arbeitszeit",
+   "kind": "name",
+   "page": 3,
+   "source": "Arbeitszeit",
+   "translation": "Horaires",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lageplan",
+   "kind": "name",
+   "page": 4,
+   "source": "Lageplan",
+   "translation": "Plan des locaux",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Grundriss",
+   "kind": "name",
+   "page": 4,
+   "source": "Grundriss",
+   "translation": "Plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Raum",
+   "kind": "name",
+   "page": 4,
+   "source": "Raum",
+   "translation": "Pièce",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Raumname",
+   "kind": "name",
+   "page": 4,
+   "source": "Raumname",
+   "translation": "Nom de la pièce",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Gang",
+   "kind": "name",
+   "page": 4,
+   "source": "Gang",
+   "translation": "Couloir",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Notausgang",
+   "kind": "name",
+   "page": 4,
+   "source": "Notausgang",
+   "translation": "Sortie de secours",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Standort",
+   "kind": "name",
+   "page": 4,
+   "source": "Standort",
+   "translation": "Emplacement",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Standort innen",
+   "kind": "name",
+   "page": 4,
+   "source": "Standort innen",
+   "translation": "Emplacement intérieur",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Legende Zeichen",
+   "kind": "name",
+   "page": 4,
+   "source": "Legende Zeichen",
+   "translation": "Symbole légende",
+   "info": "Ellipse, Rechteck (3×)"
+  },
+  {
+   "key": "name/Legende",
+   "kind": "name",
+   "page": 4,
+   "source": "Legende",
+   "translation": "Légende",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Fläche Notfall",
+   "kind": "name",
+   "page": 4,
+   "source": "Fläche Notfall",
+   "translation": "Fond urgence",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel Notfall",
+   "kind": "name",
+   "page": 4,
+   "source": "Titel Notfall",
+   "translation": "Titre urgence",
+   "info": "Text"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 4,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Notfall",
+   "kind": "name",
+   "page": 4,
+   "source": "Notfall",
+   "translation": "Urgence",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Sammelplatz",
+   "kind": "name",
+   "page": 4,
+   "source": "Sammelplatz",
+   "translation": "Point de rassemblement",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Kantine",
+   "kind": "name",
+   "page": 4,
+   "source": "Fläche Kantine",
+   "translation": "Fond cafétéria",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kantine",
+   "kind": "name",
+   "page": 4,
+   "source": "Kantine",
+   "translation": "Cafétéria",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Seitentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel",
+   "translation": "Titre de page"
+  },
+  {
+   "key": "style/paragraph/Zwischentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zwischentitel",
+   "translation": "Intertitre"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Texte courant"
+  },
+  {
+   "key": "style/paragraph/Kleintext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kleintext",
+   "translation": "Petit texte"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Nom"
+  },
+  {
+   "key": "style/paragraph/Rolle",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rolle",
+   "translation": "Rôle"
+  },
+  {
+   "key": "style/paragraph/Checkpunkt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Checkpunkt",
+   "translation": "Point à cocher"
+  }
+ ]
+}

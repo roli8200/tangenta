@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>Organizar &gt; Separar</strong> (<code>Ctrl+K</code>) divide o texto artístico: texto de várias linhas em linhas, uma linha em palavras, uma palavra em caracteres individuais. As partes continuam sendo texto e permanecem no mesmo lugar.</li>
 <li><strong>Organizar &gt; Converter em curvas</strong> (<code>Ctrl+Q</code>) transforma o texto em curvas. Depois disso, você não pode mais editar o texto, mas pode remodelar cada letra com a ferramenta Forma.</li>
 </ul>
-<h3 id="pesquisar-e-substituir-texto"><a name="pesquisar-e-substituir-texto"></a>Pesquisar e substituir texto</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>Pesquisar e substituir texto</h3>
 <ul>
 <li><strong>Editar &gt; Selecionar tudo &gt; Texto</strong> seleciona todos os objetos de texto.</li>
-<li><strong>Editar &gt; Pesquisar e substituir &gt; Substituir texto …</strong> substitui um texto no documento inteiro.</li>
+<li><strong>Editar &gt; Pesquisar e substituir &gt; Substituir texto …</strong> substitui um texto no documento inteiro. Na caixa de diálogo, informe <strong>Localizar:</strong> e <strong>Substituir por:</strong>; <strong>Diferenciar maiúsculas e minúsculas</strong> e <strong>Somente palavras inteiras</strong> restringem a pesquisa. <strong>Substituir tudo</strong> substitui cada ocorrência, e a barra de status informa quantas foram. Um único <code>Ctrl+Z</code> desfaz tudo.</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Vídeo: Criar um folheto imobiliário completo – molduras de foto, SuperClip e tipografia</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>Espaçamentos, recuos e colunas</h2>
-<p>A janela de encaixe <strong>Propriedades do texto</strong> (<strong>Janela &gt; Janelas de encaixe &gt; Propriedades do texto</strong>) define espaçamentos e colunas. Enquanto você edita com a ferramenta Texto, ela age sobre os caracteres selecionados ou sobre os parágrafos em que está o cursor; caso contrário, age sobre os textos selecionados inteiros.</p>
+<h2 id="docker-text"><a name="docker-text"></a>Janela de encaixe Propriedades do texto: espaçamentos, recuos e colunas</h2>
+<p>A janela de encaixe <strong>Propriedades do texto</strong> (<strong>Janela &gt; Janelas de encaixe &gt; Propriedades do texto</strong>) define o espaçamento de caracteres, o parágrafo, as colunas e o contorno de texto. Enquanto você edita com a ferramenta Texto, ela age sobre os caracteres selecionados ou sobre os parágrafos em que está o cursor; caso contrário, age sobre os textos selecionados inteiros.</p>
 <table>
 <thead>
 <tr>
@@ -170,6 +170,10 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Primeira linha:</strong></td>
 <td>recuo adicional da primeira linha; valores negativos produzem um recuo deslocado</td>
+</tr>
+<tr>
+<td><strong>Grade de linha de base:</strong></td>
+<td>como o parágrafo segue a <a href="#baseline-grid">grade de linha de base</a> do documento: <strong>Todas as linhas</strong>, <strong>Só a primeira linha</strong> ou <strong>Não alinhar</strong></td>
 </tr>
 <tr>
 <td><strong>Evitar viúvas e órfãs</strong> / <strong>Pelo menos:</strong></td>
@@ -200,19 +204,7 @@ a { color: #1f5fae; }
 <li><strong>Estilos de objeto</strong>: preenchimento e contorno de uma forma.</li>
 <li><strong>Estilos de cor</strong>: uma cor com nome para preenchimento ou contorno.</li>
 </ul>
-<p>Como trabalhar com estilos:</p>
-<p>Os <strong>estilos de parágrafo e de caractere</strong> são criados com <strong>Novo …</strong> e alterados com <strong>Editar …</strong>. Uma caixa de diálogo mostra todas as propriedades:</p>
-<ul>
-<li><strong>Nome</strong>, <strong>Baseado em</strong> (usa os valores de um estilo existente como ponto de partida) e <strong>Estilo do parágrafo
-  seguinte</strong> (depois de Enter no fim de um parágrafo desse tipo, a digitação continua nesse estilo, por exemplo "Corpo do texto" depois de
-  "Título 1").</li>
-<li><strong>Fonte</strong>: tipo de letra, tamanho, negrito, itálico, sublinhado, cor da fonte (ou <strong>Cor do objeto</strong>), espaçamento.</li>
-<li><strong>Parágrafo</strong> (somente estilos de parágrafo): alinhamento, espaçamento entre linhas, espaço antes e depois, recuos, marcador, capitular,
-  <strong>Evitar viúvas e órfãs</strong> e <strong>Última tabulação alinhada à direita na margem</strong> com caractere de preenchimento.</li>
-<li>Uma <strong>visualização</strong> e uma linha com todos os valores.</li>
-</ul>
-<p>Se um texto estiver selecionado ou em edição quando você criar o estilo, a caixa de diálogo adota a formatação dele e atribui o novo estilo
-imediatamente. Altere um estilo com <strong>Editar …</strong>, e todos os textos com esse estilo acompanham.</p>
+<p>Os <strong>estilos de parágrafo e de caractere</strong> são criados com <strong>Novo …</strong> e alterados com <strong>Editar …</strong> na <a href="#dlg-style">caixa de diálogo Estilo</a>.</p>
 <p>Para estilos de objeto e de cor:</p>
 <ol>
 <li>Formate um objeto ou um texto da forma como o estilo deve ficar e selecione-o.</li>
@@ -221,6 +213,94 @@ imediatamente. Altere um estilo com <strong>Editar …</strong>, e todos os text
 <li>Para alterar um estilo, formate novamente um objeto que o usa, selecione-o e clique em <strong>Redefinir</strong>. Todos os objetos com esse estilo acompanham.</li>
 </ol>
 <p>Nos estilos de cor, <strong>Novo …</strong> define a cor na caixa de diálogo de cores; <strong>Como preenchimento</strong> e <strong>Como contorno</strong> a aplicam, e <strong>Alterar cor …</strong> a altera para todos os objetos. <strong>Renomear …</strong> e <strong>Excluir</strong> existem para todos os tipos; depois de excluir, os objetos mantêm a aparência, mas deixam de estar vinculados ao estilo. Os estilos são salvos no documento, e toda alteração pode ser desfeita.</p>
+<h3 id="dlg-style"><a name="dlg-style"></a>Caixa de diálogo Estilo</h3>
+<p><strong>Novo …</strong> ou <strong>Editar …</strong> na janela de encaixe <strong>Estilos</strong> abre a caixa de diálogo <strong>Novo estilo de parágrafo</strong> / <strong>Alterar estilo de parágrafo</strong> ou <strong>Novo estilo de caractere</strong> / <strong>Alterar estilo de caractere</strong>. Se um texto estiver selecionado ou em edição quando você criar o estilo, a caixa de diálogo adota a formatação dele e atribui o novo estilo imediatamente. Quando você altera um estilo, todos os textos com esse estilo acompanham.</p>
+<p><strong>Propriedades</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>nome do estilo, por exemplo "Título 1" ou "Ênfase"</td>
+</tr>
+<tr>
+<td><strong>Baseado em:</strong></td>
+<td>usa os valores de um estilo existente como ponto de partida; <strong>(nenhum – valores abaixo)</strong></td>
+</tr>
+<tr>
+<td><strong>Estilo do parágrafo seguinte:</strong></td>
+<td>só estilos de parágrafo: depois de Enter no fim de um parágrafo com esse estilo, a digitação continua nesse estilo, por exemplo "Corpo do texto" depois de "Título 1"; <strong>(mesmo estilo)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formatação</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fonte e <strong>Tamanho da fonte</strong></td>
+<td>tipo de letra (lista com pesquisa) e tamanho em pontos</td>
+</tr>
+<tr>
+<td><strong>Negrito</strong>, <strong>Itálico</strong>, <strong>Sublinhado</strong></td>
+<td>estilo da fonte e sublinhado</td>
+</tr>
+<tr>
+<td><strong>Cor do texto</strong></td>
+<td><strong>Escolher cor …</strong> ou <strong>Cor do objeto</strong>: sem cor própria, o texto usa o preenchimento do objeto de texto</td>
+</tr>
+<tr>
+<td>Alinhamento</td>
+<td>só estilos de parágrafo: <strong>Esquerda</strong>, <strong>Centrado</strong>, <strong>Direita</strong>, <strong>Justificado</strong></td>
+</tr>
+<tr>
+<td>Espaçamento entre linhas</td>
+<td>só estilos de parágrafo: <strong>Espaçamento simples</strong>, <strong>Espaçamento 1,5</strong>, <strong>Espaçamento duplo</strong></td>
+</tr>
+<tr>
+<td>Espaçamentos e recuos</td>
+<td>só estilos de parágrafo: botões <strong>Aumentar espaço acima (+6 pt)</strong> / <strong>Reduzir espaço acima (−6 pt)</strong> e <strong>Aumentar recuo (+5 mm)</strong> / <strong>Diminuir recuo (−5 mm)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Abaixo ficam as abas (estilos de parágrafo: todas; estilos de caractere: só <strong>Caracteres</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Aba</th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Espaçamentos e recuos</strong></td>
+<td><strong>Espaço acima:</strong> e <strong>Espaço abaixo:</strong> (espaço em relação ao texto ou objeto anterior ou seguinte, em pontos), <strong>Espaçamento entre linhas:</strong> (em % da altura normal da linha), <strong>Esquerda:</strong>, <strong>Direita:</strong> e <strong>Primeira linha:</strong> (recuos em mm; um valor negativo na primeira linha produz um recuo deslocado), <strong>Grade de linha de base:</strong> (<strong>Todas as linhas</strong> para o corpo do texto, <strong>Só a primeira linha</strong> para títulos, <strong>Não alinhar</strong> para legendas, notas de rodapé e citações) e <strong>Espaçamento = grade</strong> (cada linha tem exatamente a altura de um passo da grade)</td>
+</tr>
+<tr>
+<td><strong>Fluxo do texto</strong></td>
+<td><strong>Evitar viúvas e órfãs</strong> com <strong>Pelo menos:</strong> … linhas; <strong>Última tabulação alinhada à direita na margem</strong> com <strong>Caractere de preenchimento:</strong> <strong>Nenhum</strong>, <strong>Pontos ……</strong>, <strong>Linha ____</strong> ou <strong>Traços – – –</strong></td>
+</tr>
+<tr>
+<td><strong>Marcadores e capitular</strong></td>
+<td><strong>Marcador</strong>; <strong>Capitular em:</strong> … linhas (<strong>nenhuma</strong>)</td>
+</tr>
+<tr>
+<td><strong>Caracteres</strong></td>
+<td><strong>Espaçamento:</strong> em milésimos do tamanho da fonte</td>
+</tr>
+</tbody>
+</table>
+<p>Uma visualização mostra o estilo entre um parágrafo anterior e um seguinte; uma linha abaixo dela descreve todos os valores por extenso. Se o estilo estiver bloqueado por um <a href="17-ci-projekte.html#ci-rules">CI</a>, a caixa de diálogo mostra um aviso na parte superior e só permite visualizar (<strong>Fechar</strong>).</p>
 <h2 id="vincular-quadros-de-texto-de-par-grafo"><a name="vincular-quadros-de-texto-de-par-grafo"></a>Vincular quadros de texto de parágrafo</h2>
 <p>Se um texto não couber no quadro, deixe-o fluir para outros quadros. Os quadros vinculados formam uma cadeia; o texto passa de um quadro para o próximo.</p>
 <p><strong>Com a aba no quadro:</strong></p>

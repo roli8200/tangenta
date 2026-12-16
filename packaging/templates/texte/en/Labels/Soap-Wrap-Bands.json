@@ -1,0 +1,1706 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Seifenbanderolen.vte",
+ "sourceHash": "5178dc0bfec08a02",
+ "language": "en",
+ "title": {
+  "source": "Seifenbanderolen",
+  "translation": "Soap wrap bands"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 17 pt #ffffff"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Naturseife"
+   ],
+   "translation": [
+    "Natural soap"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "kaltgerührt"
+   ],
+   "translation": [
+    "cold process"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "von Hand"
+   ],
+   "translation": [
+    "made by hand"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 5.6 pt fett Sperrung 260 #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF"
+   ],
+   "translation": [
+    "ERLENHOF"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 27 pt fett #9c8ac0"
+   ],
+   "source": [
+    "LAVENDEL"
+   ],
+   "translation": [
+    "LAVENDER"
+   ],
+   "style": "Seifenname"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 34×8.6 mm",
+   "runs": [
+    "Cardo 7.6 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "mit ätherischem Lavendelöl"
+   ],
+   "translation": [
+    "with lavender essential oil"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Wirkung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6.4 pt #3b3a34"
+   ],
+   "source": [
+    "beruhigend · mild"
+   ],
+   "translation": [
+    "calming · mild"
+   ],
+   "style": "Wirkung"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #9c8ac0"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 52×16.5 mm",
+   "runs": [
+    "Cardo 6.3 pt #3b3a34"
+   ],
+   "source": [
+    "Olivenöl, Kokosöl, Sheabutter, Rapsöl, Wasser, Natriumhydroxid*, ätherisches Lavendelöl, getrocknete Lavendelblüten. *vollständig verseift"
+   ],
+   "translation": [
+    "Olive oil, coconut oil, shea butter, rapeseed oil, water, sodium hydroxide*, lavender essential oil, dried lavender flowers. *fully saponified"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #9c8ac0",
+    "Cardo 7 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF",
+    "   Seifenmanufaktur"
+   ],
+   "translation": [
+    "ERLENHOF",
+    "   Soap makers"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "translation": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/25/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "erlenhof-seifen.ch · 034 555 41 27"
+   ],
+   "translation": [
+    "erlenhof-soaps.ch · 034 555 41 27"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 17 pt #ffffff"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Naturseife"
+   ],
+   "translation": [
+    "Natural soap"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "kaltgerührt"
+   ],
+   "translation": [
+    "cold process"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "von Hand"
+   ],
+   "translation": [
+    "made by hand"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 5.6 pt fett Sperrung 260 #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF"
+   ],
+   "translation": [
+    "ERLENHOF"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 27 pt fett #7b8b4e"
+   ],
+   "source": [
+    "ROSMARIN"
+   ],
+   "translation": [
+    "ROSEMARY"
+   ],
+   "style": "Seifenname"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 34×8.6 mm",
+   "runs": [
+    "Cardo 7.6 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "mit Rosmarin und Zitronenschale"
+   ],
+   "translation": [
+    "with rosemary and lemon zest"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Wirkung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6.4 pt #3b3a34"
+   ],
+   "source": [
+    "belebend · frisch"
+   ],
+   "translation": [
+    "invigorating · fresh"
+   ],
+   "style": "Wirkung"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #7b8b4e"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 52×16.5 mm",
+   "runs": [
+    "Cardo 6.3 pt #3b3a34"
+   ],
+   "source": [
+    "Olivenöl, Kokosöl, Kakaobutter, Rapsöl, Wasser, Natriumhydroxid*, ätherisches Rosmarinöl, Zitronenschale. *vollständig verseift"
+   ],
+   "translation": [
+    "Olive oil, coconut oil, cocoa butter, rapeseed oil, water, sodium hydroxide*, rosemary essential oil, lemon zest. *fully saponified"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #7b8b4e",
+    "Cardo 7 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF",
+    "   Seifenmanufaktur"
+   ],
+   "translation": [
+    "ERLENHOF",
+    "   Soap makers"
+   ]
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "translation": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/65/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "erlenhof-seifen.ch · 034 555 41 27"
+   ],
+   "translation": [
+    "erlenhof-soaps.ch · 034 555 41 27"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 17 pt #ffffff"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Naturseife"
+   ],
+   "translation": [
+    "Natural soap"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "kaltgerührt"
+   ],
+   "translation": [
+    "cold process"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "von Hand"
+   ],
+   "translation": [
+    "made by hand"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 5.6 pt fett Sperrung 260 #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF"
+   ],
+   "translation": [
+    "ERLENHOF"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 27 pt fett #c9892f"
+   ],
+   "source": [
+    "RINGELBLUME"
+   ],
+   "translation": [
+    "CALENDULA"
+   ],
+   "style": "Seifenname"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 34×8.6 mm",
+   "runs": [
+    "Cardo 7.6 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "mit Ringelblumenblüten"
+   ],
+   "translation": [
+    "with calendula petals"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Wirkung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6.4 pt #3b3a34"
+   ],
+   "source": [
+    "pflegend · sanft"
+   ],
+   "translation": [
+    "nourishing · gentle"
+   ],
+   "style": "Wirkung"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #c9892f"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 52×16.5 mm",
+   "runs": [
+    "Cardo 6.3 pt #3b3a34"
+   ],
+   "source": [
+    "Olivenöl, Kokosöl, Sheabutter, Mandelöl, Wasser, Natriumhydroxid*, Ringelblumen-Auszug, Ringelblumenblüten. *vollständig verseift"
+   ],
+   "translation": [
+    "Olive oil, coconut oil, shea butter, almond oil, water, sodium hydroxide*, calendula extract, calendula petals. *fully saponified"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #c9892f",
+    "Cardo 7 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF",
+    "   Seifenmanufaktur"
+   ],
+   "translation": [
+    "ERLENHOF",
+    "   Soap makers"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "translation": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/105/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "erlenhof-seifen.ch · 034 555 41 27"
+   ],
+   "translation": [
+    "erlenhof-soaps.ch · 034 555 41 27"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 17 pt #ffffff"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Naturseife"
+   ],
+   "translation": [
+    "Natural soap"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "kaltgerührt"
+   ],
+   "translation": [
+    "cold process"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/133/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "von Hand"
+   ],
+   "translation": [
+    "made by hand"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 5.6 pt fett Sperrung 260 #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF"
+   ],
+   "translation": [
+    "ERLENHOF"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 27 pt fett #8e9e86"
+   ],
+   "source": [
+    "SALBEI"
+   ],
+   "translation": [
+    "SAGE"
+   ],
+   "style": "Seifenname"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 34×8.6 mm",
+   "runs": [
+    "Cardo 7.6 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "mit Salbei und Heilerde"
+   ],
+   "translation": [
+    "with sage and healing clay"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Wirkung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6.4 pt #3b3a34"
+   ],
+   "source": [
+    "klärend · würzig"
+   ],
+   "translation": [
+    "clarifying · herbal"
+   ],
+   "style": "Wirkung"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #8e9e86"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 52×16.5 mm",
+   "runs": [
+    "Cardo 6.3 pt #3b3a34"
+   ],
+   "source": [
+    "Olivenöl, Kokosöl, Rapsöl, Kakaobutter, Wasser, Natriumhydroxid*, ätherisches Salbeiöl, Heilerde. *vollständig verseift"
+   ],
+   "translation": [
+    "Olive oil, coconut oil, rapeseed oil, cocoa butter, water, sodium hydroxide*, sage essential oil, healing clay. *fully saponified"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #8e9e86",
+    "Cardo 7 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF",
+    "   Seifenmanufaktur"
+   ],
+   "translation": [
+    "ERLENHOF",
+    "   Soap makers"
+   ]
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "translation": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/145/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "erlenhof-seifen.ch · 034 555 41 27"
+   ],
+   "translation": [
+    "erlenhof-soaps.ch · 034 555 41 27"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/166/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 17 pt #ffffff"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Naturseife"
+   ],
+   "translation": [
+    "Natural soap"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/172/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "kaltgerührt"
+   ],
+   "translation": [
+    "cold process"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/173/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Herstellung 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 7.4 pt kursiv #ffffff"
+   ],
+   "source": [
+    "von Hand"
+   ],
+   "translation": [
+    "made by hand"
+   ],
+   "style": "Seitentext"
+  },
+  {
+   "key": "text/176/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 5.6 pt fett Sperrung 260 #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF"
+   ],
+   "translation": [
+    "ERLENHOF"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Seifenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 27 pt fett #b79a3e"
+   ],
+   "source": [
+    "KAMILLE"
+   ],
+   "translation": [
+    "CHAMOMILE"
+   ],
+   "style": "Seifenname"
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 34×8.6 mm",
+   "runs": [
+    "Cardo 7.6 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "mit Kamillenblüten und Hafer"
+   ],
+   "translation": [
+    "with chamomile and oats"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Wirkung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6.4 pt #3b3a34"
+   ],
+   "source": [
+    "zart · für jede Haut"
+   ],
+   "translation": [
+    "gentle · for all skin types"
+   ],
+   "style": "Wirkung"
+  },
+  {
+   "key": "text/181/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #b79a3e"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/182/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 52×16.5 mm",
+   "runs": [
+    "Cardo 6.3 pt #3b3a34"
+   ],
+   "source": [
+    "Olivenöl, Kokosöl, Sheabutter, Rapsöl, Wasser, Natriumhydroxid*, Kamillen-Auszug, feines Hafermehl. *vollständig verseift"
+   ],
+   "translation": [
+    "Olive oil, coconut oil, shea butter, rapeseed oil, water, sodium hydroxide*, chamomile extract, fine oat flour. *fully saponified"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Amatic SC 13 pt fett #b79a3e",
+    "Cardo 7 pt kursiv #3b3a34"
+   ],
+   "source": [
+    "ERLENHOF",
+    "   Seifenmanufaktur"
+   ],
+   "translation": [
+    "ERLENHOF",
+    "   Soap makers"
+   ]
+  },
+  {
+   "key": "text/185/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "translation": [
+    "Erlenhof 2 · 3457 Grünmatt"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/185/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Adresse",
+   "info": "Mengentext 52×8 mm",
+   "runs": [
+    "Cardo 6 pt #3b3a34"
+   ],
+   "source": [
+    "erlenhof-seifen.ch · 034 555 41 27"
+   ],
+   "translation": [
+    "erlenhof-soaps.ch · 034 555 41 27"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6 pt kursiv #e5007e"
+   ],
+   "source": [
+    "kleben"
+   ],
+   "translation": [
+    "glue"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6 pt kursiv #e5007e"
+   ],
+   "source": [
+    "kleben"
+   ],
+   "translation": [
+    "glue"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6 pt kursiv #e5007e"
+   ],
+   "source": [
+    "kleben"
+   ],
+   "translation": [
+    "glue"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6 pt kursiv #e5007e"
+   ],
+   "source": [
+    "kleben"
+   ],
+   "translation": [
+    "glue"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/200/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6 pt kursiv #e5007e"
+   ],
+   "source": [
+    "kleben"
+   ],
+   "translation": [
+    "glue"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/202/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 6.6 pt #8c877f"
+   ],
+   "source": [
+    "Seifenbanderolen Erlenhof · 5 Banderolen 190 × 50 mm · Schnitt- und Falzlinien drucken nicht"
+   ],
+   "translation": [
+    "Soap wrap bands Erlenhof · 5 bands 190 × 50 mm · cut and fold lines do not print"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Banderolenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderolenbogen",
+   "translation": "Wrap band sheet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Banderolen",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderolen",
+   "translation": "Wrap bands",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Banderole Lavendel",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Lavendel",
+   "translation": "Wrap band lavender",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Banderolengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderolengrund",
+   "translation": "Band background",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Seite links",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite links",
+   "translation": "Left side",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Seite rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite rechts",
+   "translation": "Right side",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Klebelasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebelasche",
+   "translation": "Glue flap",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Gewicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Gewicht",
+   "translation": "Weight",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Seifenart",
+   "kind": "name",
+   "page": 1,
+   "source": "Seifenart",
+   "translation": "Soap type",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Signetring",
+   "kind": "name",
+   "page": 1,
+   "source": "Signetring",
+   "translation": "Emblem ring",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "name/Signetblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Signetblatt",
+   "translation": "Emblem leaf",
+   "info": "Gruppe, Kurve (10×)"
+  },
+  {
+   "key": "name/Blattrippe",
+   "kind": "name",
+   "page": 1,
+   "source": "Blattrippe",
+   "translation": "Leaf vein",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Herstellung",
+   "kind": "name",
+   "page": 1,
+   "source": "Herstellung",
+   "translation": "Production",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Herstellung 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Herstellung 2",
+   "translation": "Production 2",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Zierrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierrahmen",
+   "translation": "Decorative frame",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Kraut Lavendel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraut Lavendel",
+   "translation": "Herb lavender",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Marke vorne",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke vorne",
+   "translation": "Brand front",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Seifenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Seifenname",
+   "translation": "Soap name",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Ornamental rule",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Wirkung",
+   "kind": "name",
+   "page": 1,
+   "source": "Wirkung",
+   "translation": "Effect",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Rubrik Zutaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Zutaten",
+   "translation": "Heading ingredients",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Zutaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Zutaten",
+   "translation": "Ingredients",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Brand",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Address",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Banderole Rosmarin",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Rosmarin",
+   "translation": "Wrap band rosemary",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kraut Rosmarin",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraut Rosmarin",
+   "translation": "Herb rosemary",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Banderole Ringelblume",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Ringelblume",
+   "translation": "Wrap band calendula",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kraut Ringelblume",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraut Ringelblume",
+   "translation": "Herb calendula",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Banderole Salbei",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Salbei",
+   "translation": "Wrap band sage",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kraut Salbei",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraut Salbei",
+   "translation": "Herb sage",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Banderole Kamille",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Kamille",
+   "translation": "Wrap band chamomile",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kraut Kamille",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraut Kamille",
+   "translation": "Herb chamomile",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Falzmarken",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzmarken",
+   "translation": "Fold marks",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Die line",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Cut line",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Fold line",
+   "info": "Kurve (20×)"
+  },
+  {
+   "key": "name/Hinweis Klebelasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Klebelasche",
+   "translation": "Glue flap note",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Sheet note",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Seifenname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seifenname",
+   "translation": "Soap name"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Heading"
+  },
+  {
+   "key": "style/paragraph/Gewicht",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gewicht",
+   "translation": "Weight"
+  },
+  {
+   "key": "style/paragraph/Seitentext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentext",
+   "translation": "Side text"
+  },
+  {
+   "key": "style/paragraph/Marke klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke klein",
+   "translation": "Brand small"
+  },
+  {
+   "key": "style/paragraph/Untertitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Untertitel",
+   "translation": "Subtitle"
+  },
+  {
+   "key": "style/paragraph/Wirkung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wirkung",
+   "translation": "Effect"
+  },
+  {
+   "key": "style/paragraph/Zutaten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zutaten",
+   "translation": "Ingredients"
+  },
+  {
+   "key": "style/paragraph/Adresse",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Adresse",
+   "translation": "Address"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Note"
+  }
+ ]
+}

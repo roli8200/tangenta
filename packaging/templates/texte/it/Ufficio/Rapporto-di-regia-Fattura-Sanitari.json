@@ -1,0 +1,2864 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Regierapport-und-Rechnung-Sanitaer.vte",
+  "sourceHash": "504656f9eb0711bc",
+  "language": "it",
+  "title": {
+    "source": "Regierapport und Rechnung (Handwerk)",
+    "translation": "Rapporto di regia e fattura (artigianato)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 12 pt fett #1C2530"
+      ],
+      "source": [
+        "Sanitär Huber GmbH"
+      ],
+      "translation": [
+        "Sanitari Bianchi Sagl"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.2 pt #5D6873"
+      ],
+      "source": [
+        "Sanitär · Heizung · Boilerservice"
+      ],
+      "translation": [
+        "Sanitari · Riscaldamento · Servizio boiler"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Absender",
+      "info": "Mengentext 62×16 mm",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "Talstrasse 31 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Via della Valle 31 · 6710 Biasca"
+      ]
+    },
+    {
+      "key": "text/9/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Absender",
+      "info": "Mengentext 62×16 mm",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "052 555 48 60 · huber-sanitaer.ch"
+      ],
+      "translation": [
+        "091 555 48 60 · bianchi-sanitari.ch"
+      ]
+    },
+    {
+      "key": "text/9/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Absender",
+      "info": "Mengentext 62×16 mm",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "MWST CHE-123.456.789"
+      ],
+      "translation": [
+        "IVA CHE-123.456.789"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 22 pt fett #1C2530"
+      ],
+      "source": [
+        "Regierapport"
+      ],
+      "translation": [
+        "Rapporto di regia"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.6 pt #5D6873"
+      ],
+      "source": [
+        "Bitte am Einsatztag ausfüllen und vom Kunden unterschreiben lassen."
+      ],
+      "translation": [
+        "Da compilare il giorno dell’intervento e da far firmare dal cliente."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Nr Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt fett Sperrung 100 #0B6E99"
+      ],
+      "source": [
+        "RAPPORT-NR."
+      ],
+      "translation": [
+        "RAPPORTO N."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Nr Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 10.5 pt #1C2530"
+      ],
+      "source": [
+        "R-[YYYY]-0318"
+      ],
+      "translation": [
+        "R-[YYYY]-0318"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt fett Sperrung 100 #0B6E99"
+      ],
+      "source": [
+        "KUNDE"
+      ],
+      "translation": [
+        "CLIENTE"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.6 pt #1C2530"
+      ],
+      "source": [
+        "Familie Sandra und Urs Meili"
+      ],
+      "translation": [
+        "Famiglia Sandra e Ugo Molinari"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt fett Sperrung 100 #0B6E99"
+      ],
+      "source": [
+        "OBJEKT / ADRESSE"
+      ],
+      "translation": [
+        "STABILE / INDIRIZZO"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.6 pt #1C2530"
+      ],
+      "source": [
+        "Rosenweg 6, 8998 Lindenegg"
+      ],
+      "translation": [
+        "Via delle Rose 6, 6710 Biasca"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt fett Sperrung 100 #0B6E99"
+      ],
+      "source": [
+        "AUFTRAG"
+      ],
+      "translation": [
+        "INCARICO"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.6 pt #1C2530"
+      ],
+      "source": [
+        "WC-Anlage im OG ersetzen"
+      ],
+      "translation": [
+        "Sostituire il WC al piano superiore"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt fett Sperrung 100 #0B6E99"
+      ],
+      "source": [
+        "AUFTRAG ERTEILT VON"
+      ],
+      "translation": [
+        "ORDINATO DA"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.6 pt #1C2530"
+      ],
+      "source": [
+        "U. Meili"
+      ],
+      "translation": [
+        "U. Molinari"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt fett Sperrung 100 #0B6E99"
+      ],
+      "source": [
+        "KOMMISSION"
+      ],
+      "translation": [
+        "N. COMMESSA"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Feld Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9.6 pt #1C2530"
+      ],
+      "source": [
+        "2417"
+      ],
+      "translation": [
+        "2417"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 11 pt fett #1C2530"
+      ],
+      "source": [
+        "Arbeitszeit"
+      ],
+      "translation": [
+        "Ore di lavoro"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mitarbeiter"
+      ],
+      "translation": [
+        "Collaboratore"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "von"
+      ],
+      "translation": [
+        "da"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "bis"
+      ],
+      "translation": [
+        "a"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Std."
+      ],
+      "translation": [
+        "ore"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Funktion"
+      ],
+      "translation": [
+        "Funzione"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "12.03."
+      ],
+      "translation": [
+        "12.03."
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "R. Huber"
+      ],
+      "translation": [
+        "R. Bianchi"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "07.30"
+      ],
+      "translation": [
+        "07.30"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "11.00"
+      ],
+      "translation": [
+        "11.00"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Monteur"
+      ],
+      "translation": [
+        "Montatore"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "12.03."
+      ],
+      "translation": [
+        "12.03."
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "L. Gashi"
+      ],
+      "translation": [
+        "L. Gashi"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "07.30"
+      ],
+      "translation": [
+        "07.30"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "11.00"
+      ],
+      "translation": [
+        "11.00"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Hilfsmonteur"
+      ],
+      "translation": [
+        "Aiuto montatore"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "12.03."
+      ],
+      "translation": [
+        "12.03."
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "R. Huber"
+      ],
+      "translation": [
+        "R. Bianchi"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "13.00"
+      ],
+      "translation": [
+        "13.00"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "14.30"
+      ],
+      "translation": [
+        "14.30"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Monteur"
+      ],
+      "translation": [
+        "Montatore"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 11 pt fett #1C2530"
+      ],
+      "source": [
+        "Material"
+      ],
+      "translation": [
+        "Materiale"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Menge"
+      ],
+      "translation": [
+        "Qtà"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Einheit"
+      ],
+      "translation": [
+        "Unità"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Artikel / Bezeichnung"
+      ],
+      "translation": [
+        "Articolo / descrizione"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Stk."
+      ],
+      "translation": [
+        "pz."
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Unterputz-Spülkasten inkl. Betätigungsplatte"
+      ],
+      "translation": [
+        "Cassetta di scarico a incasso con placca"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Stk."
+      ],
+      "translation": [
+        "pz."
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Wand-WC spülrandlos mit Sitz"
+      ],
+      "translation": [
+        "WC sospeso senza brida con sedile"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Stk."
+      ],
+      "translation": [
+        "pz."
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Eckventil ½\" verchromt"
+      ],
+      "translation": [
+        "Valvola d’angolo ½\" cromata"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Pausch."
+      ],
+      "translation": [
+        "forfait"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Dichtungen, Befestigungs- und Kleinmaterial"
+      ],
+      "translation": [
+        "Guarnizioni, fissaggi e minuteria"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 11 pt fett #1C2530"
+      ],
+      "source": [
+        "Status"
+      ],
+      "translation": [
+        "Stato"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.6 pt #1C2530"
+      ],
+      "source": [
+        "Arbeit abgeschlossen"
+      ],
+      "translation": [
+        "Lavoro concluso"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.6 pt #1C2530"
+      ],
+      "source": [
+        "Folgetermin nötig"
+      ],
+      "translation": [
+        "Nuovo appuntamento"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.6 pt #1C2530"
+      ],
+      "source": [
+        "Fahrzeugpauschale"
+      ],
+      "translation": [
+        "Forfait veicolo"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Bemerkung",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.4 pt kursiv #5D6873"
+      ],
+      "source": [
+        "Bemerkung: Altes WC und Spülkasten entsorgt. Dichtheit geprüft, Anlage in Betrieb."
+      ],
+      "translation": [
+        "Osservazioni: vecchio WC e cassetta smaltiti. Tenuta verificata, impianto in funzione."
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Unterschrift Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "Unterschrift Kunde · Urs Meili"
+      ],
+      "translation": [
+        "Firma cliente · Ugo Molinari"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Regierapport",
+      "object": "Unterschrift Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "Unterschrift Monteur · R. Huber"
+      ],
+      "translation": [
+        "Firma montatore · R. Bianchi"
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 12 pt fett #1C2530"
+      ],
+      "source": [
+        "Sanitär Huber GmbH"
+      ],
+      "translation": [
+        "Sanitari Bianchi Sagl"
+      ]
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.2 pt #5D6873"
+      ],
+      "source": [
+        "Sanitär · Heizung · Boilerservice"
+      ],
+      "translation": [
+        "Sanitari · Riscaldamento · Servizio boiler"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 62×16 mm",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "Talstrasse 31 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Via della Valle 31 · 6710 Biasca"
+      ]
+    },
+    {
+      "key": "text/124/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 62×16 mm",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "052 555 48 60 · huber-sanitaer.ch"
+      ],
+      "translation": [
+        "091 555 48 60 · bianchi-sanitari.ch"
+      ]
+    },
+    {
+      "key": "text/124/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Absender",
+      "info": "Mengentext 62×16 mm",
+      "runs": [
+        "Ubuntu 7.4 pt #5D6873"
+      ],
+      "source": [
+        "MWST CHE-123.456.789"
+      ],
+      "translation": [
+        "IVA CHE-123.456.789"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Rücksendeadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.2 pt #5D6873"
+      ],
+      "source": [
+        "Sanitär Huber GmbH · Talstrasse 31 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Sanitari Bianchi Sagl · Via della Valle 31 · 6710 Biasca"
+      ]
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 74×26 mm",
+      "runs": [
+        "Ubuntu 10 pt #1C2530"
+      ],
+      "source": [
+        "Familie"
+      ],
+      "translation": [
+        "Famiglia"
+      ]
+    },
+    {
+      "key": "text/127/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 74×26 mm",
+      "runs": [
+        "Ubuntu 10 pt #1C2530"
+      ],
+      "source": [
+        "Sandra und Urs Meili"
+      ],
+      "translation": [
+        "Sandra e Ugo Molinari"
+      ]
+    },
+    {
+      "key": "text/127/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 74×26 mm",
+      "runs": [
+        "Ubuntu 10 pt #1C2530"
+      ],
+      "source": [
+        "Rosenweg 6"
+      ],
+      "translation": [
+        "Via delle Rose 6"
+      ]
+    },
+    {
+      "key": "text/127/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Empfänger",
+      "info": "Mengentext 74×26 mm",
+      "runs": [
+        "Ubuntu 10 pt #1C2530"
+      ],
+      "source": [
+        "8998 Lindenegg"
+      ],
+      "translation": [
+        "6710 Biasca"
+      ]
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.2 pt #5D6873"
+      ],
+      "source": [
+        "Rechnung Nr."
+      ],
+      "translation": [
+        "Fattura n."
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9 pt #1C2530"
+      ],
+      "source": [
+        "[YYYY]-0412"
+      ],
+      "translation": [
+        "[YYYY]-0412"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.2 pt #5D6873"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ]
+    },
+    {
+      "key": "text/131/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9 pt #1C2530"
+      ],
+      "source": [
+        "18.03.[YYYY]"
+      ],
+      "translation": [
+        "18.03.[YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.2 pt #5D6873"
+      ],
+      "source": [
+        "Rapport"
+      ],
+      "translation": [
+        "Rapporto"
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9 pt #1C2530"
+      ],
+      "source": [
+        "R-[YYYY]-0318"
+      ],
+      "translation": [
+        "R-[YYYY]-0318"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.2 pt #5D6873"
+      ],
+      "source": [
+        "Kommission"
+      ],
+      "translation": [
+        "Commessa"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9 pt #1C2530"
+      ],
+      "source": [
+        "2417"
+      ],
+      "translation": [
+        "2417"
+      ]
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.2 pt #5D6873"
+      ],
+      "source": [
+        "Zahlbar bis"
+      ],
+      "translation": [
+        "Pagabile entro"
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Meta Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9 pt #1C2530"
+      ],
+      "source": [
+        "17.04.[YYYY]"
+      ],
+      "translation": [
+        "17.04.[YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 22 pt fett #1C2530"
+      ],
+      "source": [
+        "Rechnung"
+      ],
+      "translation": [
+        "Fattura"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Betreff",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.4 pt #5D6873"
+      ],
+      "source": [
+        "WC-Anlage im OG ersetzen, Rosenweg 6 – Arbeiten vom 12. März"
+      ],
+      "translation": [
+        "Sostituzione WC al piano superiore, Via delle Rose 6 – lavori del 12 marzo"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7 pt fett Sperrung 120 #0B6E99"
+      ],
+      "source": [
+        "ARBEIT"
+      ],
+      "translation": [
+        "LAVORO"
+      ]
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Leistung"
+      ],
+      "translation": [
+        "Prestazione"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Menge"
+      ],
+      "translation": [
+        "Qtà"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Ansatz CHF"
+      ],
+      "translation": [
+        "Tariffa CHF"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Betrag CHF"
+      ],
+      "translation": [
+        "Importo CHF"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/146/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Monteur (Regie)"
+      ],
+      "translation": [
+        "Montatore (a regia)"
+      ]
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "5,0 h"
+      ],
+      "translation": [
+        "5,0 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "118.00"
+      ],
+      "translation": [
+        "118.00"
+      ]
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "590.00"
+      ],
+      "translation": [
+        "590.00"
+      ]
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Hilfsmonteur (Regie)"
+      ],
+      "translation": [
+        "Aiuto montatore (a regia)"
+      ]
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "3,5 h"
+      ],
+      "translation": [
+        "3,5 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "92.00"
+      ],
+      "translation": [
+        "92.00"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "322.00"
+      ],
+      "translation": [
+        "322.00"
+      ]
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Fahrzeug- und Werkzeugpauschale"
+      ],
+      "translation": [
+        "Forfait veicolo e attrezzi"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "1 Pausch."
+      ],
+      "translation": [
+        "1 forfait"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "45.00"
+      ],
+      "translation": [
+        "45.00"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "45.00"
+      ],
+      "translation": [
+        "45.00"
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7 pt fett Sperrung 120 #0B6E99"
+      ],
+      "source": [
+        "MATERIAL"
+      ],
+      "translation": [
+        "MATERIALE"
+      ]
+    },
+    {
+      "key": "text/168/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Artikel"
+      ],
+      "translation": [
+        "Articolo"
+      ]
+    },
+    {
+      "key": "text/169/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Menge"
+      ],
+      "translation": [
+        "Qtà"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/170/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Preis CHF"
+      ],
+      "translation": [
+        "Prezzo CHF"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.4 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Betrag CHF"
+      ],
+      "translation": [
+        "Importo CHF"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Unterputz-Spülkasten inkl. Betätigungsplatte"
+      ],
+      "translation": [
+        "Cassetta di scarico a incasso con placca"
+      ]
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "1 Stk."
+      ],
+      "translation": [
+        "1 pz."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "389.00"
+      ],
+      "translation": [
+        "389.00"
+      ]
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "389.00"
+      ],
+      "translation": [
+        "389.00"
+      ]
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Wand-WC spülrandlos mit Sitz"
+      ],
+      "translation": [
+        "WC sospeso senza brida con sedile"
+      ]
+    },
+    {
+      "key": "text/179/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "1 Stk."
+      ],
+      "translation": [
+        "1 pz."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/180/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "465.00"
+      ],
+      "translation": [
+        "465.00"
+      ]
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "465.00"
+      ],
+      "translation": [
+        "465.00"
+      ]
+    },
+    {
+      "key": "text/183/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Eckventil ½\" verchromt"
+      ],
+      "translation": [
+        "Valvola d’angolo ½\" cromata"
+      ]
+    },
+    {
+      "key": "text/184/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "2 Stk."
+      ],
+      "translation": [
+        "2 pz."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/185/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "18.50"
+      ],
+      "translation": [
+        "18.50"
+      ]
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "37.00"
+      ],
+      "translation": [
+        "37.00"
+      ]
+    },
+    {
+      "key": "text/189/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #1C2530"
+      ],
+      "source": [
+        "Dichtungen, Befestigungs- und Kleinmaterial"
+      ],
+      "translation": [
+        "Guarnizioni, fissaggi e minuteria"
+      ]
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "1 Pausch."
+      ],
+      "translation": [
+        "1 forfait"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/191/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "35.00"
+      ],
+      "translation": [
+        "35.00"
+      ]
+    },
+    {
+      "key": "text/192/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 8.8 pt #1C2530"
+      ],
+      "source": [
+        "35.00"
+      ],
+      "translation": [
+        "35.00"
+      ]
+    },
+    {
+      "key": "text/198/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #5D6873"
+      ],
+      "source": [
+        "Total Arbeit"
+      ],
+      "translation": [
+        "Totale lavoro"
+      ]
+    },
+    {
+      "key": "text/199/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9.4 pt #1C2530"
+      ],
+      "source": [
+        "957.00"
+      ],
+      "translation": [
+        "957.00"
+      ]
+    },
+    {
+      "key": "text/200/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #5D6873"
+      ],
+      "source": [
+        "Total Material"
+      ],
+      "translation": [
+        "Totale materiale"
+      ]
+    },
+    {
+      "key": "text/201/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9.4 pt #1C2530"
+      ],
+      "source": [
+        "926.00"
+      ],
+      "translation": [
+        "926.00"
+      ]
+    },
+    {
+      "key": "text/202/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #5D6873"
+      ],
+      "source": [
+        "Zwischentotal"
+      ],
+      "translation": [
+        "Subtotale"
+      ]
+    },
+    {
+      "key": "text/203/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9.4 pt #1C2530"
+      ],
+      "source": [
+        "1'883.00"
+      ],
+      "translation": [
+        "1'883.00"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/204/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #5D6873"
+      ],
+      "source": [
+        "MWST 8,1 %"
+      ],
+      "translation": [
+        "IVA 8,1%"
+      ]
+    },
+    {
+      "key": "text/205/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9.4 pt #1C2530"
+      ],
+      "source": [
+        "152.52"
+      ],
+      "translation": [
+        "152.52"
+      ]
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.8 pt #5D6873"
+      ],
+      "source": [
+        "Rundung"
+      ],
+      "translation": [
+        "Arrotondamento"
+      ]
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Summe Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 9.4 pt #1C2530"
+      ],
+      "source": [
+        "-0.02"
+      ],
+      "translation": [
+        "-0.02"
+      ]
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Total Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 10.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Total CHF"
+      ],
+      "translation": [
+        "Totale CHF"
+      ]
+    },
+    {
+      "key": "text/210/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Total",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu Mono 12 pt fett #FFFFFF"
+      ],
+      "source": [
+        "2'035.50"
+      ],
+      "translation": [
+        "2'035.50"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/211/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zahlung",
+      "info": "Mengentext 88×40 mm",
+      "runs": [
+        "Ubuntu 9 pt fett #1C2530"
+      ],
+      "source": [
+        "Zahlungsangaben"
+      ],
+      "translation": [
+        "Dati di pagamento"
+      ]
+    },
+    {
+      "key": "text/211/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zahlung",
+      "info": "Mengentext 88×40 mm",
+      "runs": [
+        "Ubuntu 8.4 pt #5D6873"
+      ],
+      "source": [
+        "Zahlbar innert 30 Tagen netto. Die QR-Rechnung liegt bei."
+      ],
+      "translation": [
+        "Pagabile netto entro 30 giorni. La QR-fattura è allegata."
+      ]
+    },
+    {
+      "key": "text/211/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zahlung",
+      "info": "Mengentext 88×40 mm",
+      "runs": [
+        "Ubuntu Mono 9 pt #1C2530"
+      ],
+      "source": [
+        "IBAN CH12 3456 7890 1234 5678 9"
+      ],
+      "translation": [
+        "IBAN CH12 3456 7890 1234 5678 9"
+      ]
+    },
+    {
+      "key": "text/211/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Zahlung",
+      "info": "Mengentext 88×40 mm",
+      "runs": [
+        "Ubuntu 8.4 pt #5D6873"
+      ],
+      "source": [
+        "Bank Lindenegg, Konto lautend auf Sanitär Huber GmbH"
+      ],
+      "translation": [
+        "Banca di Biasca, conto intestato a Sanitari Bianchi Sagl"
+      ]
+    },
+    {
+      "key": "text/212/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Dank",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 10 pt fett #1C2530"
+      ],
+      "source": [
+        "Herzlichen Dank für Ihren Auftrag."
+      ],
+      "translation": [
+        "Grazie mille per l’incarico."
+      ]
+    },
+    {
+      "key": "text/213/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Garantie",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 8.2 pt #5D6873"
+      ],
+      "source": [
+        "Garantie auf Arbeit 2 Jahre, auf Material gemäss Hersteller. Rapport vom Kunden visiert."
+      ],
+      "translation": [
+        "Garanzia 2 anni sul lavoro, sul materiale secondo il produttore. Rapporto vistato dal cliente."
+      ]
+    },
+    {
+      "key": "text/215/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rechnung",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7 pt #5D6873"
+      ],
+      "source": [
+        "Sanitär Huber GmbH · Talstrasse 31 · 8998 Lindenegg · 052 555 48 60 · info@huber-sanitaer.ch"
+      ],
+      "translation": [
+        "Sanitari Bianchi Sagl · Via della Valle 31 · 6710 Biasca · 091 555 48 60 · info@bianchi-sanitari.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Regierapport",
+      "kind": "name",
+      "page": 1,
+      "source": "Regierapport",
+      "translation": "Rapporto di regia",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kante",
+      "kind": "name",
+      "page": 1,
+      "source": "Kante",
+      "translation": "Bordo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet",
+      "translation": "Logo",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Tropfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Tropfen",
+      "translation": "Goccia",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nome logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Complemento logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Feld",
+      "translation": "Riquadro numero",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Nr Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Nr Label",
+      "translation": "Etichetta n.",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nr Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Nr Wert",
+      "translation": "Valore n.",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Label",
+      "translation": "Etichetta campo",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Feld Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Wert",
+      "translation": "Valore campo",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Feld Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Linie",
+      "translation": "Linea campo",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Abschnitt",
+      "kind": "name",
+      "page": 1,
+      "source": "Abschnitt",
+      "translation": "Sezione",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Arbeitszeit Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Arbeitszeit Kopf",
+      "translation": "Intestazione ore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf",
+      "translation": "Intestazione",
+      "info": "Text (17×)"
+    },
+    {
+      "key": "name/Zelle",
+      "kind": "name",
+      "page": 1,
+      "source": "Zelle",
+      "translation": "Cella",
+      "info": "Text (58×)"
+    },
+    {
+      "key": "name/Zeilenlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeilenlinie",
+      "translation": "Linea riga",
+      "info": "Kurve (20×)"
+    },
+    {
+      "key": "name/Zeile hinterlegt",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile hinterlegt",
+      "translation": "Riga evidenziata",
+      "info": "Rechteck (9×)"
+    },
+    {
+      "key": "name/Spaltenlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Spaltenlinie",
+      "translation": "Linea colonna",
+      "info": "Kurve (13×)"
+    },
+    {
+      "key": "name/Arbeitszeit Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Arbeitszeit Rahmen",
+      "translation": "Cornice ore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Material Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Material Kopf",
+      "translation": "Intestazione materiale",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Material Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Material Rahmen",
+      "translation": "Cornice materiale",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen",
+      "translation": "Casella",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken",
+      "translation": "Spunta",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Kästchen Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Text",
+      "translation": "Testo casella",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Bemerkung",
+      "kind": "name",
+      "page": 1,
+      "source": "Bemerkung",
+      "translation": "Osservazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschriftslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschriftslinie",
+      "translation": "Linea firma",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Unterschrift Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Text",
+      "translation": "Testo firma",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Rechnung",
+      "kind": "name",
+      "page": 2,
+      "source": "Rechnung",
+      "translation": "Fattura",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Rücksendeadresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Rücksendeadresse",
+      "translation": "Indirizzo di ritorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rücksendelinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Rücksendelinie",
+      "translation": "Linea indirizzo di ritorno",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Empfänger",
+      "kind": "name",
+      "page": 2,
+      "source": "Empfänger",
+      "translation": "Destinatario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Meta Label",
+      "kind": "name",
+      "page": 2,
+      "source": "Meta Label",
+      "translation": "Etichetta dati",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Meta Wert",
+      "kind": "name",
+      "page": 2,
+      "source": "Meta Wert",
+      "translation": "Valore dati",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Betreff",
+      "kind": "name",
+      "page": 2,
+      "source": "Betreff",
+      "translation": "Oggetto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruppe",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruppe",
+      "translation": "Titolo gruppo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Arbeit Kopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Arbeit Kopf",
+      "translation": "Intestazione lavoro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Arbeit Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Arbeit Rahmen",
+      "translation": "Cornice lavoro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Summe Label",
+      "kind": "name",
+      "page": 2,
+      "source": "Summe Label",
+      "translation": "Etichetta somma",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Summe Wert",
+      "kind": "name",
+      "page": 2,
+      "source": "Summe Wert",
+      "translation": "Valore somma",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Total Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Total Feld",
+      "translation": "Riquadro totale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Total Label",
+      "kind": "name",
+      "page": 2,
+      "source": "Total Label",
+      "translation": "Etichetta totale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Total",
+      "kind": "name",
+      "page": 2,
+      "source": "Total",
+      "translation": "Totale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahlung",
+      "translation": "Pagamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dank",
+      "kind": "name",
+      "page": 2,
+      "source": "Dank",
+      "translation": "Ringraziamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Garantie",
+      "kind": "name",
+      "page": 2,
+      "source": "Garantie",
+      "translation": "Garanzia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Linea piè di pagina",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text"
+    }
+  ]
+}

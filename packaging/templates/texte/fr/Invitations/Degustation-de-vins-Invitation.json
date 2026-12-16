@@ -1,0 +1,620 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Einladungen/Weindegustation-Notizblatt.vte",
+ "sourceHash": "8d818a1186cc965c",
+ "language": "fr",
+ "title": {
+  "source": "Weindegustation: Einladung und Notizblatt",
+  "translation": "Dégustation de vins – Invitation et fiche de notes"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Einladung",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt fett Sperrung 360 #6e1e2b"
+   ],
+   "source": [
+    "EINLADUNG ZUR"
+   ],
+   "translation": [
+    "INVITATION À LA"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Serif 25 pt fett #6e1e2b"
+   ],
+   "source": [
+    "Weindegustation"
+   ],
+   "translation": [
+    "Dégustation de vins"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Serif 12.5 pt kursiv #2a2223"
+   ],
+   "source": [
+    "Freitag, 12. März · 18.30 Uhr"
+   ],
+   "translation": [
+    "Vendredi 12 mars · 18 h 30"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Programm",
+   "info": "Mengentext 112×22 mm",
+   "runs": [
+    "Noto Serif 9.5 pt #2a2223"
+   ],
+   "source": [
+    "Sechs Weine aus sechs Regionen der Schweiz, dazu Brot, Käse und Trockenfleisch. Unsere Kellermeisterin führt Sie durch den Abend."
+   ],
+   "translation": [
+    "Six vins de six régions de Suisse, avec pain, fromage et viande séchée. Notre maître de chai vous guide tout au long de la soirée."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben",
+   "info": "Mengentext 114×20 mm",
+   "runs": [
+    "Noto Sans 8.5 pt #2a2223"
+   ],
+   "source": [
+    "Weinkeller Sonnhalde · Rebbergstrasse 8 · 8476 Unterstammheim"
+   ],
+   "translation": [
+    "Cave du Coteau · Chemin des Vignes 8 · 1096 Cully"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/11/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben",
+   "info": "Mengentext 114×20 mm",
+   "runs": [
+    "Noto Sans 8.5 pt fett #6e1e2b"
+   ],
+   "source": [
+    "CHF 45.– pro Person"
+   ],
+   "translation": [
+    "CHF 45.– par personne"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/11/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben",
+   "info": "Mengentext 114×20 mm",
+   "runs": [
+    "Noto Sans 8.5 pt #2a2223"
+   ],
+   "source": [
+    "Anmeldung bis 5. März: 052 555 14 90 · sonnhalde-wein.ch"
+   ],
+   "translation": [
+    "Inscription jusqu’au 5 mars : 021 555 14 90 · cave-du-coteau.ch"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Gruss",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Serif 9 pt kursiv #7a6e6a"
+   ],
+   "source": [
+    "Wir freuen uns auf Sie!"
+   ],
+   "translation": [
+    "Au plaisir de vous accueillir !"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Serif 19 pt fett #6e1e2b"
+   ],
+   "source": [
+    "Degustationsnotizen"
+   ],
+   "translation": [
+    "Notes de dégustation"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8 pt #7a6e6a"
+   ],
+   "source": [
+    "Weinkeller Sonnhalde · Freitag, 12. März"
+   ],
+   "translation": [
+    "Cave du Coteau · vendredi 12 mars"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Begriffshilfe",
+   "info": "Mengentext 120×14 mm",
+   "runs": [
+    "Noto Sans 7.5 pt fett #6e1e2b",
+    "Noto Sans 7.5 pt #2a2223",
+    "Noto Sans 7.5 pt fett #6e1e2b",
+    "Noto Sans 7.5 pt #2a2223",
+    "Noto Sans 7.5 pt fett #6e1e2b",
+    "Noto Sans 7.5 pt #2a2223"
+   ],
+   "source": [
+    "Farbe: ",
+    "hell, golden, rubin, granat · ",
+    "Nase: ",
+    "fruchtig, blumig, würzig, holzig · ",
+    "Gaumen: ",
+    "trocken, frisch, rund, kräftig, langer Abgang"
+   ],
+   "translation": [
+    "Robe : ",
+    "pâle, dorée, rubis, grenat · ",
+    "Nez : ",
+    "fruité, floral, épicé, boisé · ",
+    "Bouche : ",
+    "sèche, fraîche, ronde, puissante, longue finale"
+   ],
+   "style": "Begriffe"
+  },
+  {
+   "key": "cell/23/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Wein",
+   "translation": "Vin"
+  },
+  {
+   "key": "cell/23/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Farbe",
+   "translation": "Robe"
+  },
+  {
+   "key": "cell/23/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Nase",
+   "translation": "Nez"
+  },
+  {
+   "key": "cell/23/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle D1",
+   "source": "Gaumen",
+   "translation": "Bouche"
+  },
+  {
+   "key": "cell/23/0/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E1",
+   "source": "Punkte",
+   "translation": "Points"
+  },
+  {
+   "key": "cell/23/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A2",
+   "source": "1  Riesling-Silvaner\nZürich",
+   "translation": "1  Riesling-Silvaner\nZurich"
+  },
+  {
+   "key": "cell/23/1/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E2",
+   "source": "/ 20",
+   "translation": "/ 20"
+  },
+  {
+   "key": "cell/23/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A3",
+   "source": "2  Chasselas\nWaadt",
+   "translation": "2  Chasselas\nVaud"
+  },
+  {
+   "key": "cell/23/2/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E3",
+   "source": "/ 20",
+   "translation": "/ 20"
+  },
+  {
+   "key": "cell/23/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A4",
+   "source": "3  Pinot Gris\nSchaffhausen",
+   "translation": "3  Pinot gris\nSchaffhouse"
+  },
+  {
+   "key": "cell/23/3/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E4",
+   "source": "/ 20",
+   "translation": "/ 20"
+  },
+  {
+   "key": "cell/23/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A5",
+   "source": "4  Pinot Noir\nGraubünden",
+   "translation": "4  Pinot noir\nGrisons"
+  },
+  {
+   "key": "cell/23/4/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E5",
+   "source": "/ 20",
+   "translation": "/ 20"
+  },
+  {
+   "key": "cell/23/5/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A6",
+   "source": "5  Gamaret\nGenf",
+   "translation": "5  Gamaret\nGenève"
+  },
+  {
+   "key": "cell/23/5/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E6",
+   "source": "/ 20",
+   "translation": "/ 20"
+  },
+  {
+   "key": "cell/23/6/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle A7",
+   "source": "6  Merlot\nTessin",
+   "translation": "6  Merlot\nTessin"
+  },
+  {
+   "key": "cell/23/6/4",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Notiztabelle",
+   "info": "Tabellenzelle E7",
+   "source": "/ 20",
+   "translation": "/ 20"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Notizblatt",
+   "object": "Favorit",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Serif 10 pt kursiv #6e1e2b"
+   ],
+   "source": [
+    "Mein Favorit des Abends"
+   ],
+   "translation": [
+    "Mon coup de cœur de la soirée"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Einladung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladung",
+   "translation": "Invitation",
+   "info": "Seite, Text (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund creme",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund creme",
+   "translation": "Arrière-plan crème",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Weinkeller",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Weinkeller",
+   "translation": "Image cave",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Verlauf unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf unten",
+   "translation": "Dégradé bas",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Formes",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Feld Angaben",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Angaben",
+   "translation": "Encadré informations",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Programm",
+   "kind": "name",
+   "page": 1,
+   "source": "Programm",
+   "translation": "Programme",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben",
+   "kind": "name",
+   "page": 1,
+   "source": "Angaben",
+   "translation": "Informations",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 1,
+   "source": "Gruss",
+   "translation": "Salutation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Notizblatt",
+   "kind": "name",
+   "page": 2,
+   "source": "Notizblatt",
+   "translation": "Fiche de notes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Band oben",
+   "kind": "name",
+   "page": 2,
+   "source": "Band oben",
+   "translation": "Bandeau haut",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Begriffshilfe",
+   "kind": "name",
+   "page": 2,
+   "source": "Begriffshilfe",
+   "translation": "Aide-mémoire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Notiztabelle",
+   "kind": "name",
+   "page": 2,
+   "source": "Notiztabelle",
+   "translation": "Tableau de notes",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Favorit",
+   "kind": "name",
+   "page": 2,
+   "source": "Favorit",
+   "translation": "Coup de cœur",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Texte"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Information"
+  },
+  {
+   "key": "style/paragraph/Begriffe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Begriffe",
+   "translation": "Termes"
+  }
+ ]
+}

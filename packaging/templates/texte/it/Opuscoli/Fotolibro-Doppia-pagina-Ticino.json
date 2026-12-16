@@ -1,0 +1,271 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Fotobuch-Doppelseite-Tessin.vte",
+  "sourceHash": "6adfa728fbcceb57",
+  "language": "it",
+  "title": {
+    "source": "Fotobuch-Doppelseite Reise",
+    "translation": "Fotolibro – Doppia pagina di viaggio"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite links",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 38 pt kursiv #3A3128"
+      ],
+      "source": [
+        "Herbst im Tessin"
+      ],
+      "translation": [
+        "Autunno in Ticino"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite links",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 9 pt Sperrung 200 #B4532A"
+      ],
+      "source": [
+        "UNSERE WANDERWOCHE  ·  OKTOBER [YYYY]"
+      ],
+      "translation": [
+        "SETTIMANA DI ESCURSIONI  ·  OTTOBRE [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite links",
+      "object": "Bildunterschrift links",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 17 pt #FFFFFF"
+      ],
+      "source": [
+        "Am ersten Morgen: Nebel über dem Tal, dann Sonne bis zum Abend."
+      ],
+      "translation": [
+        "Il primo mattino: nebbia sulla valle, poi sole fino a sera."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite rechts",
+      "object": "Unterschrift Brücke",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 18 pt #3A3128"
+      ],
+      "source": [
+        "Die alte Steinbrücke über die Verzasca"
+      ],
+      "translation": [
+        "L’antico ponte in pietra sulla Verzasca"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite rechts",
+      "object": "Tagebuch",
+      "info": "Mengentext 172×26 mm",
+      "runs": [
+        "Caveat 18 pt #3A3128"
+      ],
+      "source": [
+        "Marroni aus der Pfanne, Brot und Käse im Grotto – und am Abend dieser Himmel über dem See. "
+      ],
+      "translation": [
+        "Marroni in padella, pane e formaggio al grotto – e la sera questo cielo infuocato sopra il lago. "
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite rechts",
+      "object": "Orte",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 8 pt Sperrung 200 #6F6B3E"
+      ],
+      "source": [
+        "VERZASCATAL  ·  LAGO MAGGIORE"
+      ],
+      "translation": [
+        "VALLE VERZASCA  ·  LAGO MAGGIORE"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Seite links",
+      "kind": "name",
+      "page": 1,
+      "source": "Seite links",
+      "translation": "Pagina sinistra",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hauptbild Dorf",
+      "kind": "name",
+      "page": 1,
+      "source": "Hauptbild Dorf",
+      "translation": "Immagine principale villaggio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelfeld",
+      "translation": "Riquadro titolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bildunterschrift links",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildunterschrift links",
+      "translation": "Didascalia sinistra",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seite rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Seite rechts",
+      "translation": "Pagina destra",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 2,
+      "source": "Papier",
+      "translation": "Carta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Brücke",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Brücke",
+      "translation": "Immagine ponte",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Marroni",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Marroni",
+      "translation": "Immagine marroni",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Grotto",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Grotto",
+      "translation": "Immagine grotto",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Seepromenade",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Seepromenade",
+      "translation": "Immagine lungolago",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Unterschrift Brücke",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift Brücke",
+      "translation": "Didascalia ponte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tagebuch",
+      "kind": "name",
+      "page": 2,
+      "source": "Tagebuch",
+      "translation": "Diario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Orte",
+      "kind": "name",
+      "page": 2,
+      "source": "Orte",
+      "translation": "Luoghi",
+      "info": "Text"
+    }
+  ]
+}

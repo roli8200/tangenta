@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>Arrange &gt; Break Apart</strong> (<code>Ctrl+K</code>) splits artistic text: multi-line text into lines, one line into words, one word into individual characters. The parts remain text and stay in the same place.</li>
 <li><strong>Arrange &gt; Convert to Curves</strong> (<code>Ctrl+Q</code>) turns text into curves. After that, you can no longer edit the text, but you can reshape each letter with the Shape tool.</li>
 </ul>
-<h3 id="finding-and-replacing-text"><a name="finding-and-replacing-text"></a>Finding and replacing text</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>Finding and replacing text</h3>
 <ul>
 <li><strong>Edit &gt; Select All &gt; Text</strong> selects all text objects.</li>
-<li><strong>Edit &gt; Find and Replace &gt; Replace Text …</strong> replaces a text in the entire document.</li>
+<li><strong>Edit &gt; Find and Replace &gt; Replace Text …</strong> replaces a text in the entire document. In the dialog, enter <strong>Find what:</strong> and <strong>Replace with:</strong>; <strong>Match case</strong> and <strong>Whole words only</strong> narrow the search. <strong>Replace All</strong> replaces every occurrence, and the status bar reports the number. A single <code>Ctrl+Z</code> undoes everything.</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Designing a complete real estate flyer – photo frames, SuperClip, and typography</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>Spacing, indents and columns</h2>
-<p>The <strong>Text properties</strong> docker (<strong>Window &gt; Dockers &gt; Text properties</strong>) sets spacing and columns. While you edit with the Text tool, it acts on the selected characters or the paragraphs containing the cursor; otherwise it acts on the whole selected texts.</p>
+<h2 id="docker-text"><a name="docker-text"></a>Text properties docker: spacing, indents and columns</h2>
+<p>The <strong>Text properties</strong> docker (<strong>Window &gt; Dockers &gt; Text properties</strong>) sets letter spacing, paragraph, columns and text wrap. While you edit with the Text tool, it acts on the selected characters or the paragraphs containing the cursor; otherwise it acts on the whole selected texts.</p>
 <table>
 <thead>
 <tr>
@@ -170,6 +170,10 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>First line:</strong></td>
 <td>additional indent of the first line; negative values give a hanging indent</td>
+</tr>
+<tr>
+<td><strong>Baseline grid:</strong></td>
+<td>how the paragraph follows the document's <a href="#baseline-grid">baseline grid</a>: <strong>All lines</strong>, <strong>First line only</strong> or <strong>Do not align</strong></td>
 </tr>
 <tr>
 <td><strong>Avoid widows and orphans</strong> / <strong>At least:</strong></td>
@@ -200,19 +204,7 @@ a { color: #1f5fae; }
 <li><strong>Object styles</strong>: fill and outline of a shape.</li>
 <li><strong>Colour styles</strong>: a named colour for fill or outline.</li>
 </ul>
-<p>How to work with styles:</p>
-<p><strong>Paragraph and character styles</strong> are created with <strong>New …</strong> and changed with <strong>Edit …</strong>. A dialog shows all properties:</p>
-<ul>
-<li><strong>Name</strong>, <strong>Based on</strong> (takes the values of an existing style as a starting point) and <strong>Style for following
-  paragraph</strong> (after Enter at the end of such a paragraph, typing continues in that style, e.g. "Body text" after
-  "Heading 1").</li>
-<li><strong>Font</strong>: typeface, size, bold, italic, underline, font colour (or <strong>Object colour</strong>), tracking.</li>
-<li><strong>Paragraph</strong> (paragraph styles only): alignment, line spacing, space before and after, indents, bullet, drop cap,
-  <strong>Avoid widows and orphans</strong> and <strong>Last tab right-aligned at the edge</strong> with a leader.</li>
-<li>A <strong>preview</strong> and a line listing all values.</li>
-</ul>
-<p>If a text is selected or being edited when you create the style, the dialog takes its format and assigns the new style
-right away. Change a style with <strong>Edit …</strong> and all texts with that style follow.</p>
+<p><strong>Paragraph and character styles</strong> are created with <strong>New …</strong> and changed with <strong>Edit …</strong> in the <a href="#dlg-style">style dialog</a>.</p>
 <p>For object and colour styles:</p>
 <ol>
 <li>Format an object or a text the way the style should look and select it.</li>
@@ -221,6 +213,94 @@ right away. Change a style with <strong>Edit …</strong> and all texts with tha
 <li>To change a style, reformat an object that uses it, select it and click <strong>Redefine</strong>. All objects with this style follow.</li>
 </ol>
 <p>For colour styles, <strong>New …</strong> sets the colour in the colour dialog; <strong>As fill</strong> and <strong>As outline</strong> apply it, and <strong>Change colour …</strong> changes it for all objects. <strong>Rename …</strong> and <strong>Delete</strong> exist for all kinds; after deleting, objects keep their look but are no longer linked to the style. Styles are saved in the document, and every change can be undone.</p>
+<h3 id="dlg-style"><a name="dlg-style"></a>Style dialog</h3>
+<p><strong>New …</strong> or <strong>Edit …</strong> in the <strong>Styles</strong> docker opens the dialog <strong>New paragraph style</strong> / <strong>Modify paragraph style</strong> or <strong>New character style</strong> / <strong>Modify character style</strong>. If a text is selected or being edited when you create the style, the dialog takes its format and assigns the new style right away. When you change a style, all texts with this style follow.</p>
+<p><strong>Properties</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>name of the style, e.g. "Heading 1" or "Emphasis"</td>
+</tr>
+<tr>
+<td><strong>Based on:</strong></td>
+<td>takes the values of an existing style as a starting point; <strong>(none – values below)</strong></td>
+</tr>
+<tr>
+<td><strong>Style for following paragraph:</strong></td>
+<td>paragraph styles only: after Enter at the end of a paragraph with this style, typing continues in the style chosen here, e.g. "Body text" after "Heading 1"; <strong>(same style)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formatting</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Font and <strong>Font size</strong></td>
+<td>typeface (list with search) and size in points</td>
+</tr>
+<tr>
+<td><strong>Bold</strong>, <strong>Italic</strong>, <strong>Underline</strong></td>
+<td>style and underline</td>
+</tr>
+<tr>
+<td><strong>Font colour</strong></td>
+<td><strong>Choose colour …</strong> or <strong>Object colour</strong>: without its own colour, the text takes the fill of the text object</td>
+</tr>
+<tr>
+<td>Alignment</td>
+<td>paragraph styles only: <strong>Left</strong>, <strong>Centred</strong>, <strong>Right</strong>, <strong>Justified</strong></td>
+</tr>
+<tr>
+<td>Line spacing</td>
+<td>paragraph styles only: <strong>Single line spacing</strong>, <strong>1.5 line spacing</strong>, <strong>Double line spacing</strong></td>
+</tr>
+<tr>
+<td>Spacing and indents</td>
+<td>paragraph styles only: buttons <strong>Increase space above (+6 pt)</strong> / <strong>Decrease space above (−6 pt)</strong> and <strong>Increase indent (+5 mm)</strong> / <strong>Decrease indent (−5 mm)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Below them are the tabs (all of them for paragraph styles, only <strong>Characters</strong> for character styles):</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spacing and indents</strong></td>
+<td><strong>Space above:</strong> and <strong>Space below:</strong> (space to the previous or next text or object, in points), <strong>Line spacing:</strong> (in % of the normal line height), <strong>Left:</strong>, <strong>Right:</strong> and <strong>First line:</strong> (indents in mm; a negative value for the first line gives a hanging indent), <strong>Baseline grid:</strong> (<strong>All lines</strong> for body text, <strong>First line only</strong> for headings, <strong>Do not align</strong> for captions, footnotes, quotes) and <strong>Line spacing = grid</strong> (every line exactly one grid step high)</td>
+</tr>
+<tr>
+<td><strong>Text flow</strong></td>
+<td><strong>Avoid widows and orphans</strong> with <strong>At least:</strong> … lines; <strong>Last tab right-aligned at the edge</strong> with <strong>Leader:</strong> <strong>None</strong>, <strong>Dots ……</strong>, <strong>Line ____</strong> or <strong>Dashes – – –</strong></td>
+</tr>
+<tr>
+<td><strong>Bullets and drop cap</strong></td>
+<td><strong>Bullet</strong>; <strong>Drop cap over:</strong> … lines (<strong>none</strong>)</td>
+</tr>
+<tr>
+<td><strong>Characters</strong></td>
+<td><strong>Tracking:</strong> in thousandths of the font size</td>
+</tr>
+</tbody>
+</table>
+<p>A preview shows the style between a preceding and a following paragraph, and a line below it lists all values in words. If the style is locked by a <a href="17-ci-projekte.html#ci-rules">CI</a>, the dialog shows a note at the top and can only be viewed (<strong>Close</strong>).</p>
 <h2 id="linking-paragraph-text-frames"><a name="linking-paragraph-text-frames"></a>Linking paragraph text frames</h2>
 <p>If a text does not fit in its frame, let it flow into additional frames. Linked frames form a chain; the text runs from one frame into the next.</p>
 <p><strong>With the tab on the frame:</strong></p>

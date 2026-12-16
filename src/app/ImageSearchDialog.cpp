@@ -1,4 +1,5 @@
 #include "ImageSearchDialog.h"
+#include "Theme.h"
 
 #include "Options.h"
 
@@ -44,7 +45,7 @@ QIcon placeholder(const QString& text)
     QPixmap pm(kTile, kTile);
     pm.fill(Qt::transparent);
     QPainter p(&pm);
-    p.setPen(QColor(0x90, 0x90, 0x90));
+    p.setPen(theme::pick(QColor(0x90, 0x90, 0x90), QColor(0x9b, 0xa0, 0xa8)));
     p.drawText(pm.rect(), Qt::AlignCenter | Qt::TextWordWrap, text);
     return QIcon(pm);
 }
@@ -145,6 +146,7 @@ public:
     explicit ImageViewer(QWidget* parent)
         : QDialog(parent)
     {
+        setObjectName(QStringLiteral("imageViewer")); // Hilfe: ohne Meta-Objekt heisst die Klasse zur Laufzeit QDialog
         auto* layout = new QVBoxLayout(this);
         picture = new QLabel(this);
         picture->setAlignment(Qt::AlignCenter);
@@ -301,7 +303,7 @@ public:
         const QFontMetrics fm(small);
         painter->setFont(small);
         const int state = index.data(kStateRole).toInt();
-        const QColor licenseColor = state == 2 ? QColor(0xb3, 0x26, 0x1e) : state == 1 ? QColor(0xa8, 0x62, 0x00) : QColor(0x2e, 0x7d, 0x32);
+        const QColor licenseColor = theme::adapt(state == 2 ? QColor(0xb3, 0x26, 0x1e) : state == 1 ? QColor(0xa8, 0x62, 0x00) : QColor(0x2e, 0x7d, 0x32));
         int y = img.bottom() + 7;
         painter->setPen(licenseColor);
         painter->drawText(QRect(c.left() + kPad, y, textWidth, fm.lineSpacing()), Qt::AlignHCenter,
@@ -401,7 +403,7 @@ ImageSearchDialog::ImageSearchDialog(QWidget* parent)
 
     m_complaints = new QLabel(this);
     m_complaints->setWordWrap(true);
-    m_complaints->setStyleSheet(QStringLiteral("color: #a05a00;"));
+    m_complaints->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Warning)));
     m_complaints->hide();
     layout->addWidget(m_complaints);
 

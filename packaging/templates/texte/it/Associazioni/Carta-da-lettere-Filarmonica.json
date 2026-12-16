@@ -1,0 +1,876 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Briefpapier-Musikgesellschaft.vte",
+  "sourceHash": "595267d41ace2e83",
+  "language": "it",
+  "title": {
+    "source": "Briefpapier Musikgesellschaft",
+    "translation": "Carta da lettere – Società filarmonica"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "MH",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 17 pt kursiv #FBF7F1"
+      ],
+      "source": [
+        "MH"
+      ],
+      "translation": [
+        "AR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 19 pt kursiv #6B1D2C"
+      ],
+      "source": [
+        "Musikgesellschaft"
+      ],
+      "translation": [
+        "Società filarmonica"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10 pt fett Sperrung 260 #22201F"
+      ],
+      "source": [
+        "HARMONIE EICHWIL"
+      ],
+      "translation": [
+        "ARMONIA ROVEREDO"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Zusatz",
+      "info": "Mengentext 60×14 mm",
+      "runs": [
+        "Alegreya 9 pt kursiv #B48A3C"
+      ],
+      "source": [
+        "gegründet 1879"
+      ],
+      "translation": [
+        "fondata nel 1879"
+      ]
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Zusatz",
+      "info": "Mengentext 60×14 mm",
+      "runs": [
+        "Cabin 8 pt #6A6460"
+      ],
+      "source": [
+        "Blasmusik · Jugendmusik · Konzerte"
+      ],
+      "translation": [
+        "Banda · Scuola allievi · Concerti"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Absenderzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 6.8 pt #6A6460"
+      ],
+      "source": [
+        "Musikgesellschaft Harmonie Eichwil · Postfach 12 · 8994 Eichwil"
+      ],
+      "translation": [
+        "Società filarmonica Armonia Roveredo · Casella postale 12 · 6535 Roveredo"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "Familie"
+      ],
+      "translation": [
+        "Famiglia"
+      ]
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "Ruth und Peter Bossart"
+      ],
+      "translation": [
+        "Rita e Pietro Bossi"
+      ]
+    },
+    {
+      "key": "text/17/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "Hinterdorf 22"
+      ],
+      "translation": [
+        "Via Cantonale 22"
+      ]
+    },
+    {
+      "key": "text/17/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "8994 Eichwil"
+      ],
+      "translation": [
+        "6535 Roveredo"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Ort Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 10.5 pt #22201F"
+      ],
+      "source": [
+        "Eichwil, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Roveredo, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Cabin 11 pt fett #6B1D2C"
+      ],
+      "source": [
+        "Einladung zum Jahreskonzert «Klangreise»"
+      ],
+      "translation": [
+        "Invito al concerto annuale «Viaggio sonoro»"
+      ],
+      "style": "Betreff"
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Liebe Gönnerinnen und Gönner, liebe Freunde der Harmonie"
+      ],
+      "translation": [
+        "Cari sostenitori, cari amici dell’Armonia,"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Ein ganzes Jahr haben wir geprobt – nun ist es so weit: Am Samstag, 27. Februar, um 20 Uhr laden wir Sie herzlich zu unserem Jahreskonzert in die Mehrzweckhalle Eichwil ein. Unter der Leitung von Claudia Wyss nehmen wir Sie mit auf eine musikalische Reise von den Alpen bis nach Südamerika."
+      ],
+      "translation": [
+        "Abbiamo provato per un anno intero – e ora ci siamo: sabato 27 febbraio, alle ore 20.00, abbiamo il piacere di invitarvi al nostro concerto annuale nella sala multiuso di Roveredo. Diretti da Chiara Visconti, vi porteremo in un viaggio musicale dalle Alpi fino al Sudamerica."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Zum ersten Mal tritt auch unsere Jugendmusik mit einem eigenen Konzertteil auf. Nach dem Konzert erwarten Sie Barbetrieb, Tombola und Tanzmusik bis in die frühen Morgenstunden."
+      ],
+      "translation": [
+        "Per la prima volta si esibirà anche la nostra banda giovanile con una parte del concerto tutta sua. Dopo il concerto vi attendono bar, lotteria e musica da ballo fino alle prime ore del mattino."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Als Dank für Ihre Treue liegen diesem Brief zwei Eintrittskarten bei. Wir freuen uns auf Ihren Besuch und einen beschwingten Abend mit Ihnen."
+      ],
+      "translation": [
+        "Per ringraziarvi della vostra fedeltà, alleghiamo a questa lettera due biglietti d’ingresso. Saremo lieti di accogliervi per una serata in allegria."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Mit musikalischen Grüssen"
+      ],
+      "translation": [
+        "Con saluti in musica"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Unterschrift 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 15 pt #6B1D2C"
+      ],
+      "source": [
+        "Thomas Gisler"
+      ],
+      "translation": [
+        "Tiziano Galli"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Unterschrift 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 15 pt #6B1D2C"
+      ],
+      "source": [
+        "Claudia Wyss"
+      ],
+      "translation": [
+        "Chiara Visconti"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name Präsident",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #6A6460"
+      ],
+      "source": [
+        "Thomas Gisler, Präsident"
+      ],
+      "translation": [
+        "Tiziano Galli, presidente"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name Dirigentin",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #6A6460"
+      ],
+      "source": [
+        "Claudia Wyss, Dirigentin"
+      ],
+      "translation": [
+        "Chiara Visconti, direttrice"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7 pt fett Sperrung 150 #6B1D2C"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTATTO"
+      ]
+    },
+    {
+      "key": "text/31/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Postfach 12 · 8994 Eichwil"
+      ],
+      "translation": [
+        "Casella postale 12 · 6535 Roveredo"
+      ]
+    },
+    {
+      "key": "text/31/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "079 555 40 18"
+      ],
+      "translation": [
+        "079 555 40 18"
+      ]
+    },
+    {
+      "key": "text/31/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "info@harmonie-eichwil.ch"
+      ],
+      "translation": [
+        "info@armonia-roveredo.ch"
+      ]
+    },
+    {
+      "key": "text/31/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "harmonie-eichwil.ch"
+      ],
+      "translation": [
+        "armonia-roveredo.ch"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7 pt fett Sperrung 150 #6B1D2C"
+      ],
+      "source": [
+        "VORSTAND"
+      ],
+      "translation": [
+        "COMITATO"
+      ]
+    },
+    {
+      "key": "text/32/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Thomas Gisler, Präsident"
+      ],
+      "translation": [
+        "Tiziano Galli, presidente"
+      ]
+    },
+    {
+      "key": "text/32/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Sandra Meier, Aktuarin"
+      ],
+      "translation": [
+        "Sandra Monti, segretaria"
+      ]
+    },
+    {
+      "key": "text/32/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Reto Huber, Kassier"
+      ],
+      "translation": [
+        "Renato Ferrari, cassiere"
+      ]
+    },
+    {
+      "key": "text/32/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Claudia Wyss, Dirigentin"
+      ],
+      "translation": [
+        "Chiara Visconti, direttrice"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7 pt fett Sperrung 150 #6B1D2C"
+      ],
+      "source": [
+        "KONTO"
+      ],
+      "translation": [
+        "CONTO"
+      ]
+    },
+    {
+      "key": "text/33/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Regionalbank Eichwil"
+      ],
+      "translation": [
+        "Banca regionale del Moesano"
+      ]
+    },
+    {
+      "key": "text/33/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "IBAN CH00 8000 0000 1234 5678 9"
+      ],
+      "translation": [
+        "IBAN CH00 8000 0000 1234 5678 9"
+      ]
+    },
+    {
+      "key": "text/33/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Vereins-Nr. 1879-04"
+      ],
+      "translation": [
+        "Società n. 1879-04"
+      ]
+    },
+    {
+      "key": "text/33/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Spenden sind willkommen"
+      ],
+      "translation": [
+        "Le offerte sono gradite"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Brief",
+      "kind": "name",
+      "page": 1,
+      "source": "Brief",
+      "translation": "Lettera",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Monogramm",
+      "kind": "name",
+      "page": 1,
+      "source": "Monogramm",
+      "translation": "Monogramma",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Ring aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring aussen",
+      "translation": "Anello esterno",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis",
+      "translation": "Cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/MH",
+      "kind": "name",
+      "page": 1,
+      "source": "MH",
+      "translation": "Iniziali",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 1",
+      "translation": "Nome 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 2",
+      "translation": "Nome 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notenlinien Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Notenlinien Kopf",
+      "translation": "Pentagramma intestazione",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Notenlinien Kopf {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Notenlinien Kopf {}",
+      "translation": "Pentagramma intestazione {}",
+      "info": "Namensmuster für 5 Objekte (Notenlinien Kopf 1 … Notenlinien Kopf 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Dicitura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopflinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopflinie",
+      "translation": "Linea intestazione",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Absenderzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Absenderzeile",
+      "translation": "Riga mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfänger",
+      "kind": "name",
+      "page": 1,
+      "source": "Empfänger",
+      "translation": "Destinatario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Datum",
+      "translation": "Luogo data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Brieftext",
+      "kind": "name",
+      "page": 1,
+      "source": "Brieftext",
+      "translation": "Testo lettera",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift 1",
+      "translation": "Firma 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift 2",
+      "translation": "Firma 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Präsident",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Präsident",
+      "translation": "Nome presidente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Dirigentin",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Dirigentin",
+      "translation": "Nome direttrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussgrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussgrund",
+      "translation": "Sfondo piè di pagina",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notenlinien Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Notenlinien Fuss",
+      "translation": "Pentagramma piè di pagina",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Notenlinien Fuss {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Notenlinien Fuss {}",
+      "translation": "Pentagramma piè di pagina {}",
+      "info": "Namensmuster für 5 Objekte (Notenlinien Fuss 1 … Notenlinien Fuss 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fuss Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Kontakt",
+      "translation": "Piè contatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss Vorstand",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Vorstand",
+      "translation": "Piè comitato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss Konto",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Konto",
+      "translation": "Piè conto",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Brieftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Brieftext",
+      "translation": "Testo lettera"
+    },
+    {
+      "key": "style/paragraph/Betreff",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Betreff",
+      "translation": "Oggetto"
+    }
+  ]
+}

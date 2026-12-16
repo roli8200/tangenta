@@ -1,0 +1,1715 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Praesentation-16zu9-Strategie.vte",
+  "sourceHash": "f8a93f36b8c8416e",
+  "language": "it",
+  "title": {
+    "source": "Präsentationsfolien 16:9 (5 Folien)",
+    "translation": "Presentazione 16:9 – Strategia (5 diapositive)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 12 pt fett Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "ALPENTRANS"
+      ],
+      "translation": [
+        "ALPENTRANS"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 46 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Strategie & Ziele"
+      ],
+      "translation": [
+        "Strategia e obiettivi"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 18 pt #CFE0F0"
+      ],
+      "source": [
+        "Jahresauftakt [YYYY] – gemeinsam auf Kurs"
+      ],
+      "translation": [
+        "Avvio dell’anno [YYYY] – insieme sulla rotta giusta"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Referentin",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Lea Baumgartner, CEO"
+      ],
+      "translation": [
+        "Lea Rusconi, CEO"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 10 pt #9FB3C8"
+      ],
+      "source": [
+        "Frauenfeld, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Bellinzona, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 36 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Agenda"
+      ],
+      "translation": [
+        "Programma"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Einleitung",
+      "info": "Mengentext 75×40 mm",
+      "runs": [
+        "Figtree 12 pt #CFE0F0"
+      ],
+      "source": [
+        "Was uns [YYYY] erwartet und wie wir unsere Ziele gemeinsam erreichen."
+      ],
+      "translation": [
+        "Che cosa ci aspetta nel [YYYY] e come raggiungeremo insieme i nostri obiettivi."
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 16 pt fett #0B2545"
+      ],
+      "source": [
+        "Rückblick"
+      ],
+      "translation": [
+        "Retrospettiva"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt #5E6B80"
+      ],
+      "source": [
+        "Was im letzten Jahr gelungen ist"
+      ],
+      "translation": [
+        "Che cosa è riuscito l’anno scorso"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 16 pt fett #0B2545"
+      ],
+      "source": [
+        "Kennzahlen"
+      ],
+      "translation": [
+        "Cifre chiave"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt #5E6B80"
+      ],
+      "source": [
+        "Sendungen, Pünktlichkeit, Umsatz"
+      ],
+      "translation": [
+        "Spedizioni, puntualità, fatturato"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 16 pt fett #0B2545"
+      ],
+      "source": [
+        "Schwerpunkte"
+      ],
+      "translation": [
+        "Priorità"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt #5E6B80"
+      ],
+      "source": [
+        "Elektroflotte, Digitalisierung, Team"
+      ],
+      "translation": [
+        "Flotta elettrica, digitalizzazione, team"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 16 pt fett #0B2545"
+      ],
+      "source": [
+        "Nächste Schritte"
+      ],
+      "translation": [
+        "Prossimi passi"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Punkt Text 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt #5E6B80"
+      ],
+      "source": [
+        "Fahrplan und Ansprechpersonen"
+      ],
+      "translation": [
+        "Tabella di marcia e referenti"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #5E6B80"
+      ],
+      "source": [
+        "Alpentrans Logistik AG  ·  Jahresauftakt [YYYY]"
+      ],
+      "translation": [
+        "Alpentrans Logistica SA  ·  Avvio dell’anno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #5E6B80"
+      ],
+      "source": [
+        "2 / 5"
+      ],
+      "translation": [
+        "2 / 5"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #5E6B80"
+      ],
+      "source": [
+        "Alpentrans Logistik AG  ·  Jahresauftakt [YYYY]"
+      ],
+      "translation": [
+        "Alpentrans Logistica SA  ·  Avvio dell’anno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #5E6B80"
+      ],
+      "source": [
+        "3 / 5"
+      ],
+      "translation": [
+        "3 / 5"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Folientitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 26 pt fett #0B2545"
+      ],
+      "source": [
+        "Kennzahlen im Überblick"
+      ],
+      "translation": [
+        "Cifre chiave in sintesi"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Wert Sendungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 17 pt fett #0B2545"
+      ],
+      "source": [
+        "1,84 Mio."
+      ],
+      "translation": [
+        "1,84 mio."
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Label Sendungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt #5E6B80"
+      ],
+      "source": [
+        "Sendungen"
+      ],
+      "translation": [
+        "Spedizioni"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Veränderung Sendungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt fett #1F9D6B"
+      ],
+      "source": [
+        "+ 6,2 %"
+      ],
+      "translation": [
+        "+ 6,2%"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Wert Pünktlichkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 17 pt fett #0B2545"
+      ],
+      "source": [
+        "97,3 %"
+      ],
+      "translation": [
+        "97,3%"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Label Pünktlichkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt #5E6B80"
+      ],
+      "source": [
+        "Pünktlichkeit"
+      ],
+      "translation": [
+        "Puntualità"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Veränderung Pünktlichkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt fett #1F9D6B"
+      ],
+      "source": [
+        "+ 1,1 Pkt."
+      ],
+      "translation": [
+        "+ 1,1 pt."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Wert Umsatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 17 pt fett #0B2545"
+      ],
+      "source": [
+        "CHF 148 Mio."
+      ],
+      "translation": [
+        "CHF 148 mio."
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Label Umsatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt #5E6B80"
+      ],
+      "source": [
+        "Umsatz"
+      ],
+      "translation": [
+        "Fatturato"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Veränderung Umsatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt fett #1F9D6B"
+      ],
+      "source": [
+        "+ 4,8 %"
+      ],
+      "translation": [
+        "+ 4,8%"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Label E-Lastwagen",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt #5E6B80"
+      ],
+      "source": [
+        "E-Lastwagen"
+      ],
+      "translation": [
+        "Camion elettrici"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Veränderung E-Lastwagen",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9.5 pt fett #1F9D6B"
+      ],
+      "source": [
+        "+ 14"
+      ],
+      "translation": [
+        "+ 14"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Diagrammtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 10 pt fett #0B2545"
+      ],
+      "source": [
+        "Sendungen pro Quartal (in Tausend)"
+      ],
+      "translation": [
+        "Spedizioni per trimestre (in migliaia)"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Quartal 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #16213A"
+      ],
+      "source": [
+        "Q1"
+      ],
+      "translation": [
+        "T1"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Quartal 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #16213A"
+      ],
+      "source": [
+        "Q2"
+      ],
+      "translation": [
+        "T2"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Quartal 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #16213A"
+      ],
+      "source": [
+        "Q3"
+      ],
+      "translation": [
+        "T3"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Quartal 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #16213A"
+      ],
+      "source": [
+        "Q4"
+      ],
+      "translation": [
+        "T4"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Legende Vorjahr Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.5 pt #5E6B80"
+      ],
+      "source": [
+        "Vorjahr"
+      ],
+      "translation": [
+        "Anno scorso"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Legende aktuell Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.5 pt #5E6B80"
+      ],
+      "source": [
+        "Berichtsjahr"
+      ],
+      "translation": [
+        "Anno in esame"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kennzahlen",
+      "object": "Hinweis Diagramm",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 6.5 pt #9AA6B5"
+      ],
+      "source": [
+        "Zahlen ersetzen: Säulenhöhe = Wert / 520 × 80 mm"
+      ],
+      "translation": [
+        "Per cambiare i dati: altezza colonna = valore / 520 × 80 mm"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #5E6B80"
+      ],
+      "source": [
+        "Alpentrans Logistik AG  ·  Jahresauftakt [YYYY]"
+      ],
+      "translation": [
+        "Alpentrans Logistica SA  ·  Avvio dell’anno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #5E6B80"
+      ],
+      "source": [
+        "4 / 5"
+      ],
+      "translation": [
+        "4 / 5"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Folientitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 26 pt fett #0B2545"
+      ],
+      "source": [
+        "Unsere drei Schwerpunkte"
+      ],
+      "translation": [
+        "Le nostre tre priorità"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Schwerpunkt 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 14 pt fett #0B2545"
+      ],
+      "source": [
+        "Elektroflotte ausbauen"
+      ],
+      "translation": [
+        "Ampliare la flotta elettrica"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Schwerpunkt Text 1",
+      "info": "Mengentext 120×16 mm",
+      "runs": [
+        "Figtree 10.5 pt #5E6B80"
+      ],
+      "source": [
+        "Bis Ende Jahr fahren 60 % unserer Verteiltouren elektrisch."
+      ],
+      "translation": [
+        "Entro fine anno il 60% dei nostri giri di consegna sarà elettrico."
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Schwerpunkt 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 14 pt fett #0B2545"
+      ],
+      "source": [
+        "Digitale Sendungsverfolgung"
+      ],
+      "translation": [
+        "Tracciamento digitale delle spedizioni"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Schwerpunkt Text 2",
+      "info": "Mengentext 120×16 mm",
+      "runs": [
+        "Figtree 10.5 pt #5E6B80"
+      ],
+      "source": [
+        "Kunden sehen jede Lieferung live – mit 30-Minuten-Fenster."
+      ],
+      "translation": [
+        "I clienti seguono ogni consegna in diretta – con finestra di 30 minuti."
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Schwerpunkt 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 14 pt fett #0B2545"
+      ],
+      "source": [
+        "Team stärken"
+      ],
+      "translation": [
+        "Rafforzare il team"
+      ]
+    },
+    {
+      "key": "text/115/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Schwerpunkte",
+      "object": "Schwerpunkt Text 3",
+      "info": "Mengentext 120×16 mm",
+      "runs": [
+        "Figtree 10.5 pt #5E6B80"
+      ],
+      "source": [
+        "12 neue Lernende und ein eigenes Weiterbildungsprogramm für Fahrer."
+      ],
+      "translation": [
+        "12 nuovi apprendisti e una formazione continua interna per gli autisti."
+      ]
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 54 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Danke!"
+      ],
+      "translation": [
+        "Grazie!"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 15 pt #CFE0F0"
+      ],
+      "source": [
+        "Fragen, Ideen, Anregungen? Wir freuen uns auf den Austausch."
+      ],
+      "translation": [
+        "Domande, idee, suggerimenti? Saremo lieti di confrontarci con voi."
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Label E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt fett Sperrung 150 #FF6B4A"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ]
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Wert E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 12 pt #FFFFFF"
+      ],
+      "source": [
+        "lea.baumgartner@alpentrans.ch"
+      ],
+      "translation": [
+        "lea.rusconi@alpentrans.ch"
+      ]
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Label Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt fett Sperrung 150 #FF6B4A"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TELEFONO"
+      ]
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Wert Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 12 pt #FFFFFF"
+      ],
+      "source": [
+        "052 728 40 10"
+      ],
+      "translation": [
+        "091 728 40 10"
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Label Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt fett Sperrung 150 #FF6B4A"
+      ],
+      "source": [
+        "WEB"
+      ],
+      "translation": [
+        "WEB"
+      ]
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Wert Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 12 pt #FFFFFF"
+      ],
+      "source": [
+        "www.alpentrans.ch"
+      ],
+      "translation": [
+        "www.alpentrans.ch"
+      ]
+    },
+    {
+      "key": "qr/132/url",
+      "kind": "code",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "QR-Code Unterlagen",
+      "info": "QR-Code (url): url",
+      "source": "https://www.alpentrans.ch/strategie",
+      "translation": "https://www.alpentrans.ch/strategia"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #CFE0F0"
+      ],
+      "source": [
+        "Unterlagen herunterladen"
+      ],
+      "translation": [
+        "Scarica la documentazione"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #9FB3C8"
+      ],
+      "source": [
+        "Alpentrans Logistik AG  ·  Jahresauftakt [YYYY]"
+      ],
+      "translation": [
+        "Alpentrans Logistica SA  ·  Avvio dell’anno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Abschluss",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt #9FB3C8"
+      ],
+      "source": [
+        "5 / 5"
+      ],
+      "translation": [
+        "5 / 5"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (4×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (5×)"
+    },
+    {
+      "key": "name/Titelbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild",
+      "translation": "Immagine titolo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Sfumatura",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe, Text (2×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Simbolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Separatore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Referentin",
+      "kind": "name",
+      "page": 1,
+      "source": "Referentin",
+      "translation": "Relatrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agenda",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda",
+      "translation": "Programma",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Seitenfläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenfläche",
+      "translation": "Pannello laterale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titelstrich",
+      "kind": "name",
+      "page": 2,
+      "source": "Titelstrich",
+      "translation": "Trattino titolo",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Numero {}",
+      "info": "Namensmuster für 7 Objekte (Nummer 1 … Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Punkt {}",
+      "translation": "Punto {}",
+      "info": "Namensmuster für 4 Objekte (Punkt 1 … Punkt 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Punkt Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Punkt Text {}",
+      "translation": "Testo punto {}",
+      "info": "Namensmuster für 4 Objekte (Punkt Text 1 … Punkt Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Trenner {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Trenner {}",
+      "translation": "Separatore {}",
+      "info": "Namensmuster für 3 Objekte (Trenner 1 … Trenner 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numero diapositiva",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kennzahlen",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahlen",
+      "translation": "Cifre chiave",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 3,
+      "source": "Folientitel",
+      "translation": "Titolo diapositiva",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "names/Karte {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Karte {}",
+      "translation": "Scheda {}",
+      "info": "Namensmuster für 4 Objekte (Karte 1 … Karte 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wert Sendungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Sendungen",
+      "translation": "Valore spedizioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Sendungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Label Sendungen",
+      "translation": "Etichetta spedizioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Veränderung Sendungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Veränderung Sendungen",
+      "translation": "Variazione spedizioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Pünktlichkeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Pünktlichkeit",
+      "translation": "Valore puntualità",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Pünktlichkeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Label Pünktlichkeit",
+      "translation": "Etichetta puntualità",
+      "info": "Text"
+    },
+    {
+      "key": "name/Veränderung Pünktlichkeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Veränderung Pünktlichkeit",
+      "translation": "Variazione puntualità",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Umsatz",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Umsatz",
+      "translation": "Valore fatturato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Umsatz",
+      "kind": "name",
+      "page": 3,
+      "source": "Label Umsatz",
+      "translation": "Etichetta fatturato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Veränderung Umsatz",
+      "kind": "name",
+      "page": 3,
+      "source": "Veränderung Umsatz",
+      "translation": "Variazione fatturato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert E-Lastwagen",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert E-Lastwagen",
+      "translation": "Valore camion elettrici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label E-Lastwagen",
+      "kind": "name",
+      "page": 3,
+      "source": "Label E-Lastwagen",
+      "translation": "Etichetta camion elettrici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Veränderung E-Lastwagen",
+      "kind": "name",
+      "page": 3,
+      "source": "Veränderung E-Lastwagen",
+      "translation": "Variazione camion elettrici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Diagramm Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Diagramm Grund",
+      "translation": "Sfondo grafico",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Diagrammtitel",
+      "kind": "name",
+      "page": 3,
+      "source": "Diagrammtitel",
+      "translation": "Titolo grafico",
+      "info": "Text"
+    },
+    {
+      "key": "names/Raster {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Raster {}",
+      "translation": "Griglia {}",
+      "info": "Namensmuster für 5 Objekte (Raster 0 … Raster 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Achse {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Achse {}",
+      "translation": "Asse {}",
+      "info": "Namensmuster für 5 Objekte (Achse 0 … Achse 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Säule Q1 Vorjahr",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q1 Vorjahr",
+      "translation": "Colonna T1 anno precedente",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q1 0",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q1 0",
+      "translation": "Valore T1 0",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Q1 aktuell",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q1 aktuell",
+      "translation": "Colonna T1 anno in esame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q1 1",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q1 1",
+      "translation": "Valore T1 1",
+      "info": "Text"
+    },
+    {
+      "key": "names/Quartal {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Quartal {}",
+      "translation": "Trimestre {}",
+      "info": "Namensmuster für 4 Objekte (Quartal 1 … Quartal 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Säule Q2 Vorjahr",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q2 Vorjahr",
+      "translation": "Colonna T2 anno precedente",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q2 0",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q2 0",
+      "translation": "Valore T2 0",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Q2 aktuell",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q2 aktuell",
+      "translation": "Colonna T2 anno in esame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q2 1",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q2 1",
+      "translation": "Valore T2 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Q3 Vorjahr",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q3 Vorjahr",
+      "translation": "Colonna T3 anno precedente",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q3 0",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q3 0",
+      "translation": "Valore T3 0",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Q3 aktuell",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q3 aktuell",
+      "translation": "Colonna T3 anno in esame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q3 1",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q3 1",
+      "translation": "Valore T3 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Q4 Vorjahr",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q4 Vorjahr",
+      "translation": "Colonna T4 anno precedente",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q4 0",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q4 0",
+      "translation": "Valore T4 0",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Q4 aktuell",
+      "kind": "name",
+      "page": 3,
+      "source": "Säule Q4 aktuell",
+      "translation": "Colonna T4 anno in esame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Q4 1",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Q4 1",
+      "translation": "Valore T4 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Vorjahr",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Vorjahr",
+      "translation": "Legenda anno precedente",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Vorjahr Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Vorjahr Text",
+      "translation": "Testo legenda anno precedente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende aktuell",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende aktuell",
+      "translation": "Legenda anno in esame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende aktuell Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende aktuell Text",
+      "translation": "Testo legenda anno in esame",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Diagramm",
+      "kind": "name",
+      "page": 3,
+      "source": "Hinweis Diagramm",
+      "translation": "Nota grafico",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schwerpunkte",
+      "kind": "name",
+      "page": 4,
+      "source": "Schwerpunkte",
+      "translation": "Priorità",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Workshop",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Workshop",
+      "translation": "Immagine workshop",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Kreis {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Kreis {}",
+      "translation": "Cerchio {}",
+      "info": "Namensmuster für 3 Objekte (Kreis 1 … Kreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schwerpunkt {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Schwerpunkt {}",
+      "translation": "Priorità {}",
+      "info": "Namensmuster für 3 Objekte (Schwerpunkt 1 … Schwerpunkt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schwerpunkt Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Schwerpunkt Text {}",
+      "translation": "Testo priorità {}",
+      "info": "Namensmuster für 3 Objekte (Schwerpunkt Text 1 … Schwerpunkt Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Abschluss",
+      "kind": "name",
+      "page": 5,
+      "source": "Abschluss",
+      "translation": "Chiusura",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Deko",
+      "kind": "name",
+      "page": 5,
+      "source": "Deko",
+      "translation": "Decorazione",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Deko Rahmen",
+      "kind": "name",
+      "page": 5,
+      "source": "Deko Rahmen",
+      "translation": "Cornice decorazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreis Deko",
+      "kind": "name",
+      "page": 5,
+      "source": "Kreis Deko",
+      "translation": "Cerchio decorazione",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Label E-Mail",
+      "kind": "name",
+      "page": 5,
+      "source": "Label E-Mail",
+      "translation": "Etichetta e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert E-Mail",
+      "kind": "name",
+      "page": 5,
+      "source": "Wert E-Mail",
+      "translation": "Valore e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Telefon",
+      "kind": "name",
+      "page": 5,
+      "source": "Label Telefon",
+      "translation": "Etichetta telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Telefon",
+      "kind": "name",
+      "page": 5,
+      "source": "Wert Telefon",
+      "translation": "Valore telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Web",
+      "kind": "name",
+      "page": 5,
+      "source": "Label Web",
+      "translation": "Etichetta web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Web",
+      "kind": "name",
+      "page": 5,
+      "source": "Wert Web",
+      "translation": "Valore web",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 5,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Unterlagen",
+      "kind": "name",
+      "page": 5,
+      "source": "QR-Code Unterlagen",
+      "translation": "Codice QR documentazione",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 5,
+      "source": "QR Text",
+      "translation": "Testo QR",
+      "info": "Text"
+    }
+  ]
+}

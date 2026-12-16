@@ -1,0 +1,442 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Coaching-quadratisch.vte",
+ "sourceHash": "e67fb5404306f945",
+ "language": "fr",
+ "title": {
+  "source": "Visitenkarte Coaching (quadratisch)",
+  "translation": "Carte de visite – Coaching (carrée)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Fraunces 14 pt #3e3a34"
+   ],
+   "source": [
+    "Nora Wyss"
+   ],
+   "translation": [
+    "Nora Jaquet"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Beruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 5.4 pt fett Sperrung 240 #6f8569"
+   ],
+   "source": [
+    "COACHING UND BERATUNG"
+   ],
+   "translation": [
+    "COACHING ET CONSEIL"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fraunces 7.2 pt kursiv #3e3a34"
+   ],
+   "source": [
+    "Klarheit finden. Schritt für Schritt."
+   ],
+   "translation": [
+    "Trouver la clarté, pas à pas."
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Name klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Fraunces 10.5 pt #3e3a34"
+   ],
+   "source": [
+    "Nora Wyss"
+   ],
+   "translation": [
+    "Nora Jaquet"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Angebote",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 5.4 pt fett Sperrung 240 #6f8569"
+   ],
+   "source": [
+    "ANGEBOTE"
+   ],
+   "translation": [
+    "OFFRES"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 6.8 pt #3e3a34"
+   ],
+   "source": [
+    "Einzelcoaching"
+   ],
+   "translation": [
+    "Coaching individuel"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 6.8 pt #3e3a34"
+   ],
+   "source": [
+    "Laufbahnberatung"
+   ],
+   "translation": [
+    "Orientation de carrière"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 6.8 pt #3e3a34"
+   ],
+   "source": [
+    "Stressprävention"
+   ],
+   "translation": [
+    "Prévention du stress"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 33×18 mm",
+   "runs": [
+    "Nunito 6.2 pt #3e3a34"
+   ],
+   "source": [
+    "079 555 62 18"
+   ],
+   "translation": [
+    "079 555 62 18"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/26/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 33×18 mm",
+   "runs": [
+    "Nunito 6.2 pt #3e3a34"
+   ],
+   "source": [
+    "nora@wyss-coaching.ch"
+   ],
+   "translation": [
+    "nora@jaquet-coaching.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/26/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 33×18 mm",
+   "runs": [
+    "Nunito 6.2 pt #3e3a34"
+   ],
+   "source": [
+    "wyss-coaching.ch"
+   ],
+   "translation": [
+    "jaquet-coaching.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/26/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 33×18 mm",
+   "runs": [
+    "Nunito 6.2 pt #3e3a34"
+   ],
+   "source": [
+    "Bachweg 3, 6300 Zug"
+   ],
+   "translation": [
+    "Rue du Lac 3, 2000 Neuchâtel"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "qr/27/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Terminbuchung",
+   "info": "QR-Code (url): url",
+   "source": "https://wyss-coaching.ch/termin",
+   "translation": "https://jaquet-coaching.ch/rendez-vous"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 5.4 pt fett Sperrung 60 #6f8569"
+   ],
+   "source": [
+    "Termin buchen"
+   ],
+   "translation": [
+    "Rendez-vous"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Graphisme",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kiesel Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Kiesel Hintergrund",
+   "translation": "Galet de fond",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Steinmännchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Steinmännchen",
+   "translation": "Cairn",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kiesel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kiesel",
+   "translation": "Galet",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Beruf",
+   "translation": "Métier",
+   "info": "Text"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Devise",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Text",
+   "translation": "Texte",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Name klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Name klein",
+   "translation": "Nom petit",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Angebote",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Angebote",
+   "translation": "Rubrique offres",
+   "info": "Text"
+  },
+  {
+   "key": "name/Aufzählungskiesel",
+   "kind": "name",
+   "page": 2,
+   "source": "Aufzählungskiesel",
+   "translation": "Puce galet",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Angebot",
+   "kind": "name",
+   "page": 2,
+   "source": "Angebot",
+   "translation": "Offre",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie",
+   "translation": "Filet de séparation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Terminbuchung",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Terminbuchung",
+   "translation": "Code QR rendez-vous",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR-Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Hinweis",
+   "translation": "Mention QR",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Ligne de mention"
+  },
+  {
+   "key": "style/paragraph/Angebot",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angebot",
+   "translation": "Offre"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

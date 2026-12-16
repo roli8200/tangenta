@@ -1,0 +1,1508 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Tortenkatalog-Konditorei.vte",
+ "sourceHash": "f26e3ee18b2696cc",
+ "language": "it",
+ "title": {
+  "source": "Tortenkatalog Konditorei",
+  "translation": "Catalogo torte – Pasticceria"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Konditorei",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8 pt fett Sperrung 320 #4a2c2a"
+   ],
+   "source": [
+    "KONDITOREI AMÉLIE"
+   ],
+   "translation": [
+    "PASTICCERIA AMÉLIE"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 50 pt #4a2c2a"
+   ],
+   "source": [
+    "Unsere Torten"
+   ],
+   "translation": [
+    "Le nostre torte"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9.5 pt #7d6b69"
+   ],
+   "source": [
+    "Für Geburtstage, Feste und einfach so – von Hand gemacht in unserer Backstube"
+   ],
+   "translation": [
+    "Per compleanni, feste o semplicemente così – fatte a mano nel nostro laboratorio"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9 pt fett #4a2c2a"
+   ],
+   "source": [
+    "Ø 18 cm"
+   ],
+   "translation": [
+    "Ø 18 cm"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Personen",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8 pt #7d6b69"
+   ],
+   "source": [
+    "6 bis 8 Personen"
+   ],
+   "translation": [
+    "da 6 a 8 persone"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9 pt fett #4a2c2a"
+   ],
+   "source": [
+    "Ø 22 cm"
+   ],
+   "translation": [
+    "Ø 22 cm"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Personen",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8 pt #7d6b69"
+   ],
+   "source": [
+    "10 bis 12 Personen"
+   ],
+   "translation": [
+    "da 10 a 12 persone"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9 pt fett #4a2c2a"
+   ],
+   "source": [
+    "Ø 26 cm"
+   ],
+   "translation": [
+    "Ø 26 cm"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Personen",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8 pt #7d6b69"
+   ],
+   "source": [
+    "14 bis 16 Personen"
+   ],
+   "translation": [
+    "da 14 a 16 persone"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Tortenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 21 pt #4a2c2a"
+   ],
+   "source": [
+    "Schwarzwälder Kirschtorte"
+   ],
+   "translation": [
+    "Torta Foresta Nera"
+   ],
+   "style": "Tortenname"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Beschrieb",
+   "info": "Mengentext 75×9.5 mm",
+   "runs": [
+    "Lato 8.2 pt #7d6b69"
+   ],
+   "source": [
+    "Schokoladenbiskuit, Kirschen, Kirsch und viel Rahm"
+   ],
+   "translation": [
+    "Pan di Spagna al cioccolato, ciliegie, kirsch e tanta panna"
+   ],
+   "style": "Beschrieb"
+  },
+  {
+   "key": "cell/20/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Ø 18 cm",
+   "translation": "Ø 18 cm"
+  },
+  {
+   "key": "cell/20/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Ø 22 cm",
+   "translation": "Ø 22 cm"
+  },
+  {
+   "key": "cell/20/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Ø 26 cm",
+   "translation": "Ø 26 cm"
+  },
+  {
+   "key": "cell/20/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A2",
+   "source": "CHF 42.–",
+   "translation": "CHF 42.–"
+  },
+  {
+   "key": "cell/20/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B2",
+   "source": "CHF 58.–",
+   "translation": "CHF 58.–"
+  },
+  {
+   "key": "cell/20/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C2",
+   "source": "CHF 76.–",
+   "translation": "CHF 76.–"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Tortenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 21 pt #4a2c2a"
+   ],
+   "source": [
+    "Kirschtorte nach Zuger Art"
+   ],
+   "translation": [
+    "Torta al kirsch alla zughese"
+   ],
+   "style": "Tortenname"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Beschrieb",
+   "info": "Mengentext 75×9.5 mm",
+   "runs": [
+    "Lato 8.2 pt #7d6b69"
+   ],
+   "source": [
+    "Japonais-Böden, Buttercreme und Biskuit mit Kirsch"
+   ],
+   "translation": [
+    "Dischi japonais, crema al burro e pan di Spagna al kirsch"
+   ],
+   "style": "Beschrieb"
+  },
+  {
+   "key": "cell/25/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Ø 18 cm",
+   "translation": "Ø 18 cm"
+  },
+  {
+   "key": "cell/25/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Ø 22 cm",
+   "translation": "Ø 22 cm"
+  },
+  {
+   "key": "cell/25/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Ø 26 cm",
+   "translation": "Ø 26 cm"
+  },
+  {
+   "key": "cell/25/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A2",
+   "source": "CHF 44.–",
+   "translation": "CHF 44.–"
+  },
+  {
+   "key": "cell/25/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B2",
+   "source": "CHF 60.–",
+   "translation": "CHF 60.–"
+  },
+  {
+   "key": "cell/25/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C2",
+   "source": "CHF 78.–",
+   "translation": "CHF 78.–"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Tortenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 21 pt #4a2c2a"
+   ],
+   "source": [
+    "Erdbeer-Rahmtorte"
+   ],
+   "translation": [
+    "Torta alle fragole"
+   ],
+   "style": "Tortenname"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Beschrieb",
+   "info": "Mengentext 75×9.5 mm",
+   "runs": [
+    "Lato 8.2 pt #7d6b69"
+   ],
+   "source": [
+    "Vanillebiskuit, frische Erdbeeren und Rahm, von Mai bis August"
+   ],
+   "translation": [
+    "Pan di Spagna alla vaniglia, fragole fresche e panna, da maggio ad agosto"
+   ],
+   "style": "Beschrieb"
+  },
+  {
+   "key": "cell/30/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Ø 18 cm",
+   "translation": "Ø 18 cm"
+  },
+  {
+   "key": "cell/30/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Ø 22 cm",
+   "translation": "Ø 22 cm"
+  },
+  {
+   "key": "cell/30/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Ø 26 cm",
+   "translation": "Ø 26 cm"
+  },
+  {
+   "key": "cell/30/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A2",
+   "source": "CHF 40.–",
+   "translation": "CHF 40.–"
+  },
+  {
+   "key": "cell/30/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B2",
+   "source": "CHF 56.–",
+   "translation": "CHF 56.–"
+  },
+  {
+   "key": "cell/30/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C2",
+   "source": "CHF 72.–",
+   "translation": "CHF 72.–"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Tortenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 21 pt #4a2c2a"
+   ],
+   "source": [
+    "Schokoladen-Trüffeltorte"
+   ],
+   "translation": [
+    "Torta al tartufo di cioccolato"
+   ],
+   "style": "Tortenname"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Beschrieb",
+   "info": "Mengentext 75×9.5 mm",
+   "runs": [
+    "Lato 8.2 pt #7d6b69"
+   ],
+   "source": [
+    "Dunkle Ganache, Schokoladenbiskuit und ein Hauch Blattgold"
+   ],
+   "translation": [
+    "Ganache fondente, pan di Spagna al cioccolato e un tocco d’oro"
+   ],
+   "style": "Beschrieb"
+  },
+  {
+   "key": "cell/35/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Ø 18 cm",
+   "translation": "Ø 18 cm"
+  },
+  {
+   "key": "cell/35/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Ø 22 cm",
+   "translation": "Ø 22 cm"
+  },
+  {
+   "key": "cell/35/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Ø 26 cm",
+   "translation": "Ø 26 cm"
+  },
+  {
+   "key": "cell/35/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A2",
+   "source": "CHF 46.–",
+   "translation": "CHF 46.–"
+  },
+  {
+   "key": "cell/35/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B2",
+   "source": "CHF 62.–",
+   "translation": "CHF 62.–"
+  },
+  {
+   "key": "cell/35/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C2",
+   "source": "CHF 82.–",
+   "translation": "CHF 82.–"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Tortenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 21 pt #4a2c2a"
+   ],
+   "source": [
+    "Himbeer-Mousse-Torte"
+   ],
+   "translation": [
+    "Torta mousse ai lamponi"
+   ],
+   "style": "Tortenname"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Beschrieb",
+   "info": "Mengentext 75×9.5 mm",
+   "runs": [
+    "Lato 8.2 pt #7d6b69"
+   ],
+   "source": [
+    "Himbeermousse auf Mandelboden mit glänzender Spiegelglasur"
+   ],
+   "translation": [
+    "Mousse di lamponi su base alle mandorle con glassa a specchio"
+   ],
+   "style": "Beschrieb"
+  },
+  {
+   "key": "cell/40/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Ø 18 cm",
+   "translation": "Ø 18 cm"
+  },
+  {
+   "key": "cell/40/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Ø 22 cm",
+   "translation": "Ø 22 cm"
+  },
+  {
+   "key": "cell/40/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Ø 26 cm",
+   "translation": "Ø 26 cm"
+  },
+  {
+   "key": "cell/40/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A2",
+   "source": "CHF 44.–",
+   "translation": "CHF 44.–"
+  },
+  {
+   "key": "cell/40/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B2",
+   "source": "CHF 60.–",
+   "translation": "CHF 60.–"
+  },
+  {
+   "key": "cell/40/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C2",
+   "source": "CHF 78.–",
+   "translation": "CHF 78.–"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Tortenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 21 pt #4a2c2a"
+   ],
+   "source": [
+    "Rüeblitorte"
+   ],
+   "translation": [
+    "Torta di carote"
+   ],
+   "style": "Tortenname"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Beschrieb",
+   "info": "Mengentext 75×9.5 mm",
+   "runs": [
+    "Lato 8.2 pt #7d6b69"
+   ],
+   "source": [
+    "Saftig mit Haselnüssen, Zuckerglasur und Marzipan-Rüebli"
+   ],
+   "translation": [
+    "Morbida, con nocciole, glassa di zucchero e carotine di marzapane"
+   ],
+   "style": "Beschrieb"
+  },
+  {
+   "key": "cell/45/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Ø 18 cm",
+   "translation": "Ø 18 cm"
+  },
+  {
+   "key": "cell/45/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Ø 22 cm",
+   "translation": "Ø 22 cm"
+  },
+  {
+   "key": "cell/45/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Ø 26 cm",
+   "translation": "Ø 26 cm"
+  },
+  {
+   "key": "cell/45/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle A2",
+   "source": "CHF 38.–",
+   "translation": "CHF 38.–"
+  },
+  {
+   "key": "cell/45/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle B2",
+   "source": "CHF 52.–",
+   "translation": "CHF 52.–"
+  },
+  {
+   "key": "cell/45/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Preistabelle",
+   "info": "Tabellenzelle C2",
+   "source": "CHF 68.–",
+   "translation": "CHF 68.–"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Torten",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8 pt #7d6b69"
+   ],
+   "source": [
+    "Preise in CHF · Bestellung bis drei Tage im Voraus · Bestellschein auf der Rückseite"
+   ],
+   "translation": [
+    "Prezzi in CHF · Ordinazione tre giorni prima · Modulo d’ordine sul retro"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 44 pt #4a2c2a"
+   ],
+   "source": [
+    "Bestellschein"
+   ],
+   "translation": [
+    "Modulo d’ordine"
+   ]
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9 pt #7d6b69"
+   ],
+   "source": [
+    "Bitte mindestens drei Tage im Voraus bestellen."
+   ],
+   "translation": [
+    "Si prega di ordinare almeno tre giorni prima."
+   ]
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "NAME, VORNAME"
+   ],
+   "translation": [
+    "COGNOME, NOME"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "TELEFON"
+   ],
+   "translation": [
+    "TELEFONO"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "E-MAIL"
+   ],
+   "translation": [
+    "E-MAIL"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "ABHOLDATUM UND UHRZEIT"
+   ],
+   "translation": [
+    "DATA E ORA DI RITIRO"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 26 pt #4a2c2a"
+   ],
+   "source": [
+    "Ihre Bestellung"
+   ],
+   "translation": [
+    "Il Suo ordine"
+   ]
+  },
+  {
+   "key": "cell/68/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Bestelltabelle",
+   "info": "Tabellenzelle A1",
+   "source": "Torte",
+   "translation": "Torta"
+  },
+  {
+   "key": "cell/68/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Bestelltabelle",
+   "info": "Tabellenzelle B1",
+   "source": "Grösse (Ø)",
+   "translation": "Misura (Ø)"
+  },
+  {
+   "key": "cell/68/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Bestelltabelle",
+   "info": "Tabellenzelle C1",
+   "source": "Anzahl",
+   "translation": "Quantità"
+  },
+  {
+   "key": "cell/68/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Bestelltabelle",
+   "info": "Tabellenzelle D1",
+   "source": "Schriftzug auf dem Schokoladetäfeli",
+   "translation": "Scritta sulla placchetta di cioccolato"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "ABHOLUNG ODER LIEFERUNG"
+   ],
+   "translation": [
+    "RITIRO O CONSEGNA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9 pt #4a2c2a"
+   ],
+   "source": [
+    "Abholung im Laden"
+   ],
+   "translation": [
+    "Ritiro in negozio"
+   ]
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9 pt #4a2c2a"
+   ],
+   "source": [
+    "Lieferung (Umkreis 10 km, CHF 12.–)"
+   ],
+   "translation": [
+    "Consegna (entro 10 km, CHF 12.–)"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "LIEFERADRESSE"
+   ],
+   "translation": [
+    "INDIRIZZO DI CONSEGNA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 150 #4a2c2a"
+   ],
+   "source": [
+    "BEMERKUNGEN, ALLERGIEN"
+   ],
+   "translation": [
+    "OSSERVAZIONI, ALLERGIE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 22 pt #4a2c2a"
+   ],
+   "source": [
+    "Gut zu wissen"
+   ],
+   "translation": [
+    "Buono a sapersi"
+   ]
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Hinweise",
+   "info": "Mengentext 118×22 mm",
+   "runs": [
+    "Lato 8.5 pt #4a2c2a"
+   ],
+   "source": [
+    "Alle Torten auch glutenfrei oder laktosefrei (Aufpreis CHF 6.–)."
+   ],
+   "translation": [
+    "Tutte le torte anche senza glutine o lattosio (supplemento CHF 6.–)."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/81/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Hinweise",
+   "info": "Mengentext 118×22 mm",
+   "runs": [
+    "Lato 8.5 pt #4a2c2a"
+   ],
+   "source": [
+    "Schriftzug, Kerzen und Wunderkerze schenken wir Ihnen gerne dazu."
+   ],
+   "translation": [
+    "Scritta, candeline e stellina scintillante sono in omaggio."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/81/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Hinweise",
+   "info": "Mengentext 118×22 mm",
+   "runs": [
+    "Lato 8.5 pt #4a2c2a"
+   ],
+   "source": [
+    "Torten nach eigenem Wunsch auf Anfrage – wir beraten Sie gerne."
+   ],
+   "translation": [
+    "Torte su misura su richiesta – La consigliamo volentieri."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Öffnungszeiten",
+   "info": "Mengentext 44×30 mm",
+   "runs": [
+    "Lato 8.5 pt fett #4a2c2a"
+   ],
+   "source": [
+    "Öffnungszeiten"
+   ],
+   "translation": [
+    "Orari di apertura"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/82/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Öffnungszeiten",
+   "info": "Mengentext 44×30 mm",
+   "runs": [
+    "Lato 8.5 pt #4a2c2a"
+   ],
+   "source": [
+    "Di–Fr 7–18.30 Uhr"
+   ],
+   "translation": [
+    "mar–ven 7–18.30"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/82/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Öffnungszeiten",
+   "info": "Mengentext 44×30 mm",
+   "runs": [
+    "Lato 8.5 pt #4a2c2a"
+   ],
+   "source": [
+    "Sa 7–16 Uhr"
+   ],
+   "translation": [
+    "sab 7–16"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Bestellschein",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8.5 pt fett #4a2c2a"
+   ],
+   "source": [
+    "Konditorei Amélie · Marktgasse 14 · 9000 St. Gallen · 071 555 26 80 · konditorei-amelie.ch"
+   ],
+   "translation": [
+    "Pasticceria Amélie · Via del Mercato 14 · 6500 Bellinzona · 091 555 26 80 · pasticceria-amelie.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Torten",
+   "kind": "name",
+   "page": 1,
+   "source": "Torten",
+   "translation": "Torte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund rosé",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund rosé",
+   "translation": "Sfondo rosa",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Forme",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Feld Grössen",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Grössen",
+   "translation": "Riquadro misure",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Grössenkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Grössenkreis",
+   "translation": "Cerchio misura",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Tortenkarte",
+   "kind": "name",
+   "page": 1,
+   "source": "Tortenkarte",
+   "translation": "Scheda torta",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Bilder",
+   "kind": "name",
+   "page": 1,
+   "source": "Bilder",
+   "translation": "Immagini",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Bild Schwarzwälder Kirschtorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Schwarzwälder Kirschtorte",
+   "translation": "Immagine Torta Foresta Nera",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Kirschtorte nach Zuger Art",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Kirschtorte nach Zuger Art",
+   "translation": "Immagine Torta al kirsch alla zughese",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Erdbeer-Rahmtorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Erdbeer-Rahmtorte",
+   "translation": "Immagine Torta alle fragole",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Schokoladen-Trüffeltorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Schokoladen-Trüffeltorte",
+   "translation": "Immagine Torta al tartufo di cioccolato",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Himbeer-Mousse-Torte",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Himbeer-Mousse-Torte",
+   "translation": "Immagine Torta mousse ai lamponi",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Rüeblitorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Rüeblitorte",
+   "translation": "Immagine Torta di carote",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Konditorei",
+   "kind": "name",
+   "page": 1,
+   "source": "Konditorei",
+   "translation": "Pasticceria",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Grösse",
+   "kind": "name",
+   "page": 1,
+   "source": "Grösse",
+   "translation": "Misura",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Personen",
+   "kind": "name",
+   "page": 1,
+   "source": "Personen",
+   "translation": "Persone",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Tortenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Tortenname",
+   "translation": "Nome della torta",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Beschrieb",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschrieb",
+   "translation": "Descrizione",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Preistabelle",
+   "kind": "name",
+   "page": 1,
+   "source": "Preistabelle",
+   "translation": "Tabella prezzi",
+   "info": "Tabelle (6×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Piè di pagina",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bestellschein",
+   "kind": "name",
+   "page": 2,
+   "source": "Bestellschein",
+   "translation": "Modulo d’ordine",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 2,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopfband",
+   "translation": "Fascia intestazione",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Riga di scrittura",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 2,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Feld Hinweise",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld Hinweise",
+   "translation": "Riquadro note",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bild Himbeertorte",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Himbeertorte",
+   "translation": "Immagine torta ai lamponi",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bild Himbeertorte Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Himbeertorte Rahmen",
+   "translation": "Cornice immagine torta ai lamponi",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 2,
+   "source": "Feldname",
+   "translation": "Etichetta campo",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Bestelltabelle",
+   "kind": "name",
+   "page": 2,
+   "source": "Bestelltabelle",
+   "translation": "Tabella ordine",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Auswahl",
+   "kind": "name",
+   "page": 2,
+   "source": "Auswahl",
+   "translation": "Opzione",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Hinweise",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweise",
+   "translation": "Note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Öffnungszeiten",
+   "kind": "name",
+   "page": 2,
+   "source": "Öffnungszeiten",
+   "translation": "Orari di apertura",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 2,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Tortenname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tortenname",
+   "translation": "Nome della torta"
+  },
+  {
+   "key": "style/paragraph/Beschrieb",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschrieb",
+   "translation": "Descrizione"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Nota"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Etichetta campo"
+  }
+ ]
+}

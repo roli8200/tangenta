@@ -1,0 +1,601 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Lesezeichen-Kinder.vte",
+  "sourceHash": "b56a9d37e3f14458",
+  "language": "it",
+  "title": {
+    "source": "Lesezeichen für Kinder (4 auf A4)",
+    "translation": "Segnalibri per bambini (4 per foglio)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #F2A33A"
+      ],
+      "source": [
+        "Nur noch"
+      ],
+      "translation": [
+        "Solo un altro"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #FFFFFF"
+      ],
+      "source": [
+        "ein Kapitel!"
+      ],
+      "translation": [
+        "capitolo!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Kleintext",
+      "info": "Mengentext 48×9 mm",
+      "runs": [
+        "Atkinson Hyperlegible 7.6 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Lesen unter der Bettdecke zählt doppelt."
+      ],
+      "translation": [
+        "Leggere sotto le coperte vale doppio."
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Lesesterne Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "Meine Lesesterne"
+      ],
+      "translation": [
+        "Le mie stelle di lettura"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Besitzer Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Dieses Buch gehört:"
+      ],
+      "translation": [
+        "Questo libro appartiene a:"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #F6C945"
+      ],
+      "source": [
+        "Bücher sind"
+      ],
+      "translation": [
+        "I libri sono"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #FFFFFF"
+      ],
+      "source": [
+        "Raketen für"
+      ],
+      "translation": [
+        "razzi per"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #FFFFFF"
+      ],
+      "source": [
+        "den Kopf."
+      ],
+      "translation": [
+        "la mente."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Kleintext",
+      "info": "Mengentext 48×9 mm",
+      "runs": [
+        "Atkinson Hyperlegible 7.6 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Jede Seite bringt dich weiter."
+      ],
+      "translation": [
+        "Ogni pagina ti porta più lontano."
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Lesesterne Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "Meine Lesesterne"
+      ],
+      "translation": [
+        "Le mie stelle di lettura"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Besitzer Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Dieses Buch gehört:"
+      ],
+      "translation": [
+        "Questo libro appartiene a:"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #7FE0D2"
+      ],
+      "source": [
+        "Tauch ein in"
+      ],
+      "translation": [
+        "Tuffati in"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #FFFFFF"
+      ],
+      "source": [
+        "eine Geschichte!"
+      ],
+      "translation": [
+        "una storia!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Kleintext",
+      "info": "Mengentext 48×9 mm",
+      "runs": [
+        "Atkinson Hyperlegible 7.6 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Wer liest, entdeckt neue Welten."
+      ],
+      "translation": [
+        "Chi legge scopre nuovi mondi."
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Lesesterne Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "Meine Lesesterne"
+      ],
+      "translation": [
+        "Le mie stelle di lettura"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Besitzer Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Dieses Buch gehört:"
+      ],
+      "translation": [
+        "Questo libro appartiene a:"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #F08A4B"
+      ],
+      "source": [
+        "Hier habe ich"
+      ],
+      "translation": [
+        "Ho letto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Spruch 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 17 pt #FFF6E5"
+      ],
+      "source": [
+        "aufgehört …"
+      ],
+      "translation": [
+        "fino a qui…"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Kleintext",
+      "info": "Mengentext 48×9 mm",
+      "runs": [
+        "Atkinson Hyperlegible 7.6 pt kursiv #FFF6E5"
+      ],
+      "source": [
+        "Bitte nicht wecken – ich lese!"
+      ],
+      "translation": [
+        "Non svegliarmi – sto leggendo!"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Lesesterne Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt fett Sperrung 60 #FFF6E5"
+      ],
+      "source": [
+        "Meine Lesesterne"
+      ],
+      "translation": [
+        "Le mie stelle di lettura"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Besitzer Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7 pt #FFF6E5"
+      ],
+      "source": [
+        "Dieses Buch gehört:"
+      ],
+      "translation": [
+        "Questo libro appartiene a:"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Lesezeichen",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 6.5 pt #9A9A9A"
+      ],
+      "source": [
+        "Lesezeichen 60 × 190 mm · an den Schnittmarken ausschneiden, nach Wunsch laminieren und oben lochen"
+      ],
+      "translation": [
+        "Segnalibri 60 × 190 mm · ritagliare lungo i segni di taglio, plastificare a piacere e forare in alto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Lesezeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesezeichen",
+      "translation": "Segnalibri",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lesezeichen Fuchs",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesezeichen Fuchs",
+      "translation": "Segnalibro volpe",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Grundfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Grundfläche",
+      "translation": "Base",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Bild lz-fuchs",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild lz-fuchs",
+      "translation": "Immagine volpe",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Sfumatura",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Übergang unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang unten",
+      "translation": "Sfumatura inferiore",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Lochmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Lochmarke",
+      "translation": "Segno foro",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "names/Spruch {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Spruch {}",
+      "translation": "Frase {}",
+      "info": "Namensmuster für 9 Objekte (Spruch 1 … Spruch 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kleintext",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleintext",
+      "translation": "Testo piccolo",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Lesesterne Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesesterne Titel",
+      "translation": "Titolo stelle",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "names/Lesestern {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Lesestern {}",
+      "translation": "Stella {}",
+      "info": "Namensmuster für 20 Objekte (Lesestern 1 … Lesestern 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Besitzer Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Besitzer Text",
+      "translation": "Testo proprietario",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Besitzer Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Besitzer Linie",
+      "translation": "Linea proprietario",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "names/Schnittmarken {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Schnittmarken {}",
+      "translation": "Segni di taglio {}",
+      "info": "Namensmuster für 4 Objekte (Schnittmarken 1 … Schnittmarken 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lesezeichen Weltall",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesezeichen Weltall",
+      "translation": "Segnalibro spazio",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild lz-weltall",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild lz-weltall",
+      "translation": "Immagine spazio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Lesezeichen Meer",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesezeichen Meer",
+      "translation": "Segnalibro mare",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild lz-meer",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild lz-meer",
+      "translation": "Immagine mare",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Lesezeichen Drache",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesezeichen Drache",
+      "translation": "Segnalibro drago",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild lz-drache",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild lz-drache",
+      "translation": "Immagine drago",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    }
+  ]
+}

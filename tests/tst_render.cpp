@@ -13,6 +13,7 @@
 #include "Page.h"
 #include "RectangleObject.h"
 #include "Fire3D.h"
+#include "Print3D.h"
 #include "Render3D.h"
 #include "Scene3D.h"
 #include "Serialization.h"
@@ -176,6 +177,25 @@ f 2 6 7 3
 f 3 7 8 4
 f 4 8 5 1
 )";
+
+
+Scene printScene()
+{
+    // Druckprobe: abgerundeter Quader und eine Kugel, gedreht, Schatten auf der Seite
+    Scene s;
+    QPainterPath plate;
+    plate.addRoundedRect(QRectF(-20, -12, 40, 24), 4, 4);
+    Body b = profileBody(plate, Color(40, 110, 200), 8);
+    b.geometry.bevel = BevelShape::Round;
+    b.geometry.bevelWidth = 2;
+    b.geometry.bevelDepth = 2;
+    s.bodies << b;
+    Material red;
+    red.color = Color(210, 50, 40);
+    s.bodies << primitiveBody(Primitive::Sphere, QPointF(16, -8), 14, red);
+    s.rotation = {18, -22, 0};
+    return s;
+}
 
 } // namespace
 
@@ -1790,6 +1810,304 @@ private slots:
             qInfo("%s: %.0f ms (%dx%d, %d Abtastwerte)", qPrintable(backendName(gb)), r.milliseconds, r.image.width(), r.image.height(), r.samples);
             saveDemo(r.image, QStringLiteral("zeit-") + backendName(gb).remove(QLatin1Char(' ')));
         }
+    }
+
+    // --- Druck und Export in hoher Auflösung (Stufe 5) -------------------------------------------------
+
+    void printSettingsRoundTrip()
+    {
+        Scene s;
+        s.bodies << primitiveBody(Primitive::Sphere, QPointF(0, 0), 20, Material());
+        s.output.mode = PrintOutput::Mode::Vector;
+        s.output.dpi = 1200;
+        s.output.samples = 128;
+        s.output.sharpEdges = false;
+        QVERIFY(Scene::fromJson(s.toJson()) == s);
+        // ältere Dateien ohne Ausgabe: Vorgaben (600 dpi, Abtastwerte nach Qualität, Kante als Vektor)
+        QJsonObject j = s.toJson();
+        j.remove(QStringLiteral("output"));
+        QVERIFY(Scene::fromJson(j).output == PrintOutput());
+        QCOMPARE(PrintOutput().dpi, 600.0);
+        QVERIFY(PrintOutput().sharpEdges);
+        // im Dokument (Eigenschaften des 3D-Objekts)
+        const Object3D o(s);
+        QJsonObject props;
+        o.writeProperties(props);
+        Object3D back;
+        back.readProperties(props);
+        QVERIFY(back.scene().output == s.output);
+    }
+
+    // Kacheln: dieselben Strahlen und Zufallszahlen wie im ganzen Bild, also nahtlos; Schein aus dem Ganzen
+    void tilesMatchWholeImage()
+    {
+        Scene s = printScene();
+        s.camera.bloom = 0.0;
+        const QRectF bounds = Object3D(s).renderBounds();
+        RenderRequest r;
+        r.scene = s;
+        r.size = QSize(int(std::ceil(bounds.width() * 4)), int(std::ceil(bounds.height() * 4)));
+        r.area = QRectF(bounds.topLeft(), QSizeF(r.size) / 4.0);
+        r.samples = 4;
+        r.denoise = false;
+        r.backend = Backend::Cpu;
+        auto tiled = [&](const RenderRequest& req, int* count, QSize* largest) {
+            QImage out(req.size, QImage::Format_ARGB32_Premultiplied);
+            out.fill(Qt::transparent);
+            TileOptions to;
+            to.tile = 64;
+            to.margin = 8;
+            const RenderResult tr = renderTiles(req, to, [&](const QImage& image, const QRect& imageRect, const QRect& tileRect) {
+                ++*count;
+                *largest = largest->expandedTo(image.size());
+                QPainter p(&out);
+                p.setCompositionMode(QPainter::CompositionMode_Source);
+                p.drawImage(tileRect.topLeft(), image, tileRect.translated(-imageRect.topLeft()));
+                return true;
+            });
+            return tr.cancelled ? QImage() : out;
+        };
+        const RenderResult whole = render(r);
+        int count = 0;
+        QSize largest;
+        const QImage t = tiled(r, &count, &largest);
+        QVERIFY(!t.isNull());
+        QVERIFY2(count >= 6, qPrintable(QString::number(count)));
+        QVERIFY2(largest.width() <= 64 + 16 && largest.height() <= 64 + 16, qPrintable(QStringLiteral("%1x%2").arg(largest.width()).arg(largest.height())));
+        const double same = meanDiff(whole.image, t);
+        QVERIFY2(same < 0.05, qPrintable(QString::number(same)));
+        // Mit Schein (Leuchten über Weiss): aus einem verkleinerten Bild des Ganzen, ohne Kanten an den Kachelgrenzen
+        s.camera.bloom = 80.0;
+        s.bodies[1].parts[0].material.glow = 100.0;
+        r.scene = s;
+        const RenderResult glowing = render(r);
+        count = 0;
+        const QImage tg = tiled(r, &count, &largest);
+        const double glow = meanDiff(glowing.image, tg);
+        QVERIFY2(glow < 1.5, qPrintable(QString::number(glow)));
+        saveDemo(tg, QStringLiteral("druck-kacheln-schein"));
+    }
+
+    // Silhouette: Potrace-Umriss der doppelt feinen Maske liegt auf der gerechneten Kante (< 0,5 Bildpunkt)
+    void printSilhouetteMatchesEdge()
+    {
+        Scene s = printScene();
+        s.environment.groundShadow = false;
+        s.camera.bloom = 0.0;
+        const double ppm = 6.0;
+        const QRectF bounds = Object3D(s).renderBounds();
+        RenderRequest r;
+        r.scene = s;
+        r.size = QSize(int(std::ceil(bounds.width() * ppm)), int(std::ceil(bounds.height() * ppm)));
+        r.area = QRectF(bounds.topLeft(), QSizeF(r.size) / ppm);
+        r.samples = 2;
+        r.denoise = false;
+        r.backend = Backend::Cpu;
+        PrintOptions po;
+        po.tile = 128;
+        QList<PrintTile> tiles;
+        const PrintResult pr = renderPrint(r, po, [&](PrintTile&& t) {
+            tiles << t;
+            return true;
+        });
+        QVERIFY(!pr.render.cancelled);
+        QVERIFY(!pr.silhouette.isEmpty());
+        QCOMPARE(pr.maskScale, 2.0);
+        QVERIFY(pr.tiles >= 4);
+        // Vergleich: Deckung bei 64 gestreuten Abtastwerten je Bildpunkt gegen den Umriss, gleich gerastert
+        RenderRequest ref = r;
+        ref.samples = 64;
+        const QImage A = render(ref).image;
+        QImage C(r.size, QImage::Format_ARGB32_Premultiplied);
+        C.fill(Qt::transparent);
+        {
+            QPainter p(&C);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.scale(ppm, ppm);
+            p.translate(-r.area.topLeft());
+            p.fillPath(pr.silhouette, Qt::black);
+        }
+        double sum = 0.0, worst = 0.0;
+        for (int y = 0; y < A.height(); ++y)
+            for (int x = 0; x < A.width(); ++x) {
+                const double d = std::abs(qAlpha(A.pixel(x, y)) - qAlpha(C.pixel(x, y))) / 255.0;
+                sum += d;
+                worst = std::max(worst, d);
+            }
+        // Fläche zwischen beiden Kanten / Länge der Kante = mittlere Verschiebung in Bildpunkten
+        const double shift = sum / (pr.silhouette.length() * ppm);
+        QVERIFY2(shift < 0.3, qPrintable(QString::number(shift)));
+        QVERIFY2(worst < 0.75, qPrintable(QString::number(worst)));
+        // Körper deckend (keine Transparenz in der Ausgabe), Kacheln höchstens eine Kachel plus Überlappung
+        for (const PrintTile& t : std::as_const(tiles)) {
+            if (!t.body.isNull()) {
+                QVERIFY(!t.body.hasAlphaChannel());
+                QCOMPARE(t.body.size(), t.bodyRect.size());
+                QVERIFY(t.bodyRect.width() <= 129 && t.bodyRect.height() <= 129);
+            }
+            QVERIFY(t.rect.width() <= 128 && t.rect.height() <= 128);
+        }
+        qInfo("Silhouette: mittlere Abweichung %.3f, höchstens %.2f Bildpunkte, %d Elemente", shift, worst, int(pr.silhouette.elementCount()));
+    }
+
+    // Schatten auf der Seite gehören nicht zu den Körpern: weich und unbeschnitten; zusammengesetzt wie das ganze Bild
+    void printSplitKeepsShadow()
+    {
+        Scene s = printScene();
+        s.environment.groundShadow = true;
+        s.environment.shadowOpacity = 80.0;
+        s.camera.bloom = 0.0;
+        const double ppm = 5.0;
+        const QRectF bounds = Object3D(s).renderBounds();
+        RenderRequest r;
+        r.scene = s;
+        r.size = QSize(int(std::ceil(bounds.width() * ppm)), int(std::ceil(bounds.height() * ppm)));
+        r.area = QRectF(bounds.topLeft(), QSizeF(r.size) / ppm);
+        r.samples = 8;
+        r.denoise = false;
+        r.backend = Backend::Cpu;
+        const RenderResult whole = render(r);
+        PrintOptions po;
+        po.tile = 96;
+        QList<PrintTile> tiles;
+        const PrintResult pr = renderPrint(r, po, [&](PrintTile&& t) {
+            tiles << t;
+            return true;
+        });
+        QVERIFY(!pr.silhouette.isEmpty());
+        // wie die Ausgabe zusammensetzen: Rest unbeschnitten, Körper in der Silhouette (Kantenglättung wie ein Betrachter)
+        QImage comp(r.size, QImage::Format_ARGB32_Premultiplied);
+        comp.fill(Qt::transparent);
+        {
+            QPainter p(&comp);
+            for (const PrintTile& t : std::as_const(tiles))
+                if (!t.rest.isNull())
+                    p.drawImage(t.rect.topLeft(), t.rest);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.scale(ppm, ppm);
+            p.translate(-r.area.topLeft());
+            p.setClipPath(pr.silhouette);
+            p.resetTransform();
+            for (const PrintTile& t : std::as_const(tiles))
+                if (!t.body.isNull())
+                    p.drawImage(t.bodyRect.topLeft(), t.body);
+        }
+        const double diff = meanDiff(whole.image, comp);
+        QVERIFY2(diff < 1.5, qPrintable(QString::number(diff)));
+        saveDemo(comp, QStringLiteral("druck-zusammengesetzt"));
+        // Schatten ausserhalb der Silhouette: im Rest vorhanden und so dunkel wie im ganzen Bild
+        int shadow = 0, kept = 0;
+        for (int y = 0; y < r.size.height(); ++y)
+            for (int x = 0; x < r.size.width(); ++x) {
+                const QPointF mm = r.area.topLeft() + QPointF(x + 0.5, y + 0.5) / ppm;
+                if (qAlpha(whole.image.pixel(x, y)) < 60 || pr.silhouette.intersects(QRectF(mm - QPointF(0.4, 0.4), QSizeF(0.8, 0.8))))
+                    continue;
+                ++shadow;
+                if (std::abs(qAlpha(comp.pixel(x, y)) - qAlpha(whole.image.pixel(x, y))) < 12)
+                    ++kept;
+            }
+        QVERIFY2(shadow > 100, qPrintable(QString::number(shadow)));
+        QVERIFY2(kept >= shadow * 0.98, qPrintable(QStringLiteral("%1 von %2").arg(kept).arg(shadow)));
+    }
+
+    // Abbrechen hält die Rechnung an, ohne alle Kacheln zu liefern
+    void printCancelStops()
+    {
+        Scene s = printScene();
+        const QRectF bounds = Object3D(s).renderBounds();
+        RenderRequest r;
+        r.scene = s;
+        r.size = QSize(int(std::ceil(bounds.width() * 4)), int(std::ceil(bounds.height() * 4)));
+        r.area = QRectF(bounds.topLeft(), QSizeF(r.size) / 4.0);
+        r.samples = 2;
+        r.backend = Backend::Cpu;
+        std::atomic<bool> cancel{false};
+        r.cancel = &cancel;
+        PrintOptions po;
+        po.tile = 32;
+        po.progress = [&](double f) {
+            if (f > 0.3)
+                cancel = true;
+        };
+        int delivered = 0;
+        const PrintResult pr = renderPrint(r, po, [&](PrintTile&&) {
+            ++delivered;
+            return true;
+        });
+        QVERIFY(pr.render.cancelled);
+        const int all = ((r.size.width() + 31) / 32) * ((r.size.height() + 31) / 32);
+        QVERIFY2(delivered > 0 && delivered < all, qPrintable(QStringLiteral("%1 von %2").arg(delivered).arg(all)));
+    }
+
+    // Vektor vereinfacht: ein gedrehter Quader zerfällt in seine drei sichtbaren Seiten (gleich ausgerichtete Facetten
+    // vereinigt), eine Kugel in schattierte Bänder; Schatten in Stufen; nur Flächen, kein Bild
+    void vectorOutputFacets()
+    {
+        Scene s;
+        Body box = primitiveBody(Primitive::Box, QPointF(0, 0), 30, Material());
+        box.parts[0].material.color = Color(60, 140, 220);
+        s.bodies << box;
+        s.rotation = {25, -35, 0};
+        QVERIFY(vectorApplies(s));
+        const QRectF bounds = Object3D(s).renderBounds();
+        RenderRequest r;
+        r.scene = s;
+        r.area = bounds;
+        r.size = QSize(int(std::ceil(bounds.width() * 10)), int(std::ceil(bounds.height() * 10)));
+        r.backend = Backend::Cpu;
+        const VectorResult v = renderVector(r, 0.3e6);
+        if (!qEnvironmentVariableIsEmpty("VEK_RENDER_DIR")) {
+            QImage out(int(bounds.width() * 8), int(bounds.height() * 8), QImage::Format_ARGB32_Premultiplied);
+            out.fill(Qt::transparent);
+            QPainter p(&out);
+            p.setRenderHint(QPainter::Antialiasing);
+            p.scale(8, 8);
+            p.translate(-bounds.topLeft());
+            for (const VectorFace& f : v.shadow)
+                p.fillPath(f.path, f.color);
+            p.setClipPath(v.silhouette);
+            for (const VectorFace& f : v.faces)
+                p.fillPath(f.path, f.color);
+            p.end();
+            saveDemo(out, QStringLiteral("druck-vektor"));
+        }
+        QVERIFY(!v.render.cancelled);
+        QVERIFY(!v.silhouette.isEmpty());
+        QVERIFY2(v.faces.size() >= 3 && v.faces.size() <= 6, qPrintable(QString::number(v.faces.size())));
+        QSet<QRgb> colors;
+        for (const VectorFace& f : v.faces)
+            colors << f.color.rgb();
+        QVERIFY(colors.size() >= 3);
+        QVERIFY2(v.shadow.size() >= 1 && v.shadow.size() <= 3, qPrintable(QString::number(v.shadow.size())));
+        for (const VectorFace& f : v.shadow)
+            QVERIFY(f.color.alpha() < 255 && f.color.red() == 0);
+        // die Flächen decken die Silhouette (in einem Raster nachgezählt)
+        const double ppm = 4.0;
+        QImage a(int(bounds.width() * ppm), int(bounds.height() * ppm), QImage::Format_ARGB32_Premultiplied);
+        QImage b = a;
+        a.fill(Qt::transparent);
+        b.fill(Qt::transparent);
+        {
+            QPainter p(&a), q(&b);
+            for (QPainter* x : {&p, &q}) {
+                x->scale(ppm, ppm);
+                x->translate(-bounds.topLeft());
+            }
+            p.fillPath(v.silhouette, Qt::black);
+            q.setClipPath(v.silhouette);
+            for (const VectorFace& f : v.faces)
+                q.fillPath(f.path, Qt::black);
+        }
+        QVERIFY2(meanDiff(a, b) < 1.0, qPrintable(QString::number(meanDiff(a, b))));
+        // Kugel: Bänder gleicher Helligkeit (mehr Flächen), Glas und Feuer gehen nicht als Vektor
+        Scene ball;
+        ball.bodies << primitiveBody(Primitive::Sphere, QPointF(0, 0), 30, Material());
+        r.scene = ball;
+        r.area = Object3D(ball).renderBounds();
+        const VectorResult vb = renderVector(r, 0.3e6);
+        QVERIFY2(vb.faces.size() >= 8, qPrintable(QString::number(vb.faces.size())));
+        ball.bodies[0].parts[0].material.transparency = 80.0;
+        QVERIFY(!vectorApplies(ball));
     }
 };
 

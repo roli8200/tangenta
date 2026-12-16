@@ -1,4 +1,5 @@
 #include "MosaicDialogs.h"
+#include "Theme.h"
 
 #include "Canvas.h"
 #include "ColorDialog.h"
@@ -92,7 +93,7 @@ QSpinBox* intSpin(QWidget* parent, int min, int max, int value)
 QPixmap previewPixmap(const QImage& image, const QSize& size)
 {
     QImage out(size, QImage::Format_ARGB32_Premultiplied);
-    out.fill(QColor(0xf0, 0xf0, 0xf0));
+    out.fill(theme::pick(QColor(0xf0, 0xf0, 0xf0), QColor(0x2a, 0x2c, 0x30)));
     if (!image.isNull()) {
         const QSize fit = image.size().scaled(size, Qt::KeepAspectRatio);
         QPainter p(&out);

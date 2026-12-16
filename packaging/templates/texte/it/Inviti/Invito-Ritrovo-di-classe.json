@@ -1,0 +1,528 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Einladungen/Einladung-Klassentreffen.vte",
+ "sourceHash": "fc5a383a3d57f770",
+ "language": "it",
+ "title": {
+  "source": "Einladung Klassentreffen",
+  "translation": "Invito – Ritrovo di classe"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE LA 26 pt #25478a"
+   ],
+   "source": [
+    "Klassentreffen"
+   ],
+   "translation": [
+    "Ritrovo di classe"
+   ]
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE LA 15 pt #c8382e"
+   ],
+   "source": [
+    "20 Jahre danach"
+   ],
+   "translation": [
+    "20 anni dopo"
+   ]
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Bildlegende",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE LA 6.5 pt #25478a"
+   ],
+   "source": [
+    "damals"
+   ],
+   "translation": [
+    "allora"
+   ]
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Bildlegende",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE LA 6.5 pt #25478a"
+   ],
+   "source": [
+    "heute"
+   ],
+   "translation": [
+    "oggi"
+   ]
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Einladungstext",
+   "info": "Mengentext 110×16 mm",
+   "runs": [
+    "Courier Prime 8.6 pt #2b2a28"
+   ],
+   "source": [
+    "Weisst du noch? Pultdeckel, Hellraumprojektor und Pausenbrot: Die Klasse 6b der Primarschule Seewil (Jahrgang 2007) trifft sich wieder!"
+   ],
+   "translation": [
+    "Ti ricordi? Banchi di legno, lavagna luminosa e merenda in ricreazione: la classe 6b della scuola elementare di Melano (anno 2007) si ritrova!"
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE LA 11 pt #c8382e"
+   ],
+   "source": [
+    "Samstag, 25. September"
+   ],
+   "translation": [
+    "Sabato 25 settembre"
+   ]
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Programm",
+   "info": "Mengentext 110×13.5 mm",
+   "runs": [
+    "Courier Prime 8.6 pt #2b2a28"
+   ],
+   "source": [
+    "16.00  Führung durchs alte Schulhaus"
+   ],
+   "translation": [
+    "16.00  Visita della vecchia scuola"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/98/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Programm",
+   "info": "Mengentext 110×13.5 mm",
+   "runs": [
+    "Courier Prime 8.6 pt #2b2a28"
+   ],
+   "source": [
+    "18.00  Apéro auf dem Pausenplatz"
+   ],
+   "translation": [
+    "18.00  Aperitivo nel cortile"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/98/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Programm",
+   "info": "Mengentext 110×13.5 mm",
+   "runs": [
+    "Courier Prime 8.6 pt #2b2a28"
+   ],
+   "source": [
+    "19.30  Abendessen im Restaurant Linde"
+   ],
+   "translation": [
+    "19.30  Cena al ristorante Tiglio"
+   ],
+   "style": "Programm"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Titel Talon",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE LA 12 pt #25478a"
+   ],
+   "source": [
+    "Anmeldung"
+   ],
+   "translation": [
+    "Iscrizione"
+   ]
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Talon Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7.6 pt #2b2a28"
+   ],
+   "source": [
+    "bis 31. August an Sandra Huber, Schulweg 3, 3654 Seewil"
+   ],
+   "translation": [
+    "entro il 31 agosto a Sandra Galli, Via Scuola 3, 6818 Melano"
+   ],
+   "style": "Talon"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Talon Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7.6 pt #2b2a28"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nome"
+   ],
+   "style": "Talon"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Talon Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7.6 pt #2b2a28"
+   ],
+   "source": [
+    "Ich komme gerne, mit Begleitung: ja / nein"
+   ],
+   "translation": [
+    "Vengo volentieri, in due: sì / no"
+   ],
+   "style": "Talon"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Talon Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7.6 pt #2b2a28"
+   ],
+   "source": [
+    "Ich bin leider verhindert"
+   ],
+   "translation": [
+    "Purtroppo non posso venire"
+   ],
+   "style": "Talon"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Einladung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladung",
+   "translation": "Invito",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karoraster",
+   "kind": "name",
+   "page": 1,
+   "source": "Karoraster",
+   "translation": "Quadretti",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karolinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Karolinie",
+   "translation": "Linea dei quadretti",
+   "info": "Kurve (73×)"
+  },
+  {
+   "key": "name/Heftrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Heftrand",
+   "translation": "Margine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterstreichung",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterstreichung",
+   "translation": "Sottolineatura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto",
+   "translation": "Foto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fotorand",
+   "kind": "name",
+   "page": 1,
+   "source": "Fotorand",
+   "translation": "Bordo della foto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Foto Schulzimmer",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Schulzimmer",
+   "translation": "Foto aula",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Klebeband",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebeband",
+   "translation": "Nastro adesivo",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Sofortbild leer",
+   "kind": "name",
+   "page": 1,
+   "source": "Sofortbild leer",
+   "translation": "Foto istantanea vuota",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Sofortbild",
+   "kind": "name",
+   "page": 1,
+   "source": "Sofortbild",
+   "translation": "Foto istantanea",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bildfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildfeld",
+   "translation": "Area immagine",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bildlegende",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildlegende",
+   "translation": "Didascalia",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Einladungstext",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladungstext",
+   "translation": "Testo d’invito",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Data",
+   "info": "Text"
+  },
+  {
+   "key": "name/Programm",
+   "kind": "name",
+   "page": 1,
+   "source": "Programm",
+   "translation": "Programma",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Scherensymbol",
+   "kind": "name",
+   "page": 1,
+   "source": "Scherensymbol",
+   "translation": "Simbolo forbici",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schere",
+   "kind": "name",
+   "page": 1,
+   "source": "Schere",
+   "translation": "Forbici",
+   "info": "Ellipse, Kurve (4×)"
+  },
+  {
+   "key": "name/Titel Talon",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Talon",
+   "translation": "Titolo tagliando",
+   "info": "Text"
+  },
+  {
+   "key": "name/Talon Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Talon Adresse",
+   "translation": "Indirizzo tagliando",
+   "info": "Text"
+  },
+  {
+   "key": "name/Talon Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Talon Name",
+   "translation": "Nome tagliando",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Riga di scrittura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Talon Auswahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Talon Auswahl",
+   "translation": "Opzione tagliando",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Testo"
+  },
+  {
+   "key": "style/paragraph/Programm",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Programm",
+   "translation": "Programma"
+  },
+  {
+   "key": "style/paragraph/Talon",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Talon",
+   "translation": "Tagliando"
+  }
+ ]
+}

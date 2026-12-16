@@ -36,7 +36,7 @@ RPM_NAMES = {'fc43': 'Fedora 43', 'el9': 'AlmaLinux / Rocky / RHEL 9', 'el10': '
              'suse.tw': 'openSUSE Tumbleweed', 'suse.lp160': 'openSUSE Leap 16'}
 # Zusatzpakete für alle Linux-Systeme (Vorlagen, Schriften, KI-Modelle), Reihenfolge wie die Texte 'extras'
 EXTRAS = ['templates', 'fonts', 'models']
-PUBLISHER = {'@type': 'Organization', 'name': 'Intersoft Networks', 'url': 'https://intersoft-networks.ch'}
+PUBLISHER = {'@type': 'Organization', 'name': 'Roland Käser (InterSoft Networks)', 'url': 'https://intersoft-networks.ch'}
 # Vorschaubild je Seite (Open Graph, Twitter, JSON-LD)
 OG_IMAGE = {'index': '01-hauptfenster.png', 'features': '06-andockfenster.png', 'tutorials': '01-hauptfenster.png',
             'ai': '02-ki-assistent.png', 'download': '01-hauptfenster.png'}
@@ -206,9 +206,9 @@ def footer(t, lang):
     </div>
     <div><h4>{f['program']}</h4><a href="{r('features')}">{t['nav']['features']}</a><a href="{r('tutorials')}">{t['nav']['tutorials']}</a><a href="{r('ai')}">{t['nav']['ai']}</a><a href="{help_rel(lang)}">{t['nav']['help']}</a><a href="{r('download')}">{t['nav']['download']}</a></div>
     <div><h4>{f['project']}</h4><a href="{GITHUB}">GitHub</a><a href="{CHANNEL}">YouTube</a><a href="{GITHUB}/blob/main/BUILD.md">{f['build']}</a><a href="{GITHUB}/issues">{f['issues']}</a></div>
-    <div><h4>{f['publisher']}</h4><a href="https://intersoft-networks.ch">Intersoft Networks</a><a href="{GITHUB}/blob/main/LICENSE">{f['license']}</a></div>
+    <div><h4>{f['publisher']}</h4><a href="https://intersoft-networks.ch">Roland Käser (InterSoft Networks)</a><a href="{GITHUB}/blob/main/LICENSE">{f['license']}</a></div>
   </div>
-  <p class="fine">© 2026 Intersoft Networks · {f['fine']}</p>
+  <p class="fine">© 2026 Roland Käser (InterSoft Networks) · {f['fine']}</p>
 </footer>
 
 </body>
@@ -899,7 +899,7 @@ def llms_txt(texts):
     """llms.txt (llmstxt.org): Überblick und Links auf die Markdown-Fassungen aller Seiten."""
     de = texts['de']
     lines = ['# TANGENTA', '', f'> {de["meta"]["index"][1]}', '',
-             f'TANGENTA ist freie Software (GPLv3) von Intersoft Networks (https://intersoft-networks.ch, '
+             f'TANGENTA ist freie Software (GPLv3) von Roland Käser, InterSoft Networks (https://intersoft-networks.ch, '
              f'IT-Dienstleister in Frauenfeld), Version {VERSION}, '
              'für Windows 10/11, macOS 13 und neuer, Debian 12/13, Ubuntu 24.04/26.04, Fedora 43, AlmaLinux/Rocky Linux/RHEL 9 und 10, '
              'openSUSE Tumbleweed und Leap 16 sowie als Flatpak. Quellcode und Downloads: '

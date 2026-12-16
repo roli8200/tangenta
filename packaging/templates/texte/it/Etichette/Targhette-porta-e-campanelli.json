@@ -1,0 +1,837 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Etiketten/Tuerschild-Klingelschilder.vte",
+  "sourceHash": "aab7ced0bd67ba4e",
+  "language": "it",
+  "title": {
+    "source": "Türschild, Briefkasten- und Klingelschilder",
+    "translation": "Targhette per porta, bucalettere e campanello"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Anleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.5 pt Sperrung 80 #8B908C"
+      ],
+      "source": [
+        "TÜRSCHILD · BRIEFKASTEN · KLINGEL  —  ausdrucken, entlang der gestrichelten Linie schneiden, laminieren"
+      ],
+      "translation": [
+        "TARGHETTA PORTA · BUCALETTERE · CAMPANELLO  —  stampare, ritagliare lungo la linea tratteggiata, plastificare"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 8 pt Sperrung 400 #7F9C84"
+      ],
+      "source": [
+        "FAMILIE"
+      ],
+      "translation": [
+        "FAMIGLIA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Familienname",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 36 pt kursiv #2C302E"
+      ],
+      "source": [
+        "Brunner"
+      ],
+      "translation": [
+        "Fontana"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Vornamen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.5 pt #8B908C"
+      ],
+      "source": [
+        "Anna · Marco · Lia · Noah"
+      ],
+      "translation": [
+        "Anna · Marco · Lia · Nicola"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Mass TÜRSCHILD 170 × 92 MM",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.5 pt Sperrung 120 #8B908C"
+      ],
+      "source": [
+        "TÜRSCHILD 170 × 92 MM"
+      ],
+      "translation": [
+        "TARGHETTA PORTA 170 × 92 MM"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Hier wohnen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.5 pt Sperrung 350 #C7A464"
+      ],
+      "source": [
+        "HIER WOHNEN"
+      ],
+      "translation": [
+        "QUI ABITANO"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Namen modern",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 19 pt #FAF7F0"
+      ],
+      "source": [
+        "Sandra & Luca Keller"
+      ],
+      "translation": [
+        "Sandra & Luca Galli"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Zusatz modern",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.5 pt #B8C2BF"
+      ],
+      "source": [
+        "mit Mia und Kater Pünktli"
+      ],
+      "translation": [
+        "con Mia e il gatto Briciola"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Mass TÜRSCHILD 170 × 46 MM",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.5 pt Sperrung 120 #8B908C"
+      ],
+      "source": [
+        "TÜRSCHILD 170 × 46 MM"
+      ],
+      "translation": [
+        "TARGHETTA PORTA 170 × 46 MM"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Briefkasten Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 17 pt kursiv #2C302E"
+      ],
+      "source": [
+        "Brunner"
+      ],
+      "translation": [
+        "Fontana"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Briefkasten Vornamen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6 pt Sperrung 200 #7F9C84"
+      ],
+      "source": [
+        "ANNA · MARCO · LIA · NOAH"
+      ],
+      "translation": [
+        "ANNA · MARCO · LIA · NICOLA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Mass BRIEFKASTEN 80 × 26 MM",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.5 pt Sperrung 120 #8B908C"
+      ],
+      "source": [
+        "BRIEFKASTEN 80 × 26 MM"
+      ],
+      "translation": [
+        "BUCALETTERE 80 × 26 MM"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Briefkasten Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 15 pt #2F3B3A"
+      ],
+      "source": [
+        "Keller"
+      ],
+      "translation": [
+        "Galli"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Briefkasten Vornamen 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 7.5 pt #8B908C"
+      ],
+      "source": [
+        "Sandra, Luca & Mia"
+      ],
+      "translation": [
+        "Sandra, Luca & Mia"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Mass BRIEFKASTEN 80 × 26 MM",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.5 pt Sperrung 120 #8B908C"
+      ],
+      "source": [
+        "BRIEFKASTEN 80 × 26 MM"
+      ],
+      "translation": [
+        "BUCALETTERE 80 × 26 MM"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Name 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12 pt kursiv #2C302E"
+      ],
+      "source": [
+        "Brunner"
+      ],
+      "translation": [
+        "Fontana"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Zusatz 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.5 pt #7F9C84"
+      ],
+      "source": [
+        "A. + M."
+      ],
+      "translation": [
+        "A. + M."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12 pt #FAF7F0"
+      ],
+      "source": [
+        "Keller"
+      ],
+      "translation": [
+        "Galli"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Zusatz 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.5 pt #C7A464"
+      ],
+      "source": [
+        "S. + L."
+      ],
+      "translation": [
+        "S. + L."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Name 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12 pt kursiv #2C302E"
+      ],
+      "source": [
+        "Odermatt"
+      ],
+      "translation": [
+        "Lepori"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Zusatz 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.5 pt #7F9C84"
+      ],
+      "source": [
+        "2. OG links"
+      ],
+      "translation": [
+        "2° piano sinistra"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Name 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12 pt #FAF7F0"
+      ],
+      "source": [
+        "Imhof"
+      ],
+      "translation": [
+        "Rossi"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Zusatz 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.5 pt #C7A464"
+      ],
+      "source": [
+        "2. OG rechts"
+      ],
+      "translation": [
+        "2° piano destra"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Name 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12 pt kursiv #2C302E"
+      ],
+      "source": [
+        "Gerber"
+      ],
+      "translation": [
+        "Bianchi"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Zusatz 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.5 pt #7F9C84"
+      ],
+      "source": [
+        "Atelier"
+      ],
+      "translation": [
+        "Atelier"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Name 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12 pt #FAF7F0"
+      ],
+      "source": [
+        "Lüthi"
+      ],
+      "translation": [
+        "Moretti"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Klingel Zusatz 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.5 pt #C7A464"
+      ],
+      "source": [
+        "Dachwohnung"
+      ],
+      "translation": [
+        "Mansarda"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Mass KLINGEL 54 × 16 MM",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.5 pt Sperrung 120 #8B908C"
+      ],
+      "source": [
+        "KLINGEL 54 × 16 MM"
+      ],
+      "translation": [
+        "CAMPANELLO 54 × 16 MM"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Schilderbogen",
+      "object": "Tipp",
+      "info": "Mengentext 170×12 mm",
+      "runs": [
+        "Outfit 7.5 pt #8B908C"
+      ],
+      "source": [
+        "Tipp: Jedes Schild ist eine Gruppe – auswählen und in der Eigenschaftsleiste auf das Mass Ihrer Klingel oder Ihres Briefkastens bringen. Auf festes Papier (200 g/m²) drucken und laminieren."
+      ],
+      "translation": [
+        "Suggerimento: ogni targhetta è un gruppo – la selezioni e la porti alla misura del Suo campanello o della Sua bucalettere nella barra delle proprietà. Stampare su carta spessa (200 g/m²) e plastificare."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Schilderbogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Schilderbogen",
+      "translation": "Foglio targhette",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Anleitung",
+      "translation": "Istruzioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Türschild Kranz",
+      "kind": "name",
+      "page": 1,
+      "source": "Türschild Kranz",
+      "translation": "Targhetta ghirlanda",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Rechteck (10×)"
+    },
+    {
+      "key": "name/Aquarell Kranz",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Kranz",
+      "translation": "Acquerello ghirlanda",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Familie",
+      "kind": "name",
+      "page": 1,
+      "source": "Familie",
+      "translation": "Famiglia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Familienname",
+      "kind": "name",
+      "page": 1,
+      "source": "Familienname",
+      "translation": "Cognome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vornamen",
+      "kind": "name",
+      "page": 1,
+      "source": "Vornamen",
+      "translation": "Nomi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bohrloch",
+      "kind": "name",
+      "page": 1,
+      "source": "Bohrloch",
+      "translation": "Foro",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Mass TÜRSCHILD 170 × 92 MM",
+      "kind": "name",
+      "page": 1,
+      "source": "Mass TÜRSCHILD 170 × 92 MM",
+      "translation": "Misura TARGHETTA PORTA 170 × 92 MM",
+      "info": "Text"
+    },
+    {
+      "key": "name/Türschild modern",
+      "kind": "name",
+      "page": 1,
+      "source": "Türschild modern",
+      "translation": "Targhetta moderna",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Haus Piktogramm",
+      "kind": "name",
+      "page": 1,
+      "source": "Haus Piktogramm",
+      "translation": "Pittogramma casa",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Dach",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach",
+      "translation": "Tetto",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wand",
+      "kind": "name",
+      "page": 1,
+      "source": "Wand",
+      "translation": "Parete",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tür",
+      "kind": "name",
+      "page": 1,
+      "source": "Tür",
+      "translation": "Porta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Trenner",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner",
+      "translation": "Separatore",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hier wohnen",
+      "kind": "name",
+      "page": 1,
+      "source": "Hier wohnen",
+      "translation": "Qui abitano",
+      "info": "Text"
+    },
+    {
+      "key": "name/Namen modern",
+      "kind": "name",
+      "page": 1,
+      "source": "Namen modern",
+      "translation": "Nomi moderno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz modern",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz modern",
+      "translation": "Aggiunta moderna",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mass TÜRSCHILD 170 × 46 MM",
+      "kind": "name",
+      "page": 1,
+      "source": "Mass TÜRSCHILD 170 × 46 MM",
+      "translation": "Misura TARGHETTA PORTA 170 × 46 MM",
+      "info": "Text"
+    },
+    {
+      "key": "name/Briefkastenschild 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkastenschild 1",
+      "translation": "Targhetta bucalettere 1",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Briefkasten 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten 1",
+      "translation": "Bucalettere 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Briefkasten Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten Name",
+      "translation": "Nome bucalettere",
+      "info": "Text"
+    },
+    {
+      "key": "name/Briefkasten Vornamen",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten Vornamen",
+      "translation": "Nomi bucalettere",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mass BRIEFKASTEN 80 × 26 MM",
+      "kind": "name",
+      "page": 1,
+      "source": "Mass BRIEFKASTEN 80 × 26 MM",
+      "translation": "Misura BUCALETTERE 80 × 26 MM",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Briefkastenschild 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkastenschild 2",
+      "translation": "Targhetta bucalettere 2",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Briefkasten 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten 2",
+      "translation": "Bucalettere 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzent",
+      "translation": "Accento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Briefkasten Name 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten Name 2",
+      "translation": "Nome bucalettere 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Briefkasten Vornamen 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten Vornamen 2",
+      "translation": "Nomi bucalettere 2",
+      "info": "Text"
+    },
+    {
+      "key": "names/Klingelschild {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Klingelschild {}",
+      "translation": "Targhetta campanello {}",
+      "info": "Namensmuster für 6 Objekte (Klingelschild 1 … Klingelschild 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Klingel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Klingel {}",
+      "translation": "Campanello {}",
+      "info": "Namensmuster für 6 Objekte (Klingel 1 … Klingel 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Klingel Name {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Klingel Name {}",
+      "translation": "Nome campanello {}",
+      "info": "Namensmuster für 6 Objekte (Klingel Name 1 … Klingel Name 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Klingel Zusatz {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Klingel Zusatz {}",
+      "translation": "Aggiunta campanello {}",
+      "info": "Namensmuster für 6 Objekte (Klingel Zusatz 1 … Klingel Zusatz 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Mass KLINGEL 54 × 16 MM",
+      "kind": "name",
+      "page": 1,
+      "source": "Mass KLINGEL 54 × 16 MM",
+      "translation": "Misura CAMPANELLO 54 × 16 MM",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tipp",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp",
+      "translation": "Suggerimento",
+      "info": "Text"
+    }
+  ]
+}

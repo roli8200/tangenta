@@ -1,0 +1,1299 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Personal-Trainer.vte",
+  "sourceHash": "ad8b112a412197d7",
+  "language": "fr",
+  "title": {
+    "source": "Flyer Personal Trainer",
+    "translation": "Flyer – Coach sportif"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 11 pt #FFFFFF"
+      ],
+      "source": [
+        "LUCA BRÄNDLI"
+      ],
+      "translation": [
+        "LUCAS BERSET"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.6 pt fett Sperrung 220 #E6FF4F"
+      ],
+      "source": [
+        "PERSONAL TRAINING · SEEWILEN"
+      ],
+      "translation": [
+        "COACHING SPORTIF · PRANGINS"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer 1. STUNDE",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt fett #131313"
+      ],
+      "source": [
+        "1. STUNDE"
+      ],
+      "translation": [
+        "1RE SÉANCE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer GRATIS",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 12.5 pt #131313"
+      ],
+      "source": [
+        "GRATIS"
+      ],
+      "translation": [
+        "GRATUITE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Probetraining",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt #131313"
+      ],
+      "source": [
+        "Probetraining"
+      ],
+      "translation": [
+        "Séance d’essai"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Schlagzeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 34 pt #FFFFFF"
+      ],
+      "source": [
+        "DEIN"
+      ],
+      "translation": [
+        "TON"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Schlagzeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 34 pt #FFFFFF"
+      ],
+      "source": [
+        "TRAINING."
+      ],
+      "translation": [
+        "ENTRAÎNEMENT."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Schlagzeile 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 34 pt #E6FF4F"
+      ],
+      "source": [
+        "DEIN TEMPO."
+      ],
+      "translation": [
+        "TON RYTHME."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Lead",
+      "info": "Mengentext 92×14 mm",
+      "runs": [
+        "Archivo 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Persönliches Training im Studio, draussen oder bei dir zu Hause – abgestimmt auf deine Ziele und deinen Alltag."
+      ],
+      "translation": [
+        "Entraînement personnalisé en salle, en plein air ou chez toi – adapté à tes objectifs et à ton quotidien."
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt fett #131313"
+      ],
+      "source": [
+        "079 555 18 42"
+      ],
+      "translation": [
+        "079 555 18 42"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 15 pt #FFFFFF"
+      ],
+      "source": [
+        "SO STARTEN WIR"
+      ],
+      "translation": [
+        "NOS PREMIERS PAS"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 01 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kennenlernen"
+      ],
+      "translation": [
+        "Faire connaissance"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 01 Text",
+      "info": "Mengentext 38.6667×16 mm",
+      "runs": [
+        "Archivo 7.4 pt #BDB8AF"
+      ],
+      "source": [
+        "Gespräch über Ziele, Erfahrung und Zeitbudget – unverbindlich."
+      ],
+      "translation": [
+        "Discussion sur tes objectifs, ton expérience et ton temps disponible – sans engagement."
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 02 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Plan nach Mass"
+      ],
+      "translation": [
+        "Plan sur mesure"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 02 Text",
+      "info": "Mengentext 38.6667×16 mm",
+      "runs": [
+        "Archivo 7.4 pt #BDB8AF"
+      ],
+      "source": [
+        "Ein Trainingsplan, der zu dir passt, mit klaren Etappen."
+      ],
+      "translation": [
+        "Un plan d’entraînement qui te correspond, avec des étapes claires."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 03 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Dranbleiben"
+      ],
+      "translation": [
+        "Persévérer"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 03 Text",
+      "info": "Mengentext 38.6667×16 mm",
+      "runs": [
+        "Archivo 7.4 pt #BDB8AF"
+      ],
+      "source": [
+        "Training mit Anleitung, Fortschritt sichtbar machen, Plan anpassen."
+      ],
+      "translation": [
+        "Entraînement guidé, progrès visibles, plan ajusté."
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Ziele",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 12 pt #131313"
+      ],
+      "source": [
+        "DEINE ZIELE"
+      ],
+      "translation": [
+        "TES OBJECTIFS"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ziel Text Kraft aufbauen",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.8 pt fett #131313"
+      ],
+      "source": [
+        "Kraft aufbauen"
+      ],
+      "translation": [
+        "Gagner en force"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ziel Text Fit für die Skisaison",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.8 pt fett #131313"
+      ],
+      "source": [
+        "Fit für die Skisaison"
+      ],
+      "translation": [
+        "En forme pour le ski"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ziel Text Beweglicher werden",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.8 pt fett #131313"
+      ],
+      "source": [
+        "Beweglicher werden"
+      ],
+      "translation": [
+        "Gagner en souplesse"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ziel Text Wiedereinstieg nach Pause",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.8 pt fett #131313"
+      ],
+      "source": [
+        "Wiedereinstieg nach Pause"
+      ],
+      "translation": [
+        "Reprendre après une pause"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ziel Text Lauftechnik verbessern",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.8 pt fett #131313"
+      ],
+      "source": [
+        "Lauftechnik verbessern"
+      ],
+      "translation": [
+        "Améliorer sa foulée"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ziel Text Mehr Energie im Alltag",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.8 pt fett #131313"
+      ],
+      "source": [
+        "Mehr Energie im Alltag"
+      ],
+      "translation": [
+        "Énergie au quotidien"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Angebote",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 12 pt #131313"
+      ],
+      "source": [
+        "ANGEBOTE"
+      ],
+      "translation": [
+        "OFFRES"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Titel Einzelstunde",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.6 pt fett #131313"
+      ],
+      "source": [
+        "Einzelstunde"
+      ],
+      "translation": [
+        "Séance individuelle"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Einzelstunde",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett #6E6A64",
+        "Bowlby One 16 pt #131313"
+      ],
+      "source": [
+        "CHF ",
+        "120"
+      ],
+      "translation": [
+        "CHF ",
+        "120"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Text Einzelstunde",
+      "info": "Mengentext 30.6667×13 mm",
+      "runs": [
+        "Archivo 7 pt #6E6A64"
+      ],
+      "source": [
+        "60 Minuten, Ort nach Wahl"
+      ],
+      "translation": [
+        "60 minutes, lieu au choix"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Beliebt",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 5.4 pt fett Sperrung 80 #131313"
+      ],
+      "source": [
+        "BELIEBT"
+      ],
+      "translation": [
+        "POPULAIRE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Titel 10er-Abo",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "10er-Abo"
+      ],
+      "translation": [
+        "Abo 10 séances"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis 10er-Abo",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett #E6FF4F",
+        "Bowlby One 16 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF ",
+        "1080"
+      ],
+      "translation": [
+        "CHF ",
+        "1080"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Text 10er-Abo",
+      "info": "Mengentext 30.6667×13 mm",
+      "runs": [
+        "Archivo 7 pt #BDB8AF"
+      ],
+      "source": [
+        "Ein Jahr gültig, eine Stunde geschenkt"
+      ],
+      "translation": [
+        "Valable un an, une séance offerte"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Titel Duo-Training",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.6 pt fett #131313"
+      ],
+      "source": [
+        "Duo-Training"
+      ],
+      "translation": [
+        "Entraînement duo"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Duo-Training",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett #6E6A64",
+        "Bowlby One 16 pt #131313"
+      ],
+      "source": [
+        "CHF ",
+        "150"
+      ],
+      "translation": [
+        "CHF ",
+        "150"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Text Duo-Training",
+      "info": "Mengentext 30.6667×13 mm",
+      "runs": [
+        "Archivo 7 pt #6E6A64"
+      ],
+      "source": [
+        "Zu zweit trainieren, Preis pro Stunde"
+      ],
+      "translation": [
+        "S’entraîner à deux, prix par séance"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 200 #131313"
+      ],
+      "source": [
+        "JETZT ANFRAGEN"
+      ],
+      "translation": [
+        "CONTACTE-MOI"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Bowlby One 10.5 pt #131313"
+      ],
+      "source": [
+        "079 555 18 42"
+      ],
+      "translation": [
+        "079 555 18 42"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.4 pt #6E6A64"
+      ],
+      "source": [
+        "luca@braendli-training.ch"
+      ],
+      "translation": [
+        "lucas@berset-coaching.ch"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt Social",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.4 pt #6E6A64"
+      ],
+      "source": [
+        "@luca.moves"
+      ],
+      "translation": [
+        "@lucas.moves"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.4 pt #6E6A64"
+      ],
+      "source": [
+        "braendli-training.ch"
+      ],
+      "translation": [
+        "berset-coaching.ch"
+      ]
+    },
+    {
+      "key": "qr/68/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://braendli-training.ch",
+      "translation": "https://berset-coaching.ch"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Fussnote",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 5.6 pt #6E6A64"
+      ],
+      "source": [
+        "Dipl. Fitnessinstruktor · Training auf eigene Verantwortung, bei gesundheitlichen Fragen vorher ärztlich abklären"
+      ],
+      "translation": [
+        "Instructeur fitness diplômé · Entraînement sous ta propre responsabilité ; en cas de problème de santé, consulte d’abord un médecin"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Trainingsbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Trainingsbild",
+      "translation": "Image entraînement",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung unten",
+      "translation": "Assombrissement bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abdunkelung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung oben",
+      "translation": "Assombrissement haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer",
+      "translation": "Pastille",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Störer 1. STUNDE",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer 1. STUNDE",
+      "translation": "Pastille 1re séance",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer GRATIS",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer GRATIS",
+      "translation": "Pastille gratuite",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Probetraining",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Probetraining",
+      "translation": "Pastille séance d’essai",
+      "info": "Text"
+    },
+    {
+      "key": "names/Schlagzeile {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Schlagzeile {}",
+      "translation": "Slogan {}",
+      "info": "Namensmuster für 3 Objekte (Schlagzeile 1 … Schlagzeile 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lead",
+      "kind": "name",
+      "page": 1,
+      "source": "Lead",
+      "translation": "Chapeau",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon Feld",
+      "translation": "Cadre téléphone",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfband",
+      "translation": "Bandeau de tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ablauf",
+      "translation": "Titre étapes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 01 Nummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 01 Nummer",
+      "translation": "Étape 01 numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 01 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 01 Titel",
+      "translation": "Étape 01 titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 01 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 01 Text",
+      "translation": "Étape 01 texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 02 Nummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 02 Nummer",
+      "translation": "Étape 02 numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 02 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 02 Titel",
+      "translation": "Étape 02 titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 02 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 02 Text",
+      "translation": "Étape 02 texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 03 Nummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 03 Nummer",
+      "translation": "Étape 03 numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 03 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 03 Titel",
+      "translation": "Étape 03 titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 03 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 03 Text",
+      "translation": "Étape 03 texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Ziele",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ziele",
+      "translation": "Titre objectifs",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Kraft aufbauen",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Kraft aufbauen",
+      "translation": "Objectif Gagner en force",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Text Kraft aufbauen",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Text Kraft aufbauen",
+      "translation": "Texte objectif Gagner en force",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Fit für die Skisaison",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Fit für die Skisaison",
+      "translation": "Objectif En forme pour le ski",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Text Fit für die Skisaison",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Text Fit für die Skisaison",
+      "translation": "Texte objectif En forme pour le ski",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Beweglicher werden",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Beweglicher werden",
+      "translation": "Objectif Gagner en souplesse",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Text Beweglicher werden",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Text Beweglicher werden",
+      "translation": "Texte objectif Gagner en souplesse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Wiedereinstieg nach Pause",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Wiedereinstieg nach Pause",
+      "translation": "Objectif Reprendre après une pause",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Text Wiedereinstieg nach Pause",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Text Wiedereinstieg nach Pause",
+      "translation": "Texte objectif Reprendre après une pause",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Lauftechnik verbessern",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Lauftechnik verbessern",
+      "translation": "Objectif Améliorer sa foulée",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Text Lauftechnik verbessern",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Text Lauftechnik verbessern",
+      "translation": "Texte objectif Améliorer sa foulée",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Mehr Energie im Alltag",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Mehr Energie im Alltag",
+      "translation": "Objectif Énergie au quotidien",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Text Mehr Energie im Alltag",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Text Mehr Energie im Alltag",
+      "translation": "Texte objectif Énergie au quotidien",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Angebote",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Angebote",
+      "translation": "Titre offres",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preiskarte Einzelstunde",
+      "kind": "name",
+      "page": 2,
+      "source": "Preiskarte Einzelstunde",
+      "translation": "Carte prix séance individuelle",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Preis Titel Einzelstunde",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Titel Einzelstunde",
+      "translation": "Titre prix séance individuelle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Einzelstunde",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Einzelstunde",
+      "translation": "Prix séance individuelle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Text Einzelstunde",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Text Einzelstunde",
+      "translation": "Texte prix séance individuelle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preiskarte 10er-Abo",
+      "kind": "name",
+      "page": 2,
+      "source": "Preiskarte 10er-Abo",
+      "translation": "Carte prix abo 10 séances",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beliebt Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Beliebt Feld",
+      "translation": "Cadre populaire",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beliebt",
+      "kind": "name",
+      "page": 2,
+      "source": "Beliebt",
+      "translation": "Populaire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Titel 10er-Abo",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Titel 10er-Abo",
+      "translation": "Titre prix abo 10 séances",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis 10er-Abo",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis 10er-Abo",
+      "translation": "Prix abo 10 séances",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Text 10er-Abo",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Text 10er-Abo",
+      "translation": "Texte prix abo 10 séances",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preiskarte Duo-Training",
+      "kind": "name",
+      "page": 2,
+      "source": "Preiskarte Duo-Training",
+      "translation": "Carte prix entraînement duo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Preis Titel Duo-Training",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Titel Duo-Training",
+      "translation": "Titre prix entraînement duo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Duo-Training",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Duo-Training",
+      "translation": "Prix entraînement duo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Text Duo-Training",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Text Duo-Training",
+      "translation": "Texte prix entraînement duo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Outdoor",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Outdoor",
+      "translation": "Image plein air",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bildrahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Bildrahmen",
+      "translation": "Cadre image",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Outdoor",
+      "kind": "name",
+      "page": 2,
+      "source": "Outdoor",
+      "translation": "Plein air",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kontakt Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Titel",
+      "translation": "Titre contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Telefon",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Telefon",
+      "translation": "Téléphone contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Mail",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Mail",
+      "translation": "E-mail contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Social",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Social",
+      "translation": "Réseaux contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Web",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Web",
+      "translation": "Web contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code",
+      "translation": "Code QR",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Fussnote",
+      "kind": "name",
+      "page": 2,
+      "source": "Fussnote",
+      "translation": "Note de bas de page",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titre carte"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Texte carte"
+    }
+  ]
+}

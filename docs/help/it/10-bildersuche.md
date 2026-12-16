@@ -22,7 +22,18 @@ Dopo una ricerca su più archivi, sotto **Mostra** si può limitare la visualizz
 ### Visualizzare i risultati
 
 - Facendo clic su una tessera, sotto compaiono titolo, archivio, **Autore**, **Licenza**, dimensione e condizioni di licenza, oltre a un collegamento **Pagina presso il fornitore**.
-- Un doppio clic apre una vista più grande. Con **◀** e **▶** si sfoglia, **Apri nel browser** mostra la pagina presso il fornitore, **Inserisci** inserisce l'immagine e `Esc` oppure **Chiudi** chiude la vista.
+- Un doppio clic apre una vista più grande, vedere sotto.
+
+### Vista grande {#dlg-image-viewer}
+
+Un doppio clic su una tessera apre l'immagine in una finestra propria; l'immagine si adatta alle dimensioni della finestra. Sotto compaiono le stesse indicazioni che sotto le tessere (titolo, archivio, autore, licenza).
+
+| Pulsante | Effetto |
+|---|---|
+| **◀**, **▶** | risultato precedente o successivo (anche con i tasti freccia sinistra e destra) |
+| **Apri nel browser** | mostra la pagina dell'immagine presso il fornitore |
+| **Inserisci** | inserisce l'immagine nel documento, come **Inserisci** nella ricerca immagini |
+| **Chiudi** | chiude la vista (anche `Esc`) |
 
 ### Inserimento e risoluzione
 

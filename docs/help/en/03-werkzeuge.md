@@ -218,7 +218,21 @@ Choose the type in the property bar:
 
 All types have **Freehand smoothing** and **Stroke width** (for the sprayer, **Object size**).
 
-Open the library with thumbnails under **Window > Dockers > Artistic Media**: a click applies a stroke to the selection; with "Save" you store selected objects as your own brushstroke or as a spray list. `Ctrl+K` (**Break Apart**) splits a brush or spray stroke into the colored parts and the path.
+`Ctrl+K` (**Break Apart**) splits a brush or spray stroke into the colored parts and the path.
+
+### Artistic Media docker {#docker-artistic}
+
+**Window > Dockers > Artistic Media** shows the stroke library with thumbnails.
+
+| Part | Effect |
+|---|---|
+| List at the top | **Recently used**, **Presets**, **Brushes**, **Spray lists** or **Custom strokes** |
+| List | a click applies the stroke to the selected objects; the status bar names it |
+| **Apply** | like a click on the highlighted stroke |
+| **Delete** | deletes a custom stroke from the library |
+| **Save selected objects as:** | **Brushstroke** (the objects are stretched along the path) or **Spray list** (the objects are sprayed along the path), with **Name** and **Save**; the objects need a fill or outline for this |
+
+Custom strokes then appear under **Custom strokes** and in the property bar of the tool.
 
 ## Rectangle {#tool-rectangle}
 
@@ -279,7 +293,8 @@ The **Text** tool (`F8`):
 ## Table {#tool-table}
 
 - Drag a table with **Table**. Rows and columns come from **Tools > Options …**, page **Table Tool**.
-- A click in a cell starts editing; type the text.
+- A click in a cell starts editing; type the text. With the Pick tool, a double-click in the cell is enough. The text cursor is placed at the end of the content, and what you type is added to it.
+- `Ctrl+A` selects the entire content of the cell; the next input replaces it, `Backspace` or `Del` empties the cell, and an arrow key removes the selection.
 - Depending on the option, `Tab` jumps to the next cell or inserts a tab character; `Shift+Tab` jumps back. The arrow keys switch cells if the cell is empty.
 - `Shift`+click or dragging across cells selects a range.
 - A palette color (left-click) colors the background of the current cell.
@@ -293,6 +308,44 @@ Copy cells in Excel or LibreOffice Calc and paste them into TANGENTA with `Ctrl+
 - **A table selected:** only the values are replaced, starting at the first cell. Font, colors, borders, and column widths stay; missing rows or columns are added in the format of the last one. This way you bring a nicely designed table up to date with new numbers.
 - **Table being edited:** the values start at the current cell; afterwards, the pasted range is selected.
 - A single cell without a selected table becomes text. **Edit > Paste Special …** also offers **Table (Excel, Calc)** or **Image** to choose from.
+
+### Create New Table {#dlg-new-table}
+
+**Table > Create New Table …** creates a table in the middle of the current page without dragging it out.
+
+| Field | Effect | Default |
+|---|---|---|
+| **Rows:** | number of rows (1 to 200) | as under **Tools > Options … > Workspace > Toolbox > Table Tool** |
+| **Columns:** | number of columns (1 to 200) | likewise |
+| **Height:** | height of the whole table in mm; the rows share it equally | 60 mm |
+| **Width:** | width of the whole table in mm; the columns share it equally | 120 mm |
+
+The fields can calculate (`297/2`). **OK** creates the table as one undo step.
+
+### Import table {#dlg-table-import}
+
+The **Import table** dialog appears when you paste cells from Excel or Calc (`Ctrl+V`, nothing selected), choose a spreadsheet file with **Table > Import table (CSV, Excel, Calc) …** or open one with **File > Import …**. At the top it says what is inserted ("Insert … as a table.").
+
+| Field | Effect |
+|---|---|
+| **Worksheet:** | only for files with several sheets: which sheet |
+| **Import: a copy of the data, independent of the file** | (default) the values are copied into the document once |
+| **Link: when the file changes, TANGENTA applies the changes automatically** | the table stays connected to the file. This choice is only available when importing a file, not from the clipboard |
+| **Visible area** | which part of the table is visible on the page, see [Set visible area](#dlg-table-window) |
+
+**Insert** creates the table.
+
+### Set visible area {#dlg-table-window}
+
+A large table does not have to fit on the page in full: the visible area determines which rows and columns are shown. You set it when importing (**Visible area** section) or later for a selected table with **Table > Visible area > Set visible area …** (also in the table's context menu). Both show the same:
+
+- **Preview** as in a spreadsheet, with column letters and row numbers. Drag with the mouse over the range that should be visible. The range is a frame with handles: dragging corners and edges changes it, dragging inside moves it, dragging outside selects a new range. Clicking column letters or row numbers selects whole columns or rows.
+- **Visible from** … **to** …: the same range as cell addresses, for example `A1` to `P34`.
+- **Show all**: the whole table.
+- **Fixed header rows:** and **Fixed columns on the left:** stay in place when scrolling (highlighted in blue in the preview), for example the heading row.
+- Below, a summary, such as "Visible: Rows 1–20 of 300, plus header row 1; all 6 columns." If not everything is visible, scroll on the page with the mouse wheel, `Shift`+mouse wheel or the table's scroll bars.
+
+**Apply** (or **Insert** when importing) sets the visible area.
 
 In the **Table** menu, you find **Create New Table …**, **Convert Text to Table …**, inserting, selecting, and deleting rows and columns, **Distribute Rows Evenly**, **Distribute Columns Evenly**, and **Merge Cells** (`Ctrl+M`).
 

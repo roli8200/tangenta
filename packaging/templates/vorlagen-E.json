@@ -1,6 +1,6 @@
 [
  {
-  "datei": "Verein/Plakat-Generalversammlung.vte",
+  "datei": "de/Verein/Plakat-Generalversammlung.vte",
   "titel_de": "Plakat Generalversammlung",
   "titel_en": "General meeting poster",
   "kategorie": "Verein",
@@ -20,7 +20,7 @@
   "quelle": "Vorbild: Vereinsplakat/Einladung Generalversammlung, eigene Gestaltung"
  },
  {
-  "datei": "Verein/Mitgliederausweis-Bergsport.vte",
+  "datei": "de/Verein/Mitgliederausweis-Bergsport.vte",
   "titel_de": "Mitgliederausweis Bergsportverein",
   "titel_en": "Membership card",
   "kategorie": "Verein",
@@ -40,7 +40,7 @@
   "quelle": "Vorbild: Mitgliedskarte/Clubausweis, eigene Gestaltung"
  },
  {
-  "datei": "Verein/Vereinsnewsletter-Turnverein.vte",
+  "datei": "de/Verein/Vereinsnewsletter-Turnverein.vte",
   "titel_de": "Vereinsnewsletter Turnverein",
   "titel_en": "Club newsletter",
   "kategorie": "Verein",
@@ -70,7 +70,7 @@
   "quelle": "Vorbild: Vereinszeitung/Newsletter, eigene Gestaltung"
  },
  {
-  "datei": "Verein/Briefpapier-Musikgesellschaft.vte",
+  "datei": "de/Verein/Briefpapier-Musikgesellschaft.vte",
   "titel_de": "Briefpapier Musikgesellschaft",
   "titel_en": "Club letterhead",
   "kategorie": "Verein",
@@ -85,7 +85,7 @@
   "quelle": "Vorbild: Vereinsbriefpapier mit Musterbrief, eigene Gestaltung"
  },
  {
-  "datei": "Schule/Stundenplan-Primarschule.vte",
+  "datei": "de/Schule/Stundenplan-Primarschule.vte",
   "titel_de": "Stundenplan Primarschule",
   "titel_en": "School timetable",
   "kategorie": "Schule",
@@ -105,7 +105,7 @@
   "quelle": "Vorbild: Stundenplan-Vorlagen (Canva/Adobe Express), eigene Gestaltung"
  },
  {
-  "datei": "Schule/Arbeitsblatt-Igel.vte",
+  "datei": "de/Schule/Arbeitsblatt-Igel.vte",
   "titel_de": "Arbeitsblatt Primarschule (Igel)",
   "titel_en": "Primary school worksheet (hedgehog)",
   "kategorie": "Schule",
@@ -125,10 +125,10 @@
   "quelle": "Vorbild: NMG-/Sachunterricht-Arbeitsblatt mit Lückentext, eigene Gestaltung und Texte"
  },
  {
-  "datei": "Gutscheine-Urkunden/Zertifikat-Weiterbildung.vte",
+  "datei": "de/Gutscheine-und-Urkunden/Zertifikat-Weiterbildung.vte",
   "titel_de": "Kurszertifikat Weiterbildung",
   "titel_en": "Course certificate",
-  "kategorie": "Gutscheine-Urkunden",
+  "kategorie": "Gutscheine-und-Urkunden",
   "format": "A4 quer",
   "seiten": 1,
   "schriften": [
@@ -140,10 +140,10 @@
   "quelle": "Vorbild: Abschlusszertifikat Weiterbildung, eigene Gestaltung"
  },
  {
-  "datei": "Buero/Rechnung-Offerte-Informatik.vte",
+  "datei": "de/Büro/Rechnung-Offerte-Informatik.vte",
   "titel_de": "Rechnung und Offerte (mit QR-Zahlteil)",
   "titel_en": "Invoice and quotation (Swiss QR bill)",
-  "kategorie": "Buero",
+  "kategorie": "Büro",
   "format": "A4 hoch",
   "seiten": 2,
   "schriften": [
@@ -155,10 +155,10 @@
   "quelle": "Vorbild: Schweizer Rechnungsvorlage mit QR-Zahlteil (SIX-Gestaltung), eigene Gestaltung"
  },
  {
-  "datei": "Buero/Namensschilder-Tagung.vte",
+  "datei": "de/Büro/Namensschilder-Tagung.vte",
   "titel_de": "Namensschilder und Tischaufsteller",
   "titel_en": "Name badges and table tent",
-  "kategorie": "Buero",
+  "kategorie": "Büro",
   "format": "A4 hoch (10 Schilder 90×54 mm; Tischaufsteller zum Falten)",
   "seiten": 2,
   "schriften": [
@@ -168,7 +168,7 @@
   "quelle": "Vorbild: Namensschilder/Tischkarten für Konferenzen, eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Infografik-Trinkwasser.vte",
+  "datei": "de/Plakate/Infografik-Trinkwasser.vte",
   "titel_de": "Infografik Trinkwasser",
   "titel_en": "Infographic drinking water",
   "kategorie": "Plakate",
@@ -188,10 +188,10 @@
   "quelle": "Vorbild: Infografik-Poster mit Kennzahlen und Diagrammen, eigene Gestaltung"
  },
  {
-  "datei": "Buero/Medienmitteilung-Bibliothek.vte",
+  "datei": "de/Büro/Medienmitteilung-Bibliothek.vte",
   "titel_de": "Medienmitteilung",
   "titel_en": "Press release",
-  "kategorie": "Buero",
+  "kategorie": "Büro",
   "format": "A4 hoch",
   "seiten": 1,
   "schriften": [
@@ -208,7 +208,7 @@
   "quelle": "Vorbild: Medienmitteilung nach BAFU-Tipps (eine Seite, Kontaktblock), eigene Gestaltung"
  },
  {
-  "datei": "Visitenkarten/Visitenkarte-Designstudio.vte",
+  "datei": "de/Visitenkarten/Visitenkarte-Designstudio.vte",
   "titel_de": "Visitenkarte modern (Designstudio)",
   "titel_en": "Modern business card",
   "kategorie": "Visitenkarten",

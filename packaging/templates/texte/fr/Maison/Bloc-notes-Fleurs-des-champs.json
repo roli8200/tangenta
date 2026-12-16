@@ -1,0 +1,418 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Haushalt/Notizblock-Wildblumen.vte",
+  "sourceHash": "9587d5a916cd001f",
+  "language": "fr",
+  "title": {
+    "source": "Notizblock-Seiten Wildblumen (Notizen, To-do)",
+    "translation": "Bloc-notes – Fleurs des champs (notes, à faire)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Notizen",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 6.5 pt fett Sperrung 300 #4A5FA8"
+      ],
+      "source": [
+        "GEDANKEN · IDEEN · ALLES"
+      ],
+      "translation": [
+        "PENSÉES · IDÉES · TOUT"
+      ]
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Notizen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Handlee 30 pt #2F3545"
+      ],
+      "source": [
+        "Notizen"
+      ],
+      "translation": [
+        "Notes"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Notizen",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway SemiBold 7 pt #8A8F9C"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Date"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Notizen",
+      "object": "Seitenzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 6.5 pt #8A8F9C"
+      ],
+      "source": [
+        "Seite ____"
+      ],
+      "translation": [
+        "Page ____"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 6.5 pt fett Sperrung 300 #4A5FA8"
+      ],
+      "source": [
+        "HEUTE ERLEDIGEN"
+      ],
+      "translation": [
+        "À FAIRE AUJOURD’HUI"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Handlee 30 pt #2F3545"
+      ],
+      "source": [
+        "To-do"
+      ],
+      "translation": [
+        "À faire"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway SemiBold 7 pt #8A8F9C"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Date"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Prioritäten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Handlee 13 pt #4A5FA8"
+      ],
+      "source": [
+        "Die drei wichtigsten"
+      ],
+      "translation": [
+        "Les trois priorités"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Aufgaben Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 7 pt fett Sperrung 200 #8A8F9C"
+      ],
+      "source": [
+        "Aufgaben"
+      ],
+      "translation": [
+        "Tâches"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Notiz Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Handlee 12 pt #7E9A7A"
+      ],
+      "source": [
+        "Nicht vergessen"
+      ],
+      "translation": [
+        "À ne pas oublier"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "To-do",
+      "object": "Wasser Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Handlee 12 pt #4A5FA8"
+      ],
+      "source": [
+        "Wasser"
+      ],
+      "translation": [
+        "Eau"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Notizen",
+      "kind": "name",
+      "page": 1,
+      "source": "Notizen",
+      "translation": "Notes",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Surtitre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Datum Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Linie",
+      "translation": "Ligne date",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Kopflinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopflinie",
+      "translation": "Filet d’en-tête",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve (19×)"
+    },
+    {
+      "key": "name/Aquarell Wildblumen",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Wildblumen",
+      "translation": "Aquarelle fleurs des champs",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Seitenzahl",
+      "translation": "Numéro de page",
+      "info": "Text"
+    },
+    {
+      "key": "name/To-do",
+      "kind": "name",
+      "page": 2,
+      "source": "To-do",
+      "translation": "À faire",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Prioritäten Kasten",
+      "kind": "name",
+      "page": 2,
+      "source": "Prioritäten Kasten",
+      "translation": "Cadre priorités",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Prioritäten Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Prioritäten Titel",
+      "translation": "Titre priorités",
+      "info": "Text"
+    },
+    {
+      "key": "names/Prio Kreis {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Prio Kreis {}",
+      "translation": "Cercle priorité {}",
+      "info": "Namensmuster für 3 Objekte (Prio Kreis 1 … Prio Kreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Prio Nr {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Prio Nr {}",
+      "translation": "N° priorité {}",
+      "info": "Namensmuster für 3 Objekte (Prio Nr 1 … Prio Nr 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Prio Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Prio Linie",
+      "translation": "Ligne priorité",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Aufgaben Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Aufgaben Titel",
+      "translation": "Titre tâches",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen",
+      "translation": "Case à cocher",
+      "info": "Rechteck (10×)"
+    },
+    {
+      "key": "name/Aufgabe Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Aufgabe Linie",
+      "translation": "Ligne tâche",
+      "info": "Kurve (10×)"
+    },
+    {
+      "key": "name/Notiz Kasten",
+      "kind": "name",
+      "page": 2,
+      "source": "Notiz Kasten",
+      "translation": "Cadre note",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notiz Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Notiz Titel",
+      "translation": "Titre note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wasser Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Wasser Titel",
+      "translation": "Titre eau",
+      "info": "Text"
+    },
+    {
+      "key": "names/Glas {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Glas {}",
+      "translation": "Verre {}",
+      "info": "Namensmuster für 8 Objekte (Glas 1 … Glas 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Aquarell Wildblumen klein",
+      "kind": "name",
+      "page": 2,
+      "source": "Aquarell Wildblumen klein",
+      "translation": "Aquarelle fleurs des champs petite",
+      "info": "Bild"
+    }
+  ]
+}

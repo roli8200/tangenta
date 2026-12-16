@@ -1,0 +1,1780 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Quizabend.vte",
+  "sourceHash": "e7428c4a1f3d02eb",
+  "language": "it",
+  "title": {
+    "source": "Quizabend (8 Folien)",
+    "translation": "Serata quiz (8 slide)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt fett Sperrung 400 #ffd23f"
+      ],
+      "source": [
+        "HEUTE ABEND"
+      ],
+      "translation": [
+        "STASERA"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 72 pt #ffd23f"
+      ],
+      "source": [
+        "QUIZABEND"
+      ],
+      "translation": [
+        "SERATA QUIZ"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 15 pt #ffffff"
+      ],
+      "source": [
+        "Allgemeinwissen für alle – in Teams bis sechs Personen"
+      ],
+      "translation": [
+        "Cultura generale per tutti – a squadre fino a sei persone"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Datum und Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "Freitag, 12. März · 20 Uhr · Gemeindesaal"
+      ],
+      "translation": [
+        "Venerdì 12 marzo · ore 20 · sala comunale"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Folientitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 34 pt #ffd23f"
+      ],
+      "source": [
+        "SPIELREGELN"
+      ],
+      "translation": [
+        "REGOLE"
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel 1",
+      "info": "Mengentext 104×10 mm",
+      "runs": [
+        "Rubik 17 pt fett #ffd23f"
+      ],
+      "source": [
+        "Teams"
+      ],
+      "translation": [
+        "Squadre"
+      ]
+    },
+    {
+      "key": "text/167/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel Text 1",
+      "info": "Mengentext 104×20 mm",
+      "runs": [
+        "Rubik 12.5 pt #ffffff"
+      ],
+      "source": [
+        "Bis sechs Personen pro Tisch, ein Name pro Team."
+      ],
+      "translation": [
+        "Fino a sei persone per tavolo, un nome per squadra."
+      ]
+    },
+    {
+      "key": "text/170/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel 2",
+      "info": "Mengentext 104×10 mm",
+      "runs": [
+        "Rubik 17 pt fett #ffd23f"
+      ],
+      "source": [
+        "20 Sekunden"
+      ],
+      "translation": [
+        "20 secondi"
+      ]
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel Text 2",
+      "info": "Mengentext 104×20 mm",
+      "runs": [
+        "Rubik 12.5 pt #ffffff"
+      ],
+      "source": [
+        "So lange bleibt jede Frage auf dem Bildschirm."
+      ],
+      "translation": [
+        "Tanto resta ogni domanda sullo schermo."
+      ]
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel 3",
+      "info": "Mengentext 104×10 mm",
+      "runs": [
+        "Rubik 17 pt fett #ffd23f"
+      ],
+      "source": [
+        "Ein Punkt"
+      ],
+      "translation": [
+        "Un punto"
+      ]
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel Text 3",
+      "info": "Mengentext 104×20 mm",
+      "runs": [
+        "Rubik 12.5 pt #ffffff"
+      ],
+      "source": [
+        "Für jede richtige Antwort – Handys bleiben in der Tasche."
+      ],
+      "translation": [
+        "Per ogni risposta giusta – i telefonini restano in tasca."
+      ]
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel 4",
+      "info": "Mengentext 104×10 mm",
+      "runs": [
+        "Rubik 17 pt fett #ffd23f"
+      ],
+      "source": [
+        "Auflösung"
+      ],
+      "translation": [
+        "Soluzioni"
+      ]
+    },
+    {
+      "key": "text/179/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Regeln",
+      "object": "Regel Text 4",
+      "info": "Mengentext 104×20 mm",
+      "runs": [
+        "Rubik 12.5 pt #ffffff"
+      ],
+      "source": [
+        "Am Schluss zeigen wir alle Antworten und die Rangliste."
+      ],
+      "translation": [
+        "Alla fine mostriamo tutte le risposte e la classifica."
+      ]
+    },
+    {
+      "key": "text/222/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Fragenummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 150 #ffffff"
+      ],
+      "source": [
+        "FRAGE 1 VON 5"
+      ],
+      "translation": [
+        "DOMANDA 1 DI 5"
+      ]
+    },
+    {
+      "key": "text/225/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 9 pt fett #ffd23f"
+      ],
+      "source": [
+        "20 s"
+      ],
+      "translation": [
+        "20 s"
+      ]
+    },
+    {
+      "key": "text/226/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Frage",
+      "info": "Mengentext 264.67×32 mm",
+      "runs": [
+        "Rubik 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Wie viele Kantone hat die Schweiz?"
+      ],
+      "translation": [
+        "Quanti cantoni ha la Svizzera?"
+      ]
+    },
+    {
+      "key": "text/230/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Buchstabe A",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "A"
+      ],
+      "translation": [
+        "A"
+      ]
+    },
+    {
+      "key": "text/235/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Buchstabe B",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/240/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Buchstabe C",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "C"
+      ],
+      "translation": [
+        "C"
+      ]
+    },
+    {
+      "key": "text/245/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Frage 1",
+      "object": "Buchstabe D",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "D"
+      ],
+      "translation": [
+        "D"
+      ]
+    },
+    {
+      "key": "text/289/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Fragenummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 150 #ffffff"
+      ],
+      "source": [
+        "FRAGE 2 VON 5"
+      ],
+      "translation": [
+        "DOMANDA 2 DI 5"
+      ]
+    },
+    {
+      "key": "text/292/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 9 pt fett #ffd23f"
+      ],
+      "source": [
+        "20 s"
+      ],
+      "translation": [
+        "20 s"
+      ]
+    },
+    {
+      "key": "text/293/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Frage",
+      "info": "Mengentext 264.67×32 mm",
+      "runs": [
+        "Rubik 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Welcher Planet ist der Sonne am nächsten?"
+      ],
+      "translation": [
+        "Quale pianeta è più vicino al Sole?"
+      ]
+    },
+    {
+      "key": "text/297/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Buchstabe A",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "A"
+      ],
+      "translation": [
+        "A"
+      ]
+    },
+    {
+      "key": "text/298/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Antwort A",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Venus"
+      ],
+      "translation": [
+        "Venere"
+      ]
+    },
+    {
+      "key": "text/302/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Buchstabe B",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/303/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Antwort B",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #2e0f5e"
+      ],
+      "source": [
+        "Merkur"
+      ],
+      "translation": [
+        "Mercurio"
+      ]
+    },
+    {
+      "key": "text/307/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Buchstabe C",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "C"
+      ],
+      "translation": [
+        "C"
+      ]
+    },
+    {
+      "key": "text/308/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Antwort C",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #2e0f5e"
+      ],
+      "source": [
+        "Mars"
+      ],
+      "translation": [
+        "Marte"
+      ]
+    },
+    {
+      "key": "text/312/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Buchstabe D",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "D"
+      ],
+      "translation": [
+        "D"
+      ]
+    },
+    {
+      "key": "text/313/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Frage 2",
+      "object": "Antwort D",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Jupiter"
+      ],
+      "translation": [
+        "Giove"
+      ]
+    },
+    {
+      "key": "text/356/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Fragenummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 150 #ffffff"
+      ],
+      "source": [
+        "FRAGE 3 VON 5"
+      ],
+      "translation": [
+        "DOMANDA 3 DI 5"
+      ]
+    },
+    {
+      "key": "text/359/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 9 pt fett #ffd23f"
+      ],
+      "source": [
+        "20 s"
+      ],
+      "translation": [
+        "20 s"
+      ]
+    },
+    {
+      "key": "text/360/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Frage",
+      "info": "Mengentext 264.67×32 mm",
+      "runs": [
+        "Rubik 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Wie viele Beine hat eine Spinne?"
+      ],
+      "translation": [
+        "Quante zampe ha un ragno?"
+      ]
+    },
+    {
+      "key": "text/364/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Buchstabe A",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "A"
+      ],
+      "translation": [
+        "A"
+      ]
+    },
+    {
+      "key": "text/369/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Buchstabe B",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/374/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Buchstabe C",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "C"
+      ],
+      "translation": [
+        "C"
+      ]
+    },
+    {
+      "key": "text/379/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Frage 3",
+      "object": "Buchstabe D",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "D"
+      ],
+      "translation": [
+        "D"
+      ]
+    },
+    {
+      "key": "text/423/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Fragenummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 150 #ffffff"
+      ],
+      "source": [
+        "FRAGE 4 VON 5"
+      ],
+      "translation": [
+        "DOMANDA 4 DI 5"
+      ]
+    },
+    {
+      "key": "text/426/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 9 pt fett #ffd23f"
+      ],
+      "source": [
+        "20 s"
+      ],
+      "translation": [
+        "20 s"
+      ]
+    },
+    {
+      "key": "text/427/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Frage",
+      "info": "Mengentext 264.67×32 mm",
+      "runs": [
+        "Rubik 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Welcher Fluss fliesst durch Basel?"
+      ],
+      "translation": [
+        "Quale fiume attraversa Basilea?"
+      ]
+    },
+    {
+      "key": "text/431/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Buchstabe A",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "A"
+      ],
+      "translation": [
+        "A"
+      ]
+    },
+    {
+      "key": "text/432/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Antwort A",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Rhone"
+      ],
+      "translation": [
+        "Rodano"
+      ]
+    },
+    {
+      "key": "text/436/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Buchstabe B",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/437/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Antwort B",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #2e0f5e"
+      ],
+      "source": [
+        "Aare"
+      ],
+      "translation": [
+        "Aar"
+      ]
+    },
+    {
+      "key": "text/441/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Buchstabe C",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "C"
+      ],
+      "translation": [
+        "C"
+      ]
+    },
+    {
+      "key": "text/442/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Antwort C",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #2e0f5e"
+      ],
+      "source": [
+        "Rhein"
+      ],
+      "translation": [
+        "Reno"
+      ]
+    },
+    {
+      "key": "text/446/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Buchstabe D",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "D"
+      ],
+      "translation": [
+        "D"
+      ]
+    },
+    {
+      "key": "text/447/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Frage 4",
+      "object": "Antwort D",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Inn"
+      ],
+      "translation": [
+        "Inn"
+      ]
+    },
+    {
+      "key": "text/490/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Fragenummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 150 #ffffff"
+      ],
+      "source": [
+        "FRAGE 5 VON 5"
+      ],
+      "translation": [
+        "DOMANDA 5 DI 5"
+      ]
+    },
+    {
+      "key": "text/493/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 9 pt fett #ffd23f"
+      ],
+      "source": [
+        "20 s"
+      ],
+      "translation": [
+        "20 s"
+      ]
+    },
+    {
+      "key": "text/494/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Frage",
+      "info": "Mengentext 264.67×32 mm",
+      "runs": [
+        "Rubik 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Wie viele Minuten hat ein Tag?"
+      ],
+      "translation": [
+        "Quanti minuti ha un giorno?"
+      ]
+    },
+    {
+      "key": "text/498/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Buchstabe A",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "A"
+      ],
+      "translation": [
+        "A"
+      ]
+    },
+    {
+      "key": "text/499/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Antwort A",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #ffffff"
+      ],
+      "source": [
+        "1440"
+      ],
+      "translation": [
+        "1440"
+      ]
+    },
+    {
+      "key": "text/503/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Buchstabe B",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/504/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Antwort B",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #2e0f5e"
+      ],
+      "source": [
+        "1240"
+      ],
+      "translation": [
+        "1240"
+      ]
+    },
+    {
+      "key": "text/508/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Buchstabe C",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "C"
+      ],
+      "translation": [
+        "C"
+      ]
+    },
+    {
+      "key": "text/509/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Antwort C",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 21 pt fett #2e0f5e"
+      ],
+      "source": [
+        "1600"
+      ],
+      "translation": [
+        "1600"
+      ]
+    },
+    {
+      "key": "text/513/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Frage 5",
+      "object": "Buchstabe D",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 20 pt #ffd23f"
+      ],
+      "source": [
+        "D"
+      ],
+      "translation": [
+        "D"
+      ]
+    },
+    {
+      "key": "text/574/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Folientitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 30 pt #ffd23f"
+      ],
+      "source": [
+        "AUFLÖSUNG"
+      ],
+      "translation": [
+        "SOLUZIONI"
+      ]
+    },
+    {
+      "key": "text/577/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung 1",
+      "info": "Mengentext 112×8 mm",
+      "runs": [
+        "Rubik 12 pt fett #ffd23f",
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "C  ",
+        "26"
+      ],
+      "translation": [
+        "C  ",
+        "26"
+      ]
+    },
+    {
+      "key": "text/578/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung Frage 1",
+      "info": "Mengentext 120×7 mm",
+      "runs": [
+        "Rubik 9 pt #d9ccf5"
+      ],
+      "source": [
+        "Wie viele Kantone hat die Schweiz?"
+      ],
+      "translation": [
+        "Quanti cantoni ha la Svizzera?"
+      ]
+    },
+    {
+      "key": "text/581/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung 2",
+      "info": "Mengentext 112×8 mm",
+      "runs": [
+        "Rubik 12 pt fett #ffd23f",
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "B  ",
+        "Merkur"
+      ],
+      "translation": [
+        "B  ",
+        "Mercurio"
+      ]
+    },
+    {
+      "key": "text/582/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung Frage 2",
+      "info": "Mengentext 120×7 mm",
+      "runs": [
+        "Rubik 9 pt #d9ccf5"
+      ],
+      "source": [
+        "Welcher Planet ist der Sonne am nächsten?"
+      ],
+      "translation": [
+        "Quale pianeta è più vicino al Sole?"
+      ]
+    },
+    {
+      "key": "text/585/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung 3",
+      "info": "Mengentext 112×8 mm",
+      "runs": [
+        "Rubik 12 pt fett #ffd23f",
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "B  ",
+        "8"
+      ],
+      "translation": [
+        "B  ",
+        "8"
+      ]
+    },
+    {
+      "key": "text/586/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung Frage 3",
+      "info": "Mengentext 120×7 mm",
+      "runs": [
+        "Rubik 9 pt #d9ccf5"
+      ],
+      "source": [
+        "Wie viele Beine hat eine Spinne?"
+      ],
+      "translation": [
+        "Quante zampe ha un ragno?"
+      ]
+    },
+    {
+      "key": "text/589/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung 4",
+      "info": "Mengentext 112×8 mm",
+      "runs": [
+        "Rubik 12 pt fett #ffd23f",
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "C  ",
+        "Rhein"
+      ],
+      "translation": [
+        "C  ",
+        "Reno"
+      ]
+    },
+    {
+      "key": "text/590/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung Frage 4",
+      "info": "Mengentext 120×7 mm",
+      "runs": [
+        "Rubik 9 pt #d9ccf5"
+      ],
+      "source": [
+        "Welcher Fluss fliesst durch Basel?"
+      ],
+      "translation": [
+        "Quale fiume attraversa Basilea?"
+      ]
+    },
+    {
+      "key": "text/593/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung 5",
+      "info": "Mengentext 112×8 mm",
+      "runs": [
+        "Rubik 12 pt fett #ffd23f",
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "A  ",
+        "1440"
+      ],
+      "translation": [
+        "A  ",
+        "1440"
+      ]
+    },
+    {
+      "key": "text/594/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Lösung Frage 5",
+      "info": "Mengentext 120×7 mm",
+      "runs": [
+        "Rubik 9 pt #d9ccf5"
+      ],
+      "source": [
+        "Wie viele Minuten hat ein Tag?"
+      ],
+      "translation": [
+        "Quanti minuti ha un giorno?"
+      ]
+    },
+    {
+      "key": "text/595/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Ranglisten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee Inline 30 pt #ffd23f"
+      ],
+      "source": [
+        "RANGLISTE"
+      ],
+      "translation": [
+        "CLASSIFICA"
+      ]
+    },
+    {
+      "key": "cell/596/0/0",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle A1",
+      "source": "Rang",
+      "translation": "Posto"
+    },
+    {
+      "key": "cell/596/0/1",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle B1",
+      "source": "Team",
+      "translation": "Squadra"
+    },
+    {
+      "key": "cell/596/0/2",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle C1",
+      "source": "Punkte",
+      "translation": "Punti"
+    },
+    {
+      "key": "cell/596/1/1",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle B2",
+      "source": "Team Seeblick",
+      "translation": "Squadra Vista Lago"
+    },
+    {
+      "key": "cell/596/2/1",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle B3",
+      "source": "Die Nachteulen",
+      "translation": "I Gufi"
+    },
+    {
+      "key": "cell/596/3/1",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle B4",
+      "source": "Quizfüchse",
+      "translation": "Le Volpi"
+    },
+    {
+      "key": "cell/596/4/1",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle B5",
+      "source": "Tisch 7",
+      "translation": "Tavolo 7"
+    },
+    {
+      "key": "cell/596/5/1",
+      "kind": "cell",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Rangliste",
+      "info": "Tabellenzelle B6",
+      "source": "Die Neuen",
+      "translation": "I Nuovi"
+    },
+    {
+      "key": "text/598/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Auflösung",
+      "object": "Dank",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 12 pt fett #ffffff"
+      ],
+      "source": [
+        "Herzliche Gratulation – und danke fürs Mitraten!"
+      ],
+      "translation": [
+        "Complimenti – e grazie per aver giocato!"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (8×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (8×)"
+    },
+    {
+      "key": "name/Kreis Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Hintergrund",
+      "translation": "Cerchio di sfondo",
+      "info": "Ellipse (8×)"
+    },
+    {
+      "key": "name/Rasterpunkte oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Rasterpunkte oben",
+      "translation": "Retino di punti in alto",
+      "info": "Gruppe (8×)"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Punto",
+      "info": "Ellipse (377×)"
+    },
+    {
+      "key": "name/Rasterpunkte unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Rasterpunkte unten",
+      "translation": "Retino di punti in basso",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern",
+      "translation": "Stella",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Grund",
+      "translation": "Sfondo della data",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum und Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum und Ort",
+      "translation": "Data e luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Regeln",
+      "kind": "name",
+      "page": 2,
+      "source": "Regeln",
+      "translation": "Regole",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titolo della slide",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "names/Regel Kreis {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel Kreis {}",
+      "translation": "Cerchio regola {}",
+      "info": "Namensmuster für 4 Objekte (Regel Kreis 1 … Regel Kreis 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel Nummer {}",
+      "translation": "Numero regola {}",
+      "info": "Namensmuster für 4 Objekte (Regel Nummer 1 … Regel Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel {}",
+      "translation": "Regola {}",
+      "info": "Namensmuster für 4 Objekte (Regel 1 … Regel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel Text {}",
+      "translation": "Testo regola {}",
+      "info": "Namensmuster für 4 Objekte (Regel Text 1 … Regel Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Frage {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Frage {}",
+      "translation": "Domanda {}",
+      "info": "Namensmuster für 5 Objekte (Frage 1 … Frage 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fragenummer Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Fragenummer Grund",
+      "translation": "Sfondo numero domanda",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Fragenummer",
+      "kind": "name",
+      "page": 3,
+      "source": "Fragenummer",
+      "translation": "Numero della domanda",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Zeit Ring",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeit Ring",
+      "translation": "Anello del timer",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Zeit Bogen",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeit Bogen",
+      "translation": "Arco del timer",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeit",
+      "translation": "Tempo",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Frage",
+      "kind": "name",
+      "page": 3,
+      "source": "Frage",
+      "translation": "Domanda",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Kachel Schatten A",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel Schatten A",
+      "translation": "Ombra riquadro A",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Kachel A",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel A",
+      "translation": "Riquadro A",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Buchstabe Grund A",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe Grund A",
+      "translation": "Sfondo lettera A",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Buchstabe A",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe A",
+      "translation": "Lettera A",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Antwort A",
+      "kind": "name",
+      "page": 3,
+      "source": "Antwort A",
+      "translation": "Risposta A",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Kachel Schatten B",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel Schatten B",
+      "translation": "Ombra riquadro B",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Kachel B",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel B",
+      "translation": "Riquadro B",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Buchstabe Grund B",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe Grund B",
+      "translation": "Sfondo lettera B",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Buchstabe B",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe B",
+      "translation": "Lettera B",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Antwort B",
+      "kind": "name",
+      "page": 3,
+      "source": "Antwort B",
+      "translation": "Risposta B",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Kachel Schatten C",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel Schatten C",
+      "translation": "Ombra riquadro C",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Kachel C",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel C",
+      "translation": "Riquadro C",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Buchstabe Grund C",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe Grund C",
+      "translation": "Sfondo lettera C",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Buchstabe C",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe C",
+      "translation": "Lettera C",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Antwort C",
+      "kind": "name",
+      "page": 3,
+      "source": "Antwort C",
+      "translation": "Risposta C",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Kachel Schatten D",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel Schatten D",
+      "translation": "Ombra riquadro D",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Kachel D",
+      "kind": "name",
+      "page": 3,
+      "source": "Kachel D",
+      "translation": "Riquadro D",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Buchstabe Grund D",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe Grund D",
+      "translation": "Sfondo lettera D",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Buchstabe D",
+      "kind": "name",
+      "page": 3,
+      "source": "Buchstabe D",
+      "translation": "Lettera D",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Antwort D",
+      "kind": "name",
+      "page": 3,
+      "source": "Antwort D",
+      "translation": "Risposta D",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Auflösung",
+      "kind": "name",
+      "page": 8,
+      "source": "Auflösung",
+      "translation": "Soluzioni",
+      "info": "Seite"
+    },
+    {
+      "key": "names/Lösung Kreis {}",
+      "kind": "names",
+      "page": 8,
+      "source": "Lösung Kreis {}",
+      "translation": "Cerchio soluzione {}",
+      "info": "Namensmuster für 5 Objekte (Lösung Kreis 1 … Lösung Kreis 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Lösung Nummer {}",
+      "kind": "names",
+      "page": 8,
+      "source": "Lösung Nummer {}",
+      "translation": "Numero soluzione {}",
+      "info": "Namensmuster für 5 Objekte (Lösung Nummer 1 … Lösung Nummer 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Lösung {}",
+      "kind": "names",
+      "page": 8,
+      "source": "Lösung {}",
+      "translation": "Soluzione {}",
+      "info": "Namensmuster für 5 Objekte (Lösung 1 … Lösung 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Lösung Frage {}",
+      "kind": "names",
+      "page": 8,
+      "source": "Lösung Frage {}",
+      "translation": "Domanda della soluzione {}",
+      "info": "Namensmuster für 5 Objekte (Lösung Frage 1 … Lösung Frage 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ranglisten Titel",
+      "kind": "name",
+      "page": 8,
+      "source": "Ranglisten Titel",
+      "translation": "Titolo classifica",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rangliste",
+      "kind": "name",
+      "page": 8,
+      "source": "Rangliste",
+      "translation": "Classifica",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Stern Sieger",
+      "kind": "name",
+      "page": 8,
+      "source": "Stern Sieger",
+      "translation": "Stella del vincitore",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Dank",
+      "kind": "name",
+      "page": 8,
+      "source": "Dank",
+      "translation": "Ringraziamento",
+      "info": "Text"
+    }
+  ]
+}

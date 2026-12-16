@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>位图效果详解</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>位图效果详解</h1>
+<p>本章介绍 <strong>位图</strong> 和 <strong>效果</strong> 菜单中的每个效果对话框，包括所有字段及其范围、默认值和作用。各组的概览请参见<a href="08-bitmaps.html#dlg-bitmap-effects">位图效果</a>。</p>
+<h2 id="_2"><a name="_2"></a>对话框的工作方式</h2>
+<p>所有效果对话框的结构都相同（另请参见<a href="08-bitmaps.html">预览对话框</a>）：</p>
+<ul>
+<li>左侧是预览，右侧是字段，字段下方是结果的直方图。在预览下方，您可以在 <strong>仅结果</strong> 和 <strong>前后对比</strong> 之间切换。在前后对比中，左侧显示原图；分割线可以拖动，也可以单击图像将其移到该处。<strong>−</strong>、<strong>+</strong> 和 <strong>整个图像</strong> 用于缩放，鼠标滚轮也可以缩放；放大后，拖动可移动显示区域，双击可重新显示整个图像。</li>
+<li>滑块和数字字段是一体的：拖动滑块或输入数值。名称中带“(1/0)”的字段是开关：1 = 开，0 = 关。滑块较多的对话框将它们放在滚动区域中。</li>
+<li>单击色样会打开<a href="05-fuellung-kontur.html#dlg-color">选择颜色</a>对话框。</li>
+<li><strong>重置</strong> 恢复下表中的默认值。只有 <strong>圆柱</strong> 和 <strong>卷页</strong> 对话框没有此按钮。</li>
+<li><strong>确定</strong> 应用效果，<strong>取消</strong> 放弃效果。</li>
+<li><strong>应用于图像时</strong>，效果以全分辨率改变像素。这是一个单独的撤销步骤（<code>Ctrl+Z</code>）。复杂的效果在后台计算；如果耗时较长，会出现一个带 <strong>取消</strong> 按钮的进度窗口。</li>
+<li><strong>应用于矢量对象、文本或组合时</strong>，效果作为实时效果附加；对象仍可编辑。在 <strong>效果</strong> 泊坞窗中，双击可重新打开效果，也可以关闭效果、更改其顺序或删除效果（参见<a href="07-effekte.html#docker-effects">效果</a>）。</li>
+<li><strong>以像素为单位的值</strong>（表中范围标有“像素”）：应用于图像时，指该图像的像素。对于实时效果，它们以 300 dpi 为基准，即每毫米约 12 像素。如果 TANGENTA 根据缩放或输出以更细或更粗的精度栅格化，会相应地换算这些值，使效果保持相同的大小。</li>
+<li>含随机成分的效果（例如添加杂点、扩散、风、平铺、晶格化）在数值相同时始终产生相同的图案。</li>
+<li>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 位图效果</strong> 下，您可以指定对话框以哪种预览打开（<strong>打开时的预览方式</strong>），以及是否显示最近使用的值。</li>
+</ul>
+<h2 id="fx-group-mode"><a name="fx-group-mode"></a>模式</h2>
+<p>在 <strong>位图 &gt; 模式</strong> 下转换图像的颜色。<strong>灰度（8 位）</strong> 和 <strong>灰度（16 位）</strong> 无需对话框即可生效：每个像素按其亮度变为灰色，8 位时取整为 256 级。</p>
+<h3 id="fx-mode-bw"><a name="fx-mode-bw"></a>黑白</h3>
+<p><strong>位图 &gt; 模式 &gt; 黑白（1 位）…</strong></p>
+<p>将图像变为纯黑和纯白。透明区域保持透明。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阈值：</strong></td>
+<td>0 到 255（128）</td>
+<td>亮度达到此值的像素变为白色，其余像素变为黑色。越高 = 黑色越多。</td>
+</tr>
+</tbody>
+</table>
+<p>如果细小的深色线条丢失，请提高阈值；如果图像太暗，请降低阈值。</p>
+<h3 id="fx-mode-duotone"><a name="fx-mode-duotone"></a>双色调</h3>
+<p><strong>位图 &gt; 模式 &gt; 双色调（8 位）…</strong> 和 <strong>位图 &gt; 模式 &gt; 双色调（16 位）…</strong></p>
+<p>按亮度将图像转换为白纸上的两种印刷色；两种颜色像印刷时一样叠印。颜色 1 承载阴影，颜色 2 承载中间色调。两个菜单项打开同一个对话框：8 位时结果按每通道 256 级取整，16 位时保留完整色深。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色 1（阴影）：</strong></td>
+<td>色样（#000000，黑色）</td>
+<td>暗色调的颜色</td>
+</tr>
+<tr>
+<td><strong>颜色 2：</strong></td>
+<td>色样（#965f28，一种棕色）</td>
+<td>中间色调的颜色</td>
+</tr>
+<tr>
+<td><strong>颜色 2 权重：</strong></td>
+<td>0 到 100（50）</td>
+<td>越高 = 颜色 2 越浓并更多地延伸到亮部，颜色 1 退回到最深的色调中。越低 = 颜色 1 越多。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-adjust"><a name="fx-group-adjust"></a>调整和校正</h2>
+<p><strong>效果 &gt; 调整</strong> 和 <strong>效果 &gt; 校正</strong> 包含颜色和色调校正。简要概览请参见<a href="08-bitmaps.html#dlg-color-corrections">更多颜色校正</a>。以下命令无需对话框即可生效：</p>
+<ul>
+<li><strong>对比度增强</strong>：将所有通道的亮度共同拉伸到完整范围；颜色保持不变。</li>
+<li><strong>取消饱和</strong>：将图像转换为灰度。</li>
+<li><strong>反显</strong>（位于 <strong>效果 &gt; 校正</strong> 下）：生成负片。</li>
+</ul>
+<p><strong>色调曲线…</strong> 请参见<a href="08-bitmaps.html#dlg-tone-curve">色调曲线</a>一节。</p>
+<h3 id="fx-adjust-localequalize"><a name="fx-adjust-localequalize"></a>局部平衡</h3>
+<p><strong>效果 &gt; 调整 &gt; 局部平衡…</strong></p>
+<p>按区域平衡亮度：TANGENTA 将图像划分为设定大小的窗口，在每个窗口中重新分配亮度，并在窗口之间柔和过渡。这样，平淡的图像部分可获得更多对比度。增强幅度受到限制，以免杂点显现。颜色只会变亮或变暗；透明像素保持不变。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>宽度（像素）：</strong></td>
+<td>4 到 2000 像素（100）</td>
+<td>一个窗口的宽度</td>
+</tr>
+<tr>
+<td><strong>高度（像素）：</strong></td>
+<td>4 到 2000 像素（100）</td>
+<td>一个窗口的高度</td>
+</tr>
+</tbody>
+</table>
+<p>小窗口的作用非常局部；与图像一样大的窗口会对整个图像进行统一平衡。</p>
+<h3 id="fx-adjust-sampletarget"><a name="fx-adjust-sampletarget"></a>样本/目标平衡</h3>
+<p><strong>效果 &gt; 调整 &gt; 样本/目标平衡…</strong></p>
+<p>通过三个颜色对校正偏色和色调值：针对阴影、中间色调和高光，分别从图像中采集一个 <strong>样本</strong>，并指定它在结果中应具有的颜色（<strong>目标</strong>）。TANGENTA 为每个颜色通道绘制一条穿过这三对颜色的曲线。每个通道中：比阴影样本更暗的部分获得阴影目标的值，比高光样本更亮的部分获得高光目标的值。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阴影：</strong> 样本、目标</td>
+<td>色样（#000000 和 #000000）</td>
+<td>样本：图像中某个暗处的颜色；目标：它应获得的颜色</td>
+</tr>
+<tr>
+<td><strong>中间色调：</strong> 样本、目标</td>
+<td>色样（#808080 和 #808080）</td>
+<td>对中等色调执行相同操作</td>
+</tr>
+<tr>
+<td><strong>高光：</strong> 样本、目标</td>
+<td>色样（#ffffff 和 #ffffff）</td>
+<td>对某个亮处执行相同操作</td>
+</tr>
+<tr>
+<td><strong>滴管</strong>（每行）</td>
+<td>按钮</td>
+<td>打开滴管并单击预览：该处的颜色成为样本。对于中间色调，滴管同时将目标设为相同亮度的中性灰。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>提示：</strong> 用中间色调的滴管单击一个本应为灰色的地方，例如墙壁或街道。这样只需一步即可消除偏色。</p>
+</blockquote>
+<h3 id="fx-adjust-bci"><a name="fx-adjust-bci"></a>亮度/对比度/强度</h3>
+<p><strong>效果 &gt; 调整 &gt; 亮度/对比度/强度…</strong>（<code>Ctrl+B</code>）</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>亮度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>将所有色调值均匀地调亮（+）或调暗（−）</td>
+</tr>
+<tr>
+<td><strong>对比度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 以中灰为中心拉开色调（暗处更暗，亮处更亮），− 使图像更平淡</td>
+</tr>
+<tr>
+<td><strong>强度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>提亮（+）或压暗（−）中间色调；色调范围的两端保持不变</td>
+</tr>
+</tbody>
+</table>
+<p>编辑文本时，<code>Ctrl+B</code> 改为设置粗体。</p>
+<h3 id="fx-adjust-colorbalance"><a name="fx-adjust-colorbalance"></a>色彩平衡</h3>
+<p><strong>效果 &gt; 调整 &gt; 色彩平衡…</strong>（<code>Ctrl+Shift+B</code>）</p>
+<p>在互补色之间偏移颜色，主要作用于中间色调；阴影和高光变化较小。可用于消除偏色。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>青 – 红：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更多红色，− 更多青色</td>
+</tr>
+<tr>
+<td><strong>品红 – 绿：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更多绿色，− 更多品红</td>
+</tr>
+<tr>
+<td><strong>黄 – 蓝：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更多蓝色，− 更多黄色</td>
+</tr>
+</tbody>
+</table>
+<p>如果照片偏黄，请将 <strong>黄 – 蓝</strong> 稍微调向正值。</p>
+<h3 id="fx-adjust-gamma"><a name="fx-adjust-gamma"></a>伽玛</h3>
+<p><strong>效果 &gt; 调整 &gt; 伽玛…</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>伽玛值 (×100)：</strong></td>
+<td>10 到 500（100）</td>
+<td>伽玛值乘以 100。100（= 1.0）使图像保持不变，更高的值提亮中间色调，更低的值压暗中间色调。黑色和白色保持不变。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-hsl"><a name="fx-adjust-hsl"></a>色度/饱和度/亮度</h3>
+<p><strong>效果 &gt; 调整 &gt; 色度/饱和度/亮度…</strong>（<code>Ctrl+Shift+U</code>）</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>色度：</strong></td>
+<td>−180 到 180（0）</td>
+<td>将所有颜色在色轮上旋转相应的度数；灰色保持灰色。±180 得到互补色。</td>
+</tr>
+<tr>
+<td><strong>饱和度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>− 更淡，−100 时完全变灰；+ 更浓</td>
+</tr>
+<tr>
+<td><strong>亮度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 趋向白色，− 趋向黑色；±100 分别得到纯白或纯黑</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-selectivecolor"><a name="fx-adjust-selectivecolor"></a>可选颜色</h3>
+<p><strong>效果 &gt; 调整 &gt; 可选颜色…</strong></p>
+<p>只改变一个颜色范围（例如红色调），方法是调整印刷色青色、洋红、黄色和黑色的比例。滑块按颜色范围分别生效：在顶部选择范围，设置滑块，然后切换到下一个范围。所有范围共同起作用。像素越明显地呈现某种色调，就越强烈地归入该颜色范围；白色范围是明亮的像素，黑色范围是暗的像素，中性色范围是中等亮度、颜色较淡的像素。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色：</strong></td>
+<td>红色、黄色、绿色、青色、蓝色、洋红、白色、中性色、黑色（红色）</td>
+<td>要编辑的范围；滑块显示该范围的值</td>
+</tr>
+<tr>
+<td><strong>青色 (%)：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更多青色（更少红色），− 更少青色</td>
+</tr>
+<tr>
+<td><strong>洋红 (%)：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更多洋红（更少绿色），− 更少洋红</td>
+</tr>
+<tr>
+<td><strong>黄色 (%)：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更多黄色（更少蓝色），− 更少黄色</td>
+</tr>
+<tr>
+<td><strong>黑色 (%)：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 更暗，− 更亮；作用于所有三个颜色通道</td>
+</tr>
+<tr>
+<td><strong>方法：</strong></td>
+<td>相对、绝对（相对）</td>
+<td>相对：更改量取决于现有的颜色量。绝对：更改量为固定值。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-replacecolors"><a name="fx-adjust-replacecolors"></a>替换颜色</h3>
+<p><strong>效果 &gt; 调整 &gt; 替换颜色…</strong></p>
+<p>将一种颜色及其相似颜色替换为另一种颜色。明暗层次得以保留：TANGENTA 将受影响像素的色度、饱和度和亮度按旧颜色与新颜色之间的差值进行偏移。如果旧颜色是灰色，像素将获得新颜色的色度。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>旧颜色：</strong></td>
+<td>色样（#ff0000，红色）及 <strong>滴管</strong> 按钮</td>
+<td>要替换的颜色；用滴管在预览中单击选取</td>
+</tr>
+<tr>
+<td><strong>新颜色：</strong></td>
+<td>色样（#0000ff，蓝色）</td>
+<td>取而代之的颜色</td>
+</tr>
+<tr>
+<td><strong>范围：</strong></td>
+<td>0 到 100（30）</td>
+<td>颜色必须与旧颜色有多相似才会被一同替换。在范围的内半部分完全替换，向外柔和过渡；0 = 仅此颜色。</td>
+</tr>
+<tr>
+<td><strong>色度：</strong></td>
+<td>−180 到 180（0）</td>
+<td>额外旋转被替换像素的色度（度）</td>
+</tr>
+<tr>
+<td><strong>饱和度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>使被替换的像素额外变淡（−）或变浓（+）</td>
+</tr>
+<tr>
+<td><strong>亮度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>使被替换的像素额外变暗（−）或变亮（+）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-channelmixer"><a name="fx-adjust-channelmixer"></a>通道混合器</h3>
+<p><strong>效果 &gt; 调整 &gt; 通道混合器…</strong></p>
+<p>用三个输入通道的比例重新组合结果的每个颜色通道。在顶部选择 <strong>输出通道</strong> 并设置其混合；每个输出通道保留自己的值。输出通道的值为：红 × 红色比例 + 绿 × 绿色比例 + 蓝 × 蓝色比例 + 常数，再除以 100。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>输出通道：</strong></td>
+<td>红、绿、蓝（红）</td>
+<td>要设置结果的哪个通道</td>
+</tr>
+<tr>
+<td><strong>红 (%)：</strong></td>
+<td>−200 到 200（输出通道为红时为 100，否则为 0）</td>
+<td>红色输入通道的比例</td>
+</tr>
+<tr>
+<td><strong>绿 (%)：</strong></td>
+<td>−200 到 200（输出通道为绿时为 100，否则为 0）</td>
+<td>绿色输入通道的比例</td>
+</tr>
+<tr>
+<td><strong>蓝 (%)：</strong></td>
+<td>−200 到 200（输出通道为蓝时为 100，否则为 0）</td>
+<td>蓝色输入通道的比例</td>
+</tr>
+<tr>
+<td><strong>常数 (%)：</strong></td>
+<td>−100 到 100（0）</td>
+<td>将输出通道提高（+）或降低（−）完整值的一个固定比例</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>提示：</strong> 要得到灰度图像，请为所有三个输出通道设置相同的混合，例如红 30、绿 59、蓝 11。<strong>取消饱和</strong> 也采用这种权重。</p>
+</blockquote>
+<h3 id="fx-correction-posterize"><a name="fx-correction-posterize"></a>色调分离</h3>
+<p><strong>效果 &gt; 校正 &gt; 色调分离…</strong></p>
+<p>减少色调级别的数量；渐变变成色阶。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>层次：</strong></td>
+<td>2 到 32（4）</td>
+<td>每个颜色通道的色调级别数；级别越少 = 区域越粗</td>
+</tr>
+</tbody>
+</table>
+<p><strong>位图 &gt; 艺术笔触 &gt; 色调分离 …</strong>（默认 6 级）的作用与此类似。</p>
+<h2 id="fx-group-3d"><a name="fx-group-3d"></a>三维效果</h2>
+<p><strong>位图 &gt; 三维效果</strong> 使图像变形，仿佛它位于空间中或弯曲的表面上。结果保持图像的大小。</p>
+<h3 id="fx-3d-rotate"><a name="fx-3d-rotate"></a>三维旋转</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 三维旋转 …</strong></p>
+<p>像空间中的卡片一样旋转图像，带有透视缩短。旋转后的图像被适配到原来的格式中；其余区域变为透明。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>垂直（度）：</strong></td>
+<td>−75 到 75（20）</td>
+<td>绕水平轴倾斜图像</td>
+</tr>
+<tr>
+<td><strong>水平（度）：</strong></td>
+<td>−75 到 75（20）</td>
+<td>绕垂直轴旋转图像</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-perspective"><a name="fx-3d-perspective"></a>透视</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 透视 …</strong></p>
+<p>缩短图像的一条边，使图像看起来斜向伸入深处。变形后的图像被适配到原来的格式中；其余区域变为透明。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>水平 (%)：</strong></td>
+<td>−100 到 100（40）</td>
+<td>+ 缩短右边，− 缩短左边</td>
+</tr>
+<tr>
+<td><strong>垂直 (%)：</strong></td>
+<td>−100 到 100（0）</td>
+<td>+ 缩短上边，− 缩短下边</td>
+</tr>
+</tbody>
+</table>
+<p>值为 100 时，缩短的边只有对边长度的十分之一。</p>
+<h3 id="fx-3d-sphere"><a name="fx-3d-sphere"></a>球面</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 球面 …</strong></p>
+<p>使图像中心像球体一样向前凸起：在以图像中心为圆心、直径等于图像较短边的圆内，中心被放大，边缘被压缩。圆外的图像保持不变。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>0 到 100（60）</td>
+<td>0 = 无凸起，100 = 完整球面</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-cylinder"><a name="fx-3d-cylinder"></a>圆柱</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 圆柱 …</strong></p>
+<p>使图像沿一个方向弯曲，仿佛贴在圆柱上。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>模式：</strong></td>
+<td>水平、垂直（水平）</td>
+<td>水平：图像沿宽度方向弯曲（轴为垂直）。垂直：图像沿高度方向弯曲（轴为水平）。</td>
+</tr>
+<tr>
+<td><strong>百分比：</strong></td>
+<td>−100 到 100（40）</td>
+<td>+ 向外：中心放大，边缘压缩；− 向内：中心压缩；0 = 不变</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pagecurl"><a name="fx-3d-pagecurl"></a>卷页</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 卷页 …</strong></p>
+<p>像纸张一样卷起图像的一个角。卷曲部分带有明暗，并在图像上投下阴影；卷起的角下方露出背景。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>角：</strong></td>
+<td>四个按钮：左上角、右上角、右下角、左下角（右下角）</td>
+<td>哪个角卷起</td>
+</tr>
+<tr>
+<td><strong>方向：</strong></td>
+<td>垂直、水平（垂直）</td>
+<td>垂直：角向上或向下卷。水平：角向侧面卷。</td>
+</tr>
+<tr>
+<td><strong>纸张：</strong></td>
+<td>不透明、透明（不透明）</td>
+<td>不透明：背面显示卷曲颜色。透明：图像以镜像方式透出，并用卷曲颜色提亮。</td>
+</tr>
+<tr>
+<td><strong>卷曲颜色：</strong></td>
+<td>色样（#ffffff，白色）</td>
+<td>纸张背面的颜色</td>
+</tr>
+<tr>
+<td><strong>背景色：</strong></td>
+<td>色样（#ffffff，白色）及开关 <strong>透明</strong>（关）</td>
+<td>卷起的角下方显示的内容；使用 <strong>透明</strong> 时该处保持透明</td>
+</tr>
+<tr>
+<td><strong>宽度 (%)：</strong></td>
+<td>1 到 100（50）</td>
+<td>卷起区域在图像宽度上延伸多远</td>
+</tr>
+<tr>
+<td><strong>高度 (%)：</strong></td>
+<td>1 到 100（50）</td>
+<td>卷起区域在图像高度上延伸多远</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-emboss"><a name="fx-3d-emboss"></a>浮雕</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 浮雕 …</strong></p>
+<p>使图像看起来像压印的：亮度差异变成一侧亮、一侧暗的边缘。不透明区域的边界也会获得边缘；透明区域保持透明。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>其他颜色：</strong></td>
+<td>色样（#c8a03c，一种金色）</td>
+<td><strong>颜色</strong> 设为 3 时浮雕的基色</td>
+</tr>
+<tr>
+<td><strong>深度：</strong></td>
+<td>1 到 100（20）</td>
+<td>边缘突出的程度</td>
+</tr>
+<tr>
+<td><strong>方向（度）：</strong></td>
+<td>0 到 359（135）</td>
+<td>浮雕的方向：决定边缘的哪一侧变亮、哪一侧变暗</td>
+</tr>
+<tr>
+<td><strong>颜色（0 原色，1 灰色，2 黑色，3 其他）：</strong></td>
+<td>0 到 3（0）</td>
+<td>基色：0 = 图像的颜色，1 = 中灰，2 = 黑色，3 = <strong>其他颜色</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pinch"><a name="fx-3d-pinch"></a>挤压/膨胀</h3>
+<p><strong>位图 &gt; 三维效果 &gt; 挤压/膨胀 …</strong></p>
+<p>使图像中心向外凸起或向内收缩。效果作用于以图像中心为圆心、直径等于图像较短边的圆内；圆外的图像保持不变。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度（− 挤压，+ 膨胀）：</strong></td>
+<td>−100 到 100（50）</td>
+<td>+ 使中心向外凸起（放大），− 使中心向内收缩（缩小）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-art"><a name="fx-group-art"></a>艺术笔触</h2>
+<p><strong>位图 &gt; 艺术笔触</strong> 将图像转换为素描或绘画。<strong>素描本</strong>、<strong>炭笔画</strong>、<strong>水彩</strong> 和 <strong>印象派</strong> 的工作方式，请参见<a href="08-bitmaps.html#dlg-bitmap-effects">位图</a>一章中的“像手绘一样素描和绘画”一节。这些效果计算时间较长；计算期间预览下方会运行一个进度条。菜单末尾是 <strong>让 AI 绘制 …</strong>，参见<a href="08-bitmaps.html#dlg-ai-art">让 AI 绘制</a>。</p>
+<p><strong>绘图模型：</strong> 对于 <strong>素描本</strong>、<strong>炭笔画</strong> 和 <strong>水彩</strong>，如果缺少“Informative Drawings”模型（像手绘一样的线条）或深度模型“Depth Anything V2”（什么在前、什么在远处），对话框顶部会显示一条带 <strong>下载绘图模型</strong> 按钮的提示。提示中会说明大小、来源和保存位置。模型只下载一次并经过校验；之后提示消失，预览显示模型绘制的线条。没有这些模型时，TANGENTA 会自行计算线条。只有存在 ONNX Runtime 时才会出现该提示。</p>
+<h3 id="fx-art-posterize"><a name="fx-art-posterize"></a>色调分离</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 色调分离 …</strong></p>
+<p>减少颜色级别的数量，使图像具有海报般的平面效果。透明区域保持透明。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>层次：</strong></td>
+<td>2 到 32（6）</td>
+<td>每个颜色通道的级别数；级别越少 = 统一的色块越大</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-charcoal"><a name="fx-art-charcoal"></a>炭笔画</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 炭笔画 …</strong></p>
+<p>将图像画成浅色纸上的炭笔画：宽笔触中只有少量色调级别，轮廓有力，带有纸张颗粒。透明区域保持透明。关于绘图模型，请参见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>大小：</strong></td>
+<td>1 到 20 像素（3）</td>
+<td>炭笔的宽度：轮廓、宽笔触和颗粒变粗</td>
+</tr>
+<tr>
+<td><strong>边缘：</strong></td>
+<td>0 到 100（50）</td>
+<td>轮廓的力度</td>
+</tr>
+<tr>
+<td><strong>细节（少 – 多）：</strong></td>
+<td>0 到 100（40）</td>
+<td>左侧只有大形状，右侧有每个细节</td>
+</tr>
+<tr>
+<td><strong>松散度（工整 – 写意）：</strong></td>
+<td>0 到 100（65）</td>
+<td>左侧是干净的轮廓，右侧是松散、写意的笔触</td>
+</tr>
+<tr>
+<td><strong>面上的炭笔：</strong></td>
+<td>0 到 100（60）</td>
+<td>区域上有多少炭笔（用炭笔侧面画出的笔触）</td>
+</tr>
+<tr>
+<td><strong>涂抹：</strong></td>
+<td>0 到 100（50）</td>
+<td>用手指沿笔触方向涂抹；0 = 不涂抹</td>
+</tr>
+<tr>
+<td><strong>擦出高光：</strong></td>
+<td>0 到 100（50）</td>
+<td>在高光中用橡皮擦出的明亮笔触；0 = 无</td>
+</tr>
+<tr>
+<td><strong>纸张纹理：</strong></td>
+<td>0 到 100（50）</td>
+<td>纸张颗粒的强度；炭笔只附着在凸起处</td>
+</tr>
+<tr>
+<td><strong>手势角度（度）：</strong></td>
+<td>−90 到 90（−55）</td>
+<td>笔触的基本方向，即手运笔的方向；在清晰的形状处，笔触会部分随形状走向</td>
+</tr>
+<tr>
+<td><strong>开放边缘：</strong></td>
+<td>0 到 100（0）</td>
+<td>画面向图像边缘不规则地淡入纸张中；0 = 画到边缘</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-impressionism"><a name="fx-art-impressionism"></a>印象派</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 印象派 …</strong></p>
+<p>以某位画家的笔法用笔触重新绘制图像。<strong>样式</strong> 选择位于对话框顶部。选择 <strong>莫奈</strong> 时，TANGENTA 还会通过风格迁移，以莫奈《印象·日出》的笔触绘制预处理后的图像；为此需要随附的风格迁移模型和 ONNX Runtime，否则 <strong>范本笔触</strong> 不起作用。对于照片，该效果可能需要计算一段时间。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>样式：</strong></td>
+<td>无范本；莫奈 – 印象、光与雾霭；雷诺阿 – 柔和温暖；毕沙罗 – 密集交叉的笔触；西斯莱 – 明亮清冷；梵高 – 旋动的笔触；修拉 – 纯色点彩；塞尚 – 色块与轮廓（莫奈）</td>
+<td>画法：笔触长度、笔触方向、色彩和声、阴影、轮廓和画布均仿照范本</td>
+</tr>
+<tr>
+<td><strong>笔触大小（像素）：</strong></td>
+<td>3 到 100 像素（16）</td>
+<td>笔触的大小</td>
+</tr>
+<tr>
+<td><strong>着色：</strong></td>
+<td>0 到 100（30）</td>
+<td>笔触的色彩丰富程度和破色程度</td>
+</tr>
+<tr>
+<td><strong>亮度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>更亮或更暗</td>
+</tr>
+<tr>
+<td><strong>分辨率（精细 – 松散）：</strong></td>
+<td>0 到 100（40）</td>
+<td>左侧形状保持可辨、笔触细腻，右侧细节消融在较大的笔触和雾霭中</td>
+</tr>
+<tr>
+<td><strong>笔触长度（短 – 长）：</strong></td>
+<td>0 到 100（50）</td>
+<td>50 = 与所选样式相同，左侧更短，右侧更长；对修拉（点彩）无效</td>
+</tr>
+<tr>
+<td><strong>彩色阴影：</strong></td>
+<td>0 到 100（50）</td>
+<td>阴影偏向蓝紫色；50 = 与样式相同。对“无范本”和莫奈无效。</td>
+</tr>
+<tr>
+<td><strong>露出画布：</strong></td>
+<td>0 到 100（0）</td>
+<td>明亮的画布从笔触之间透出（在样式基础上附加）</td>
+</tr>
+<tr>
+<td><strong>轮廓：</strong></td>
+<td>0 到 100（0）</td>
+<td>在样式基础上附加深色轮廓；对莫奈无效</td>
+</tr>
+<tr>
+<td><strong>范本笔触：</strong></td>
+<td>0 到 100（80）</td>
+<td>仅限莫奈：风格迁移的强度；0 = 关</td>
+</tr>
+<tr>
+<td><strong>颜色（照片 – 范本）：</strong></td>
+<td>0 到 100（0）</td>
+<td>仅限莫奈：左侧保留照片的颜色，右侧图像采用莫奈的色彩和声</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-watercolor"><a name="fx-art-watercolor"></a>水彩</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 水彩 …</strong></p>
+<p>将图像画成水彩画：从浅到深的渲染层、晕开的边缘、纸张中的颗粒，可根据需要加上铅笔底稿。白纸会透出来。关于绘图模型，请参见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>笔刷大小：</strong></td>
+<td>1 到 50 像素（5）</td>
+<td>渲染层的大小</td>
+</tr>
+<tr>
+<td><strong>颗粒度：</strong></td>
+<td>0 到 100（50）</td>
+<td>颜料聚集在纸张的孔隙中</td>
+</tr>
+<tr>
+<td><strong>水量：</strong></td>
+<td>0 到 100（50）</td>
+<td>颜料晕开的程度以及渲染层边缘显现的强度</td>
+</tr>
+<tr>
+<td><strong>亮度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>更亮或更暗</td>
+</tr>
+<tr>
+<td><strong>分辨率（精细 – 松散）：</strong></td>
+<td>0 到 100（40）</td>
+<td>左侧渲染层更多、更细，右侧色块更大、更松散</td>
+</tr>
+<tr>
+<td><strong>细节（少 – 多）：</strong></td>
+<td>0 到 100（50）</td>
+<td>左侧是平静的色块而非琐碎细节，右侧有每个细节</td>
+</tr>
+<tr>
+<td><strong>铅笔底稿：</strong></td>
+<td>0 到 100（30）</td>
+<td>透过渲染层显现的浅铅笔线；0 = 无</td>
+</tr>
+<tr>
+<td><strong>留白高光：</strong></td>
+<td>0 到 100（30）</td>
+<td>非常亮的地方保留为白纸</td>
+</tr>
+<tr>
+<td><strong>色彩强度：</strong></td>
+<td>0 到 100（50）</td>
+<td>50 = 与图像中的颜色相同，左侧更淡，右侧更浓</td>
+</tr>
+<tr>
+<td><strong>开放边缘：</strong></td>
+<td>0 到 100（0）</td>
+<td>水彩画向图像边缘淡入纸张中；0 = 画到边缘</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-scraperboard"><a name="fx-art-scraperboard"></a>刮刮版</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 刮刮版 …</strong></p>
+<p>用黑底上倾斜走向的亮线条组成图像，就像刮画板一样：某处越亮，线条越宽。透明区域保持透明。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>密度：</strong></td>
+<td>1 到 100（50）</td>
+<td>线条的间距；越高 = 线条越密</td>
+</tr>
+<tr>
+<td><strong>笔触宽度：</strong></td>
+<td>1 到 100（50）</td>
+<td>亮部区域中线条的宽度</td>
+</tr>
+<tr>
+<td><strong>彩色 (1/0)：</strong></td>
+<td>0 到 1（0）</td>
+<td>0 = 白色线条，1 = 采用图像颜色的线条</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-wavypaper"><a name="fx-art-wavypaper"></a>波纹纸画</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 波纹纸画 …</strong></p>
+<p>将图像放到带纤维纹理的波纹纸上：不规则的波纹使图像轻微偏移并产生明暗，亮纤维和暗纤维对颜色的吸收各不相同。波长取决于图像大小。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>笔刷压力：</strong></td>
+<td>0 到 100（50）</td>
+<td>波纹和纸张纹理的强度</td>
+</tr>
+<tr>
+<td><strong>彩色 (1/0)：</strong></td>
+<td>0 到 1（1）</td>
+<td>1 = 图像的颜色，0 = 灰度</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-sketch"><a name="fx-art-sketch"></a>素描本</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 素描本 …</strong></p>
+<p>将图像画成纸上的铅笔素描：压力变化的轮廓、成组笔画的排线、轻微涂抹的石墨，亮部留出大量白纸。透明区域保持透明。关于绘图模型，请参见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>笔画宽度（像素）：</strong></td>
+<td>1 到 20 像素（3）</td>
+<td>铅笔的宽度；也决定排线笔画的宽度和间距</td>
+</tr>
+<tr>
+<td><strong>细节（少 – 多）：</strong></td>
+<td>0 到 100（50）</td>
+<td>左侧是大形状的快速草图，右侧有每个细节</td>
+</tr>
+<tr>
+<td><strong>线条：</strong></td>
+<td>0 到 100（70）</td>
+<td>轮廓的强度；0 = 无轮廓</td>
+</tr>
+<tr>
+<td><strong>松散度（工整 – 草图）：</strong></td>
+<td>0 到 100（40）</td>
+<td>左侧是干净、连续的线条，右侧是带小间隙的松散草图笔触</td>
+</tr>
+<tr>
+<td><strong>排线：</strong></td>
+<td>0 到 100（60）</td>
+<td>用排线表现色调；0 = 只有线条</td>
+</tr>
+<tr>
+<td><strong>排线间距（密 – 疏）：</strong></td>
+<td>0 到 100（50）</td>
+<td>排线笔画的间距</td>
+</tr>
+<tr>
+<td><strong>方向（随形 – 手势）：</strong></td>
+<td>0 到 100（25）</td>
+<td>左侧排线更多地随形状走向，右侧始终沿手势角度</td>
+</tr>
+<tr>
+<td><strong>手势角度（度）：</strong></td>
+<td>−90 到 90（−50）</td>
+<td>手画排线的方向</td>
+</tr>
+<tr>
+<td><strong>交叉排线：</strong></td>
+<td>0 到 100（50）</td>
+<td>在阴影中额外加上横向的排线；0 = 无</td>
+</tr>
+<tr>
+<td><strong>保留高光：</strong></td>
+<td>0 到 100（50）</td>
+<td>亮部有多少保留为白纸</td>
+</tr>
+<tr>
+<td><strong>铅笔（H – 6B）：</strong></td>
+<td>0 到 100（50）</td>
+<td>铅笔硬度：左侧为 H（浅而细），右侧为 6B（软而暗）</td>
+</tr>
+<tr>
+<td><strong>纸张纹理：</strong></td>
+<td>0 到 100（50）</td>
+<td>纸张纹理的强度；纸张的凹处保持白色</td>
+</tr>
+<tr>
+<td><strong>开放边缘：</strong></td>
+<td>0 到 100（0）</td>
+<td>画面向图像边缘不规则地淡入纸张中；0 = 画到边缘</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-oilpaint"><a name="fx-art-oilpaint"></a>油画</h3>
+<p><strong>位图 &gt; 艺术笔触 &gt; 油画 …</strong></p>
+<p>将相邻像素合并成色斑，就像油画中的笔触：每个像素获得其周围最常见亮度级别的平均颜色。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>笔刷大小：</strong></td>
+<td>1 到 8（3）</td>
+<td>周围区域的半径，以栅格化图像的像素为单位（实时效果中不换算）；越大 = 色斑越粗</td>
+</tr>
+<tr>
+<td><strong>色阶：</strong></td>
+<td>2 到 64（20）</td>
+<td>周围区域被划分为多少个亮度级别；越少 = 区域越大、越平静</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-blur"><a name="fx-group-blur"></a>模糊</h2>
+<h3 id="fx-blur-smooth"><a name="fx-blur-smooth"></a>平滑</h3>
+<p><strong>位图 &gt; 模糊 &gt; 平滑 …</strong></p>
+<p>用一个小的均值滤镜（3 × 3 像素）平滑图像，视强度而定连续执行多次。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 100（40）</td>
+<td>处理次数：低于 40 为一次，从 40 起两次，从 60 起三次，从 80 起四次，100 时五次。同一级别内的值效果相同。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-soften"><a name="fx-blur-soften"></a>柔化</h3>
+<p><strong>位图 &gt; 模糊 &gt; 柔化 …</strong></p>
+<p>将图像的轻微模糊版本混入图像中。不透明度保持原图的不透明度，只有颜色变得更柔和。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>百分比：</strong></td>
+<td>1 到 100（50）</td>
+<td>模糊版本的混入程度</td>
+</tr>
+</tbody>
+</table>
+<p>即使为 100，效果也很柔和。如需明显的模糊，请使用 <strong>高斯模糊</strong>。</p>
+<h3 id="fx-blur-gaussian"><a name="fx-blur-gaussian"></a>高斯模糊</h3>
+<p><strong>位图 &gt; 模糊 &gt; 高斯模糊 …</strong></p>
+<p>均匀地模糊图像。对于实时效果，栅格化区域会随之扩大，以免柔和的边缘被截断。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>半径（像素）：</strong></td>
+<td>1 到 200 像素（10）</td>
+<td>模糊的强度；模糊向外延伸约为半径的 1.5 倍</td>
+</tr>
+</tbody>
+</table>
+<p>轻微柔化用 2 到 5 像素即可；较大的值会使主体严重模糊。</p>
+<h3 id="fx-blur-motion"><a name="fx-blur-motion"></a>动态模糊</h3>
+<p><strong>位图 &gt; 模糊 &gt; 动态模糊 …</strong></p>
+<p>沿一个方向模糊图像，仿佛主体或相机发生了移动。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>距离（像素）：</strong></td>
+<td>1 到 200 像素（20）</td>
+<td>模糊的长度</td>
+</tr>
+<tr>
+<td><strong>方向（度）：</strong></td>
+<td>0 到 359（0）</td>
+<td>0 = 水平，90 = 垂直。模糊向两侧延伸的距离相同；因此 0 和 180 效果相同。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-radial"><a name="fx-blur-radial"></a>径向模糊</h3>
+<p><strong>位图 &gt; 模糊 &gt; 径向模糊 …</strong></p>
+<p>围绕图像中心以旋转方式模糊图像；越靠外越强。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 100（20）</td>
+<td>模糊的旋转角度；100 相当于 30 度</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-zoom"><a name="fx-blur-zoom"></a>缩放模糊</h3>
+<p><strong>位图 &gt; 模糊 &gt; 缩放模糊 …</strong></p>
+<p>朝图像中心呈放射状模糊图像；中心保持清晰，越往外越模糊。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 100（30）</td>
+<td>模糊的长度；为 100 时其长度为到图像中心距离的四分之一</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-color"><a name="fx-group-color"></a>颜色转换</h2>
+<h3 id="fx-color-solarize"><a name="fx-color-solarize"></a>曝光过度</h3>
+<p><strong>位图 &gt; 颜色转换 &gt; 曝光过度 …</strong></p>
+<p>在每个颜色通道中反转高于该级别的值（像负片一样）；低于该级别的值保持不变。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>级别：</strong></td>
+<td>0 到 255（128）</td>
+<td>从哪个值开始反转；255 = 无变化，0 = 几乎完全的负片</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-psychedelic"><a name="fx-color-psychedelic"></a>迷幻</h3>
+<p><strong>位图 &gt; 颜色转换 &gt; 迷幻 …</strong></p>
+<p>将颜色值乘以三并使其溢出：渐变变成刺眼的、多次重复的色带。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>级别：</strong></td>
+<td>0 到 255（60）</td>
+<td>移动色带；不同的值产生不同的颜色</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-halftone"><a name="fx-color-halftone"></a>半色调</h3>
+<p><strong>位图 &gt; 颜色转换 &gt; 半色调 …</strong></p>
+<p>将图像转换为白底上由黑点组成的网屏：某处越暗，点越大。颜色会丢失。透明区域保持透明，半透明区域保留其不透明度。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>网格大小（像素）：</strong></td>
+<td>2 到 100 像素（8）</td>
+<td>网点的间距；越大 = 网屏越粗</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-contour"><a name="fx-group-contour"></a>轮廓</h2>
+<p><strong>位图 &gt; 轮廓</strong> 下的效果生成不透明的灰度图像；原图的颜色和透明度会丢失。</p>
+<h3 id="fx-contour-findedges"><a name="fx-contour-findedges"></a>查找边缘</h3>
+<p><strong>位图 &gt; 轮廓 &gt; 查找边缘 …</strong></p>
+<p>在白底上以深色绘制图像的边缘。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 100（50）</td>
+<td>越高 = 边缘越暗，弱边缘也会显现</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-detectedges"><a name="fx-contour-detectedges"></a>边缘检测</h3>
+<p><strong>位图 &gt; 轮廓 &gt; 边缘检测 …</strong></p>
+<p>在黑底上以亮色绘制图像的边缘。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 100（50）</td>
+<td>越高 = 边缘越亮，弱边缘也会显现</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-trace"><a name="fx-contour-trace"></a>描摹轮廓</h3>
+<p><strong>位图 &gt; 轮廓 &gt; 描摹轮廓 …</strong></p>
+<p>在白底上，凡是亮度越过阈值（高于或低于）的地方都画出细黑线。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阈值：</strong></td>
+<td>0 到 255（128）</td>
+<td>在该亮度的分界处产生线条</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-creative"><a name="fx-group-creative"></a>创造性</h2>
+<h3 id="fx-creative-fabric"><a name="fx-creative-fabric"></a>织物</h3>
+<p><strong>位图 &gt; 创造性 &gt; 织物 …</strong></p>
+<p>将图像织成平纹织物：线交替地从横线的上方和下方穿过，并呈现图像的颜色。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>大小（像素）：</strong></td>
+<td>3 到 200 像素（16）</td>
+<td>一根线的宽度</td>
+</tr>
+<tr>
+<td><strong>复杂度：</strong></td>
+<td>0 到 100（50）</td>
+<td>每根线的纱线更多（最多四股），捻得更紧、更不规则</td>
+</tr>
+<tr>
+<td><strong>亮度：</strong></td>
+<td>−100 到 100（0）</td>
+<td>更亮或更暗</td>
+</tr>
+<tr>
+<td><strong>旋转（度）：</strong></td>
+<td>−90 到 90（0）</td>
+<td>旋转线的方向</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-glassblock"><a name="fx-creative-glassblock"></a>玻璃砖</h3>
+<p><strong>位图 &gt; 创造性 &gt; 玻璃砖 …</strong></p>
+<p>透过玻璃砖显示图像：每块砖略微放大其区域，并用细小的波纹使其扭曲；深色的接缝和一侧亮、一侧暗的倒角将砖块分开。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>砖块宽度（像素）：</strong></td>
+<td>4 到 2000 像素（60）</td>
+<td>一块砖的宽度</td>
+</tr>
+<tr>
+<td><strong>砖块高度（像素）：</strong></td>
+<td>4 到 2000 像素（60）</td>
+<td>一块砖的高度</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-frame"><a name="fx-creative-frame"></a>边框</h3>
+<p><strong>位图 &gt; 创造性 &gt; 边框 …</strong></p>
+<p>在图像周围添加装饰边缘。模板是计算生成的，随图像缩放；结果与分辨率无关。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>边框模板：</strong></td>
+<td>撕纸、笔刷笔触、柔化边缘、邮票、喷溅、波浪、椭圆、花边剪（撕纸）</td>
+<td>边缘的形状；列表为每个模板显示一个预览图</td>
+</tr>
+<tr>
+<td><strong>模式：</strong></td>
+<td>蒙版（边缘透明）、彩色边缘（蒙版）</td>
+<td>蒙版：边缘变为透明。彩色边缘：边缘以边框颜色绘制在图像上；图像的不透明度保持不变。</td>
+</tr>
+<tr>
+<td><strong>边框颜色：</strong></td>
+<td>色样（#ffffff，白色）</td>
+<td>边缘的颜色，仅在 <strong>彩色边缘</strong> 模式下有效</td>
+</tr>
+<tr>
+<td><strong>边框宽度 (%)：</strong></td>
+<td>1 到 50（12）</td>
+<td>边缘的宽度，以图像较短边的百分比表示</td>
+</tr>
+<tr>
+<td><strong>不透明度 (%)：</strong></td>
+<td>0 到 100（100）</td>
+<td>边缘的作用强度；低于 100 时，图像在边缘中部分可见</td>
+</tr>
+<tr>
+<td><strong>柔和度 (%)：</strong></td>
+<td>0 到 100（10）</td>
+<td>图像与边缘之间过渡的柔和程度</td>
+</tr>
+<tr>
+<td><strong>缩放 (%)：</strong></td>
+<td>10 到 300（100）</td>
+<td>边框相对于图像的大小；缩小的边框之外的部分属于边缘</td>
+</tr>
+<tr>
+<td><strong>旋转（度）：</strong></td>
+<td>−180 到 180（0）</td>
+<td>围绕图像中心旋转边框</td>
+</tr>
+<tr>
+<td><strong>变化：</strong></td>
+<td>1 到 100（1）</td>
+<td>为 <strong>撕纸</strong>、<strong>笔刷笔触</strong> 和 <strong>喷溅</strong> 生成另一种随机形状</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">视频：带磨损边框和红色色调的照片 – 边框效果和正片叠底</a></p>
+<h3 id="fx-creative-smokedglass"><a name="fx-creative-smokedglass"></a>茶色玻璃</h3>
+<p><strong>位图 &gt; 创造性 &gt; 茶色玻璃 …</strong></p>
+<p>使图像看起来位于有色磨砂玻璃之后：玻璃颜色起过滤和遮蔽作用，磨砂使图像散射和模糊；此外还有细微的颗粒和左上角一点微弱的光泽。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色：</strong></td>
+<td>色样（#202020，深灰色）</td>
+<td>玻璃的颜色</td>
+</tr>
+<tr>
+<td><strong>着色 (%)：</strong></td>
+<td>0 到 100（50）</td>
+<td>玻璃着色的程度；0 = 不着色</td>
+</tr>
+<tr>
+<td><strong>模糊 (%)：</strong></td>
+<td>0 到 100（20）</td>
+<td>磨砂的强度；它取决于图像大小（为 100 时约为较长边的 2 %）。0 = 透明玻璃</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-crystallize"><a name="fx-creative-crystallize"></a>晶格化</h3>
+<p><strong>位图 &gt; 创造性 &gt; 晶格化 …</strong></p>
+<p>将图像分解为不规则的多边形单元；每个单元获得其单元核心处的颜色。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单元大小（像素）：</strong></td>
+<td>2 到 200 像素（16）</td>
+<td>一个单元的大致大小</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-mosaic"><a name="fx-creative-mosaic"></a>马赛克</h3>
+<p><strong>位图 &gt; 创造性 &gt; 马赛克 …</strong></p>
+<p>用方形砖块组成图像，每块砖采用其平均颜色，砖块之间以浅色接缝分隔。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>块大小（像素）：</strong></td>
+<td>2 到 200 像素（12）</td>
+<td>一块砖的边长</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-vignette"><a name="fx-creative-vignette"></a>晕影</h3>
+<p><strong>位图 &gt; 创造性 &gt; 晕影 …</strong></p>
+<p>使图像边缘向所选颜色过渡；中心保持不变。形状随图像的宽高比而定。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色：</strong></td>
+<td>色样（#000000，黑色）</td>
+<td>边缘过渡到的颜色</td>
+</tr>
+<tr>
+<td><strong>强度（%）：</strong></td>
+<td>0 到 100（60）</td>
+<td>角落处颜色的覆盖程度；100 = 角落完全为该颜色</td>
+</tr>
+<tr>
+<td><strong>内部区域（%）：</strong></td>
+<td>5 到 100（50）</td>
+<td>不受影响的中心的大小；越大 = 晕影从越靠外处开始</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-distort"><a name="fx-group-distort"></a>扭曲</h2>
+<h3 id="fx-distort-pixelate"><a name="fx-distort-pixelate"></a>像素化</h3>
+<p><strong>位图 &gt; 扭曲 &gt; 像素化 …</strong></p>
+<p>用粗糙的方块组成图像；每个方块获得其像素的平均颜色。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>像素大小：</strong></td>
+<td>1 到 200 像素（10）</td>
+<td>一个方块的边长</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-ripple"><a name="fx-distort-ripple"></a>波纹</h3>
+<p><strong>位图 &gt; 扭曲 &gt; 波纹 …</strong></p>
+<p>使图像同时在水平和垂直方向上呈波浪状偏移。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>振幅（像素）：</strong></td>
+<td>0 到 200 像素（8）</td>
+<td>像素偏移的距离</td>
+</tr>
+<tr>
+<td><strong>周期（像素）：</strong></td>
+<td>2 到 1000 像素（60）</td>
+<td>波长</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-swirl"><a name="fx-distort-swirl"></a>旋涡</h3>
+<p><strong>位图 &gt; 扭曲 &gt; 旋涡 …</strong></p>
+<p>在中心处旋转图像最强；向角落方向旋转逐渐减弱到零。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>整圈数：</strong></td>
+<td>−10 到 10（0）</td>
+<td>每圈 360 度的完整旋转</td>
+</tr>
+<tr>
+<td><strong>附加度数：</strong></td>
+<td>−359 到 359（120）</td>
+<td>额外增加的角度</td>
+</tr>
+</tbody>
+</table>
+<p>中心处的旋转角度为圈数 × 360 + 度数；负值向相反方向旋转。</p>
+<h3 id="fx-distort-wind"><a name="fx-distort-wind"></a>风</h3>
+<p><strong>位图 &gt; 扭曲 &gt; 风 …</strong></p>
+<p>将像素向右拉出拖尾，就像被风吹散；亮像素的拖尾比暗像素长。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 200 像素（30）</td>
+<td>拖尾的最大长度</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-tiles"><a name="fx-distort-tiles"></a>平铺</h3>
+<p><strong>位图 &gt; 扭曲 &gt; 平铺 …</strong></p>
+<p>将图像切成大小相同的图块，并随机地相互错开；由此空出的地方为白色。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>每行图块数：</strong></td>
+<td>1 到 100（8）</td>
+<td>并排的图块数；上下方向的数量相同</td>
+</tr>
+<tr>
+<td><strong>偏移（%）：</strong></td>
+<td>0 到 100（20）</td>
+<td>图块随机移动的距离；0 = 不移动</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-diffuse"><a name="fx-distort-diffuse"></a>扩散</h3>
+<p><strong>位图 &gt; 扭曲 &gt; 扩散 …</strong></p>
+<p>用周围的随机像素替换每个像素；区域变得有颗粒感，边缘变得毛糙。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>距离（像素）：</strong></td>
+<td>1 到 50 像素（4）</td>
+<td>替换像素最远可以离开多远</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-noise"><a name="fx-group-noise"></a>杂点</h2>
+<h3 id="fx-noise-add"><a name="fx-noise-add"></a>添加杂点</h3>
+<p><strong>位图 &gt; 杂点 &gt; 添加杂点 …</strong></p>
+<p>在图像上添加随机颗粒。透明区域保持空白。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度（%）：</strong></td>
+<td>0 到 100（25）</td>
+<td>颜色值随机偏离的程度；0 = 无杂点</td>
+</tr>
+<tr>
+<td><strong>单色（1/0）：</strong></td>
+<td>0 到 1（0）</td>
+<td>1 = 所有通道偏离相同（灰色颗粒），0 = 每个通道单独偏离（彩色杂点）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-noise-median"><a name="fx-noise-median"></a>去除杂点</h3>
+<p><strong>位图 &gt; 杂点 &gt; 去除杂点 …</strong></p>
+<p>用周围区域的中间值（中值）替换每个颜色值。灰尘或干扰像素等个别异常值会消失。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>半径（像素）：</strong></td>
+<td>1 到 10（2）</td>
+<td>周围区域的大小：1 = 3 × 3 像素，2 = 5 × 5 像素，依此类推。该值以栅格化图像的像素为单位，实时效果中不换算。</td>
+</tr>
+</tbody>
+</table>
+<p>对于个别干扰像素，1 或 2 即可；较大的值也会把精细的细节平滑掉。</p>
+<h2 id="fx-group-sharpen"><a name="fx-group-sharpen"></a>锐化</h2>
+<h3 id="fx-sharpen-sharpen"><a name="fx-sharpen-sharpen"></a>锐化</h3>
+<p><strong>位图 &gt; 锐化 &gt; 锐化 …</strong></p>
+<p>增强图像的边缘。该效果相当于 <strong>USM 锐化</strong>，其百分比为强度的两倍，半径 1.5 像素，阈值 0。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>强度：</strong></td>
+<td>1 到 100（40）</td>
+<td>边缘增强的程度；40 相当于 USM 锐化中的 80 %</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-sharpen-unsharp"><a name="fx-sharpen-unsharp"></a>USM 锐化</h3>
+<p><strong>位图 &gt; 锐化 &gt; USM 锐化 …</strong></p>
+<p>通过增强图像与其模糊版本之间的差异来锐化。用三个滑块可以比 <strong>锐化</strong> 更精确地控制锐化。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>范围（默认值）</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>百分比：</strong></td>
+<td>1 到 500（100）</td>
+<td>强度；为 100 时差异被加上一次</td>
+</tr>
+<tr>
+<td><strong>半径（像素）：</strong></td>
+<td>1 到 50 像素（2）</td>
+<td>用于比较的模糊半径；小 = 细边缘，大 = 较宽的对比边缘</td>
+</tr>
+<tr>
+<td><strong>阈值：</strong></td>
+<td>0 到 255（0）</td>
+<td>低于此值的差异保持不变；0 = 全部锐化</td>
+</tr>
+</tbody>
+</table>
+<p>如果锐化时平滑区域出现杂点，请提高 <strong>阈值</strong>。</p>
+</body></html>

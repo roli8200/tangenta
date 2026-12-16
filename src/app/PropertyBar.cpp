@@ -1,4 +1,5 @@
 #include "PropertyBar.h"
+#include "Theme.h"
 
 #include "Canvas.h"
 #include "CurveObject.h"
@@ -14,6 +15,8 @@
 #include "ShapeTool.h"
 #include "TextTool.h"
 #include "ImageObject.h"
+#include "ObjectManager.h"
+#include "PlacedPageObject.h"
 #include "Vectorizer.h"
 #include "GradientDialog.h"
 #include "Icons.h"
@@ -35,7 +38,9 @@
 #include <QWheelEvent>
 #include <QComboBox>
 #include <QCheckBox>
+#include <QDir>
 #include <QDoubleSpinBox>
+#include <QFileInfo>
 #include <QSignalBlocker>
 #include <QHash>
 #include <QHBoxLayout>
@@ -531,6 +536,10 @@ void PropertyBar::buildSections()
         buildImageSection();
         addSeparator();
         buildBlurSlider();
+    } else if (m_signature.startsWith(QLatin1String("objects:placedpage:1"))) {
+        buildGeometrySection();
+        buildPlacedPageSection();
+        buildOutlineSection();
     } else if (m_signature.startsWith(QLatin1String("objects:text:"))) {
         // Text wie in der Eigenschaftsleiste: Lage und Grösse, dann Schrift und Absatz
         buildGeometrySection();
@@ -698,14 +707,14 @@ void PropertyBar::buildPageSection()
     });
 
     QBoxLayout* stack = addStack();
-    addSpinButtons(addField(stack, QStringLiteral("width"), tr("Seitenbreite"), QStringLiteral(" mm"), 1,
-                            [=, this] { return pageSize().width(); },
-                            [=, this](double v) { apply(QSizeF(v, pageSize().height())); }),
-                   1.0);
-    addSpinButtons(addField(stack, QStringLiteral("height"), tr("Seitenhöhe"), QStringLiteral(" mm"), 1,
-                            [=, this] { return pageSize().height(); },
-                            [=, this](double v) { apply(QSizeF(pageSize().width(), v)); }),
-                   1.0);
+    QDoubleSpinBox* pageWidth = addField(stack, QStringLiteral("width"), tr("Seitenbreite"), QStringLiteral(" mm"), 1,
+                                         [=, this] { return pageSize().width(); },
+                                         [=, this](double v) { apply(QSizeF(v, pageSize().height())); });
+    addSpinButtons(pageWidth, 1.0);
+    QDoubleSpinBox* pageHeight = addField(stack, QStringLiteral("height"), tr("Seitenhöhe"), QStringLiteral(" mm"), 1,
+                                          [=, this] { return pageSize().height(); },
+                                          [=, this](double v) { apply(QSizeF(pageSize().width(), v)); });
+    addSpinButtons(pageHeight, 1.0);
     addSeparator();
 
     QToolButton* portrait = addButton(QStringLiteral("page-portrait"), tr("Hochformat"), [=, this] {
@@ -724,6 +733,22 @@ void PropertyBar::buildPageSection()
         const bool isLandscape = pageSize().width() > pageSize().height();
         portrait->setChecked(!isLandscape);
         landscape->setChecked(isLandscape);
+    });
+    // Seitenformat durch das CI gesperrt (ROKA 07.12.2026): ausgegraut mit dem Grund
+    m_refreshers.append([=, this] {
+        const ci::Link link = m_editor.ciLink();
+        const ci::ResolvedElement* page = link.pageSetup();
+        const bool locked = page && page->element.locked;
+        const QString tip = locked ? Editor::ciLockedText(page->origin.name) : QString();
+        const QList<QPair<QWidget*, QString>> controls{{preset, tr("Papierformat")},
+                                                       {pageWidth, tr("Seitenbreite")},
+                                                       {pageHeight, tr("Seitenhöhe")},
+                                                       {portrait, tr("Hochformat")},
+                                                       {landscape, tr("Querformat")}};
+        for (const auto& [w, normal] : controls) {
+            w->setEnabled(!locked);
+            w->setToolTip(locked ? QStringLiteral("%1 – %2").arg(normal, tip) : normal);
+        }
     });
 
 
@@ -2049,6 +2074,97 @@ void PropertyBar::buildImageSection()
     wrap->setEnabled(false);
 }
 
+void PropertyBar::buildPlacedPageSection()
+{
+    auto placedPage = [this]() -> const PlacedPageObject* {
+        const QList<const DrawObject*> objects = m_editor.selectedObjects();
+        return objects.size() == 1 ? node_cast<PlacedPageObject>(objects.first()) : nullptr;
+    };
+    addSeparator();
+    // Quelle: Dateiname bzw. «Dieses Dokument», rot, wenn sie fehlt
+    auto* sourceIcon = new QLabel(m_host);
+    sourceIcon->setPixmap(icon(QStringLiteral("page-place")).pixmap(18));
+    m_row->addWidget(sourceIcon);
+    auto* source = new QLabel(m_host);
+    source->setObjectName(QStringLiteral("placedSource"));
+    source->setTextFormat(Qt::PlainText);
+    m_row->addWidget(source);
+    auto* pages = new QComboBox(m_host);
+    pages->setObjectName(QStringLiteral("placedPages"));
+    pages->setToolTip(tr("Seite der Quelle, die das Objekt zeigt"));
+    pages->setMinimumWidth(110);
+    m_row->addWidget(pages);
+    connect(pages, &QComboBox::activated, this, [this, pages, placedPage](int index) {
+        const PlacedPageObject* o = placedPage();
+        if (!o)
+            return;
+        QString error;
+        if (!m_editor.setPlacedPageSource(o->id(), pages->itemData(index).toULongLong(), &error) && !error.isEmpty())
+            emit problemReported(error);
+    });
+    m_refreshers.append([this, source, pages, placedPage] {
+        const PlacedPageObject* o = placedPage();
+        if (!o)
+            return;
+        using S = PlacedPageObject::Status;
+        const placed::Source src = m_editor.placedSource(o->id());
+        const QString path = o->absoluteFile().isEmpty() ? o->file() : o->absoluteFile();
+        QString text = o->isExternal() ? QFileInfo(path).fileName() : tr("Dieses Dokument");
+        QString problem;
+        if (o->status() == S::Missing)
+            problem = tr("Die Datei fehlt; gezeigt wird der zuletzt gesehene Stand.");
+        else if (o->status() == S::PageMissing)
+            problem = tr("Die Seite gibt es in der Quelle nicht mehr.");
+        else if (o->status() == S::Cycle)
+            problem = tr("Die Seite zeigt sich selbst (auch über andere Dateien).");
+        source->setText(text);
+        source->setStyleSheet(problem.isEmpty() ? QString() : QStringLiteral("QLabel { color: %1; font-weight: bold; }").arg(theme::hex(theme::Ui::Error)));
+        source->setToolTip((o->isExternal() ? QDir::toNativeSeparators(path) : tr("Seite aus diesem Dokument"))
+                           + (problem.isEmpty() ? QString() : QLatin1Char('\n') + problem));
+        const QSignalBlocker block(pages);
+        pages->clear();
+        if (src.doc) {
+            for (int i = 0; i < src.doc->originalPageCount(); ++i) {
+                const Page& page = src.doc->originalPage(i);
+                pages->addItem(displayName(page), QVariant::fromValue<qulonglong>(page.id()));
+                if (page.id() == o->sourcePage())
+                    pages->setCurrentIndex(i);
+            }
+        }
+        if (!src.page)
+            pages->addItem(o->pageNumber() > 0 ? tr("Seite %1 (fehlt)").arg(o->pageNumber()) : tr("(fehlt)"));
+        if (!src.page)
+            pages->setCurrentIndex(pages->count() - 1);
+        pages->setEnabled(src.doc && !src.fromSnapshot && !m_editor.isLocked(o->id()));
+    });
+    // Rahmen (Seite oder Inhalt) und Masterseite: Schalter aus den Eigenschaften des Objekts
+    if (const PlacedPageObject* o = placedPage())
+        buildTypeSection(o->propertyDescriptors());
+    addSeparator();
+    auto textButton = [this](const QString& iconName, const QString& text, const QString& tip, const QString& action) {
+        auto* b = new QToolButton(m_host);
+        b->setIcon(icon(iconName));
+        b->setIconSize(QSize(18, 18));
+        b->setText(text);
+        b->setToolTip(tip);
+        b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        b->setAutoRaise(true);
+        b->setObjectName(action);
+        connect(b, &QToolButton::clicked, this, [this, action] { emit objectActionRequested(action); });
+        m_row->addWidget(b);
+        return b;
+    };
+    textButton(QStringLiteral("placed-edit"), tr("Quelle bearbeiten"),
+               tr("Dieses Dokument: zur Seite springen; andere Datei: in TANGENTA öffnen (auch Doppelklick)"), QStringLiteral("placedEdit"));
+    textButton(QStringLiteral("placed-refresh"), tr("Aktualisieren"), tr("Quelldatei neu laden"), QStringLiteral("placedRefresh"));
+    QToolButton* unlink = textButton(QStringLiteral("text-unlink"), tr("Verknüpfung lösen"),
+                                     tr("Durch eine Gruppe aus bearbeitbaren Kopien der Objekte ersetzen"), QStringLiteral("placedUnlink"));
+    m_refreshers.append([this, unlink, placedPage] {
+        const PlacedPageObject* o = placedPage();
+        unlink->setEnabled(o && !m_editor.isLocked(o->id()) && m_editor.placedSource(o->id()).page);
+    });
+}
+
 std::pair<QSlider*, QDoubleSpinBox*> PropertyBar::addEffectSlider(Effect effect, const QString& iconName,
                                                                   const QString& tooltip, double maximum, double step,
                                                                   const QString& suffix, int decimals,
@@ -2314,7 +2430,7 @@ void PropertyBar::buildTextSection()
         const QList<const TextObject*> texts = m_editor.selectedTexts();
         if (!texts.isEmpty())
             return texts.first()->paragraphs().first().runs.first().format;
-        return m_editor.shapeDefaults().artisticText;
+        return m_editor.textDefaults(TextObject::Kind::Artistic); // im CI-Dokument der Grundstil
     };
     auto apply = [this](const std::function<void(CharFormat&)>& fn, const QString& label) {
         TextTool& tool = m_canvas.textTool();
@@ -2609,7 +2725,7 @@ QIcon PropertyBar::arrowIcon(int index, bool atStart, const QSize& size) const
 {
     const qreal dpr = devicePixelRatioF();
     static QHash<QString, QIcon> cache;
-    const QString key = QStringLiteral("%1/%2/%3x%4/%5").arg(index).arg(atStart).arg(size.width()).arg(size.height()).arg(dpr);
+    const QString key = QStringLiteral("%1/%2/%3x%4/%5/%6").arg(index).arg(atStart).arg(size.width()).arg(size.height()).arg(dpr).arg(theme::isDark());
     if (auto it = cache.constFind(key); it != cache.constEnd())
         return *it;
     QPixmap pix(size * dpr);
@@ -2625,9 +2741,10 @@ QIcon PropertyBar::arrowIcon(int index, bool atStart, const QSize& size) const
     s.strokeWidth = 1.4;
     s.endArrow = index;
     const outline::Stroke stroke = outline::withArrows(line, s);
-    p.setPen(QPen(QColor(0x1d, 0x1d, 0x1d), s.strokeWidth, Qt::SolidLine, Qt::FlatCap));
+    const QColor ink = theme::color(theme::Ui::Glyph);
+    p.setPen(QPen(ink, s.strokeWidth, Qt::SolidLine, Qt::FlatCap));
     p.drawPath(stroke.line);
-    p.fillPath(stroke.heads, QColor(0x1d, 0x1d, 0x1d));
+    p.fillPath(stroke.heads, ink);
     p.end();
     return *cache.insert(key, QIcon(pix));
 }
@@ -2636,14 +2753,14 @@ QIcon PropertyBar::dashIcon(int index, const QSize& size) const
 {
     const qreal dpr = devicePixelRatioF();
     static QHash<QString, QIcon> cache;
-    const QString key = QStringLiteral("%1/%2x%3/%4").arg(index).arg(size.width()).arg(size.height()).arg(dpr);
+    const QString key = QStringLiteral("%1/%2x%3/%4/%5").arg(index).arg(size.width()).arg(size.height()).arg(dpr).arg(theme::isDark());
     if (auto it = cache.constFind(key); it != cache.constEnd())
         return *it;
     QPixmap pix(size * dpr);
     pix.setDevicePixelRatio(dpr);
     pix.fill(Qt::transparent);
     QPainter p(&pix);
-    QPen pen(QColor(0x1d, 0x1d, 0x1d), 2.0, Qt::SolidLine, Qt::FlatCap);
+    QPen pen(theme::color(theme::Ui::Glyph), 2.0, Qt::SolidLine, Qt::FlatCap);
     if (const QList<double> d = outline::dashPattern(index); !d.isEmpty())
         pen.setDashPattern(d);
     p.setPen(pen);

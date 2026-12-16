@@ -1,0 +1,2494 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Markenhandbuch-Kurzfassung.vte",
+ "sourceHash": "5705cce0238f26fa",
+ "language": "en",
+ "title": {
+  "source": "Markenhandbuch Kurzfassung (4 Seiten)",
+  "translation": "Brand guidelines, short version (4 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #e5403a"
+   ],
+   "source": [
+    "MARKENHANDBUCH · KURZFASSUNG"
+   ],
+   "translation": [
+    "BRAND GUIDELINES · SHORT VERSION"
+   ],
+   "style": "Etikett"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Haupttitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 30 pt #14314f"
+   ],
+   "source": [
+    "Segelschule Bise"
+   ],
+   "translation": [
+    "Bise Sailing School"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Einleitung",
+   "info": "Mengentext 140×14 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Logo, Farben, Bildsprache, Schrift und Anwendungen auf vier Seiten – für alle, die für uns gestalten. Stand [YYYY]."
+   ],
+   "translation": [
+    "Logo, colours, imagery, type and applications on four pages – for everyone who designs for us. As of [YYYY]."
+   ],
+   "style": "Grundtext",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Kapiteltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 24 pt #14314f"
+   ],
+   "source": [
+    "Logo und Schutzzone"
+   ],
+   "translation": [
+    "Logo and clear space"
+   ],
+   "style": "Kapitel"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 32.072 pt fett Sperrung 260 #14314f"
+   ],
+   "source": [
+    "BISE"
+   ],
+   "translation": [
+    "BISE"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8.46344 pt fett Sperrung 240 #e5403a"
+   ],
+   "source": [
+    "SEGELSCHULE · THUN"
+   ],
+   "translation": [
+    "SAILING SCHOOL · THUN"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 6.5 pt #8fb3cf"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 6.5 pt #8fb3cf"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 6.5 pt #8fb3cf"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 6.5 pt #8fb3cf"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Text Logo",
+   "info": "Mengentext 72×36 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Das Logo besteht aus dem Segelzeichen und der Wortmarke. Rundum bleibt mindestens x frei, die Versalhöhe der Wortmarke."
+   ],
+   "translation": [
+    "The logo consists of the sail symbol and the wordmark. Keep at least x clear all round: the cap height of the wordmark."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/34/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Text Logo",
+   "info": "Mengentext 72×36 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Mindestbreite 25 mm im Druck und 120 Pixel am Bildschirm."
+   ],
+   "translation": [
+    "Minimum width 25 mm in print and 120 pixels on screen."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Text Regeln",
+   "info": "Mengentext 70×36 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Logo nicht verzerren, drehen, umfärben oder mit Schatten versehen. Auf Fotos nur auf ruhigen, dunklen oder hellen Flächen einsetzen."
+   ],
+   "translation": [
+    "Do not distort, rotate, recolour or add shadows to the logo. On photos, place it only on calm dark or light areas."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 12.3915 pt fett Sperrung 260 #14314f"
+   ],
+   "source": [
+    "BISE"
+   ],
+   "translation": [
+    "BISE"
+   ]
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 3.26997 pt fett Sperrung 240 #e5403a"
+   ],
+   "source": [
+    "SEGELSCHULE · THUN"
+   ],
+   "translation": [
+    "SAILING SCHOOL · THUN"
+   ]
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Fassungstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt #5a6b7d"
+   ],
+   "source": [
+    "Auf Sand"
+   ],
+   "translation": [
+    "On sand"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 12.3915 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "BISE"
+   ],
+   "translation": [
+    "BISE"
+   ]
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 3.26997 pt fett Sperrung 240 #e9dfc9"
+   ],
+   "source": [
+    "SEGELSCHULE · THUN"
+   ],
+   "translation": [
+    "SAILING SCHOOL · THUN"
+   ]
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Fassungstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt #5a6b7d"
+   ],
+   "source": [
+    "Negativ auf Marine"
+   ],
+   "translation": [
+    "Reversed on navy"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 12.3915 pt fett Sperrung 260 #14314f"
+   ],
+   "source": [
+    "BISE"
+   ],
+   "translation": [
+    "BISE"
+   ]
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 3.26997 pt fett Sperrung 240 #14314f"
+   ],
+   "source": [
+    "SEGELSCHULE · THUN"
+   ],
+   "translation": [
+    "SAILING SCHOOL · THUN"
+   ]
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Fassungstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt #5a6b7d"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Single colour"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "SEGELSCHULE BISE · MARKENHANDBUCH"
+   ],
+   "translation": [
+    "BISE SAILING SCHOOL · BRAND GUIDELINES"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Logo und Schutzzone",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "01 / 04"
+   ],
+   "translation": [
+    "01 / 04"
+   ]
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "SEGELSCHULE BISE · MARKENHANDBUCH"
+   ],
+   "translation": [
+    "BISE SAILING SCHOOL · BRAND GUIDELINES"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "02 / 04"
+   ],
+   "translation": [
+    "02 / 04"
+   ]
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Kapiteltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 24 pt #14314f"
+   ],
+   "source": [
+    "Farben"
+   ],
+   "translation": [
+    "Colours"
+   ],
+   "style": "Kapitel"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Text Farben",
+   "info": "Mengentext 162×16 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Marine trägt die Marke, Sand gibt Ruhe und Fläche, Signalrot setzt sparsame Akzente wie eine Boje auf dem See."
+   ],
+   "translation": [
+    "Navy carries the brand, sand brings calm and space, signal red adds sparing accents like a buoy on the lake."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 15 pt #ffffff"
+   ],
+   "source": [
+    "Marine"
+   ],
+   "translation": [
+    "Navy"
+   ]
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbrolle",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "Hauptfarbe · 55 %"
+   ],
+   "translation": [
+    "Main colour · 55 %"
+   ]
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Marine",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "HEX  #14314F"
+   ],
+   "translation": [
+    "HEX  #14314F"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/96/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Marine",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "RGB  20  49  79"
+   ],
+   "translation": [
+    "RGB  20  49  79"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/96/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Marine",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "CMYK  84  60  36  52"
+   ],
+   "translation": [
+    "CMYK  84  60  36  52"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 15 pt #14314f"
+   ],
+   "source": [
+    "Sand"
+   ],
+   "translation": [
+    "Sand"
+   ]
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbrolle",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 80 #14314f"
+   ],
+   "source": [
+    "Fläche · 30 %"
+   ],
+   "translation": [
+    "Areas · 30 %"
+   ]
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Sand",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "HEX  #E9DFC9"
+   ],
+   "translation": [
+    "HEX  #E9DFC9"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/101/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Sand",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "RGB  233  223  201"
+   ],
+   "translation": [
+    "RGB  233  223  201"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/101/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Sand",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "CMYK  2  6  16  6"
+   ],
+   "translation": [
+    "CMYK  2  6  16  6"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 15 pt #ffffff"
+   ],
+   "source": [
+    "Signalrot"
+   ],
+   "translation": [
+    "Signal red"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbrolle",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 80 #ffffff"
+   ],
+   "source": [
+    "Akzent · 5 %"
+   ],
+   "translation": [
+    "Accent · 5 %"
+   ]
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Signalrot",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "HEX  #E5403A"
+   ],
+   "translation": [
+    "HEX  #E5403A"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/106/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Signalrot",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "RGB  229  64  58"
+   ],
+   "translation": [
+    "RGB  229  64  58"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/106/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Signalrot",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "CMYK  3  73  75  8"
+   ],
+   "translation": [
+    "CMYK  3  73  75  8"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 15 pt #14314f"
+   ],
+   "source": [
+    "Weiss"
+   ],
+   "translation": [
+    "White"
+   ]
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbrolle",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 80 #14314f"
+   ],
+   "source": [
+    "Grund · 10 %"
+   ],
+   "translation": [
+    "Background · 10 %"
+   ]
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Weiss",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "HEX  #FFFFFF"
+   ],
+   "translation": [
+    "HEX  #FFFFFF"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/111/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Weiss",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "RGB  255  255  255"
+   ],
+   "translation": [
+    "RGB  255  255  255"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/111/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Farbwerte Weiss",
+   "info": "Mengentext 62.25×14 mm",
+   "runs": [
+    "Overpass 8 pt #14314f"
+   ],
+   "source": [
+    "CMYK  0  0  0  0"
+   ],
+   "translation": [
+    "CMYK  0  0  0  0"
+   ],
+   "style": "Farbwert"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Kapiteltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 24 pt #14314f"
+   ],
+   "source": [
+    "Bildsprache"
+   ],
+   "translation": [
+    "Imagery"
+   ],
+   "style": "Kapitel"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Text Bildsprache",
+   "info": "Mengentext 162×16 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Natürliches Licht, echte Situationen, viel Wasser und Himmel. Keine gestellten Gruppenbilder und keine starken Filter."
+   ],
+   "translation": [
+    "Natural light, real situations, plenty of water and sky. No posed group shots and no heavy filters."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Bildlegende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Weite und Bewegung"
+   ],
+   "translation": [
+    "Space and movement"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Bildlegende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Material und Handwerk"
+   ],
+   "translation": [
+    "Material and craft"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Farben und Bildsprache",
+   "object": "Bildlegende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Ruhe am Morgen"
+   ],
+   "translation": [
+    "Morning calm"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "SEGELSCHULE BISE · MARKENHANDBUCH"
+   ],
+   "translation": [
+    "BISE SAILING SCHOOL · BRAND GUIDELINES"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "03 / 04"
+   ],
+   "translation": [
+    "03 / 04"
+   ]
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Kapiteltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 24 pt #14314f"
+   ],
+   "source": [
+    "Typografie"
+   ],
+   "translation": [
+    "Typography"
+   ],
+   "style": "Kapitel"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 54 pt #14314f"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 16 pt #14314f"
+   ],
+   "source": [
+    "Literata"
+   ],
+   "translation": [
+    "Literata"
+   ]
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftrolle",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt fett Sperrung 120 #e5403a"
+   ],
+   "source": [
+    "Titel und Grundtext"
+   ],
+   "translation": [
+    "Titles and body text"
+   ],
+   "style": "Etikett"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Alphabet",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 10 pt #14314f"
+   ],
+   "source": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+   ],
+   "translation": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+   ]
+  },
+  {
+   "key": "text/133/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Alphabet klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 10 pt #14314f"
+   ],
+   "source": [
+    "abcdefghijklmnopqrstuvwxyz 0123456789"
+   ],
+   "translation": [
+    "abcdefghijklmnopqrstuvwxyz 0123456789"
+   ]
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftbeispiel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 13 pt #14314f"
+   ],
+   "source": [
+    "Wind, Wasser und Wellen"
+   ],
+   "translation": [
+    "Wind, water and waves"
+   ]
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 54 pt fett #14314f"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 16 pt fett #14314f"
+   ],
+   "source": [
+    "Overpass"
+   ],
+   "translation": [
+    "Overpass"
+   ]
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftrolle",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt fett Sperrung 120 #e5403a"
+   ],
+   "source": [
+    "Wortmarke, Auszeichnungen, Zahlen"
+   ],
+   "translation": [
+    "Wordmark, highlights, figures"
+   ],
+   "style": "Etikett"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Alphabet",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 10 pt #14314f"
+   ],
+   "source": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+   ],
+   "translation": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+   ]
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Alphabet klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 10 pt #14314f"
+   ],
+   "source": [
+    "abcdefghijklmnopqrstuvwxyz 0123456789"
+   ],
+   "translation": [
+    "abcdefghijklmnopqrstuvwxyz 0123456789"
+   ]
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Schriftbeispiel",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 13 pt fett #14314f"
+   ],
+   "source": [
+    "KURSE 2027 · 14.30 UHR"
+   ],
+   "translation": [
+    "COURSES 2027 · 2.30 PM"
+   ]
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Etikett Hierarchie",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #e5403a"
+   ],
+   "source": [
+    "HIERARCHIE"
+   ],
+   "translation": [
+    "HIERARCHY"
+   ],
+   "style": "Etikett"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Beispiel Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 26 pt #14314f"
+   ],
+   "source": [
+    "Segeln lernen"
+   ],
+   "translation": [
+    "Learn to sail"
+   ]
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Beispiel Titel 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 26 pt #14314f"
+   ],
+   "source": [
+    "am Thunersee"
+   ],
+   "translation": [
+    "on Lake Thun"
+   ]
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Beispiel Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 10 pt fett Sperrung 160 #e5403a"
+   ],
+   "source": [
+    "KURSE FÜR EINSTEIGER"
+   ],
+   "translation": [
+    "COURSES FOR BEGINNERS"
+   ]
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Beispiel Grundtext",
+   "info": "Mengentext 86×40 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Im Grundkurs lernen Sie an vier Wochenenden, ein Boot sicher zu führen: Wind lesen, wenden, halsen und anlegen. Kleine Gruppen, erfahrene Lehrpersonen."
+   ],
+   "translation": [
+    "In the basic course you learn to handle a boat safely over four weekends: reading the wind, tacking, gybing and mooring. Small groups, experienced instructors."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Beispiel Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Kursbeginn Samstag, 3. April 2027, 9.00 Uhr"
+   ],
+   "translation": [
+    "Course starts Saturday, 3 April 2027, 9:00 am"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Massangabe Schrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7 pt #7c8da0"
+   ],
+   "source": [
+    "Literata 26 pt"
+   ],
+   "translation": [
+    "Literata 26 pt"
+   ]
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Massangabe Schrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7 pt #7c8da0"
+   ],
+   "source": [
+    "Overpass Bold 10 pt"
+   ],
+   "translation": [
+    "Overpass Bold 10 pt"
+   ]
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Massangabe Schrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7 pt #7c8da0"
+   ],
+   "source": [
+    "Literata 9.5 pt"
+   ],
+   "translation": [
+    "Literata 9.5 pt"
+   ]
+  },
+  {
+   "key": "text/155/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Massangabe Schrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7 pt #7c8da0"
+   ],
+   "source": [
+    "Overpass 8 pt"
+   ],
+   "translation": [
+    "Overpass 8 pt"
+   ]
+  },
+  {
+   "key": "text/157/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Text Typografie",
+   "info": "Mengentext 114×36 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Titel in Literata, nie gesperrt und nie in Versalien. Auszeichnungen und Zahlen in Overpass Bold, Versalien leicht gesperrt."
+   ],
+   "translation": [
+    "Titles in Literata, never letter-spaced and never in capitals. Highlights and figures in Overpass Bold, capitals slightly letter-spaced."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/157/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Typografie",
+   "object": "Text Typografie",
+   "info": "Mengentext 114×36 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Zeilenlänge im Grundtext 45 bis 75 Zeichen, linksbündig, ohne Silbentrennung in Titeln."
+   ],
+   "translation": [
+    "Body text lines of 45 to 75 characters, ranged left, no hyphenation in titles."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "SEGELSCHULE BISE · MARKENHANDBUCH"
+   ],
+   "translation": [
+    "BISE SAILING SCHOOL · BRAND GUIDELINES"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/161/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 7.5 pt fett Sperrung 200 #5a6b7d"
+   ],
+   "source": [
+    "04 / 04"
+   ],
+   "translation": [
+    "04 / 04"
+   ]
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kapiteltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 24 pt #14314f"
+   ],
+   "source": [
+    "Anwendungen"
+   ],
+   "translation": [
+    "Applications"
+   ],
+   "style": "Kapitel"
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Text Anwendungen",
+   "info": "Mengentext 162×16 mm",
+   "runs": [
+    "Literata 9.5 pt #14314f"
+   ],
+   "source": [
+    "Drei Beispiele zeigen, wie Logo, Farben und Schrift zusammenspielen. Vorlagen dafür liegen im gemeinsamen Ordner."
+   ],
+   "translation": [
+    "Three examples show how logo, colours and type work together. Templates are in the shared folder."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/166/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Anwendung Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Visitenkarte, 85 × 55 mm"
+   ],
+   "translation": [
+    "Business card, 85 × 55 mm"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Anwendung Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Briefkopf A4"
+   ],
+   "translation": [
+    "A4 letterhead"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/170/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Anwendung Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 8 pt #5a6b7d"
+   ],
+   "source": [
+    "Social-Media-Kachel, 1080 × 1080 px"
+   ],
+   "translation": [
+    "Social media post, 1080 × 1080 px"
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/185/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 12.3915 pt fett Sperrung 260 #14314f"
+   ],
+   "source": [
+    "BISE"
+   ],
+   "translation": [
+    "BISE"
+   ]
+  },
+  {
+   "key": "text/186/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 3.26997 pt fett Sperrung 240 #e5403a"
+   ],
+   "source": [
+    "SEGELSCHULE · THUN"
+   ],
+   "translation": [
+    "SAILING SCHOOL · THUN"
+   ]
+  },
+  {
+   "key": "text/188/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kartenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 8 pt #14314f"
+   ],
+   "source": [
+    "Nina Aebischer"
+   ],
+   "translation": [
+    "Nina Aebischer"
+   ]
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kartenfunktion",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 5.5 pt fett Sperrung 80 #e5403a"
+   ],
+   "source": [
+    "Kursleiterin"
+   ],
+   "translation": [
+    "Sailing instructor"
+   ]
+  },
+  {
+   "key": "text/190/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kartenkontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 4.8 pt #14314f"
+   ],
+   "source": [
+    "033 555 21 40 · nina@segelschule-bise.ch"
+   ],
+   "translation": [
+    "033 555 21 40 · nina@segelschule-bise.ch"
+   ]
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 13.1204 pt fett Sperrung 260 #14314f"
+   ],
+   "source": [
+    "BISE"
+   ],
+   "translation": [
+    "BISE"
+   ]
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 3.46232 pt fett Sperrung 240 #e5403a"
+   ],
+   "source": [
+    "SEGELSCHULE · THUN"
+   ],
+   "translation": [
+    "SAILING SCHOOL · THUN"
+   ]
+  },
+  {
+   "key": "text/200/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Absenderzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 4.2 pt #5a6b7d"
+   ],
+   "source": [
+    "Segelschule Bise · Seestrasse 18 · 3600 Thun"
+   ],
+   "translation": [
+    "Bise Sailing School · Seestrasse 18 · 3600 Thun"
+   ]
+  },
+  {
+   "key": "text/219/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 13 pt #ffffff"
+   ],
+   "source": [
+    "Schnupperkurs"
+   ],
+   "translation": [
+    "Taster course"
+   ]
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Anwendungen",
+   "object": "Kachelzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Overpass 6.5 pt fett Sperrung 150 #e9dfc9"
+   ],
+   "source": [
+    "SAMSTAG, 9.00 UHR"
+   ],
+   "translation": [
+    "SATURDAY, 9 AM"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Logo und Schutzzone",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo und Schutzzone",
+   "translation": "Logo and clear space",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Titelbild Steg",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelbild Steg",
+   "translation": "Cover image jetty",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Haupttitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Haupttitel",
+   "translation": "Main title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einleitung",
+   "translation": "Introduction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Kapitelnummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Kapitelnummer",
+   "translation": "Chapter number",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Kapiteltitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kapiteltitel",
+   "translation": "Chapter title",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Grosssegel",
+   "kind": "name",
+   "page": 1,
+   "source": "Grosssegel",
+   "translation": "Mainsail",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Fock",
+   "kind": "name",
+   "page": 1,
+   "source": "Fock",
+   "translation": "Jib",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Welle",
+   "kind": "name",
+   "page": 1,
+   "source": "Welle",
+   "translation": "Wave",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Wortmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wortmarke",
+   "translation": "Wordmark",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descriptor",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 1,
+   "source": "Schutzzone",
+   "translation": "Clear space",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Schutzzone Rahmen",
+   "translation": "Clear space frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 1,
+   "source": "Logobox",
+   "translation": "Logo box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 1,
+   "source": "Mass x",
+   "translation": "Dimension x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Text Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Logo",
+   "translation": "Text logo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Regeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Regeln",
+   "translation": "Text rules",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fassung Sand",
+   "kind": "name",
+   "page": 1,
+   "source": "Fassung Sand",
+   "translation": "Version sand",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fassungstitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fassungstitel",
+   "translation": "Version title",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Fassung Marine",
+   "kind": "name",
+   "page": 1,
+   "source": "Fassung Marine",
+   "translation": "Version navy",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fassung einfarbig",
+   "kind": "name",
+   "page": 1,
+   "source": "Fassung einfarbig",
+   "translation": "Version single colour",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Running head",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Page number",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Farben und Bildsprache",
+   "kind": "name",
+   "page": 2,
+   "source": "Farben und Bildsprache",
+   "translation": "Colours and imagery",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text Farben",
+   "kind": "name",
+   "page": 2,
+   "source": "Text Farben",
+   "translation": "Text colours",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Marine",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbe Marine",
+   "translation": "Colour navy",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Marine",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbfeld Marine",
+   "translation": "Swatch navy",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbname",
+   "translation": "Colour name",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Farbrolle",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbrolle",
+   "translation": "Colour role",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Farbwerte Marine",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbwerte Marine",
+   "translation": "Colour values navy",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Sand",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbe Sand",
+   "translation": "Colour sand",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Sand",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbfeld Sand",
+   "translation": "Swatch sand",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Sand",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbwerte Sand",
+   "translation": "Colour values sand",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Signalrot",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbe Signalrot",
+   "translation": "Colour signal red",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Signalrot",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbfeld Signalrot",
+   "translation": "Swatch signal red",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Signalrot",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbwerte Signalrot",
+   "translation": "Colour values signal red",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Weiss",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbe Weiss",
+   "translation": "Colour white",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Weiss",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbfeld Weiss",
+   "translation": "Swatch white",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Weiss",
+   "kind": "name",
+   "page": 2,
+   "source": "Farbwerte Weiss",
+   "translation": "Colour values white",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Bildsprache",
+   "kind": "name",
+   "page": 2,
+   "source": "Text Bildsprache",
+   "translation": "Text imagery",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild Weite und Bewegung",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Weite und Bewegung",
+   "translation": "Image space and movement",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bildlegende",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildlegende",
+   "translation": "Caption",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Bild Material und Handwerk",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Material und Handwerk",
+   "translation": "Image material and craft",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Ruhe am Morgen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Ruhe am Morgen",
+   "translation": "Image morning calm",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Typografie",
+   "kind": "name",
+   "page": 3,
+   "source": "Typografie",
+   "translation": "Typography",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Schrift Literata",
+   "kind": "name",
+   "page": 3,
+   "source": "Schrift Literata",
+   "translation": "Typeface Literata",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 3,
+   "source": "Schriftmuster",
+   "translation": "Type sample",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 3,
+   "source": "Schriftname",
+   "translation": "Typeface name",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftrolle",
+   "kind": "name",
+   "page": 3,
+   "source": "Schriftrolle",
+   "translation": "Typeface role",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Alphabet",
+   "kind": "name",
+   "page": 3,
+   "source": "Alphabet",
+   "translation": "Alphabet",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Alphabet klein",
+   "kind": "name",
+   "page": 3,
+   "source": "Alphabet klein",
+   "translation": "Lowercase alphabet",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftbeispiel",
+   "kind": "name",
+   "page": 3,
+   "source": "Schriftbeispiel",
+   "translation": "Type example",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Overpass",
+   "kind": "name",
+   "page": 3,
+   "source": "Schrift Overpass",
+   "translation": "Typeface Overpass",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Hierarchie",
+   "kind": "name",
+   "page": 3,
+   "source": "Fläche Hierarchie",
+   "translation": "Panel hierarchy",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Etikett Hierarchie",
+   "kind": "name",
+   "page": 3,
+   "source": "Etikett Hierarchie",
+   "translation": "Label hierarchy",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beispiel Titel",
+   "kind": "name",
+   "page": 3,
+   "source": "Beispiel Titel",
+   "translation": "Sample title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beispiel Titel 2",
+   "kind": "name",
+   "page": 3,
+   "source": "Beispiel Titel 2",
+   "translation": "Sample title 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beispiel Untertitel",
+   "kind": "name",
+   "page": 3,
+   "source": "Beispiel Untertitel",
+   "translation": "Sample subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beispiel Grundtext",
+   "kind": "name",
+   "page": 3,
+   "source": "Beispiel Grundtext",
+   "translation": "Sample body text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beispiel Legende",
+   "kind": "name",
+   "page": 3,
+   "source": "Beispiel Legende",
+   "translation": "Sample caption",
+   "info": "Text"
+  },
+  {
+   "key": "name/Massangabe Schrift",
+   "kind": "name",
+   "page": 3,
+   "source": "Massangabe Schrift",
+   "translation": "Type specification",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Trennlinie Hierarchie",
+   "kind": "name",
+   "page": 3,
+   "source": "Trennlinie Hierarchie",
+   "translation": "Divider hierarchy",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Text Typografie",
+   "kind": "name",
+   "page": 3,
+   "source": "Text Typografie",
+   "translation": "Text typography",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anwendungen",
+   "kind": "name",
+   "page": 4,
+   "source": "Anwendungen",
+   "translation": "Applications",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text Anwendungen",
+   "kind": "name",
+   "page": 4,
+   "source": "Text Anwendungen",
+   "translation": "Text applications",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bühne",
+   "kind": "name",
+   "page": 4,
+   "source": "Bühne",
+   "translation": "Stage",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Anwendung Legende",
+   "kind": "name",
+   "page": 4,
+   "source": "Anwendung Legende",
+   "translation": "Application caption",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Visitenkarte",
+   "kind": "name",
+   "page": 4,
+   "source": "Visitenkarte",
+   "translation": "Business card",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karte Rückseite",
+   "kind": "name",
+   "page": 4,
+   "source": "Karte Rückseite",
+   "translation": "Card back",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karte Vorderseite",
+   "kind": "name",
+   "page": 4,
+   "source": "Karte Vorderseite",
+   "translation": "Card front",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kartenname",
+   "kind": "name",
+   "page": 4,
+   "source": "Kartenname",
+   "translation": "Card name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kartenfunktion",
+   "kind": "name",
+   "page": 4,
+   "source": "Kartenfunktion",
+   "translation": "Card job title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kartenkontakt",
+   "kind": "name",
+   "page": 4,
+   "source": "Kartenkontakt",
+   "translation": "Card contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Briefkopf",
+   "kind": "name",
+   "page": 4,
+   "source": "Briefkopf",
+   "translation": "Letterhead",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Briefbogen",
+   "kind": "name",
+   "page": 4,
+   "source": "Briefbogen",
+   "translation": "Letter sheet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Absenderzeile",
+   "kind": "name",
+   "page": 4,
+   "source": "Absenderzeile",
+   "translation": "Sender line",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 4,
+   "source": "Adresse",
+   "translation": "Address",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Textzeile",
+   "kind": "name",
+   "page": 4,
+   "source": "Textzeile",
+   "translation": "Text line",
+   "info": "Rechteck (9×)"
+  },
+  {
+   "key": "name/Fusslinie",
+   "kind": "name",
+   "page": 4,
+   "source": "Fusslinie",
+   "translation": "Footer rule",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Social-Media-Kachel",
+   "kind": "name",
+   "page": 4,
+   "source": "Social-Media-Kachel",
+   "translation": "Social media post",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Bild",
+   "kind": "name",
+   "page": 4,
+   "source": "Kachel Bild",
+   "translation": "Tile image",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Kachelrahmen",
+   "kind": "name",
+   "page": 4,
+   "source": "Kachelrahmen",
+   "translation": "Post frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kachelbild",
+   "kind": "name",
+   "page": 4,
+   "source": "Kachelbild",
+   "translation": "Post image",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kachelband",
+   "kind": "name",
+   "page": 4,
+   "source": "Kachelband",
+   "translation": "Post band",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 4,
+   "source": "Kacheltitel",
+   "translation": "Tile title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kachelzeile",
+   "kind": "name",
+   "page": 4,
+   "source": "Kachelzeile",
+   "translation": "Post line",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kopfzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopfzeile",
+   "translation": "Running head"
+  },
+  {
+   "key": "style/paragraph/Kapitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kapitel",
+   "translation": "Chapter"
+  },
+  {
+   "key": "style/paragraph/Kapitelnummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kapitelnummer",
+   "translation": "Chapter number"
+  },
+  {
+   "key": "style/paragraph/Grundtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Grundtext",
+   "translation": "Body copy"
+  },
+  {
+   "key": "style/paragraph/Etikett",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Etikett",
+   "translation": "Label text"
+  },
+  {
+   "key": "style/paragraph/Bildlegende",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildlegende",
+   "translation": "Caption"
+  },
+  {
+   "key": "style/paragraph/Farbwert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwert",
+   "translation": "Colour value"
+  }
+ ]
+}

@@ -14,9 +14,13 @@ class Editor;
 // befüllt) und ein lokaler je Benutzer (eigene Vorlagen). Beide in den Optionen einstellbar; den globalen kann die IT
 // unter Windows auch mit HKLM\Software\TANGENTA GlobalTemplateFolder vorgeben (z. B. ein Netzlaufwerk).
 // Kategorien sind die Unterordner der ersten Ebene; Vorlagen direkt im Ordner gehören zu «Allgemein».
+// Sprachordner (ROKA 07.12.2026): Heisst ein Unterordner der ersten Ebene genau wie eine Sprache der Oberfläche (de, en,
+// fr, it, es, pt, zh), enthält er die Vorlagen dieser Sprache mit ihren Kategorien (<Ordner>/fr/Cartes-de-visite/…).
+// Gezeigt wird nur ein Sprachordner: der der Oberflächensprache, sonst en, sonst de, sonst der erste. Die übrigen
+// Unterordner bleiben Kategorien (von der IT direkt dazugelegte Vorlagen erscheinen weiter).
 struct TemplateInfo {
     QString path;
-    QString title;    // Dateiname ohne Endung, Bindestriche als Leerzeichen
+    QString title;    // «title» aus manifest.json, sonst der Dateiname ohne Endung, Bindestriche als Leerzeichen
     QString category; // Unterordner bzw. «Allgemein»
     bool own = false; // aus dem lokalen Ordner
 };
@@ -46,8 +50,16 @@ QString localFolder();
 // Vorgaben ohne Einstellung (für die Optionen)
 QString defaultGlobalFolder();
 QString defaultLocalFolder();
-// Alle Vorlagen beider Ordner, nach Kategorie und Titel sortiert
+// Alle Vorlagen beider Ordner, nach Kategorie und Titel sortiert (Sprachordner der Oberflächensprache)
 QList<TemplateInfo> scan();
+// Vorlagen eines Ordners für die Sprache language (Sprachordner wie oben), unsortiert
+QList<TemplateInfo> scanFolder(const QString& folder, bool own, const QString& language);
+// Ist der Ordnername ein Sprachkürzel der Oberfläche?
+bool isLanguageFolder(const QString& name);
+// Gezeigter Sprachordner unter den vorhandenen: language, sonst en, sonst de, sonst der erste (alphabetisch)
+QString chooseLanguage(const QStringList& available, const QString& language);
+// Titel einer Vorlage: «title» aus manifest.json, sonst aus dem Dateinamen
+QString templateTitle(const QString& path);
 // Darf der Benutzer in den Ordner schreiben?
 bool writable(const QString& folder);
 // Vorschaubild: eingebettet in der Datei, sonst die erste Seite gerechnet (im Zwischenspeicher gemerkt)

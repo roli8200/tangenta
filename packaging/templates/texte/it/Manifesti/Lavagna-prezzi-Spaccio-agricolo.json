@@ -1,0 +1,743 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Hofladen-Preistafel.vte",
+ "sourceHash": "446059a3cacde735",
+ "language": "it",
+ "title": {
+  "source": "Hofladen-Preistafel",
+  "translation": "Lavagna dei prezzi – Spaccio agricolo"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 22 pt #f3f1e8"
+   ],
+   "source": [
+    "Frisch vom Hof der Familie Kühni"
+   ],
+   "translation": [
+    "Freschi dalla fattoria della famiglia Rusconi"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bebas Neue 118 pt #f3f1e8"
+   ],
+   "source": [
+    "HOFLADEN"
+   ],
+   "translation": [
+    "SPACCIO"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Öffnungszeiten",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 22 pt #f2d774"
+   ],
+   "source": [
+    "Selbstbedienung · täglich 7–20 Uhr"
+   ],
+   "translation": [
+    "Self-service · tutti i giorni 7–20"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 28 pt fett #f2d774"
+   ],
+   "source": [
+    "Unsere Produkte"
+   ],
+   "translation": [
+    "I nostri prodotti"
+   ]
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Bebas Neue 22 pt #f2d774"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Freilandeier, 6 Stück",
+    "\t4.80"
+   ],
+   "translation": [
+    "Uova di galline libere, 6 pezzi",
+    "\t4.80"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Äpfel, 1 kg",
+    "\t4.50"
+   ],
+   "translation": [
+    "Mele, 1 kg",
+    "\t4.50"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Birnen, 1 kg",
+    "\t4.90"
+   ],
+   "translation": [
+    "Pere, 1 kg",
+    "\t4.90"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Kartoffeln, 2,5 kg",
+    "\t6.00"
+   ],
+   "translation": [
+    "Patate, 2,5 kg",
+    "\t6.00"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Hausgemachte Konfitüre, 250 g",
+    "\t6.50"
+   ],
+   "translation": [
+    "Confettura fatta in casa, 250 g",
+    "\t6.50"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Blütenhonig, 500 g",
+    "\t14.00"
+   ],
+   "translation": [
+    "Miele di fiori, 500 g",
+    "\t14.00"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Süssmost vom Hof, 1 l",
+    "\t3.50"
+   ],
+   "translation": [
+    "Succo di mela della fattoria, 1 l",
+    "\t3.50"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/7",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Bauernbrot, 500 g",
+    "\t5.50"
+   ],
+   "translation": [
+    "Pane casereccio, 500 g",
+    "\t5.50"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/8",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Rohmilch, 1 l",
+    "\t1.80"
+   ],
+   "translation": [
+    "Latte crudo, 1 l",
+    "\t1.80"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/40/9",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Produkte",
+   "info": "Mengentext 132×168 mm",
+   "runs": [
+    "Kalam 20 pt #f3f1e8",
+    "Bebas Neue 26 pt #f3f1e8"
+   ],
+   "source": [
+    "Blumenstrauss vom Feld",
+    "\t8.00"
+   ],
+   "translation": [
+    "Mazzo di fiori di campo",
+    "\t8.00"
+   ],
+   "style": "Produkt",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Kasse Titel",
+   "info": "Mengentext 98×34 mm",
+   "runs": [
+    "Kalam 30 pt fett #f2d774"
+   ],
+   "source": [
+    "Bitte Geld"
+   ],
+   "translation": [
+    "Grazie di pagare"
+   ],
+   "style": "Kasse"
+  },
+  {
+   "key": "text/44/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Kasse Titel",
+   "info": "Mengentext 98×34 mm",
+   "runs": [
+    "Kalam 30 pt fett #f2d774"
+   ],
+   "source": [
+    "in die Kasse"
+   ],
+   "translation": [
+    "nella cassa"
+   ],
+   "style": "Kasse"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Dank",
+   "info": "Mengentext 98×18 mm",
+   "runs": [
+    "Kalam 19 pt #f3f1e8"
+   ],
+   "source": [
+    "Danke für Ihre Ehrlichkeit!"
+   ],
+   "translation": [
+    "Grazie per la Sua onestà!"
+   ],
+   "style": "Kreidetext"
+  },
+  {
+   "key": "qr/50/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "QR-Code Bezahlen",
+   "info": "QR-Code (url): url",
+   "source": "https://hofladen-sonnmatt.ch/bezahlen",
+   "translation": "https://fattoria-rusconi.ch/pagare"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "QR-Text",
+   "info": "Mengentext 38×28 mm",
+   "runs": [
+    "Kalam 13 pt #1e2a23"
+   ],
+   "source": [
+    "Lieber bargeldlos? QR-Code scannen und bezahlen."
+   ],
+   "translation": [
+    "Senza contanti? Scansioni il codice QR e paghi."
+   ],
+   "style": "QR-Text"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Heute frisch",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 28 pt fett #f0a7a0"
+   ],
+   "source": [
+    "Heute frisch:"
+   ],
+   "translation": [
+    "Di giornata:"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Tagesangebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 24 pt #f3f1e8"
+   ],
+   "source": [
+    "Erdbeeren · Spargeln · Sonntagszopf"
+   ],
+   "translation": [
+    "Fragole · Asparagi · Treccia della domenica"
+   ]
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Preistafel",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 18 pt #f3f1e8"
+   ],
+   "source": [
+    "Familie Kühni · Sonnmatt 4 · 3436 Zollbrück · 034 555 48 20"
+   ],
+   "translation": [
+    "Famiglia Rusconi · Ai Ronchi 4 · 6528 Camorino · 091 555 48 20"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Preistafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Preistafel",
+   "translation": "Lavagna prezzi",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Holzrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Holzrahmen",
+   "translation": "Cornice di legno",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Maserung",
+   "kind": "name",
+   "page": 1,
+   "source": "Maserung",
+   "translation": "Venatura",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Tafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tafel",
+   "translation": "Lavagna",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kreidestaub",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreidestaub",
+   "translation": "Polvere di gesso",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Immagine",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Fotorahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fotorahmen",
+   "translation": "Cornice foto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bild Hofladen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Hofladen",
+   "translation": "Immagine spaccio",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Klebeband",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebeband",
+   "translation": "Nastro adesivo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kreide",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreide",
+   "translation": "Gesso",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kreidestrich",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreidestrich",
+   "translation": "Tratto di gesso",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Kreidepfeil",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreidepfeil",
+   "translation": "Freccia di gesso",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Pfeil",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil",
+   "translation": "Freccia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilspitze",
+   "translation": "Punta della freccia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/QR-Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Feld",
+   "translation": "Riquadro QR",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Riga di scrittura",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Mittente",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Öffnungszeiten",
+   "kind": "name",
+   "page": 1,
+   "source": "Öffnungszeiten",
+   "translation": "Orari di apertura",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text"
+  },
+  {
+   "key": "name/Währung",
+   "kind": "name",
+   "page": 1,
+   "source": "Währung",
+   "translation": "Valuta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Produkte",
+   "kind": "name",
+   "page": 1,
+   "source": "Produkte",
+   "translation": "Prodotti",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kasse Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kasse Titel",
+   "translation": "Titolo cassa",
+   "info": "Text"
+  },
+  {
+   "key": "name/Dank",
+   "kind": "name",
+   "page": 1,
+   "source": "Dank",
+   "translation": "Ringraziamento",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Bezahlen",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code Bezahlen",
+   "translation": "Codice QR pagamento",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR-Text",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Text",
+   "translation": "Testo QR",
+   "info": "Text"
+  },
+  {
+   "key": "name/Heute frisch",
+   "kind": "name",
+   "page": 1,
+   "source": "Heute frisch",
+   "translation": "Freschi di oggi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tagesangebot",
+   "kind": "name",
+   "page": 1,
+   "source": "Tagesangebot",
+   "translation": "Offerta del giorno",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Produkt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Produkt",
+   "translation": "Prodotto"
+  },
+  {
+   "key": "style/paragraph/Kreidetext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kreidetext",
+   "translation": "Testo gesso"
+  },
+  {
+   "key": "style/paragraph/Kasse",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kasse",
+   "translation": "Cassa"
+  },
+  {
+   "key": "style/paragraph/QR-Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "QR-Text",
+   "translation": "Testo QR"
+  }
+ ]
+}

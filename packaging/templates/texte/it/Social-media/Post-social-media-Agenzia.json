@@ -1,0 +1,461 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Social-Media-Beitrag-Agentur.vte",
+  "sourceHash": "68cc573e67ef604f",
+  "language": "it",
+  "title": {
+    "source": "Social-Media-Beitrag Agentur",
+    "translation": "Post social media – Agenzia"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kreative",
+      "info": "Grafiktext",
+      "runs": [
+        "Kaushan Script 49.53 pt #2563EB"
+      ],
+      "source": [
+        "Kreative"
+      ],
+      "translation": [
+        "Agenzia"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Marketing",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 36.195 pt fett #16213E"
+      ],
+      "source": [
+        "MARKETING"
+      ],
+      "translation": [
+        "MARKETING"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Agentur",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 36.195 pt fett #2563EB"
+      ],
+      "source": [
+        "AGENTUR"
+      ],
+      "translation": [
+        "CREATIVA"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Leitsatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 14.2875 pt #2B3245"
+      ],
+      "source": [
+        "Wir machen Ihre Marke sichtbar –"
+      ],
+      "translation": [
+        "Rendiamo visibile il vostro"
+      ]
+    },
+    {
+      "key": "text/51/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Leitsatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 14.2875 pt #2B3245"
+      ],
+      "source": [
+        "online und offline."
+      ],
+      "translation": [
+        "marchio, online e offline."
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Knopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 14.2875 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mehr erfahren"
+      ],
+      "translation": [
+        "Scopri di più"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12.3825 pt fett #2B3245"
+      ],
+      "source": [
+        "www.agentur-farbwerk.ch"
+      ],
+      "translation": [
+        "www.agenzia-colori.ch"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Über uns",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 15.24 pt fett Sperrung 40 #16213E"
+      ],
+      "source": [
+        "ÜBER UNS"
+      ],
+      "translation": [
+        "CHI SIAMO"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Über uns Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12.3825 pt #2B3245"
+      ],
+      "source": [
+        "Seit 2010 entwickeln wir Kampagnen,"
+      ],
+      "translation": [
+        "Dal 2010 sviluppiamo campagne,"
+      ]
+    },
+    {
+      "key": "text/56/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Über uns Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12.3825 pt #2B3245"
+      ],
+      "source": [
+        "Webseiten und Auftritte für kleine"
+      ],
+      "translation": [
+        "siti web e immagini coordinate"
+      ]
+    },
+    {
+      "key": "text/56/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Über uns Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12.3825 pt #2B3245"
+      ],
+      "source": [
+        "und mittlere Unternehmen in der"
+      ],
+      "translation": [
+        "per piccole e medie imprese"
+      ]
+    },
+    {
+      "key": "text/56/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Über uns Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12.3825 pt #2B3245"
+      ],
+      "source": [
+        "ganzen Schweiz."
+      ],
+      "translation": [
+        "in tutta la Svizzera."
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Telefon Zeichen",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 11.43 pt fett #FFFFFF"
+      ],
+      "source": [
+        "T"
+      ],
+      "translation": [
+        "T"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 17.145 pt fett #16213E"
+      ],
+      "source": [
+        "044 555 18 20"
+      ],
+      "translation": [
+        "091 555 18 20"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Streifengrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifengrund",
+      "translation": "Sfondo a righe",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Streifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifen",
+      "translation": "Righe",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Leiste rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste rechts",
+      "translation": "Barra destra",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band gelb",
+      "kind": "name",
+      "page": 1,
+      "source": "Band gelb",
+      "translation": "Fascia gialla",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ring weiss",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring weiss",
+      "translation": "Anello bianco",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Foto",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Rahmen",
+      "translation": "Cornice foto",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen",
+      "translation": "Arco",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Punkt 110",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt 110",
+      "translation": "Punto 110",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Punkt 250",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt 250",
+      "translation": "Punto 250",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreative",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreative",
+      "translation": "Agenzia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Marketing",
+      "kind": "name",
+      "page": 1,
+      "source": "Marketing",
+      "translation": "Marketing",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agentur",
+      "kind": "name",
+      "page": 1,
+      "source": "Agentur",
+      "translation": "Creativa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leitsatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitsatz",
+      "translation": "Slogan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf",
+      "translation": "Pulsante",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Knopf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf Text",
+      "translation": "Testo pulsante",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Indirizzo web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Über uns",
+      "kind": "name",
+      "page": 1,
+      "source": "Über uns",
+      "translation": "Chi siamo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Über uns Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Über uns Text",
+      "translation": "Testo chi siamo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon Punkt",
+      "translation": "Punto telefono",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Telefon Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon Zeichen",
+      "translation": "Simbolo telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Telefono",
+      "info": "Text"
+    }
+  ]
+}

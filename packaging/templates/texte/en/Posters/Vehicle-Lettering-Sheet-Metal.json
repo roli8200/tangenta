@@ -1,0 +1,1056 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Fahrzeugbeschriftung-Spenglerei.vte",
+  "sourceHash": "7b16e36dc40a72a1",
+  "language": "en",
+  "title": {
+    "source": "Fahrzeugbeschriftung (Entwurf mit Ansichten)",
+    "translation": "Vehicle lettering proof (views)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Logo",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 11 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Fahrzeugbeschriftung – Entwurf zur Freigabe"
+      ],
+      "translation": [
+        "Vehicle lettering – draft for approval"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt #B9BEC3"
+      ],
+      "source": [
+        "Kastenwagen hoch/lang · Spenglerei & Bedachungen Gerber AG"
+      ],
+      "translation": [
+        "High-roof long van · Gerber Sheet Metal & Roofing Ltd"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Version",
+      "info": "Mengentext 70.7061×5.3975 mm",
+      "runs": [
+        "Archivo SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Entwurf 2 · [DD].[MM].[YYYY]"
+      ],
+      "translation": [
+        "Draft 2 · [DD]/[MM]/[YYYY]"
+      ],
+      "placeholders": [
+        "[DD]",
+        "[MM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Massstab",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt #B9BEC3"
+      ],
+      "source": [
+        "Massstab ca. 1:25 · Masse am Fahrzeug prüfen"
+      ],
+      "translation": [
+        "Scale approx. 1:25 · check dimensions on the vehicle"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Ansicht Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 160 #8A9096"
+      ],
+      "source": [
+        "ANSICHT LINKS (FAHRERSEITE)"
+      ],
+      "translation": [
+        "LEFT VIEW (DRIVER’S SIDE)"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Firmenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 58 pt Sperrung 10 #1E2226"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tätigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 11.5 pt fett Sperrung 80 #B3261E"
+      ],
+      "source": [
+        "SPENGLEREI · BEDACHUNGEN · SOLAR"
+      ],
+      "translation": [
+        "SHEET METAL · ROOFING · SOLAR"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo ExtraBold 22 pt #1E2226"
+      ],
+      "source": [
+        "052 555 81 30"
+      ],
+      "translation": [
+        "052 555 81 30"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 13 pt #5F666C"
+      ],
+      "source": [
+        "gerber-dach.ch"
+      ],
+      "translation": [
+        "gerber-roofing.ch"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tür Signet Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 9 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Ansicht Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 160 #8A9096"
+      ],
+      "source": [
+        "ANSICHT RECHTS (SCHIEBETÜR)"
+      ],
+      "translation": [
+        "RIGHT VIEW (SLIDING DOOR)"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Firmenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 58 pt Sperrung 10 #1E2226"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tätigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 11.5 pt fett Sperrung 80 #B3261E"
+      ],
+      "source": [
+        "SPENGLEREI · BEDACHUNGEN · SOLAR"
+      ],
+      "translation": [
+        "SHEET METAL · ROOFING · SOLAR"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo ExtraBold 22 pt #1E2226"
+      ],
+      "source": [
+        "052 555 81 30"
+      ],
+      "translation": [
+        "052 555 81 30"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 13 pt #5F666C"
+      ],
+      "source": [
+        "gerber-dach.ch"
+      ],
+      "translation": [
+        "gerber-roofing.ch"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tür Signet Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 9 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Ansicht Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 160 #8A9096"
+      ],
+      "source": [
+        "ANSICHT HECK"
+      ],
+      "translation": [
+        "REAR VIEW"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 26 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Tätigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.2 pt fett Sperrung 60 #1E2226"
+      ],
+      "source": [
+        "SPENGLEREI · BEDACHUNGEN"
+      ],
+      "translation": [
+        "SHEET METAL · ROOFING"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo ExtraBold 12 pt #1E2226"
+      ],
+      "source": [
+        "052 555 81 30"
+      ],
+      "translation": [
+        "052 555 81 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8 pt #5F666C"
+      ],
+      "source": [
+        "gerber-dach.ch"
+      ],
+      "translation": [
+        "gerber-roofing.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt fett #1E2226"
+      ],
+      "source": [
+        "Farben und Folien"
+      ],
+      "translation": [
+        "Colours and vinyl"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8.2 pt #1E2226"
+      ],
+      "source": [
+        "Signalrot"
+      ],
+      "translation": [
+        "Signal red"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Folie gegossen, matt · RAL 3001 ähnlich"
+      ],
+      "translation": [
+        "Cast vinyl, matt · similar to RAL 3001"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8.2 pt #1E2226"
+      ],
+      "source": [
+        "Anthrazit"
+      ],
+      "translation": [
+        "Anthracite"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Folie gegossen, matt"
+      ],
+      "translation": [
+        "Cast vinyl, matt"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8.2 pt #1E2226"
+      ],
+      "source": [
+        "Fahrzeug weiss"
+      ],
+      "translation": [
+        "Vehicle white"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Grundfarbe, bleibt unbeklebt"
+      ],
+      "translation": [
+        "Base colour, left uncovered"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt fett #1E2226"
+      ],
+      "source": [
+        "Schrift und Inhalte"
+      ],
+      "translation": [
+        "Typeface and content"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Archivo Black (Name), Archivo (Texte)"
+      ],
+      "translation": [
+        "Archivo Black (name), Archivo (text)"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/52/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Telefon gut lesbar: mind. 120 mm Zeichenhöhe"
+      ],
+      "translation": [
+        "Phone clearly legible: min. 120 mm character height"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/52/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Keine Beschriftung über Fugen der Schiebetür"
+      ],
+      "translation": [
+        "No lettering across the sliding door gaps"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/52/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Heck: Name, Telefon, Web – im Stadtverkehr wichtig"
+      ],
+      "translation": [
+        "Rear: name, phone, web – important in city traffic"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Freigabe Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett #1E2226"
+      ],
+      "source": [
+        "Freigabe Kunde"
+      ],
+      "translation": [
+        "Customer approval"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #1E2226"
+      ],
+      "source": [
+        "Freigegeben"
+      ],
+      "translation": [
+        "Approved"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #1E2226"
+      ],
+      "source": [
+        "Änderungen gemäss Notiz"
+      ],
+      "translation": [
+        "Changes as noted"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Unterschrift Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Datum, Unterschrift"
+      ],
+      "translation": [
+        "Date, signature"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #8A9096"
+      ],
+      "source": [
+        "Werbetechnik Atelier Linde · Entwurf urheberrechtlich geschützt · Farben am Bildschirm und im Druck können abweichen."
+      ],
+      "translation": [
+        "Linden Studio sign making · Design protected by copyright · Colours on screen and in print may vary."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Entwurf",
+      "kind": "name",
+      "page": 1,
+      "source": "Entwurf",
+      "translation": "Draft",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Header band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Feld",
+      "translation": "Logo field",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Version",
+      "kind": "name",
+      "page": 1,
+      "source": "Version",
+      "translation": "Version",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massstab",
+      "kind": "name",
+      "page": 1,
+      "source": "Massstab",
+      "translation": "Scale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ansicht Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht Label",
+      "translation": "View label",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Ansicht links",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht links",
+      "translation": "Left view",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fahrzeug links",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrzeug links",
+      "translation": "Vehicle left",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Keil",
+      "kind": "name",
+      "page": 1,
+      "source": "Keil",
+      "translation": "Wedge",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Keil Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Keil Linie",
+      "translation": "Wedge line",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Firmenname",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenname",
+      "translation": "Company name",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Tätigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Tätigkeit",
+      "translation": "Business",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Phone",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Tür Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Tür Signet",
+      "translation": "Door logo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Tür Signet Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Tür Signet Text",
+      "translation": "Door logo text",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Ansicht rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht rechts",
+      "translation": "Right view",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fahrzeug rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrzeug rechts",
+      "translation": "Vehicle right",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Ansicht Heck",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht Heck",
+      "translation": "Rear view",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fahrzeug Heck",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrzeug Heck",
+      "translation": "Vehicle rear",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Heck Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Band",
+      "translation": "Rear band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Heck Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Name",
+      "translation": "Rear name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heck Tätigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Tätigkeit",
+      "translation": "Rear business",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heck Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Telefon",
+      "translation": "Rear phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heck Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Web",
+      "translation": "Rear web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vorgaben Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorgaben Titel",
+      "translation": "Specs title",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Farbfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbfeld",
+      "translation": "Colour swatch",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Farbe",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe",
+      "translation": "Colour",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Farbe Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Text",
+      "translation": "Colour text",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Vorgaben",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorgaben",
+      "translation": "Specs",
+      "info": "Text"
+    },
+    {
+      "key": "name/Freigabe Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Freigabe Feld",
+      "translation": "Approval box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Freigabe Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Freigabe Titel",
+      "translation": "Approval title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen",
+      "translation": "Checkbox",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kästchen Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Text",
+      "translation": "Checkbox text",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Unterschriftslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschriftslinie",
+      "translation": "Signature line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Unterschrift Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Text",
+      "translation": "Signature text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Vorgabe",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorgabe",
+      "translation": "Spec"
+    }
+  ]
+}

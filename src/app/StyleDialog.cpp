@@ -1,4 +1,5 @@
 #include "StyleDialog.h"
+#include "Theme.h"
 
 #include "ColorDialog.h"
 #include "Icons.h"
@@ -58,8 +59,9 @@ QIcon painted(const std::function<void(QPainter&)>& draw)
     pm.fill(Qt::transparent);
     QPainter painter(&pm);
     painter.setRenderHint(QPainter::Antialiasing);
-    painter.setPen(QPen(QColor(87, 87, 87), 3.0, Qt::SolidLine, Qt::FlatCap));
-    painter.setBrush(QColor(87, 87, 87));
+    const QColor ink = theme::pick(QColor(87, 87, 87), QColor(0xc8, 0xcc, 0xd2));
+    painter.setPen(QPen(ink, 3.0, Qt::SolidLine, Qt::FlatCap));
+    painter.setBrush(ink);
     draw(painter);
     painter.end();
     return QIcon(pm);
@@ -208,9 +210,10 @@ StyleDialog::StyleDialog(const Editor& editor, const QString& kind, const QStrin
         f.setBold(true);
         painter.setFont(f);
         // im Grau der übrigen Symbole (text-bold, text-italic)
-        painter.setPen(QColor(87, 87, 87));
+        const QColor ink = theme::pick(QColor(87, 87, 87), QColor(0xc8, 0xcc, 0xd2));
+        painter.setPen(ink);
         painter.drawText(QRect(0, -2, 40, 36), Qt::AlignCenter, QStringLiteral("U"));
-        painter.fillRect(QRectF(9, 34, 22, 3), QColor(87, 87, 87));
+        painter.fillRect(QRectF(9, 34, 22, 3), ink);
         painter.end();
         m_underline = toolButton(format, QIcon(pm), tr("Unterstrichen"));
     }
@@ -226,6 +229,20 @@ StyleDialog::StyleDialog(const Editor& editor, const QString& kind, const QStrin
     m_objectColor->hide();
     colorMenu->addAction(icon(QStringLiteral("color-palettes")), tr("Farbe wählen …"), this, [this] { m_colorButton->click(); });
     colorMenu->addAction(icon(QStringLiteral("text-frame")), tr("Farbe des Objekts"), this, [this] { m_objectColor->setChecked(true); });
+    // Farbstile (ROKA 08.12.2026): der Stil verweist auf die Farbe und folgt jeder Änderung des Farbstils
+    if (const StyleSheet colors = editor.styles(); !colors.colors.isEmpty()) {
+        colorMenu->addSeparator();
+        for (const ColorStyle& c : colors.colors) {
+            QPixmap swatch(16, 16);
+            swatch.fill(c.color.toQColor());
+            colorMenu->addAction(QIcon(swatch), tr("Farbstil «%1»").arg(c.name), this, [this, c] {
+                m_color = c.color;
+                m_colorStyle = c.name;
+                m_objectColor->setChecked(false);
+                updatePreview();
+            });
+        }
+    }
     m_colorButton->setMenu(colorMenu);
     row1->addWidget(m_font, 1);
     row1->addWidget(m_size);
@@ -385,7 +402,7 @@ StyleDialog::StyleDialog(const Editor& editor, const QString& kind, const QStrin
             grid->addWidget(fit, 4, 3, 1, 2, Qt::AlignLeft);
             m_gridHint = new QLabel(w);
             m_gridHint->setWordWrap(true);
-            m_gridHint->setStyleSheet(QStringLiteral("color: palette(mid);"));
+            m_gridHint->setStyleSheet(theme::hintStyle());
             grid->addWidget(m_gridHint, 5, 0, 1, 6);
             grid->setColumnStretch(5, 1);
             grid->setRowStretch(6, 1);
@@ -422,22 +439,25 @@ StyleDialog::StyleDialog(const Editor& editor, const QString& kind, const QStrin
     }
     QFormLayout* charPage = page(tr("Zeichen"), QStringLiteral("docker-text"));
     charPage->addRow(tr("Zeichenabstand:"), m_tracking);
-    tabs->setMaximumHeight(para ? 250 : 100);
+    // Platz für den zweizeiligen Hinweis unter «Grundlinienraster» (sonst abgeschnitten)
+    tabs->setMaximumHeight(para ? 290 : 100);
     layout->addWidget(tabs);
 
     // Knöpfe: gedrückt hellblau mit feinem Rand, damit das Symbol sichtbar bleibt (Windows 11 füllt sonst kräftig blau)
-    setStyleSheet(QStringLiteral(
+    setStyleSheet(theme::css(QStringLiteral(
         "QToolButton { border: 1px solid transparent; border-radius: 4px; padding: 2px; background: transparent; }"
-        "QToolButton:hover { background: #e8f1fb; border-color: #b9d4ef; }"
-        "QToolButton:checked { background: #d5e7f8; border-color: #7fb0e0; }"
-        "QToolButton:pressed { background: #c4ddf4; }"
+        "QToolButton:hover { background: @{#e8f1fb|#3b4556}; border-color: @{#b9d4ef|#56678a}; }"
+        "QToolButton:checked { background: @{#d5e7f8|#2c4466}; border-color: @{#7fb0e0|#4f78b0}; }"
+        "QToolButton:pressed { background: @{#c4ddf4|#34507a}; }"
         "QToolButton[popupMode=\"1\"] { padding-right: 16px; }"
-        "QToolButton::menu-button { border: none; width: 14px; }"));
+        "QToolButton::menu-button { border: none; width: 14px; }")));
     // ---- Vorschau und Beschreibung -------------------------------------------------------------------------------
     m_preview = new QLabel(this);
     m_preview->setObjectName(QStringLiteral("stylePreview"));
     m_preview->setMinimumSize(560, 170);
     m_preview->setAlignment(Qt::AlignCenter);
+    // Vorschau wie auf dem Papier: bleibt auch im dunklen Farbschema weiss
+    m_preview->setProperty("documentPreview", true);
     m_preview->setStyleSheet(QStringLiteral("QLabel#stylePreview { background: #ffffff; border: 1px solid #c8c8c8; border-radius: 3px; }"));
     layout->addWidget(m_preview, 1);
     m_summary = new QLabel(this);
@@ -476,6 +496,13 @@ StyleDialog::StyleDialog(const Editor& editor, const QString& kind, const QStrin
     connect(m_colorButton, &QToolButton::clicked, this, [this] {
         if (const std::optional<Color> c = ColorDialog::getColor(this, tr("Schriftfarbe"), m_color.value_or(Color(0, 0, 0)))) {
             m_color = *c;
+            // Gleiche Farbe wie ein Farbstil (z. B. eine CI-Farbe): als Verweis, damit der Stil ihr folgt
+            m_colorStyle.clear();
+            for (const ColorStyle& s : m_editor.styles().colors)
+                if (s.color == *c) {
+                    m_colorStyle = s.name;
+                    break;
+                }
             m_objectColor->setChecked(false);
             updatePreview();
         }
@@ -522,6 +549,39 @@ StyleDialog::StyleDialog(const Editor& editor, const QString& kind, const QStrin
         sync();
     }
     updatePreview();
+
+    // Gesperrt durch das CI (ROKA 07.12.2026): ansehen ja, ändern nein
+    if (QString by; !original.isEmpty() && editor.isStyleCiLocked(kind, original, &by)) {
+        m_ciLocked = true;
+        const QString tip = Editor::ciLockedText(by);
+        auto* banner = new QWidget(this);
+        banner->setObjectName(QStringLiteral("ciLockBanner"));
+        auto* row = new QHBoxLayout(banner);
+        row->setContentsMargins(10, 6, 10, 6);
+        auto* lockIcon = new QLabel(banner);
+        lockIcon->setPixmap(icon(QStringLiteral("lock")).pixmap(18, 18));
+        row->addWidget(lockIcon);
+        auto* text = new QLabel(tr("%1. Der Stil lässt sich in diesem Dokument nicht ändern; Änderungen macht, wer das CI pflegt.").arg(tip), banner);
+        text->setWordWrap(true);
+        row->addWidget(text, 1);
+        theme::bind(banner, [banner] {
+            banner->setStyleSheet(theme::css(QStringLiteral("QWidget#ciLockBanner { background: @{#fff6e5|#3a3020}; border: 1px solid @{#e6c88a|#6b5a35}; "
+                                                            "border-radius: 3px; } QWidget#ciLockBanner QLabel { color: @text; background: transparent; border: none; }")));
+        });
+        layout->insertWidget(0, banner);
+        for (QWidget* w : findChildren<QWidget*>()) {
+            if (w == buttons || buttons->isAncestorOf(w) || w == m_preview || w == m_summary || banner->isAncestorOf(w))
+                continue;
+            if (qobject_cast<QLineEdit*>(w) || qobject_cast<QComboBox*>(w) || qobject_cast<QAbstractSpinBox*>(w)
+                || qobject_cast<QAbstractButton*>(w)) {
+                w->setEnabled(false);
+                w->setToolTip(tip);
+            }
+        }
+        buttons->button(QDialogButtonBox::Ok)->setEnabled(false);
+        buttons->button(QDialogButtonBox::Ok)->setToolTip(tip);
+        buttons->button(QDialogButtonBox::Cancel)->setText(tr("Schliessen"));
+    }
 }
 
 void StyleDialog::load(const CharFormat& c, const TextParagraph& p)
@@ -533,6 +593,7 @@ void StyleDialog::load(const CharFormat& c, const TextParagraph& p)
     m_italic->setChecked(c.italic);
     m_underline->setChecked(c.underline);
     m_color = c.color;
+    m_colorStyle = c.colorStyle;
     m_objectColor->setChecked(!c.color);
     m_tracking->setValue(c.tracking);
     m_rest = p;
@@ -576,6 +637,8 @@ CharFormat StyleDialog::chars() const
     c.italic = m_italic->isChecked();
     c.underline = m_underline->isChecked();
     c.color = m_objectColor->isChecked() ? std::nullopt : m_color;
+    if (c.color)
+        c.colorStyle = m_colorStyle;
     c.tracking = m_tracking->value();
     return c;
 }
@@ -616,7 +679,10 @@ QString StyleDialog::summary() const
         parts << tr("kursiv");
     if (c.underline)
         parts << tr("unterstrichen");
-    parts << (c.color ? tr("Farbe %1").arg(c.color->toHex()) : tr("Farbe des Objekts"));
+    if (c.color && !c.colorStyle.isEmpty())
+        parts << tr("Farbe «%1» (%2)").arg(c.colorStyle, c.color->toHex());
+    else
+        parts << (c.color ? tr("Farbe %1").arg(c.color->toHex()) : tr("Farbe des Objekts"));
     if (c.tracking != 0.0)
         parts << tr("Zeichenabstand %1 ‰").arg(c.tracking);
     if (m_align) {

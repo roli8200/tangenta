@@ -1,6 +1,11 @@
 #include "OptionsDialog.h"
+#include "MainWindow.h"
+
+#include "CiSupport.h"
 #include "TemplateLibrary.h"
 #include "Render3DQueue.h"
+#include "AiDevice.h"
+#include "Matting.h"
 #include <QGuiApplication>
 #include <QClipboard>
 #include "ExternalMcp.h"
@@ -22,8 +27,10 @@
 #include "Labels.h"
 #include "CustomToolbars.h"
 #include "RectangleObject.h"
+#include "Theme.h"
 
 #include <QButtonGroup>
+#include <QImageReader>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -66,6 +73,18 @@
 namespace vek {
 
 namespace {
+
+// Ordnerfelder (Vorlagen, CI-Pakete): so breit wie die Seite statt der 220 px eines kurzen Textfelds
+void widenFolderField(QBoxLayout* row, QWidget* field)
+{
+    if (!row || !field)
+        return;
+    field->setMaximumWidth(QWIDGETSIZE_MAX);
+    field->setMinimumWidth(360);
+    row->setStretchFactor(field, 1);
+    if (row->count() > 0 && row->itemAt(row->count() - 1)->spacerItem())
+        row->setStretch(row->count() - 1, 0);
+}
 
 // Erst beim Aufruf übersetzen: eine globale Konstante entstünde vor dem Laden der Übersetzung
 QString laterHint()
@@ -141,6 +160,11 @@ OptionsDialog::OptionsDialog(Editor& editor, QMainWindow* window, QWidget* paren
     connect(buttons, &QDialogButtonBox::accepted, this, &OptionsDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &OptionsDialog::reject);
     connect(buttons, &QDialogButtonBox::helpRequested, this, [this] {
+        // wie F1 und «?»: Hilfe zur gezeigten Seite
+        if (auto* main = qobject_cast<MainWindow*>(m_window)) {
+            main->showHelp(MainWindow::windowHelpTopic(this));
+            return;
+        }
         QMessageBox::information(this, tr("Hilfe"),
                                  tr("Die Einstellungen entsprechen dem Dialog Optionen. "
                                     "Ausgegraute Felder gehören zu Funktionen, die TANGENTA noch nicht hat."));
@@ -199,7 +223,7 @@ QWidget* OptionsDialog::page(const QString& path, const QString& title)
     scroll->setWidget(m_pageWidget);
     m_pageLayout = new QVBoxLayout(m_pageWidget);
     auto* heading = new QLabel(title, m_pageWidget);
-    heading->setStyleSheet(QStringLiteral("color: #1f4e9a; font-size: 13pt;"));
+    heading->setStyleSheet(QStringLiteral("color: %1; font-size: 13pt;").arg(theme::hex(theme::Ui::Heading)));
     m_pageLayout->addWidget(heading);
     m_layout = m_pageLayout;
     const int index = m_stack->addWidget(scroll);
@@ -415,7 +439,7 @@ void OptionsDialog::note(const QString& text)
 {
     auto* l = new QLabel(text, m_pageWidget);
     l->setWordWrap(true);
-    l->setStyleSheet(QStringLiteral("color: #444;"));
+    l->setStyleSheet(QStringLiteral("color: %1;").arg(theme::isDark() ? theme::hex(theme::Ui::Note) : QStringLiteral("#444")));
     m_layout->addWidget(l);
 }
 
@@ -491,6 +515,10 @@ void OptionsDialog::buildWorkspace()
         m_appliers << [combo] { setLanguageSetting(combo->currentData().toString()); };
     }
     note(tr("Die Sprache gilt ab dem nächsten Start."));
+    // Farbschema der Oberfläche; gilt sofort mit OK (Seite und Zeichnung behalten ihre Farben)
+    choice(QString::fromLatin1(theme::SettingKey), tr("Farbschema:"), {tr("Wie System"), tr("Hell"), tr("Dunkel")});
+    field(QString::fromLatin1(theme::SettingKey))->setObjectName(QStringLiteral("colorScheme"));
+    m_appliers << [] { theme::applySetting(); };
     check(QStringLiteral("ws/general/centerDialogs"), tr("Dialogfelder beim Anzeigen zentrieren"));
     markLaterStart();
     check(QStringLiteral("ws/general/dockerTitles"), tr("Titel in verschiebbaren Andockfenstern anzeigen"));
@@ -860,6 +888,7 @@ void OptionsDialog::buildTools()
     button(tr("Lineale kalibrieren …"), [this] {
         // Ein Lineal am Bildschirm an ein echtes Lineal anpassen
         QDialog d(this);
+        d.setObjectName(QStringLiteral("calibrateRulersDialog"));
         d.setWindowTitle(tr("Lineale kalibrieren"));
         auto* l = new QVBoxLayout(&d);
         auto* ruler = new QLabel(&d);
@@ -871,9 +900,9 @@ void OptionsDialog::buildTools()
         auto draw = [=, &d] {
             const double pxPerMm = factor->value() / 100.0 * d.logicalDpiX() / 25.4;
             QPixmap pix(int(110 * pxPerMm) + 20, 46);
-            pix.fill(Qt::white);
+            pix.fill(theme::pick(Qt::white, d.palette().color(QPalette::Base)));
             QPainter p(&pix);
-            p.setPen(Qt::black);
+            p.setPen(theme::pick(Qt::black, d.palette().color(QPalette::Text)));
             for (int mm = 0; mm <= 100; ++mm) {
                 const double x = 10 + mm * pxPerMm;
                 p.drawLine(QPointF(x, 0), QPointF(x, mm % 10 == 0 ? 22 : mm % 5 == 0 ? 14 : 8));
@@ -1412,10 +1441,13 @@ void OptionsDialog::buildDocument()
                               .arg(panel.height(), 0, 'f', 1)
                               .arg(perSheet == 1 ? tr("Eine Seite pro Blatt") : tr("%1 Seiten pro Blatt").arg(perSheet)));
             QPixmap pix(200, 110);
-            pix.fill(Qt::white);
+            // Bogen weiss (Papier), drumherum im dunklen Schema die Fensterfarbe
+            pix.fill(theme::pick(Qt::white, palette().color(QPalette::Window)));
             QPainter painter(&pix);
             const double s = std::min(180.0 / sheet.width(), 100.0 / sheet.height());
             const QRectF r(100 - sheet.width() * s / 2, 55 - sheet.height() * s / 2, sheet.width() * s, sheet.height() * s);
+            if (theme::isDark())
+                painter.fillRect(r, Qt::white);
             painter.setPen(QPen(Qt::black, 1));
             painter.drawRect(r);
             painter.setPen(QPen(QColor(0x2b, 0x5c, 0xd6), 1, Qt::DashLine));
@@ -1494,10 +1526,12 @@ void OptionsDialog::buildDocument()
         }
         auto show = [=] {
             QPixmap pix(160, 220);
-            pix.fill(Qt::white);
+            pix.fill(theme::pick(Qt::white, QGuiApplication::palette().color(QPalette::Window)));
             QPainter painter(&pix);
             const double s = std::min(150.0 / stock->sheet.width(), 210.0 / stock->sheet.height());
             const QPointF o(80 - stock->sheet.width() * s / 2, 110 - stock->sheet.height() * s / 2);
+            if (theme::isDark())
+                painter.fillRect(QRectF(o, stock->sheet * s), Qt::white);
             painter.setPen(Qt::black);
             painter.drawRect(QRectF(o, stock->sheet * s));
             painter.setPen(QColor(0x2b, 0x5c, 0xd6));
@@ -1530,6 +1564,7 @@ void OptionsDialog::buildDocument()
         show();
         button(tr("Etikett anpassen …"), [=, this] {
             QDialog d(this);
+            d.setObjectName(QStringLiteral("labelDialog"));
             d.setWindowTitle(tr("Etikett anpassen"));
             auto* form = new QFormLayout(&d);
             auto spin = [&](double v, double max, int decimals) {
@@ -1612,9 +1647,25 @@ void OptionsDialog::buildDocument()
     }
     radios(QStringLiteral("doc/background/linked"), tr("Quelle:"), {tr("Verknüpft"), tr("Eingebettet")});
     check(QStringLiteral("doc/background/customSize"), tr("Angepasste Grösse (sonst Standardgrösse, gekachelt)"));
-    number(QStringLiteral("doc/background/width"), tr("H:"), 0, 10000, 1, QStringLiteral(" mm"));
-    number(QStringLiteral("doc/background/height"), tr("V:"), 0, 10000, 1, QStringLiteral(" mm"));
-    check(QStringLiteral("doc/background/keepRatio"), tr("Seitenverhältnis beibehalten"));
+    QDoubleSpinBox* bgWidth = number(QStringLiteral("doc/background/width"), tr("H:"), 0, 10000, 1, QStringLiteral(" mm"));
+    QDoubleSpinBox* bgHeight = number(QStringLiteral("doc/background/height"), tr("V:"), 0, 10000, 1, QStringLiteral(" mm"));
+    QCheckBox* bgRatio = check(QStringLiteral("doc/background/keepRatio"), tr("Seitenverhältnis beibehalten"));
+    {
+        // Seitenverhältnis beibehalten: V folgt H im Verhältnis der gewählten Bilddatei (V dann nur Anzeige)
+        auto follow = [this, bgWidth, bgHeight, bgRatio] {
+            const QString source = current(QStringLiteral("doc/background/bitmap")).toString();
+            const QSize size = source.startsWith(QLatin1String("pool:")) ? imagepool::size(source.mid(5))
+                               : source.isEmpty()                         ? QSize()
+                                                                           : QImageReader(source).size();
+            const bool linked = bgRatio->isChecked() && size.width() > 0 && size.height() > 0;
+            if (linked && bgWidth->value() > 0)
+                bgHeight->setValue(bgWidth->value() * size.height() / double(size.width()));
+            bgHeight->setEnabled(!linked);
+        };
+        connect(bgWidth, &QDoubleSpinBox::valueChanged, this, follow);
+        connect(bgRatio, &QCheckBox::toggled, this, follow);
+        follow();
+    }
     check(QStringLiteral("doc/background/printExport"), tr("Hintergrund drucken und exportieren"));
     m_appliers.prepend([this] {
         // Eingebettet: Datei in den Bildpool (wird mit dem Dokument gespeichert)
@@ -1880,9 +1931,9 @@ void OptionsDialog::buildGuidePages()
     number(QStringLiteral("doc/guides/custom/gridV"), tr("Raster senkrecht:"), 0, 1000, 2, QStringLiteral(" mm"));
     endGroup();
     button(tr("Voreinstellung zuweisen"), [this] {
-        // Erst die gewählten Werte übernehmen, dann die Hilfslinien in die Arbeitskopie (Farbe: voreingestellt)
-        Options::instance().apply(m_pending);
-        for (const Guide& g : Options::instance().presetGuides(m_editor.currentPage().size()))
+        // Hilfslinien mit den gewählten (noch nicht übernommenen) Werten in die Arbeitskopie; erst OK übernimmt sie,
+        // Abbrechen verwirft Werte und Hilfslinien (Farbe: voreingestellt)
+        for (const Guide& g : Options::instance().presetGuides(m_editor.currentPage().size(), m_pending))
             m_guides << std::pair{g, false};
         m_guidesChanged = true;
         for (const auto& r : std::as_const(m_guideRefreshers))
@@ -1932,7 +1983,10 @@ void OptionsDialog::buildGlobal()
 
     page(base + tr("/Vorlagen"), tr("Vorlagen"));
     group(tr("Vorlagen für alle Benutzer (global)"));
-    textField(QStringLiteral("global/templates/global"), tr("Ordner:"));
+    {
+        QBoxLayout* folderRow = textField(QStringLiteral("global/templates/global"), tr("Ordner:"));
+        widenFolderField(folderRow, m_fields.value(QStringLiteral("global/templates/global")));
+    }
     if (templates::globalFolderLocked()) {
         if (QWidget* field = m_fields.value(QStringLiteral("global/templates/global")))
             field->setEnabled(false);
@@ -1966,7 +2020,10 @@ void OptionsDialog::buildGlobal()
 #endif
     endGroup();
     group(tr("Eigene Vorlagen (lokal)"));
-    textField(QStringLiteral("global/templates/local"), tr("Ordner:"));
+    {
+        QBoxLayout* folderRow = textField(QStringLiteral("global/templates/local"), tr("Ordner:"));
+        widenFolderField(folderRow, m_fields.value(QStringLiteral("global/templates/local")));
+    }
     button(tr("Durchsuchen …"), [this] {
         const QString dir = QFileDialog::getExistingDirectory(this, tr("Eigener Vorlagenordner"));
         if (!dir.isEmpty())
@@ -1976,6 +2033,41 @@ void OptionsDialog::buildGlobal()
     note(tr("Leer = %1. Datei › Als Vorlage speichern legt hier ab; Unterordner erscheinen im Vorlagen-Dialog als Kategorien.")
              .arg(QDir::toNativeSeparators(templates::defaultLocalFolder())));
     endGroup();
+    // Globaler CI-Ordner (ROKA 07.12.2026): Kunden-CIs für alle, von der IT vorgegeben wie der Vorlagenordner
+    group(tr("CI-Pakete für alle Benutzer (global)"));
+    {
+        QBoxLayout* folderRow = textField(QStringLiteral("global/ci/folder"), tr("Ordner:"));
+        widenFolderField(folderRow, m_fields.value(QStringLiteral("global/ci/folder")));
+    }
+    if (cisupport::globalFolderLocked()) {
+        if (QWidget* field = m_fields.value(QStringLiteral("global/ci/folder")))
+            field->setEnabled(false);
+        note(tr("Von der IT vorgegeben: %1").arg(QDir::toNativeSeparators(cisupport::globalFolder())));
+    }
+    button(tr("Durchsuchen …"), [this] {
+        if (cisupport::globalFolderLocked())
+            return;
+        const QString dir = QFileDialog::getExistingDirectory(this, tr("Globaler CI-Ordner"));
+        if (!dir.isEmpty())
+            if (auto* edit = qobject_cast<QLineEdit*>(m_fields.value(QStringLiteral("global/ci/folder"))))
+                edit->setText(dir);
+    });
+#if defined(Q_OS_WIN)
+    note(tr("Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner unter HKLM\\Software\\TANGENTA "
+            "(GlobalCiFolder, mit GlobalCiFolderHasPriority = 1 verbindlich) vorgeben, dazu TrustedCiKeys und RequireSignedCi.")
+             .arg(QDir::toNativeSeparators(cisupport::defaultGlobalFolder())));
+#elif defined(Q_OS_MACOS)
+    note(tr("Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner mit einem Profil für "
+            "ch.tangenta.Tangenta (GlobalCiFolder, TrustedCiKeys, RequireSignedCi) vorgeben.")
+             .arg(cisupport::defaultGlobalFolder()));
+#else
+    note(tr("Leer = %1. Hier sucht TANGENTA die CI-Pakete (.vci) der Kunden; die IT kann den Ordner in /etc/tangenta/tangenta.ini "
+            "([Ci] GlobalCiFolder=…, TrustedCiKeys=…, RequireSignedCi=1) vorgeben.")
+             .arg(cisupport::defaultGlobalFolder()));
+#endif
+    endGroup();
+
+    buildQrBill();
 
     page(base + tr("/Filter"), tr("Filter"));
     note(tr("Importieren kann TANGENTA alle Bildformate von Qt (PNG, JPEG, TIFF 16 Bit, WebP, GIF, BMP, …) und "
@@ -2055,7 +2147,7 @@ void OptionsDialog::buildGlobal()
                     button->setEnabled(true);
                 if (!label)
                     return;
-                label->setStyleSheet(ok ? QStringLiteral("color: #1e7b34;") : QStringLiteral("color: #b3261e;"));
+                label->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(ok ? theme::Ui::Success : theme::Ui::Error)));
                 label->setText((ok ? QStringLiteral("✔ ") : QStringLiteral("✘ ")) + message);
             });
         });
@@ -2193,7 +2285,7 @@ void OptionsDialog::buildGlobal()
                     button->setEnabled(true);
                 if (!label)
                     return;
-                label->setStyleSheet(ok ? QStringLiteral("color: #1e7b34;") : QStringLiteral("color: #b3261e;"));
+                label->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(ok ? theme::Ui::Success : theme::Ui::Error)));
                 label->setText((ok ? QStringLiteral("✔ ") : QStringLiteral("✘ ")) + message);
             };
             if (account.kind == QLatin1String("claude_code")) {
@@ -2218,7 +2310,7 @@ void OptionsDialog::buildGlobal()
         connect(login, &QPushButton::clicked, this, [=] {
             result->show();
             if (!ClaudeCode::login()) {
-                result->setStyleSheet(QStringLiteral("color: #b3261e;"));
+                result->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Error)));
                 result->setText(tr("✘ Claude Code ist nicht installiert oder nicht gefunden. Installation: claude.com/claude-code; "
                                    "der Pfad lässt sich unten angeben."));
                 return;
@@ -2233,6 +2325,44 @@ void OptionsDialog::buildGlobal()
         path->setMinimumWidth(420);
         path->setPlaceholderText(ClaudeCode::executable().isEmpty() ? tr("nicht gefunden") : ClaudeCode::executable());
         path->setToolTip(tr("Leer = automatisch suchen (PATH, npm, ~/.local/bin)"));
+    }
+
+    // Lokale KI-Modelle (ONNX Runtime): auf welcher Grafikkarte sie rechnen (AiDevice.h)
+    {
+        const QList<aidevice::Adapter> cards = matting::adapters();
+        QBoxLayout* r = row();
+        auto* label = new QLabel(tr("Grafikkarte für KI-Modelle:"), m_pageWidget);
+        label->setMinimumWidth(170);
+        r->addWidget(label);
+        auto* combo = new QComboBox(m_pageWidget);
+        combo->setObjectName(QStringLiteral("ai-gpu"));
+        combo->addItem(tr("Automatisch"), QString::fromLatin1(aidevice::kAuto));
+        for (const aidevice::Adapter& card : cards) {
+            QStringList ways;
+            for (aidevice::Provider p : card.providers)
+                ways << aidevice::providerName(p);
+            combo->addItem(QStringLiteral("%1 · %2").arg(card.label(), ways.join(QStringLiteral(", "))), card.key());
+        }
+        combo->addItem(tr("Aus (nur Prozessor)"), QString::fromLatin1(aidevice::kCpu));
+        combo->setCurrentIndex(std::max(0, combo->findData(current(QStringLiteral("global/ai/gpu")).toString())));
+        connect(combo, &QComboBox::currentIndexChanged, this,
+                [this, combo] { setPending(QStringLiteral("global/ai/gpu"), combo->currentData().toString()); });
+        r->addWidget(combo);
+        r->addStretch(1);
+        m_fields.insert(QStringLiteral("global/ai/gpu"), combo);
+        m_laterMark << label << combo;
+        note(tr("Gilt für die KI-Modelle, die auf diesem Rechner rechnen: Bild freistellen, Zeichnen und Stiltransfer "
+                "der künstlerischen Striche, Auflösung mit KI erhöhen. Auf der Grafikkarte rechnen sie um ein Vielfaches "
+                "schneller. Automatisch nimmt die Grafikkarte mit dem meisten Speicher. Modelle, für die ihr Speicher nicht "
+                "reicht oder an denen sie scheitert, rechnen auf dem Prozessor; TANGENTA merkt sich das und meldet es "
+                "einmal in der Statusleiste. Eine neue Wahl hier versucht es wieder."));
+        if (cards.isEmpty()) {
+            QString text = tr("Keine geeignete Grafikkarte gefunden: die Modelle rechnen auf dem Prozessor.");
+            const QStringList notes = matting::deviceNotes();
+            if (!notes.isEmpty())
+                text += QLatin1Char('\n') + notes.join(QLatin1Char('\n'));
+            note(text);
+        }
     }
 
     // Websuche der KI
@@ -2356,16 +2486,144 @@ void OptionsDialog::buildGlobal()
                                    button->setEnabled(true);
                                if (!label)
                                    return;
-                               label->setStyleSheet(ok ? QStringLiteral("color: #1e7b34;") : QStringLiteral("color: #b3261e;"));
+                               label->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(ok ? theme::Ui::Success : theme::Ui::Error)));
                                label->setText((ok ? QStringLiteral("✔ ") : QStringLiteral("✘ ")) + message);
                            });
         });
     }
 }
 
+QString OptionsDialog::qrBillPagePath()
+{
+    return tr("Global") + tr("/QR-Rechnung");
+}
+
+void OptionsDialog::buildQrBill()
+{
+    // Zahlungsempfänger der Schweizer QR-Rechnung: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» zeigen und
+    // drucken diese Angaben (auch die aus Vorlagen); Währung und Sprache gelten für neu eingefügte QR-Rechnungen
+    page(qrBillPagePath(), tr("QR-Rechnung"));
+    note(tr("Angaben für den Zahlteil der Schweizer QR-Rechnung (Bearbeiten › Schweizer QR-Rechnung …). QR-Rechnungen mit "
+            "«Zahlungsempfänger aus den Optionen» – neu eingefügte und die aus Vorlagen wie «Rechnung und Offerte (mit QR-Zahlteil)» – "
+            "zeigen und drucken Konto und Adresse von hier. Die Angaben bleiben lokal bei diesem Benutzer; gespeicherte "
+            "Dokumente enthalten eine Kopie."));
+    group(tr("Zahlungsempfänger"));
+    auto edits = std::make_shared<QHash<QString, QLineEdit*>>();
+    auto makeEdit = [this, edits](const char* field, const char* key, const QString& placeholder) {
+        auto* edit = new QLineEdit(current(QLatin1String(key)).toString(), m_pageWidget);
+        edit->setObjectName(QStringLiteral("qrbill-option-") + QLatin1String(field));
+        edit->setPlaceholderText(placeholder);
+        edit->setClearButtonEnabled(true);
+        const QString k = QLatin1String(key);
+        connect(edit, &QLineEdit::textChanged, this, [this, k](const QString& t) { setPending(k, t.trimmed()); });
+        m_fields.insert(k, edit);
+        edits->insert(QLatin1String(field), edit);
+        return edit;
+    };
+    auto line = [this](const QString& label, std::initializer_list<std::pair<QLineEdit*, int>> parts) {
+        QBoxLayout* r = row();
+        auto* l = new QLabel(label, m_pageWidget);
+        l->setMinimumWidth(170);
+        r->addWidget(l);
+        for (const auto& [edit, stretch] : parts) {
+            r->addWidget(edit, stretch);
+            l->setBuddy(l->buddy() ? l->buddy() : edit);
+        }
+        r->addStretch(0);
+    };
+    QLineEdit* account = makeEdit("account", "global/qrbill/account", tr("CH.. .... .... .... .... . (IBAN oder QR-IBAN)"));
+    account->setMinimumWidth(280);
+    line(tr("Konto (IBAN oder QR-IBAN):"), {{account, 1}});
+    QLineEdit* name = makeEdit("creditorName", "global/qrbill/name", tr("Inhaber des Kontos (Firma oder Name)"));
+    line(tr("Name:"), {{name, 1}});
+    QLineEdit* street = makeEdit("creditorStreet", "global/qrbill/street", tr("Strasse oder Postfach"));
+    QLineEdit* building = makeEdit("creditorBuilding", "global/qrbill/building", tr("Nr."));
+    building->setMaximumWidth(80);
+    line(tr("Strasse und Hausnummer:"), {{street, 4}, {building, 1}});
+    QLineEdit* postal = makeEdit("creditorPostalCode", "global/qrbill/postalCode", tr("PLZ"));
+    postal->setMaximumWidth(80);
+    QLineEdit* town = makeEdit("creditorTown", "global/qrbill/town", tr("Ort"));
+    line(tr("PLZ und Ort:"), {{postal, 1}, {town, 4}});
+    QLineEdit* country = makeEdit("creditorCountry", "global/qrbill/country", tr("CH"));
+    country->setMaximumWidth(80);
+    country->setToolTip(tr("Land als zweistelliger Code nach ISO 3166 (CH, LI, DE …)"));
+    line(tr("Land:"), {{country, 1}});
+    auto* status = new QLabel(m_pageWidget);
+    status->setObjectName(QStringLiteral("qrbill-options-status"));
+    status->setWordWrap(true);
+    status->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    status->setContentsMargins(176, 4, 0, 0);
+    m_layout->addWidget(status);
+    auto* qrIban = new QLabel(m_pageWidget);
+    qrIban->setObjectName(QStringLiteral("qrbill-options-qriban"));
+    qrIban->setWordWrap(true);
+    qrIban->setContentsMargins(176, 0, 0, 0);
+    m_layout->addWidget(qrIban);
+    endGroup();
+
+    // Sofortige Prüfung mit den Regeln der Implementation Guidelines: Feld rot umrandet, Gründe darunter
+    auto check = [edits, status, qrIban] {
+        qrbill::Creditor c;
+        auto text = [&](const char* field) { return edits->value(QLatin1String(field))->text().trimmed(); };
+        c.account = text("account");
+        c.address = {text("creditorName"), text("creditorStreet"), text("creditorBuilding"), text("creditorPostalCode"), text("creditorTown"),
+                     text("creditorCountry").isEmpty() ? QStringLiteral("CH") : text("creditorCountry")};
+        const QList<qrbill::Problem> problems = c.isEmpty() ? QList<qrbill::Problem>() : qrbill::validateCreditor(c);
+        for (auto it = edits->cbegin(); it != edits->cend(); ++it) {
+            QStringList messages;
+            for (const qrbill::Problem& p : problems)
+                if (p.field == it.key())
+                    messages << p.message;
+            it.value()->setStyleSheet(messages.isEmpty() ? QString()
+                                                         : QStringLiteral("QLineEdit { border: 1px solid %1; }").arg(theme::hex(theme::Ui::Error)));
+            it.value()->setToolTip(messages.join(QLatin1Char('\n')));
+        }
+        if (c.isEmpty()) {
+            status->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Warning)));
+            status->setText(tr("Noch keine Angaben: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» zeigen "
+                               "«Zahlungsempfänger fehlt» statt des QR-Codes."));
+        } else if (problems.isEmpty()) {
+            status->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Success)));
+            status->setText(tr("✔ Vollständig und gültig: QR-Rechnungen mit «Zahlungsempfänger aus den Optionen» verwenden "
+                               "diese Angaben."));
+        } else {
+            QStringList lines;
+            for (const qrbill::Problem& p : problems)
+                lines << QStringLiteral("✘ ") + p.message;
+            status->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Error)));
+            status->setText(lines.join(QLatin1Char('\n')));
+        }
+        const QString iban = qrbill::compact(c.account);
+        const bool isQr = qrbill::isValidIban(iban) && qrbill::isQrIban(iban);
+        qrIban->setVisible(isQr);
+        qrIban->setStyleSheet(QStringLiteral("color: %1;").arg(theme::isDark() ? theme::hex(theme::Ui::Note) : QStringLiteral("#444")));
+        qrIban->setText(tr("Hinweis: Das ist eine QR-IBAN (Institut 30000–31999). Rechnungen damit brauchen eine QR-Referenz "
+                           "(27 Ziffern mit Prüfziffer) und die Währung CHF; neue QR-Rechnungen stellen die Referenzart darauf ein."));
+    };
+    for (QLineEdit* edit : std::as_const(*edits))
+        connect(edit, &QLineEdit::textChanged, this, check);
+    // Gültige IBAN in Viererblöcken, wie im Zahlteil
+    connect(account, &QLineEdit::editingFinished, this, [account] {
+        const QString iban = qrbill::compact(account->text());
+        if (qrbill::isValidIban(iban) && account->text() != qrbill::ibanDisplay(iban))
+            account->setText(qrbill::ibanDisplay(iban));
+    });
+    check();
+
+    group(tr("Vorgaben für neue QR-Rechnungen"));
+    choice(QStringLiteral("global/qrbill/currency"), tr("Währung:"), {QStringLiteral("CHF"), QStringLiteral("EUR")});
+    choice(QStringLiteral("global/qrbill/language"), tr("Sprache des Zahlteils:"),
+           {tr("Sprache der Seite"), tr("Deutsch"), tr("Französisch"), tr("Italienisch"), tr("Englisch"), tr("Rätoromanisch")});
+    note(tr("Neu eingefügte QR-Rechnungen übernehmen Währung und Sprache von hier und haben «Zahlungsempfänger aus den "
+            "Optionen» eingeschaltet, sobald Konto oder Adresse eingetragen sind. Bestehende QR-Rechnungen behalten ihre "
+            "Währung und Sprache."));
+    endGroup();
+}
+
 bool OptionsDialog::editAiAccount(ai::Account& account)
 {
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("aiAccountDialog"));
     dialog.setWindowTitle(tr("KI-Zugang"));
     auto* form = new QFormLayout(&dialog);
     auto* kind = new QComboBox(&dialog);
@@ -2377,7 +2635,7 @@ bool OptionsDialog::editAiAccount(ai::Account& account)
     auto* hint = new QLabel(&dialog);
     hint->setObjectName(QStringLiteral("hint"));
     hint->setWordWrap(true);
-    hint->setStyleSheet(QStringLiteral("color: #555;"));
+    hint->setStyleSheet(QStringLiteral("color: %1;").arg(theme::isDark() ? theme::hex(theme::Ui::Hint) : QStringLiteral("#555")));
     hint->setMinimumWidth(420);
     form->addRow(hint);
     auto* label = new QLineEdit(account.label, &dialog);

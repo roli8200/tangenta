@@ -1,0 +1,1871 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Speisekarten/Speisekarte-Gasthaus.vte",
+  "sourceHash": "eb9b55e8cd151301",
+  "language": "en",
+  "title": {
+    "source": "Speisekarte Gasthaus",
+    "translation": "Country inn menu"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Siegel seit",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 11 pt #B08D4A"
+      ],
+      "source": [
+        "seit"
+      ],
+      "translation": [
+        "since"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Siegel Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 11 pt Sperrung 100 #F6F1E6"
+      ],
+      "source": [
+        "1897"
+      ],
+      "translation": [
+        "1897"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Gasthaus",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 30 pt #B08D4A"
+      ],
+      "source": [
+        "Gasthaus"
+      ],
+      "translation": [
+        "Country Inn"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 30 pt Sperrung 220 #F6F1E6"
+      ],
+      "source": [
+        "LÄRCHENHOF"
+      ],
+      "translation": [
+        "THE LARCHES"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 8.5 pt Sperrung 300 #F6F1E6"
+      ],
+      "source": [
+        "SPEISEKARTE  ·  SAISON [YYYY]"
+      ],
+      "translation": [
+        "MENU  ·  SEASON [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 7.5 pt Sperrung 80 #B9C4B9"
+      ],
+      "source": [
+        "Dorfstrasse 14 · 3999 Vorderberg · Telefon 033 555 18 97"
+      ],
+      "translation": [
+        "Dorfstrasse 14 · 3999 Vorderberg · Phone 033 555 18 97"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Titel Schrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 34 pt #B08D4A"
+      ],
+      "source": [
+        "Zum Auftakt"
+      ],
+      "translation": [
+        "To Begin"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 11 pt Sperrung 300 #2A2A26"
+      ],
+      "source": [
+        "SUPPEN · SALATE · VORSPEISEN"
+      ],
+      "translation": [
+        "SOUPS · SALADS · STARTERS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "SUPPEN"
+      ],
+      "translation": [
+        "SOUPS"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Bündner Gerstensuppe\t12.50"
+      ],
+      "translation": [
+        "Grisons barley soup\t12.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Gemüsewürfeln, Rauchspeck und frischem Schnittlauch"
+      ],
+      "translation": [
+        "with diced vegetables, smoked bacon and fresh chives"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Kürbiscrèmesuppe\t11.00"
+      ],
+      "translation": [
+        "Cream of pumpkin soup\t11.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Kürbiskerne, Kernöl und ein Tupfer Rahm · vegetarisch"
+      ],
+      "translation": [
+        "pumpkin seeds, pumpkin seed oil and a dash of cream · vegetarian"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "SALATE"
+      ],
+      "translation": [
+        "SALADS"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/27/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Bunter Marktsalat\t9.50 / 15.50"
+      ],
+      "translation": [
+        "Market salad\t9.50 / 15.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Blattsalate, Rüebli, Randen und Kerne · klein oder als Hauptgang"
+      ],
+      "translation": [
+        "leaf salads, carrots, beetroot and seeds · small or as a main course"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Nüsslisalat mit Ei\t14.50"
+      ],
+      "translation": [
+        "Lamb’s lettuce with egg\t14.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Croûtons, Speckwürfeli und gehacktes Ei an Hausdressing"
+      ],
+      "translation": [
+        "croutons, diced bacon and chopped egg with house dressing"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "VORSPEISEN"
+      ],
+      "translation": [
+        "STARTERS"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/27/11",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Lärchenhof-Plättli\t24.50"
+      ],
+      "translation": [
+        "Alpine platter\t24.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/12",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Trockenfleisch, Rohschinken, Alpkäse, Nüsse und Dörrbirnen vom Hof"
+      ],
+      "translation": [
+        "air-dried beef, raw ham, alpine cheese, nuts and dried pears from the farm"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/13",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Geräucherte Forelle\t19.50"
+      ],
+      "translation": [
+        "Smoked trout\t19.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/14",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "aus dem Bergbach, mit Meerrettichschaum und Rösti-Taler"
+      ],
+      "translation": [
+        "from the mountain stream, with horseradish foam and a rösti cake"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/15",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Ziegenkäse im Speckmantel\t17.00"
+      ],
+      "translation": [
+        "Bacon-wrapped goat’s cheese\t17.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/16",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "an Honig-Thymian-Jus und Wildkräutern"
+      ],
+      "translation": [
+        "with honey and thyme jus and wild herbs"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/17",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "FÜR KLEINE GÄSTE"
+      ],
+      "translation": [
+        "FOR YOUNG GUESTS"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/27/18",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Chicken Nuggets mit Pommes\t14.50"
+      ],
+      "translation": [
+        "Chicken nuggets with fries\t14.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/19",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Ketchup und Rüebli-Sticks · bis 12 Jahre"
+      ],
+      "translation": [
+        "with ketchup and carrot sticks · up to age 12"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/27/20",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Kinder-Spaghetti\t11.50"
+      ],
+      "translation": [
+        "Kids’ spaghetti\t11.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/27/21",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Karte Vorspeisen",
+      "info": "Mengentext 134×220 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "an Tomatensauce mit geriebenem Käse"
+      ],
+      "translation": [
+        "with tomato sauce and grated cheese"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Vorspeisen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 7 pt Sperrung 150 #6F6A5E"
+      ],
+      "source": [
+        "Gasthaus Lärchenhof · Vorderberg"
+      ],
+      "translation": [
+        "The Larches Country Inn · Vorderberg"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Titel Schrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 34 pt #B08D4A"
+      ],
+      "source": [
+        "Hauptgänge"
+      ],
+      "translation": [
+        "Main Courses"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 8.5 pt Sperrung 220 #2A2A26"
+      ],
+      "source": [
+        "VOM LAND · AUS DEM SEE · AUS DEM GARTEN"
+      ],
+      "translation": [
+        "FROM THE FARM · FROM THE LAKE · FROM THE GARDEN"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "VOM LAND"
+      ],
+      "translation": [
+        "FROM THE FARM"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/37/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Zürcher Geschnetzeltes\t42.50"
+      ],
+      "translation": [
+        "Zurich-style veal\t42.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/37/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Kalbfleisch an Champignon-Rahmsauce, dazu Butterrösti"
+      ],
+      "translation": [
+        "sliced veal in mushroom cream sauce, with butter rösti"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/37/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Rindsschmorbraten\t38.00"
+      ],
+      "translation": [
+        "Braised beef\t38.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/37/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "in Rotwein geschmort, Kartoffelstock und glasiertes Gemüse"
+      ],
+      "translation": [
+        "braised in red wine, mashed potatoes and glazed vegetables"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/37/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Cordon bleu vom Schwein\t34.50"
+      ],
+      "translation": [
+        "Pork cordon bleu\t34.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/37/6",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Bergkäse und Schinken, Pommes frites und Salatgarnitur"
+      ],
+      "translation": [
+        "with mountain cheese and ham, fries and side salad"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/37/7",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Hacktätschli\t27.50"
+      ],
+      "translation": [
+        "Meat patties\t27.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/37/8",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte Vom Land",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "nach Grossmutters Rezept, mit Kartoffelstock und Rüebli"
+      ],
+      "translation": [
+        "grandmother’s recipe, with mashed potatoes and carrots"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Empfehlung",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 22 pt #B08D4A"
+      ],
+      "source": [
+        "Empfehlung des Küchenchefs"
+      ],
+      "translation": [
+        "Chef’s recommendation"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Empfehlung Gericht",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 13 pt fett #F6F1E6"
+      ],
+      "source": [
+        "Rehrücken «Lärchenhof» mit Spätzli, Rotkraut und Marroni"
+      ],
+      "translation": [
+        "Saddle of venison with spätzli, red cabbage and chestnuts"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Empfehlung Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 10 pt kursiv #C9D2C9"
+      ],
+      "source": [
+        "nur auf Vorbestellung · ab 2 Personen · Wild aus der Region"
+      ],
+      "translation": [
+        "pre-order only · for 2 or more · local game"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Empfehlung Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 8.5 pt fett Sperrung 200 #B08D4A"
+      ],
+      "source": [
+        "pro Person CHF 54.00"
+      ],
+      "translation": [
+        "CHF 54.00 per person"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "AUS DEM SEE"
+      ],
+      "translation": [
+        "FROM THE LAKE"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/45/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Eglifilets im Bierteig\t36.50"
+      ],
+      "translation": [
+        "Beer-battered perch\t36.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/45/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Sauce tartare, Salzkartoffeln und Zitrone"
+      ],
+      "translation": [
+        "with tartare sauce, boiled potatoes and lemon"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/45/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Saibling aus der Pfanne\t39.00"
+      ],
+      "translation": [
+        "Pan-fried char\t39.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/45/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "auf Blattspinat, Mandelbutter und Wildreis"
+      ],
+      "translation": [
+        "on leaf spinach, almond butter and wild rice"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/45/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "AUS DEM GARTEN"
+      ],
+      "translation": [
+        "FROM THE GARDEN"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/45/6",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Älplermagronen\t26.50"
+      ],
+      "translation": [
+        "Alpine macaroni\t26.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/45/7",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Kartoffeln, Alpkäse, Röstzwiebeln und Apfelmus"
+      ],
+      "translation": [
+        "with potatoes, alpine cheese, crispy onions and apple sauce"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/45/8",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Kürbis-Risotto\t28.00"
+      ],
+      "translation": [
+        "Pumpkin risotto\t28.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/45/9",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Karte See und Garten",
+      "info": "Mengentext 78×170 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Salbeibutter und gehobeltem Sbrinz · vegetarisch"
+      ],
+      "translation": [
+        "with sage butter and shaved Sbrinz · vegetarian"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Hauptgänge",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 7 pt Sperrung 150 #6F6A5E"
+      ],
+      "source": [
+        "Gasthaus Lärchenhof · Vorderberg"
+      ],
+      "translation": [
+        "The Larches Country Inn · Vorderberg"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Titel Schrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 34 pt #B08D4A"
+      ],
+      "source": [
+        "Süsses"
+      ],
+      "translation": [
+        "Sweet Treats"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Vollkorn 11 pt Sperrung 300 #2A2A26"
+      ],
+      "source": [
+        "DESSERTS · KAFFEE"
+      ],
+      "translation": [
+        "DESSERTS · COFFEE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Hind 9 pt fett Sperrung 250 #B08D4A"
+      ],
+      "source": [
+        "AUS DER PATISSERIE"
+      ],
+      "translation": [
+        "FROM OUR PASTRY KITCHEN"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/58/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Meringue mit Doppelrahm\t12.50"
+      ],
+      "translation": [
+        "Meringue with double cream\t12.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/58/2",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "aus der Gruyère-Tradition, mit frischen Beeren"
+      ],
+      "translation": [
+        "a Gruyère tradition, with fresh berries"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/58/3",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Warmer Apfelstrudel\t11.50"
+      ],
+      "translation": [
+        "Warm apple strudel\t11.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/58/4",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Vanillesauce und eine Kugel Zimtglace"
+      ],
+      "translation": [
+        "vanilla sauce and a scoop of cinnamon ice cream"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/58/5",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Coupe Lärchenhof\t13.00"
+      ],
+      "translation": [
+        "Larches sundae\t13.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/58/6",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "Caramelglace, Nusskrokant, Rahm und Röteli"
+      ],
+      "translation": [
+        "caramel ice cream, nut brittle, cream and cherry liqueur"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/58/7",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 13 pt fett #2A2A26"
+      ],
+      "source": [
+        "Kaffee Lutz\t8.50"
+      ],
+      "translation": [
+        "Kafi Lutz\t8.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/58/8",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Karte Desserts",
+      "info": "Mengentext 104×128 mm",
+      "runs": [
+        "Vollkorn 10 pt kursiv #6F6A5E"
+      ],
+      "source": [
+        "mit Zwetschgenschnaps aus der Region"
+      ],
+      "translation": [
+        "Swiss coffee with local plum schnapps"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Haus Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Parisienne 26 pt #B08D4A"
+      ],
+      "source": [
+        "Unser Haus"
+      ],
+      "translation": [
+        "Our Story"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Haus Text",
+      "info": "Mengentext 104×50 mm",
+      "runs": [
+        "Vollkorn 9.5 pt kursiv #F6F1E6"
+      ],
+      "source": [
+        "Seit fünf Generationen kochen wir mit dem, was Berg und Tal hergeben: Fleisch von Bauern aus dem Tal, Fisch aus dem Bergbach, Käse von der Alp. Ersetzen Sie diesen Text durch die Geschichte Ihres Hauses."
+      ],
+      "translation": [
+        "For five generations we have cooked with what the mountains and valley provide: meat from local farmers, fish from the mountain stream, cheese from the alp. Replace this text with the story of your own house."
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Zeiten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 7.5 pt fett Sperrung 200 #B08D4A"
+      ],
+      "source": [
+        "ÖFFNUNGSZEITEN"
+      ],
+      "translation": [
+        "OPENING HOURS"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Zeiten",
+      "info": "Mengentext 50×30 mm",
+      "runs": [
+        "Hind 8.5 pt #F6F1E6"
+      ],
+      "source": [
+        "Mittwoch bis Sonntag"
+      ],
+      "translation": [
+        "Wednesday to Sunday"
+      ]
+    },
+    {
+      "key": "text/65/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Zeiten",
+      "info": "Mengentext 50×30 mm",
+      "runs": [
+        "Hind 8.5 pt #F6F1E6"
+      ],
+      "source": [
+        "11.30 – 14.00 Uhr"
+      ],
+      "translation": [
+        "11:30 – 14:00"
+      ]
+    },
+    {
+      "key": "text/65/2",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Zeiten",
+      "info": "Mengentext 50×30 mm",
+      "runs": [
+        "Hind 8.5 pt #F6F1E6"
+      ],
+      "source": [
+        "17.30 – 23.00 Uhr"
+      ],
+      "translation": [
+        "17:30 – 23:00"
+      ]
+    },
+    {
+      "key": "text/65/3",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Zeiten",
+      "info": "Mengentext 50×30 mm",
+      "runs": [
+        "Hind 8.5 pt #F6F1E6"
+      ],
+      "source": [
+        "Montag und Dienstag Ruhetag"
+      ],
+      "translation": [
+        "Closed Monday and Tuesday"
+      ]
+    },
+    {
+      "key": "qr/67/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "QR-Code Reservation",
+      "info": "QR-Code (url): url",
+      "source": "https://gasthaus-laerchenhof.ch/reservation",
+      "translation": "https://the-larches-inn.ch/booking"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 8 pt fett #F6F1E6"
+      ],
+      "source": [
+        "Tisch"
+      ],
+      "translation": [
+        "Book"
+      ]
+    },
+    {
+      "key": "text/68/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 8 pt fett #F6F1E6"
+      ],
+      "source": [
+        "reservieren"
+      ],
+      "translation": [
+        "a table"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Deklaration",
+      "info": "Mengentext 166×16 mm",
+      "runs": [
+        "Hind 7 pt #B9C4B9"
+      ],
+      "source": [
+        "Herkunft: Kalb, Rind und Schwein Schweiz · Egli Schweiz/Estland (Wildfang) · Saibling Schweiz (Zucht). Alle Preise in CHF inkl. MwSt. Fragen Sie uns nach Allergenen – unser Team gibt gerne Auskunft."
+      ],
+      "translation": [
+        "Origin: veal, beef and pork Switzerland · perch Switzerland/Estonia (wild-caught) · char Switzerland (farmed). All prices in CHF incl. VAT. Ask us about allergens – our team will be happy to help."
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Desserts und Haus",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 7 pt Sperrung 150 #B9C4B9"
+      ],
+      "source": [
+        "Gasthaus Lärchenhof · Vorderberg"
+      ],
+      "translation": [
+        "The Larches Country Inn · Vorderberg"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (4×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Titelbild Gasthaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Gasthaus",
+      "translation": "Inn cover photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Siegel",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel",
+      "translation": "Seal",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Siegel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Ring",
+      "translation": "Seal ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Siegel seit",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel seit",
+      "translation": "Seal since",
+      "info": "Text"
+    },
+    {
+      "key": "name/Siegel Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Jahr",
+      "translation": "Seal year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gasthaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Gasthaus",
+      "translation": "Inn",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ornament",
+      "kind": "name",
+      "page": 1,
+      "source": "Ornament",
+      "translation": "Ornament",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorspeisen",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorspeisen",
+      "translation": "Starters",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Rahmen",
+      "translation": "Frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Schrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Schrift",
+      "translation": "Script title",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Karte Vorspeisen",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte Vorspeisen",
+      "translation": "Starters menu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Page number",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Hauptgänge",
+      "kind": "name",
+      "page": 3,
+      "source": "Hauptgänge",
+      "translation": "Main courses",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Hauptgang",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Hauptgang",
+      "translation": "Main course photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelfeld",
+      "kind": "name",
+      "page": 3,
+      "source": "Titelfeld",
+      "translation": "Title panel",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Vom Land",
+      "kind": "name",
+      "page": 3,
+      "source": "Karte Vom Land",
+      "translation": "Farm menu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kasten Empfehlung",
+      "kind": "name",
+      "page": 3,
+      "source": "Kasten Empfehlung",
+      "translation": "Recommendation box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kasten Linie",
+      "kind": "name",
+      "page": 3,
+      "source": "Kasten Linie",
+      "translation": "Box rule",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Empfehlung",
+      "kind": "name",
+      "page": 3,
+      "source": "Empfehlung",
+      "translation": "Recommendation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfehlung Gericht",
+      "kind": "name",
+      "page": 3,
+      "source": "Empfehlung Gericht",
+      "translation": "Recommended dish",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfehlung Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Empfehlung Text",
+      "translation": "Recommendation text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfehlung Preis",
+      "kind": "name",
+      "page": 3,
+      "source": "Empfehlung Preis",
+      "translation": "Recommendation price",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte See und Garten",
+      "kind": "name",
+      "page": 3,
+      "source": "Karte See und Garten",
+      "translation": "Lake and garden menu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Desserts und Haus",
+      "kind": "name",
+      "page": 4,
+      "source": "Desserts und Haus",
+      "translation": "Desserts and house",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Fläche unten",
+      "kind": "name",
+      "page": 4,
+      "source": "Fläche unten",
+      "translation": "Bottom panel",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Desserts",
+      "kind": "name",
+      "page": 4,
+      "source": "Karte Desserts",
+      "translation": "Desserts menu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Dessert",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Dessert",
+      "translation": "Dessert photo",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Bild Dessert Rahmen",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Dessert Rahmen",
+      "translation": "Dessert photo frame",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Haus Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Haus Titel",
+      "translation": "House title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Haus Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Haus Text",
+      "translation": "House text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Zeiten Titel",
+      "translation": "Hours title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten",
+      "kind": "name",
+      "page": 4,
+      "source": "Zeiten",
+      "translation": "Hours",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Reservation",
+      "kind": "name",
+      "page": 4,
+      "source": "QR-Code Reservation",
+      "translation": "Booking QR code",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Text",
+      "translation": "QR text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Deklaration",
+      "kind": "name",
+      "page": 4,
+      "source": "Linie Deklaration",
+      "translation": "Declaration line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Deklaration",
+      "kind": "name",
+      "page": 4,
+      "source": "Deklaration",
+      "translation": "Declaration",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Rubrik",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rubrik",
+      "translation": "Section"
+    },
+    {
+      "key": "style/paragraph/Gericht",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gericht",
+      "translation": "Dish"
+    },
+    {
+      "key": "style/paragraph/Beschrieb",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Beschrieb",
+      "translation": "Description"
+    },
+    {
+      "key": "style/paragraph/Hinweis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Hinweis",
+      "translation": "Note"
+    }
+  ]
+}

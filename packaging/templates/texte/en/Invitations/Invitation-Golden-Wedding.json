@@ -1,0 +1,647 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Einladungen/Einladung-Goldene-Hochzeit.vte",
+ "sourceHash": "5dab23f60910ede2",
+ "language": "en",
+ "title": {
+  "source": "Einladung Goldene Hochzeit",
+  "translation": "Golden wedding anniversary invitation"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 6.8 pt Sperrung 320 #4e6b5a"
+   ],
+   "source": [
+    "EINLADUNG ZUR"
+   ],
+   "translation": [
+    "INVITATION TO OUR"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Anlass",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 10.5 pt fett Sperrung 200 #1f3b2d"
+   ],
+   "source": [
+    "GOLDENEN HOCHZEIT"
+   ],
+   "translation": [
+    "GOLDEN WEDDING"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Jahr damals",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9 pt kursiv #8a6a26"
+   ],
+   "source": [
+    "1977"
+   ],
+   "translation": [
+    "1977"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Jahr heute",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9 pt kursiv #8a6a26"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Namen",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 14 pt kursiv #1f3b2d"
+   ],
+   "source": [
+    "Margrit & Hans Zürcher"
+   ],
+   "translation": [
+    "Margrit & Hans Zürcher"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 7.2 pt Sperrung 220 #4e6b5a"
+   ],
+   "source": [
+    "SAMSTAG, 4. SEPTEMBER"
+   ],
+   "translation": [
+    "SATURDAY, 4 SEPTEMBER"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel Rückseite",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 18 pt kursiv #1f3b2d"
+   ],
+   "source": [
+    "Feiert mit uns"
+   ],
+   "translation": [
+    "Celebrate with us"
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Einladungstext",
+   "info": "Mengentext 79×16 mm",
+   "runs": [
+    "Crimson Pro 9.4 pt kursiv #2c2a26"
+   ],
+   "source": [
+    "Vor 50 Jahren haben wir Ja gesagt – und würden es heute wieder tun. Feiert mit uns dieses besondere Fest!"
+   ],
+   "translation": [
+    "50 years ago we said yes – and we would do it again today. Join us for this very special celebration!"
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 7.2 pt fett Sperrung 300 #8a6a26"
+   ],
+   "source": [
+    "PROGRAMM"
+   ],
+   "translation": [
+    "PROGRAMME"
+   ]
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt fett #8a6a26"
+   ],
+   "source": [
+    "11.00"
+   ],
+   "translation": [
+    "11:00"
+   ],
+   "style": "Zeit"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Programmpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt #2c2a26"
+   ],
+   "source": [
+    "Dankgottesdienst in der Kirche Seewil"
+   ],
+   "translation": [
+    "Service at Seewil Church"
+   ],
+   "style": "Programmpunkt"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt fett #8a6a26"
+   ],
+   "source": [
+    "12.30"
+   ],
+   "translation": [
+    "12:30"
+   ],
+   "style": "Zeit"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Programmpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt #2c2a26"
+   ],
+   "source": [
+    "Apéro im Rosengarten"
+   ],
+   "translation": [
+    "Drinks in the rose garden"
+   ],
+   "style": "Programmpunkt"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt fett #8a6a26"
+   ],
+   "source": [
+    "13.30"
+   ],
+   "translation": [
+    "13:30"
+   ],
+   "style": "Zeit"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Programmpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt #2c2a26"
+   ],
+   "source": [
+    "Festessen im Hotel Seeblick"
+   ],
+   "translation": [
+    "Celebration meal at Hotel Seeblick"
+   ],
+   "style": "Programmpunkt"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt fett #8a6a26"
+   ],
+   "source": [
+    "16.00"
+   ],
+   "translation": [
+    "16:00"
+   ],
+   "style": "Zeit"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Programmpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt #2c2a26"
+   ],
+   "source": [
+    "Kaffee und Hochzeitstorte"
+   ],
+   "translation": [
+    "Coffee and wedding cake"
+   ],
+   "style": "Programmpunkt"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 7.2 pt fett Sperrung 260 #8a6a26"
+   ],
+   "source": [
+    "ANTWORT BIS 31. JULI"
+   ],
+   "translation": [
+    "PLEASE REPLY BY 31 JULY"
+   ]
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Crimson Pro 9.4 pt #2c2a26"
+   ],
+   "source": [
+    "an Daniela Zürcher · 079 361 25 48"
+   ],
+   "translation": [
+    "to Daniela Zürcher · 079 361 25 48"
+   ]
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis",
+   "info": "Mengentext 77×12 mm",
+   "runs": [
+    "Crimson Pro 8.2 pt kursiv #4e6b5a"
+   ],
+   "source": [
+    "Statt Geschenken freuen wir uns über einen Beitrag an die Renovation der Dorfkirche."
+   ],
+   "translation": [
+    "Instead of gifts, we would be grateful for a contribution to the renovation of the village church."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Front",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen",
+   "translation": "Gold frame",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Goldrahmen fein",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen fein",
+   "translation": "Fine gold frame",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierzahl 50",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierzahl 50",
+   "translation": "Ornamental 50",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Anlass",
+   "kind": "name",
+   "page": 1,
+   "source": "Anlass",
+   "translation": "Occasion",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Decorative line",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Line",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Diamond",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Foto damals",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto damals",
+   "translation": "Photo then",
+   "info": "Gruppe, SuperClip, Bild (3×)"
+  },
+  {
+   "key": "name/Foto damals Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto damals Rahmen",
+   "translation": "Photo then frame",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Ring",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Foto heute",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto heute",
+   "translation": "Photo now",
+   "info": "Gruppe, SuperClip, Bild (3×)"
+  },
+  {
+   "key": "name/Foto heute Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto heute Rahmen",
+   "translation": "Photo now frame",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Jahr damals",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahr damals",
+   "translation": "Year then",
+   "info": "Text"
+  },
+  {
+   "key": "name/Jahr heute",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahr heute",
+   "translation": "Year now",
+   "info": "Text"
+  },
+  {
+   "key": "name/Namen",
+   "kind": "name",
+   "page": 1,
+   "source": "Namen",
+   "translation": "Names",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Back",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Zierzahl 50 klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Zierzahl 50 klein",
+   "translation": "Small ornamental 50",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Rückseite",
+   "translation": "Back title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einladungstext",
+   "kind": "name",
+   "page": 2,
+   "source": "Einladungstext",
+   "translation": "Invitation text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik",
+   "translation": "Section heading",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Zeit",
+   "translation": "Time",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Programmpunkt",
+   "kind": "name",
+   "page": 2,
+   "source": "Programmpunkt",
+   "translation": "Programme item",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Antwort",
+   "kind": "name",
+   "page": 2,
+   "source": "Antwort",
+   "translation": "Reply",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Hint",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Programmpunkt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Programmpunkt",
+   "translation": "Programme item"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Text"
+  },
+  {
+   "key": "style/paragraph/Zeit",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeit",
+   "translation": "Time"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Hint"
+  }
+ ]
+}

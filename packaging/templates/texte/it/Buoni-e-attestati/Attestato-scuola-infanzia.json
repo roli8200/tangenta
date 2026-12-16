@@ -1,0 +1,597 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Kindergarten-Urkunde-Schulstart.vte",
+  "sourceHash": "476ca0d539b22582",
+  "language": "it",
+  "title": {
+    "source": "Kindergarten-Urkunde zum Schulstart",
+    "translation": "Attestato – Fine della scuola dell’infanzia"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 34 pt #E9524A"
+      ],
+      "source": [
+        "Hurra, ich komme in die Schule!"
+      ],
+      "translation": [
+        "Evviva, vado alle elementari!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Urkunde für",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett Sperrung 260 #6D6F85"
+      ],
+      "source": [
+        "URKUNDE FÜR"
+      ],
+      "translation": [
+        "ATTESTATO PER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Name Kind",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE SAS 26 pt #2E3047"
+      ],
+      "source": [
+        "Lena Muster"
+      ],
+      "translation": [
+        "Giulia Rossi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Würdigung",
+      "info": "Mengentext 152×34 mm",
+      "runs": [
+        "Nunito 12.5 pt #2E3047"
+      ],
+      "source": [
+        "Zwei Jahre lang hast du im Kindergarten Wiesenweg gespielt, gebastelt, gesungen und ganz viel gelernt. Jetzt bist du bereit für die 1. Klasse. Wir sind stolz auf dich und wünschen dir einen fröhlichen Schulstart!"
+      ],
+      "translation": [
+        "Per due anni, alla scuola dell’infanzia ai Prati, hai giocato, fatto lavoretti, cantato e imparato tantissimo. Ora ti aspetta la prima elementare. Siamo fieri di te e ti auguriamo un felice inizio di scuola!"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Titel Können",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 16 pt #3BA7D9"
+      ],
+      "source": [
+        "Das kann ich schon:"
+      ],
+      "translation": [
+        "Ecco cosa so fare:"
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Können meinen Namen schreiben",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 11.5 pt #2E3047"
+      ],
+      "source": [
+        "meinen Namen schreiben"
+      ],
+      "translation": [
+        "scrivere il mio nome"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Können bis 20 zählen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 11.5 pt #2E3047"
+      ],
+      "source": [
+        "bis 20 zählen"
+      ],
+      "translation": [
+        "contare fino a 20"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Können die Schuhe binden",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 11.5 pt #2E3047"
+      ],
+      "source": [
+        "die Schuhe binden"
+      ],
+      "translation": [
+        "allacciarmi le scarpe"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Können gut zuhören",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 11.5 pt #2E3047"
+      ],
+      "source": [
+        "gut zuhören"
+      ],
+      "translation": [
+        "ascoltare bene"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Können anderen helfen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 11.5 pt #2E3047"
+      ],
+      "source": [
+        "anderen helfen"
+      ],
+      "translation": [
+        "aiutare gli altri"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Können Farben und Formen benennen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 11.5 pt #2E3047"
+      ],
+      "source": [
+        "Farben und Formen benennen"
+      ],
+      "translation": [
+        "nominare colori e forme"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Bravo",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 11.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Bravo!"
+      ],
+      "translation": [
+        "Bravo!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Wert Ort, Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE SAS 10 pt #2E3047"
+      ],
+      "source": [
+        "Seeberg, im Juli [YYYY]"
+      ],
+      "translation": [
+        "Muralto, luglio [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Beschriftung Ort, Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8 pt #6D6F85"
+      ],
+      "source": [
+        "Ort, Datum"
+      ],
+      "translation": [
+        "Luogo, data"
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Beschriftung Kindergartenlehrperson",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8 pt #6D6F85"
+      ],
+      "source": [
+        "Kindergartenlehrperson"
+      ],
+      "translation": [
+        "Docente di scuola dell’infanzia"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8 pt fett #6D6F85"
+      ],
+      "source": [
+        "Kindergarten Wiesenweg"
+      ],
+      "translation": [
+        "Scuola dell’infanzia ai Prati"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Urkunde",
+      "kind": "name",
+      "page": 1,
+      "source": "Urkunde",
+      "translation": "Attestato",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Konfetti-Rand",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti-Rand",
+      "translation": "Bordo coriandoli",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Konfetti",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti",
+      "translation": "Coriandoli",
+      "info": "Rechteck, Ellipse (69×)"
+    },
+    {
+      "key": "name/Urkundenfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Urkundenfläche",
+      "translation": "Fondo attestato",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wimpelgirlande",
+      "kind": "name",
+      "page": 1,
+      "source": "Wimpelgirlande",
+      "translation": "Festone di bandierine",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schnur",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnur",
+      "translation": "Cordicella",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Wimpel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Wimpel {}",
+      "translation": "Bandierina {}",
+      "info": "Namensmuster für 15 Objekte (Wimpel 1 … Wimpel 15); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Urkunde für",
+      "kind": "name",
+      "page": 1,
+      "source": "Urkunde für",
+      "translation": "Attestato per",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Kind",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Kind",
+      "translation": "Nome bambino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Namenslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Namenslinie",
+      "translation": "Linea nome",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Würdigung",
+      "kind": "name",
+      "page": 1,
+      "source": "Würdigung",
+      "translation": "Motivazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Können",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Können",
+      "translation": "Titolo abilità",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern meinen Namen schreiben",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern meinen Namen schreiben",
+      "translation": "Stella scrivere il mio nome",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Können meinen Namen schreiben",
+      "kind": "name",
+      "page": 1,
+      "source": "Können meinen Namen schreiben",
+      "translation": "Abilità scrivere il mio nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern bis 20 zählen",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern bis 20 zählen",
+      "translation": "Stella contare fino a 20",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Können bis 20 zählen",
+      "kind": "name",
+      "page": 1,
+      "source": "Können bis 20 zählen",
+      "translation": "Abilità contare fino a 20",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern die Schuhe binden",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern die Schuhe binden",
+      "translation": "Stella allacciarmi le scarpe",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Können die Schuhe binden",
+      "kind": "name",
+      "page": 1,
+      "source": "Können die Schuhe binden",
+      "translation": "Abilità allacciarmi le scarpe",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern gut zuhören",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern gut zuhören",
+      "translation": "Stella ascoltare bene",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Können gut zuhören",
+      "kind": "name",
+      "page": 1,
+      "source": "Können gut zuhören",
+      "translation": "Abilità ascoltare bene",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern anderen helfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern anderen helfen",
+      "translation": "Stella aiutare gli altri",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Können anderen helfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Können anderen helfen",
+      "translation": "Abilità aiutare gli altri",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern Farben und Formen benennen",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Farben und Formen benennen",
+      "translation": "Stella nominare colori e forme",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Können Farben und Formen benennen",
+      "kind": "name",
+      "page": 1,
+      "source": "Können Farben und Formen benennen",
+      "translation": "Abilità nominare colori e forme",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schulthek",
+      "kind": "name",
+      "page": 1,
+      "source": "Schulthek",
+      "translation": "Cartella",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bravo-Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Bravo-Stern",
+      "translation": "Stella bravo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bravo",
+      "kind": "name",
+      "page": 1,
+      "source": "Bravo",
+      "translation": "Bravo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Ort, Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Ort, Datum",
+      "translation": "Luogo e data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Ort, Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Ort, Datum",
+      "translation": "Linea luogo, data",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beschriftung Ort, Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschriftung Ort, Datum",
+      "translation": "Etichetta luogo, data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Kindergartenlehrperson",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Kindergartenlehrperson",
+      "translation": "Linea docente",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beschriftung Kindergartenlehrperson",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschriftung Kindergartenlehrperson",
+      "translation": "Etichetta docente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    }
+  ]
+}

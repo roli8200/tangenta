@@ -16,19 +16,53 @@ You open and import raw files from digital cameras like any other image, for exa
 
 > **Tip:** Under **Tools > Options > Global > Filters > Associate**, you can specify that NEF files open in TANGENTA when double-clicked (on Windows).
 
-## Converting to a bitmap
+## Converting to a bitmap {#dlg-convert-bitmap}
 
-**Bitmaps > Convert to Bitmap …** converts the selected vector objects into a pixel image. In the dialog, you choose the **Resolution** in dpi and whether the background stays transparent (**Transparent Background**).
+**Bitmaps > Convert to Bitmap …** converts the selected vector objects into a pixel image.
 
-## Crop bitmap, color mask, mode
+| Field | Effect | Default |
+|---|---|---|
+| **Resolution:** | 36 to 2400 dpi; more dpi gives a sharper but larger image | the rendering resolution under **Tools > Options … > Document > Page Size** |
+| **Transparent background** | the image stays transparent around the objects; without the check mark it is filled with white | on |
+
+## Crop bitmap, color mask, mode {#bitmap-commands}
 
 | Command | Effect |
 |---|---|
 | **Bitmaps > Crop Bitmap** | For a cropped image (frame smaller than the image), the pixels outside the frame are removed permanently. The file becomes smaller. |
 | **Bitmaps > Bitmap Color Mask …** | Hides a color: choose the color under **Hide Color**, and under **Tolerance** (0–100 %) set how far similar colors are included. |
 | **Bitmaps > Mode** | Converts the image to **Black and White (1-bit) …** (with **Threshold**), **Grayscale (8-bit)**, **Grayscale (16-bit)**, **Duotone (8-bit) …**, or **Duotone (16-bit) …** (two colors, weighting of the second color). |
-| **Bitmaps > Resample …** | Recalculates the image to a new **Resolution** (dpi); **New size** shows the pixel count. The size on the page stays the same. |
-| **Bitmaps > Straighten Image …** | Rotates the image by a small angle (in 0.1° steps) and, if you wish, trims off the slanted edges. |
+| **Bitmaps > Resample …** | Recalculates the image to a new resolution, see below. |
+| **Bitmaps > Straighten Image …** | Straightens a skewed image, see below. |
+
+The dialogs of **Black and White (1-bit) …** and **Duotone …** are described in [Bitmap effects in detail](19-bitmap-effekte.md#fx-mode-bw).
+
+### Bitmap Color Mask {#dlg-color-mask}
+
+**Bitmaps > Bitmap Color Mask …** makes one color of the image transparent, such as a white background. The preview shows the result on a checkerboard.
+
+| Field | Effect | Default |
+|---|---|---|
+| **Hide color:** | the color that should disappear (color field) | White |
+| **Tolerance (%):** | 0 to 100: how much a color may deviate and still be hidden; higher values also take similar tones (shadows, anti-aliasing) | 10 |
+
+### Resample {#dlg-resample}
+
+**Bitmaps > Resample …** recalculates the image to a new pixel count. The size on the page stays the same.
+
+| Field | Effect |
+|---|---|
+| **Resolution:** | 10 to 4800 dpi, relative to the size on the page; the current resolution is suggested. Lower values make the file smaller (e.g. 150 dpi for the screen, 300 dpi for print); higher values do not make an image sharper |
+| **New size:** | shows the resulting pixel count |
+
+### Straighten Image {#dlg-straighten}
+
+**Bitmaps > Straighten Image …** straightens a skewed photo or scan, with preview.
+
+| Field | Effect | Default |
+|---|---|---|
+| **Rotation angle (0.1°):** | −450 to 450 in tenths of a degree, i.e. −45° to +45°; 15 means 1.5° | 0 |
+| **Crop (1/0):** | 1: the image is enlarged just enough that no slanted edges remain (the edges are cut off); 0: the image is only rotated, and transparent wedges appear in the corners | 1 |
 
 ## Preview dialogs
 
@@ -63,9 +97,9 @@ Under **Tools > Options > Global > Bitmap Effects**, you specify which preview m
 
 **Bitmaps > Auto Adjust** applies only the automatic tonal correction, without a dialog.
 
-### More color corrections
+### More color corrections {#dlg-color-corrections}
 
-Under **Effects > Adjust** and **Effects > Correction**, more corrections with preview are available:
+Under **Effects > Adjust** and **Effects > Correction**, more corrections with preview are available. Each dialog with all its fields is described in the chapter [Bitmap effects in detail](19-bitmap-effekte.md#fx-adjust-bci):
 
 | Command | Brief description |
 |---|---|
@@ -107,7 +141,7 @@ In the **Bitmaps** menu, the effects are arranged in groups:
 | **Noise** | Add noise, Remove noise |
 | **Sharpen** | Sharpen, Unsharp mask |
 
-Every effect with settings opens a preview dialog with sliders. **Reset** restores the defaults.
+Every effect with settings opens a preview dialog with sliders. **Reset** restores the defaults. Each of these dialogs with all fields, ranges and defaults is described in the chapter [Bitmap effects in detail](19-bitmap-effekte.md); `F1` or **?** in the dialog jumps straight to the matching section.
 
 **Applied to an image**, the effect changes the pixels directly.
 
@@ -115,9 +149,7 @@ Every effect with settings opens a preview dialog with sliders. **Reset** restor
 
 ### Special dialogs
 
-- **Cylinder**: **Mode** horizontal or vertical, strength in **Percent**.
-- **Page Curl**: choose the **Corner**, **Direction** vertical or horizontal, **Paper** opaque or transparent, **Curl color**, **Background color** (or transparent), width and height of the curl.
-- **Frame** (Creative): Under **Frame template**, choose an edge shape (for example frayed paper, brushstroke, soft edge, stamp). **Mode** **Mask (transparent edge)** makes the edge transparent, **Colored edge** paints it in the **Frame color**. In addition, there are edge width, opacity, softness, scale, rotation, and variation. On a SuperClip frame, the contents are clipped at the calculated edge.
+**Cylinder**, **Page Curl** and **Frame** (Creative) have their own dialogs: see [Cylinder](19-bitmap-effekte.md#fx-3d-cylinder), [Page Curl](19-bitmap-effekte.md#fx-3d-pagecurl) and [Frame](19-bitmap-effekte.md#fx-creative-frame). On a SuperClip frame, the **Frame** effect clips the contents at the calculated edge.
 
 ### Drawing and painting as if by hand
 
@@ -132,7 +164,7 @@ In **Sketch pad** you also control hatching, hatch spacing, direction (following
 
 **Impressionist** has the **Style** list at the top: Monet (after "Impression, Sunrise": TANGENTA first looks at the image – what is near and essential is worked out, the distance only hinted in the haze –, lays a thin ground with a few deliberate marks and then paints it all by style transfer with the brushwork of Monet's painting; **Brushwork of the model** sets how strongly, **Colours (photo – model)** whether the photo's colours stay or Monet's colour harmony is used), Renoir (soft and warm), Pissarro (dense, crossed strokes), Sisley (light and cool), Van Gogh (long, sweeping brushstrokes with outlines), Seurat (dots of pure color), and Cézanne (slanted color planes with blue outlines). **Stroke Length** and **Colored Shadows** start from the chosen style (middle = like the painter); **Canvas Showing** and **Outlines** add to it.
 
-**Drawing models:** Sketch pad, Charcoal, and the Watercolor underdrawing draw the outlines as if by hand with the “Informative Drawings” models (MIT license). If they are missing, the dialog shows **Download Drawing Models** at the top (about 34 MB, once, with checksum). Without the models TANGENTA computes the lines itself; all controls still work. The effects compute in the background: the mouse pointer shows the hourglass, and a progress bar runs below the preview.
+**Drawing models:** Sketch pad, Charcoal, and the Watercolor underdrawing draw the outlines as if by hand with the “Informative Drawings” models (MIT license); with the depth model “Depth Anything V2” (Apache-2.0), TANGENTA sees what lies in front and what is only hinted at in the distance. If they are missing, the dialog shows **Download Drawing Models** at the top: two drawing models of about 17 MB each and the depth model of about 27 MB, about 61 MB in total, downloaded once and verified with a checksum. Without the models TANGENTA computes the lines itself; all controls still work. The effects compute in the background: the mouse pointer shows the hourglass, and a progress bar runs below the preview.
 
 [Video: Bitmap effects at a glance: 8 effects on one photo](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
@@ -151,6 +183,8 @@ In **Sketch pad** you also control hatching, hatch spacing, direction (following
 The AI keeps composition and proportions but invents details anew. The computed effects, on the other hand, work without the internet, exactly on the original, and as live effects.
 
 ## SuperTrace and Quick Trace {#dlg-trace}
+
+> **Workflow:** Step by step under [Tracing a logo or sketch](18-ablaeufe.md#workflow-trace).
 
 SuperTrace converts a pixel image into vector curves, for example a scanned logo.
 
@@ -234,15 +268,15 @@ The field is locked if no suitable account is set up. The dialog then shows a no
 1. Choose the **AI Account** and, under **Image model**, the provider's model (for OpenAI, for example, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; for Gemini, gemini-2.5-flash-image or gemini-3-pro-image-preview). You can type in your own model names. For OpenAI, you also choose the quality **High**, **Medium**, or **Low**: higher is more accurate, takes longer, and costs more.
 2. Under **Target**, choose the look you want: **Natural and balanced**, **Vivid, strong colors**, **Warm**, **Cool**, **Bright and friendly**, **Atmospheric, darker**, or **For print**.
 3. Under **Improve**, check the tasks:
-   - **Remove color cast, white balance**
-   - **Exposure and contrast**
-   - **Natural, vivid colors**
-   - **Enhance the sky**
-   - **Sharpen, bring out details**
-   - **Remove noise**
-   - **Smooth skin (portrait)**
-   - **Restore old photo**
-   - **Colorize black-and-white photo**
+    - **Remove color cast, white balance**
+    - **Exposure and contrast**
+    - **Natural, vivid colors**
+    - **Enhance the sky**
+    - **Sharpen, bring out details**
+    - **Remove noise**
+    - **Smooth skin (portrait)**
+    - **Restore old photo**
+    - **Colorize black-and-white photo**
 4. Under **Request**, you can also describe in your own words what should change, for example "sky a bit bluer, faces brighter".
 5. Under **Apply**, choose how the result gets into the image (see below).
 6. Click **Let AI Edit** (Enter in the **Request** field does the same). The response usually takes half a minute to two minutes.
@@ -303,6 +337,8 @@ Good to know:
 - For bleed without AI, imposition offers **Fill missing bleed (mirror the page edge)**, see [Prepare for print](12-dateien.md#print-ready).
 
 ## Cutout Assistant {#dlg-cutout-assistant}
+
+> **Workflow:** Step by step under [Cutting out an image](18-ablaeufe.md#workflow-cutout).
 
 **Bitmaps > Cutout Assistant …** removes the background of a photo. Try AI first: **Cut out with AI** finds the subject and marks it. If that is not quite right, touch it up by hand or mark everything by hand: you paint a band over the edge, fill the inside, and TANGENTA calculates the opacity of each pixel in the band. Fine hair is preserved, and color fringes from the old background can be removed.
 

@@ -1,4 +1,5 @@
 #include "LanguageBar.h"
+#include "Theme.h"
 
 #include "BusyStripe.h"
 #include "Document.h"
@@ -77,19 +78,21 @@ LanguageBar::LanguageBar(QWidget* parent) : QWidget(parent)
 {
     setObjectName(QStringLiteral("languageBar"));
     setAttribute(Qt::WA_StyledBackground, true);
-    setStyleSheet(QStringLiteral(
-        "QWidget#languageBar { background: #f4f5f7; border-bottom: 1px solid #d5d8dc; }"
+    // Gewählter Reiter in der Farbe der Ablage darunter; der blaue Aktionsknopf bleibt in beiden Farbschemen gleich
+    static const QString kSheet = QStringLiteral(
+        "QWidget#languageBar { background: @panel; border-bottom: 1px solid @barBorder; }"
         "QWidget#languageBar QTabBar::tab { padding: 3px 12px 3px 8px; margin: 3px 1px 0px 1px; border: 1px solid transparent;"
-        "  border-top-left-radius: 4px; border-top-right-radius: 4px; color: #3a3d42; }"
-        "QWidget#languageBar QTabBar::tab:selected { background: #ffffff; border-color: #c9ced6; border-bottom-color: #ffffff;"
-        "  color: #1d3f73; font-weight: 600; }"
-        "QWidget#languageBar QTabBar::tab:hover:!selected { background: #e6eef9; }"
-        "QWidget#languageBar QToolButton { border: 1px solid transparent; border-radius: 4px; padding: 2px 8px; color: #1d1f23; }"
-        "QWidget#languageBar QToolButton:hover { background: #e6eef9; border-color: #b8cbe2; }"
-        "QWidget#languageBar QToolButton:checked { background: #d6e3f5; border-color: #91afd6; }"
+        "  border-top-left-radius: 4px; border-top-right-radius: 4px; color: @barText; }"
+        "QWidget#languageBar QTabBar::tab:selected { background: @desk; border-color: @{#c9ced6|#50545b}; border-bottom-color: @desk;"
+        "  color: @darkBlue; font-weight: 600; }"
+        "QWidget#languageBar QTabBar::tab:hover:!selected { background: @panelHover; }"
+        "QWidget#languageBar QToolButton { border: 1px solid transparent; border-radius: 4px; padding: 2px 8px; color: @text; }"
+        "QWidget#languageBar QToolButton:hover { background: @panelHover; border-color: @hoverBorder; }"
+        "QWidget#languageBar QToolButton:checked { background: @panelPressed; border-color: @checkedBorder; }"
         "QWidget#languageBar QToolButton#languageAction { background: #2f6fcf; color: #ffffff; border-color: #2f6fcf; font-weight: 600; }"
         "QWidget#languageBar QToolButton#languageAction:hover { background: #3b7ddb; }"
-        "QWidget#languageBar QLabel#languageState { color: #4a4f57; }"));
+        "QWidget#languageBar QLabel#languageState { color: @{#4a4f57|#b4b9c0}; }");
+    theme::bind(this, [this] { setStyleSheet(theme::css(kSheet)); });
     auto* row = new QHBoxLayout(this);
     row->setContentsMargins(6, 0, 6, 0);
     row->setSpacing(4);

@@ -1,16 +1,19 @@
 #include "PdfExport.h"
+#include "PlacedPageObject.h"
 #include "Busy.h"
 
 #include "Canvas.h"
 #include "Document.h"
 #include "DrawObject.h"
 #include "Editor.h"
+#include "Imposition.h"
 #include "GroupObject.h"
 #include "ImageObject.h"
 #include "ImagePool.h"
 #include "Output.h"
 #include "Page.h"
 #include "PdfImport.h"
+#include "QrBillObject.h"
 #include "TextObject.h"
 
 #include <QDateTime>
@@ -34,6 +37,20 @@ namespace vek::pdfexport {
 namespace {
 
 constexpr double kPtPerMm = 72.0 / 25.4;
+
+// Eine Seite der fertigen PDF-Datei für die Ghostscript-Stufe: Name (Lesezeichen), Blatt, Endformat und Anschnitt
+// (mm, Ursprung oben links; leer = keine Rahmen) und wie die Skizze entsteht (Painter, Pixel je mm)
+struct DistillPage {
+    QString name;
+    QSizeF media;
+    QRectF trim;
+    QRectF bleed;
+    QSizeF thumbSize;
+    std::function<void(QPainter&, double)> paintThumb;
+};
+
+bool distill(const QString& stage1, const QString& path, const PdfSettings& s, const QTemporaryDir& tmp, const QList<DistillPage>& pages,
+             QString* error);
 
 // Eine auszugebende PDF-Seite
 struct OutPage {
@@ -292,12 +309,21 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
     if (s.textAsCurves)
         issues << Issue{S::Info, QObject::tr("Text als Kurven"), QObject::tr("Der Text lässt sich im PDF weder suchen noch kopieren.")};
 
-    int lowRes = 0, hairlines = 0, overhang = 0, transparent = 0, rgb = 0;
+    int lowRes = 0, hairlines = 0, overhang = 0, transparent = 0, rgb = 0, scaledBills = 0;
+    QStringList invalidBills;
     double minDpi = 1e9;
     QSet<QString> missingFonts, restrictedFonts;
     for (const OutPage& page : pages) {
         const QRectF pageRect(QPointF(0, 0), doc.page(page.page).size());
         forEachObject(doc, page, [&](const DrawObject& o) {
+            if (const auto* bill = node_cast<QrBillObject>(&o)) {
+                // QR-Rechnung: gültig und in Originalgrösse (210 × 105 mm, Swiss QR Code 46 × 46 mm)
+                if (const QList<qrbill::Problem> problems = bill->problems(); !problems.isEmpty())
+                    invalidBills << QObject::tr("Seite %1: %2").arg(page.page + 1).arg(problems.first().message);
+                const QTransform& m = bill->transform();
+                if (std::abs(std::hypot(m.m11(), m.m12()) - 1.0) > 0.002 || std::abs(std::hypot(m.m21(), m.m22()) - 1.0) > 0.002)
+                    ++scaledBills;
+            }
             if (const auto* img = node_cast<ImageObject>(&o)) {
                 const QSizeF pixels = imagepool::size(img->key());
                 const QRectF mm = o.transform().mapRect(QRectF(QPointF(0, 0), img->size()));
@@ -336,10 +362,18 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
                     }
         });
     }
+    if (!invalidBills.isEmpty())
+        issues << Issue{S::Error, QObject::tr("%n ungültige QR-Rechnung(en)", nullptr, int(invalidBills.size())),
+                        QObject::tr("Statt des Swiss QR Code steht eine Warnung. %1").arg(invalidBills.join(QStringLiteral("; ")))};
+    if (scaledBills > 0)
+        issues << Issue{S::Warning, QObject::tr("%n QR-Rechnung(en) skaliert", nullptr, scaledBills),
+                        QObject::tr("Zahlteil und Empfangsschein müssen genau 210 × 105 mm messen, der QR-Code 46 × 46 mm.")};
     const bool printing = s.colors == PdfSettings::Colors::Cmyk || s.isPdfX();
     if (lowRes > 0 && printing)
         issues << Issue{S::Warning, QObject::tr("%n Bitmap(s) mit weniger als 150 dpi", nullptr, lowRes),
-                        QObject::tr("Die niedrigste wirksame Auflösung ist %1 dpi; im Druck wirken solche Bilder unscharf.").arg(int(minDpi))};
+                        QObject::tr("Die niedrigste wirksame Auflösung ist %1 dpi; im Druck wirken solche Bilder unscharf.").arg(int(minDpi))
+                            + QLatin1Char(' ')
+                            + QObject::tr("Abhilfe: Bild wählen und «Bitmaps › Auflösung mit KI erhöhen …» (auch für alle Bilder des Dokuments).")};
     if (hairlines > 0 && printing)
         issues << Issue{S::Warning, QObject::tr("%n Haarlinie(n)", nullptr, hairlines),
                         QObject::tr("Konturen unter 0,1 mm verschwinden im Offsetdruck fast ganz.")};
@@ -355,6 +389,23 @@ QList<Issue> preflight(const Canvas& canvas, const PdfSettings& s)
     if (rgb > 0 && s.colors == PdfSettings::Colors::Cmyk)
         issues << Issue{S::Info, QObject::tr("RGB-Farben werden in CMYK umgerechnet"),
                         QObject::tr("Leuchtende RGB-Farben können im Druck matter wirken.")};
+    // Platzierte Seiten ohne Quelle (Datei oder Seite fehlt, Selbstbezug)
+    int placedMissing = 0, placedBroken = 0;
+    for (const OutPage& page : pages)
+        forEachObject(doc, page, [&](const DrawObject& o) {
+            if (const auto* p = node_cast<PlacedPageObject>(&o)) {
+                if (p->status() == PlacedPageObject::Status::Missing)
+                    ++placedMissing;
+                else if (p->status() == PlacedPageObject::Status::PageMissing || p->status() == PlacedPageObject::Status::Cycle)
+                    ++placedBroken;
+            }
+        });
+    if (placedMissing > 0)
+        issues << Issue{S::Warning, QObject::tr("%n platzierte Seite(n): Datei fehlt", nullptr, placedMissing),
+                        QObject::tr("Ausgegeben wird der zuletzt gesehene Stand, gespeichert im Dokument.")};
+    if (placedBroken > 0)
+        issues << Issue{S::Error, QObject::tr("%n platzierte Seite(n) ohne Inhalt", nullptr, placedBroken),
+                        QObject::tr("Die Quellseite fehlt oder die Seite zeigt sich selbst; das Objekt bleibt leer.")};
     for (const QString& f : std::as_const(missingFonts))
         issues << Issue{S::Warning, QObject::tr("Schrift fehlt: %1", nullptr).arg(f), QObject::tr("Sie ist nicht installiert und wird ersetzt.")};
     for (const QString& f : std::as_const(restrictedFonts))
@@ -376,6 +427,26 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
     const bool gs = ghostscriptAvailable();
     if (!gs && notes)
         *notes = needsGhostscript(s);
+    // 3D-Objekte vorab in Druckauflösung rechnen (Fortschritt mit «Abbrechen»), je Auswahl der ausgegebenen Objekte
+    {
+        auto& c = const_cast<Canvas&>(canvas);
+        QList<QList<NodeId>> filters;
+        for (const OutPage& op : pages)
+            if (!filters.contains(op.only))
+                filters << op.only;
+        for (const QList<NodeId>& only : std::as_const(filters)) {
+            QList<int> indexes;
+            for (const OutPage& op : pages)
+                if (op.only == only)
+                    indexes << op.page;
+            c.setRenderFilter(only);
+            QString cancelled;
+            const bool ok = canvas.prepare3DOutput(indexes, 1200.0 / 25.4, output3d::Device::Vector, &cancelled);
+            c.setRenderFilter({});
+            if (!ok)
+                return fail(cancelled);
+        }
+    }
 
     // 1. Seiten mit Qt schreiben: Medienformat = Endformat + Anschnitt + Platz für Marken
     const double bleed = s.bleedLimit ? std::max(0.0, s.bleed) : 0.0;
@@ -450,8 +521,78 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
     }
     if (!gs)
         return true;
+    QList<DistillPage> out;
+    for (const OutPage& op : pages) {
+        DistillPage dp;
+        dp.name = op.name;
+        dp.media = op.trim.size() + QSizeF(2 * margin, 2 * margin);
+        if (margin > 0) {
+            dp.trim = QRectF(QPointF(margin, margin), op.trim.size());
+            dp.bleed = dp.trim.adjusted(-bleed, -bleed, bleed, bleed);
+        }
+        dp.thumbSize = op.trim.size();
+        dp.paintThumb = [&canvas, op](QPainter& tp, double scale) {
+            auto& c = const_cast<Canvas&>(canvas);
+            c.setRenderFilter(op.only);
+            canvas.renderPage(tp, op.page, scale, -op.trim.topLeft() * scale, true);
+            c.setRenderFilter({});
+        };
+        out << dp;
+    }
+    return distill(stage1, path, s, tmp, out, error);
+}
 
-    // 2. Ghostscript: Normalisieren und alle Einstellungen anwenden
+bool exportImposedPdf(const Canvas& canvas, const QString& path, const impose::Result& result, const QList<int>& pages, const QString& title,
+                      const QStringList& sideNames, const PdfSettings& s, QString* error, QStringList* notes)
+{
+    const bool gs = ghostscriptAvailable();
+    if (!gs && notes)
+        *notes = needsGhostscript(s);
+    QTemporaryDir tmp;
+    const QString stage1 = gs ? tmp.filePath(QStringLiteral("qt.pdf")) : path;
+    // 1. Bogen mit Qt schreiben; Text als Schrift oder als Kurven wie eingestellt
+    auto& c = const_cast<Canvas&>(canvas);
+    c.setTextAsGlyphs(!s.textAsCurves);
+    c.setComplexFillsAsBitmaps(s.complexFillsAsBitmaps);
+    const bool ok = output::exportImposedPdf(canvas, stage1, result, pages, title, error);
+    c.setTextAsGlyphs(false);
+    c.setComplexFillsAsBitmaps(false);
+    if (!ok || !gs)
+        return ok;
+    // 2. Ghostscript wie bei «Als PDF freigeben», je Bogenseite eine PDF-Seite; Anschnitt und Marken hat das Ausschiessen gesetzt
+    QList<DistillPage> out;
+    for (const impose::Sheet& sheet : result.sheets)
+        for (bool back : {false, true}) {
+            if (back && !sheet.hasBack)
+                continue;
+            const impose::Side& side = back ? sheet.back : sheet.front;
+            DistillPage dp;
+            dp.name = sideNames.value(int(out.size()), QString::number(out.size() + 1));
+            dp.media = result.sheet;
+            if (result.printReady && side.pages.size() == 1) {
+                dp.trim = side.pages.first().trim;
+                dp.bleed = dp.trim.marginsAdded(side.pages.first().bleed);
+            }
+            dp.thumbSize = result.sheet;
+            dp.paintThumb = [&canvas, &result, side, pages](QPainter& tp, double scale) {
+                output::paintImposedSide(canvas, tp, result, side, pages, scale);
+            };
+            out << dp;
+        }
+    return distill(stage1, path, s, tmp, out, error);
+}
+
+namespace {
+
+// 2. Ghostscript: Normalisieren und alle Einstellungen anwenden
+bool distill(const QString& stage1, const QString& path, const PdfSettings& s, const QTemporaryDir& tmp, const QList<DistillPage>& pages,
+             QString* error)
+{
+    auto fail = [&](const QString& text) {
+        if (error)
+            *error = text;
+        return false;
+    };
     QString pre, post;
     QString iccPath;
     // Bildkomprimierung über die Distiller-Parameter
@@ -496,15 +637,17 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
     post += QStringLiteral("[ %1 /DOCINFO pdfmark\n").arg(info.join(QLatin1Char(' ')));
     // Endformat- und Anschnittrahmen je Seite (PDF-Punkte, Ursprung unten links); nach den Seiten,
     // ältere Ghostscript-Fassungen lehnen /PAGES vor der ersten Seite ab
-    if (margin > 0)
-        for (int i = 0; i < pages.size(); ++i) {
-            const QSizeF trim = pages[i].trim.size();
-            const double m = margin * kPtPerMm, b = (margin - bleed) * kPtPerMm;
-            const double w = (trim.width() + 2 * margin) * kPtPerMm, h = (trim.height() + 2 * margin) * kPtPerMm;
-            post += QStringLiteral("[ {Page%1} << /TrimBox [%2 %3 %4 %5] /BleedBox [%6 %7 %8 %9] >> /PUT pdfmark\n")
-                        .arg(i + 1)
-                        .arg(num(m), num(m), num(w - m), num(h - m), num(b), num(b), num(w - b), num(h - b));
-        }
+    for (int i = 0; i < pages.size(); ++i) {
+        const DistillPage& dp = pages[i];
+        if (dp.trim.isEmpty())
+            continue;
+        const double h = dp.media.height();
+        auto box = [h](const QRectF& r) {
+            return QStringLiteral("[%1 %2 %3 %4]")
+                .arg(num(r.left() * kPtPerMm), num((h - r.bottom()) * kPtPerMm), num(r.right() * kPtPerMm), num((h - r.top()) * kPtPerMm));
+        };
+        post += QStringLiteral("[ {Page%1} << /TrimBox %2 /BleedBox %3 >> /PUT pdfmark\n").arg(i + 1).arg(box(dp.trim), box(dp.bleed));
+    }
     const char* modes[] = {"/UseNone", "/FullScreen", "/UseOutlines", "/UseThumbs"};
     post += QStringLiteral("[ /PageMode %1 /DOCVIEW pdfmark\n").arg(QLatin1String(modes[int(s.startView)]));
     if (s.bookmarks)
@@ -513,16 +656,16 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
     if (s.thumbnails) {
         // Skizzen: je Seite ein kleines RGB-Bild als Rohdaten, über pdfmark an die Seite gehängt
         for (int i = 0; i < pages.size(); ++i) {
-            const OutPage& op = pages[i];
-            const double scale = 106.0 / std::max(op.trim.width(), op.trim.height());
-            QImage img(QSize(std::max(1, int(op.trim.width() * scale)), std::max(1, int(op.trim.height() * scale))), QImage::Format_RGB888);
+            const DistillPage& dp = pages[i];
+            if (!dp.paintThumb || dp.thumbSize.isEmpty())
+                continue;
+            const double scale = 106.0 / std::max(dp.thumbSize.width(), dp.thumbSize.height());
+            QImage img(QSize(std::max(1, int(dp.thumbSize.width() * scale)), std::max(1, int(dp.thumbSize.height() * scale))),
+                       QImage::Format_RGB888);
             img.fill(Qt::white);
             {
                 QPainter tp(&img);
-                auto& c = const_cast<Canvas&>(canvas);
-                c.setRenderFilter(op.only);
-                canvas.renderPage(tp, op.page, scale, -op.trim.topLeft() * scale, true);
-                c.setRenderFilter({});
+                dp.paintThumb(tp, scale);
             }
             const QString raw = tmp.filePath(QStringLiteral("thumb%1.raw").arg(i + 1));
             QFile f(raw);
@@ -657,5 +800,7 @@ bool exportPdf(const Canvas& canvas, const QString& path, const PdfSettings& s, 
         return fail(gsError);
     return true;
 }
+
+} // namespace
 
 } // namespace vek::pdfexport

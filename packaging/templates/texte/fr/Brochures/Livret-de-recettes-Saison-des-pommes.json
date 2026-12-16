@@ -1,0 +1,1792 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Rezeptheft-Apfelzeit.vte",
+  "sourceHash": "6796c9242d067a63",
+  "language": "fr",
+  "title": {
+    "source": "Rezeptheft Apfelzeit",
+    "translation": "Livret de recettes – Saison des pommes"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "REZEPTE AUS DEM OBSTGARTEN"
+      ],
+      "translation": [
+        "RECETTES DU VERGER"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 40 pt #a8322b"
+      ],
+      "source": [
+        "Apfelzeit"
+      ],
+      "translation": [
+        "Saison des pommes"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt #2b2520"
+      ],
+      "source": [
+        "Vier Lieblingsrezepte für den Herbst"
+      ],
+      "translation": [
+        "Quatre recettes préférées pour l’automne"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett #6c6258"
+      ],
+      "source": [
+        "Obsthof Apfelbühl · Seewiler"
+      ],
+      "translation": [
+        "Verger du Pommeret · Lussery"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett #c8963e"
+      ],
+      "source": [
+        "Herbst [YYYY]"
+      ],
+      "translation": [
+        "Automne [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "REZEPT 1 · FÜR EIN BLECH VON 28 CM"
+      ],
+      "translation": [
+        "RECETTE 1 · POUR UNE PLAQUE DE 28 CM"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 28 pt #a8322b"
+      ],
+      "source": [
+        "Apfelwähe"
+      ],
+      "translation": [
+        "Tarte aux pommes"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Mengentext 123×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #6c6258"
+      ],
+      "source": [
+        "Die Wähe gehört zum Herbst wie das bunte Laub: knuspriger Teig, saftige Äpfel und ein feiner Guss aus Rahm und Eiern. Am besten schmeckt sie lauwarm."
+      ],
+      "translation": [
+        "La tarte aux pommes fait partie de l’automne comme les feuilles colorées : pâte croustillante, pommes juteuses et une fine crème aux œufs. Elle est meilleure tiède."
+      ],
+      "style": "Einleitung"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "ZUTATEN"
+      ],
+      "translation": [
+        "INGRÉDIENTS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 Kuchenteig, rund ausgewallt"
+      ],
+      "translation": [
+        "1 pâte brisée abaissée en rond"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "800 g Äpfel, z. B. Boskoop"
+      ],
+      "translation": [
+        "800 g de pommes, p. ex. Boskoop"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 EL gemahlene Haselnüsse"
+      ],
+      "translation": [
+        "2 c. à s. de noisettes moulues"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 EL Zucker"
+      ],
+      "translation": [
+        "1 c. à s. de sucre"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 dl Rahm"
+      ],
+      "translation": [
+        "2 dl de crème"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 Eier"
+      ],
+      "translation": [
+        "2 œufs"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "3 EL Zucker"
+      ],
+      "translation": [
+        "3 c. à s. de sucre"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 Päckli Vanillezucker"
+      ],
+      "translation": [
+        "1 sachet de sucre vanillé"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Apfelwähe 1",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelzeit · Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Saison des pommes · Verger du Pommeret"
+      ],
+      "style": "Fusszeile",
+      "align": "right"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "ZUBEREITUNG"
+      ],
+      "translation": [
+        "PRÉPARATION"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Mengentext 114×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Backofen auf 200 °C vorheizen. Den Teig mit dem Papier ins Blech legen, mit einer Gabel einstechen und die Haselnüsse darauf streuen."
+      ],
+      "translation": [
+        "Préchauffer le four à 200 °C. Foncer la plaque avec la pâte et son papier, la piquer à la fourchette et parsemer de noisettes."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Mengentext 114×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Äpfel schälen, vierteln, entkernen und in dünne Schnitze schneiden. Ziegelartig auf den Teig legen und mit 1 EL Zucker bestreuen."
+      ],
+      "translation": [
+        "Peler les pommes, les couper en quartiers, ôter le cœur et les émincer finement. Les disposer en tuiles sur la pâte et saupoudrer de 1 c. à s. de sucre."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Mengentext 114×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Rahm, Eier, Zucker und Vanillezucker gut verrühren und über die Äpfel giessen."
+      ],
+      "translation": [
+        "Bien mélanger la crème, les œufs, le sucre et le sucre vanillé, puis verser sur les pommes."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Mengentext 114×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "In der unteren Ofenhälfte 35 bis 40 Minuten backen, bis der Guss fest und goldbraun ist."
+      ],
+      "translation": [
+        "Cuire 35 à 40 minutes dans la moitié inférieure du four, jusqu’à ce que la crème soit prise et dorée."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 17 pt #a8322b"
+      ],
+      "source": [
+        "En Guete!"
+      ],
+      "translation": [
+        "Bon appétit !"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Apfelwähe 2",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelzeit · Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Saison des pommes · Verger du Pommeret"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "REZEPT 2 · FÜR 4 PERSONEN"
+      ],
+      "translation": [
+        "RECETTE 2 · POUR 4 PERSONNES"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt #a8322b"
+      ],
+      "source": [
+        "Apfelküchlein"
+      ],
+      "translation": [
+        "Beignets aux pommes"
+      ],
+      "style": "Rezepttitel"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Mengentext 123×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelringe im Bierteig, goldbraun ausgebacken und noch heiss im Zimtzucker gewendet."
+      ],
+      "translation": [
+        "Rondelles de pommes en pâte à la bière, frites jusqu’à ce qu’elles soient dorées et roulées encore chaudes dans le sucre à la cannelle."
+      ],
+      "style": "Einleitung"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "ZUTATEN"
+      ],
+      "translation": [
+        "INGRÉDIENTS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "4 säuerliche Äpfel"
+      ],
+      "translation": [
+        "4 pommes acidulées"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "150 g Mehl"
+      ],
+      "translation": [
+        "150 g de farine"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 Prise Salz"
+      ],
+      "translation": [
+        "1 pincée de sel"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 dl Bier oder Most"
+      ],
+      "translation": [
+        "2 dl de bière ou de cidre"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 Eier"
+      ],
+      "translation": [
+        "2 œufs"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Öl zum Ausbacken"
+      ],
+      "translation": [
+        "Huile pour la friture"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "4 EL Zucker"
+      ],
+      "translation": [
+        "4 c. à s. de sucre"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 TL Zimt"
+      ],
+      "translation": [
+        "1 c. à c. de cannelle"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Mengentext 123×19.05 mm",
+      "runs": [
+        "Lato 8 pt #2b2520"
+      ],
+      "source": [
+        "Äpfel schälen, Kerngehäuse ausstechen und in 1 cm dicke Ringe schneiden. Mehl, Salz, Bier und Eigelb glatt rühren, Eiweiss steif schlagen und darunterziehen. Die Ringe durch den Teig ziehen, im heissen Öl goldbraun backen und im Zimtzucker wenden."
+      ],
+      "translation": [
+        "Peler les pommes, ôter le cœur et les couper en rondelles de 1 cm. Mélanger farine, sel, bière et jaunes d’œufs, battre les blancs en neige et les incorporer. Tremper les rondelles dans la pâte, les frire dans l’huile chaude et les rouler dans le sucre à la cannelle."
+      ],
+      "style": "Fliesstext klein"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Apfelküchlein",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelzeit · Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Saison des pommes · Verger du Pommeret"
+      ],
+      "style": "Fusszeile",
+      "align": "right"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "REZEPT 3 · FÜR 4 PERSONEN"
+      ],
+      "translation": [
+        "RECETTE 3 · POUR 4 PERSONNES"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt #a8322b"
+      ],
+      "source": [
+        "Bratäpfel mit Nüssen"
+      ],
+      "translation": [
+        "Pommes au four aux noix"
+      ],
+      "style": "Rezepttitel"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Mengentext 123×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #6c6258"
+      ],
+      "source": [
+        "Wenn es draussen kalt wird, duftet die ganze Küche nach Zimt, Honig und gerösteten Nüssen."
+      ],
+      "translation": [
+        "Quand il fait froid dehors, toute la cuisine sent la cannelle, le miel et les noix grillées."
+      ],
+      "style": "Einleitung"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "ZUTATEN"
+      ],
+      "translation": [
+        "INGRÉDIENTS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "4 Glockenäpfel"
+      ],
+      "translation": [
+        "4 pommes Glockenapfel"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "50 g Baumnüsse, gehackt"
+      ],
+      "translation": [
+        "50 g de noix hachées"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 EL Rosinen"
+      ],
+      "translation": [
+        "2 c. à s. de raisins secs"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "2 EL Honig"
+      ],
+      "translation": [
+        "2 c. à s. de miel"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 TL Zimt"
+      ],
+      "translation": [
+        "1 c. à c. de cannelle"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "20 g Butter"
+      ],
+      "translation": [
+        "20 g de beurre"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "1 dl Apfelsaft"
+      ],
+      "translation": [
+        "1 dl de jus de pomme"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Vanillesauce"
+      ],
+      "translation": [
+        "Crème à la vanille"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Mengentext 123×19.05 mm",
+      "runs": [
+        "Lato 8 pt #2b2520"
+      ],
+      "source": [
+        "Ofen auf 180 °C vorheizen. Kerngehäuse der Äpfel grosszügig ausstechen. Nüsse, Rosinen, Honig und Zimt mischen und einfüllen, je ein Stück Butter darauf. Mit dem Apfelsaft in eine Form stellen und 30 Minuten backen."
+      ],
+      "translation": [
+        "Préchauffer le four à 180 °C. Évider généreusement les pommes. Mélanger noix, raisins secs, miel et cannelle, en farcir les pommes et poser une noisette de beurre sur chacune. Les mettre dans un plat avec le jus de pomme et cuire 30 minutes."
+      ],
+      "style": "Fliesstext klein"
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Bratäpfel",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelzeit · Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Saison des pommes · Verger du Pommeret"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "AUS UNSEREM OBSTGARTEN"
+      ],
+      "translation": [
+        "DE NOTRE VERGER"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 22 pt #a8322b"
+      ],
+      "source": [
+        "Welcher Apfel wofür?"
+      ],
+      "translation": [
+        "Quelle pomme pour quoi ?"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Mengentext 123×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #6c6258"
+      ],
+      "source": [
+        "Nicht jeder Apfel taugt für alles. Diese Sorten wachsen bei uns und sind im Hofladen zu haben."
+      ],
+      "translation": [
+        "Toutes les pommes ne conviennent pas à tout. Ces variétés poussent chez nous et sont en vente au magasin de la ferme."
+      ],
+      "style": "Einleitung"
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt fett #2b2520"
+      ],
+      "source": [
+        "Boskoop"
+      ],
+      "translation": [
+        "Boskoop"
+      ],
+      "style": "Sorte"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6c6258"
+      ],
+      "source": [
+        "säuerlich und kräftig – ideal für Wähen und Kuchen"
+      ],
+      "translation": [
+        "acidulée et corsée – idéale pour les tartes et les gâteaux"
+      ],
+      "style": "Sorte Beschreibung"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt fett #2b2520"
+      ],
+      "source": [
+        "Gravensteiner"
+      ],
+      "translation": [
+        "Gravenstein"
+      ],
+      "style": "Sorte"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6c6258"
+      ],
+      "source": [
+        "duftig und saftig – am besten frisch ab Baum"
+      ],
+      "translation": [
+        "parfumée et juteuse – délicieuse fraîchement cueillie"
+      ],
+      "style": "Sorte Beschreibung"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt fett #2b2520"
+      ],
+      "source": [
+        "Topaz"
+      ],
+      "translation": [
+        "Topaz"
+      ],
+      "style": "Sorte"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6c6258"
+      ],
+      "source": [
+        "süss-säuerlich und knackig – für Apfelküchlein"
+      ],
+      "translation": [
+        "aigre-douce et croquante – pour les beignets"
+      ],
+      "style": "Sorte Beschreibung"
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt fett #2b2520"
+      ],
+      "source": [
+        "Elstar"
+      ],
+      "translation": [
+        "Elstar"
+      ],
+      "style": "Sorte"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6c6258"
+      ],
+      "source": [
+        "aromatisch – für Apfelmus und Dörrringe"
+      ],
+      "translation": [
+        "aromatique – pour la compote et les rondelles séchées"
+      ],
+      "style": "Sorte Beschreibung"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt fett #2b2520"
+      ],
+      "source": [
+        "Glockenapfel"
+      ],
+      "translation": [
+        "Glockenapfel"
+      ],
+      "style": "Sorte"
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6c6258"
+      ],
+      "source": [
+        "lange lagerfähig und säuerlich – für Bratäpfel"
+      ],
+      "translation": [
+        "se garde longtemps, acidulée – pour les pommes au four"
+      ],
+      "style": "Sorte Beschreibung"
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10.5 pt fett #2b2520"
+      ],
+      "source": [
+        "Jonagold"
+      ],
+      "translation": [
+        "Jonagold"
+      ],
+      "style": "Sorte"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6c6258"
+      ],
+      "source": [
+        "süss und mild – der Apfel fürs Znüni"
+      ],
+      "translation": [
+        "douce et tendre – la pomme des dix-heures"
+      ],
+      "style": "Sorte Beschreibung"
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Sorten",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelzeit · Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Saison des pommes · Verger du Pommeret"
+      ],
+      "style": "Fusszeile",
+      "align": "right"
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #55703a"
+      ],
+      "source": [
+        "VORRAT FÜR DEN WINTER"
+      ],
+      "translation": [
+        "RÉSERVES POUR L’HIVER"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt #a8322b"
+      ],
+      "source": [
+        "Apfelringe dörren"
+      ],
+      "translation": [
+        "Rondelles de pommes séchées"
+      ],
+      "style": "Rezepttitel"
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Mengentext 114×11.2448 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Äpfel waschen, Kerngehäuse ausstechen und in 3 bis 4 mm dünne Ringe schneiden."
+      ],
+      "translation": [
+        "Laver les pommes, ôter le cœur et les couper en rondelles de 3 à 4 mm."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Mengentext 114×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Die Ringe kurz in Zitronenwasser legen, damit sie hell bleiben, und gut abtropfen lassen."
+      ],
+      "translation": [
+        "Tremper brièvement les rondelles dans de l’eau citronnée pour qu’elles restent claires, puis bien égoutter."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/146/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Mengentext 114×15.7427 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Auf Backpapier im Ofen bei 60 °C mit leicht geöffneter Tür 5 bis 6 Stunden dörren."
+      ],
+      "translation": [
+        "Sécher 5 à 6 heures au four à 60 °C sur du papier de cuisson, porte légèrement ouverte."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Mengentext 114×11.2448 mm",
+      "runs": [
+        "Lato 8.5 pt #2b2520"
+      ],
+      "source": [
+        "Auskühlen lassen und in Gläsern trocken und dunkel aufbewahren."
+      ],
+      "translation": [
+        "Laisser refroidir et conserver en bocaux, au sec et à l’abri de la lumière."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Apfelringe",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6c6258"
+      ],
+      "source": [
+        "Apfelzeit · Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Saison des pommes · Verger du Pommeret"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt fett #e9d7a8"
+      ],
+      "source": [
+        "HOFLADEN"
+      ],
+      "translation": [
+        "MAGASIN À LA FERME"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt #fbf6ec"
+      ],
+      "source": [
+        "Obsthof Apfelbühl"
+      ],
+      "translation": [
+        "Verger du Pommeret"
+      ]
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #e4ead9"
+      ],
+      "source": [
+        "Äpfel, Süssmost, Dörrringe und Konfitüre aus eigenem Anbau"
+      ],
+      "translation": [
+        "Pommes, jus de pomme, rondelles séchées et confitures de notre production"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett #e9d7a8"
+      ],
+      "source": [
+        "Öffnungszeiten"
+      ],
+      "translation": [
+        "Heures d’ouverture"
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #fbf6ec"
+      ],
+      "source": [
+        "Mittwoch und Freitag 14–18 Uhr"
+      ],
+      "translation": [
+        "Mercredi et vendredi 14 h – 18 h"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #fbf6ec"
+      ],
+      "source": [
+        "Samstag 8–12 Uhr"
+      ],
+      "translation": [
+        "Samedi 8 h – 12 h"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett #e9d7a8"
+      ],
+      "source": [
+        "Adresse"
+      ],
+      "translation": [
+        "Adresse"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #fbf6ec"
+      ],
+      "source": [
+        "Apfelbühlweg 7"
+      ],
+      "translation": [
+        "Chemin du Pommeret 7"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #fbf6ec"
+      ],
+      "source": [
+        "Seewiler"
+      ],
+      "translation": [
+        "Lussery"
+      ]
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 17 pt #e9d7a8"
+      ],
+      "source": [
+        "Bis bald im Hofladen!"
+      ],
+      "translation": [
+        "À bientôt au magasin !"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Rückseite",
+      "object": "",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #c9d4b8"
+      ],
+      "source": [
+        "apfelbuehl.ch"
+      ],
+      "translation": [
+        "pommeret.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Couverture",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Ebene, Rechteck (16×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (8×)"
+    },
+    {
+      "key": "name/Foto titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto titel",
+      "translation": "Photo de couverture",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Apfelwähe 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Apfelwähe 1",
+      "translation": "Tarte aux pommes 1",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Apfelwähe",
+      "kind": "name",
+      "page": 2,
+      "source": "Apfelwähe",
+      "translation": "Photo tarte aux pommes",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Apfelwähe 2",
+      "kind": "name",
+      "page": 3,
+      "source": "Apfelwähe 2",
+      "translation": "Tarte aux pommes 2",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Apfelküchlein",
+      "kind": "name",
+      "page": 4,
+      "source": "Apfelküchlein",
+      "translation": "Beignets aux pommes",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto kuechlein",
+      "kind": "name",
+      "page": 4,
+      "source": "Foto kuechlein",
+      "translation": "Photo beignets",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bratäpfel",
+      "kind": "name",
+      "page": 5,
+      "source": "Bratäpfel",
+      "translation": "Pommes au four",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto bratapfel",
+      "kind": "name",
+      "page": 5,
+      "source": "Foto bratapfel",
+      "translation": "Photo pommes au four",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Sorten",
+      "kind": "name",
+      "page": 6,
+      "source": "Sorten",
+      "translation": "Variétés",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Apfelringe",
+      "kind": "name",
+      "page": 7,
+      "source": "Apfelringe",
+      "translation": "Rondelles de pommes",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto apfelringe",
+      "kind": "name",
+      "page": 7,
+      "source": "Foto apfelringe",
+      "translation": "Photo rondelles",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 8,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto hofladen",
+      "kind": "name",
+      "page": 8,
+      "source": "Foto hofladen",
+      "translation": "Photo magasin",
+      "info": "Bild"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Surtitre"
+    },
+    {
+      "key": "style/paragraph/Einleitung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Einleitung",
+      "translation": "Chapeau"
+    },
+    {
+      "key": "style/paragraph/Zutat",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zutat",
+      "translation": "Ingrédient"
+    },
+    {
+      "key": "style/paragraph/Seitenzahl",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Seitenzahl",
+      "translation": "Numéro de page"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Pied de page"
+    },
+    {
+      "key": "style/paragraph/Schrittnummer",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Schrittnummer",
+      "translation": "Numéro d'étape"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Rezepttitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rezepttitel",
+      "translation": "Titre de recette"
+    },
+    {
+      "key": "style/paragraph/Fliesstext klein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext klein",
+      "translation": "Texte courant petit"
+    },
+    {
+      "key": "style/paragraph/Sorte",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Sorte",
+      "translation": "Variété"
+    },
+    {
+      "key": "style/paragraph/Sorte Beschreibung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Sorte Beschreibung",
+      "translation": "Description variété"
+    }
+  ]
+}

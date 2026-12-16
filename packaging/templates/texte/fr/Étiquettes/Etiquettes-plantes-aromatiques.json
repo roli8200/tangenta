@@ -1,0 +1,1023 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Etiketten/Pflanzenstecker-Kraeuter.vte",
+  "sourceHash": "7eed1dea7a4ef3d6",
+  "language": "fr",
+  "title": {
+    "source": "Pflanzen-Stecketiketten Kräuter",
+    "translation": "Étiquettes à piquer – Herbes aromatiques"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Basilikum"
+      ],
+      "translation": [
+        "Basilic"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Ocimum basilicum"
+      ],
+      "translation": [
+        "Ocimum basilicum"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "sonnig, warm"
+      ],
+      "translation": [
+        "ensoleillé, chaud"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Rosmarin"
+      ],
+      "translation": [
+        "Romarin"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Salvia rosmarinus"
+      ],
+      "translation": [
+        "Salvia rosmarinus"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "sonnig, trocken"
+      ],
+      "translation": [
+        "ensoleillé, sec"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Thymian"
+      ],
+      "translation": [
+        "Thym"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Thymus vulgaris"
+      ],
+      "translation": [
+        "Thymus vulgaris"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "sonnig"
+      ],
+      "translation": [
+        "ensoleillé"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Petersilie"
+      ],
+      "translation": [
+        "Persil"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Petroselinum crispum"
+      ],
+      "translation": [
+        "Petroselinum crispum"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "halbschattig"
+      ],
+      "translation": [
+        "mi-ombre"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Pfefferminze"
+      ],
+      "translation": [
+        "Menthe poivrée"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Mentha × piperita"
+      ],
+      "translation": [
+        "Mentha × piperita"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "halbschattig, feucht"
+      ],
+      "translation": [
+        "mi-ombre, humide"
+      ]
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Schnittlauch"
+      ],
+      "translation": [
+        "Ciboulette"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Allium schoenoprasum"
+      ],
+      "translation": [
+        "Allium schoenoprasum"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "sonnig bis halbschattig"
+      ],
+      "translation": [
+        "soleil à mi-ombre"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Salbei"
+      ],
+      "translation": [
+        "Sauge"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Salvia officinalis"
+      ],
+      "translation": [
+        "Salvia officinalis"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "sonnig"
+      ],
+      "translation": [
+        "ensoleillé"
+      ]
+    },
+    {
+      "key": "text/180/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/189/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #26332A"
+      ],
+      "source": [
+        "Oregano"
+      ],
+      "translation": [
+        "Origan"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Botanisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Origanum vulgare"
+      ],
+      "translation": [
+        "Origanum vulgare"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/202/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Standort",
+      "info": "Mengentext 28×8 mm",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "sonnig, trocken"
+      ],
+      "translation": [
+        "ensoleillé, sec"
+      ]
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Giessen",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6.8 pt #26332A"
+      ],
+      "source": [
+        "giessen"
+      ],
+      "translation": [
+        "arroser"
+      ]
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Gesät",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 6 pt #6F7A70"
+      ],
+      "source": [
+        "gesät am"
+      ],
+      "translation": [
+        "semé le"
+      ]
+    },
+    {
+      "key": "text/211/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Steckerbogen",
+      "object": "Anleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 7 pt kursiv #6F7A70"
+      ],
+      "source": [
+        "Auf Fotopapier drucken oder laminieren, ausschneiden und an einen Holzstab kleben – oder direkt in die Erde stecken."
+      ],
+      "translation": [
+        "Imprimer sur papier photo ou plastifier, découper et coller sur un bâtonnet en bois – ou planter directement dans la terre."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Steckerbogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Steckerbogen",
+      "translation": "Planche de piquets",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stecker Basilikum",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Basilikum",
+      "translation": "Piquet Basilic",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schnittkontur",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittkontur",
+      "translation": "Contour de découpe",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Stecker",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker",
+      "translation": "Piquet",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Akzentlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentlinie",
+      "translation": "Ligne d'accent",
+      "info": "Rechteck (8×)"
+    },
+    {
+      "key": "name/Aquarell Basilikum",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Basilikum",
+      "translation": "Aquarelle Basilic",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Botanisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Botanisch",
+      "translation": "Nom botanique",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Sonne",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonne",
+      "translation": "Soleil",
+      "info": "Gruppe (8×)"
+    },
+    {
+      "key": "name/Kern",
+      "kind": "name",
+      "page": 1,
+      "source": "Kern",
+      "translation": "Cœur",
+      "info": "Ellipse (8×)"
+    },
+    {
+      "key": "name/Strahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Strahl",
+      "translation": "Rayon",
+      "info": "Kurve (64×)"
+    },
+    {
+      "key": "name/Standort",
+      "kind": "name",
+      "page": 1,
+      "source": "Standort",
+      "translation": "Exposition",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Tropfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Tropfen",
+      "translation": "Goutte",
+      "info": "Kurve (24×)"
+    },
+    {
+      "key": "name/Giessen",
+      "kind": "name",
+      "page": 1,
+      "source": "Giessen",
+      "translation": "Arrosage",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Gesät",
+      "kind": "name",
+      "page": 1,
+      "source": "Gesät",
+      "translation": "Semis",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Schreiblinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schreiblinie",
+      "translation": "Ligne d'écriture",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Datum Beispiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Beispiel",
+      "translation": "Exemple date",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Stecker Rosmarin",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Rosmarin",
+      "translation": "Piquet Romarin",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Rosmarin",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Rosmarin",
+      "translation": "Aquarelle Romarin",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stecker Thymian",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Thymian",
+      "translation": "Piquet Thym",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Thymian",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Thymian",
+      "translation": "Aquarelle Thym",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stecker Petersilie",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Petersilie",
+      "translation": "Piquet Persil",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Petersilie",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Petersilie",
+      "translation": "Aquarelle Persil",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stecker Pfefferminze",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Pfefferminze",
+      "translation": "Piquet Menthe poivrée",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Pfefferminze",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Pfefferminze",
+      "translation": "Aquarelle Menthe poivrée",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stecker Schnittlauch",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Schnittlauch",
+      "translation": "Piquet Ciboulette",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Schnittlauch",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Schnittlauch",
+      "translation": "Aquarelle Ciboulette",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stecker Salbei",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Salbei",
+      "translation": "Piquet Sauge",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Salbei",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Salbei",
+      "translation": "Aquarelle Sauge",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stecker Oregano",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker Oregano",
+      "translation": "Piquet Origan",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Aquarell Oregano",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Oregano",
+      "translation": "Aquarelle Origan",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Anleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Anleitung",
+      "translation": "Mode d'emploi",
+      "info": "Text"
+    }
+  ]
+}

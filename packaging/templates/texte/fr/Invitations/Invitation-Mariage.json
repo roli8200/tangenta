@@ -1,0 +1,768 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Hochzeit.vte",
+  "sourceHash": "1dc8cc2f9c68608c",
+  "language": "fr",
+  "title": {
+    "source": "Hochzeitseinladung",
+    "translation": "Invitation – Mariage"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Oberzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 8 pt Sperrung 450 #56694F"
+      ],
+      "source": [
+        "WIR HEIRATEN"
+      ],
+      "translation": [
+        "NOUS NOUS MARIONS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Name 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Pinyon Script 44 pt #3A3A36"
+      ],
+      "source": [
+        "Laura"
+      ],
+      "translation": [
+        "Laura"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Pinyon Script 44 pt #3A3A36"
+      ],
+      "source": [
+        "Simon"
+      ],
+      "translation": [
+        "Simon"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 7.5 pt Sperrung 220 #3A3A36"
+      ],
+      "source": [
+        "SAMSTAG, 11. SEPTEMBER 2027"
+      ],
+      "translation": [
+        "SAMEDI 11 SEPTEMBRE 2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Ablauf kurz",
+      "info": "Mengentext 80×30 mm",
+      "runs": [
+        "Cormorant Garamond 12 pt #3A3A36"
+      ],
+      "source": [
+        "Trauung um 14 Uhr in der Kapelle St. Anna"
+      ],
+      "translation": [
+        "Cérémonie à 14 h, chapelle Sainte-Anne"
+      ]
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Ablauf kurz",
+      "info": "Mengentext 80×30 mm",
+      "runs": [
+        "Cormorant Garamond 12 pt #3A3A36"
+      ],
+      "source": [
+        "anschliessend Apéro und Fest"
+      ],
+      "translation": [
+        "suivie d’un apéritif et de la fête"
+      ]
+    },
+    {
+      "key": "text/10/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Ablauf kurz",
+      "info": "Mengentext 80×30 mm",
+      "runs": [
+        "Cormorant Garamond 12 pt #3A3A36"
+      ],
+      "source": [
+        "im Landgasthof Seeblick, Unterwil"
+      ],
+      "translation": [
+        "à l’Auberge du Belvédère, Chexbres"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Antwort bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 10.5 pt kursiv #77746C"
+      ],
+      "source": [
+        "Wir freuen uns auf eure Antwort bis zum 30. Juni."
+      ],
+      "translation": [
+        "Merci de nous répondre d’ici au 30 juin."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Titel Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Pinyon Script 34 pt #3A3A36"
+      ],
+      "source": [
+        "Unser Tag"
+      ],
+      "translation": [
+        "Notre journée"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Zeit 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 9 pt Sperrung 120 #B4935E"
+      ],
+      "source": [
+        "14.00 UHR"
+      ],
+      "translation": [
+        "14 H 00"
+      ],
+      "style": "Programmzeit",
+      "align": "right"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Programm 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond SemiBold 13 pt #3A3A36"
+      ],
+      "source": [
+        "Trauung"
+      ],
+      "translation": [
+        "Cérémonie"
+      ],
+      "style": "Programmtext"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Ort 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #77746C"
+      ],
+      "source": [
+        "Kapelle St. Anna, Rebhalden"
+      ],
+      "translation": [
+        "Chapelle Sainte-Anne, Epesses"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Zeit 15.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 9 pt Sperrung 120 #B4935E"
+      ],
+      "source": [
+        "15.30 UHR"
+      ],
+      "translation": [
+        "15 H 30"
+      ],
+      "style": "Programmzeit",
+      "align": "right"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Programm 15.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond SemiBold 13 pt #3A3A36"
+      ],
+      "source": [
+        "Apéro im Rosengarten"
+      ],
+      "translation": [
+        "Apéro dans la roseraie"
+      ],
+      "style": "Programmtext"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Ort 15.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #77746C"
+      ],
+      "source": [
+        "mit Musik und Fotos"
+      ],
+      "translation": [
+        "avec musique et photos"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Zeit 18.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 9 pt Sperrung 120 #B4935E"
+      ],
+      "source": [
+        "18.30 UHR"
+      ],
+      "translation": [
+        "18 H 30"
+      ],
+      "style": "Programmzeit",
+      "align": "right"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Programm 18.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond SemiBold 13 pt #3A3A36"
+      ],
+      "source": [
+        "Abendessen"
+      ],
+      "translation": [
+        "Souper"
+      ],
+      "style": "Programmtext"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Ort 18.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #77746C"
+      ],
+      "source": [
+        "Landgasthof Seeblick, Unterwil"
+      ],
+      "translation": [
+        "Auberge du Belvédère, Chexbres"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Zeit 21.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 9 pt Sperrung 120 #B4935E"
+      ],
+      "source": [
+        "21.30 UHR"
+      ],
+      "translation": [
+        "21 H 30"
+      ],
+      "style": "Programmzeit",
+      "align": "right"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Programm 21.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond SemiBold 13 pt #3A3A36"
+      ],
+      "source": [
+        "Tanz und Dessertbuffet"
+      ],
+      "translation": [
+        "Danse et buffet de desserts"
+      ],
+      "style": "Programmtext"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Ort 21.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #77746C"
+      ],
+      "source": [
+        "bis in die Morgenstunden"
+      ],
+      "translation": [
+        "jusqu’au petit matin"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Antwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 8 pt Sperrung 400 #56694F"
+      ],
+      "source": [
+        "ANTWORT"
+      ],
+      "translation": [
+        "RÉPONSE"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Ja",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 12.5 pt #3A3A36"
+      ],
+      "source": [
+        "Wir kommen gerne"
+      ],
+      "translation": [
+        "Avec plaisir"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Nein",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 12.5 pt #3A3A36"
+      ],
+      "source": [
+        "Leider nicht"
+      ],
+      "translation": [
+        "Hélas non"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Label Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 12 pt kursiv #77746C"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nom"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Label Personen",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 12 pt kursiv #77746C"
+      ],
+      "source": [
+        "Personen"
+      ],
+      "translation": [
+        "Personnes"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Ablauf und Antwort",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 7.5 pt #3A3A36"
+      ],
+      "source": [
+        "laura.simon@beispiel.ch · 078 321 64 90"
+      ],
+      "translation": [
+        "laura.simon@exemple.ch · 078 321 64 90"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einladung",
+      "translation": "Invitation",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Aquarell Eukalyptus",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Eukalyptus",
+      "translation": "Aquarelle eucalyptus",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Oberzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Oberzeile",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 1",
+      "translation": "Nom 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Und",
+      "kind": "name",
+      "page": 1,
+      "source": "Und",
+      "translation": "Et",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 2",
+      "translation": "Nom 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie",
+      "translation": "Filet décoratif",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf kurz",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf kurz",
+      "translation": "Programme résumé",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort bis",
+      "kind": "name",
+      "page": 1,
+      "source": "Antwort bis",
+      "translation": "Réponse jusqu'au",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf und Antwort",
+      "kind": "name",
+      "page": 2,
+      "source": "Ablauf und Antwort",
+      "translation": "Programme et réponse",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Aquarell Ecke",
+      "kind": "name",
+      "page": 2,
+      "source": "Aquarell Ecke",
+      "translation": "Aquarelle coin",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ablauf",
+      "translation": "Titre programme",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitstrahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeitstrahl",
+      "translation": "Frise chronologique",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Punkt {}",
+      "translation": "Point {}",
+      "info": "Namensmuster für 4 Objekte (Punkt 14.00 … Punkt 21.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Zeit {}",
+      "translation": "Heure {}",
+      "info": "Namensmuster für 4 Objekte (Zeit 14.00 … Zeit 21.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Programm {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Programm {}",
+      "translation": "Programme {}",
+      "info": "Namensmuster für 4 Objekte (Programm 14.00 … Programm 21.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Ort {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Ort {}",
+      "translation": "Lieu {}",
+      "info": "Namensmuster für 4 Objekte (Ort 14.00 … Ort 21.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Antwort",
+      "kind": "name",
+      "page": 2,
+      "source": "Antwort",
+      "translation": "Réponse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen ja",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen ja",
+      "translation": "Case oui",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ja",
+      "kind": "name",
+      "page": 2,
+      "source": "Ja",
+      "translation": "Oui",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen nein",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen nein",
+      "translation": "Case non",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Nein",
+      "kind": "name",
+      "page": 2,
+      "source": "Nein",
+      "translation": "Non",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Label Name",
+      "translation": "Libellé nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Name",
+      "translation": "Ligne nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Label Personen",
+      "kind": "name",
+      "page": 2,
+      "source": "Label Personen",
+      "translation": "Libellé personnes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Personen",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Personen",
+      "translation": "Ligne personnes",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Programmzeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programmzeit",
+      "translation": "Heure programme"
+    },
+    {
+      "key": "style/paragraph/Programmtext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programmtext",
+      "translation": "Texte programme"
+    }
+  ]
+}

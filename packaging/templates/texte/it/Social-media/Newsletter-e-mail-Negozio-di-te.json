@@ -1,0 +1,900 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/E-Mail-Newsletter-Onlineshop.vte",
+  "sourceHash": "691e2958fa2f9239",
+  "language": "it",
+  "title": {
+    "source": "E-Mail-Newsletter – Onlineshop Teehaus",
+    "translation": "Newsletter e-mail – Negozio online di tè"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorschautext",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Neue Frühlingstees und 15 % Rabatt"
+      ],
+      "translation": [
+        "Nuovi tè di primavera e sconto del 15%"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Browserlink",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Im Browser ansehen"
+      ],
+      "translation": [
+        "Visualizza nel browser"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 22.5 pt Sperrung 320 #1e1e1c"
+      ],
+      "source": [
+        "MORGENTAU"
+      ],
+      "translation": [
+        "RUGIADA"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Wortmarke Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 7.5 pt Sperrung 300 #6f6c66"
+      ],
+      "source": [
+        "TEEHAUS  ·  SEIT 1987"
+      ],
+      "translation": [
+        "CASA DEL TÈ  ·  DAL 1987"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Navigation",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Grüntee     Schwarztee     Kräutertee     Zubehör"
+      ],
+      "translation": [
+        "Tè verde     Tè nero     Tisane     Accessori"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 27 pt #1e1e1c"
+      ],
+      "source": [
+        "Der Frühling ist da"
+      ],
+      "translation": [
+        "È arrivata la primavera"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Einleitung",
+      "info": "Mengentext 127×26.4583 mm",
+      "runs": [
+        "Mulish 11.25 pt #6f6c66"
+      ],
+      "source": [
+        "Unsere neuen Frühlingstees sind eingetroffen: zart, blumig und frisch. Entdecken Sie vier Lieblinge der Saison."
+      ],
+      "translation": [
+        "I nostri nuovi tè di primavera sono arrivati: delicati, floreali e freschi. Scopra quattro preferiti della stagione."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 10.5 pt fett Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "Jetzt entdecken"
+      ],
+      "translation": [
+        "Scopri ora"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 16.5 pt kursiv #1e1e1c"
+      ],
+      "source": [
+        "Neu im Sortiment"
+      ],
+      "translation": [
+        "Le novità"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Sencha Morgenlicht"
+      ],
+      "translation": [
+        "Sencha Aurora"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Grüntee aus Japan  ·  100 g"
+      ],
+      "translation": [
+        "Tè verde dal Giappone  ·  100 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 14.50"
+      ],
+      "translation": [
+        "CHF 14.50"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Earl Grey Lavendel"
+      ],
+      "translation": [
+        "Earl Grey Lavanda"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Schwarztee mit Blüten  ·  100 g"
+      ],
+      "translation": [
+        "Tè nero con fiori  ·  100 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 12.90"
+      ],
+      "translation": [
+        "CHF 12.90"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Weisser Pfirsich"
+      ],
+      "translation": [
+        "Pesca bianca"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Weisser Tee  ·  50 g"
+      ],
+      "translation": [
+        "Tè bianco  ·  50 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 16.80"
+      ],
+      "translation": [
+        "CHF 16.80"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 12.75 pt #1e1e1c"
+      ],
+      "source": [
+        "Rooibos Vanille"
+      ],
+      "translation": [
+        "Rooibos Vaniglia"
+      ],
+      "style": "Produkt"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 9 pt #6f6c66"
+      ],
+      "source": [
+        "Kräutertee, ohne Koffein  ·  100 g"
+      ],
+      "translation": [
+        "Tisana senza caffeina  ·  100 g"
+      ],
+      "style": "Vorschautext"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 11.25 pt fett #5e6e57"
+      ],
+      "source": [
+        "CHF 9.80"
+      ],
+      "translation": [
+        "CHF 9.80"
+      ],
+      "style": "Preis"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Rabatt",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 16.5 pt #ffffff"
+      ],
+      "source": [
+        "15 % auf alles bis Sonntag"
+      ],
+      "translation": [
+        "15% su tutto fino a domenica"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Code",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 12.75 pt fett Sperrung 140 #ffffff"
+      ],
+      "source": [
+        "CODE: FRUEHLING15"
+      ],
+      "translation": [
+        "CODICE: PRIMAVERA15"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Code Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 8.25 pt #ffffff"
+      ],
+      "source": [
+        "Im Warenkorb eingeben. Nicht kumulierbar."
+      ],
+      "translation": [
+        "Da inserire nel carrello. Non cumulabile."
+      ],
+      "style": "Code Hinweis"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorteil",
+      "info": "Mengentext 44.9792×12.1708 mm",
+      "runs": [
+        "Mulish 9 pt fett #1e1e1c"
+      ],
+      "source": [
+        "Gratis Versand ab CHF 60"
+      ],
+      "translation": [
+        "Spedizione gratuita da CHF 60"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorteil",
+      "info": "Mengentext 44.9792×12.1708 mm",
+      "runs": [
+        "Mulish 9 pt fett #1e1e1c"
+      ],
+      "source": [
+        "Bio-zertifiziert"
+      ],
+      "translation": [
+        "Certificato bio"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Vorteil",
+      "info": "Mengentext 44.9792×12.1708 mm",
+      "runs": [
+        "Mulish 9 pt fett #1e1e1c"
+      ],
+      "source": [
+        "Von Hand abgefüllt"
+      ],
+      "translation": [
+        "Confezionato a mano"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 15 pt Sperrung 320 #ffffff"
+      ],
+      "source": [
+        "MORGENTAU"
+      ],
+      "translation": [
+        "RUGIADA"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 9 pt #cfcbc3"
+      ],
+      "source": [
+        "Teehaus Morgentau  ·  Rosengasse 7  ·  8001 Zürich"
+      ],
+      "translation": [
+        "Casa del tè Rugiada  ·  Via ai Gelsi 7  ·  6900 Lugano"
+      ],
+      "style": "Fusstext"
+    },
+    {
+      "key": "text/55/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 9 pt #cfcbc3"
+      ],
+      "source": [
+        "info@teehaus-morgentau.ch  ·  044 251 38 90  ·  @teehaus.morgentau"
+      ],
+      "translation": [
+        "info@casadelte-rugiada.ch  ·  091 922 38 90  ·  @casadelte.rugiada"
+      ],
+      "style": "Fusstext"
+    },
+    {
+      "key": "text/55/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 8.25 pt #9c978e"
+      ],
+      "source": [
+        "Sie erhalten diese E-Mail, weil Sie unseren Newsletter abonniert haben."
+      ],
+      "translation": [
+        "Riceve questa e-mail in seguito alla Sua iscrizione alla nostra newsletter."
+      ]
+    },
+    {
+      "key": "text/55/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Newsletter",
+      "object": "Fusstext",
+      "info": "Mengentext 127×44.9792 mm",
+      "runs": [
+        "Mulish 8.25 pt unterstrichen #ffffff"
+      ],
+      "source": [
+        "Abmelden  ·  Einstellungen ändern"
+      ],
+      "translation": [
+        "Annulla iscrizione  ·  Modifica preferenze"
+      ],
+      "style": "Code Hinweis"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Newsletter",
+      "kind": "name",
+      "page": 1,
+      "source": "Newsletter",
+      "translation": "Newsletter",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Vorschauzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorschauzeile",
+      "translation": "Preintestazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Vorschautext",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorschautext",
+      "translation": "Testo di preintestazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Browserlink",
+      "kind": "name",
+      "page": 1,
+      "source": "Browserlink",
+      "translation": "Link browser",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeichen Teeschale",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Teeschale",
+      "translation": "Emblema tazza da tè",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schale",
+      "kind": "name",
+      "page": 1,
+      "source": "Schale",
+      "translation": "Tazza",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt",
+      "translation": "Foglia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotipo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Wortmarke Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke Zusatz",
+      "translation": "Complemento logotipo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Navigation",
+      "kind": "name",
+      "page": 1,
+      "source": "Navigation",
+      "translation": "Navigazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Teekanne",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Teekanne",
+      "translation": "Foto teiera",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schaltfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Schaltfläche",
+      "translation": "Pulsante",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf",
+      "translation": "Invito all’azione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abschnitt",
+      "kind": "name",
+      "page": 1,
+      "source": "Abschnitt",
+      "translation": "Sezione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel",
+      "translation": "Riquadro prodotto",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Foto Teedose",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Teedose",
+      "translation": "Foto barattolo",
+      "info": "Bild (4×)"
+    },
+    {
+      "key": "name/Produkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Produkt",
+      "translation": "Prodotto",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Beschreibung",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschreibung",
+      "translation": "Descrizione",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Prezzo",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Feld Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Rabatt",
+      "translation": "Riquadro sconto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Rabatt",
+      "translation": "Sconto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Code",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Code",
+      "translation": "Riquadro codice",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Code",
+      "kind": "name",
+      "page": 1,
+      "source": "Code",
+      "translation": "Codice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Code Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Code Hinweis",
+      "translation": "Nota codice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Punto",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Vorteil",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil",
+      "translation": "Vantaggio",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fusstext",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusstext",
+      "translation": "Testo piè di pagina",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Vorschautext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorschautext",
+      "translation": "Testo di preintestazione"
+    },
+    {
+      "key": "style/paragraph/Produkt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Produkt",
+      "translation": "Prodotto"
+    },
+    {
+      "key": "style/paragraph/Preis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Preis",
+      "translation": "Prezzo"
+    },
+    {
+      "key": "style/paragraph/Code Hinweis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Code Hinweis",
+      "translation": "Nota codice"
+    },
+    {
+      "key": "style/paragraph/Vorteil",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorteil",
+      "translation": "Vantaggio"
+    },
+    {
+      "key": "style/paragraph/Fusstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusstext",
+      "translation": "Testo piè di pagina"
+    }
+  ]
+}

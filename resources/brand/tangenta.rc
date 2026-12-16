@@ -1,2 +1,32 @@
 // Programmsymbol der Windows-Fassung (erzeugt von tools/make-logo.py)
 IDI_ICON1 ICON "tangenta.ico"
+
+// Versionsangaben für die Dateieigenschaften von Windows (Herausgeber, Copyright; ROKA 15.12.2026).
+// tangenta-version-rc.h erzeugt CMakeLists.txt aus project(... VERSION ...).
+#include "tangenta-version-rc.h"
+
+1 VERSIONINFO
+FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
+PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040704B0"
+        BEGIN
+            VALUE "CompanyName", L"Roland K\x00E4ser (InterSoft Networks)"
+            VALUE "FileDescription", "TANGENTA"
+            VALUE "FileVersion", VEK_RC_VERSION
+            VALUE "InternalName", "tangenta"
+            VALUE "LegalCopyright", L"\x00A9 2026 Roland K\x00E4ser (InterSoft Networks), GPLv3"
+            VALUE "OriginalFilename", "tangenta.exe"
+            VALUE "ProductName", "TANGENTA"
+            VALUE "ProductVersion", VEK_RC_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0407, 1200
+    END
+END

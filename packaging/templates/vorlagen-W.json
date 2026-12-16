@@ -1,0 +1,355 @@
+[
+ {
+  "plan_id": "W01",
+  "datei": "de/Speisekarten/Cocktailkarte-Bar.vte",
+  "titel_de": "Cocktailkarte Bar",
+  "titel_en": "Bar cocktail menu",
+  "titel_fr": "Carte des cocktails – Bar",
+  "titel_it": "Carta dei cocktail – Bar",
+  "dateien": {
+   "en": "en/Menus/Cocktail-Menu-Bar.vte",
+   "fr": "fr/Menus/Carte-des-cocktails-Bar.vte",
+   "it": "it/Menu/Carta-dei-cocktail-Bar.vte"
+  },
+  "kategorie": "Speisekarten",
+  "format": "A5 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Fascinate",
+   "Jost"
+  ],
+  "bilder": [
+   {
+    "datei": "w01-cocktails.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Moody high-end bar photograph: two elegant cocktails on a dark polished black marble bar counter, strongly backlit by warm golden light so the drinks glow, a stemmed coupe glass with an amber cocktail and a thin orange peel twist, and a tall fluted glass with an emerald green cocktail, clear ice and a mint sprig, sparkling rim light on the glass edges, deep black background with soft golden bokeh, art deco brass details blurred, rich contrast, the upper third mostly dark and empty. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Menüersteller (Barkarte), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W02",
+  "datei": "de/Speisekarten/Glacekarte-Gelateria.vte",
+  "titel_de": "Glacekarte Gelateria",
+  "titel_en": "Ice cream parlour menu",
+  "titel_fr": "Carte des glaces – Gelateria",
+  "titel_it": "Carta dei gelati – Gelateria",
+  "dateien": {
+   "en": "en/Menus/Ice-Cream-Menu-Gelateria.vte",
+   "fr": "fr/Menus/Carte-des-glaces-Gelateria.vte",
+   "it": "it/Menu/Carta-dei-gelati-Gelateria.vte"
+  },
+  "kategorie": "Speisekarten",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Pacifico",
+   "Varela Round"
+  ],
+  "bilder": [
+   {
+    "datei": "w02-coupe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Cheerful retro 1950s ice cream parlour photograph: a tall stemmed glass coupe with scoops of pistachio, strawberry and vanilla ice cream, topped with a swirl of whipped cream, two thin rolled wafers, a fan wafer and a red cherry, standing on a pastel mint green table against a smooth pastel pink wall, soft bright light, crisp, clean composition with empty space above and around. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Menüersteller (Glacekarte), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W03",
+  "datei": "de/Speisekarten/Kinderkarte-Ausmalen.vte",
+  "titel_de": "Kinderspeisekarte zum Ausmalen",
+  "titel_en": "Kids’ menu to colour in",
+  "titel_fr": "Menu enfant à colorier",
+  "titel_it": "Menu bambini da colorare",
+  "dateien": {
+   "en": "en/Menus/Kids-Menu-Colouring.vte",
+   "fr": "fr/Menus/Menu-enfant-a-colorier.vte",
+   "it": "it/Menu/Menu-bambini-da-colorare.vte"
+  },
+  "kategorie": "Speisekarten",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Atkinson Hyperlegible",
+   "Chewy"
+  ],
+  "bilder": [
+   {
+    "datei": "w03-baer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring page for young children, thick clean black outlines of even width, simple rounded shapes, no shading, no grey tones, no fills, no hatching, pure white background, centred with generous white space around. A friendly cartoon bear chef with a tall chef's hat, a neckerchief and an apron proudly holding a big round pizza with a few slices of salami and olives. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w03-spaghetti.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring page for young children, thick clean black outlines of even width, simple rounded shapes, no shading, no grey tones, no fills, no hatching, pure white background, centred with generous white space around. A happy cartoon bowl of spaghetti with two meatballs and a fork twirling noodles on the left, and a smiling ice cream cone with two scoops and a cherry on the right. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w03-gemuese.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring page for young children, thick clean black outlines of even width, simple rounded shapes, no shading, no grey tones, no fills, no hatching, pure white background, centred with generous white space around. A row of five cute smiling cartoon vegetables standing side by side: a carrot, a tomato, a broccoli, a cucumber and a bell pepper, each with simple eyes and a smile. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Menüs (Kinderkarte), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W04",
+  "datei": "de/Plakate/Plakat-Fondue-Raclette.vte",
+  "titel_de": "Plakat Fondue- und Raclette-Abend",
+  "titel_en": "Fondue and raclette night poster",
+  "titel_fr": "Affiche – Soirée fondue et raclette",
+  "titel_it": "Manifesto – Serata fondue e raclette",
+  "dateien": {
+   "en": "en/Posters/Poster-Fondue-Raclette-Night.vte",
+   "fr": "fr/Affiches/Affiche-Soiree-fondue-raclette.vte",
+   "it": "it/Manifesti/Manifesto-Serata-fondue-raclette.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Bitter",
+   "Fredericka the Great"
+  ],
+  "bilder": [
+   {
+    "datei": "w04-fondue.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Cozy Swiss mountain chalet evening photograph: a traditional red ceramic fondue caquelon with bubbling melted cheese on a small copper burner in the centre of a rustic dark wooden table, long fondue forks with bread cubes dipped in the cheese, a small basket of crusty bread cubes, a red and white checked cloth napkin, two glasses of white wine, warm candle light, soft bokeh of a wood stove and wooden chalet walls in the background, steam rising, rich warm tones, the upper quarter calm and darker. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Restaurants/Poster, eigene Gestaltung"
+ },
+ {
+  "plan_id": "W05",
+  "datei": "de/Gutscheine-und-Urkunden/Gutschein-Restaurant.vte",
+  "titel_de": "Restaurant-Gutschein",
+  "titel_en": "Restaurant gift voucher",
+  "titel_fr": "Bon cadeau – Restaurant",
+  "titel_it": "Buono regalo – Ristorante",
+  "dateien": {
+   "en": "en/Vouchers-and-Certificates/Gift-Voucher-Restaurant.vte",
+   "fr": "fr/Bons-et-diplômes/Bon-cadeau-Restaurant.vte",
+   "it": "it/Buoni-e-attestati/Buono-regalo-Ristorante.vte"
+  },
+  "kategorie": "Gutscheine-und-Urkunden",
+  "format": "DL quer (210 × 99 mm), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Lato",
+   "Petit Formal Script"
+  ],
+  "bilder": [
+   {
+    "datei": "w05-tisch.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Elegant restaurant photograph: a beautifully set table for two in warm candlelight, cream white tablecloth, crystal wine glasses with a little red wine, polished silver cutlery, a small low bouquet of deep red roses, two tall candles in brass holders, bordeaux velvet chairs and dark wood panelling softly blurred in the background, golden bokeh, refined and romantic, dark warm tones, calm empty space on the left. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Geschenkgutschein, eigene Gestaltung"
+ },
+ {
+  "plan_id": "W06",
+  "datei": "de/Broschüren/Catering-Apero-Angebot.vte",
+  "titel_de": "Apéro- und Catering-Angebot (4 Seiten)",
+  "titel_en": "Aperitif and catering offer (4 pages)",
+  "titel_fr": "Offre apéritif et traiteur (4 pages)",
+  "titel_it": "Offerta aperitivi e catering (4 pagine)",
+  "dateien": {
+   "en": "en/Brochures/Aperitif-Catering-Offer.vte",
+   "fr": "fr/Brochures/Offre-aperitif-traiteur.vte",
+   "it": "it/Opuscoli/Offerta-aperitivi-catering.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "A5 hoch",
+  "seiten": 4,
+  "schriften": [
+   "Encode Sans",
+   "Newsreader"
+  ],
+  "bilder": [
+   {
+    "datei": "w06-platte.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Bright overhead photograph of an elegant aperitif platter on a light grey marble table: small canapes with smoked salmon and dill, mini bruschetta with tomato and basil, cubes of Swiss hard cheese, rolled air-dried ham, green grapes, olives and breadsticks on white porcelain plates and a wooden board, small olive sprigs, fresh natural daylight, airy modern catering style with white space around. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w06-buffet.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Modern catering buffet at a bright event venue with large windows: a long table with natural linen, wooden boards with bread, cheese and charcuterie, glass jars with colourful salads, mini desserts in small glasses, olive branches as decoration, guests only as soft blurred silhouettes far in the background, natural daylight, elegant and inviting. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w06-canapes.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Close-up photograph of a row of colourful gourmet canapes on a long white porcelain serving tray: cucumber rounds with cream cheese and dill, beetroot tartare on rye, goat cheese with fig, salmon on blini, fine herbs and edible flowers, shallow depth of field, bright natural light, very light grey background, fresh modern catering. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w06-wein.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Two glasses of chilled white wine on a light wooden terrace table in soft early evening sunlight, condensation on the glass, a small ceramic bowl of green olives and a bowl of salted almonds, blurred green garden and vineyard terraces in the background, fresh and elegant, light airy tones, no bottles. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Wix Restaurants (Catering), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W07",
+  "datei": "de/Broschüren/Tortenkatalog-Konditorei.vte",
+  "titel_de": "Tortenkatalog Konditorei",
+  "titel_en": "Patisserie cake catalogue",
+  "titel_fr": "Catalogue de gâteaux – Pâtisserie",
+  "titel_it": "Catalogo torte – Pasticceria",
+  "dateien": {
+   "en": "en/Brochures/Cake-Catalogue-Patisserie.vte",
+   "fr": "fr/Brochures/Catalogue-de-gateaux-Patisserie.vte",
+   "it": "it/Opuscoli/Catalogo-torte-Pasticceria.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Allura",
+   "Lato"
+  ],
+  "bilder": [
+   {
+    "datei": "w07-schwarzwald.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional patisserie product photograph, slight side view from above, soft even studio light, the whole cake on a simple round white porcelain cake stand, isolated on a pure white seamless background, centred with white space around, crisp detail. A whole Black Forest cake decorated with whipped cream rosettes, dark cherries and chocolate shavings on the sides. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w07-kirsch.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional patisserie product photograph, slight side view from above, soft even studio light, the whole cake on a simple round white porcelain cake stand, isolated on a pure white seamless background, centred with white space around, crisp detail. A whole Swiss cherry liqueur torte: round, sides covered with roasted sliced almonds, top dusted with icing sugar marked in a fine diamond lattice pattern, a pale pink buttercream layer visible at a small cut. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w07-erdbeer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional patisserie product photograph, slight side view from above, soft even studio light, the whole cake on a simple round white porcelain cake stand, isolated on a pure white seamless background, centred with white space around, crisp detail. A whole strawberry cream torte topped with glazed fresh halved strawberries arranged in circles, smooth white cream sides, a few mint leaves. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w07-schoko.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional patisserie product photograph, slight side view from above, soft even studio light, the whole cake on a simple round white porcelain cake stand, isolated on a pure white seamless background, centred with white space around, crisp detail. A whole dark chocolate truffle torte with a glossy chocolate ganache glaze dripping slightly over the edge, chocolate curls and a few flakes of gold leaf on top. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w07-himbeer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional patisserie product photograph, slight side view from above, soft even studio light, the whole cake on a simple round white porcelain cake stand, isolated on a pure white seamless background, centred with white space around, crisp detail. A whole raspberry mousse torte with a glossy pink mirror glaze, fresh raspberries, small white meringue drops and a few pistachio crumbs on top. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   },
+   {
+    "datei": "w07-rueebli.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional patisserie product photograph, slight side view from above, soft even studio light, the whole cake on a simple round white porcelain cake stand, isolated on a pure white seamless background, centred with white space around, crisp detail. A whole Swiss carrot cake with a smooth white sugar glaze on top, small orange marzipan carrots with green tops arranged in a circle, sides covered with ground almonds. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Brochure (Konditorei), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W08",
+  "datei": "de/Einladungen/Weindegustation-Notizblatt.vte",
+  "titel_de": "Weindegustation: Einladung und Notizblatt",
+  "titel_en": "Wine tasting: invitation and notes sheet",
+  "titel_fr": "Dégustation de vins – Invitation et fiche de notes",
+  "titel_it": "Degustazione di vini – Invito e scheda note",
+  "dateien": {
+   "en": "en/Invitations/Wine-Tasting-Invitation-Notes.vte",
+   "fr": "fr/Invitations/Degustation-de-vins-Invitation.vte",
+   "it": "it/Inviti/Degustazione-di-vini-Invito.vte"
+  },
+  "kategorie": "Einladungen",
+  "format": "A5 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Noto Sans",
+   "Noto Serif"
+  ],
+  "bilder": [
+   {
+    "datei": "w08-keller.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Atmospheric wine cellar photograph: three glasses of red wine and one glass of white wine standing on top of an old oak barrel, a stone vaulted cellar with rows of oak barrels softly lit by warm lamps, a few candles, deep burgundy and warm amber tones, shallow depth of field, elegant and calm, no bottles. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Einladungen (Degustation), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W09",
+  "datei": "de/Plakate/Hofladen-Preistafel.vte",
+  "titel_de": "Hofladen-Preistafel",
+  "titel_en": "Farm shop price board",
+  "titel_fr": "Tableau des prix – Vente à la ferme",
+  "titel_it": "Lavagna dei prezzi – Spaccio agricolo",
+  "dateien": {
+   "en": "en/Posters/Farm-Shop-Price-Board.vte",
+   "fr": "fr/Affiches/Tableau-des-prix-Ferme.vte",
+   "it": "it/Manifesti/Lavagna-prezzi-Spaccio-agricolo.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Bebas Neue",
+   "Kalam"
+  ],
+  "bilder": [
+   {
+    "datei": "w09-regal.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rustic farm shop photograph: a wooden shelf in a small self-service farm stall with a wicker basket of fresh brown eggs, a wooden crate of red and green apples, glass jars of homemade jam with plain checked fabric lids and no labels, a loaf of country bread, a bunch of dried flowers, warm natural morning light, honest country atmosphere, wooden boards behind. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Preisliste (Hofladen), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W10",
+  "datei": "de/Speisekarten/Degustationsmenue-Gourmet.vte",
+  "titel_de": "Degustationsmenü Gourmet",
+  "titel_en": "Gourmet tasting menu",
+  "titel_fr": "Menu dégustation – Gourmet",
+  "titel_it": "Menu degustazione – Gourmet",
+  "dateien": {
+   "en": "en/Menus/Tasting-Menu-Gourmet.vte",
+   "fr": "fr/Menus/Menu-degustation-Gourmet.vte",
+   "it": "it/Menu/Menu-degustazione-Gourmet.vte"
+  },
+  "kategorie": "Speisekarten",
+  "format": "DL hoch (99 × 210 mm), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Poiret One",
+   "Spectral"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Menüersteller, eigene Gestaltung"
+ },
+ {
+  "plan_id": "W11",
+  "datei": "de/Karten/Gaeste-Feedbackkarte.vte",
+  "titel_de": "Gäste-Feedbackkarte mit QR",
+  "titel_en": "Guest feedback card with QR code",
+  "titel_fr": "Carte d’avis clients avec code QR",
+  "titel_it": "Cartolina feedback ospiti con codice QR",
+  "dateien": {
+   "en": "en/Cards/Guest-Feedback-Card.vte",
+   "fr": "fr/Cartes/Carte-avis-clients.vte",
+   "it": "it/Biglietti/Cartolina-feedback-ospiti.vte"
+  },
+  "kategorie": "Karten",
+  "format": "A6 quer, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Domine",
+   "Lexend"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Karten (Feedback), eigene Gestaltung"
+ },
+ {
+  "plan_id": "W12",
+  "datei": "de/Speisekarten/Tischaufsteller-Zeltkarte.vte",
+  "titel_de": "Tischaufsteller Aktion und WLAN",
+  "titel_en": "Table tent card: special and Wi-Fi",
+  "titel_fr": "Chevalet de table – Offre du jour et Wi-Fi",
+  "titel_it": "Segnatavolo – Offerta del giorno e Wi-Fi",
+  "dateien": {
+   "en": "en/Menus/Table-Tent-Card-Special-Wi-Fi.vte",
+   "fr": "fr/Menus/Chevalet-de-table-Offre-Wi-Fi.vte",
+   "it": "it/Menu/Segnatavolo-Offerta-Wi-Fi.vte"
+  },
+  "kategorie": "Speisekarten",
+  "format": "A4 hoch (2 Zeltkarten, offen je 105 × 297 mm, gefalzt 105 × 148,5 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Encode Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "w12-burger.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Appetising food photograph of a homemade burger on a dark wooden serving board: glossy brioche bun with sesame, juicy beef patty, melted cheddar, crisp lettuce, tomato and red onion, a small pile of rustic potato wedges and a small bowl of dip, dark slate background, dramatic warm side light, shallow depth of field, empty dark space above the burger. No text, no letters, no numbers, no logos, no brand names, no labels, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Print Tischaufsteller, eigene Gestaltung"
+ }
+]

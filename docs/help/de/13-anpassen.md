@@ -1,8 +1,10 @@
 # Anpassen
 
-TANGENTA lässt sich an Ihre Arbeitsweise anpassen: Einstellungen im Dialog Optionen, eigene Symbolleisten, eigene Tastenkürzel, die Sprache der Oberfläche und die Grösse von Symbolen und Leisten.
+TANGENTA lässt sich an Ihre Arbeitsweise anpassen: Einstellungen im Dialog Optionen, eigene Symbolleisten, eigene Tastenkürzel, die Sprache der Oberfläche, ein helles oder dunkles Farbschema und die Grösse von Symbolen und Leisten.
 
 ## Der Dialog Optionen {#dlg-options}
+
+Jede Seite des Dialogs mit allen Feldern beschreibt das Kapitel [Optionen im Einzelnen](20-optionen.md); `F1` und **?** springen dorthin.
 
 Öffnen Sie **Extras > Optionen …** (`Strg+J`). Links steht ein Baum mit den Seiten, rechts die gewählte Seite mit blauem Titel. Unten stehen die Schaltflächen OK, Abbrechen und Hilfe.
 
@@ -20,7 +22,7 @@ Einstellungen, die für Ihre Arbeit mit TANGENTA gelten, unabhängig vom Dokumen
 
 | Seite | Inhalt |
 |---|---|
-| Allgemein | Verhalten beim Start, Dialogfeld 'Neue Dokumente', Anzahl der Rückgängig-Schritte, Sprache (Language), Dialogfelder zentrieren, Suche nach neuen Versionen beim Start |
+| Allgemein | Verhalten beim Start, Dialogfeld 'Neue Dokumente', Anzahl der Rückgängig-Schritte, Sprache (Language), Farbschema (hell oder dunkel), Dialogfelder zentrieren, Suche nach neuen Versionen beim Start |
 | Anzeige | Kurzinfos, Ganzseitenvorschau mit Seitenrand, Standardaktion für Mausrädchen (Zoom oder Bildlauf) |
 | Bearbeiten | Winkelschrittweite (Vorgabe 15 Grad), Bitmaps per Doppelklick bearbeiten, Verhalten neuer SuperClip-Rahmen |
 | An Objekten ausrichten | Einrasten ein und aus (`Alt+Z`), Ausrichtungsradius, Markierungen, Bildschirmtipp, An Seite ausrichten, Einrastmodi Knoten, Rand und Mitte |
@@ -46,7 +48,7 @@ Einstellungen, die zum aktuellen Dokument gehören.
 | Allgemein | Offene Kurven füllen, Ansichtsmodus, Duplikatsabstand |
 | Seitengrösse | Grösse und Ausrichtung, Seitenrand, Wiedergabeauflösung, Randanschnitt |
 | Layout | Ganze Seite, Buch, Heft, Klappkarte, Faltkarte horizontal oder vertikal, Parallelfalz; Doppelseiten anzeigen |
-| Etikett | normales Papier oder Etikettenbogen |
+| Etikett | normales Papier oder Etikettenbogen (siehe [Etiketten](12-dateien.md#labels)) |
 | Hintergrund | kein Hintergrund, Volltonfarbe oder Bitmap |
 | Hilfslinien | Hilfslinien zeigen und einrasten, Farben; Unterseiten Horizontal, Vertikal, Hilfslinien (schräg) und Voreinstellungen |
 | Gitter | Dokumentgitter, Grundlinienraster, Pixelgitter |
@@ -64,11 +66,33 @@ Einstellungen für das ganze Programm.
 |---|---|
 | Drucken | Standarddruckstil, nur aktuelle Seite drucken; Unterseite Treiberkompatibilität |
 | Bitmap Effects | Vorschaumethode der Bitmap-Effekte, zuletzt verwendete Werte |
+| QR-Rechnung | Zahlungsempfänger (Konto und Adresse) für die Schweizer QR-Rechnung, Währung und Sprache neuer QR-Rechnungen (siehe [unten](#dlg-options-qrbill)) |
 | Filter | unterstützte Bildformate; Unterseite Verknüpfen (Dateitypen mit TANGENTA verknüpfen, unter Windows) |
 | Farbe | Schmuckfarben (vorgesehen) |
 | Bildersuche | API-Schlüssel für die Bildarchive, mit Test (siehe [Bildersuche](10-bildersuche.md)) |
 | KI | KI-Zugänge, Vorgabe für «darf ändern», Pfad zu Claude Code (siehe [KI-Assistent](09-ki.md#dlg-ai-accounts)) |
 | Websuche | Suchdienst der KI: SearXNG oder Brave Search |
+
+### QR-Rechnung {#dlg-options-qrbill}
+
+Die Seite **Global > QR-Rechnung** enthält die Angaben, die eine Schweizer QR-Rechnung über Sie als Zahlungsempfänger braucht. Sie gelten für jede QR-Rechnung mit **Zahlungsempfänger aus den Optionen** – neu eingefügte und die aus Vorlagen wie **Rechnung und Offerte (mit QR-Zahlteil)**. Wie die QR-Rechnung selbst funktioniert, steht unter [Schweizer QR-Rechnung](07-effekte.md#dlg-qrbill).
+
+| Feld | Inhalt |
+|---|---|
+| **Konto (IBAN oder QR-IBAN):** | IBAN aus der Schweiz oder Liechtenstein, 21 Zeichen; mit oder ohne Leerzeichen getippt, beim Verlassen des Felds in Viererblöcken |
+| **Name:** | Inhaber des Kontos (Firma oder Name), höchstens 70 Zeichen |
+| **Strasse und Hausnummer:** | getrennt, wie seit November 2025 vorgeschrieben (strukturierte Adresse) |
+| **PLZ und Ort:** | Postleitzahl ohne Landeskennzeichen (8000, nicht CH-8000), Ort höchstens 35 Zeichen |
+| **Land:** | zweistelliger Code, z. B. CH, LI oder DE (Vorgabe CH) |
+| **Währung:** | CHF oder EUR für neu eingefügte QR-Rechnungen |
+| **Sprache des Zahlteils:** | **Sprache der Seite** oder fest Deutsch, Französisch, Italienisch, Englisch, Rätoromanisch – für neu eingefügte QR-Rechnungen |
+
+TANGENTA prüft beim Tippen mit denselben Regeln wie die QR-Rechnung: Ein falsches oder fehlendes Feld bekommt einen roten Rahmen, die Gründe stehen darunter (zum Beispiel «Die Prüfziffer der IBAN stimmt nicht»). «✔ Vollständig und gültig» heisst, alles passt. Bei einer **QR-IBAN** erscheint ein Hinweis: Rechnungen damit brauchen eine QR-Referenz und die Währung CHF; neue QR-Rechnungen stellen die Referenzart deshalb gleich auf QR-Referenz.
+
+- Die Angaben gelten erst mit **OK**. Danach folgen alle QR-Rechnungen mit **Zahlungsempfänger aus den Optionen** sofort, auch in offenen Dokumenten.
+- Sie bleiben lokal bei Ihrem Benutzer. Gespeicherte Dokumente enthalten eine Kopie, damit ein anderer Rechner ohne eigene Angaben dieselbe Rechnung zeigt; hat er eigene, gelten dort diese.
+- Bestehende QR-Rechnungen behalten Währung und Sprache; diese beiden Vorgaben gelten nur beim Einfügen.
+- Der Knopf **In den Optionen speichern** im Dialog der QR-Rechnung füllt diese Seite ebenfalls aus.
 
 ## Eigene Symbolleisten {#dlg-customize-toolbars}
 
@@ -152,6 +176,23 @@ TANGENTA spricht Deutsch, English, Français, Italiano, Español, Português und
 Dieselbe Wahl finden Sie unter **Extras > Optionen > Arbeitsbereich > Allgemein** im Feld «Sprache (Language):».
 
 > **Tipp:** Die Sprache der Rechtschreibprüfung ist davon unabhängig. Sie steht unter **Extras > Optionen > Arbeitsbereich > Text > Blitzkorrektur** im Feld «Sprache:».
+
+## Farbschema: hell oder dunkel {#color-scheme}
+
+TANGENTA kann seine Oberfläche hell (wie bisher) oder dunkel zeigen. Dunkel schont bei wenig Licht die Augen und lässt die Zeichnung stärker hervortreten.
+
+1. Öffnen Sie **Extras > Optionen > Arbeitsbereich > Allgemein**.
+2. Wählen Sie im Feld «Farbschema:» eine der Möglichkeiten:
+
+| Eintrag | Wirkung |
+|---|---|
+| Wie System | folgt der Einstellung des Betriebssystems (unter Windows: **Einstellungen > Personalisierung > Farben > Standard-App-Modus**) und wechselt mit, wenn Sie diese ändern |
+| Hell | helle Oberfläche (Vorgabe) |
+| Dunkel | dunkle Menüs, Leisten, Andockfenster, Dialoge, Hilfe und Titelleisten; die Fläche um die Seite wird dunkelgrau |
+
+3. Klicken Sie auf OK. Das Farbschema wechselt sofort, ohne Neustart.
+
+Die Seite und alles, was Sie zeichnen, behalten im dunklen Schema ihre echten Farben: Eine weisse Seite bleibt weiss, Vorschaubilder in den Dialogen zeigen die Zeichnung wie auf dem Papier. Symbole werden im dunklen Schema hell gezeichnet, damit sie auf den dunklen Leisten gut sichtbar sind. Schrift hat in beiden Schemen genug Kontrast zu ihrem Hintergrund (mindestens 4,5:1).
 
 ## Grösse der Oberfläche
 

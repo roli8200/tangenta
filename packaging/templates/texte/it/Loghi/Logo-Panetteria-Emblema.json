@@ -1,0 +1,2058 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-Baeckerei-Emblem.vte",
+ "sourceHash": "2acacc5b9f458ad4",
+ "language": "it",
+ "title": {
+  "source": "Logo-Entwurf Bäckerei (Emblem)",
+  "translation": "Bozza di logo – Panetteria (emblema)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "BOZZA DI LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 15 pt fett #3a2618"
+   ],
+   "source": [
+    "Bäckerei Lüthi · Langnau im Emmental"
+   ],
+   "translation": [
+    "Panetteria Moro · Faido"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "LOGO PRINCIPALE"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 9 pt #7d6a5a"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Bozza 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "IDEA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Cabin 9 pt #3a2618"
+   ],
+   "source": [
+    "Rundes Emblem im Stil alter Bäckereischilder: Brezel und Ähren stehen für Handwerk und Getreide aus der Region, das Gründungsjahr für vier Generationen Erfahrung."
+   ],
+   "translation": [
+    "Emblema rotondo nello stile delle vecchie insegne di panetteria: il bretzel e le spighe richiamano l’artigianato e i cereali della regione, l’anno di fondazione quattro generazioni di esperienza."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/69/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Cabin 9 pt #3a2618"
+   ],
+   "source": [
+    "Die Bogenschrift ist kräftig und gut lesbar, das Band in Schreibschrift gibt die persönliche Note."
+   ],
+   "translation": [
+    "La scritta ad arco è robusta e ben leggibile; il nastro in corsivo aggiunge un tocco personale."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "UTILIZZO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "Cabin 9 pt #3a2618"
+   ],
+   "source": [
+    "Ladenschild, Brottüten, Kaffeebecher, Website und Lieferwagen. Unter 16 mm nur das Signet ohne Schriftring einsetzen."
+   ],
+   "translation": [
+    "Insegna, sacchetti del pane, bicchieri, sito web e furgone. Sotto i 16 mm usare solo il simbolo, senza l’anello di testo."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 32.6551 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 26.1241 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 23.92 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COLORI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Brotbraun"
+   ],
+   "translation": [
+    "Marrone pane"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Brotbraun",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "HEX  #7A4A2A"
+   ],
+   "translation": [
+    "HEX  #7A4A2A"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/77/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Brotbraun",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "RGB  122  74  42"
+   ],
+   "translation": [
+    "RGB  122  74  42"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/77/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Brotbraun",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "CMYK  21  52  73  39"
+   ],
+   "translation": [
+    "CMYK  21  52  73  39"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Weizengold"
+   ],
+   "translation": [
+    "Oro grano"
+   ]
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weizengold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "HEX  #D9A441"
+   ],
+   "translation": [
+    "HEX  #D9A441"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/81/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weizengold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "RGB  217  164  65"
+   ],
+   "translation": [
+    "RGB  217  164  65"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/81/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weizengold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "CMYK  4  28  71  11"
+   ],
+   "translation": [
+    "CMYK  4  28  71  11"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Mehlweiss"
+   ],
+   "translation": [
+    "Bianco farina"
+   ]
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mehlweiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "HEX  #F4ECDD"
+   ],
+   "translation": [
+    "HEX  #F4ECDD"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/85/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mehlweiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "RGB  244  236  221"
+   ],
+   "translation": [
+    "RGB  244  236  221"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/85/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mehlweiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "CMYK  1  4  10  3"
+   ],
+   "translation": [
+    "CMYK  1  4  10  3"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "CARATTERI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 28 pt fett #3a2618"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Zilla Slab Bold"
+   ],
+   "translation": [
+    "Zilla Slab Bold"
+   ]
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Bogenschrift, Titel und Preise"
+   ],
+   "translation": [
+    "Scritta ad arco, titoli e prezzi"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 28 pt #3a2618"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Allura"
+   ],
+   "translation": [
+    "Allura"
+   ]
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Band im Logo, kurze Grüsse"
+   ],
+   "translation": [
+    "Nastro nel logo, brevi saluti"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "BOZZA DI LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 15 pt fett #3a2618"
+   ],
+   "source": [
+    "Bäckerei Lüthi · Langnau im Emmental"
+   ],
+   "translation": [
+    "Panetteria Moro · Faido"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTI E APPLICAZIONI"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 9 pt #7d6a5a"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Bozza 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Negativo"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Auf dunklem Grund: Ring und Band in Mehlweiss."
+   ],
+   "translation": [
+    "Su fondo scuro: anello e nastro in bianco farina."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 13.8156 pt fett Sperrung 70 #7a4a2a"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.0525 pt fett Sperrung 90 #7a4a2a"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 10.12 pt #7a4a2a"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Monocromatico"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/170/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Für Stempel, Folie und Gravur: nur Brotbraun."
+   ],
+   "translation": [
+    "Timbri, pellicola e incisione: solo marrone pane."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 13.8156 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.0525 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/229/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 10.12 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "text/233/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Solo simbolo"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/234/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Brezel mit Ähren für Social Media und Etiketten."
+   ],
+   "translation": [
+    "Bretzel con spighe per social media ed etichette."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/280/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Dimensione minima 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/281/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Kleinste Grösse mit Schriftring im Druck."
+   ],
+   "translation": [
+    "Dimensione minima in stampa con l’anello di testo."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/288/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 5.02386 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/289/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 4.01909 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/340/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 3.68 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "text/345/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #7d6a5a"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/349/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Area di rispetto"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/350/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, die Breite des Schriftrings."
+   ],
+   "translation": [
+    "Spazio libero di almeno x, la larghezza dell’anello."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/357/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.9317 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/358/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 9.54534 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/409/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 8.74 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "text/414/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/416/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/418/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/420/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/424/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Anwendung Brottüte"
+   ],
+   "translation": [
+    "Applicazione: sacchetto del pane"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/425/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Einfarbiger Druck auf Kraftpapier."
+   ],
+   "translation": [
+    "Stampa a un colore su carta kraft."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/436/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 7.84979 pt fett Sperrung 70 #cfae82"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/437/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 6.27983 pt fett Sperrung 90 #cfae82"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/488/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 5.75 pt #cfae82"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "text/493/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Anwendung Aushängeschild"
+   ],
+   "translation": [
+    "Applicazione: insegna a bandiera"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/494/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Doppelseitig, Metall lackiert, Durchmesser 60 cm."
+   ],
+   "translation": [
+    "Bifacciale, metallo verniciato, diametro 60 cm."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/507/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.9317 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "PANETTERIA MORO"
+   ],
+   "scale": 0.87
+  },
+  {
+   "key": "text/508/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 9.54534 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "FAIDO · DAL 1927"
+   ]
+  },
+  {
+   "key": "text/559/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 8.74 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pane a legna"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Logo principale",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Sfondo carta",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Etichetta pagina",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Bozza",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filetto intestazione",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Rubrica idea",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Testo idea",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Rubrica utilizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Testo utilizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Anello",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Ringlinie aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringlinie aussen",
+   "translation": "Filetto esterno",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Innenfläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Innenfläche",
+   "translation": "Superficie interna",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Ringlinie innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringlinie innen",
+   "translation": "Filetto interno",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift oben",
+   "translation": "Tracciato scritta ad arco sopra",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift unten",
+   "translation": "Tracciato scritta ad arco sotto",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift oben",
+   "translation": "Scritta ad arco sopra",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift unten",
+   "translation": "Scritta ad arco sotto",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Stella",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Ähre links",
+   "kind": "name",
+   "page": 1,
+   "source": "Ähre links",
+   "translation": "Spiga sinistra",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Halm",
+   "kind": "name",
+   "page": 1,
+   "source": "Halm",
+   "translation": "Stelo",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Korn",
+   "kind": "name",
+   "page": 1,
+   "source": "Korn",
+   "translation": "Chicco",
+   "info": "Kurve (208×)"
+  },
+  {
+   "key": "name/Ähre rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Ähre rechts",
+   "translation": "Spiga destra",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Brezel",
+   "kind": "name",
+   "page": 1,
+   "source": "Brezel",
+   "translation": "Bretzel",
+   "info": "Gruppe, Kurve (16×)"
+  },
+  {
+   "key": "name/Brezel Kontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Brezel Kontur",
+   "translation": "Contorno bretzel",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Kreuzung Kontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreuzung Kontur",
+   "translation": "Contorno incrocio",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Kreuzung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreuzung",
+   "translation": "Incrocio",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Salzkorn",
+   "kind": "name",
+   "page": 1,
+   "source": "Salzkorn",
+   "translation": "Granello di sale",
+   "info": "Kurve (64×)"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Nastro",
+   "info": "Gruppe, Rechteck (14×)"
+  },
+  {
+   "key": "name/Bandende",
+   "kind": "name",
+   "page": 1,
+   "source": "Bandende",
+   "translation": "Coda del nastro",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Falte",
+   "kind": "name",
+   "page": 1,
+   "source": "Falte",
+   "translation": "Piega",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Bandschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Bandschrift",
+   "translation": "Scritta del nastro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Rubrica colori",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Brotbraun",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Brotbraun",
+   "translation": "Colore marrone pane",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Brotbraun",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Brotbraun",
+   "translation": "Campione marrone pane",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Nome colore",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Brotbraun",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Brotbraun",
+   "translation": "Valori marrone pane",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Weizengold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Weizengold",
+   "translation": "Colore oro grano",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Weizengold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Weizengold",
+   "translation": "Campione oro grano",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Weizengold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Weizengold",
+   "translation": "Valori oro grano",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Mehlweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Mehlweiss",
+   "translation": "Colore bianco farina",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Mehlweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Mehlweiss",
+   "translation": "Campione bianco farina",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Mehlweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Mehlweiss",
+   "translation": "Valori bianco farina",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Rubrica caratteri",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Zilla Slab",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Zilla Slab",
+   "translation": "Carattere Zilla Slab",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Campione carattere",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Nome carattere",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Uso",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Allura",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Allura",
+   "translation": "Carattere Allura",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Varianti",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variante negativo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Riquadro negativo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Titolo riquadro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Descrizione riquadro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variante monocromatico",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Riquadro monocromatico",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variante simbolo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Riquadro simbolo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variante dimensione minima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Riquadro dimensione minima",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Quota",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Valore quota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variante area di rispetto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Riquadro area di rispetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Area di rispetto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Cornice area di rispetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Riquadro logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Quota x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante Brottüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Brottüte",
+   "translation": "Variante sacchetto del pane",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Brottüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Brottüte",
+   "translation": "Riquadro sacchetto del pane",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Brottüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Brottüte",
+   "translation": "Sacchetto del pane",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Tüte",
+   "translation": "Sacchetto",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Tütenboden",
+   "kind": "name",
+   "page": 2,
+   "source": "Tütenboden",
+   "translation": "Fondo del sacchetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Falz links",
+   "kind": "name",
+   "page": 2,
+   "source": "Falz links",
+   "translation": "Piega sinistra",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Falz rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Falz rechts",
+   "translation": "Piega destra",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Variante Aushängeschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Aushängeschild",
+   "translation": "Variante insegna a bandiera",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Aushängeschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Aushängeschild",
+   "translation": "Riquadro insegna a bandiera",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Aushängeschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Aushängeschild",
+   "translation": "Insegna a bandiera",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Wandplatte",
+   "kind": "name",
+   "page": 2,
+   "source": "Wandplatte",
+   "translation": "Piastra a muro",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Ausleger",
+   "kind": "name",
+   "page": 2,
+   "source": "Ausleger",
+   "translation": "Braccio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Strebe",
+   "kind": "name",
+   "page": 2,
+   "source": "Strebe",
+   "translation": "Puntone",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zierschnecke",
+   "kind": "name",
+   "page": 2,
+   "source": "Zierschnecke",
+   "translation": "Voluta",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kette",
+   "kind": "name",
+   "page": 2,
+   "source": "Kette",
+   "translation": "Catena",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Etichetta intestazione"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Titolo intestazione"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Titolo riquadro"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Testo riquadro"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Valori colore"
+  }
+ ]
+}

@@ -1,0 +1,1514 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Broschuere-Schreinerei.vte",
+  "sourceHash": "1dd08a2b6b524105",
+  "language": "en",
+  "title": {
+    "source": "Broschüre Schreinerei (4 Seiten)",
+    "translation": "Carpentry brochure (4 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Holzwerk Rüegg"
+      ],
+      "translation": [
+        "Rüegg Woodworks"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Medium 5.2 pt Sperrung 150 #E8D3B8"
+      ],
+      "source": [
+        "SCHREINEREI · INNENAUSBAU · SEIT 1962"
+      ],
+      "translation": [
+        "JOINERY · INTERIORS · SINCE 1962"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 34 pt #2A2420"
+      ],
+      "source": [
+        "Holz,"
+      ],
+      "translation": [
+        "Wood,"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 34 pt kursiv #4E3626"
+      ],
+      "source": [
+        "das bleibt."
+      ],
+      "translation": [
+        "made to last."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 118×24 mm",
+      "runs": [
+        "Fira Sans Light 9.6 pt #6E645C"
+      ],
+      "source": [
+        "Massgefertigte Küchen, Schränke, Treppen und Innenausbau aus unserer Werkstatt in Lindenegg – geplant mit Ihnen, gebaut für Generationen."
+      ],
+      "translation": [
+        "Made-to-measure kitchens, cabinets, staircases and interiors from our workshop in Lindenegg – planned with you, built for generations."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 8 pt Sperrung 60 #4E3626"
+      ],
+      "source": [
+        "holzwerk-rueegg.ch"
+      ],
+      "translation": [
+        "rueegg-woodworks.ch"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 7.5 pt Sperrung 200 #C08F5B"
+      ],
+      "source": [
+        "ÜBER UNS"
+      ],
+      "translation": [
+        "ABOUT US"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Titel",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Libre Baskerville 24 pt #2A2420"
+      ],
+      "source": [
+        "Drei Generationen, eine Leidenschaft: gutes Holz und saubere Arbeit."
+      ],
+      "translation": [
+        "Three generations, one shared passion: good wood and honest work."
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "1962 hat Ernst Rüegg in einer alten Scheune die ersten Stubentische gebaut. Heute arbeiten 14 Fachleute und drei Lernende in unserer hellen Werkstatt am Dorfrand – mit moderner CNC-Technik und viel Handarbeit."
+      ],
+      "translation": [
+        "In 1962, Ernst Rüegg built his first farmhouse tables in an old barn. Today 14 specialists and three apprentices work in our bright workshop on the edge of the village – with modern CNC technology and plenty of handcraft."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/22/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "Wir verarbeiten vor allem Eiche, Esche, Nussbaum und Fichte aus Wäldern der Region. Kurze Wege, natürliche Oberflächen mit Öl und Wachs und eine Verarbeitung, die man sieht und spürt."
+      ],
+      "translation": [
+        "We mainly work with oak, ash, walnut and spruce from local forests. Short distances, natural finishes with oil and wax, and craftsmanship you can see and feel."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/22/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans SemiBold 9.4 pt #4E3626"
+      ],
+      "source": [
+        "Unser Versprechen"
+      ],
+      "translation": [
+        "Our promise"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/22/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "Jeder Auftrag beginnt mit einem Gespräch bei Ihnen zu Hause. Wir messen genau, zeichnen Varianten und zeigen Ihnen Holzmuster, bis alles passt."
+      ],
+      "translation": [
+        "Every project begins with a conversation in your home. We measure precisely, draw up options and show you wood samples until everything is just right."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zitat",
+      "info": "Mengentext 68×20 mm",
+      "runs": [
+        "Libre Baskerville 9.4 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "«Ein Möbel ist erst fertig, wenn man es gerne berührt.»"
+      ],
+      "translation": [
+        "“Furniture is only finished when you love to touch it.”"
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zitat",
+      "info": "Mengentext 68×20 mm",
+      "runs": [
+        "Fira Sans 7 pt #E8D3B8"
+      ],
+      "source": [
+        "Thomas Rüegg, Schreinermeister"
+      ],
+      "translation": [
+        "Thomas Rüegg, master joiner"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Jahre Erfahrung"
+      ],
+      "translation": [
+        "years of experience"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Mitarbeitende"
+      ],
+      "translation": [
+        "employees"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 22 pt #4E3626"
+      ],
+      "source": [
+        "80 %"
+      ],
+      "translation": [
+        "80%"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Holz aus der Region"
+      ],
+      "translation": [
+        "locally sourced wood"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 22 pt #4E3626"
+      ],
+      "source": [
+        "5 Jahre"
+      ],
+      "translation": [
+        "5 years"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Garantie auf Möbel"
+      ],
+      "translation": [
+        "warranty on furniture"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lehrstellen",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Fira Sans SemiBold 9.4 pt #4E3626"
+      ],
+      "source": [
+        "Ausgebildet bei uns"
+      ],
+      "translation": [
+        "Trained with us"
+      ]
+    },
+    {
+      "key": "text/36/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lehrstellen",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "Wir bilden jedes Jahr Schreinerinnen und Schreiner EFZ aus. Schnupperlehre? Melden Sie sich bei uns – wir zeigen Ihnen gerne die Werkstatt."
+      ],
+      "translation": [
+        "Every year we train apprentice joiners (Federal VET Diploma). Fancy a taster week? Get in touch – we’d be glad to show you around the workshop."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 7.5 pt Sperrung 200 #C08F5B"
+      ],
+      "source": [
+        "LEISTUNGEN"
+      ],
+      "translation": [
+        "SERVICES"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt #2A2420"
+      ],
+      "source": [
+        "Was wir für Sie bauen"
+      ],
+      "translation": [
+        "What we build for you"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Küchen"
+      ],
+      "translation": [
+        "Kitchens"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Massküchen in Holz, Lack oder Furnier – inklusive Geräte, Montage und Anschlüsse."
+      ],
+      "translation": [
+        "Custom kitchens in solid wood, lacquer or veneer – including appliances, installation and connections."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Einbauschränke"
+      ],
+      "translation": [
+        "Built-in wardrobes"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Ankleiden, Garderoben und Dachschrägen: jeder Zentimeter wird genutzt."
+      ],
+      "translation": [
+        "Walk-in closets, hallway units and sloping ceilings: every centimetre put to use."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Treppen"
+      ],
+      "translation": [
+        "Staircases"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Massive Wangen- und Faltwerktreppen, Geländer und Stufenrenovationen."
+      ],
+      "translation": [
+        "Solid stringer and folded-plate staircases, railings and step renovations."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Innenausbau"
+      ],
+      "translation": [
+        "Interior fittings"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Wandverkleidungen, Akustikdecken, Türen und Einrichtungen für Praxen und Läden."
+      ],
+      "translation": [
+        "Wall panelling, acoustic ceilings, doors and fit-outs for practices and shops."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Möbel nach Mass"
+      ],
+      "translation": [
+        "Bespoke furniture"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Esstische, Sideboards und Betten aus einem Stamm – Unikate mit Geschichte."
+      ],
+      "translation": [
+        "Dining tables, sideboards and beds from a single trunk – one-of-a-kind pieces with a story."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Service & Reparatur"
+      ],
+      "translation": [
+        "Service & repairs"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Beschläge, Fronten, Schubladen und kleine Arbeiten – schnell und sauber."
+      ],
+      "translation": [
+        "Fittings, fronts, drawers and small jobs – done quickly and neatly."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 7.5 pt Sperrung 200 #E0B888"
+      ],
+      "source": [
+        "SO ARBEITEN WIR"
+      ],
+      "translation": [
+        "HOW WE WORK"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Mengentext 90×30 mm",
+      "runs": [
+        "Libre Baskerville 19 pt #FFFFFF"
+      ],
+      "source": [
+        "In vier Schritten zu Ihrem Möbel"
+      ],
+      "translation": [
+        "Your furniture in four steps"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Beratung"
+      ],
+      "translation": [
+        "Consultation"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Wir besuchen Sie, hören zu und messen aus."
+      ],
+      "translation": [
+        "We visit you, listen and take measurements."
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Entwurf"
+      ],
+      "translation": [
+        "Design"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Skizze, 3D-Ansicht und eine verbindliche Offerte."
+      ],
+      "translation": [
+        "Sketch, 3D view and a binding quote."
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Werkstatt"
+      ],
+      "translation": [
+        "Workshop"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Fertigung in Lindenegg – Besuch jederzeit möglich."
+      ],
+      "translation": [
+        "Made in Lindenegg – visitors always welcome."
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Montage"
+      ],
+      "translation": [
+        "Installation"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Sauber eingebaut, Abfall nehmen wir mit."
+      ],
+      "translation": [
+        "Neatly fitted – we take the waste with us."
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 17 pt #2A2420"
+      ],
+      "source": [
+        "Besuchen Sie uns in der Werkstatt."
+      ],
+      "translation": [
+        "Visit us in the workshop."
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Text",
+      "info": "Mengentext 100×14 mm",
+      "runs": [
+        "Fira Sans Light 9.2 pt #6E645C"
+      ],
+      "source": [
+        "Holzmuster, Beschläge und fertige Möbel zum Anfassen – am besten mit Termin."
+      ],
+      "translation": [
+        "Wood samples, fittings and finished furniture to touch – ideally by appointment."
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "ADDRESS"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Holzwerk Rüegg AG"
+      ],
+      "translation": [
+        "Rüegg Woodworks Ltd"
+      ]
+    },
+    {
+      "key": "text/99/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Sägereiweg 7 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Sägereiweg 7 · 8998 Lindenegg"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "PHONE"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "052 555 71 40"
+      ],
+      "translation": [
+        "+41 52 555 71 40"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "EMAIL"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "werkstatt@holzwerk-rueegg.ch"
+      ],
+      "translation": [
+        "workshop@rueegg-woodworks.ch"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "ÖFFNUNGSZEITEN"
+      ],
+      "translation": [
+        "OPENING HOURS"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Mo–Fr 7.00–12.00 · 13.15–17.30"
+      ],
+      "translation": [
+        "Mon–Fri 7:00–12:00 · 13:15–17:30"
+      ]
+    },
+    {
+      "key": "text/105/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Sa nach Vereinbarung"
+      ],
+      "translation": [
+        "Sat by appointment"
+      ]
+    },
+    {
+      "key": "qr/107/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Webseite",
+      "info": "QR-Code (url): url",
+      "source": "https://www.holzwerk-rueegg.ch",
+      "translation": "https://www.rueegg-woodworks.ch"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7 pt #6E645C"
+      ],
+      "source": [
+        "Referenzen online"
+      ],
+      "translation": [
+        "Our projects online"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt fett #4E3626"
+      ],
+      "source": [
+        "Holzwerk Rüegg"
+      ],
+      "translation": [
+        "Rüegg Woodworks"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Medium 5.2 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "SCHREINEREI · INNENAUSBAU · SEIT 1962"
+      ],
+      "translation": [
+        "JOINERY · INTERIORS · SINCE 1962"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (4×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/schrein-werkstatt",
+      "kind": "name",
+      "page": 1,
+      "source": "schrein-werkstatt",
+      "translation": "joinery-workshop",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung oben",
+      "translation": "Top shading",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Signet Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Rahmen",
+      "translation": "Emblem frame",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Signet Brett",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Brett",
+      "translation": "Emblem board",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Logo name",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Logo tagline",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titelfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelfeld",
+      "translation": "Title box",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzent",
+      "translation": "Accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Über uns",
+      "kind": "name",
+      "page": 2,
+      "source": "Über uns",
+      "translation": "About us",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Lauftext",
+      "kind": "name",
+      "page": 2,
+      "source": "Lauftext",
+      "translation": "Body text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Detail Schwalbenschwanz",
+      "kind": "name",
+      "page": 2,
+      "source": "Detail Schwalbenschwanz",
+      "translation": "Dovetail detail",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zitat Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat Feld",
+      "translation": "Quote box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat",
+      "translation": "Quote",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl",
+      "translation": "Figure",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Zahl Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl Text",
+      "translation": "Figure text",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Lehrstellen",
+      "kind": "name",
+      "page": 2,
+      "source": "Lehrstellen",
+      "translation": "Apprenticeships",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Page number",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Leistungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistungen",
+      "translation": "Services",
+      "info": "Seite"
+    },
+    {
+      "key": "name/schrein-kueche",
+      "kind": "name",
+      "page": 3,
+      "source": "schrein-kueche",
+      "translation": "joinery-kitchen",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 3,
+      "source": "Nummer",
+      "translation": "Number",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung",
+      "translation": "Service",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Leistung Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Text",
+      "translation": "Service text",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 4,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/schrein-treppe",
+      "kind": "name",
+      "page": 4,
+      "source": "schrein-treppe",
+      "translation": "joinery-staircase",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kreis",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis",
+      "translation": "Circle",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Schritt Nr",
+      "kind": "name",
+      "page": 4,
+      "source": "Schritt Nr",
+      "translation": "Step no.",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Verbindung",
+      "kind": "name",
+      "page": 4,
+      "source": "Verbindung",
+      "translation": "Connector",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Schritt",
+      "kind": "name",
+      "page": 4,
+      "source": "Schritt",
+      "translation": "Step",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Schritt Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Schritt Text",
+      "translation": "Step text",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kontaktfeld",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontaktfeld",
+      "translation": "Contact box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Titel",
+      "translation": "Contact title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Text",
+      "translation": "Contact text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Label",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Label",
+      "translation": "Contact label",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kontakt Wert",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Wert",
+      "translation": "Contact value",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Feld",
+      "translation": "QR box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Webseite",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Webseite",
+      "translation": "QR website",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Text",
+      "translation": "QR text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Kicker"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Title"
+    },
+    {
+      "key": "style/paragraph/Lauftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Lauftext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Subheading"
+    },
+    {
+      "key": "style/paragraph/Leistung Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Titel",
+      "translation": "Service title"
+    },
+    {
+      "key": "style/paragraph/Leistung Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Text",
+      "translation": "Service text"
+    }
+  ]
+}

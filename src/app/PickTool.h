@@ -83,6 +83,8 @@ private:
     QTransform computePreview(const QPointF& doc, Qt::KeyboardModifiers mods) const;
     void commitPreview();
     void prepareSnapping();
+    // Hilfslinie unter dem Mauszeiger (-1 = keine oder Alt gedrückt)
+    int guideUnder(const QPointF& screen, Qt::KeyboardModifiers modifiers) const;
     void updateHoverCursor(const QPointF& screen, const QPointF& doc);
     void cancelDrag();
     void rightRelease(QMouseEvent* event, const QPointF& doc);

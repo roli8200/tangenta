@@ -5,6 +5,7 @@
 #include <QDialog>
 #include <QToolButton>
 
+#include <functional>
 #include <optional>
 
 class QComboBox;
@@ -38,6 +39,18 @@ public:
 
     static std::optional<Color> getColor(QWidget* parent, const QString& title, const Color& initial);
 
+    // CI verbietet fremde Farben (ROKA 07.12.2026): Lieferant des CI-Namens und der erlaubten Farben (Name, Farbe).
+    // Liefert er Farben, bietet getColor nur diese an (CiColorChooser). MainWindow setzt ihn für das aktive Dokument.
+    using Restriction = std::function<std::pair<QString, QList<std::pair<QString, Color>>>()>;
+    static void setRestriction(Restriction restriction);
+    // Solange ein Objekt lebt, gilt keine Einschränkung (CI-Editor: dort entstehen die CI-Farben erst)
+    struct Unrestricted {
+        Unrestricted();
+        ~Unrestricted();
+        Unrestricted(const Unrestricted&) = delete;
+        Unrestricted& operator=(const Unrestricted&) = delete;
+    };
+
 protected:
     void mouseMoveEvent(QMouseEvent* e) override;
     void mousePressEvent(QMouseEvent* e) override;
@@ -70,6 +83,21 @@ private:
 };
 
 // Farbknopf: zeigt eine Farbe, öffnet beim Klick den Farbdialog
+// Farbwahl, wenn das CI fremde Farben verbietet: nur die Farben des CI als Felder mit Namen
+class CiColorChooser : public QDialog {
+    Q_OBJECT
+public:
+    CiColorChooser(const QString& title, const QString& ciName, const QList<std::pair<QString, Color>>& colors, const Color& initial,
+                   QWidget* parent = nullptr);
+    std::optional<Color> chosen() const { return m_chosen; }
+    void choose(int index); // für Tests
+
+private:
+    QList<std::pair<QString, Color>> m_colors;
+    QList<QToolButton*> m_buttons;
+    std::optional<Color> m_chosen;
+};
+
 class ColorButton : public QToolButton {
     Q_OBJECT
 

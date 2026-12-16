@@ -1,0 +1,683 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Haushalt/Gewohnheiten-Tracker.vte",
+ "sourceHash": "ab2d173dba77dd32",
+ "language": "fr",
+ "title": {
+  "source": "Gewohnheiten-Tracker (Monat)",
+  "translation": "Suivi des habitudes (mois)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8 pt fett Sperrung 240 #c1663f"
+   ],
+   "source": [
+    "MONATS-TRACKER"
+   ],
+   "translation": [
+    "SUIVI MENSUEL"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Martian Mono 24 pt #1c1b1a"
+   ],
+   "source": [
+    "Gewohnheiten"
+   ],
+   "translation": [
+    "Habitudes"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8 pt fett Sperrung 240 #77716c"
+   ],
+   "source": [
+    "MONAT"
+   ],
+   "translation": [
+    "MOIS"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 6.5 pt fett Sperrung 160 #77716c"
+   ],
+   "source": [
+    "GEWOHNHEIT"
+   ],
+   "translation": [
+    "HABITUDE"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Vor 7 Uhr aufstehen"
+   ],
+   "translation": [
+    "Debout avant 7 h"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "10 000 Schritte"
+   ],
+   "translation": [
+    "10 000 pas"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "2 Liter Wasser"
+   ],
+   "translation": [
+    "2 litres d’eau"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "20 Minuten lesen"
+   ],
+   "translation": [
+    "Lire 20 minutes"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Gemüse essen"
+   ],
+   "translation": [
+    "Manger des légumes"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/214/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "10 Minuten dehnen"
+   ],
+   "translation": [
+    "S’étirer 10 minutes"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/249/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Tagebuch schreiben"
+   ],
+   "translation": [
+    "Écrire mon journal"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/283/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Spaziergang"
+   ],
+   "translation": [
+    "Promenade"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/318/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Kein Handy ab 21 Uhr"
+   ],
+   "translation": [
+    "Pas d’écran après 21 h"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/352/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Gewohnheit",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Vor 23 Uhr schlafen"
+   ],
+   "translation": [
+    "Au lit avant 23 h"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/387/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Anleitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 7.8 pt kursiv #77716c"
+   ],
+   "source": [
+    "Ein Kästchen pro Tag: ausmalen, wenn erledigt."
+   ],
+   "translation": [
+    "Une case par jour : à colorier une fois fait."
+   ]
+  },
+  {
+   "key": "text/388/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8 pt fett Sperrung 200 #c1663f"
+   ],
+   "source": [
+    "ZIEL DES MONATS"
+   ],
+   "translation": [
+    "OBJECTIF DU MOIS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/394/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8 pt fett Sperrung 200 #c1663f"
+   ],
+   "source": [
+    "BELOHNUNG"
+   ],
+   "translation": [
+    "RÉCOMPENSE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/395/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Text Belohnung",
+   "info": "Mengentext 86×10 mm",
+   "runs": [
+    "Karla 8.6 pt #1c1b1a"
+   ],
+   "source": [
+    "Wenn ich 25 von 31 Tagen schaffe, gönne ich mir:"
+   ],
+   "translation": [
+    "Si je tiens 25 jours sur 31, je m’offre :"
+   ],
+   "style": "Gewohnheit"
+  },
+  {
+   "key": "text/399/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 8 pt fett Sperrung 200 #c1663f"
+   ],
+   "source": [
+    "RÜCKBLICK"
+   ],
+   "translation": [
+    "BILAN"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/400/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Frage",
+   "info": "Mengentext 86×6 mm",
+   "runs": [
+    "Karla 8.6 pt fett #1c1b1a"
+   ],
+   "source": [
+    "Was ist mir gut gelungen?"
+   ],
+   "translation": [
+    "Qu’est-ce qui a bien marché ?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/404/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Frage",
+   "info": "Mengentext 86×6 mm",
+   "runs": [
+    "Karla 8.6 pt fett #1c1b1a"
+   ],
+   "source": [
+    "Was war schwierig?"
+   ],
+   "translation": [
+    "Qu’est-ce qui a été difficile ?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/408/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Frage",
+   "info": "Mengentext 86×6 mm",
+   "runs": [
+    "Karla 8.6 pt fett #1c1b1a"
+   ],
+   "source": [
+    "Was ändere ich im nächsten Monat?"
+   ],
+   "translation": [
+    "Que vais-je changer le mois prochain ?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/413/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gewohnheiten-Tracker",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Martian Mono 8 pt #1c1b1a"
+   ],
+   "source": [
+    "Kleine Schritte, jeden Tag."
+   ],
+   "translation": [
+    "De petits pas, chaque jour."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Gewohnheiten-Tracker",
+   "kind": "name",
+   "page": 1,
+   "source": "Gewohnheiten-Tracker",
+   "translation": "Suivi des habitudes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Ligne du champ",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Linie Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Kopf",
+   "translation": "Ligne d’en-tête",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Tageszahlen",
+   "kind": "name",
+   "page": 1,
+   "source": "Tageszahlen",
+   "translation": "Numéros des jours",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag",
+   "translation": "Jour",
+   "info": "Text (31×)"
+  },
+  {
+   "key": "name/Spaltenkopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltenkopf",
+   "translation": "En-tête de colonne",
+   "info": "Text"
+  },
+  {
+   "key": "names/Zeile {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Zeile {}",
+   "translation": "Ligne {}",
+   "info": "Namensmuster für 10 Objekte (Zeile 1 … Zeile 10); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Fläche Zeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Zeile",
+   "translation": "Zone de ligne",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Gewohnheit",
+   "kind": "name",
+   "page": 1,
+   "source": "Gewohnheit",
+   "translation": "Habitude",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Kästchen Tage",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen Tage",
+   "translation": "Cases des jours",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (310×)"
+  },
+  {
+   "key": "name/Linie Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Raster",
+   "translation": "Ligne de grille",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Anleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Anleitung",
+   "translation": "Mode d’emploi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Fläche Ziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Ziel",
+   "translation": "Zone objectif",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Linien Ziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Linien Ziel",
+   "translation": "Lignes objectif",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Text Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Belohnung",
+   "translation": "Texte récompense",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linien Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linien Belohnung",
+   "translation": "Lignes récompense",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Frage",
+   "kind": "name",
+   "page": 1,
+   "source": "Frage",
+   "translation": "Question",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Linien Antwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Linien Antwort",
+   "translation": "Lignes réponse",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Linie Fuss",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Fuss",
+   "translation": "Ligne de pied",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Devise",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Gewohnheit",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gewohnheit",
+   "translation": "Habitude"
+  },
+  {
+   "key": "style/paragraph/Frage",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Frage",
+   "translation": "Question"
+  }
+ ]
+}

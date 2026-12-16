@@ -1,0 +1,1109 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Organigramm-Firma.vte",
+ "sourceHash": "289e6a9748b7bb36",
+ "language": "fr",
+ "title": {
+  "source": "Organigramm",
+  "translation": "Organigramme – Entreprise"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7 pt fett Sperrung 160 #bfdbfe"
+   ],
+   "source": [
+    "GESCHÄFTSLEITUNG"
+   ],
+   "translation": [
+    "DIRECTION"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 11 pt fett #ffffff"
+   ],
+   "source": [
+    "Andrea Kälin"
+   ],
+   "translation": [
+    "Anne Perrin"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8 pt #bfdbfe"
+   ],
+   "source": [
+    "Geschäftsführerin"
+   ],
+   "translation": [
+    "Directrice générale"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Assistenz Geschäftsleitung"
+   ],
+   "translation": [
+    "Assistance de direction"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Sandra Wyss"
+   ],
+   "translation": [
+    "Sandrine Vallotton"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Verkauf & Beratung"
+   ],
+   "translation": [
+    "Vente & conseil"
+   ],
+   "style": "Kastentitel"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8 pt #ffffff"
+   ],
+   "source": [
+    "Leitung: Marco Steiner"
+   ],
+   "translation": [
+    "Responsable : Marc Favre"
+   ],
+   "style": "Kastenname"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Innendienst"
+   ],
+   "translation": [
+    "Service interne"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Petra Gisler · 3 Personen"
+   ],
+   "translation": [
+    "Pascale Girard · 3 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Aussendienst"
+   ],
+   "translation": [
+    "Service externe"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Luca Ammann · 4 Personen"
+   ],
+   "translation": [
+    "Luc Aubert · 4 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Marketing"
+   ],
+   "translation": [
+    "Marketing"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Jana Roth · 1 Person"
+   ],
+   "translation": [
+    "Julie Rey · 1 personne"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Planung & Projekte"
+   ],
+   "translation": [
+    "Planification & projets"
+   ],
+   "style": "Kastentitel"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8 pt #ffffff"
+   ],
+   "source": [
+    "Leitung: Nina Baumann"
+   ],
+   "translation": [
+    "Responsable : Nadia Bovet"
+   ],
+   "style": "Kastenname"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Heizung & Lüftung"
+   ],
+   "translation": [
+    "Chauffage & ventilation"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Simon Keller · 5 Personen"
+   ],
+   "translation": [
+    "Simon Chappuis · 5 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Sanitär"
+   ],
+   "translation": [
+    "Sanitaire"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Tobias Graf · 4 Personen"
+   ],
+   "translation": [
+    "Thomas Gay · 4 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Elektro"
+   ],
+   "translation": [
+    "Électricité"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Lea Hofer · 3 Personen"
+   ],
+   "translation": [
+    "Léa Humbert · 3 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Montage & Service"
+   ],
+   "translation": [
+    "Montage & service"
+   ],
+   "style": "Kastentitel"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8 pt #ffffff"
+   ],
+   "source": [
+    "Leitung: Reto Frei"
+   ],
+   "translation": [
+    "Responsable : René Monnier"
+   ],
+   "style": "Kastenname"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Montage Nord"
+   ],
+   "translation": [
+    "Montage Nord"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Beat Schmid · 8 Personen"
+   ],
+   "translation": [
+    "Bernard Sauthier · 8 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Montage Süd"
+   ],
+   "translation": [
+    "Montage Sud"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Patrick Huber · 7 Personen"
+   ],
+   "translation": [
+    "Patrick Jaquet · 7 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Pikett & Service"
+   ],
+   "translation": [
+    "Piquet & service"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Monika Zürcher · 5 Personen"
+   ],
+   "translation": [
+    "Monique Zufferey · 5 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Finanzen & Personal"
+   ],
+   "translation": [
+    "Finances & personnel"
+   ],
+   "style": "Kastentitel"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kastenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8 pt #ffffff"
+   ],
+   "source": [
+    "Leitung: Daniela Meier"
+   ],
+   "translation": [
+    "Responsable : Danielle Morel"
+   ],
+   "style": "Kastenname"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Buchhaltung"
+   ],
+   "translation": [
+    "Comptabilité"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Sarah Imhof · 2 Personen"
+   ],
+   "translation": [
+    "Sarah Isler · 2 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Personal"
+   ],
+   "translation": [
+    "Personnel"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Adrian Vogt · 2 Personen"
+   ],
+   "translation": [
+    "Adrien Vuille · 2 personnes"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 8.5 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Informatik"
+   ],
+   "translation": [
+    "Informatique"
+   ],
+   "style": "Teamtitel"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Teamname",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Ivo Lüthi · 1 Person"
+   ],
+   "translation": [
+    "Yves Lugon · 1 personne"
+   ],
+   "style": "Teamname"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Legende Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7 pt fett Sperrung 160 #64748b"
+   ],
+   "source": [
+    "LEGENDE"
+   ],
+   "translation": [
+    "LÉGENDE"
+   ]
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Geschäftsleitung"
+   ],
+   "translation": [
+    "Direction"
+   ]
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Abteilungsleitung"
+   ],
+   "translation": [
+    "Départements"
+   ]
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Team mit Leitung und Grösse"
+   ],
+   "translation": [
+    "Équipe, responsable et effectif"
+   ]
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #1e293b"
+   ],
+   "source": [
+    "Stabsstelle"
+   ],
+   "translation": [
+    "Fonction d’état-major"
+   ]
+  },
+  {
+   "key": "text/2/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 22 pt fett #1e3a8a"
+   ],
+   "source": [
+    "Organigramm"
+   ],
+   "translation": [
+    "Organigramme"
+   ]
+  },
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 9.5 pt #64748b"
+   ],
+   "source": [
+    "Tellenbach Gebäudetechnik AG · Stand Januar [YYYY]"
+   ],
+   "translation": [
+    "Perrin Technique du bâtiment SA · État janvier [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kennzahl Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #64748b"
+   ],
+   "source": [
+    "Personen"
+   ],
+   "translation": [
+    "personnes"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kennzahl Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #64748b"
+   ],
+   "source": [
+    "Abteilungen"
+   ],
+   "translation": [
+    "départements"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Organigramm",
+   "object": "Kennzahl Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.5 pt #64748b"
+   ],
+   "source": [
+    "Teams"
+   ],
+   "translation": [
+    "équipes"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Organigramm",
+   "kind": "name",
+   "page": 1,
+   "source": "Organigramm",
+   "translation": "Organigramme",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Linien",
+   "kind": "name",
+   "page": 1,
+   "source": "Linien",
+   "translation": "Lignes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Verbindung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verbindung",
+   "translation": "Liaison",
+   "info": "Kurve (22×)"
+  },
+  {
+   "key": "name/Verbindung Stab",
+   "kind": "name",
+   "page": 1,
+   "source": "Verbindung Stab",
+   "translation": "Liaison état-major",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kästen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästen",
+   "translation": "Cadres",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kasten Geschäftsleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kasten Geschäftsleitung",
+   "translation": "Cadre direction",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kasten Stab",
+   "kind": "name",
+   "page": 1,
+   "source": "Kasten Stab",
+   "translation": "Cadre état-major",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kasten Abteilung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kasten Abteilung",
+   "translation": "Cadre département",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Kasten Team",
+   "kind": "name",
+   "page": 1,
+   "source": "Kasten Team",
+   "translation": "Cadre équipe",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text"
+  },
+  {
+   "key": "name/Funktion",
+   "kind": "name",
+   "page": 1,
+   "source": "Funktion",
+   "translation": "Fonction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Teamtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Teamtitel",
+   "translation": "Titre d’équipe",
+   "info": "Text (13×)"
+  },
+  {
+   "key": "name/Teamname",
+   "kind": "name",
+   "page": 1,
+   "source": "Teamname",
+   "translation": "Nom d’équipe",
+   "info": "Text (13×)"
+  },
+  {
+   "key": "name/Kastentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kastentitel",
+   "translation": "Titre de cadre",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kastenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Kastenname",
+   "translation": "Nom de cadre",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Legende",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende",
+   "translation": "Légende",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Legende Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Titel",
+   "translation": "Titre légende",
+   "info": "Text"
+  },
+  {
+   "key": "name/Legende Farbe",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Farbe",
+   "translation": "Pastille légende",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Legende Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Text",
+   "translation": "Texte légende",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kennzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahl",
+   "translation": "Chiffre clé",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kennzahl Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahl Text",
+   "translation": "Texte chiffre clé",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filet d’en-tête",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Kastentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kastentitel",
+   "translation": "Titre de cadre"
+  },
+  {
+   "key": "style/paragraph/Kastenname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kastenname",
+   "translation": "Nom de cadre"
+  },
+  {
+   "key": "style/paragraph/Teamtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Teamtitel",
+   "translation": "Titre d’équipe"
+  },
+  {
+   "key": "style/paragraph/Teamname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Teamname",
+   "translation": "Nom d’équipe"
+  },
+  {
+   "key": "style/paragraph/Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung",
+   "translation": "Mention"
+  }
+ ]
+}

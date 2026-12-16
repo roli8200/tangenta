@@ -1,0 +1,566 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Osterflyer-Hof.vte",
+  "sourceHash": "432d144778e68bd5",
+  "language": "it",
+  "title": {
+    "source": "Osterflyer Ostermarkt und Eiersuche",
+    "translation": "Volantino di Pasqua – Fattoria"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster Two 50 pt fett kursiv #2F4F2A"
+      ],
+      "source": [
+        "Ostermarkt"
+      ],
+      "translation": [
+        "Pasqua"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 12.5 pt fett #5E8C4A"
+      ],
+      "source": [
+        "& grosse Eiersuche für Kinder"
+      ],
+      "translation": [
+        "Mercatino & caccia alle uova per bambini"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Tag",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 6.2 pt fett Sperrung 80 #2F4F2A"
+      ],
+      "source": [
+        "OSTERSAMSTAG"
+      ],
+      "translation": [
+        "SABATO SANTO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 6.2 pt fett Sperrung 40 #2F4F2A"
+      ],
+      "source": [
+        "MÄRZ · 10–16 UHR"
+      ],
+      "translation": [
+        "MARZO · ORE 10–16"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit 10.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt fett #2F4F2A"
+      ],
+      "source": [
+        "10.00"
+      ],
+      "translation": [
+        "10.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Markt mit Hofprodukten, Zopf u",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt #3B3A36"
+      ],
+      "source": [
+        "Markt mit Hofprodukten, Zopf und Osterbrot"
+      ],
+      "translation": [
+        "Prodotti della fattoria, treccia e pane pasquale"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit 11.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt fett #2F4F2A"
+      ],
+      "source": [
+        "11.00"
+      ],
+      "translation": [
+        "11.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Eiersuche im Obstgarten (bis 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt #3B3A36"
+      ],
+      "source": [
+        "Eiersuche im Obstgarten (bis 6 Jahre)"
+      ],
+      "translation": [
+        "Caccia alle uova nel frutteto (fino a 6 anni)"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt fett #2F4F2A"
+      ],
+      "source": [
+        "14.00"
+      ],
+      "translation": [
+        "14.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Eiersuche für Kinder von 7 bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt #3B3A36"
+      ],
+      "source": [
+        "Eiersuche für Kinder von 7 bis 10 Jahren"
+      ],
+      "translation": [
+        "Caccia alle uova per bambini dai 7 ai 10 anni"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit ganztags",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt fett #2F4F2A"
+      ],
+      "source": [
+        "ganztags"
+      ],
+      "translation": [
+        "tutto il dì"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Eierfärben, Streichelzoo und H",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt #3B3A36"
+      ],
+      "source": [
+        "Eierfärben, Streichelzoo und Hofbeizli"
+      ],
+      "translation": [
+        "Pittura delle uova, minizoo e ristoro in fattoria"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 7.6 pt fett #5E8C4A"
+      ],
+      "source": [
+        "Eintritt frei · Körbchen mitbringen · bei Regen in der Scheune"
+      ],
+      "translation": [
+        "Ingresso libero · cestino da portare · se piove, nel fienile"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Hof Sonnmatt · Familie Gerber"
+      ],
+      "translation": [
+        "Fattoria Pratosole · Famiglia Rusconi"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 7 pt #E7F0DF"
+      ],
+      "source": [
+        "Sonnmattweg 12 · 8999 Talwil · 052 555 01 23 · hof-sonnmatt.ch"
+      ],
+      "translation": [
+        "Via Pratosole 12 · 6855 Stabio · 091 555 01 23 · fattoria-pratosole.ch"
+      ]
+    },
+    {
+      "key": "qr/60/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://hof-sonnmatt.ch",
+      "translation": "https://fattoria-pratosole.ch"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Eiersuche",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Eiersuche",
+      "translation": "Foto caccia alle uova",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Wellenkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Wellenkante",
+      "translation": "Bordo ondulato",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Deko-Ei rosa",
+      "kind": "name",
+      "page": 1,
+      "source": "Deko-Ei rosa",
+      "translation": "Uovo deco rosa",
+      "info": "Gruppe, Ellipse (2×)"
+    },
+    {
+      "key": "name/Muster",
+      "kind": "name",
+      "page": 1,
+      "source": "Muster",
+      "translation": "Motivo",
+      "info": "SuperClip (7×)"
+    },
+    {
+      "key": "name/Ei Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ei Rahmen",
+      "translation": "Contorno uovo",
+      "info": "Ellipse (7×)"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Nastro",
+      "info": "Rechteck (7×)"
+    },
+    {
+      "key": "name/Deko-Ei blau",
+      "kind": "name",
+      "page": 1,
+      "source": "Deko-Ei blau",
+      "translation": "Uovo deco blu",
+      "info": "Gruppe, Ellipse (2×)"
+    },
+    {
+      "key": "name/Deko-Ei gelb",
+      "kind": "name",
+      "page": 1,
+      "source": "Deko-Ei gelb",
+      "translation": "Uovo deco giallo",
+      "info": "Gruppe, Ellipse (2×)"
+    },
+    {
+      "key": "name/Datumskreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Datumskreis",
+      "translation": "Cerchio data",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Datumsring",
+      "kind": "name",
+      "page": 1,
+      "source": "Datumsring",
+      "translation": "Anello data",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag",
+      "translation": "Giorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Zahl",
+      "translation": "Data numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat",
+      "translation": "Mese",
+      "info": "Text"
+    },
+    {
+      "key": "names/Ei {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Ei {}",
+      "translation": "Uovo {}",
+      "info": "Namensmuster für 8 Objekte (Ei 1 … Ei 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm",
+      "translation": "Programma",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zeit {}",
+      "translation": "Ora {}",
+      "info": "Namensmuster für 3 Objekte (Zeit 10.00 … Zeit 14.00); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Markt mit Hofprodukten, Zopf u",
+      "kind": "name",
+      "page": 1,
+      "source": "Markt mit Hofprodukten, Zopf u",
+      "translation": "Voce mercatino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Eiersuche im Obstgarten (bis 6",
+      "kind": "name",
+      "page": 1,
+      "source": "Eiersuche im Obstgarten (bis 6",
+      "translation": "Voce caccia fino a 6 anni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Eiersuche für Kinder von 7 bis",
+      "kind": "name",
+      "page": 1,
+      "source": "Eiersuche für Kinder von 7 bis",
+      "translation": "Voce caccia 7–10 anni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit ganztags",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit ganztags",
+      "translation": "Ora tutto il dì",
+      "info": "Text"
+    },
+    {
+      "key": "name/Eierfärben, Streichelzoo und H",
+      "kind": "name",
+      "page": 1,
+      "source": "Eierfärben, Streichelzoo und H",
+      "translation": "Voce pittura uova",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Fascia piè di pagina",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code",
+      "translation": "Codice QR",
+      "info": "QR-Code"
+    },
+    {
+      "key": "style/paragraph/Programm Zeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Zeit",
+      "translation": "Ora programma"
+    },
+    {
+      "key": "style/paragraph/Programm Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Text",
+      "translation": "Testo programma"
+    }
+  ]
+}

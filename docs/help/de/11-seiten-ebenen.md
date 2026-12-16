@@ -26,6 +26,39 @@ Die Seitenbefehle finden Sie im Menü **Layout**, im Kontextmenü eines Seitenre
 
 Am schnellsten ordnen Sie Seiten um, indem Sie einen Seitenreiter an eine neue Stelle ziehen.
 
+### Seiten einfügen {#dlg-insert-pages}
+
+**Layout > Seite einfügen** (auch **Seiten einfügen …** im Kontextmenü eines Seitenreiters oder im Andockfenster Seiten):
+
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Anzahl Seiten:** | wie viele leere Seiten (1 bis 999) | 1 |
+| **Einfügen:** | **Davor** oder **Danach** | Danach |
+| **Seite:** | vor bzw. nach welcher Seite | die aktuelle |
+
+In einem mehrsprachigen Dokument entstehen die neuen Seiten in allen Sprachen.
+
+### Seite duplizieren {#dlg-duplicate-page}
+
+**Layout > Seite duplizieren …** kopiert die aktuelle Seite:
+
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Neue Seite einfügen:** | **Vor der ausgewählten Seite** oder **Nach der ausgewählten Seite** | Nach |
+| **Nur Ebenen kopieren** | eine leere Seite mit denselben Ebenen | |
+| **Ebenen und Inhalt kopieren** | eine vollständige Kopie mit allen Objekten | ein |
+
+### Seite verschieben {#dlg-move-page}
+
+**Layout > Seite verschieben …** setzt eine Seite an eine andere Stelle:
+
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Seite:** | welche Seite (Nummer) | die aktuelle |
+| **Neue Position:** | an welche Stelle sie kommt; die übrigen rücken nach | die aktuelle |
+
+Schneller geht es, wenn Sie den Seitenreiter oder die Miniatur im Andockfenster Seiten an die neue Stelle ziehen.
+
 > **Tipp:** Haben Sie versehentlich eine Seite gelöscht, holt **Bearbeiten > Rückgängig** sie zurück.
 
 ### Seitengrösse
@@ -35,7 +68,7 @@ Ist nichts ausgewählt, zeigt die Eigenschaftsleiste beim Auswahlwerkzeug die Se
 | Feld | Wirkung |
 |---|---|
 | **Papierformat** | Normformat wie A4 oder **Benutzerdefiniert** |
-| **Seitenbreite**, **Seitenhöhe** | eigene Masse |
+| **Seitenbreite**, **Seitenhöhe** | eigene Masse; die Seite wächst bzw. schrumpft nach allen Seiten gleich, der Inhalt bleibt in der Mitte |
 | **Hochformat**, **Querformat** | Ausrichtung |
 | **Alle Seiten** / **Aktuelle Seite** | ob die Grösse für alle Seiten oder nur für die aktuelle gilt |
 | **Einheiten:** | Masseinheit für Lineale und alle Zahlenfelder |
@@ -79,6 +112,8 @@ Die Anordnung stellen Sie im Andockfenster **Seiten** unter dem Zahnrad ein.
 
 ## Buchansicht {#book-view}
 
+> **Abläufe:** Schritt für Schritt unter [Buch und lange Dokumente](18-ablaeufe.md#workflow-book) und [Heft mit Rückendrahtheftung](18-ablaeufe.md#workflow-booklet).
+
 **Ansicht > Buchansicht** zeigt das Dokument wie ein Büchlein, das vor Ihnen auf dem Tisch liegt. Am Anfang sehen Sie nur die Titelseite; die Kante rechts zeigt die Seiten, die noch folgen. Danach liegen jeweils zwei Seiten offen nebeneinander: 2 und 3, 4 und 5 … Die letzte Seite (Rückseite) liegt allein links.
 
 - **Umblättern:** Klicken Sie auf das Eselsohr unten rechts; es hebt sich, wenn die Maus darüber steht. Das Blatt dreht sich um den Rücken, danach liegt die nächste Doppelseite vor Ihnen. Das Eselsohr unten links blättert zurück. `Bild ab` und `Bild auf` blättern ebenso.
@@ -99,14 +134,18 @@ Die Masterseite enthält alles, was auf **jeder** Seite erscheinen soll, etwa Lo
 
 Ist ein Objekt der Masterseite ausgewählt, zeigt die Statusleiste den Zusatz «(Masterseite)». Im [Objekt-Manager](#docker-objects) steht die Masterseite zuoberst.
 
+Eine Seite dieses oder eines anderen Dokuments lässt sich auch als verknüpftes Objekt auf eine andere Seite setzen, etwa eine Anzeige in einer Zeitschrift oder ein Flyer verkleinert in einer Übersicht: siehe [Seite platzieren](12-dateien.md#dlg-place-page).
+
 ## Mehrsprachige Dokumente {#languages}
+
+> **Ablauf:** Schritt für Schritt unter [Mehrsprachige Dokumente](18-ablaeufe.md#workflow-languages).
 
 Ein Dokument kann es in mehreren Sprachen geben, zum Beispiel einen Prospekt auf Deutsch, Englisch und Französisch. Jede Seite existiert dann in jeder Sprache als eigene Seite: Texte, Bilder und Lage lassen sich je Sprache frei ändern, das Seitenlayout bleibt gemeinsam.
 
-### Sprache anlegen
+### Sprache anlegen {#dlg-new-language}
 
-1. Wählen Sie **Layout > Sprachen > Neue Sprache …**.
-2. Beim ersten Mal wählen Sie die Sprache des Dokuments (zum Beispiel «Deutsch (Schweiz)»), dann die neue Sprache.
+1. Wählen Sie **Layout > Sprachen > Neue Sprache …** (oder «+» in der Sprachleiste). Der Dialog **Neue Sprache** erklärt oben: Jede Seite wird als Kopie in der neuen Sprache angelegt; Texte, Bilder und Lage lassen sich danach je Sprache frei ändern, neue Seiten gibt es automatisch in allen Sprachen.
+2. **Sprache des Dokuments:** Beim ersten Mal wählen Sie die Sprache, in der das Dokument geschrieben ist (zum Beispiel «Deutsch (Schweiz)»); danach steht sie nur noch da. **Neue Sprache:** wählen Sie die Zielsprache; die Liste schlägt eine Sprache vor, die es im Dokument noch nicht gibt.
 3. Mit **Gleich alle Seiten mit der KI übersetzen** übersetzt TANGENTA alle Seiten mit dem KI-Zugang aus **Extras > Optionen > Global > KI** (siehe [KI](09-ki.md)). Ohne diesen Haken legt es jede Seite als Kopie an; Sie übersetzen später Seite für Seite oder von Hand.
 
 ### Sprache wechseln
@@ -175,7 +214,17 @@ Der **Objekt-Manager** (**Fenster > Andockfenster > Objekt-Manager**) zeigt den 
 - Gruppen lassen sich aufklappen («Gruppe aus 3 Objekten»).
 - Objekte mit eigenem Namen erscheinen unter diesem Namen. Den Namen vergeben Sie im Andockfenster [Objekteigenschaften](05-fuellung-kontur.md#docker-properties).
 - Ausgeblendete Ebenen erscheinen grau, die aktive Ebene fett.
-- Die Leiste über dem Baum enthält die Befehle für [Ebenen](#layers).
+- Die Leiste über dem Baum enthält die Befehle für [Ebenen](#layers):
+
+| Knopf | Wirkung |
+|---|---|
+| **Neue Ebene** | legt über der aktiven Ebene eine neue an |
+| **Neue Masterebene (auf allen Seiten)** | legt eine Ebene der Masterseite an; ihr Inhalt erscheint auf allen Seiten |
+| **Ebene löschen** | entfernt die Ebene mit ihrem Inhalt (die letzte Ebene einer Seite bleibt) |
+| **Ebene nach oben**, **Ebene nach unten** | ändern die Reihenfolge der Ebenen |
+| **Auswahl auf die aktive Ebene verschieben** | legt die gewählten Objekte in die aktive Ebene |
+
+Rechts neben jeder Ebene schalten drei Symbole **Sichtbar**/**Verborgen**, **Wird gedruckt und exportiert**/**Wird nicht gedruckt** und **Bearbeitbar**/**Gesperrt** um. Ein Klick auf den Namen macht eine Ebene zur aktiven Ebene (neue Objekte kommen dorthin), ein Doppelklick benennt Ebenen und Objekte um.
 
 Ein Klick auf einen Eintrag wählt das Objekt aus; mit `Strg`+Klick oder `Umschalt`+Klick wählen Sie mehrere. Liegt das Objekt auf einer anderen Seite, wechselt TANGENTA dorthin. Umgekehrt markiert der Objekt-Manager immer, was Sie auf der Zeichenfläche auswählen – praktisch, um ein verdecktes Objekt zu finden.
 
@@ -205,12 +254,23 @@ auch **Seitenzahl auf allen Seiten** und **Inhaltsverzeichnis …**:
 | **Datum (heute)** | das heutige Datum beim Anzeigen, Drucken und Exportieren |
 | **Dateiname** | der Name der Datei ohne Endung |
 | **Fussnote …** | eine Fussnote: im Text eine hochgestellte Nummer (fortlaufend durch das ganze Dokument), unten im Mengentextrahmen eine kurze Trennlinie und der Fussnotentext in kleinerer Schrift; der Text darüber rückt entsprechend zusammen. Zum Ändern die Fussnote löschen und neu einfügen. |
-| **Querverweis …** | Verweis auf einen Absatz mit Absatzstil (z. B. eine Überschrift): «siehe Seite 12», nur die Seitenzahl, der Text des Ziels oder «‹Text›, Seite 12». Seite und Text bleiben aktuell, auch wenn sich das Ziel verschiebt oder umbenannt wird; fehlt das Ziel, steht «??». |
+| **Querverweis …** | Verweis auf einen Absatz mit Absatzstil (z. B. eine Überschrift), siehe [Querverweis](#dlg-cross-reference) |
 
 Beim Bearbeiten steht eine Variable als Schild, z. B. «‹Kolumnentitel: Überschrift 1›», sonst ihr Wert. Ein Kolumnentitel
 gehört meist auf die Masterseite (Kopfzeile): dann zeigt jede Seite das Kapitel, in dem sie liegt, und er folgt sofort,
 wenn Sie eine Überschrift ändern. Im Gegensatz zu den Datumsfeldern in Vorlagen ([DD], [MMM] …), die beim Öffnen der
 Vorlage einmal eingesetzt werden, bleiben Textvariablen lebendig. Beim Übersetzen einer Seite bleiben sie erhalten.
+
+### Querverweis {#dlg-cross-reference}
+
+**Text > Einfügen > Querverweis …** (beim Schreiben auch im Kontextmenü) setzt an der Schreibmarke einen Verweis auf einen anderen Absatz. Der Dialog **Querverweis** listet die möglichen Ziele: alle Absätze mit einem Absatzstil, etwa Überschriften, je als «S. 3 · Überschrift 1 · Anfahrt» (Seite, Stil, Text).
+
+| Feld | Wirkung |
+|---|---|
+| Liste | das Ziel; ein Doppelklick übernimmt es gleich |
+| **Form:** | **siehe Seite 12**, **Seitenzahl: 12** (nur die Zahl), **Text des Ziels** oder **«Text», Seite 12** |
+
+Seite und Text bleiben aktuell, auch wenn sich das Ziel verschiebt oder umbenannt wird; fehlt das Ziel, steht «??». Gibt es keinen Absatz mit Absatzstil, ist **OK** grau: Legen Sie zuerst Überschriften mit einem [Absatzstil](06-text.md#docker-styles) an.
 
 ## Inhaltsverzeichnis {#toc}
 
@@ -271,7 +331,7 @@ Auf der obersten Seite **Hilfslinien** stellen Sie **Hilfslinien anzeigen**, **A
 
 [Video: Buchumschlag mit Tropfenform gestalten – Smart-Füllung und Hilfslinien](https://www.youtube.com/watch?v=mnA88k2pVYM)
 
-## Gitter
+## Gitter {#grid}
 
 Das Dokumentgitter ist ein regelmässiges Raster über der Seite.
 
@@ -289,7 +349,7 @@ Einstellungen unter **Extras > Optionen … > Dokument > Gitter**:
 
 Auf derselben Seite stellen Sie das [Grundlinienraster](06-text.md#baseline-grid) für Mengentext und das **Pixelgitter** ein. Das Pixelgitter erscheint erst ab 800 % Vergrösserung; **An Pixel ausrichten** lässt Objekte an ganzen Pixeln einrasten.
 
-## Lineale
+## Lineale {#rulers}
 
 **Ansicht > Lineale** blendet die Lineale oben und links ein und aus. Sie zeigen die Masse in der Einheit des Dokuments und die Mausposition.
 
@@ -310,3 +370,7 @@ Unter **Extras > Optionen … > Dokument > Lineale**:
 | **Zeichnungsmassstab** – **1 mm auf der Seite entspricht (mm):** | für Pläne im Massstab: bei 100 zeigen Lineale und Statusleiste die wirklichen Masse für 1:100 |
 
 Bearbeiten Sie Mengentext, setzen Sie im oberen Lineal Tabulatoren, siehe [Text](06-text.md).
+
+### Lineale kalibrieren {#dlg-calibrate-rulers}
+
+Damit 100 % Zoom der echten Grösse entspricht, gleichen Sie das Lineal am Bildschirm einmal mit einem echten Lineal ab: **Extras > Optionen … > Arbeitsbereich > Hilfsmittelpalette > Zoom/Schwenken**, Knopf **Lineale kalibrieren …**. Halten Sie ein Lineal an den Bildschirm und stellen Sie die Grösse in Prozent so ein, dass die Zentimeter des gezeichneten Lineals mit dem echten übereinstimmen. **OK** übernimmt den Wert; er gilt für alle Dokumente.

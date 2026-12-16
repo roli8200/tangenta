@@ -1,0 +1,1360 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Kaffeeetikett-Beutel.vte",
+ "sourceHash": "ab1ad15d4c67ebc2",
+ "language": "en",
+ "title": {
+  "source": "Kaffeebeutel-Etiketten",
+  "translation": "Coffee bag labels"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 30 pt #1d1b19"
+   ],
+   "source": [
+    "ORMA"
+   ],
+   "translation": [
+    "ORMA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7 pt fett Sperrung 260 #1d1b19"
+   ],
+   "source": [
+    "KAFFEERÖSTEREI"
+   ],
+   "translation": [
+    "COFFEE ROASTERS"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 9.5 pt #c8a57a"
+   ],
+   "source": [
+    "250 g"
+   ],
+   "translation": [
+    "250 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Herkunft",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 19 pt #1d1b19"
+   ],
+   "source": [
+    "KOLUMBIEN"
+   ],
+   "translation": [
+    "COLOMBIA"
+   ],
+   "style": "Herkunft"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Details",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 8 pt #1d1b19"
+   ],
+   "source": [
+    "Huila · Caturra · gewaschen"
+   ],
+   "translation": [
+    "Huila · Caturra · washed"
+   ],
+   "style": "Details"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Röstgrad",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.8 pt fett Sperrung 120 #1d1b19"
+   ],
+   "source": [
+    "RÖSTGRAD"
+   ],
+   "translation": [
+    "ROAST"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Skala hell",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.4 pt #1d1b19"
+   ],
+   "source": [
+    "hell"
+   ],
+   "translation": [
+    "light"
+   ],
+   "style": "Skala"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Skala dunkel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.4 pt #1d1b19"
+   ],
+   "source": [
+    "dunkel"
+   ],
+   "translation": [
+    "dark"
+   ],
+   "style": "Skala"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Aromen",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.8 pt fett Sperrung 120 #1d1b19"
+   ],
+   "source": [
+    "AROMEN"
+   ],
+   "translation": [
+    "FLAVOURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Aroma",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.6 pt #1d1b19"
+   ],
+   "source": [
+    "Karamell"
+   ],
+   "translation": [
+    "Caramel"
+   ],
+   "style": "Legende"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Aroma",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.6 pt #1d1b19"
+   ],
+   "source": [
+    "Rote Beeren"
+   ],
+   "translation": [
+    "Red berries"
+   ],
+   "style": "Legende"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Aroma",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.6 pt #1d1b19"
+   ],
+   "source": [
+    "Kakao"
+   ],
+   "translation": [
+    "Cocoa"
+   ],
+   "style": "Legende"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Zubereitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 10 pt #f3e6d3"
+   ],
+   "source": [
+    "ZUBEREITUNG"
+   ],
+   "translation": [
+    "BREWING"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7 pt fett #f3e6d3"
+   ],
+   "source": [
+    "KOLUMBIEN · 250 g"
+   ],
+   "translation": [
+    "COLOMBIA · 250 g"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.8 pt fett #1d1b19"
+   ],
+   "source": [
+    "FILTER"
+   ],
+   "translation": [
+    "FILTER"
+   ],
+   "style": "Methode"
+  },
+  {
+   "key": "text/48/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.5 pt #1d1b19"
+   ],
+   "source": [
+    "60 g pro Liter Wasser, 94 °C"
+   ],
+   "translation": [
+    "60 g per litre of water, 94 °C"
+   ],
+   "style": "Anleitung"
+  },
+  {
+   "key": "text/48/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.8 pt fett #1d1b19"
+   ],
+   "source": [
+    "ESPRESSO"
+   ],
+   "translation": [
+    "ESPRESSO"
+   ],
+   "style": "Methode"
+  },
+  {
+   "key": "text/48/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.5 pt #1d1b19"
+   ],
+   "source": [
+    "18 g für 36 g, 27 Sekunden"
+   ],
+   "translation": [
+    "18 g for 36 g, 27 seconds"
+   ],
+   "style": "Anleitung"
+  },
+  {
+   "key": "text/48/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.8 pt fett #1d1b19"
+   ],
+   "source": [
+    "FRENCH PRESS"
+   ],
+   "translation": [
+    "FRENCH PRESS"
+   ],
+   "style": "Methode"
+  },
+  {
+   "key": "text/48/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.5 pt #1d1b19"
+   ],
+   "source": [
+    "4 Minuten ziehen lassen"
+   ],
+   "translation": [
+    "Steep for 4 minutes"
+   ],
+   "style": "Anleitung"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.2 pt fett Sperrung 60 #1d1b19"
+   ],
+   "source": [
+    "GERÖSTET AM"
+   ],
+   "translation": [
+    "ROASTED ON"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.2 pt fett Sperrung 60 #1d1b19"
+   ],
+   "source": [
+    "HALTBAR BIS"
+   ],
+   "translation": [
+    "BEST BEFORE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.2 pt fett Sperrung 60 #1d1b19"
+   ],
+   "source": [
+    "INHALT 250 g"
+   ],
+   "translation": [
+    "NET WEIGHT 250 g"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 78×7 mm",
+   "runs": [
+    "Courier Prime 5.6 pt #1d1b19"
+   ],
+   "source": [
+    "ORMA Kaffeerösterei · Kornhausweg 9 · 3011 Bern · orma-kaffee.ch"
+   ],
+   "translation": [
+    "ORMA Coffee Roasters · Kornhausweg 9 · 3011 Bern · orma-coffee.ch"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 30 pt #f3e6d3"
+   ],
+   "source": [
+    "ORMA"
+   ],
+   "translation": [
+    "ORMA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7 pt fett Sperrung 260 #f3e6d3"
+   ],
+   "source": [
+    "KAFFEERÖSTEREI"
+   ],
+   "translation": [
+    "COFFEE ROASTERS"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 9.5 pt #1d1b19"
+   ],
+   "source": [
+    "250 g"
+   ],
+   "translation": [
+    "250 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Herkunft",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 19 pt #f3e6d3"
+   ],
+   "source": [
+    "ÄTHIOPIEN"
+   ],
+   "translation": [
+    "ETHIOPIA"
+   ],
+   "style": "Herkunft"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Details",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 8 pt #f3e6d3"
+   ],
+   "source": [
+    "Sidama · Heirloom · natur"
+   ],
+   "translation": [
+    "Sidama · Heirloom · natural"
+   ],
+   "style": "Details"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Röstgrad",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.8 pt fett Sperrung 120 #f3e6d3"
+   ],
+   "source": [
+    "RÖSTGRAD"
+   ],
+   "translation": [
+    "ROAST"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Skala hell",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.4 pt #f3e6d3"
+   ],
+   "source": [
+    "hell"
+   ],
+   "translation": [
+    "light"
+   ],
+   "style": "Skala"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Skala dunkel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.4 pt #f3e6d3"
+   ],
+   "source": [
+    "dunkel"
+   ],
+   "translation": [
+    "dark"
+   ],
+   "style": "Skala"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Aromen",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.8 pt fett Sperrung 120 #f3e6d3"
+   ],
+   "source": [
+    "AROMEN"
+   ],
+   "translation": [
+    "FLAVOURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Aroma",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.6 pt #f3e6d3"
+   ],
+   "source": [
+    "Blaubeere"
+   ],
+   "translation": [
+    "Blueberry"
+   ],
+   "style": "Legende"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Aroma",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.6 pt #f3e6d3"
+   ],
+   "source": [
+    "Jasmin"
+   ],
+   "translation": [
+    "Jasmine"
+   ],
+   "style": "Legende"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Aroma",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.6 pt #f3e6d3"
+   ],
+   "source": [
+    "Zitrone"
+   ],
+   "translation": [
+    "Lemon"
+   ],
+   "style": "Legende"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Zubereitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Alfa Slab One 10 pt #f3e6d3"
+   ],
+   "source": [
+    "ZUBEREITUNG"
+   ],
+   "translation": [
+    "BREWING"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 7 pt fett #f3e6d3"
+   ],
+   "source": [
+    "ÄTHIOPIEN · 250 g"
+   ],
+   "translation": [
+    "ETHIOPIA · 250 g"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.8 pt fett #f3e6d3"
+   ],
+   "source": [
+    "FILTER"
+   ],
+   "translation": [
+    "FILTER"
+   ],
+   "style": "Methode"
+  },
+  {
+   "key": "text/105/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.5 pt #f3e6d3"
+   ],
+   "source": [
+    "60 g pro Liter Wasser, 94 °C"
+   ],
+   "translation": [
+    "60 g per litre of water, 94 °C"
+   ],
+   "style": "Anleitung"
+  },
+  {
+   "key": "text/105/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.8 pt fett #f3e6d3"
+   ],
+   "source": [
+    "ESPRESSO"
+   ],
+   "translation": [
+    "ESPRESSO"
+   ],
+   "style": "Methode"
+  },
+  {
+   "key": "text/105/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.5 pt #f3e6d3"
+   ],
+   "source": [
+    "18 g für 36 g, 27 Sekunden"
+   ],
+   "translation": [
+    "18 g for 36 g, 27 seconds"
+   ],
+   "style": "Anleitung"
+  },
+  {
+   "key": "text/105/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.8 pt fett #f3e6d3"
+   ],
+   "source": [
+    "FRENCH PRESS"
+   ],
+   "translation": [
+    "FRENCH PRESS"
+   ],
+   "style": "Methode"
+  },
+  {
+   "key": "text/105/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Zubereitung",
+   "info": "Mengentext 45×30 mm",
+   "runs": [
+    "Courier Prime 6.5 pt #f3e6d3"
+   ],
+   "source": [
+    "4 Minuten ziehen lassen"
+   ],
+   "translation": [
+    "Steep for 4 minutes"
+   ],
+   "style": "Anleitung"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.2 pt fett Sperrung 60 #f3e6d3"
+   ],
+   "source": [
+    "GERÖSTET AM"
+   ],
+   "translation": [
+    "ROASTED ON"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.2 pt fett Sperrung 60 #f3e6d3"
+   ],
+   "source": [
+    "HALTBAR BIS"
+   ],
+   "translation": [
+    "BEST BEFORE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.2 pt fett Sperrung 60 #f3e6d3"
+   ],
+   "source": [
+    "INHALT 250 g"
+   ],
+   "translation": [
+    "NET WEIGHT 250 g"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 78×7 mm",
+   "runs": [
+    "Courier Prime 5.6 pt #f3e6d3"
+   ],
+   "source": [
+    "ORMA Kaffeerösterei · Kornhausweg 9 · 3011 Bern · orma-kaffee.ch"
+   ],
+   "translation": [
+    "ORMA Coffee Roasters · Kornhausweg 9 · 3011 Bern · orma-coffee.ch"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Courier Prime 6.4 pt #8c877f"
+   ],
+   "source": [
+    "Kaffee-Etiketten ORMA · Front 90 × 130 mm · Rücken 90 × 60 mm · Schnittlinie druckt nicht"
+   ],
+   "translation": [
+    "Coffee labels ORMA · front 90 × 130 mm · back 90 × 60 mm · cut line does not print"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenbogen",
+   "translation": "Label sheet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Etiketten",
+   "kind": "name",
+   "page": 1,
+   "source": "Etiketten",
+   "translation": "Labels",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Front Kolumbien",
+   "kind": "name",
+   "page": 1,
+   "source": "Front Kolumbien",
+   "translation": "Front Colombia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Etikettengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettengrund",
+   "translation": "Label background",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Frame",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Brand",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Markenzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Markenzusatz",
+   "translation": "Brand descriptor",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Bildkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildkreis",
+   "translation": "Image circle",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Kaffeekirschen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kaffeekirschen",
+   "translation": "Coffee cherries",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Gewichtsstempel",
+   "kind": "name",
+   "page": 1,
+   "source": "Gewichtsstempel",
+   "translation": "Weight stamp",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Gewicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Gewicht",
+   "translation": "Weight",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Herkunft",
+   "kind": "name",
+   "page": 1,
+   "source": "Herkunft",
+   "translation": "Origin",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Details",
+   "kind": "name",
+   "page": 1,
+   "source": "Details",
+   "translation": "Details",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Rubrik Röstgrad",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Röstgrad",
+   "translation": "Heading roast",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "names/Röstgrad {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Röstgrad {}",
+   "translation": "Roast level {}",
+   "info": "Namensmuster für 20 Objekte (Röstgrad 1 … Röstgrad 5); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Fuge",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuge",
+   "translation": "Groove",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Skala hell",
+   "kind": "name",
+   "page": 1,
+   "source": "Skala hell",
+   "translation": "Scale light",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Skala dunkel",
+   "kind": "name",
+   "page": 1,
+   "source": "Skala dunkel",
+   "translation": "Scale dark",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rubrik Aromen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Aromen",
+   "translation": "Heading flavours",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Aromenring",
+   "kind": "name",
+   "page": 1,
+   "source": "Aromenring",
+   "translation": "Flavour ring",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Ringsegment Karamell",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringsegment Karamell",
+   "translation": "Ring segment caramel",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ringsegment Rote Beeren",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringsegment Rote Beeren",
+   "translation": "Ring segment red berries",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ringsegment Kakao",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringsegment Kakao",
+   "translation": "Ring segment cocoa",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Legendenfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Legendenfeld",
+   "translation": "Legend swatch",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Aroma",
+   "kind": "name",
+   "page": 1,
+   "source": "Aroma",
+   "translation": "Flavour",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Rücken Kolumbien",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücken Kolumbien",
+   "translation": "Back Colombia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfband",
+   "translation": "Header band",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Rubrik Zubereitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Zubereitung",
+   "translation": "Heading brewing",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Sorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte",
+   "translation": "Variety",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Zubereitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Zubereitung",
+   "translation": "Brewing",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Trennlinie senkrecht",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie senkrecht",
+   "translation": "Vertical divider",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Field name",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Field line",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Contents",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Sender",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Front Äthiopien",
+   "kind": "name",
+   "page": 1,
+   "source": "Front Äthiopien",
+   "translation": "Front Ethiopia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ringsegment Blaubeere",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringsegment Blaubeere",
+   "translation": "Ring segment blueberry",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ringsegment Jasmin",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringsegment Jasmin",
+   "translation": "Ring segment jasmine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ringsegment Zitrone",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringsegment Zitrone",
+   "translation": "Ring segment lemon",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rücken Äthiopien",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücken Äthiopien",
+   "translation": "Back Ethiopia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Die line",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Cut line",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Sheet note",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Brand"
+  },
+  {
+   "key": "style/paragraph/Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung",
+   "translation": "Label"
+  },
+  {
+   "key": "style/paragraph/Gewicht",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gewicht",
+   "translation": "Weight"
+  },
+  {
+   "key": "style/paragraph/Herkunft",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Herkunft",
+   "translation": "Origin"
+  },
+  {
+   "key": "style/paragraph/Details",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Details",
+   "translation": "Details"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Heading"
+  },
+  {
+   "key": "style/paragraph/Skala",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Skala",
+   "translation": "Scale"
+  },
+  {
+   "key": "style/paragraph/Legende",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Legende",
+   "translation": "Legend"
+  },
+  {
+   "key": "style/paragraph/Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf",
+   "translation": "Header"
+  },
+  {
+   "key": "style/paragraph/Sorte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte",
+   "translation": "Variety"
+  },
+  {
+   "key": "style/paragraph/Methode",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Methode",
+   "translation": "Method"
+  },
+  {
+   "key": "style/paragraph/Anleitung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Anleitung",
+   "translation": "Instructions"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Field name"
+  },
+  {
+   "key": "style/paragraph/Absender",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Absender",
+   "translation": "Sender"
+  }
+ ]
+}

@@ -1,0 +1,549 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Instagram-Story-Kaffeeroesterei.vte",
+  "sourceHash": "eb6c9b39d3317d8c",
+  "language": "en",
+  "title": {
+    "source": "Instagram-Story Kaffeerösterei",
+    "translation": "Instagram story for a coffee roastery"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 19.5 pt fett Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "NEUE RÖSTUNG"
+      ],
+      "translation": [
+        "NEW ROAST"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk Medium 21 pt #F2E6D6"
+      ],
+      "source": [
+        "Rösterei Kornfeld"
+      ],
+      "translation": [
+        "Cornfield Roasters"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Aufkleber 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 18 pt fett Sperrung 150 #1C1410"
+      ],
+      "source": [
+        "NUR"
+      ],
+      "translation": [
+        "ONLY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Aufkleber 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 28.5 pt fett #1C1410"
+      ],
+      "source": [
+        "40 Säcke"
+      ],
+      "translation": [
+        "40 bags"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Aufkleber 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk Medium 16.5 pt #1C1410"
+      ],
+      "source": [
+        "diese Saison"
+      ],
+      "translation": [
+        "this season"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk Medium 25.5 pt #C8873E"
+      ],
+      "source": [
+        "Kaffee der Saison"
+      ],
+      "translation": [
+        "Coffee of the season"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 127.5 pt #F2E6D6"
+      ],
+      "source": [
+        "Äthiopien"
+      ],
+      "translation": [
+        "Ethiopia"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt #F2E6D6"
+      ],
+      "source": [
+        "Yirgacheffe  ·  gewaschen  ·  1900 m ü. M."
+      ],
+      "translation": [
+        "Yirgacheffe  ·  washed  ·  1,900 m altitude"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Note Text Bergamotte",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt fett #F2E6D6"
+      ],
+      "source": [
+        "Bergamotte"
+      ],
+      "translation": [
+        "Bergamot"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Note Text Pfirsich",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt fett #F2E6D6"
+      ],
+      "source": [
+        "Pfirsich"
+      ],
+      "translation": [
+        "Peach"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Note Text Blütenhonig",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt fett #F2E6D6"
+      ],
+      "source": [
+        "Blütenhonig"
+      ],
+      "translation": [
+        "Floral honey"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Packung",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt #F2E6D6"
+      ],
+      "source": [
+        "250 g Bohnen oder gemahlen"
+      ],
+      "translation": [
+        "250 g, whole bean or ground"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 33 pt fett #E8663D"
+      ],
+      "source": [
+        "CHF 16.50"
+      ],
+      "translation": [
+        "CHF 16.50"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Hinweis",
+      "info": "Mengentext 243.417×29.1042 mm",
+      "runs": [
+        "Space Grotesk 19.5 pt #BFAE9C"
+      ],
+      "source": [
+        "Ab Freitag im Laden an der Bahnhofstrasse 12 und im Webshop."
+      ],
+      "translation": [
+        "From Friday in our shop at Bahnhofstrasse 12 and online."
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Hinweis Profilzeile – hier nichts Wichtiges",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt fett #FF3B30"
+      ],
+      "source": [
+        "Profilzeile – hier nichts Wichtiges"
+      ],
+      "translation": [
+        "Profile bar – nothing important here"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Story",
+      "object": "Hinweis Antwortfeld / Link-Sticker",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 22.5 pt fett #FF3B30"
+      ],
+      "source": [
+        "Antwortfeld / Link-Sticker"
+      ],
+      "translation": [
+        "Reply field / link sticker"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Story",
+      "kind": "name",
+      "page": 1,
+      "source": "Story",
+      "translation": "Story",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Design",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Kaffee",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Kaffee",
+      "translation": "Coffee photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang unten",
+      "translation": "Bottom fade",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abdunklung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung oben",
+      "translation": "Top shade",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Label",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Label text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Brand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufkleber",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufkleber",
+      "translation": "Sticker",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufkleber Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufkleber Ring",
+      "translation": "Sticker ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Aufkleber {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Aufkleber {}",
+      "translation": "Sticker {}",
+      "info": "Namensmuster für 3 Objekte (Aufkleber 1 … Aufkleber 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachzeile",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Herkunft",
+      "kind": "name",
+      "page": 1,
+      "source": "Herkunft",
+      "translation": "Origin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Note Bergamotte",
+      "kind": "name",
+      "page": 1,
+      "source": "Note Bergamotte",
+      "translation": "Note bergamot",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Note Text Bergamotte",
+      "kind": "name",
+      "page": 1,
+      "source": "Note Text Bergamotte",
+      "translation": "Note text bergamot",
+      "info": "Text"
+    },
+    {
+      "key": "name/Note Pfirsich",
+      "kind": "name",
+      "page": 1,
+      "source": "Note Pfirsich",
+      "translation": "Note peach",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Note Text Pfirsich",
+      "kind": "name",
+      "page": 1,
+      "source": "Note Text Pfirsich",
+      "translation": "Note text peach",
+      "info": "Text"
+    },
+    {
+      "key": "name/Note Blütenhonig",
+      "kind": "name",
+      "page": 1,
+      "source": "Note Blütenhonig",
+      "translation": "Note floral honey",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Note Text Blütenhonig",
+      "kind": "name",
+      "page": 1,
+      "source": "Note Text Blütenhonig",
+      "translation": "Note text floral honey",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Rule",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Packung",
+      "kind": "name",
+      "page": 1,
+      "source": "Packung",
+      "translation": "Pack",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Price",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Notice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sichere Zonen (druckt nicht)",
+      "kind": "name",
+      "page": 1,
+      "source": "Sichere Zonen (druckt nicht)",
+      "translation": "Safe zones (does not print)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zone Profilzeile – hier nichts Wichtiges",
+      "kind": "name",
+      "page": 1,
+      "source": "Zone Profilzeile – hier nichts Wichtiges",
+      "translation": "Zone profile bar – nothing important here",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Profilzeile – hier nichts Wichtiges",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Profilzeile – hier nichts Wichtiges",
+      "translation": "Notice profile bar – nothing important here",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zone Antwortfeld / Link-Sticker",
+      "kind": "name",
+      "page": 1,
+      "source": "Zone Antwortfeld / Link-Sticker",
+      "translation": "Zone reply field / link sticker",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Antwortfeld / Link-Sticker",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Antwortfeld / Link-Sticker",
+      "translation": "Notice reply field / link sticker",
+      "info": "Text"
+    }
+  ]
+}

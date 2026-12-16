@@ -1,0 +1,7928 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Kalender/Familienplaner-2027.vte",
+ "sourceHash": "7415cc5d5ab7c6ef",
+ "language": "it",
+ "title": {
+  "source": "Familienplaner 2027 (Wandkalender)",
+  "translation": "Planner di famiglia 2027 (calendario murale)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 50 pt fett #26313a"
+   ],
+   "source": [
+    "Familienplaner"
+   ],
+   "translation": [
+    "Planner di famiglia"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 50 pt fett #2c78b8"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Untertitel",
+   "info": "Mengentext 175×22 mm",
+   "runs": [
+    "Open Sans 16 pt #7a8691"
+   ],
+   "source": [
+    "Wer macht wann was? Ein Kalender für die ganze Familie."
+   ],
+   "translation": [
+    "Chi fa cosa, e quando? Un calendario per tutta la famiglia."
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett Sperrung 200 #7a8691"
+   ],
+   "source": [
+    "FAMILIE"
+   ],
+   "translation": [
+    "FAMIGLIA"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Januar"
+   ],
+   "translation": [
+    "Gennaio"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Februar"
+   ],
+   "translation": [
+    "Febbraio"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "März"
+   ],
+   "translation": [
+    "Marzo"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "April"
+   ],
+   "translation": [
+    "Aprile"
+   ]
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Mai"
+   ],
+   "translation": [
+    "Maggio"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Juni"
+   ],
+   "translation": [
+    "Giugno"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Juli"
+   ],
+   "translation": [
+    "Luglio"
+   ]
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "August"
+   ],
+   "translation": [
+    "Agosto"
+   ]
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "September"
+   ],
+   "translation": [
+    "Settembre"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Oktober"
+   ],
+   "translation": [
+    "Ottobre"
+   ]
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "November"
+   ],
+   "translation": [
+    "Novembre"
+   ]
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 11 pt fett #26313a"
+   ],
+   "source": [
+    "Dezember"
+   ],
+   "translation": [
+    "Dicembre"
+   ]
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #2c78b8"
+   ],
+   "source": [
+    "Januar"
+   ],
+   "translation": [
+    "Gennaio"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/133/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/155/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/171/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/175/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/185/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/193/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/201/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/205/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/215/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/231/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #2c78b8"
+   ],
+   "source": [
+    "Februar"
+   ],
+   "translation": [
+    "Febbraio"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/232/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/233/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/254/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/258/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/262/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/266/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/271/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/276/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/280/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/284/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/288/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/292/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/296/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/301/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/306/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/310/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/314/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/318/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/322/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/326/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/331/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/336/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/340/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/344/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/348/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/352/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/356/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/361/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/366/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/382/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #2f8f4e"
+   ],
+   "source": [
+    "März"
+   ],
+   "translation": [
+    "Marzo"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/383/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/384/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/401/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/405/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/409/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/413/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/417/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/422/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/427/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/431/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/435/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/439/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/443/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/447/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/452/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/457/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/461/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/465/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/469/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/473/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/477/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/482/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/487/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/491/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/495/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/499/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/503/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/507/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/512/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/517/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/521/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/525/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/529/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/545/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #2f8f4e"
+   ],
+   "source": [
+    "April"
+   ],
+   "translation": [
+    "Aprile"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/546/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/547/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/564/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/568/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/573/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/578/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/582/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/586/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/590/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/594/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/598/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/603/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/608/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/612/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/616/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/620/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/624/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/628/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/633/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/638/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/642/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/646/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/650/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/654/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/658/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/663/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/668/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/672/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/676/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/680/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/684/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/688/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/704/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Mai"
+   ],
+   "translation": [
+    "Maggio"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/705/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/706/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/724/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/729/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/733/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/737/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/741/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/745/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/749/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/754/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/759/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/763/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/767/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/771/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/775/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/779/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/784/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/789/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/793/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/797/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/801/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/805/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/809/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/814/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/819/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/823/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/827/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/831/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/835/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/839/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/844/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/849/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2f8f4e"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/853/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/869/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #c98a00"
+   ],
+   "source": [
+    "Juni"
+   ],
+   "translation": [
+    "Giugno"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/870/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/871/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/888/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/892/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/896/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/900/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/905/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/910/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/914/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/918/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/922/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/926/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/930/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/935/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/940/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/944/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/948/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/952/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/956/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/960/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/965/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/970/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/974/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/978/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/982/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/986/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/990/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/995/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1000/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1004/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1008/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1012/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1028/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #c98a00"
+   ],
+   "source": [
+    "Juli"
+   ],
+   "translation": [
+    "Luglio"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/1029/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/1030/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/1047/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1051/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1056/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1061/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1065/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1069/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1073/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1077/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1081/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1086/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1091/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1095/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1099/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1103/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1107/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1111/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1116/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1121/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1125/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1129/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1133/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1137/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1141/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1146/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1151/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1155/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1159/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1163/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1167/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1171/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1176/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1192/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #c98a00"
+   ],
+   "source": [
+    "August"
+   ],
+   "translation": [
+    "Agosto"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/1193/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/1194/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/1212/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1216/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1220/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1224/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1228/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1232/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1237/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1242/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1246/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1250/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1254/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1258/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1262/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1267/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1272/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1276/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1280/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1284/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1288/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1292/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1297/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1302/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1306/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1310/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1314/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1318/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1322/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1327/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1332/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #c98a00"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1336/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1340/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1356/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d85f1a"
+   ],
+   "source": [
+    "September"
+   ],
+   "translation": [
+    "Settembre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/1357/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/1358/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/1375/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1379/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1383/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1388/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1393/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1397/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1401/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1405/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1409/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1413/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1418/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1423/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1427/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1431/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1435/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1439/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1443/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1448/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1453/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1457/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1461/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1465/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1469/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1473/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1478/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1483/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1487/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1491/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1495/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1499/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1515/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d85f1a"
+   ],
+   "source": [
+    "Oktober"
+   ],
+   "translation": [
+    "Ottobre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/1516/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/1517/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/1534/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1539/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1544/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1548/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1552/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1556/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1560/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1564/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1569/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1574/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1578/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1582/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1586/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1590/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1594/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1599/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1604/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1608/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1612/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1616/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1620/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1624/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1629/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1634/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1638/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1642/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1646/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1650/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1654/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1659/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1664/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1680/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d85f1a"
+   ],
+   "source": [
+    "November"
+   ],
+   "translation": [
+    "Novembre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/1681/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/1682/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/1699/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1703/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1707/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1711/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1715/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1720/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1725/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1729/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1733/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1737/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1741/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1745/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1750/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1755/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1759/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1763/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1767/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1771/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1775/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1780/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1785/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1789/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1793/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1797/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1801/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1805/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1810/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1815/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #d85f1a"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1819/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1823/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1839/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #2c78b8"
+   ],
+   "source": [
+    "Dezember"
+   ],
+   "translation": [
+    "Dicembre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/1840/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 44 pt fett #d9dee2"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/1841/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 7.5 pt fett Sperrung 160 #7a8691"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Kopf"
+  },
+  {
+   "key": "text/1858/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1862/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1866/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1871/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1876/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1880/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1884/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1888/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1892/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1896/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1901/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1906/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1910/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1914/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1918/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1922/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1926/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1931/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1936/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1940/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1944/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1948/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1952/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1956/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1961/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1966/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #2c78b8"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Do"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1970/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1974/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1978/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1982/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Gi"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/1986/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 8 pt fett #7a8691"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Deckblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckblatt",
+   "translation": "Copertina",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (13×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (13×)"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Immagine",
+   "info": "Bild (13×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Jahr",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahr",
+   "translation": "Anno",
+   "info": "Text (13×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nome campo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Linea campo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kachel Januar",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Januar",
+   "translation": "Riquadro gennaio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bild Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Monat",
+   "translation": "Immagine del mese",
+   "info": "Bild (12×)"
+  },
+  {
+   "key": "name/Farbe Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Monat",
+   "translation": "Colore del mese",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Monat",
+   "translation": "Mese",
+   "info": "Text (24×)"
+  },
+  {
+   "key": "name/Kachel Februar",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Februar",
+   "translation": "Riquadro febbraio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel März",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel März",
+   "translation": "Riquadro marzo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel April",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel April",
+   "translation": "Riquadro aprile",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Mai",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Mai",
+   "translation": "Riquadro maggio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Juni",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Juni",
+   "translation": "Riquadro giugno",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Juli",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Juli",
+   "translation": "Riquadro luglio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel August",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel August",
+   "translation": "Riquadro agosto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel September",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel September",
+   "translation": "Riquadro settembre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Oktober",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Oktober",
+   "translation": "Riquadro ottobre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel November",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel November",
+   "translation": "Riquadro novembre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Dezember",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Dezember",
+   "translation": "Riquadro dicembre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbe Person",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Person",
+   "translation": "Colore della persona",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Januar",
+   "kind": "name",
+   "page": 2,
+   "source": "Januar",
+   "translation": "Gennaio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopfzeile",
+   "translation": "Riga intestazione",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Spaltenkopf",
+   "kind": "name",
+   "page": 2,
+   "source": "Spaltenkopf",
+   "translation": "Intestazione colonna",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Fläche Person",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Person",
+   "translation": "Area persona",
+   "info": "Rechteck (60×)"
+  },
+  {
+   "key": "name/Punkt Person",
+   "kind": "name",
+   "page": 2,
+   "source": "Punkt Person",
+   "translation": "Punto persona",
+   "info": "Ellipse (60×)"
+  },
+  {
+   "key": "name/Namensfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Namensfeld",
+   "translation": "Campo nome",
+   "info": "Kurve (60×)"
+  },
+  {
+   "key": "name/Tage",
+   "kind": "name",
+   "page": 2,
+   "source": "Tage",
+   "translation": "Giorni",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "names/Tag {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Tag {}",
+   "translation": "Giorno {}",
+   "info": "Namensmuster für 365 Objekte (Tag 01 … Tag 31); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Wochentag",
+   "kind": "name",
+   "page": 2,
+   "source": "Wochentag",
+   "translation": "Giorno della settimana",
+   "info": "Text (365×)"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 2,
+   "source": "Datum",
+   "translation": "Data",
+   "info": "Text (365×)"
+  },
+  {
+   "key": "name/Linie Tag",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Tag",
+   "translation": "Linea giorno",
+   "info": "Kurve (365×)"
+  },
+  {
+   "key": "name/Fläche Wochenende",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Wochenende",
+   "translation": "Area fine settimana",
+   "info": "Rechteck (104×)"
+  },
+  {
+   "key": "name/Spaltenlinien",
+   "kind": "name",
+   "page": 2,
+   "source": "Spaltenlinien",
+   "translation": "Linee colonne",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Linie Spalte",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Spalte",
+   "translation": "Linea colonna",
+   "info": "Kurve (72×)"
+  },
+  {
+   "key": "name/Februar",
+   "kind": "name",
+   "page": 3,
+   "source": "Februar",
+   "translation": "Febbraio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/März",
+   "kind": "name",
+   "page": 4,
+   "source": "März",
+   "translation": "Marzo",
+   "info": "Seite"
+  },
+  {
+   "key": "name/April",
+   "kind": "name",
+   "page": 5,
+   "source": "April",
+   "translation": "Aprile",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Mai",
+   "kind": "name",
+   "page": 6,
+   "source": "Mai",
+   "translation": "Maggio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Juni",
+   "kind": "name",
+   "page": 7,
+   "source": "Juni",
+   "translation": "Giugno",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Juli",
+   "kind": "name",
+   "page": 8,
+   "source": "Juli",
+   "translation": "Luglio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/August",
+   "kind": "name",
+   "page": 9,
+   "source": "August",
+   "translation": "Agosto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/September",
+   "kind": "name",
+   "page": 10,
+   "source": "September",
+   "translation": "Settembre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Oktober",
+   "kind": "name",
+   "page": 11,
+   "source": "Oktober",
+   "translation": "Ottobre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/November",
+   "kind": "name",
+   "page": 12,
+   "source": "November",
+   "translation": "Novembre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Dezember",
+   "kind": "name",
+   "page": 13,
+   "source": "Dezember",
+   "translation": "Dicembre",
+   "info": "Seite"
+  },
+  {
+   "key": "style/paragraph/Monat",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Monat",
+   "translation": "Mese"
+  },
+  {
+   "key": "style/paragraph/Wochentag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wochentag",
+   "translation": "Giorno della settimana"
+  },
+  {
+   "key": "style/paragraph/Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf",
+   "translation": "Intestazione"
+  }
+ ]
+}

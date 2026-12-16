@@ -83,7 +83,10 @@ void Render3DQueue::workerLoop()
         if (job.task) {
             job.task();
             QMutexLocker lock(&m_mutex);
-            *job.syncDone = true;
+            if (job.syncDone)
+                *job.syncDone = true;
+            if (job.asyncDone)
+                job.asyncDone->store(true);
             m_running.reset();
             m_finished.wakeAll();
             continue;
@@ -241,6 +244,31 @@ void Render3DQueue::runInWorker(const std::function<void()>& fn)
     m_wake.wakeOne();
     while (!*done)
         m_finished.wait(&m_mutex);
+}
+
+std::shared_ptr<std::atomic<bool>> Render3DQueue::post(const std::function<void()>& fn)
+{
+    auto done = std::make_shared<std::atomic<bool>>(false);
+    QMutexLocker lock(&m_mutex);
+    if (m_stop) {
+        lock.unlock();
+        fn();
+        done->store(true);
+        return done;
+    }
+    Job job;
+    job.task = fn;
+    job.priority = -1;
+    job.asyncDone = done;
+    m_jobs.push_back(std::move(job));
+    // laufende Ansicht unterbrechen und danach neu rechnen (wie renderNow)
+    if (m_running && !m_running->syncResult) {
+        m_preempted = true;
+        m_cancel = true;
+    }
+    startWorker();
+    m_wake.wakeOne();
+    return done;
 }
 
 void Render3DQueue::forget(quint64 slot)

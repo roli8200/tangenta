@@ -1,0 +1,504 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Tuerbeschriftung-Barbershop.vte",
+ "sourceHash": "3e92c9b8c96d6ed9",
+ "language": "en",
+ "title": {
+  "source": "Glastürbeschriftung – Barbershop",
+  "translation": "Glass door lettering – Barbershop"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Sancreek 132 pt Sperrung 60 #f1e4c6"
+   ],
+   "source": [
+    "BARBERSHOP"
+   ],
+   "translation": [
+    "BARBERSHOP"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sancreek 300 pt #f1e4c6"
+   ],
+   "source": [
+    "Kessler"
+   ],
+   "translation": [
+    "Kessler"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Leistungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 72 pt fett Sperrung 60 #f1e4c6"
+   ],
+   "source": [
+    "HAARSCHNITT · BART · RASUR"
+   ],
+   "translation": [
+    "HAIRCUT · BEARD · SHAVE"
+   ],
+   "style": "Band"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Seit",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 54 pt fett Sperrung 260 #f1e4c6"
+   ],
+   "source": [
+    "SEIT 1987"
+   ],
+   "translation": [
+    "SINCE 1987"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Rubrik Zeiten",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 58 pt fett Sperrung 220 #b3262d"
+   ],
+   "source": [
+    "ÖFFNUNGSZEITEN"
+   ],
+   "translation": [
+    "OPENING HOURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "Di – Fr"
+   ],
+   "translation": [
+    "Tue – Fri"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "9 – 19 Uhr"
+   ],
+   "translation": [
+    "9 am – 7 pm"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sat"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "8 – 15 Uhr"
+   ],
+   "translation": [
+    "8 am – 3 pm"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "So und Mo"
+   ],
+   "translation": [
+    "Sun and Mon"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "geschlossen"
+   ],
+   "translation": [
+    "closed"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 70 pt #f1e4c6"
+   ],
+   "source": [
+    "Ohne Termin willkommen"
+   ],
+   "translation": [
+    "Walk-ins welcome"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Türfolie",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Semi Condensed 56 pt fett Sperrung 20 #f1e4c6"
+   ],
+   "source": [
+    "044 555 63 10 · barbier-kessler.ch"
+   ],
+   "translation": [
+    "044 555 63 10 · barbier-kessler.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Türfolie",
+   "kind": "name",
+   "page": 1,
+   "source": "Türfolie",
+   "translation": "Door foil",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Glas (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Glas (nicht drucken)",
+   "translation": "Glass (do not print)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Glasfläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Glasfläche",
+   "translation": "Glass area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Folie Creme und Rot",
+   "kind": "name",
+   "page": 1,
+   "source": "Folie Creme und Rot",
+   "translation": "Foil cream and red",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Ring aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring aussen",
+   "translation": "Outer ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Ring innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring innen",
+   "translation": "Inner ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Arc",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bogenschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift",
+   "translation": "Arched text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schere",
+   "kind": "name",
+   "page": 1,
+   "source": "Schere",
+   "translation": "Scissors",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Klinge",
+   "kind": "name",
+   "page": 1,
+   "source": "Klinge",
+   "translation": "Blade",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Handle",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Drehpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Drehpunkt",
+   "translation": "Pivot",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Diamond",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bandende links",
+   "kind": "name",
+   "page": 1,
+   "source": "Bandende links",
+   "translation": "Ribbon end left",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bandende rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Bandende rechts",
+   "translation": "Ribbon end right",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Ribbon",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Leistungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Leistungen",
+   "translation": "Services",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seit",
+   "kind": "name",
+   "page": 1,
+   "source": "Seit",
+   "translation": "Since",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Zeiten",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Zeiten",
+   "translation": "Heading hours",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag",
+   "translation": "Day",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Zeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeit",
+   "translation": "Time",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Name"
+  },
+  {
+   "key": "style/paragraph/Band",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Band",
+   "translation": "Ribbon"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Label line"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Zeiten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeiten",
+   "translation": "Hours"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

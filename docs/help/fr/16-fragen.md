@@ -162,6 +162,23 @@ Il est plus simple de ne réinitialiser que les raccourcis : **Outils > Options 
 
 Sous Windows, vous associez les types de fichier sous **Outils > Options > Global > Filtres > Associer**. Cocher « VEK (TANGENTA) » fait de TANGENTA le programme par défaut pour les fichiers `.vek`. SVG, NEF et PNG apparaissent dans l'Explorateur sous « Ouvrir avec », sans remplacer le programme par défaut existant. Sous macOS et Linux, le paquet de l'application ou le fichier desktop attribue les types de fichier.
 
+### L'Explorateur n'affiche pas d'aperçu des fichiers .vek ?
+
+Sous Windows, le setup configure les miniatures et le volet de visualisation (dans l'Explorateur `Alt+P`) pour les dessins `.vek` et les modèles `.vte`. Les deux affichent l'image d'aperçu que TANGENTA écrit dans le fichier à l'enregistrement. Les fichiers sans image d'aperçu, par exemple ceux créés par des scripts, affichent « Aucun aperçu enregistré » dans le volet de visualisation ; ouvrez-les et enregistrez-les une fois avec TANGENTA.
+
+### Quelles options de ligne de commande existe-t-il ?
+
+`tangenta --help` affiche les options sans ouvrir de fenêtre :
+
+| Appel | Effet |
+|---|---|
+| `tangenta fichier …` | ouvre les fichiers (y compris les liens `tangenta:`) |
+| `tangenta --mcp` ou `--mcp=PORT` | active l'[interface MCP](09-ki.md#dlg-mcp) |
+| `tangenta --template-refresh …` | outil pour les modèles : recalculer l'image d'aperçu, écrire un rapport ; sans fenêtre |
+| `tangenta --install-fonts`, `--remove-fonts`, `--apply-fonts` | installer ou supprimer des polices (pour le setup) |
+
+TANGENTA signale une option inconnue et se ferme, au lieu de la traiter comme un nom de fichier.
+
 ### Puis-je ouvrir des fichiers CorelDRAW ?
 
 Oui. **Fichier > Ouvrir …** lit les fichiers CDR et CMX sous forme de courbes et de texte modifiables. Voir [Fichiers](12-dateien.md#cdr).

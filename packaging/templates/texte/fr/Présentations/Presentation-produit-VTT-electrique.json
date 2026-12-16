@@ -1,0 +1,2065 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Produktpraesentation-E-Bike.vte",
+  "sourceHash": "9bfaa5b5817b7743",
+  "language": "fr",
+  "title": {
+    "source": "Produktpräsentation – E-Bike (6 Folien)",
+    "translation": "Présentation produit – VTT électrique (6 diapositives)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 14 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "ALPVOLT"
+      ],
+      "translation": [
+        "ALPVOLT"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett Sperrung 200 #ff6b1a"
+      ],
+      "source": [
+        "NEU · MODELLJAHR [YYYY+1]"
+      ],
+      "translation": [
+        "NOUVEAU · MILLÉSIME [YYYY+1]"
+      ],
+      "style": "Kicker",
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 64 pt #ffffff"
+      ],
+      "source": [
+        "PASS 750"
+      ],
+      "translation": [
+        "PASS 750"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 100×22 mm",
+      "runs": [
+        "Archivo 15 pt #d9dee3"
+      ],
+      "source": [
+        "Das E-Mountainbike für lange Pässe und steile Wege."
+      ],
+      "translation": [
+        "Le VTT électrique pour les longs cols et les chemins raides."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Anlass",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt #9aa3ad"
+      ],
+      "source": [
+        "Händlerpräsentation [YYYY]"
+      ],
+      "translation": [
+        "Présentation aux revendeurs [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett Sperrung 200 #ff6b1a"
+      ],
+      "source": [
+        "DREI GRÜNDE"
+      ],
+      "translation": [
+        "TROIS RAISONS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Folientitel",
+      "info": "Mengentext 290×22 mm",
+      "runs": [
+        "Anton 34 pt #ffffff"
+      ],
+      "source": [
+        "Gebaut für den ganzen Tag am Berg"
+      ],
+      "translation": [
+        "Conçu pour une journée entière en montagne"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 8.4 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "ALPVOLT"
+      ],
+      "translation": [
+        "ALPVOLT"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt #9aa3ad"
+      ],
+      "source": [
+        "Pass 750 · Modelljahr [YYYY+1]"
+      ],
+      "translation": [
+        "Pass 750 · Millésime [YYYY+1]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Merkmal 1",
+      "info": "Mengentext 88.89×13 mm",
+      "runs": [
+        "Anton 20 pt #ffffff"
+      ],
+      "source": [
+        "750-WH-AKKU"
+      ],
+      "translation": [
+        "BATTERIE 750 WH"
+      ],
+      "style": "Merkmal-Titel"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Merkmal Text 1",
+      "info": "Mengentext 84.89×30 mm",
+      "runs": [
+        "Archivo 11 pt #9aa3ad"
+      ],
+      "source": [
+        "Bis 140 km im Eco-Modus. Der Akku steckt im Rahmen und lässt sich zum Laden herausnehmen."
+      ],
+      "translation": [
+        "Jusqu’à 140 km en mode Eco. La batterie est intégrée au cadre et s’enlève pour la recharge."
+      ],
+      "style": "Merkmal-Text"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Merkmal 2",
+      "info": "Mengentext 88.89×13 mm",
+      "runs": [
+        "Anton 20 pt #ffffff"
+      ],
+      "source": [
+        "KRAFT AM BERG"
+      ],
+      "translation": [
+        "PUISSANCE EN MONTÉE"
+      ],
+      "style": "Merkmal-Titel"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Merkmal Text 2",
+      "info": "Mengentext 84.89×30 mm",
+      "runs": [
+        "Archivo 11 pt #9aa3ad"
+      ],
+      "source": [
+        "Mittelmotor mit 85 Nm: Steilstücke fahren sich ruhig und gleichmässig."
+      ],
+      "translation": [
+        "Moteur central de 85 Nm : les passages raides se montent calmement et régulièrement."
+      ],
+      "style": "Merkmal-Text"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Merkmal 3",
+      "info": "Mengentext 88.89×13 mm",
+      "runs": [
+        "Anton 20 pt #ffffff"
+      ],
+      "source": [
+        "LEICHT UND ROBUST"
+      ],
+      "translation": [
+        "LÉGER ET ROBUSTE"
+      ],
+      "style": "Merkmal-Titel"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Merkmale",
+      "object": "Merkmal Text 3",
+      "info": "Mengentext 84.89×30 mm",
+      "runs": [
+        "Archivo 11 pt #9aa3ad"
+      ],
+      "source": [
+        "Carbonrahmen, 150 mm Federweg und nur 23,4 kg in Grösse M."
+      ],
+      "translation": [
+        "Cadre carbone, 150 mm de débattement et seulement 23,4 kg en taille M."
+      ],
+      "style": "Merkmal-Text"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett Sperrung 200 #ff6b1a"
+      ],
+      "source": [
+        "TECHNISCHE DATEN"
+      ],
+      "translation": [
+        "CARACTÉRISTIQUES TECHNIQUES"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Folientitel",
+      "info": "Mengentext 180.67×22 mm",
+      "runs": [
+        "Anton 34 pt #ffffff"
+      ],
+      "source": [
+        "Pass 750 im Detail"
+      ],
+      "translation": [
+        "Le Pass 750 en détail"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "cell/56/0/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A1",
+      "source": "MOTOR",
+      "translation": "MOTEUR"
+    },
+    {
+      "key": "cell/56/0/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B1",
+      "source": "Mittelmotor, 85 Nm, 250 W",
+      "translation": "Moteur central, 85 Nm, 250 W"
+    },
+    {
+      "key": "cell/56/1/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A2",
+      "source": "AKKU",
+      "translation": "BATTERIE"
+    },
+    {
+      "key": "cell/56/1/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B2",
+      "source": "750 Wh, im Rahmen, herausnehmbar",
+      "translation": "750 Wh, intégrée au cadre, amovible"
+    },
+    {
+      "key": "cell/56/2/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A3",
+      "source": "REICHWEITE",
+      "translation": "AUTONOMIE"
+    },
+    {
+      "key": "cell/56/2/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B3",
+      "source": "bis 140 km (Eco-Modus)",
+      "translation": "jusqu’à 140 km (mode Eco)"
+    },
+    {
+      "key": "cell/56/3/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A4",
+      "source": "RAHMEN",
+      "translation": "CADRE"
+    },
+    {
+      "key": "cell/56/3/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B4",
+      "source": "Carbon, Grössen S bis XL",
+      "translation": "Carbone, tailles S à XL"
+    },
+    {
+      "key": "cell/56/4/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A5",
+      "source": "FEDERWEG",
+      "translation": "DÉBATTEMENT"
+    },
+    {
+      "key": "cell/56/4/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B5",
+      "source": "150 mm vorne, 140 mm hinten",
+      "translation": "150 mm à l’avant, 140 mm à l’arrière"
+    },
+    {
+      "key": "cell/56/5/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A6",
+      "source": "SCHALTUNG",
+      "translation": "TRANSMISSION"
+    },
+    {
+      "key": "cell/56/5/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B6",
+      "source": "12 Gänge, elektronisch",
+      "translation": "12 vitesses, électronique"
+    },
+    {
+      "key": "cell/56/6/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A7",
+      "source": "BREMSEN",
+      "translation": "FREINS"
+    },
+    {
+      "key": "cell/56/6/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B7",
+      "source": "Scheibenbremsen, 4 Kolben",
+      "translation": "Freins à disque, 4 pistons"
+    },
+    {
+      "key": "cell/56/7/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A8",
+      "source": "GEWICHT",
+      "translation": "POIDS"
+    },
+    {
+      "key": "cell/56/7/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B8",
+      "source": "23,4 kg (Grösse M)",
+      "translation": "23,4 kg (taille M)"
+    },
+    {
+      "key": "cell/56/8/0",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle A9",
+      "source": "DISPLAY",
+      "translation": "ÉCRAN"
+    },
+    {
+      "key": "cell/56/8/1",
+      "kind": "cell",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Datentabelle",
+      "info": "Tabellenzelle B9",
+      "source": "Farbdisplay mit Navigation",
+      "translation": "Écran couleur avec navigation"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 8.4 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "ALPVOLT"
+      ],
+      "translation": [
+        "ALPVOLT"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Technische Daten",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt #9aa3ad"
+      ],
+      "source": [
+        "Pass 750 · Modelljahr [YYYY+1]"
+      ],
+      "translation": [
+        "Pass 750 · Millésime [YYYY+1]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett Sperrung 200 #ff6b1a"
+      ],
+      "source": [
+        "MODELLE UND PREISE"
+      ],
+      "translation": [
+        "MODÈLES ET PRIX"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Folientitel",
+      "info": "Mengentext 290×22 mm",
+      "runs": [
+        "Anton 34 pt #ffffff"
+      ],
+      "source": [
+        "Drei Ausstattungen, ein Charakter"
+      ],
+      "translation": [
+        "Trois versions, un seul caractère"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 8.4 pt Sperrung 60 #0e0f11"
+      ],
+      "source": [
+        "ALPVOLT"
+      ],
+      "translation": [
+        "ALPVOLT"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt #6b737c"
+      ],
+      "source": [
+        "Pass 750 · Modelljahr [YYYY+1]"
+      ],
+      "translation": [
+        "Pass 750 · Millésime [YYYY+1]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Modell 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 20 pt #0e0f11"
+      ],
+      "source": [
+        "PASS 625"
+      ],
+      "translation": [
+        "PASS 625"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausführung 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt #6b737c"
+      ],
+      "source": [
+        "Trail"
+      ],
+      "translation": [
+        "Trail"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Preis 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 18 pt #ff6b1a"
+      ],
+      "source": [
+        "CHF 5’490.–"
+      ],
+      "translation": [
+        "CHF 5’490.–"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "625-Wh-Akku"
+      ],
+      "translation": [
+        "Batterie 625 Wh"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "Aluminiumrahmen"
+      ],
+      "translation": [
+        "Cadre aluminium"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "Federweg 140 mm"
+      ],
+      "translation": [
+        "Débattement 140 mm"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Farben Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.5 pt #6b737c"
+      ],
+      "source": [
+        "Farben"
+      ],
+      "translation": [
+        "Coloris"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Band Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt fett Sperrung 200 #ffffff"
+      ],
+      "source": [
+        "BESTSELLER"
+      ],
+      "translation": [
+        "LE PLUS VENDU"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Modell 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 20 pt #0e0f11"
+      ],
+      "source": [
+        "PASS 750"
+      ],
+      "translation": [
+        "PASS 750"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausführung 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt #6b737c"
+      ],
+      "source": [
+        "Tour"
+      ],
+      "translation": [
+        "Tour"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Preis 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 18 pt #ff6b1a"
+      ],
+      "source": [
+        "CHF 6’290.–"
+      ],
+      "translation": [
+        "CHF 6’290.–"
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "750-Wh-Akku"
+      ],
+      "translation": [
+        "Batterie 750 Wh"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "Carbonrahmen"
+      ],
+      "translation": [
+        "Cadre carbone"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "Federweg 150 mm"
+      ],
+      "translation": [
+        "Débattement 150 mm"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Farben Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.5 pt #6b737c"
+      ],
+      "source": [
+        "Farben"
+      ],
+      "translation": [
+        "Coloris"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Modell 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 20 pt #0e0f11"
+      ],
+      "source": [
+        "PASS 750 SL"
+      ],
+      "translation": [
+        "PASS 750 SL"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausführung 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt #6b737c"
+      ],
+      "source": [
+        "Leicht"
+      ],
+      "translation": [
+        "Léger"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Preis 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 18 pt #ff6b1a"
+      ],
+      "source": [
+        "CHF 7’990.–"
+      ],
+      "translation": [
+        "CHF 7’990.–"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "750-Wh-Akku"
+      ],
+      "translation": [
+        "Batterie 750 Wh"
+      ]
+    },
+    {
+      "key": "text/115/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "Carbon, 21,9 kg"
+      ],
+      "translation": [
+        "Carbone, 21,9 kg"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Ausstattung 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #2b2f35"
+      ],
+      "source": [
+        "Federgabel mit Sperre"
+      ],
+      "translation": [
+        "Fourche avec blocage"
+      ]
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Farben Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.5 pt #6b737c"
+      ],
+      "source": [
+        "Farben"
+      ],
+      "translation": [
+        "Coloris"
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Modelle",
+      "object": "Preishinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8.5 pt #6b737c"
+      ],
+      "source": [
+        "Unverbindliche Preisempfehlung inkl. MwSt."
+      ],
+      "translation": [
+        "Prix de vente conseillé, TVA incl."
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett Sperrung 200 #ff6b1a"
+      ],
+      "source": [
+        "PROBEFAHRT"
+      ],
+      "translation": [
+        "ESSAI"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Folientitel",
+      "info": "Mengentext 160×22 mm",
+      "runs": [
+        "Anton 34 pt #ffffff"
+      ],
+      "source": [
+        "Testen Sie den Pass 750"
+      ],
+      "translation": [
+        "Essayez le Pass 750"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 8.4 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "ALPVOLT"
+      ],
+      "translation": [
+        "ALPVOLT"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt #9aa3ad"
+      ],
+      "source": [
+        "Pass 750 · Modelljahr [YYYY+1]"
+      ],
+      "translation": [
+        "Pass 750 · Millésime [YYYY+1]"
+      ],
+      "style": "Fusszeile",
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Händler 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Velo Gasser"
+      ],
+      "translation": [
+        "Cycles Rochat"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Adresse 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #d9dee3"
+      ],
+      "source": [
+        "Bahnhofstrasse 14, 3800 Unterseen"
+      ],
+      "translation": [
+        "Rue de la Gare 14, 1630 Bulle"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Telefon 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #9aa3ad"
+      ],
+      "source": [
+        "033 822 41 90"
+      ],
+      "translation": [
+        "026 912 41 90"
+      ]
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Händler 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Zweirad Imhof"
+      ],
+      "translation": [
+        "Deux-roues Jaquier"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Adresse 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #d9dee3"
+      ],
+      "source": [
+        "Industriestrasse 3, 6460 Altdorf"
+      ],
+      "translation": [
+        "Route de l’Industrie 3, 1920 Martigny"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Telefon 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #9aa3ad"
+      ],
+      "source": [
+        "041 870 22 15"
+      ],
+      "translation": [
+        "027 722 22 15"
+      ]
+    },
+    {
+      "key": "text/146/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Händler 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Bikeshop Rätia"
+      ],
+      "translation": [
+        "Bike Shop du Jura"
+      ]
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Adresse 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #d9dee3"
+      ],
+      "source": [
+        "Kantonsstrasse 88, 7015 Tamins"
+      ],
+      "translation": [
+        "Rue Centrale 88, 2740 Moutier"
+      ]
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "Telefon 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10.5 pt #9aa3ad"
+      ],
+      "source": [
+        "081 641 30 77"
+      ],
+      "translation": [
+        "032 493 30 77"
+      ]
+    },
+    {
+      "key": "qr/151/url",
+      "kind": "code",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "QR-Code Händlersuche",
+      "info": "QR-Code (url): url",
+      "source": "https://www.alpvolt.ch/haendler",
+      "translation": "https://www.alpvolt.ch/fr/revendeurs"
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "QR Text",
+      "info": "Mengentext 80×22 mm",
+      "runs": [
+        "Archivo 11 pt fett #ffffff"
+      ],
+      "source": [
+        "Alle Händler in Ihrer Nähe"
+      ],
+      "translation": [
+        "Tous les revendeurs près de chez vous"
+      ]
+    },
+    {
+      "key": "text/152/1",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Händler",
+      "object": "QR Text",
+      "info": "Mengentext 80×22 mm",
+      "runs": [
+        "Archivo 10 pt #d9dee3"
+      ],
+      "source": [
+        "Code scannen und Probefahrt buchen."
+      ],
+      "translation": [
+        "Scannez le code et réservez un essai."
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 14 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "ALPVOLT"
+      ],
+      "translation": [
+        "ALPVOLT"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Titel",
+      "info": "Mengentext 170×44 mm",
+      "runs": [
+        "Anton 40 pt #ffffff"
+      ],
+      "source": [
+        "BEREIT FÜR DEN NÄCHSTEN PASS?"
+      ],
+      "translation": [
+        "PRÊT POUR LE PROCHAIN COL ?"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt fett Sperrung 150 #ff6b1a"
+      ],
+      "source": [
+        "WEB"
+      ],
+      "translation": [
+        "WEB"
+      ]
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 12 pt #ffffff"
+      ],
+      "source": [
+        "www.alpvolt.ch"
+      ],
+      "translation": [
+        "www.alpvolt.ch"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt fett Sperrung 150 #ff6b1a"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 12 pt #ffffff"
+      ],
+      "source": [
+        "info@alpvolt.ch"
+      ],
+      "translation": [
+        "info@alpvolt.ch"
+      ]
+    },
+    {
+      "key": "text/167/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt fett Sperrung 150 #ff6b1a"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TÉLÉPHONE"
+      ]
+    },
+    {
+      "key": "text/168/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 12 pt #ffffff"
+      ],
+      "source": [
+        "041 760 18 40"
+      ],
+      "translation": [
+        "027 323 18 40"
+      ]
+    },
+    {
+      "key": "text/169/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt fett Sperrung 150 #ff6b1a"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "ADRESSE"
+      ]
+    },
+    {
+      "key": "text/170/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 12 pt #ffffff"
+      ],
+      "source": [
+        "ALPVOLT AG, Werkstrasse 9, 6430 Schwyz"
+      ],
+      "translation": [
+        "ALPVOLT SA, Rue de l’Usine 9, 1950 Sion"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite, Text (3×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Titelbild Pass",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Pass",
+      "translation": "Image de titre col",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schrägfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Schrägfläche",
+      "translation": "Surface oblique",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Orange Streifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Orange Streifen",
+      "translation": "Bande orange",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Logo ALPVOLT",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo ALPVOLT",
+      "translation": "Logo ALPVOLT",
+      "info": "Gruppe (6×)"
+    },
+    {
+      "key": "name/Zeichen Berg",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Berg",
+      "translation": "Symbole montagne",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Zeichen Berg klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Berg klein",
+      "translation": "Petit symbole montagne",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotype",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Anlass",
+      "kind": "name",
+      "page": 1,
+      "source": "Anlass",
+      "translation": "Occasion",
+      "info": "Text"
+    },
+    {
+      "key": "name/Merkmale",
+      "kind": "name",
+      "page": 2,
+      "source": "Merkmale",
+      "translation": "Atouts",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titre de diapositive",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numéro de diapositive",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "names/Ring {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Ring {}",
+      "translation": "Anneau {}",
+      "info": "Namensmuster für 3 Objekte (Ring 1 … Ring 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Ausschnitt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Ausschnitt {}",
+      "translation": "Détail {}",
+      "info": "Namensmuster für 6 Objekte (Ausschnitt 1 … Ausschnitt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ausschnitt 1 Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausschnitt 1 Rahmen",
+      "translation": "Détail 1 Cadre",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Numéro {}",
+      "info": "Namensmuster für 3 Objekte (Nummer 1 … Nummer 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Merkmal {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Merkmal {}",
+      "translation": "Atout {}",
+      "info": "Namensmuster für 3 Objekte (Merkmal 1 … Merkmal 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Merkmal Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Merkmal Text {}",
+      "translation": "Texte atout {}",
+      "info": "Namensmuster für 3 Objekte (Merkmal Text 1 … Merkmal Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ausschnitt 2 Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausschnitt 2 Rahmen",
+      "translation": "Détail 2 Cadre",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Ausschnitt 3 Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausschnitt 3 Rahmen",
+      "translation": "Détail 3 Cadre",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Technische Daten",
+      "kind": "name",
+      "page": 3,
+      "source": "Technische Daten",
+      "translation": "Caractéristiques techniques",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Akku",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Akku",
+      "translation": "Image batterie",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Bild Akku Rahmen",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Akku Rahmen",
+      "translation": "Cadre image batterie",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datentabelle",
+      "kind": "name",
+      "page": 3,
+      "source": "Datentabelle",
+      "translation": "Tableau des données",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Modelle",
+      "kind": "name",
+      "page": 4,
+      "source": "Modelle",
+      "translation": "Modèles",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopffläche",
+      "kind": "name",
+      "page": 4,
+      "source": "Kopffläche",
+      "translation": "Zone d’en-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schräge",
+      "kind": "name",
+      "page": 4,
+      "source": "Schräge",
+      "translation": "Oblique",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Karte Pass 625",
+      "kind": "name",
+      "page": 4,
+      "source": "Karte Pass 625",
+      "translation": "Carte Pass 625",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Modell {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Modell {}",
+      "translation": "Modèle {}",
+      "info": "Namensmuster für 3 Objekte (Modell 1 … Modell 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Ausführung {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Ausführung {}",
+      "translation": "Version {}",
+      "info": "Namensmuster für 3 Objekte (Ausführung 1 … Ausführung 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Preis {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Preis {}",
+      "translation": "Prix {}",
+      "info": "Namensmuster für 3 Objekte (Preis 1 … Preis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Trenner {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Trenner {}",
+      "translation": "Séparateur {}",
+      "info": "Namensmuster für 3 Objekte (Trenner 1 … Trenner 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Häkchen",
+      "kind": "name",
+      "page": 4,
+      "source": "Häkchen",
+      "translation": "Coche",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "names/Ausstattung {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Ausstattung {}",
+      "translation": "Équipement {}",
+      "info": "Namensmuster für 9 Objekte (Ausstattung 1 … Ausstattung 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Farbe {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Farbe {}",
+      "translation": "Coloris {}",
+      "info": "Namensmuster für 7 Objekte (Farbe 1 … Farbe 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Farben Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Farben Text {}",
+      "translation": "Texte coloris {}",
+      "info": "Namensmuster für 3 Objekte (Farben Text 1 … Farben Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Karte Pass 750",
+      "kind": "name",
+      "page": 4,
+      "source": "Karte Pass 750",
+      "translation": "Carte Pass 750",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 4,
+      "source": "Band",
+      "translation": "Bandeau",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Band Text",
+      "translation": "Texte du bandeau",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Pass 750 SL",
+      "kind": "name",
+      "page": 4,
+      "source": "Karte Pass 750 SL",
+      "translation": "Carte Pass 750 SL",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Preishinweis",
+      "kind": "name",
+      "page": 4,
+      "source": "Preishinweis",
+      "translation": "Note de prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Händler",
+      "kind": "name",
+      "page": 5,
+      "source": "Händler",
+      "translation": "Revendeurs",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Fahrer",
+      "kind": "name",
+      "page": 5,
+      "source": "Bild Fahrer",
+      "translation": "Image cycliste",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bild Fahrer Rahmen",
+      "kind": "name",
+      "page": 5,
+      "source": "Bild Fahrer Rahmen",
+      "translation": "Cadre image cycliste",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fahrer",
+      "kind": "name",
+      "page": 5,
+      "source": "Fahrer",
+      "translation": "Cycliste",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Marke {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Marke {}",
+      "translation": "Repère {}",
+      "info": "Namensmuster für 3 Objekte (Marke 1 … Marke 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Händler {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Händler {}",
+      "translation": "Revendeurs {}",
+      "info": "Namensmuster für 3 Objekte (Händler 1 … Händler 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Adresse {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Adresse {}",
+      "translation": "Adresse {}",
+      "info": "Namensmuster für 3 Objekte (Adresse 1 … Adresse 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Telefon {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Telefon {}",
+      "translation": "Téléphone {}",
+      "info": "Namensmuster für 3 Objekte (Telefon 1 … Telefon 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 5,
+      "source": "QR Feld",
+      "translation": "Zone QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 5,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Händlersuche",
+      "kind": "name",
+      "page": 5,
+      "source": "QR-Code Händlersuche",
+      "translation": "Code QR recherche de revendeurs",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 5,
+      "source": "QR Text",
+      "translation": "Texte QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Weg",
+      "kind": "name",
+      "page": 6,
+      "source": "Bild Weg",
+      "translation": "Image chemin",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunklung",
+      "kind": "name",
+      "page": 6,
+      "source": "Abdunklung",
+      "translation": "Assombrissement",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bezeichnung Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Web",
+      "translation": "Libellé Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Web",
+      "translation": "Coordonnée Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung E-Mail",
+      "translation": "Libellé E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe E-Mail",
+      "translation": "Coordonnée E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Telefon",
+      "translation": "Libellé Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Telefon",
+      "translation": "Coordonnée Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Adresse",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Adresse",
+      "translation": "Libellé Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Adresse",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Adresse",
+      "translation": "Coordonnée Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Titre de diapositive"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Surtitre"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Merkmal-Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Merkmal-Titel",
+      "translation": "Titre atout"
+    },
+    {
+      "key": "style/paragraph/Merkmal-Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Merkmal-Text",
+      "translation": "Texte atout"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Pied de page"
+    }
+  ]
+}

@@ -28,9 +28,30 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Astuce :</strong> Sous <strong>Outils &gt; Options &gt; Global &gt; Filtres &gt; Associer</strong>, vous pouvez définir que les fichiers NEF s'ouvrent dans TANGENTA par un double-clic (sous Windows).</p>
 </blockquote>
-<h2 id="convertir-en-bitmap"><a name="convertir-en-bitmap"></a>Convertir en bitmap</h2>
-<p><strong>Bitmaps &gt; Convertir en bitmap …</strong> convertit les objets vectoriels sélectionnés en image en pixels. Dans la boîte de dialogue, vous choisissez la <strong>Résolution</strong> en dpi et si l'arrière-plan reste transparent (<strong>Arrière-plan transparent</strong>).</p>
-<h2 id="rogner-le-bitmap-masque-de-couleur-mode"><a name="rogner-le-bitmap-masque-de-couleur-mode"></a>Rogner le bitmap, masque de couleur, mode</h2>
+<h2 id="dlg-convert-bitmap"><a name="dlg-convert-bitmap"></a>Convertir en bitmap</h2>
+<p><strong>Bitmaps &gt; Convertir en bitmap …</strong> convertit les objets vectoriels sélectionnés en image en pixels.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Résolution :</strong></td>
+<td>36 à 2400 dpi ; plus de dpi donne une image plus nette, mais plus volumineuse</td>
+<td>la résolution de rendu sous <strong>Outils &gt; Options … &gt; Document &gt; Taille de page</strong></td>
+</tr>
+<tr>
+<td><strong>Arrière-plan transparent</strong></td>
+<td>autour des objets, l'image reste transparente ; sans coche, elle est remplie de blanc</td>
+<td>activé</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bitmap-commands"><a name="bitmap-commands"></a>Rogner le bitmap, masque de couleur, mode</h2>
 <table>
 <thead>
 <tr>
@@ -53,11 +74,78 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Bitmaps &gt; Rééchantillonner …</strong></td>
-<td>Recalcule l'image selon une nouvelle <strong>Résolution</strong> (dpi) ; <strong>Nouvelle taille</strong> affiche le nombre de pixels. La taille sur la page reste la même.</td>
+<td>Recalcule l'image selon une nouvelle résolution, voir ci-dessous.</td>
 </tr>
 <tr>
 <td><strong>Bitmaps &gt; Redresser l'image …</strong></td>
-<td>Fait pivoter l'image d'un petit angle (par pas de 0.1°) et, si vous le souhaitez, rogne les bords obliques.</td>
+<td>Redresse une image de travers, voir ci-dessous.</td>
+</tr>
+</tbody>
+</table>
+<p>Les boîtes de dialogue de <strong>Noir et blanc (1 bit) …</strong> et <strong>Bichromie …</strong> sont décrites dans <a href="19-bitmap-effekte.html#fx-mode-bw">Effets bitmap en détail</a>.</p>
+<h3 id="dlg-color-mask"><a name="dlg-color-mask"></a>Masque de couleur bitmap</h3>
+<p><strong>Bitmaps &gt; Masque de couleur bitmap …</strong> rend une couleur de l'image transparente, par exemple un arrière-plan blanc. L'aperçu montre le résultat sur un damier.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Masquer la couleur :</strong></td>
+<td>la couleur qui doit disparaître (champ de couleur)</td>
+<td>blanc</td>
+</tr>
+<tr>
+<td><strong>Tolérance (%) :</strong></td>
+<td>0 à 100 : dans quelle mesure une couleur peut s'écarter tout en étant masquée ; une valeur plus élevée inclut aussi des tons similaires (ombres, anticrénelage)</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-resample"><a name="dlg-resample"></a>Rééchantillonner</h3>
+<p><strong>Bitmaps &gt; Rééchantillonner …</strong> recalcule l'image selon un nouveau nombre de pixels. La taille sur la page reste la même.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Résolution :</strong></td>
+<td>10 à 4800 dpi, rapportés à la taille sur la page ; la résolution actuelle est proposée. Une valeur plus faible rend le fichier plus petit (p. ex. 150 dpi pour l'écran, 300 dpi pour l'impression) ; une valeur plus élevée ne rend pas une image plus nette</td>
+</tr>
+<tr>
+<td><strong>Nouvelle taille :</strong></td>
+<td>affiche le nombre de pixels qui en résulte</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-straighten"><a name="dlg-straighten"></a>Redresser l'image</h3>
+<p><strong>Bitmaps &gt; Redresser l'image …</strong> redresse une image photographiée ou numérisée de travers, avec aperçu.</p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+<th>Par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Angle de rotation (0,1°) :</strong></td>
+<td>−450 à 450 en dixièmes de degré, soit −45° à +45° ; 15 signifie 1,5°</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Rogner (1/0) :</strong></td>
+<td>1 : l'image est agrandie jusqu'à ce qu'il ne reste aucun bord oblique (les bords disparaissent) ; 0 : l'image est seulement pivotée, des coins transparents apparaissent dans les angles</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -121,8 +209,8 @@ a { color: #1f5fae; }
 </table>
 <p><strong>Rétablir l'original</strong> remet tous les curseurs à zéro et désactive le réglage automatique.</p>
 <p><strong>Bitmaps &gt; Réglage automatique</strong> applique uniquement la correction tonale automatique, sans boîte de dialogue.</p>
-<h3 id="autres-corrections-de-couleur"><a name="autres-corrections-de-couleur"></a>Autres corrections de couleur</h3>
-<p>Sous <strong>Effets &gt; Ajuster</strong> et <strong>Effets &gt; Correction</strong>, d'autres corrections avec aperçu sont disponibles :</p>
+<h3 id="dlg-color-corrections"><a name="dlg-color-corrections"></a>Autres corrections de couleur</h3>
+<p>Sous <strong>Effets &gt; Ajuster</strong> et <strong>Effets &gt; Correction</strong>, d'autres corrections avec aperçu sont disponibles. Chaque boîte de dialogue est décrite avec tous ses champs dans le chapitre <a href="19-bitmap-effekte.html#fx-adjust-bci">Effets bitmap en détail</a> :</p>
 <table>
 <thead>
 <tr>
@@ -230,15 +318,11 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>Chaque effet doté de réglages ouvre une boîte de dialogue d'aperçu avec des curseurs. <strong>Réinitialiser</strong> rétablit les valeurs par défaut.</p>
+<p>Chaque effet doté de réglages ouvre une boîte de dialogue d'aperçu avec des curseurs. <strong>Réinitialiser</strong> rétablit les valeurs par défaut. Chacune de ces boîtes de dialogue est décrite avec tous ses champs, ses plages et ses valeurs par défaut dans le chapitre <a href="19-bitmap-effekte.html">Effets bitmap en détail</a> ; <code>F1</code> ou <strong>?</strong> dans la boîte de dialogue mènent directement à la section correspondante.</p>
 <p><strong>Appliqué à une image</strong>, l'effet modifie directement les pixels.</p>
 <p><strong>Appliqué à un objet vectoriel, à un texte ou à un groupe</strong>, l'effet est attaché comme effet dynamique : l'objet reste modifiable. Le menu fixe <strong>Effets</strong> liste les effets de l'objet ; vous pouvez y afficher et masquer, modifier, réordonner ou supprimer les effets, ou les convertir définitivement en bitmap avec <strong>Appliquer les effets</strong> (voir <a href="07-effekte.html#docker-effects">Effets</a>).</p>
 <h3 id="bo-tes-de-dialogue-particuli-res"><a name="bo-tes-de-dialogue-particuli-res"></a>Boîtes de dialogue particulières</h3>
-<ul>
-<li><strong>Cylindre</strong> : <strong>Mode</strong> horizontal ou vertical, intensité en <strong>Pourcentage</strong>.</li>
-<li><strong>Page enroulée</strong> : choisissez le <strong>Coin</strong>, la <strong>Direction</strong> verticale ou horizontale, le <strong>Papier</strong> opaque ou transparent, la <strong>Couleur de l'enroulement</strong>, la <strong>Couleur d'arrière-plan</strong> (ou transparent), la largeur et la hauteur de l'enroulement.</li>
-<li><strong>Cadre</strong> (Créatif) : sous <strong>Modèle de cadre</strong>, choisissez une forme de bord (par exemple papier effiloché, coup de pinceau, bord adouci, tampon). Le <strong>Mode</strong> <strong>Masque (bord transparent)</strong> rend le bord transparent, <strong>Bord coloré</strong> le peint dans la <strong>Couleur du cadre</strong>. S'y ajoutent la largeur du bord, l'opacité, la douceur, l'échelle, la rotation et la variation. Sur un cadre SuperClip, le contenu est découpé selon le bord calculé.</li>
-</ul>
+<p><strong>Cylindre</strong>, <strong>Page enroulée</strong> et <strong>Cadre</strong> (Créatif) ont leurs propres boîtes de dialogue : voir <a href="19-bitmap-effekte.html#fx-3d-cylinder">Cylindre</a>, <a href="19-bitmap-effekte.html#fx-3d-pagecurl">Page enroulée</a> et <a href="19-bitmap-effekte.html#fx-creative-frame">Cadre</a>. Sur un cadre SuperClip, l'effet <strong>Cadre</strong> découpe le contenu selon le bord calculé.</p>
 <h3 id="dessiner-et-peindre-comme-la-main"><a name="dessiner-et-peindre-comme-la-main"></a>Dessiner et peindre comme à la main</h3>
 <p><strong>Bloc à croquis</strong>, <strong>Fusain</strong>, <strong>Aquarelle</strong> et <strong>Impressionnisme</strong> travaillent comme un artiste : ils simplifient d'abord l'image (feuillages, filets et petits détails encombrants deviennent des zones calmes), puis dessinent les contours, et ajoutent enfin les tons, les hachures ou la couleur. Un réglage portant le même nom fonctionne de la même manière dans chacun d'eux :</p>
 <ul>
@@ -249,7 +333,7 @@ a { color: #1f5fae; }
 </ul>
 <p>Dans <strong>Bloc à croquis</strong>, vous réglez en plus les hachures, l'espacement des hachures, la direction (suivant la forme ou toujours selon l'<strong>Angle de la main</strong>), les hachures croisées dans les ombres, la <strong>dureté du crayon</strong> de H (clair et fin) à 6B (tendre et foncé) et la texture du papier. <strong>Fusain</strong> ajoute <strong>Fusain sur les surfaces</strong> et <strong>Estomper</strong> ; <strong>Aquarelle</strong> ajoute une <strong>Esquisse au crayon</strong> qui transparaît sous les lavis, ainsi que l'<strong>Intensité des couleurs</strong>.</p>
 <p><strong>Impressionnisme</strong> propose en haut la liste <strong>Style</strong> : Monet (d'après « Impression, soleil levant » : TANGENTA analyse d'abord l'image – ce qui est proche et essentiel est travaillé, le lointain seulement suggéré dans la brume –, pose un fond léger avec quelques touches réfléchies, puis peint le tout par transfert de style avec la facture du tableau de Monet ; <strong>Facture du modèle</strong> règle l'intensité, <strong>Couleurs (photo – modèle)</strong> détermine si les couleurs de la photo sont conservées ou si l'harmonie de couleurs de Monet est utilisée), Renoir (doux et chaud), Pissarro (touches denses et croisées), Sisley (clair et froid), Van Gogh (longs coups de pinceau amples avec contours), Seurat (points de couleur pure) et Cézanne (plans de couleur obliques avec contours bleus). <strong>Longueur des touches</strong> et <strong>Ombres colorées</strong> partent du style choisi (milieu = comme le peintre) ; <strong>Toile visible</strong> et <strong>Contours</strong> s'y ajoutent.</p>
-<p><strong>Modèles de dessin :</strong> Bloc à croquis, Fusain et l'esquisse de l'Aquarelle dessinent les contours comme à la main avec les modèles « Informative Drawings » (licence MIT). S'ils manquent, la boîte de dialogue affiche en haut <strong>Télécharger les modèles de dessin</strong> (environ 34 MB, une seule fois, avec somme de contrôle). Sans les modèles, TANGENTA calcule les lignes lui-même ; tous les réglages fonctionnent quand même. Les effets sont calculés en arrière-plan : le pointeur de la souris affiche le sablier et une barre de progression défile sous l'aperçu.</p>
+<p><strong>Modèles de dessin :</strong> Bloc à croquis, Fusain et l'esquisse de l'Aquarelle dessinent les contours comme à la main avec les modèles « Informative Drawings » (licence MIT) ; avec le modèle de profondeur « Depth Anything V2 » (Apache-2.0), TANGENTA voit ce qui se trouve au premier plan et ce qui n'est qu'esquissé au loin. S'ils manquent, la boîte de dialogue affiche en haut <strong>Télécharger les modèles de dessin</strong> : deux modèles de dessin d'environ 17 MB chacun et le modèle de profondeur d'environ 27 MB, soit environ 61 MB au total, téléchargés une seule fois et vérifiés par somme de contrôle. Sans les modèles, TANGENTA calcule les lignes lui-même ; tous les réglages fonctionnent quand même. Les effets sont calculés en arrière-plan : le pointeur de la souris affiche le sablier et une barre de progression défile sous l'aperçu.</p>
 <p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Vidéo : les effets bitmap en un coup d'œil : 8 effets sur une photo</a></p>
 <p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Vidéo : photo avec cadre effiloché et teinte rouge : effet de cadre et produit</a></p>
 <h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>Dessiner avec l'IA</h3>
@@ -263,6 +347,9 @@ a { color: #1f5fae; }
 </ul>
 <p>L'IA conserve la composition et les proportions, mais réinvente les détails. Les effets calculés, en revanche, fonctionnent sans Internet, exactement sur l'original et comme effets dynamiques.</p>
 <h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace et vectorisation rapide</h2>
+<blockquote>
+<p><strong>Procédure :</strong> pas à pas dans <a href="18-ablaeufe.html#workflow-trace">Vectoriser un logo ou une esquisse</a>.</p>
+</blockquote>
 <p>SuperTrace convertit une image en pixels en courbes vectorielles, par exemple un logo numérisé.</p>
 <ul>
 <li><strong>Bitmaps &gt; Vectorisation rapide</strong> vectorise sans boîte de dialogue. Vous choisissez le préréglage utilisé sous <strong>Outils &gt; Options &gt; Espace de travail &gt; SuperTrace</strong> (<strong>Vectorisation rapide :</strong> « Dernier utilisé » ou un type d'image fixe). À cet endroit, <strong>Performances</strong> détermine aussi dans quelle mesure l'image est réduite au préalable (plus rapide ou plus précis).</li>
@@ -386,16 +473,18 @@ a { color: #1f5fae; }
 <ol>
 <li>Choisissez l'<strong>Accès IA</strong> et, sous <strong>Modèle d'image</strong>, le modèle du fournisseur (pour OpenAI, par exemple gpt-image-2, gpt-image-1.5, gpt-image-1-mini ; pour Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Vous pouvez saisir vos propres noms de modèles. Pour OpenAI, vous choisissez aussi la qualité <strong>Élevée</strong>, <strong>Moyenne</strong> ou <strong>Faible</strong> : plus elle est élevée, plus le résultat est précis, plus cela prend de temps et plus cela coûte.</li>
 <li>Sous <strong>Objectif</strong>, choisissez le rendu souhaité : <strong>Naturel et équilibré</strong>, <strong>Vivant, couleurs éclatantes</strong>, <strong>Chaud</strong>, <strong>Froid</strong>, <strong>Clair et accueillant</strong>, <strong>Ambiance, plus sombre</strong> ou <strong>Pour l'impression</strong>.</li>
-<li>Sous <strong>Améliorer</strong>, cochez les tâches :
-   - <strong>Supprimer la dominante de couleur, balance des blancs</strong>
-   - <strong>Exposition et contraste</strong>
-   - <strong>Couleurs naturelles et éclatantes</strong>
-   - <strong>Mettre le ciel en valeur</strong>
-   - <strong>Accentuer, faire ressortir les détails</strong>
-   - <strong>Supprimer le bruit</strong>
-   - <strong>Lisser la peau (portrait)</strong>
-   - <strong>Restaurer une photo ancienne</strong>
-   - <strong>Coloriser une photo noir et blanc</strong></li>
+<li>Sous <strong>Améliorer</strong>, cochez les tâches :<ul>
+<li><strong>Supprimer la dominante de couleur, balance des blancs</strong></li>
+<li><strong>Exposition et contraste</strong></li>
+<li><strong>Couleurs naturelles et éclatantes</strong></li>
+<li><strong>Mettre le ciel en valeur</strong></li>
+<li><strong>Accentuer, faire ressortir les détails</strong></li>
+<li><strong>Supprimer le bruit</strong></li>
+<li><strong>Lisser la peau (portrait)</strong></li>
+<li><strong>Restaurer une photo ancienne</strong></li>
+<li><strong>Coloriser une photo noir et blanc</strong></li>
+</ul>
+</li>
 <li>Sous <strong>Souhait</strong>, vous pouvez aussi décrire avec vos propres mots ce qui doit changer, par exemple « ciel un peu plus bleu, visages plus clairs ».</li>
 <li>Sous <strong>Appliquer</strong>, choisissez comment le résultat est intégré à l'image (voir ci-dessous).</li>
 <li>Cliquez sur <strong>Retoucher avec l'IA</strong> (Entrée dans le champ <strong>Souhait</strong> a le même effet). La réponse prend généralement d'une demi-minute à deux minutes.</li>
@@ -488,6 +577,9 @@ a { color: #1f5fae; }
 <li>Pour un fond perdu sans IA, l'imposition propose <strong>Compléter le fond perdu manquant (refléter le bord de page)</strong>, voir <a href="12-dateien.html#print-ready">Préparer pour l'impression</a>.</li>
 </ul>
 <h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>Assistant de détourage</h2>
+<blockquote>
+<p><strong>Procédure :</strong> pas à pas dans <a href="18-ablaeufe.html#workflow-cutout">Détourer une image</a>.</p>
+</blockquote>
 <p><strong>Bitmaps &gt; Assistant de détourage …</strong> supprime l'arrière-plan d'une photo. Essayez d'abord l'IA : <strong>Détourer avec l'IA</strong> trouve le sujet et le marque. Si ce n'est pas tout à fait juste, corrigez à la main ou marquez tout à la main : vous peignez une bande sur le bord, remplissez l'intérieur, et TANGENTA calcule l'opacité de chaque pixel de la bande. Les cheveux fins sont préservés et les franges de couleur de l'ancien arrière-plan peuvent être supprimées.</p>
 <p><img alt="Assistant de détourage avec une bande verte autour d'une personne aux cheveux" src="../img/en/dlg-cutout-assistant.jpg" width="760" /></p>
 <h3 id="dlg-cutout"><a name="dlg-cutout"></a>Détourer avec l'IA</h3>

@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Optionen im Einzelnen</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="optionen-im-einzelnen"><a name="optionen-im-einzelnen"></a>Optionen im Einzelnen</h1>
+<p>Dieses Kapitel beschreibt jede Seite des Dialogs Optionen: alle Felder, was sie bewirken und welche Werte vorgegeben sind. Einen kurzen Überblick über den Dialog gibt <a href="13-anpassen.html#dlg-options">Der Dialog Optionen</a>.</p>
+<ul>
+<li>Öffnen Sie <strong>Extras &gt; Optionen …</strong> (<code>Strg+J</code>). Einige Stellen öffnen die Optionen gleich auf der passenden Seite, zum Beispiel <strong>Ansicht &gt; Ausrichten an &gt; Einstellungen …</strong>.</li>
+<li>Links steht der Baum mit den Bereichen <strong>Arbeitsbereich</strong>, <strong>Dokument</strong> und <strong>Global</strong>, rechts die gewählte Seite. Ein Eintrag ohne eigene Seite (zum Beispiel <strong>Text</strong> oder <strong>Hilfsmittelpalette</strong>) zeigt seine erste Unterseite.</li>
+<li><code>F1</code>, der «?»-Knopf oben rechts und <strong>Hilfe</strong> unten öffnen die Hilfe beim Abschnitt der Seite, die gerade zu sehen ist.</li>
+<li>Änderungen gelten erst mit <strong>OK</strong>; <strong>Abbrechen</strong> verwirft sie. Ausnahmen sind Knöpfe, die selbst etwas ausführen, etwa <strong>Seitenrahmen hinzufügen</strong> oder die Knöpfe für eigene Symbolleisten.</li>
+<li>Ausgegraute Felder gehören zu Funktionen, die TANGENTA noch nicht hat; ihre Kurzinfo lautet «Folgt in einer späteren Version von TANGENTA». In den Tabellen steht bei ihnen «(noch ohne Funktion)», ebenso bei den wenigen bedienbaren Feldern, die noch nichts bewirken.</li>
+<li>Die Spalte «Vorgabe» nennt den Wert nach einer neuen Installation bzw. in einem neuen Dokument.</li>
+</ul>
+<h2 id="arbeitsbereich"><a name="arbeitsbereich"></a>Arbeitsbereich</h2>
+<p>Diese Einstellungen gelten für Ihre Arbeit mit TANGENTA, unabhängig vom Dokument. Sie werden für Ihren Benutzer gespeichert.</p>
+<h3 id="opt-ws-general"><a name="opt-ws-general"></a>Allgemein</h3>
+<p>Hier legen Sie fest, wie TANGENTA startet, wie viele Schritte es rückgängig machen kann und wie die Oberfläche aussieht.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Erste Schritte</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Beim Starten von TANGENTA:</strong></td>
+<td><strong>Begrüssungsbildschirm</strong> und <strong>Nichts</strong>: Startseite ohne Dokument (Neu, Öffnen, zuletzt geöffnete Dateien); <strong>Neues Dokument</strong>: ein leeres Dokument; <strong>Neues Dokument aus Vorlage</strong>: der Vorlagen-Dialog; <strong>Dokument öffnen</strong>: der Dialog zum Öffnen; <strong>Letztes bearbeitetes Dokument öffnen</strong>: die zuletzt benutzte Datei, sofern es sie noch gibt</td>
+<td>Neues Dokument</td>
+</tr>
+<tr>
+<td><strong>Dialogfeld 'Neue Dokumente' anzeigen</strong></td>
+<td><strong>Datei &gt; Neu</strong> zeigt den Dialog «Neues Dokument erstellen» mit Format und Seitenzahl, beim Start mit «Neues Dokument» ebenso; ausgeschaltet entsteht sofort ein Dokument A4 mit einer Seite</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Beim Start nach neuen Versionen suchen</strong></td>
+<td>fragt nach dem Start bei GitHub die neueste Veröffentlichung ab (nur die öffentliche Release-Liste, ohne Angaben zu Ihnen) und meldet eine neuere Version</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Anzahl der Rückgängig-Schritte</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Normal:</strong></td>
+<td>wie viele Schritte <strong>Bearbeiten &gt; Rückgängig</strong> zurückgehen kann (1–99999)</td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>Bitmapeffekte:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Benutzeroberfläche</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sprache (Language):</strong></td>
+<td><strong>Wie das System</strong>, Deutsch, English, Français, Italiano, Español, Português oder 简体中文; dieselbe Wahl wie unter <strong>Ansicht &gt; Sprache</strong>. Die Sprache gilt ab dem nächsten Start.</td>
+<td>Wie das System</td>
+</tr>
+<tr>
+<td><strong>Farbschema:</strong></td>
+<td><strong>Wie System</strong>, <strong>Hell</strong> oder <strong>Dunkel</strong>; wechselt mit <strong>OK</strong> sofort, ohne Neustart</td>
+<td>Hell</td>
+</tr>
+<tr>
+<td><strong>Dialogfelder beim Anzeigen zentrieren</strong></td>
+<td>ein: Dialoge öffnen mittig über dem Hauptfenster; aus: jeder Dialog öffnet dort, wo Sie ihn zuletzt hingeschoben haben</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Titel in verschiebbaren Andockfenstern anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Popup-Menüs mit einem Eintrag automatisch ausführen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Klänge aktivieren</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="01-erste-schritte.html#first-start">Der erste Start</a>, <a href="01-erste-schritte.html#dlg-new-document">Ein neues Dokument anlegen</a>, <a href="13-anpassen.html#color-scheme">Farbschema: hell oder dunkel</a>.</p>
+<h3 id="opt-ws-display"><a name="opt-ws-display"></a>Anzeige</h3>
+<p>Einstellungen zur Darstellung am Bildschirm und zum Mausrad.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farben standardmässig überprüfen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Sonstige Steuerelemente</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Neuaufbau unterbrechen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Manuell aktualisieren</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Offscreen-Bild verwenden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Ausschnitt automatisch verschieben</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Kurzinfos anzeigen</strong></td>
+<td>zeigt die Kurzinfos (Tooltips), wenn die Maus über einem Knopf oder Feld steht; ausgeschaltet erscheinen keine</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Knotenverfolgung anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>PostScript-Füllungen in erweiterter Ansicht anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Antialias-Bitmaps in erweiterter Ansicht</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Begrenzungsrahmen für Kurven-Hilfsmittel ausblenden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Umriss für ausgewählte Objekte markieren</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Ganzseitenvorschau</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Entwurfsansicht</strong> / <strong>Erweiterte Ansicht</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>Erweiterte Ansicht</td>
+</tr>
+<tr>
+<td><strong>Seitenrand anzeigen</strong></td>
+<td>zeichnet am Bildschirm einen Rahmen um die Seite; dieselbe Einstellung wie unter <strong>Dokument &gt; Seitengrösse</strong>, sie gehört zum Dokument</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Farbverlaufsstreifen in Vorschau:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>256</td>
+</tr>
+<tr>
+<td><strong>Standardaktion für Mausrädchen:</strong></td>
+<td><strong>Zoom</strong>: das Mausrad vergrössert oder verkleinert um die Mausposition; <strong>Bildlauf</strong>: das Mausrad rollt die Ansicht senkrecht. Mit <code>Strg</code> rollt das Rad immer waagrecht, mit <code>Umschalt</code> senkrecht.</td>
+<td>Zoom</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="02-oberflaeche.html">Die Oberfläche</a> und <a href="#opt-tool-zoom">Zoom/Schwenken</a>.</p>
+<h3 id="opt-ws-edit"><a name="opt-ws-edit"></a>Bearbeiten</h3>
+<p>Allgemeine Einstellungen zum Bearbeiten von Objekten.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Allgemein</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Winkelschrittweite:</strong></td>
+<td>Schritt, in dem der Winkel einrastet, wenn Sie mit dem Auswahlwerkzeug mit gedrückter Beschränkungstaste drehen oder neigen (klassisch <code>Strg</code>, siehe <a href="#opt-tool-pick">Hilfsmittel 'Auswahl'</a>); ebenso beim Ziehen interaktiver Füllungen und Effekte mit <code>Strg</code> (1–90 Grad)</td>
+<td>15,0 Grad</td>
+</tr>
+<tr>
+<td><strong>Zeichenpräzision:</strong></td>
+<td>(noch ohne Funktion; die Statusleiste zeigt Koordinaten mit 3 Dezimalstellen)</td>
+<td>3 Dezimalstellen</td>
+</tr>
+<tr>
+<td><strong>Min. Extrusionsfacettengrösse:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>1,00 mm</td>
+</tr>
+<tr>
+<td><strong>Knotengrösse:</strong></td>
+<td><strong>Klein</strong>, <strong>Mittel</strong> oder <strong>Gross</strong> (noch ohne Funktion)</td>
+<td>Klein</td>
+</tr>
+<tr>
+<td><strong>Facettengrösse mit Dokument speichern</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Doppelklicken, um Bitmaps zu bearbeiten</strong></td>
+<td>ein: ein Doppelklick auf ein Bild öffnet den <a href="08-bitmaps.html#dlg-image-adjust">Bildanpassungseditor</a>; aus: der Doppelklick wählt nur aus</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Kurvenrichtung beim Bearbeiten anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>SuperClip-Rahmen</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Neuen SuperClip-Rahmeninhalt automatisch zentrieren:</strong></td>
+<td>was mit Objekten geschieht, die Sie in einen SuperClip-Rahmen legen: <strong>Wenn Inhalt ganz ausserhalb des Rahmens liegt</strong> – nur dann wird er in die Mitte des Rahmens geschoben; <strong>Immer</strong> – immer in die Mitte; <strong>Nie</strong> – der Inhalt behält seine Lage</td>
+<td>Wenn Inhalt ganz ausserhalb des Rahmens liegt</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: SuperClip im Kapitel <a href="07-effekte.html">Effekte</a>.</p>
+<h3 id="opt-ws-snap"><a name="opt-ws-snap"></a>An Objekten ausrichten</h3>
+<p>Wie Punkte beim Zeichnen, Verschieben und Skalieren an anderen Objekten und an der Seite einrasten. <strong>Ansicht &gt; Ausrichten an &gt; Einstellungen …</strong> öffnet diese Seite direkt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>An Objekten ausrichten aktivieren (Alt+Z)</strong></td>
+<td>Einrasten an Objekten ein oder aus, wie <strong>Ansicht &gt; Ausrichten an &gt; Objekte</strong> (<code>Alt+Z</code>)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Ausrichtungsradius:</strong></td>
+<td>Fangbereich in Bildschirmpixeln (1–50): so nahe muss ein Punkt kommen, damit er einrastet</td>
+<td>10 Pixel</td>
+</tr>
+<tr>
+<td><strong>Ausrichtungs-Positionsmarkierungen anzeigen</strong></td>
+<td>zeigt an der Einrast-Stelle ein kleines Quadrat</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Bildschirmtipp</strong></td>
+<td>schreibt neben die Einrast-Stelle, woran der Punkt einrastet</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>An Seite ausrichten</strong></td>
+<td>Einrasten an der Seite, wie <strong>Ansicht &gt; Ausrichten an &gt; Seite</strong></td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Liste der Einrast-Arten</td>
+<td>Häkchen bestimmen, woran Punkte einrasten. Ein- und ausschalten lassen sich <strong>Knoten</strong>, <strong>Rand</strong> und <strong>Mitte</strong>. <strong>Schnittpunkt</strong>, <strong>Mittelpunkt</strong>, <strong>Quadrant</strong>, <strong>Tangente</strong> und <strong>Senkrecht</strong> sind ausgegraut (noch ohne Funktion). <strong>Textbasislinie</strong> ist ausgegraut, wirkt aber: Verschieben Sie Text, rasten Anfang und Ende seiner Grundlinien ein.</td>
+<td>alle ein</td>
+</tr>
+<tr>
+<td><strong>Alle auswählen</strong> / <strong>Auswahl aufheben</strong></td>
+<td>setzt bzw. entfernt alle Häkchen der Liste</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="04-objekte.html#snapping">Einrasten</a>.</p>
+<h3 id="opt-ws-dynamic-guides"><a name="opt-ws-dynamic-guides"></a>Dynamische Hilfslinien</h3>
+<p>Dynamische Hilfslinien sind vorübergehende Hilfslinien, die beim Zeichnen und Verschieben unter festen Winkeln aus den Knoten und Mitten anderer Objekte entstehen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dynamische Hilfslinien aktivieren (Alt+Umschalt+D)</strong></td>
+<td>ein oder aus, wie <strong>Ansicht &gt; Ausrichten an &gt; Dynamische Hilfslinien</strong></td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>An Ausrichtungsmarken ausrichten</strong></td>
+<td>entlang einer dynamischen Hilfslinie rastet der Punkt in Schritten von <strong>Abstand zwischen Ausrichtungsmarken:</strong> ein</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Winkel-Bildschirmtipp</strong></td>
+<td>der Hinweis an der Einrast-Stelle nennt den Winkel der Hilfslinie</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Abstand zwischen Ausrichtungsmarken:</strong></td>
+<td>Schrittweite entlang der Hilfslinie (0,1–100 mm)</td>
+<td>2,5 mm</td>
+</tr>
+<tr>
+<td><strong>Abstand-Bildschirmtipp</strong></td>
+<td>der Hinweis nennt den Abstand zum Ausgangspunkt in mm</td>
+<td>ein</td>
+</tr>
+<tr>
+<td>Winkelliste</td>
+<td>Häkchen bestimmen, unter welchen Winkeln Hilfslinien entstehen: 0°, 30°, 45°, 60°, 90°, 120°, 135°, 150°</td>
+<td>0°, 45°, 90°, 135°</td>
+</tr>
+<tr>
+<td><strong>An Segment verlängern</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="04-objekte.html#snapping">Einrasten</a>, <a href="11-seiten-ebenen.html#guides">Hilfslinien</a>.</p>
+<h3 id="opt-ws-alignment-guides"><a name="opt-ws-alignment-guides"></a>Ausrichtungshilfslinien</h3>
+<p>Ausrichtungshilfslinien erscheinen beim Verschieben, sobald Kanten oder Mitten des gezogenen Objekts mit denen anderer Objekte fluchten.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ausrichtungshilfslinien auf (Alt+Umschalt+A)</strong></td>
+<td>ein oder aus, wie <strong>Ansicht &gt; Ausrichten an &gt; Ausrichtungshilfslinien</strong></td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Farbe der Linien; ein Klick öffnet die Farbwahl</td>
+<td>Magenta (#ff00ff)</td>
+</tr>
+<tr>
+<td><strong>Ausrichtungshilfslinien anzeigen für:</strong></td>
+<td><strong>Begrenzungsrahmen einer Gruppe</strong>: eine Gruppe zählt als Ganzes; <strong>Einzelne Objekte einer Gruppe</strong>: jedes Objekt in einer Gruppe liefert eigene Linien</td>
+<td>Begrenzungsrahmen einer Gruppe</td>
+</tr>
+<tr>
+<td><strong>Kanten am Mittelpunkt ausrichten</strong></td>
+<td>auch die Mitten der Objekte liefern Linien, nicht nur ihre Kanten</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Ränder als Ausrichtungshilfslinien verwenden</strong></td>
+<td>zusätzliche Linien im Abstand <strong>Rand:</strong> ausserhalb der Objektkanten</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Rand:</strong></td>
+<td>Abstand dieser Randlinien von den Objektkanten (0–100 mm)</td>
+<td>5,0 mm</td>
+</tr>
+<tr>
+<td><strong>Anzeigen für:</strong></td>
+<td><strong>Nur Ränder</strong>: nur die Randlinien; <strong>Ränder und Objekt</strong>: Randlinien und Objektkanten</td>
+<td>Ränder und Objekt</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="04-objekte.html#snapping">Einrasten</a>.</p>
+<h3 id="opt-ws-warnings"><a name="opt-ws-warnings"></a>Warnungen</h3>
+<p>Vorgesehen, um einzelne Warnmeldungen ein- und auszuschalten. Die Liste ist ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Warnungen anzeigen bei:</strong> (Liste mit Häkchen)</td>
+<td>Einträge: Anwenden von Transparenz auf Schmuckfarbe, Füllmuster nicht im RGB-Modus, Duoton-Bitmaps, Anwenden von Linseneffekten, Zu komplexe Verzerrung, Weiche Maske, Effekte auf Text mit Grafiken, Text einfügen und importieren, Doppelseiten importieren, Zieldateiformat unterstützt nur einfache Seiten, Ändern vorhandener Hilfslinien (noch ohne Funktion)</td>
+<td>alle ein</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-ws-scripts"><a name="opt-ws-scripts"></a>Skripte</h3>
+<p>Die Seite trägt den Titel «Skripte (JavaScript)» und legt fest, wo Ihre Skripte liegen und wie lange ein Skript laufen darf.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skriptordner:</strong></td>
+<td>Ordner mit Ihren Skripten. Leer = Ordner <code>Skripte</code> im Programmdatenordner; der genaue Pfad steht unter dem Feld.</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Skript abbrechen nach:</strong></td>
+<td>Zeitgrenze für einen Skriptlauf (1–3600 Sekunden)</td>
+<td>30 Sekunden</td>
+</tr>
+</tbody>
+</table>
+<p>Skripte sind JavaScript (ECMAScript 7) und arbeiten über das Objekt <code>tg</code> mit dem Dokument. Jeder Lauf ist ein Rückgängig-Schritt; bei einem Fehler bleibt das Dokument unverändert. Skripte haben keinen Zugriff auf Dateien oder Netz. Mehr dazu: <a href="14-skripte.html#docker-script">Andockfenster Skripte</a>.</p>
+<h3 id="opt-ws-save"><a name="opt-ws-save"></a>Speichern</h3>
+<p>Automatische Sicherung und Sicherungskopie beim Speichern.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatische Sicherungskopie</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Automatische Sicherung</strong></td>
+<td>sichert geänderte Dokumente regelmässig als <code>AutoBackup_of_&lt;Name&gt;.vek</code></td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>alle (Minuten):</strong></td>
+<td>Abstand der Sicherungen: 1, 2, 5, 10, 15, 20, 30, 45 oder 60 Minuten</td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Standardordner:</strong></td>
+<td>wohin die Sicherungen kommen: <strong>Temporärer Benutzerordner</strong> oder <strong>Bestimmter Ordner</strong> (aus dem Feld <strong>Ordner:</strong>); gibt es diesen Ordner nicht, nimmt TANGENTA den temporären Ordner</td>
+<td>Temporärer Benutzerordner</td>
+</tr>
+<tr>
+<td><strong>Ordner:</strong></td>
+<td>Ordner für <strong>Bestimmter Ordner</strong></td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Durchsuchen …</strong></td>
+<td>wählt den Ordner und stellt <strong>Standardordner:</strong> auf <strong>Bestimmter Ordner</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Text in vorheriger Version speichern</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Textdarstellung beibehalten</strong> / <strong>Text bearbeitbar lassen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>Textdarstellung beibehalten</td>
+</tr>
+<tr>
+<td><strong>Vor dem Speichern fragen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Sicherungskopie beim Speichern erstellen</strong></td>
+<td>legt vor dem Überschreiben die bisherige Fassung als <code>Backup_of_&lt;Dateiname&gt;</code> in denselben Ordner</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: Abschnitt «Sicherungskopien» im Kapitel <a href="01-erste-schritte.html">Erste Schritte</a>.</p>
+<h3 id="opt-ws-supertrace"><a name="opt-ws-supertrace"></a>SuperTrace</h3>
+<p>Einstellungen für die Vektorisierung von Bildern.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blitzvektorisierung:</strong></td>
+<td>Bildtyp für <strong>Bitmaps &gt; Blitzvektorisierung</strong> (ohne Dialog): <strong>Zuletzt benutzt</strong> nimmt den Bildtyp, der zuletzt im Dialog SuperTrace gewählt war (anfangs Logo); fest wählbar sind <strong>Strichgrafik</strong>, <strong>Logo</strong>, <strong>Detailliertes Logo</strong>, <strong>ClipArt</strong>, <strong>Bild niedriger Qualität</strong> und <strong>Bild hoher Qualität</strong></td>
+<td>Zuletzt benutzt</td>
+</tr>
+<tr>
+<td><strong>Leistung (bessere Leistung … höhere Qualität):</strong></td>
+<td>Regler 0–100: TANGENTA verkleinert das Bild vor dem Vektorisieren, sodass seine längere Seite höchstens 400 (Regler ganz links) bis 1600 Pixel (ganz rechts) misst. Links geht es schneller, rechts genauer. Gilt für die Blitzvektorisierung und den Dialog SuperTrace.</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Farben mischen:</strong></td>
+<td>welche Farbe <strong>Zusammenführen</strong> im Register <strong>Farben</strong> des Dialogs SuperTrace ergibt: <strong>Durchschnittliche Farbmischung</strong> (Mittel der Farben, nach Anzahl Pixel gewichtet) oder <strong>Mit zuerst ausgewählter Farbe mischen</strong></td>
+<td>Durchschnittliche Farbmischung</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="08-bitmaps.html#dlg-trace">SuperTrace und Blitzvektorisierung</a>, <a href="18-ablaeufe.html#workflow-trace">Logo oder Skizze vektorisieren</a>.</p>
+<h3 id="opt-ws-plugins"><a name="opt-ws-plugins"></a>Plugins</h3>
+<p>Vorgesehen für Ordner mit Erweiterungen. Die ganze Seite ist ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plugin-Ordner:</strong> (Liste)</td>
+<td>(noch ohne Funktion)</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Hinzufügen …</strong> / <strong>Entfernen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-text-frames"><a name="opt-text-frames"></a>Text &gt; Mengentextrahmen</h3>
+<p>Wie Mengentextrahmen am Bildschirm erscheinen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Textrahmenverknüpfung anzeigen</strong></td>
+<td>zeigt bei verknüpften Mengentextrahmen die Verbindung von Rahmen zu Rahmen</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Textrahmen anzeigen</strong></td>
+<td>zeigt den Rahmen von Mengentext gestrichelt, nur am Bildschirm; rot, wenn der Text nicht in den (letzten) Rahmen passt</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Mengentextrahmen erweitern und reduzieren, um Text einzupassen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Textrahmenformatierung bei der Bearbeitung anwenden auf:</strong></td>
+<td><strong>alle verknüpften Rahmen</strong>, <strong>nur ausgewählte Rahmen</strong> oder <strong>ausgewählte und folgende Rahmen</strong> (noch ohne Funktion)</td>
+<td>ausgewählte und folgende Rahmen</td>
+</tr>
+<tr>
+<td><strong>Alle neuen Mengentextrahmen Web-kompatibel machen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: Mengentext im Kapitel <a href="06-text.html">Text</a>.</p>
+<h3 id="opt-text-fonts"><a name="opt-text-fonts"></a>Text &gt; Schriften</h3>
+<p>Welche Schriften die Schriftliste zeigt und wie.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schriftlisteninhalt</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>TrueType-Schriften anzeigen</strong></td>
+<td>die Liste enthält die skalierbaren Umrissschriften (TrueType und OpenType)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>TrueType-Symbole anzeigen</strong></td>
+<td>die Liste enthält auch Symbolschriften</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Type 1-Schriften anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Type 1-Symbole anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Nur Dokumentschriften anzeigen</strong></td>
+<td>die Liste zeigt nur die Schriften, die in den Texten und Tabellen des Dokuments schon vorkommen</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Flyout mit Schriftbeispiel neben der Schriftliste</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Flyout mit verfügbaren Schriftstilen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Schrift für die Anzeige des Schriftnamens verwenden</strong></td>
+<td>die Liste zeigt jeden Schriftnamen in seiner eigenen Schrift</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Anzahl kürzlich verwendeter Schriften:</strong></td>
+<td>so viele zuletzt benutzte Schriften stehen zuoberst in der Liste (0–20)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Schriftvergleich:</strong></td>
+<td><strong>Schriftkatalog nicht verwenden</strong> oder <strong>Schriftkatalog beim Öffnen verwenden</strong> (noch ohne Funktion)</td>
+<td>Schriftkatalog beim Öffnen verwenden</td>
+</tr>
+<tr>
+<td><strong>Panose-Schriftabgleichung …</strong></td>
+<td>(noch ohne Funktion)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tipp:</strong> Ist das Dokument mit einem CI verknüpft, das keine fremden Schriften erlaubt, zeigt die Liste unabhängig von diesen Einstellungen nur die Schriften des CI (siehe <a href="17-ci-projekte.html#ci-rules">Sperren und Regeln</a>).</p>
+</blockquote>
+<h3 id="opt-text-spelling"><a name="opt-text-spelling"></a>Text &gt; Rechtschreibprüfung</h3>
+<p>Wie TANGENTA Rechtschreibfehler anzeigt und vorschlägt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatische Rechtschreibprüfung durchführen</strong></td>
+<td>unterstreicht beim Bearbeiten unbekannte Wörter rot</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Sichtbarkeit von Fehlern:</strong></td>
+<td><strong>Fehler in allen Textrahmen anzeigen</strong>: auch in den übrigen Texten; <strong>Fehler nur im ausgewählten Textrahmen anzeigen</strong>: nur im Text, den Sie gerade bearbeiten</td>
+<td>Fehler nur im ausgewählten Textrahmen anzeigen</td>
+</tr>
+<tr>
+<td><strong>Anzeigen (Vorschläge für Schreibweise):</strong></td>
+<td>Höchstzahl der Vorschläge im Kontextmenü und im Dialog Rechtschreibprüfung (1–50)</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Korrekturen der Blitzkorrektur hinzufügen</strong></td>
+<td>wählen Sie im Kontextmenü einen Vorschlag, kommt die Korrektur als Eintrag <code>falsch=richtig</code> in den <strong>Ersatztext:</strong> der Blitzkorrektur</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Ignorierte Fehler anzeigen</strong></td>
+<td>Wörter, die Sie mit <strong>Alle ignorieren</strong> übergangen haben, bleiben grau unterstrichen</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Das Wörterbuch richtet sich nach der Sprache unter <a href="#opt-text-quickcorrect">Text &gt; Blitzkorrektur</a>. Ein Rechtsklick auf ein rot unterstrichenes Wort zeigt Vorschläge; <strong>Text &gt; Rechtschreibprüfung …</strong> (<code>Strg+F12</code>) prüft das ganze Dokument. Mehr dazu: <a href="06-text.html#dlg-spell">Rechtschreibung prüfen</a>.</p>
+<h3 id="opt-text-quickcorrect"><a name="opt-text-quickcorrect"></a>Text &gt; Blitzkorrektur</h3>
+<p>Die Blitzkorrektur verbessert Text, während Sie tippen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ersten Buchstaben von Sätzen grossschreiben</strong></td>
+<td>macht den ersten Buchstaben nach einem Satzende gross</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Zwei aufeinander folgende Anfangsgrossbuchstaben korrigieren</strong></td>
+<td>«TAngenta» wird zu «Tangenta»</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Tagesnamen grossschreiben</strong></td>
+<td>Wochentage beginnen gross</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Automatisch Hyperlink setzen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Sprache:</strong></td>
+<td><strong>Deutsch (Schweiz)</strong>, <strong>Deutsch (Deutschland)</strong>, <strong>Englisch</strong> oder <strong>Französisch</strong>; bestimmt auch das Wörterbuch der Rechtschreibprüfung</td>
+<td>Deutsch (Schweiz)</td>
+</tr>
+<tr>
+<td><strong>Gerade in typografische Anführungszeichen ändern</strong></td>
+<td>ersetzt beim Tippen gerade Anführungszeichen durch die Zeichen aus den vier Feldern darunter</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Nach Zahlen gerade Anführungszeichen verwenden</strong></td>
+<td>lässt Anführungszeichen direkt nach Ziffern gerade (Zoll- und Minutenzeichen)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Einfache: Öffnen</strong></td>
+<td>Zeichen für das öffnende einfache Anführungszeichen</td>
+<td>‹</td>
+</tr>
+<tr>
+<td><strong>Einfache: Schliessen</strong></td>
+<td>Zeichen für das schliessende einfache Anführungszeichen</td>
+<td>›</td>
+</tr>
+<tr>
+<td><strong>Doppelte: Öffnen</strong></td>
+<td>Zeichen für das öffnende doppelte Anführungszeichen</td>
+<td>«</td>
+</tr>
+<tr>
+<td><strong>Doppelte: Schliessen</strong></td>
+<td>Zeichen für das schliessende doppelte Anführungszeichen</td>
+<td>»</td>
+</tr>
+<tr>
+<td><strong>Text bei der Eingabe ersetzen</strong></td>
+<td>ersetzt beim Tippen Kürzel nach der Liste <strong>Ersatztext:</strong></td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Ersatztext:</strong></td>
+<td>Einträge der Form <code>alt=neu</code>, getrennt durch Strichpunkt oder neue Zeile, z. B. <code>zb=z. B.;mfg=Mit freundlichen Grüssen</code></td>
+<td>leer</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: Blitzkorrektur im Kapitel <a href="06-text.html">Text</a>.</p>
+<h3 id="opt-tool-dimension"><a name="opt-tool-dimension"></a>Hilfsmittelpalette &gt; Bemassung</h3>
+<p>Vorgaben für die Masszahl neuer Bemassungen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stil:</strong></td>
+<td><strong>Dezimal</strong> oder <strong>Bruch</strong></td>
+<td>Dezimal</td>
+</tr>
+<tr>
+<td><strong>Präzision:</strong></td>
+<td>Nachkommastellen der Masszahl: <code>0</code>, <code>0.0</code>, <code>0.00</code> oder <code>0.000</code></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Einheiten:</strong></td>
+<td>Einheit der Masszahl: mm, cm, m, in, pt, px, pc, km oder ft</td>
+<td>mm</td>
+</tr>
+<tr>
+<td><strong>Präfix:</strong></td>
+<td>Text vor der Masszahl</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Suffix:</strong></td>
+<td>Text nach der Masszahl</td>
+<td>leer</td>
+</tr>
+</tbody>
+</table>
+<p>Schrift und Kontur der Bemassung kommen aus den Vorgaben für Grafiktext und für Umrisse. Der Zeichnungsmassstab unter <strong>Dokument &gt; Lineale</strong> gilt auch für die Masszahl. Mehr dazu: <a href="03-werkzeuge.html#tool-dimension">Bemassung</a>, <a href="11-seiten-ebenen.html#rulers">Lineale</a>.</p>
+<h3 id="opt-tool-shape-recognition"><a name="opt-tool-shape-recognition"></a>Hilfsmittelpalette &gt; Formerkennung</h3>
+<p>Einstellung für das Smart-Zeichnen (<code>Umschalt+S</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verzögerung:</strong></td>
+<td>Regler 0,10–10,00 Sekunden: so lange können Sie nach dem Loslassen weiterzeichnen, bevor die Form erkannt wird</td>
+<td>1,00 Sekunde</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: Smart-Zeichnen unter <a href="03-werkzeuge.html#tool-curve">Kurven zeichnen</a>.</p>
+<h3 id="opt-tool-freehand"><a name="opt-tool-freehand"></a>Hilfsmittelpalette &gt; Freihand/Bezier</h3>
+<p>Wie aus einem Freihandstrich eine Kurve wird. Die Pixelwerte sind Bildschirmpixel.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Freihandglättung:</strong></td>
+<td>Regler 0–100: wie stark der Strich geglättet wird; mehr Glättung ergibt weniger Knoten</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Eckengrenzwert:</strong></td>
+<td>ab welchem Knick eine Ecke bleibt (1–10 Pixel); kleinere Werte ergeben mehr Ecken</td>
+<td>5 Pixel</td>
+</tr>
+<tr>
+<td><strong>Geradengrenzwert:</strong></td>
+<td>wie weit die Kurve vom gezeichneten Strich abweichen darf (1–10 Pixel)</td>
+<td>5 Pixel</td>
+</tr>
+<tr>
+<td><strong>Autom. verbinden:</strong></td>
+<td>endet ein Strich so nahe an seinem Anfang oder, beim Fortsetzen einer Kurve, an deren anderem Ende, wird die Kurve geschlossen (0–20 Pixel)</td>
+<td>5 Pixel</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-curve">Kurven zeichnen</a>.</p>
+<h3 id="opt-tool-pick"><a name="opt-tool-pick"></a>Hilfsmittelpalette &gt; Hilfsmittel 'Auswahl'</h3>
+<p>Verhalten des Auswahlwerkzeugs.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fadenkreuz</strong></td>
+<td>zeigt an der Mausposition ein gepunktetes Fadenkreuz über die ganze Zeichenfläche</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Alle Objekte als gefüllt betrachten</strong></td>
+<td>ein Klick ins Innere wählt auch Objekte ohne Füllung aus</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Verschieben und ändern</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Komplexe Objekte neu zeichnen</strong></td>
+<td>beim Ziehen erscheint nach der <strong>Verzögerung:</strong> das Objekt selbst an der neuen Stelle; vorher und ohne diese Option nur ein blauer Umriss</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Verzögerung:</strong></td>
+<td>Wartezeit dafür (0–10 Sekunden)</td>
+<td>0,5 Sekunden</td>
+</tr>
+<tr>
+<td><strong>Strg- und Umschalttaste</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Klassisch: Strg = Beschränkung, Umschalt = von der Mitte aus ändern</strong></td>
+<td><code>Strg</code> beschränkt (nur waagrecht oder senkrecht verschieben, Winkel in Schritten der <a href="#opt-ws-edit">Winkelschrittweite</a>), <code>Umschalt</code> ändert von der Mitte aus; <code>Strg</code>+Klick wählt ein Objekt innerhalb einer Gruppe</td>
+<td>gewählt</td>
+</tr>
+<tr>
+<td><strong>Windows-Standard: Strg = Original duplizieren/beibehalten, Umschalt = Beschränkung</strong></td>
+<td><code>Strg</code> beim Loslassen legt eine Kopie ab und lässt das Original stehen, <code>Umschalt</code> beschränkt, <code>Alt</code> ändert von der Mitte aus</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-pick">Auswahl</a>.</p>
+<h3 id="opt-tool-ellipse"><a name="opt-tool-ellipse"></a>Hilfsmittelpalette &gt; Hilfsmittel 'Ellipse'</h3>
+<p>Vorgaben für neue Ellipsen. Dieselben Werte stellt die Eigenschaftsleiste beim Werkzeug Ellipse ein.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ellipse</strong> / <strong>Kreissektor</strong> / <strong>Bogen</strong></td>
+<td>Art der neuen Ellipse: geschlossene Ellipse, Kreissektor oder offener Bogen</td>
+<td>Ellipse</td>
+</tr>
+<tr>
+<td><strong>Startwinkel:</strong></td>
+<td>Anfang von Kreissektor und Bogen (−360 bis 360 Grad)</td>
+<td>0,0 Grad</td>
+</tr>
+<tr>
+<td><strong>Endwinkel:</strong></td>
+<td>Ende von Kreissektor und Bogen (−360 bis 360 Grad)</td>
+<td>270,0 Grad</td>
+</tr>
+<tr>
+<td><strong>Linksläufig</strong> / <strong>Rechtsläufig</strong></td>
+<td>Richtung vom Start- zum Endwinkel</td>
+<td>Linksläufig</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-ellipse">Ellipse</a>.</p>
+<h3 id="opt-tool-eraser"><a name="opt-tool-eraser"></a>Hilfsmittelpalette &gt; Hilfsmittel 'Radierer'</h3>
+<p>Vorgaben für das Werkzeug Radierer.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dicke:</strong></td>
+<td>Breite der Radiererspitze (0,01–100 mm)</td>
+<td>1,00 mm</td>
+</tr>
+<tr>
+<td><strong>Knoten der resultierenden Objekte automatisch reduzieren</strong></td>
+<td>die Ränder der radierten Objekte bekommen weniger Knoten; ausgeschaltet folgen sie der Spur genauer</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-crop">Beschneiden, Messer, Radierer</a>.</p>
+<h3 id="opt-tool-rectangle"><a name="opt-tool-rectangle"></a>Hilfsmittelpalette &gt; Hilfsmittel 'Rechteck'</h3>
+<p>Vorgaben für neue Rechtecke.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Eckentyp:</strong></td>
+<td><strong>Abgerundet</strong>, <strong>Gewellt</strong> oder <strong>Abgeschrägt</strong></td>
+<td>Abgerundet</td>
+</tr>
+<tr>
+<td><strong>Rechteck-Ecken:</strong></td>
+<td>Eckenradius für alle vier Ecken (0–1000 mm)</td>
+<td>0,0 mm</td>
+</tr>
+<tr>
+<td><strong>Ecken skalieren</strong></td>
+<td>ändern Sie die Grösse eines Rechtecks, wachsen oder schrumpfen die Ecken mit; ausgeschaltet behalten sie ihren Radius. Gilt für alle Rechtecke.</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-rectangle">Rechteck</a>.</p>
+<h3 id="opt-tool-table"><a name="opt-tool-table"></a>Hilfsmittelpalette &gt; Hilfsmittel 'Tabelle'</h3>
+<p>Vorgaben für neue Tabellen und die Tabulatortaste in Tabellen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zeilen:</strong></td>
+<td>Zeilen einer neuen Tabelle (1–99)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Spalten:</strong></td>
+<td>Spalten einer neuen Tabelle (1–99)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Beim Bearbeiten einer Tabelle kann man mithilfe der Tabulatortaste:</strong></td>
+<td><strong>Tabulatorzeichen in den Text einfügen</strong> oder <strong>Zur nächsten Zelle springen</strong></td>
+<td>Zur nächsten Zelle springen</td>
+</tr>
+<tr>
+<td><strong>Tabulatorreihenfolge:</strong></td>
+<td><strong>Von links nach rechts, von oben nach unten</strong> oder <strong>Von rechts nach links, von oben nach unten</strong></td>
+<td>Von links nach rechts, von oben nach unten</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-table">Tabelle</a>.</p>
+<h3 id="opt-tool-connector"><a name="opt-tool-connector"></a>Hilfsmittelpalette &gt; Hilfsmittel 'Verbindung'</h3>
+<p>Vorgaben für Verbindungslinien.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Geometrische Ankerpunkte als Ausrichtungspunkte verwenden</strong></td>
+<td>die Enden einer Verbindungslinie rasten nicht nur an Ecken, Seitenmitten und Mitte eines Objekts ein, sondern auch an seinen Knoten</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Abstand der Linien zu Objekten:</strong></td>
+<td>Abstand der Linie zu den verbundenen Objekten bei neuen Verbindungen (0–100 mm); einzeln änderbar in der Eigenschaftsleiste</td>
+<td>8,0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-connector">Verbindung</a>.</p>
+<h3 id="opt-tool-mesh"><a name="opt-tool-mesh"></a>Hilfsmittelpalette &gt; Maschenfüllung</h3>
+<p>Vorgabe für das Netz, das entsteht, wenn Sie mit dem Werkzeug Maschenfüllung in ein Objekt klicken.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spaltenanzahl:</strong></td>
+<td>Spalten des Netzes (1–50)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Anzahl Reihen:</strong></td>
+<td>Reihen des Netzes (1–50)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-mesh">Maschenfüllung</a>.</p>
+<h3 id="opt-tool-knife"><a name="opt-tool-knife"></a>Hilfsmittelpalette &gt; Messer</h3>
+<p>Was mit den Teilen geschieht, die das Messer abschneidet.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Als ein Objekt belassen</strong></td>
+<td>die beiden Teile bleiben ein Objekt (eine Kurve); ausgeschaltet entstehen zwei Objekte</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Objekt automatisch schliessen</strong></td>
+<td>die Teile werden geschlossene Flächen; ausgeschaltet bleiben sie offene Kurven ohne Schnittkante</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-crop">Beschneiden, Messer, Radierer</a>.</p>
+<h3 id="opt-tool-graph-paper"><a name="opt-tool-graph-paper"></a>Hilfsmittelpalette &gt; Millimeterpapier</h3>
+<p>Vorgabe für das Werkzeug Millimeterpapier; es legt eine Gruppe aus gleich grossen Rechtecken an.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zellenanzahl (Breite):</strong></td>
+<td>Zellen nebeneinander (1–99)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Zellenanzahl (Höhe):</strong></td>
+<td>Zellen untereinander (1–99)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-polygon">Polygon, Stern, Spirale, Millimeterpapier</a>.</p>
+<h3 id="opt-tool-spiral"><a name="opt-tool-spiral"></a>Hilfsmittelpalette &gt; Spirale</h3>
+<p>Vorgaben für neue Spiralen; die Eigenschaftsleiste stellt dieselben Werte ein.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Symmetrisch</strong> / <strong>Logarithmisch</strong></td>
+<td><strong>Symmetrisch</strong>: gleich weite Windungen; <strong>Logarithmisch</strong>: die Windungen werden nach aussen weiter</td>
+<td>Symmetrisch</td>
+</tr>
+<tr>
+<td><strong>Anzahl der Umdrehungen:</strong></td>
+<td>Windungen der Spirale (1–100)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Ausdehnung:</strong></td>
+<td>Regler 1–100, nur für logarithmische Spiralen: je höher, desto schneller werden die Windungen weiter</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="03-werkzeuge.html#tool-polygon">Polygon, Stern, Spirale, Millimeterpapier</a>.</p>
+<h3 id="opt-tool-angular-dimension"><a name="opt-tool-angular-dimension"></a>Hilfsmittelpalette &gt; Winkelmasse</h3>
+<p>Vorgaben für die Masszahl neuer Winkelbemassungen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Präzision:</strong></td>
+<td>Nachkommastellen: <code>0</code>, <code>0.0</code>, <code>0.00</code> oder <code>0.000</code></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Einheiten:</strong></td>
+<td><strong>°</strong> (Grad), <strong>Radiant</strong> oder <strong>Gon</strong></td>
+<td>°</td>
+</tr>
+<tr>
+<td><strong>Präfix:</strong></td>
+<td>Text vor der Masszahl</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Suffix:</strong></td>
+<td>Text nach der Masszahl</td>
+<td>leer</td>
+</tr>
+</tbody>
+</table>
+<p>Schrift und Kontur kommen wie bei der <a href="#opt-tool-dimension">Bemassung</a> aus den Vorgaben für Grafiktext und Umrisse. Mehr dazu: <a href="03-werkzeuge.html#tool-dimension">Bemassung</a>.</p>
+<h3 id="opt-tool-zoom"><a name="opt-tool-zoom"></a>Hilfsmittelpalette &gt; Zoom/Schwenken</h3>
+<p>Rechte Maustaste, Zoomstufe 100 % und Mausrad.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rechte Maustaste für Zoom:</strong></td>
+<td>Rechtsklick mit dem Werkzeug Zoom: <strong>Verkleinern</strong> (halbe Vergrösserung) oder <strong>Kontextmenü</strong></td>
+<td>Verkleinern</td>
+</tr>
+<tr>
+<td><strong>Rechte Maustaste für das Hilfsmittel 'Schwenken':</strong></td>
+<td>dasselbe für das Werkzeug Schwenken: <strong>Verkleinern</strong> oder <strong>Kontextmenü</strong></td>
+<td>Verkleinern</td>
+</tr>
+<tr>
+<td><strong>Zoom relativ zu 1:1</strong></td>
+<td>100 % zeigt die Seite in wirklicher Grösse, berechnet aus der Pixeldichte des Bildschirms; ausgeschaltet entsprechen 100 % einer Auflösung von 96 dpi</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Beim Zoomen mit dem Mausrad Maus zentrieren</strong></td>
+<td>nach jedem Zoomschritt mit dem Mausrad rückt die Stelle unter der Maus in die Fenstermitte</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Lineale kalibrieren …</strong></td>
+<td>öffnet einen Dialog mit einem Lineal von 0 bis 10 cm. Halten Sie ein echtes Lineal an den Bildschirm und stellen Sie die Grösse (10–400 %) so ein, dass die Zentimeter übereinstimmen. Der Wert gilt nach <strong>OK</strong> in beiden Dialogen für alle Dokumente.</td>
+<td>100 %</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="11-seiten-ebenen.html#rulers">Lineale kalibrieren</a>, <a href="03-werkzeuge.html#tool-zoom">Zoom und Schwenken</a>.</p>
+<h3 id="opt-palette"><a name="opt-palette"></a>Anpassung &gt; Farbpalette</h3>
+<p>Vorgesehen für die Darstellung der Farbpalette. Die ganze Seite ist ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dokumentpalette automatisch aktualisieren</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Höchstzahl der Palettenzeilen im angedockten Zustand:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Breite Ränder</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Grosse Muster</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Farbkästchen für 'Keine Farbe' anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Rechte Maustaste:</strong></td>
+<td><strong>Kontextmenü</strong> oder <strong>Umrissfarbe einstellen</strong> (noch ohne Funktion)</td>
+<td>Umrissfarbe einstellen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-application"><a name="opt-application"></a>Anpassung &gt; Anwendung</h3>
+<p>Vorgesehen für eine transparente Oberfläche. Die ganze Seite ist ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Benutzeroberfläche transparent machen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Befehlsleisten</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Andockfenster</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Benutzeroberfläche mit Farbinformationen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Grad der Transparenz:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>0 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weitere Seiten des Arbeitsbereichs</strong> sind in anderen Kapiteln ausführlich beschrieben:</p>
+<ul>
+<li><strong>Anpassung &gt; Befehlsleisten</strong>: <a href="13-anpassen.html#dlg-customize-toolbars">Eigene Symbolleisten</a></li>
+<li><strong>Anpassung &gt; Befehle</strong>: <a href="13-anpassen.html#dlg-shortcuts">Tastenkürzel ändern</a></li>
+</ul>
+<h2 id="dokument"><a name="dokument"></a>Dokument</h2>
+<p>Diese Einstellungen gehören zum aktuellen Dokument und werden mit ihm gespeichert; ein anderes Dokument hat seine eigenen Werte.</p>
+<h3 id="opt-doc-general"><a name="opt-doc-general"></a>Allgemein</h3>
+<p>Grundeinstellungen, Ansichtsmodus und Duplikatsabstand des Dokuments.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grundeinstellungen</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Offene Kurven füllen</strong></td>
+<td>auch offene Kurven zeigen ihre Füllung; ausgeschaltet füllt TANGENTA nur die geschlossenen Teile einer Kurve</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Automatisch alle Bitmaps für Bitmap-Effekte umwandeln</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Ansichtsmodus:</strong></td>
+<td><strong>Entwurf</strong>, <strong>Erweitert</strong>, <strong>Einfacher Umriss</strong>, <strong>Umriss</strong>, <strong>Normal</strong> oder <strong>Pixel</strong>, wie die Ansichtsarten im Menü <strong>Ansicht</strong>; Drucken und Exportieren geschehen immer in voller Qualität</td>
+<td>Erweitert</td>
+</tr>
+<tr>
+<td><strong>Duplikatsabstand</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Horizontal:</strong> / <strong>Vertikal:</strong></td>
+<td>Versatz von Duplikaten und Klonen gegenüber dem Original (−1000 bis 1000 mm); derselbe Wert wie in der Eigenschaftsleiste, wenn nichts ausgewählt ist</td>
+<td>5,00 mm / 5,00 mm</td>
+</tr>
+<tr>
+<td><strong>Farben</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Standard-Farbmodus:</strong></td>
+<td><strong>RGB</strong> oder <strong>CMYK</strong> (noch ohne Funktion)</td>
+<td>RGB</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA arbeitet in RGB; Farbbilder werden intern mit 16 Bit je Kanal gerechnet. Mehr zu den Ansichtsarten im Kapitel <a href="02-oberflaeche.html">Die Oberfläche</a>.</p>
+<h3 id="opt-doc-page-size"><a name="opt-doc-page-size"></a>Seitengrösse</h3>
+<p>Grösse, Ausrichtung, Auflösung und Randanschnitt der Seiten.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grösse und Ausrichtung</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Grösse:</strong></td>
+<td><strong>Benutzerdefiniert</strong>, <strong>A3</strong>, <strong>A4</strong>, <strong>A5</strong>, <strong>A6</strong>, <strong>Letter</strong> oder <strong>Legal</strong>; ein Format setzt Breite und Höhe und behält dabei Hoch- oder Querformat bei</td>
+<td>Format der aktuellen Seite</td>
+</tr>
+<tr>
+<td><strong>Breite:</strong> / <strong>Höhe:</strong></td>
+<td>Masse der Seite (1–10000 mm); passen sie zu keinem Format, steht <strong>Grösse:</strong> auf <strong>Benutzerdefiniert</strong></td>
+<td>Masse der aktuellen Seite</td>
+</tr>
+<tr>
+<td><strong>Hochformat</strong> / <strong>Querformat</strong></td>
+<td>tauscht Breite und Höhe, wenn nötig</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Grösse nur auf aktuelle Seite anwenden</strong></td>
+<td>die neue Grösse gilt nur für die aktuelle Seite; ohne Häkchen für alle Seiten</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Seitenrand anzeigen</strong></td>
+<td>zeichnet am Bildschirm einen Rahmen um die Seite</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Seitenrahmen hinzufügen</strong></td>
+<td>legt sofort (nicht erst mit <strong>OK</strong>) ein Rechteck an, das genau so gross ist wie die aktuelle Seite und auf ihr liegt</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Auflösung</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Wiedergabeauflösung:</strong></td>
+<td>Auflösung für Bitmap-Export und Rohbilder ohne eigene Auflösung (72–2400 DPI); auch die Vorgabe für <strong>In Bitmap konvertieren</strong></td>
+<td>300 DPI</td>
+</tr>
+<tr>
+<td><strong>Randanschnitt</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Randanschnitt:</strong></td>
+<td>Breite des Anschnitts rund um die Seite (0–100 mm); gilt für die Anzeige darunter und für die Hilfslinien-Voreinstellung <strong>Randanschnittbereich</strong></td>
+<td>0,0 mm</td>
+</tr>
+<tr>
+<td><strong>Randanschnittbereich anzeigen</strong></td>
+<td>zeigt den Anschnitt am Bildschirm als gestrichelte rote Linie um die Seite</td>
+<td>aus</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="11-seiten-ebenen.html#pages">Seiten</a>, <a href="18-ablaeufe.html#workflow-print-pdf">Druckfertiges PDF für die Druckerei</a>.</p>
+<h3 id="opt-doc-layout"><a name="opt-doc-layout"></a>Layout</h3>
+<p>Wie die Seiten auf die Bogen kommen, wie Doppelseiten erscheinen und wie die Mehrseitenansicht die Seiten anordnet.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Layout:</strong></td>
+<td><strong>Ganze Seite</strong> (eine Seite pro Blatt), <strong>Buch</strong> und <strong>Heft</strong> (2 Seiten nebeneinander), <strong>Klappkarte</strong> (2 untereinander), <strong>Faltkarte horizontal</strong> und <strong>Faltkarte vertikal</strong> (je 4), <strong>Parallelfalz</strong> (3 nebeneinander). Darunter stehen Breite und Höhe einer Seite und wie viele Seiten auf ein Blatt kommen, daneben eine Vorschau des Bogens. Mit <strong>OK</strong> wird jede Seite so gross wie ein Feld des Bogens; beim Drucken verteilt TANGENTA die Seiten auf die Bogen.</td>
+<td>Ganze Seite</td>
+</tr>
+<tr>
+<td><strong>Doppelseiten anzeigen</strong></td>
+<td>zeigt neben der aktuellen Seite ihre Partnerseite, nur am Bildschirm; ein Klick auf die zweite Seite macht sie zur aktuellen</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Buch: Objekte über den Bund auf beiden Seiten ausgeben</strong></td>
+<td>Objekte, die über den Bund reichen, erscheinen auch auf der Nachbarseite, im PDF und im Druck</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Beginnen bei:</strong></td>
+<td>Aufteilung der Doppelseiten: <strong>Rechte Seite</strong> – Seite 1 steht allein rechts, danach folgen 2 und 3, 4 und 5 …; <strong>Linke Seite</strong> – 1 und 2, 3 und 4 …</td>
+<td>Rechte Seite</td>
+</tr>
+<tr>
+<td><strong>Mehrseitenansicht</strong> (Gruppe)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Alle Seiten gleichzeitig anzeigen</strong></td>
+<td>schaltet die Mehrseitenansicht ein, wie <strong>Ansicht &gt; Mehrseitenansicht</strong></td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Anordnung:</strong></td>
+<td><strong>Raster</strong>, <strong>Waagrecht</strong> oder <strong>Senkrecht</strong></td>
+<td>Raster</td>
+</tr>
+<tr>
+<td><strong>Spalten:</strong></td>
+<td>Seiten je Zeile beim Raster (1–50)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Abstand zwischen Seiten:</strong></td>
+<td>Zwischenraum zwischen den Seiten (0–1000 mm)</td>
+<td>40,0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: Mehrseitenansicht im Kapitel <a href="11-seiten-ebenen.html">Seiten, Ebenen und Hilfsmittel</a>, <a href="11-seiten-ebenen.html#book-view">Buchansicht</a>, <a href="12-dateien.html#dlg-print">Drucken</a>, <a href="18-ablaeufe.html#workflow-booklet">Heft mit Rückendrahtheftung</a>.</p>
+<h3 id="opt-doc-background"><a name="opt-doc-background"></a>Hintergrund</h3>
+<p>Eine Farbe oder ein Bild als Hintergrund aller Seiten.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kein Hintergrund</strong> / <strong>Durchgezogen</strong> / <strong>Bitmaps</strong></td>
+<td>Art des Hintergrunds: keiner (die Seite bleibt weiss), eine Farbe oder ein Bild</td>
+<td>Kein Hintergrund</td>
+</tr>
+<tr>
+<td><strong>Farbe:</strong></td>
+<td>Farbe bei <strong>Durchgezogen</strong>; ein Klick öffnet die Farbwahl</td>
+<td>Weiss (#ffffff)</td>
+</tr>
+<tr>
+<td><strong>Bitmap:</strong></td>
+<td>zeigt die gewählte Bilddatei, «(eingebettet)», wenn das Bild im Dokument steckt</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Durchsuchen …</strong></td>
+<td>wählt ein Bild (PNG, JPEG, TIFF, BMP, WebP) und stellt auf <strong>Bitmaps</strong> um</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Quelle:</strong></td>
+<td><strong>Verknüpft</strong>: das Dokument merkt sich den Pfad der Bilddatei; <strong>Eingebettet</strong>: das Bild kommt mit <strong>OK</strong> ins Dokument und wird mit ihm gespeichert</td>
+<td>Eingebettet</td>
+</tr>
+<tr>
+<td><strong>Angepasste Grösse (sonst Standardgrösse, gekachelt)</strong></td>
+<td>das Bild wird in der Grösse <strong>H:</strong> × <strong>V:</strong> gekachelt; ohne Häkchen in seiner Standardgrösse (nach der Auflösung der Bilddatei, ohne Angabe 96 dpi)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>H:</strong> / <strong>V:</strong></td>
+<td>Breite und Höhe einer Kachel (0–10000 mm)</td>
+<td>0,0 mm</td>
+</tr>
+<tr>
+<td><strong>Seitenverhältnis beibehalten</strong></td>
+<td>mit <strong>Angepasste Grösse</strong>: <strong>V:</strong> folgt <strong>H:</strong> im Seitenverhältnis der Bilddatei (V ist dann nur Anzeige), das Bild wird nicht verzerrt</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Hintergrund drucken und exportieren</strong></td>
+<td>der Hintergrund erscheint auch im Druck und beim Export; ausgeschaltet nur am Bildschirm</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides"><a name="opt-doc-guides"></a>Hilfslinien</h3>
+<p>Die Seite <strong>Hilfslinien</strong> schaltet die Hilfslinien ein und aus und legt ihre Farben fest. Die Unterseiten enthalten die Listen der einzelnen Hilfslinien.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hilfslinien anzeigen</strong></td>
+<td>wie <strong>Ansicht &gt; Hilfslinien</strong></td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>An Hilfslinien ausrichten</strong></td>
+<td>wie <strong>Ansicht &gt; Ausrichten an &gt; Hilfslinien</strong></td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Standardfarbe für Hilfslinien:</strong></td>
+<td>Farbe der Hilfslinien</td>
+<td>Blau (#0000ff)</td>
+</tr>
+<tr>
+<td><strong>Standardfarbe für voreingestellte Hilfslinien:</strong></td>
+<td>Farbe der Hilfslinien aus <a href="#opt-doc-guides-presets">Voreinstellungen</a></td>
+<td>Grün (#008000)</td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="11-seiten-ebenen.html#guides">Hilfslinien</a>.</p>
+<h3 id="opt-doc-guides-horizontal"><a name="opt-doc-guides-horizontal"></a>Hilfslinien &gt; Horizontal</h3>
+<p>Waagrechte Hilfslinien mit Zahlen anlegen, verschieben und löschen. Änderungen an der Liste gelten mit <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positionsfeld</td>
+<td>Lage der Hilfslinie in mm, gemessen von der oberen Seitenkante</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Nur auf dieser Seite</strong></td>
+<td>die Hilfslinie gilt nur auf der aktuellen Seite, sonst auf allen Seiten; in der Liste steht dann «(nur diese Seite)»</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>alle waagrechten Hilfslinien; ein Klick auf einen Eintrag übernimmt seine Werte in die Felder</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hinzufügen</strong></td>
+<td>legt eine Hilfslinie mit den eingegebenen Werten an</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Verschieben</strong></td>
+<td>gibt der ausgewählten Hilfslinie die eingegebenen Werte</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Löschen</strong></td>
+<td>entfernt die ausgewählte Hilfslinie</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Alle löschen</strong></td>
+<td>entfernt alle waagrechten Hilfslinien</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hilfslinien anzeigen</strong> / <strong>An Hilfslinien ausrichten</strong></td>
+<td>wie auf der Seite <a href="#opt-doc-guides">Hilfslinien</a></td>
+<td>ein / aus</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides-vertical"><a name="opt-doc-guides-vertical"></a>Hilfslinien &gt; Vertikal</h3>
+<p>Senkrechte Hilfslinien mit Zahlen anlegen, verschieben und löschen. Änderungen an der Liste gelten mit <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positionsfeld</td>
+<td>Lage der Hilfslinie in mm, gemessen von der linken Seitenkante</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Nur auf dieser Seite</strong></td>
+<td>die Hilfslinie gilt nur auf der aktuellen Seite, sonst auf allen Seiten; in der Liste steht dann «(nur diese Seite)»</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>alle senkrechten Hilfslinien; ein Klick auf einen Eintrag übernimmt seine Werte in die Felder</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hinzufügen</strong></td>
+<td>legt eine Hilfslinie mit den eingegebenen Werten an</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Verschieben</strong></td>
+<td>gibt der ausgewählten Hilfslinie die eingegebenen Werte</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Löschen</strong></td>
+<td>entfernt die ausgewählte Hilfslinie</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Alle löschen</strong></td>
+<td>entfernt alle senkrechten Hilfslinien</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hilfslinien anzeigen</strong> / <strong>An Hilfslinien ausrichten</strong></td>
+<td>wie auf der Seite <a href="#opt-doc-guides">Hilfslinien</a></td>
+<td>ein / aus</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides-slanted"><a name="opt-doc-guides-slanted"></a>Hilfslinien &gt; Hilfslinien (schräg)</h3>
+<p>Die Unterseite <strong>Hilfslinien</strong> enthält die schrägen Hilfslinien. Änderungen an der Liste gelten mit <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>X:</strong> / <strong>Y:</strong></td>
+<td>ein Punkt, durch den die Hilfslinie läuft, in mm von der linken bzw. oberen Seitenkante</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Winkel:</strong></td>
+<td>Winkel der Hilfslinie (−360 bis 360 Grad, gegen den Uhrzeigersinn)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Nur auf dieser Seite</strong></td>
+<td>die Hilfslinie gilt nur auf der aktuellen Seite, sonst auf allen Seiten</td>
+<td>aus</td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>alle schrägen Hilfslinien als «(x, y) Winkel°»; ein Klick auf einen Eintrag übernimmt seine Werte in die Felder</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hinzufügen</strong>, <strong>Verschieben</strong>, <strong>Löschen</strong>, <strong>Alle löschen</strong></td>
+<td>wie bei <a href="#opt-doc-guides-horizontal">Horizontal</a>; <strong>Alle löschen</strong> entfernt alle schrägen Hilfslinien</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Eine Hilfslinie, die waagrecht oder senkrecht liegt, erscheint in der Liste <strong>Horizontal</strong> bzw. <strong>Vertikal</strong>.</p>
+<h3 id="opt-doc-guides-presets"><a name="opt-doc-guides-presets"></a>Hilfslinien &gt; Voreinstellungen</h3>
+<p>Fertige Sätze von Hilfslinien für Ränder, Spalten und Raster.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard-Voreinstellungen</strong> / <strong>Benutzerdefinierte Voreinstellungen</strong></td>
+<td>ob die Sätze aus der Liste gelten oder die Werte der Gruppe <strong>Benutzerdefiniert</strong></td>
+<td>Standard-Voreinstellungen</td>
+</tr>
+<tr>
+<td>Liste mit Häkchen</td>
+<td><strong>Ein-Zentimeter-Ränder</strong>: je 10 mm innerhalb der Seitenkanten; <strong>Randanschnittbereich</strong>: im Abstand des Randanschnitts ausserhalb der Seite (ohne Randanschnitt 3,175 mm); <strong>Seitenränder</strong>: auf den Seitenkanten; <strong>Druckbarer Bereich</strong>: 4,233 mm innerhalb der Seitenkanten; <strong>Dreispaltiges Rundschreiben</strong>: 12,7 mm Rand und drei Spalten mit 6,35 mm Abstand; <strong>Grundgitter</strong>: alle 25,4 mm in beide Richtungen; <strong>Ausgangspunkt für Gitter (obere linke Ecke)</strong>: eine senkrechte und eine waagrechte Hilfslinie durch die obere linke Ecke der Seite. Bei <strong>Benutzerdefinierte Voreinstellungen</strong> zählt nur das Häkchen <strong>Grundgitter</strong>.</td>
+<td>alle aus</td>
+</tr>
+<tr>
+<td><strong>Benutzerdefiniert</strong> (Gruppe)</td>
+<td>gilt bei <strong>Benutzerdefinierte Voreinstellungen</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Ränder:</strong></td>
+<td>Hilfslinien in diesem Abstand innerhalb der Seitenkanten (0 = keine)</td>
+<td>12,70 mm</td>
+</tr>
+<tr>
+<td><strong>Spalten:</strong></td>
+<td>teilt den Bereich zwischen den Rändern in so viele Spalten (1–50)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Spaltenabstand:</strong></td>
+<td>Abstand zwischen den Spalten</td>
+<td>5,00 mm</td>
+</tr>
+<tr>
+<td><strong>Raster waagrecht (mit 'Grundgitter'):</strong></td>
+<td>nur wenn <strong>Grundgitter</strong> angekreuzt ist: Abstand der senkrechten Rasterlinien</td>
+<td>25,40 mm</td>
+</tr>
+<tr>
+<td><strong>Raster senkrecht:</strong></td>
+<td>ebenfalls nur mit <strong>Grundgitter</strong>: Abstand der waagrechten Rasterlinien</td>
+<td>25,40 mm</td>
+</tr>
+<tr>
+<td><strong>Voreinstellung zuweisen</strong></td>
+<td>fügt die Hilfslinien der gewählten Voreinstellung mit den Werten dieser Seite in die Listen ein; angelegt werden sie mit <strong>OK</strong>, <strong>Abbrechen</strong> verwirft sie</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-save"><a name="opt-doc-save"></a>Speichern</h3>
+<p>Vorgesehen für die Optimierung der gespeicherten Datei. Alle Felder sind ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Präsentationsaustausch speichern (CMX)</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Dateioptimierung:</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Bitmap-Komprimierung verwenden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Grafikobjekt-Komprimierung verwenden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Füllmuster:</strong></td>
+<td><strong>Füllmuster mit Datei speichern</strong> oder <strong>Füllmuster beim Öffnen der Datei neu aufbauen</strong> (noch ohne Funktion)</td>
+<td>Füllmuster mit Datei speichern</td>
+</tr>
+<tr>
+<td><strong>Überblendungen und Extrusionen:</strong></td>
+<td><strong>Mit der Datei speichern</strong> oder <strong>Beim Öffnen der Datei neu aufbauen</strong> (noch ohne Funktion)</td>
+<td>Beim Öffnen der Datei neu aufbauen</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA-Dateien (<code>.vek</code>) sind ZIP-Archive; Bilder werden darin unverändert abgelegt.</p>
+<h3 id="opt-doc-html"><a name="opt-doc-html"></a>HTML exportieren</h3>
+<p>Vorgesehen für <strong>Datei &gt; Im Web veröffentlichen: HTML …</strong>. Alle Felder sind ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Positionstoleranz:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Weisser Leerraum im Bild:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Weissen Leerraum positionieren:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Imagemap: Client</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+<tr>
+<td><strong>Imagemap: Server</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>NCSA</strong> / <strong>CERN</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>NCSA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weitere Seiten des Bereichs Dokument</strong> sind in anderen Kapiteln ausführlich beschrieben:</p>
+<ul>
+<li><strong>Etikett</strong>: <a href="12-dateien.html#labels">Etiketten</a></li>
+<li><strong>Gitter</strong>: <a href="11-seiten-ebenen.html#grid">Gitter</a></li>
+<li><strong>Lineale</strong>: <a href="11-seiten-ebenen.html#rulers">Lineale</a></li>
+</ul>
+<h2 id="global"><a name="global"></a>Global</h2>
+<p>Einstellungen für das ganze Programm. Sie werden für Ihren Benutzer gespeichert.</p>
+<h3 id="opt-print"><a name="opt-print"></a>Drucken</h3>
+<p>Vorgaben für <strong>Datei &gt; Drucken …</strong> und <strong>Datei &gt; Druckvorschau …</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standarddruckstil:</strong></td>
+<td>zurzeit nur ein Eintrag: <strong>TANGENTA-Standard</strong></td>
+<td>TANGENTA-Standard</td>
+</tr>
+<tr>
+<td><strong>Standardmässig nur aktuelle Seite drucken</strong></td>
+<td>der Druckdialog wählt von Anfang an die aktuelle Seite, die Druckvorschau zeigt nur die aktuelle Seite</td>
+<td>aus</td>
+</tr>
+</tbody>
+</table>
+<p>Etiketten (<strong>Dokument &gt; Etikett</strong>) und Layouts wie <strong>Buch</strong> werden beim Drucken auf die Bogen verteilt. Mehr dazu: <a href="12-dateien.html#dlg-print">Drucken</a>, <a href="18-ablaeufe.html#workflow-print">Auf dem eigenen Drucker drucken</a>.</p>
+<h3 id="opt-print-driver"><a name="opt-print-driver"></a>Drucken &gt; Treiberkompatibilität</h3>
+<p>Wie der Bogen auf das Papier des Druckers kommt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gesamten Text als Grafik</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Software-Schneidung für Füllungen verwenden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Bitmaps in 64-KB-Stücken ausgeben</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Bézier-Kurven und Strecken an Treiber senden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Streifen an Treiber senden</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>aus</td>
+</tr>
+<tr>
+<td><strong>Drucker kann Dokumentseitengrössen anpassen</strong></td>
+<td>TANGENTA stellt das Papier des Druckers auf die Grösse des Bogens ein; ausgeschaltet setzt es den Bogen mittig auf das eingestellte Papier und verkleinert ihn, wenn nötig</td>
+<td>aus</td>
+</tr>
+</tbody>
+</table>
+<p>Text wird immer als Kurven gedruckt; die übrigen Schalter betreffen alte Windows-Druckertreiber und haben in TANGENTA keine Wirkung.</p>
+<h3 id="opt-bitmap-effects"><a name="opt-bitmap-effects"></a>Bitmap Effects</h3>
+<p>Vorgaben für die Vorschaudialoge unter <strong>Effekte &gt; Anpassen</strong> und <strong>Effekte &gt; Korrektur</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vorschaumethode beim Öffnen:</strong></td>
+<td>womit die Vorschau beginnt: <strong>Vollbild</strong> und <strong>Nur Ergebnis</strong> zeigen das Ergebnis, <strong>Vorher/Nachher</strong> links das Original und rechts das Ergebnis, <strong>Zuletzt benutzt</strong> die Ansicht, die Sie zuletzt in einem dieser Dialoge gewählt haben</td>
+<td>Zuletzt benutzt</td>
+</tr>
+<tr>
+<td><strong>In den Eingabefeldern zuletzt verwendete Werte anzeigen</strong></td>
+<td>die Regler eines Dialogs beginnen mit den Werten, die Sie dort zuletzt mit <strong>OK</strong> angewendet haben</td>
+<td>aus</td>
+</tr>
+</tbody>
+</table>
+<p>In jedem Dialog lässt sich die Vorschau unter dem Bild umschalten. Mehr dazu: Abschnitt «Vorschaudialoge» im Kapitel <a href="08-bitmaps.html">Bitmaps</a>.</p>
+<h3 id="opt-filters"><a name="opt-filters"></a>Filter</h3>
+<p>Übersicht der Formate, die TANGENTA importieren kann.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zurücksetzen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Importieren kann TANGENTA alle Bildformate von Qt (PNG, JPEG, TIFF 16 Bit, WebP, GIF, BMP …) und Kamera-Rohdaten (NEF, CR2, CR3, ARW, DNG, RAF, ORF …). Mehr dazu: <a href="12-dateien.html#formats">Dateiformate</a>.</p>
+<h3 id="opt-associate"><a name="opt-associate"></a>Filter &gt; Verknüpfen</h3>
+<p>Welche Dateitypen unter Windows mit TANGENTA verknüpft sind.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liste mit Häkchen: <strong>VEK (TANGENTA)</strong>, <strong>SVG (Scalable Vector Graphics)</strong>, <strong>NEF (Nikon-Rohdaten)</strong>, <strong>PNG</strong></td>
+<td>Ändern Sie die Häkchen, trägt TANGENTA die Dateitypen mit <strong>OK</strong> neu ein. VEK-Dateien öffnen sich danach per Doppelklick in TANGENTA; die übrigen Typen erscheinen im Explorer unter «Öffnen mit», ohne das bisherige Standardprogramm zu ersetzen.</td>
+<td>nur VEK</td>
+</tr>
+</tbody>
+</table>
+<p>Unter macOS und Linux ist die Liste ausgegraut: Dort ordnet das Programmpaket bzw. die Desktop-Datei (<code>tangenta.desktop</code>) die Dateitypen zu; unter macOS wählt der Finder andere Programme unter <strong>Informationen &gt; Öffnen mit</strong>.</p>
+<h3 id="opt-color"><a name="opt-color"></a>Farbe</h3>
+<p>Vorgesehen für Schmuckfarben. Alle Felder sind ausgegraut.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard-Schmuckfarbenpalette:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>Keine (nur RGB)</td>
+</tr>
+<tr>
+<td><strong>PANTONE-Farben:</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>Keine</td>
+</tr>
+<tr>
+<td><strong>Dialogfeld 'Farbpalette auswählen' anzeigen</strong></td>
+<td>(noch ohne Funktion)</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-image-search"><a name="opt-image-search"></a>Bildersuche</h3>
+<p>API-Schlüssel für die Archive der Bildersuche. Wikimedia Commons, Openverse und Icons8 (kleine PNG) funktionieren ohne Schlüssel. Ein leeres Feld bedeutet: Das Archiv wird nicht gefragt. Die Schlüssel bleiben lokal in den Einstellungen Ihres Benutzers und sind auch beim Tippen verdeckt; die Kurzinfo eines Felds sagt, woher der Schlüssel kommt.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Icons8:</strong></td>
+<td>Schlüssel von developers.icons8.com; damit gibt es Symbole als SVG statt nur kleiner PNG</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Magnific / Flaticon:</strong></td>
+<td>Schlüssel von magnific.com/developers/dashboard; Flaticon nimmt denselben Schlüssel. Magnific rechnet die Schnittstelle getrennt vom Abonnement ab.</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Pixabay:</strong></td>
+<td>Schlüssel aus dem Pixabay-Konto unter «Dokumentation → API»</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Unsplash:</strong></td>
+<td>«Access Key» einer Anwendung aus unsplash.com/oauth/applications</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Pexels:</strong></td>
+<td>Schlüssel von pexels.com/api</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Adobe Stock:</strong></td>
+<td>Schlüssel aus der Adobe Developer Console; nur Vorschauen mit Wasserzeichen</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Getty Images:</strong></td>
+<td>Schlüssel von developers.gettyimages.com; nur Vorschauen mit Wasserzeichen</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>iStock:</strong></td>
+<td>eigener Schlüssel, Schnittstelle wie Getty; nur Vorschauen mit Wasserzeichen</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Test</strong> (neben jedem Feld)</td>
+<td>prüft den Schlüssel im Feld, auch wenn er noch nicht gespeichert ist, mit einer kleinen Probesuche, ohne etwas herunterzuladen; das Ergebnis steht darunter mit ✔ oder ✘</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="10-bildersuche.html#dlg-image-search">Bildersuche</a>.</p>
+<h3 id="opt-3d"><a name="opt-3d"></a>3D</h3>
+<p>Womit der Raytracer 3D-Objekte rechnet.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rechenweg:</strong></td>
+<td><strong>Automatisch</strong> nimmt den schnellsten Weg, der auf diesem Rechner läuft; fest wählbar sind <strong>CUDA</strong> (NVIDIA), <strong>Vulkan</strong>, <strong>Direct3D 11</strong>, <strong>OpenGL</strong>, <strong>Metal</strong> und <strong>CPU</strong>. Die CPU geht immer und rechnet dasselbe Bild, nur langsamer.</td>
+<td>Automatisch</td>
+</tr>
+<tr>
+<td><strong>Grafikkarten prüfen</strong></td>
+<td>zeigt darunter, welche Rechenwege TANGENTA auf diesem Rechner findet</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="07-effekte.html#docker-3d">Echtes 3D</a>.</p>
+<h3 id="opt-web-search"><a name="opt-web-search"></a>Websuche</h3>
+<p>Womit der KI-Assistent im Web sucht.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suchdienst:</strong></td>
+<td><strong>SearXNG (eigener Server)</strong>, eine freie Metasuchmaschine auf einem eigenen Server, oder <strong>Brave Search API</strong>, ein Dienst mit eigenem Schlüssel</td>
+<td>SearXNG (eigener Server)</td>
+</tr>
+<tr>
+<td><strong>SearXNG-Adresse:</strong></td>
+<td>Adresse Ihres SearXNG-Servers; in dessen <code>settings.yml</code> muss unter <code>search &gt; formats</code> der Eintrag <code>json</code> stehen</td>
+<td><code>http://127.0.0.1:8888</code></td>
+</tr>
+<tr>
+<td><strong>SearXNG-Schlüssel (falls verlangt):</strong></td>
+<td>nur nötig, wenn Ihr Server einen verlangt; verdeckt</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Brave-Schlüssel:</strong></td>
+<td>Schlüssel von api-dashboard.search.brave.com (mit kostenlosem Kontingent); verdeckt</td>
+<td>leer</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>prüft den gewählten Suchdienst mit den Werten im Dialog, auch wenn sie noch nicht gespeichert sind; das Ergebnis steht darunter mit ✔ oder ✘</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Mehr dazu: <a href="09-ki.html#docker-ai">KI-Assistent</a>.</p>
+<p><strong>Weitere Seiten des Bereichs Global</strong> sind in anderen Kapiteln ausführlich beschrieben:</p>
+<ul>
+<li><strong>Vorlagen</strong>: <a href="12-dateien.html#template-folders">Vorlagenordner</a></li>
+<li><strong>QR-Rechnung</strong>: <a href="13-anpassen.html#dlg-options-qrbill">QR-Rechnung</a></li>
+<li><strong>KI</strong>: <a href="09-ki.html#dlg-ai-accounts">KI-Zugänge</a></li>
+<li><strong>MCP</strong>: <a href="09-ki.html#dlg-mcp">MCP-Schnittstelle für externe Programme</a></li>
+</ul>
+</body></html>

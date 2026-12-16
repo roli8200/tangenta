@@ -54,6 +54,35 @@ a { color: #1f5fae; }
 </table>
 <p>Under <strong>Edit &gt; Select All</strong>, there are also <strong>Text</strong> (all text objects) and <strong>Nodes</strong> (all nodes of the curve currently being edited with Shape). <strong>Edit &gt; Find and Replace &gt; Find Objects …</strong> selects objects by their properties.</p>
 <p>The status bar shows what is selected. Locked objects show small locks instead of handles.</p>
+<h3 id="dlg-find-objects"><a name="dlg-find-objects"></a>Finding objects</h3>
+<p><strong>Edit &gt; Find and Replace &gt; Find Objects …</strong> selects all objects on the page that match the details:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type:</strong></td>
+<td><strong>All types</strong>, <strong>Rectangles</strong>, <strong>Ellipses</strong>, <strong>Polygons and stars</strong>, <strong>Curves</strong>, <strong>Text</strong>, <strong>Images</strong>, <strong>Groups</strong>, <strong>Tables</strong> or <strong>Clones and symbols</strong></td>
+</tr>
+<tr>
+<td><strong>Name contains:</strong></td>
+<td>only objects whose name (Object Manager) contains this text; upper and lower case do not matter</td>
+</tr>
+<tr>
+<td><strong>Same fill as the selected object</strong></td>
+<td>only objects with exactly the same fill as the object selected first</td>
+</tr>
+<tr>
+<td><strong>Same outline as the selected object</strong></td>
+<td>the same for outline color and width</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Select</strong> replaces the selection with the matches; the status bar reports how many objects were found. For the two "Same …" conditions, select a sample object beforehand.</p>
 <h2 id="transforming"><a name="transforming"></a>Transforming</h2>
 <h3 id="moving"><a name="moving"></a>Moving</h3>
 <ul>
@@ -129,7 +158,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="duplicating"><a name="duplicating"></a>Duplicating</h3>
+<h3 id="dlg-duplicate"><a name="dlg-duplicate"></a>Duplicating</h3>
 <table>
 <thead>
 <tr>
@@ -162,6 +191,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Set the duplicate distance in the property bar when nothing is selected (<strong>Horizontal duplicate distance</strong>, <strong>Vertical duplicate distance</strong>).</p>
+<p>In the <strong>Step and Repeat</strong> dialog, enter <strong>Number of copies:</strong> as well as <strong>Horizontal offset:</strong> and <strong>Vertical offset:</strong>; each copy is offset by this amount from the previous one. For grids of many copies (tiles, patterns), <a href="07-effekte.html#dlg-tiled-clones">tiled clones</a> are also suitable, and for business cards on a print sheet, <a href="12-dateien.html#dlg-imposition">imposition</a>.</p>
 <p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Video: The Pick tool – scale, mirror, rotate, skew, duplicate</a></p>
 <h2 id="docker-transform"><a name="docker-transform"></a>Transformations docker</h2>
 <p>The <strong>Transformations</strong> docker transforms the selection with exact values. Open it via <strong>Arrange &gt; Transformations</strong> or directly with a shortcut:</p>
@@ -286,11 +316,11 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>The reference is the <strong>most recently selected object</strong> (in the order in which you clicked). If you selected with a marquee, it is the top-left object. A single object aligns to the page.</p>
-<h3 id="align-and-distribute-dialog"><a name="align-and-distribute-dialog"></a>Align and Distribute dialog</h3>
+<h3 id="dlg-align"><a name="dlg-align"></a>Align and Distribute dialog</h3>
 <p><strong>Arrange &gt; Align and Distribute &gt; Align and Distribute …</strong> (<code>Ctrl+Shift+A</code>, also as a button in the property bar when several objects are selected) opens a window with two tabs. It stays open; <strong>Apply</strong> always acts on the current selection.</p>
 <p><img alt="Align and Distribute dialog, Align tab" src="../img/en/dlg-align.png" width="425" /></p>
 <ul>
-<li><strong>Align</strong> tab: <strong>Left</strong>, <strong>Center</strong>, or <strong>Right</strong> and <strong>Top</strong>, <strong>Middle</strong>, or <strong>Bottom</strong>. Under <strong>Align objects to:</strong>, choose the reference: <strong>Active Objects</strong>, <strong>Edge of Page</strong>, <strong>Center of Page</strong>, <strong>Grid</strong>, or <strong>Specified Point</strong> (with x and y in mm). Text is aligned by its bounding box.</li>
+<li><strong>Align</strong> tab: <strong>Left</strong>, <strong>Center</strong>, or <strong>Right</strong> and <strong>Top</strong>, <strong>Middle</strong>, or <strong>Bottom</strong>. Under <strong>Align objects to:</strong>, choose the reference: <strong>Active Objects</strong>, <strong>Edge of Page</strong>, <strong>Center of Page</strong>, <strong>Grid</strong>, or <strong>Specified Point</strong> (with x and y in mm). <strong>For text:</strong> is set to <strong>Bounding Box</strong>: text is aligned by its bounding box.</li>
 <li><strong>Distribute</strong> tab: horizontally <strong>Left</strong>, <strong>Center</strong>, <strong>Spacing</strong>, <strong>Right</strong>, vertically <strong>Top</strong>, <strong>Middle</strong>, <strong>Spacing</strong>, <strong>Bottom</strong>. <strong>Spacing</strong> creates equal gaps between the objects. Under <strong>Distribute To</strong>, choose <strong>Extent of Selection</strong> (between the outermost objects) or <strong>Extent of Page</strong> (across the entire page).</li>
 </ul>
 <h2 id="grouping-and-combining"><a name="grouping-and-combining"></a>Grouping and combining</h2>

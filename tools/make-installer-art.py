@@ -3,6 +3,9 @@
   packaging/windows/art/banner.png, banner@2x.png     Kopf: Zeichen, Schriftzug, Tangentenschar
   packaging/windows/art/primary-*.png (+@2x)           Hauptknopf (normal, hover, gedrückt, Fokus)
   packaging/windows/art/progress.png                   Fortschrittsbalken (4 Spalten: Rand, voll, leer, Rand)
+  packaging/windows/setup-ui/logo.png, logo@2x.png      Kopf des eigenen Setups (hell): Programmzeichen und Schriftzug in Tinte
+  packaging/windows/setup-ui/Inter-*.ttf               Schrift der Setup-Oberfläche, auf Lateinisch beschränkt
+                                                       (nur mit --inter <Ordner mit Inter-400.ttf und Inter-600.ttf>)
 
 Das Zeichen kommt aus tools/make-logo.py, der Schriftzug ist Unbounded 700 in Grossbuchstaben
 (SIL Open Font License). Aufruf:  python tools/make-installer-art.py [--font <unbounded-700.woff2|ttf>]
@@ -91,10 +94,47 @@ def progress():
     return img
 
 
+def setup_logo(scale, font_path):
+    """Kopf des eigenen Setups auf weissem Grund: Programmzeichen (mit Platte), Schriftzug in Tinte."""
+    w, h = 250, 52
+    k = scale * SS
+    img = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    mark = logo.render(48 * scale, plate=True, dark=True).resize((48 * k, 48 * k), Image.LANCZOS)
+    img.alpha_composite(mark, (0, 2 * k))
+    font = ImageFont.truetype(str(font_path), 24 * k)
+    x, y = 60 * k, 10 * k
+    td = ImageDraw.Draw(img)
+    for ch in "TANGENTA":
+        td.text((x, y), ch, font=font, fill=INK + (255,))
+        x += font.getlength(ch) + 1.1 * k
+    return img.resize((w * scale, h * scale), Image.LANCZOS)
+
+
+def subset_inter(folder, out):
+    """Inter (SIL OFL) für die Setup-Oberfläche: nur Lateinisch und Satzzeichen (de, en, fr, it, es, pt)."""
+    from fontTools import subset
+    for weight in ("400", "600"):
+        options = subset.Options()
+        options.layout_features = ["kern", "liga", "calt", "ccmp", "locl", "mark", "mkmk", "tnum"]
+        options.name_IDs = ["*"]
+        font = subset.load_font(str(Path(folder) / f"Inter-{weight}.ttf"), options)
+        sub = subset.Subsetter(options)
+        sub.populate(unicodes=list(range(0x20, 0x250)) + list(range(0x2000, 0x2070)) + [0x20AC, 0x2122, 0x2192, 0x2026, 0x00A0])
+        sub.subset(font)
+        font.save(str(out / f"Inter-{weight}.ttf"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--font", type=Path, default=DEFAULT_FONT)
+    ap.add_argument("--inter", type=Path)
     args = ap.parse_args()
+    setup_ui = ROOT / "packaging" / "windows" / "setup-ui"
+    setup_ui.mkdir(parents=True, exist_ok=True)
+    for scale, suffix in ((1, ""), (2, "@2x")):
+        setup_logo(scale, args.font).save(setup_ui / f"logo{suffix}.png", optimize=True)
+    if args.inter:
+        subset_inter(args.inter, setup_ui)
     OUT.mkdir(parents=True, exist_ok=True)
     for scale, suffix in ((1, ""), (2, "@2x")):
         banner(scale, args.font).save(OUT / f"banner{suffix}.png", optimize=True)

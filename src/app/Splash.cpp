@@ -165,6 +165,8 @@ void SplashScreen::setStatus(const QString& status)
 void showAbout(QWidget* parent)
 {
     QDialog dialog(parent);
+    dialog.setObjectName(QStringLiteral("aboutDialog"));
+    dialog.setProperty("helpButton", false); // Startbild bis an den Rand: kein «?»-Streifen darüber (F1 gilt)
     dialog.setWindowTitle(QObject::tr("Über TANGENTA"));
     auto* layout = new QVBoxLayout(&dialog);
     layout->setContentsMargins(0, 0, 0, 12);

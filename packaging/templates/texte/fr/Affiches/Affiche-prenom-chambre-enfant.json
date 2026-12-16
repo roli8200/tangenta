@@ -1,0 +1,381 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kinderzimmer-Namensposter.vte",
+ "sourceHash": "235fd8d3624e7999",
+ "language": "fr",
+ "title": {
+  "source": "Kinderzimmer-Namensposter",
+  "translation": "Affiche prénom pour chambre d’enfant"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Kopfzeile",
+   "info": "Mengentext 237×6 mm",
+   "runs": [
+    "Comfortaa 8.5 pt fett Sperrung 420 #9db08b"
+   ],
+   "source": [
+    "WILLKOMMEN, KLEINER STERN"
+   ],
+   "translation": [
+    "BIENVENUE, PETITE ÉTOILE"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Kaushan Script 150 pt #56684f"
+   ],
+   "source": [
+    "Lina"
+   ],
+   "translation": [
+    "Léa"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Bezeichnung",
+   "info": "Mengentext 59.25×6 mm",
+   "runs": [
+    "Comfortaa 8.5 pt fett Sperrung 260 #d8a63a"
+   ],
+   "source": [
+    "GEBOREN AM"
+   ],
+   "translation": [
+    "NÉE LE"
+   ],
+   "style": "Bezeichnung"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Wert",
+   "info": "Mengentext 59.25×10 mm",
+   "runs": [
+    "Comfortaa 17 pt #3f4a3c"
+   ],
+   "source": [
+    "3. März 2027"
+   ],
+   "translation": [
+    "3 mars 2027"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Bezeichnung",
+   "info": "Mengentext 59.25×6 mm",
+   "runs": [
+    "Comfortaa 8.5 pt fett Sperrung 260 #d8a63a"
+   ],
+   "source": [
+    "UM"
+   ],
+   "translation": [
+    "À"
+   ],
+   "style": "Bezeichnung"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Wert",
+   "info": "Mengentext 59.25×10 mm",
+   "runs": [
+    "Comfortaa 17 pt #3f4a3c"
+   ],
+   "source": [
+    "07:42 Uhr"
+   ],
+   "translation": [
+    "7 h 42"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Bezeichnung",
+   "info": "Mengentext 59.25×6 mm",
+   "runs": [
+    "Comfortaa 8.5 pt fett Sperrung 260 #d8a63a"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAILLE"
+   ],
+   "style": "Bezeichnung"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Wert",
+   "info": "Mengentext 59.25×10 mm",
+   "runs": [
+    "Comfortaa 17 pt #3f4a3c"
+   ],
+   "source": [
+    "51 cm"
+   ],
+   "translation": [
+    "51 cm"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Bezeichnung",
+   "info": "Mengentext 59.25×6 mm",
+   "runs": [
+    "Comfortaa 8.5 pt fett Sperrung 260 #d8a63a"
+   ],
+   "source": [
+    "GEWICHT"
+   ],
+   "translation": [
+    "POIDS"
+   ],
+   "style": "Bezeichnung"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Wert",
+   "info": "Mengentext 59.25×10 mm",
+   "runs": [
+    "Comfortaa 17 pt #3f4a3c"
+   ],
+   "source": [
+    "3240 g"
+   ],
+   "translation": [
+    "3240 g"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Poster",
+   "object": "Willkommen",
+   "info": "Mengentext 237×8 mm",
+   "runs": [
+    "Comfortaa 12 pt Sperrung 60 #56684f"
+   ],
+   "source": [
+    "Schön, dass du da bist."
+   ],
+   "translation": [
+    "Quel bonheur que tu sois là."
+   ],
+   "style": "Willkommen"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Poster",
+   "kind": "name",
+   "page": 1,
+   "source": "Poster",
+   "translation": "Affiche",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fuchs Aquarell",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuchs Aquarell",
+   "translation": "Renard aquarelle",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Surtitre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sterne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sterne",
+   "translation": "Étoiles",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Filet",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Stern Mitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern Mitte",
+   "translation": "Étoile centrale",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bezeichnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung",
+   "translation": "Libellé",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Wert",
+   "kind": "name",
+   "page": 1,
+   "source": "Wert",
+   "translation": "Valeur",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Trennstrich",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennstrich",
+   "translation": "Séparateur",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Willkommen",
+   "kind": "name",
+   "page": 1,
+   "source": "Willkommen",
+   "translation": "Bienvenue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stern klein",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern klein",
+   "translation": "Petite étoile",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Nom"
+  },
+  {
+   "key": "style/paragraph/Bezeichnung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bezeichnung",
+   "translation": "Libellé"
+  },
+  {
+   "key": "style/paragraph/Wert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wert",
+   "translation": "Valeur"
+  },
+  {
+   "key": "style/paragraph/Willkommen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Willkommen",
+   "translation": "Bienvenue"
+  },
+  {
+   "key": "style/paragraph/Kopfzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopfzeile",
+   "translation": "Surtitre"
+  }
+ ]
+}

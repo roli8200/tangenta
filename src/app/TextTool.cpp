@@ -13,6 +13,7 @@
 #include <QGuiApplication>
 #include <QTextBlock>
 
+#include <QTextFragment>
 #include <algorithm>
 #include <functional>
 #include <cmath>
@@ -20,19 +21,27 @@
 namespace vek {
 
 namespace {
-
-Style textStyle()
+// Platzhalter (Textvariablen, Felder) sind keine Wörter: ihre Rechtschreibfehler fallen weg (ROKA 08.12.)
+void dropPlaceholders(QList<SpellChecker::Range>& errors, const QTextDocument& doc)
 {
-    // Text: schwarz gefüllt, ohne Kontur
-    Style s;
-    s.fill = Fill::solid(Color(0, 0, 0));
-    s.stroke.reset();
-    return s;
+    QList<std::pair<int, int>> spans;
+    for (QTextBlock b = doc.begin(); b.isValid(); b = b.next())
+        for (auto it = b.begin(); !it.atEnd(); ++it) {
+            const QTextFragment f = it.fragment();
+            if (f.isValid()
+                && (f.charFormat().hasProperty(TextObject::kVariableFormatProperty) || f.charFormat().hasProperty(TextObject::kFieldFormatProperty)))
+                spans << std::pair{f.position(), f.position() + f.length()};
+        }
+    if (spans.isEmpty())
+        return;
+    errors.removeIf([&spans](const SpellChecker::Range& r) {
+        for (const auto& [start, end] : spans)
+            if (r.start < end && r.start + r.length > start)
+                return true;
+        return false;
+    });
 }
 
-} // namespace
-
-namespace {
 // Neben einem Feld getippter Text darf dessen Feld-Eigenschaft nicht übernehmen
 void plainAfterField(QTextCursor& cursor)
 {
@@ -352,8 +361,11 @@ void TextTool::applyFormat(const std::function<void(CharFormat&)>& fn)
         c.setPosition(s.from);
         c.setPosition(s.to, QTextCursor::KeepAnchor);
         QTextCharFormat format = TextObject::toQtFormat(f);
-        if (s.format.hasProperty(TextObject::kFieldFormatProperty))
-            format.setProperty(TextObject::kFieldFormatProperty, s.format.property(TextObject::kFieldFormatProperty));
+        // Felder (Seitenzahl …), Textvariablen (Datum, Kolumnentitel, Querverweis, Fussnote, ci: …) und Fussnoten bleiben
+        // Platzhalter: ohne ihre Eigenschaft würde aus der Anzeige («‹Impressum›») fester Text (Video 72, ROKA 09.12.)
+        for (int property : {TextObject::kFieldFormatProperty, TextObject::kVariableFormatProperty, TextObject::kFootnoteFormatProperty})
+            if (s.format.hasProperty(property))
+                format.setProperty(property, s.format.property(property));
         c.setCharFormat(format);
     }
     m_cursor.endEditBlock();
@@ -584,17 +596,20 @@ void TextTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
         return;
     }
     const QRectF r = QRectF(m_start, m_current).normalized();
-    const ShapeDefaults& d = m_canvas.editor().shapeDefaults();
+    // Vorgaben: Eigenschaftsleiste, im CI-Dokument der Grund-Absatzstil des CI (ROKA 08.12.)
+    const Editor& editor = m_canvas.editor();
+    const CharFormat artistic = editor.textDefaults(TextObject::Kind::Artistic);
+    const CharFormat paragraph = editor.textDefaults(TextObject::Kind::Paragraph);
     std::unique_ptr<TextObject> proto;
     if (r.width() < m_canvas.pixelsToDoc(4.0) || r.height() < m_canvas.pixelsToDoc(4.0)) {
         // Grafiktext: Grundlinie der ersten Zeile am Klickpunkt
         proto = std::make_unique<TextObject>(TextObject::Kind::Artistic);
-        proto->setPlainText(QString(), d.artisticText);
-        const QFontMetricsF metrics(TextObject::toQtFormat(d.artisticText).font());
+        proto->setPlainText(QString(), artistic);
+        const QFontMetricsF metrics(TextObject::toQtFormat(artistic).font());
         proto->setTransform(QTransform::fromTranslate(m_start.x(), m_start.y() - metrics.ascent() / TextObject::kUnitsPerMm));
     } else {
         proto = std::make_unique<TextObject>(TextObject::Kind::Paragraph, r.size());
-        proto->setPlainText(QString(), d.paragraphText);
+        proto->setPlainText(QString(), paragraph);
         if (const int keep = Options::instance().integer(QStringLiteral("ws/text/keepLines")); keep > 1) {
             QList<TextParagraph> ps = proto->paragraphs();
             for (TextParagraph& p : ps)
@@ -603,7 +618,8 @@ void TextTool::mouseRelease(QMouseEvent* event, const QPointF& doc)
         }
         proto->setTransform(QTransform::fromTranslate(r.left(), r.top()));
     }
-    proto->setStyle(textStyle());
+    editor.prepareNewText(*proto);
+    proto->setStyle(editor.newTextStyle());
     m_canvas.editor().clearSelection();
     const TextFrameGeometry frame{0, proto->transform(), proto->frameSize(), true};
     startEditing(std::move(proto), 0, {frame});
@@ -765,6 +781,7 @@ QList<SpellChecker::Range> TextTool::spellingErrors() const
     SpellChecker& sc = SpellChecker::instance();
     if (m_spellRevision != m_doc->revision() || m_spellLanguage != sc.language()) {
         m_spellErrors = sc.check(m_doc->toPlainText(), o.flag(QStringLiteral("ws/text/spell/showIgnored")));
+        dropPlaceholders(m_spellErrors, *m_doc);
         m_spellRevision = m_doc->revision();
         m_spellLanguage = sc.language();
     }
@@ -942,7 +959,8 @@ void TextTool::paintOtherSpelling(QPainter& p) const
             if (cache.key != key) {
                 cache.key = key;
                 cache.lines.clear();
-                const QList<SpellChecker::Range> errors = sc.check(text);
+                QList<SpellChecker::Range> errors = sc.check(text);
+                dropPlaceholders(errors, *d);
                 if (!errors.isEmpty()) {
                     const TextFlow f(*d, {t->frameSize()}, true, {t->baselineGridLines()}, {t->flowOptions().value(0)});
                     for (const SpellChecker::Range& r : errors)

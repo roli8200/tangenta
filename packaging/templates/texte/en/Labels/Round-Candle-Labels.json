@@ -1,0 +1,1330 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Kerzenetiketten-rund.vte",
+ "sourceHash": "7654f3e5f0905b92",
+ "language": "en",
+ "title": {
+  "source": "Kerzenetiketten rund",
+  "translation": "Round candle labels"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Feige"
+   ],
+   "translation": [
+    "Fig"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #a9786f"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Feige"
+   ],
+   "translation": [
+    "Fig"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #a9786f"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Feige"
+   ],
+   "translation": [
+    "Fig"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #a9786f"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Pfingstrose"
+   ],
+   "translation": [
+    "Peony"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Pfingstrose"
+   ],
+   "translation": [
+    "Peony"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Pfingstrose"
+   ],
+   "translation": [
+    "Peony"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #e6d5be"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #e6d5be"
+   ],
+   "source": [
+    "Zedernholz"
+   ],
+   "translation": [
+    "Cedarwood"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #e6d5be"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #e6d5be"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #d9b8b2"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #e6d5be"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #e6d5be"
+   ],
+   "source": [
+    "Zedernholz"
+   ],
+   "translation": [
+    "Cedarwood"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #e6d5be"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #e6d5be"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #d9b8b2"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #e6d5be"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #e6d5be"
+   ],
+   "source": [
+    "Zedernholz"
+   ],
+   "translation": [
+    "Cedarwood"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #e6d5be"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #e6d5be"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #d9b8b2"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Bergamotte"
+   ],
+   "translation": [
+    "Bergamot"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #a9786f"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Bergamotte"
+   ],
+   "translation": [
+    "Bergamot"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/161/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #a9786f"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/173/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.2 pt fett Sperrung 320 #1e1c1a"
+   ],
+   "source": [
+    "ATELIER MIRA"
+   ],
+   "translation": [
+    "ATELIER MIRA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Duftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 27 pt #1e1c1a"
+   ],
+   "source": [
+    "Bergamotte"
+   ],
+   "translation": [
+    "Bergamot"
+   ],
+   "style": "Duftname"
+  },
+  {
+   "key": "text/176/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt Sperrung 160 #1e1c1a"
+   ],
+   "source": [
+    "SOJAWACHS · 180 g"
+   ],
+   "translation": [
+    "SOY WAX · 180 g"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Brenndauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6 pt #1e1c1a"
+   ],
+   "source": [
+    "ca. 40 Std. Brenndauer"
+   ],
+   "translation": [
+    "approx. 40 hours burn time"
+   ],
+   "style": "Angaben"
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Bogenschrift",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Josefin Sans 5.2 pt fett Sperrung 260 #a9786f"
+   ],
+   "source": [
+    "HANDGEGOSSEN IN DER SCHWEIZ"
+   ],
+   "translation": [
+    "HAND-POURED IN SWITZERLAND"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/182/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 6.5 pt #8c8278"
+   ],
+   "source": [
+    "Kerzenetiketten Atelier Mira · 12 Etiketten Ø 63,5 mm · Stanzlinie druckt nicht"
+   ],
+   "translation": [
+    "Candle labels Atelier Mira · 12 labels Ø 63.5 mm · die line does not print"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenbogen",
+   "translation": "Label sheet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Etiketten",
+   "kind": "name",
+   "page": 1,
+   "source": "Etiketten",
+   "translation": "Labels",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikett Feige",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett Feige",
+   "translation": "Label fig",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Etikettengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettengrund",
+   "translation": "Label background",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Zierring",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierring",
+   "translation": "Decorative ring",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Signet",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet",
+   "translation": "Emblem",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Flamme",
+   "kind": "name",
+   "page": 1,
+   "source": "Flamme",
+   "translation": "Flame",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Flammenkern",
+   "kind": "name",
+   "page": 1,
+   "source": "Flammenkern",
+   "translation": "Flame core",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Kerzenrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Kerzenrand",
+   "translation": "Candle rim",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Brand",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Duftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Duftname",
+   "translation": "Scent name",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Contents",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Brenndauer",
+   "kind": "name",
+   "page": 1,
+   "source": "Brenndauer",
+   "translation": "Burn time",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift",
+   "translation": "Path curved text",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Bogenschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift",
+   "translation": "Curved text",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Etikett Pfingstrose",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett Pfingstrose",
+   "translation": "Label peony",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Etikett Zedernholz",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett Zedernholz",
+   "translation": "Label cedarwood",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Etikett Bergamotte",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett Bergamotte",
+   "translation": "Label bergamot",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Die line",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Die-cut contour",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Sheet note",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Brand"
+  },
+  {
+   "key": "style/paragraph/Duftname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Duftname",
+   "translation": "Scent name"
+  },
+  {
+   "key": "style/paragraph/Angaben",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angaben",
+   "translation": "Details"
+  },
+  {
+   "key": "style/paragraph/Bogenschrift",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bogenschrift",
+   "translation": "Curved text"
+  }
+ ]
+}

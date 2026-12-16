@@ -1,0 +1,1961 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Nachhaltigkeitsbericht.vte",
+  "sourceHash": "c1e4269c7b00c53a",
+  "language": "it",
+  "title": {
+    "source": "Nachhaltigkeitsbericht (6 Folien)",
+    "translation": "Rapporto di sostenibilità (6 slide)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 14 pt fett #33472a"
+      ],
+      "source": [
+        "Bergholz AG"
+      ],
+      "translation": [
+        "Legnomonte SA"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "BERICHT 2026"
+      ],
+      "translation": [
+        "RAPPORTO 2026"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 98.67×36 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Bericht zur Nachhaltigkeit"
+      ],
+      "translation": [
+        "Rapporto di sostenibilità"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 98.67×26 mm",
+      "runs": [
+        "Work Sans 11.5 pt #66705c"
+      ],
+      "source": [
+        "Wie wir mit Holz, Sonne und Region Verantwortung übernehmen."
+      ],
+      "translation": [
+        "Come ci assumiamo le nostre responsabilità con legno, sole e territorio."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Firmenzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt #66705c"
+      ],
+      "source": [
+        "Holzbau und Schreinerei · Entlebuch"
+      ],
+      "translation": [
+        "Costruzioni in legno e falegnameria · Valle di Blenio"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "KENNZAHLEN 2026"
+      ],
+      "translation": [
+        "CIFRE CHIAVE 2026"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Das Jahr in Zahlen"
+      ],
+      "translation": [
+        "L’anno in cifre"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Legnomonte SA · Rapporto di sostenibilità 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "2 / 6"
+      ],
+      "translation": [
+        "2 / 6"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #ffffff"
+      ],
+      "source": [
+        "−38 %"
+      ],
+      "translation": [
+        "−38%"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 1",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #e5ecdd"
+      ],
+      "source": [
+        "CO₂-Ausstoss seit 2020"
+      ],
+      "translation": [
+        "emissioni di CO₂ dal 2020"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "100 %"
+      ],
+      "translation": [
+        "100%"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 2",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Strom aus erneuerbaren Quellen"
+      ],
+      "translation": [
+        "elettricità da fonti rinnovabili"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "640 MWh"
+      ],
+      "translation": [
+        "640 MWh"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 3",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Solarstrom vom eigenen Dach"
+      ],
+      "translation": [
+        "energia solare dal nostro tetto"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "72 %"
+      ],
+      "translation": [
+        "72%"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 4",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Holz aus Wäldern im Umkreis von 50 km"
+      ],
+      "translation": [
+        "legno da boschi entro 50 km"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 5",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #e5ecdd"
+      ],
+      "source": [
+        "Lernende in Ausbildung"
+      ],
+      "translation": [
+        "apprendisti in formazione"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 26 pt fett #33472a"
+      ],
+      "source": [
+        "3,2 %"
+      ],
+      "translation": [
+        "3,2%"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kennzahlen",
+      "object": "Kennzahl Text 6",
+      "info": "Mengentext 74.89×16 mm",
+      "runs": [
+        "Work Sans 10.5 pt #66705c"
+      ],
+      "source": [
+        "Abfall, der nicht verwertet werden kann"
+      ],
+      "translation": [
+        "rifiuti non riciclabili"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "KLIMA"
+      ],
+      "translation": [
+        "CLIMA"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "CO₂-Ausstoss in Tonnen pro Jahr"
+      ],
+      "translation": [
+        "Emissioni di CO₂ in tonnellate all’anno"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Legnomonte SA · Rapporto di sostenibilità 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "3 / 6"
+      ],
+      "translation": [
+        "3 / 6"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2020",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2020"
+      ],
+      "translation": [
+        "2020"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2021",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2021"
+      ],
+      "translation": [
+        "2021"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2022",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2022"
+      ],
+      "translation": [
+        "2022"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2023",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2023"
+      ],
+      "translation": [
+        "2023"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2024",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2024"
+      ],
+      "translation": [
+        "2024"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2025",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "2025"
+      ],
+      "translation": [
+        "2025"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Jahr 2026",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt fett #66705c"
+      ],
+      "source": [
+        "2026"
+      ],
+      "translation": [
+        "2026"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Ziel Beschriftung",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt fett #4f6b3a"
+      ],
+      "source": [
+        "Ziel 2030: 410 t"
+      ],
+      "translation": [
+        "Obiettivo 2030: 410 t"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Rückgang",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 30 pt fett #4f6b3a"
+      ],
+      "source": [
+        "−38 %"
+      ],
+      "translation": [
+        "−38%"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Rückgang Text",
+      "info": "Mengentext 54.67×30 mm",
+      "runs": [
+        "Work Sans 11.5 pt #2a3122"
+      ],
+      "source": [
+        "weniger CO₂ als 2020 – bei 12 % mehr Aufträgen."
+      ],
+      "translation": [
+        "di CO₂ in meno rispetto al 2020 – con il 12% di ordini in più."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "CO2",
+      "object": "Erklärung",
+      "info": "Mengentext 54.67×46 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Grösste Hebel: eigener Solarstrom, die Holzheizung mit Resten aus der Werkstatt und die ersten elektrischen Lieferwagen."
+      ],
+      "translation": [
+        "Le leve principali: l’energia solare propria, il riscaldamento con gli scarti di legno e i primi furgoni elettrici."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "MASSNAHMEN"
+      ],
+      "translation": [
+        "MISURE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Was wir umgesetzt haben"
+      ],
+      "translation": [
+        "Cosa abbiamo realizzato"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Legnomonte SA · Rapporto di sostenibilità 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "4 / 6"
+      ],
+      "translation": [
+        "4 / 6"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 1",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Solarstrom vom Hallendach"
+      ],
+      "translation": [
+        "Solare sul tetto del capannone"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 1",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Auf 3800 m² Dachfläche erzeugen wir mehr Strom, als die Werkstatt im Jahr braucht."
+      ],
+      "translation": [
+        "Su 3800 m² di tetto produciamo più elettricità di quanta ne usi l’officina in un anno."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 2",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Wärme aus Holzresten"
+      ],
+      "translation": [
+        "Calore dagli scarti di legno"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 2",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Späne und Abschnitte heizen Werkstatt und Büros – Heizöl brauchen wir keines mehr."
+      ],
+      "translation": [
+        "Trucioli e scarti riscaldano officina e uffici – non usiamo più olio combustibile."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 3",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Elektrisch unterwegs"
+      ],
+      "translation": [
+        "In viaggio elettrico"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 3",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Vier von zehn Lieferwagen fahren elektrisch und laden mit Strom vom eigenen Dach."
+      ],
+      "translation": [
+        "Quattro furgoni su dieci sono elettrici e si ricaricano con l’energia del nostro tetto."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme 4",
+      "info": "Mengentext 79.335×9 mm",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Holz aus der Region"
+      ],
+      "translation": [
+        "Legno della regione"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Massnahmen",
+      "object": "Massnahme Text 4",
+      "info": "Mengentext 79.335×22 mm",
+      "runs": [
+        "Work Sans 10 pt #66705c"
+      ],
+      "source": [
+        "Wir kaufen Rundholz bei Forstbetrieben im Umkreis von 50 km und sägen es selbst."
+      ],
+      "translation": [
+        "Acquistiamo tronchi da aziende forestali entro 50 km e li seghiamo noi stessi."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #c9a27e"
+      ],
+      "source": [
+        "ZIELE 2030"
+      ],
+      "translation": [
+        "OBIETTIVI 2030"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Folientitel",
+      "info": "Mengentext 290×16 mm",
+      "runs": [
+        "Alegreya 30 pt fett #33472a"
+      ],
+      "source": [
+        "Wohin wir wollen"
+      ],
+      "translation": [
+        "Dove vogliamo arrivare"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #66705c"
+      ],
+      "source": [
+        "Bergholz AG · Nachhaltigkeitsbericht 2026"
+      ],
+      "translation": [
+        "Legnomonte SA · Rapporto di sostenibilità 2026"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt fett #4f6b3a"
+      ],
+      "source": [
+        "5 / 6"
+      ],
+      "translation": [
+        "5 / 6"
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel CO₂-Ausstoss halbieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "CO₂-Ausstoss halbieren"
+      ],
+      "translation": [
+        "Dimezzare le emissioni di CO₂"
+      ]
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand CO₂-Ausstoss halbieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "76 %"
+      ],
+      "translation": [
+        "76%"
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis CO₂-Ausstoss halbieren",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "gegenüber 2020"
+      ],
+      "translation": [
+        "rispetto al 2020"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel Alle Fahrzeuge elektrisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Alle Fahrzeuge elektrisch"
+      ],
+      "translation": [
+        "Tutti i veicoli elettrici"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand Alle Fahrzeuge elektrisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "40 %"
+      ],
+      "translation": [
+        "40%"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis Alle Fahrzeuge elektrisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "heute 4 von 10"
+      ],
+      "translation": [
+        "oggi 4 su 10"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel 80 % Holz aus der Region",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "80 % Holz aus der Region"
+      ],
+      "translation": [
+        "80% di legno regionale"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand 80 % Holz aus der Region",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "90 %"
+      ],
+      "translation": [
+        "90%"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis 80 % Holz aus der Region",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "heute 72 %"
+      ],
+      "translation": [
+        "oggi 72%"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Ziel Keine Abfälle auf die Deponie",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 15 pt fett #33472a"
+      ],
+      "source": [
+        "Keine Abfälle auf die Deponie"
+      ],
+      "translation": [
+        "Nessun rifiuto in discarica"
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Stand Keine Abfälle auf die Deponie",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt fett #4f6b3a"
+      ],
+      "source": [
+        "60 %"
+      ],
+      "translation": [
+        "60%"
+      ]
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Hinweis Keine Abfälle auf die Deponie",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #66705c"
+      ],
+      "source": [
+        "heute 3,2 %"
+      ],
+      "translation": [
+        "oggi 3,2%"
+      ]
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Ziele",
+      "object": "Legende",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt kursiv #66705c"
+      ],
+      "source": [
+        "Balken: Stand Ende 2026 im Verhältnis zum Ziel"
+      ],
+      "translation": [
+        "Barre: stato a fine 2026 rispetto all’obiettivo"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8.5 pt fett Sperrung 170 #ebdccb"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTATTO"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Titel",
+      "info": "Mengentext 160×40 mm",
+      "runs": [
+        "Alegreya 26 pt fett #ffffff"
+      ],
+      "source": [
+        "Fragen zum Bericht? Wir freuen uns auf Ihre Nachricht."
+      ],
+      "translation": [
+        "Domande sul rapporto? Attendiamo con piacere un vostro messaggio."
+      ]
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Sandra Ming",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "Sandra Ming"
+      ],
+      "translation": [
+        "Sandra Mignola"
+      ]
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Sandra Ming",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "Verantwortliche Nachhaltigkeit"
+      ],
+      "translation": [
+        "Responsabile sostenibilità"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "Telefon"
+      ],
+      "translation": [
+        "Telefono"
+      ]
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "041 480 22 70"
+      ],
+      "translation": [
+        "091 871 22 70"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "E-Mail"
+      ],
+      "translation": [
+        "E-mail"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "nachhaltigkeit@bergholz.ch"
+      ],
+      "translation": [
+        "sostenibilita@legnomonte.ch"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Bezeichnung Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9.5 pt fett #ebdccb"
+      ],
+      "source": [
+        "Web"
+      ],
+      "translation": [
+        "Web"
+      ]
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Angabe Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11 pt #ffffff"
+      ],
+      "source": [
+        "www.bergholz.ch/bericht"
+      ],
+      "translation": [
+        "www.legnomonte.ch/rapporto"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 8 pt #e5ecdd"
+      ],
+      "source": [
+        "Bergholz AG · Holzbau und Schreinerei · Entlebuch"
+      ],
+      "translation": [
+        "Legnomonte SA · Costruzioni in legno e falegnameria · Valle di Blenio"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (3×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Titelbild Solardach",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Solardach",
+      "translation": "Immagine del titolo tetto solare",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Akzentlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentlinie",
+      "translation": "Linea d’accento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Blatt Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt Logo",
+      "translation": "Foglia del logo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Azienda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firmenzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzeile",
+      "translation": "Riga azienda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahlen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kennzahlen",
+      "translation": "Cifre chiave",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titolo della slide",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Linea piè di pagina",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Blatt Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Blatt Fusszeile",
+      "translation": "Foglia piè di pagina",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numero della slide",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "names/Kachel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kachel {}",
+      "translation": "Riquadro {}",
+      "info": "Namensmuster für 6 Objekte (Kachel 1 … Kachel 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kachel Blatt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kachel Blatt {}",
+      "translation": "Foglia riquadro {}",
+      "info": "Namensmuster für 6 Objekte (Kachel Blatt 1 … Kachel Blatt 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl {}",
+      "translation": "Cifra chiave {}",
+      "info": "Namensmuster für 6 Objekte (Kennzahl 1 … Kennzahl 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl Text {}",
+      "translation": "Testo cifra chiave {}",
+      "info": "Namensmuster für 6 Objekte (Kennzahl Text 1 … Kennzahl Text 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/CO2",
+      "kind": "name",
+      "page": 3,
+      "source": "CO2",
+      "translation": "CO2",
+      "info": "Seite"
+    },
+    {
+      "key": "names/Raster {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Raster {}",
+      "translation": "Griglia {}",
+      "info": "Namensmuster für 4 Objekte (Raster 0 … Raster 900); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Achse {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Achse {}",
+      "translation": "Asse {}",
+      "info": "Namensmuster für 4 Objekte (Achse 0 … Achse 900); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Balken {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Balken {}",
+      "translation": "Barra {}",
+      "info": "Namensmuster für 7 Objekte (Balken 2020 … Balken 2026); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Wert {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Wert {}",
+      "translation": "Valore {}",
+      "info": "Namensmuster für 7 Objekte (Wert 2020 … Wert 2026); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Jahr {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Jahr {}",
+      "translation": "Anno {}",
+      "info": "Namensmuster für 7 Objekte (Jahr 2020 … Jahr 2026); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ziellinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Ziellinie",
+      "translation": "Linea obiettivo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Legende Ziellinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Ziellinie",
+      "translation": "Legenda linea obiettivo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ziel Beschriftung",
+      "kind": "name",
+      "page": 3,
+      "source": "Ziel Beschriftung",
+      "translation": "Etichetta obiettivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückgang",
+      "kind": "name",
+      "page": 3,
+      "source": "Rückgang",
+      "translation": "Riduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückgang Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Rückgang Text",
+      "translation": "Testo riduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner",
+      "kind": "name",
+      "page": 3,
+      "source": "Trenner",
+      "translation": "Separatore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Erklärung",
+      "kind": "name",
+      "page": 3,
+      "source": "Erklärung",
+      "translation": "Spiegazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massnahmen",
+      "kind": "name",
+      "page": 4,
+      "source": "Massnahmen",
+      "translation": "Misure",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Holzbau",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Holzbau",
+      "translation": "Immagine edificio in legno",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Karte {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Karte {}",
+      "translation": "Scheda {}",
+      "info": "Namensmuster für 4 Objekte (Karte 1 … Karte 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Karte Kreis {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Karte Kreis {}",
+      "translation": "Cerchio scheda {}",
+      "info": "Namensmuster für 4 Objekte (Karte Kreis 1 … Karte Kreis 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Karte Blatt {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Karte Blatt {}",
+      "translation": "Foglia scheda {}",
+      "info": "Namensmuster für 4 Objekte (Karte Blatt 1 … Karte Blatt 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Massnahme {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Massnahme {}",
+      "translation": "Misura {}",
+      "info": "Namensmuster für 4 Objekte (Massnahme 1 … Massnahme 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Massnahme Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Massnahme Text {}",
+      "translation": "Testo misura {}",
+      "info": "Namensmuster für 4 Objekte (Massnahme Text 1 … Massnahme Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ziele",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziele",
+      "translation": "Obiettivi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Blumenwiese",
+      "kind": "name",
+      "page": 5,
+      "source": "Bild Blumenwiese",
+      "translation": "Immagine prato fiorito",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Ziel CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel CO₂-Ausstoss halbieren",
+      "translation": "Obiettivo Dimezzare le emissioni di CO₂",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand CO₂-Ausstoss halbieren",
+      "translation": "Stato Dimezzare le emissioni di CO₂",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur CO₂-Ausstoss halbieren",
+      "translation": "Traccia Dimezzare le emissioni di CO₂",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt CO₂-Ausstoss halbieren",
+      "translation": "Avanzamento Dimezzare le emissioni di CO₂",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis CO₂-Ausstoss halbieren",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis CO₂-Ausstoss halbieren",
+      "translation": "Nota Dimezzare le emissioni di CO₂",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel Alle Fahrzeuge elektrisch",
+      "translation": "Obiettivo Tutti i veicoli elettrici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand Alle Fahrzeuge elektrisch",
+      "translation": "Stato Tutti i veicoli elettrici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur Alle Fahrzeuge elektrisch",
+      "translation": "Traccia Tutti i veicoli elettrici",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt Alle Fahrzeuge elektrisch",
+      "translation": "Avanzamento Tutti i veicoli elettrici",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Alle Fahrzeuge elektrisch",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis Alle Fahrzeuge elektrisch",
+      "translation": "Nota Tutti i veicoli elettrici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel 80 % Holz aus der Region",
+      "translation": "Obiettivo 80% di legno regionale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand 80 % Holz aus der Region",
+      "translation": "Stato 80% di legno regionale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur 80 % Holz aus der Region",
+      "translation": "Traccia 80% di legno regionale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt 80 % Holz aus der Region",
+      "translation": "Avanzamento 80% di legno regionale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis 80 % Holz aus der Region",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis 80 % Holz aus der Region",
+      "translation": "Nota 80% di legno regionale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Ziel Keine Abfälle auf die Deponie",
+      "translation": "Obiettivo Nessun rifiuto in discarica",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stand Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Stand Keine Abfälle auf die Deponie",
+      "translation": "Stato Nessun rifiuto in discarica",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spur Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Spur Keine Abfälle auf die Deponie",
+      "translation": "Traccia Nessun rifiuto in discarica",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Fortschritt Keine Abfälle auf die Deponie",
+      "translation": "Avanzamento Nessun rifiuto in discarica",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Keine Abfälle auf die Deponie",
+      "kind": "name",
+      "page": 5,
+      "source": "Hinweis Keine Abfälle auf die Deponie",
+      "translation": "Nota Nessun rifiuto in discarica",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende",
+      "kind": "name",
+      "page": 5,
+      "source": "Legende",
+      "translation": "Didascalia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Wiese",
+      "kind": "name",
+      "page": 6,
+      "source": "Bild Wiese",
+      "translation": "Immagine prato",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 6,
+      "source": "Verlauf",
+      "translation": "Sfumatura",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bezeichnung Sandra Ming",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Sandra Ming",
+      "translation": "Etichetta Sandra Mignola",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Sandra Ming",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Sandra Ming",
+      "translation": "Dato Sandra Mignola",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Telefon",
+      "translation": "Etichetta Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Telefon",
+      "translation": "Dato Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung E-Mail",
+      "translation": "Etichetta E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe E-Mail",
+      "translation": "Dato E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Bezeichnung Web",
+      "translation": "Etichetta Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Angabe Web",
+      "translation": "Dato Web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Titolo della slide"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Occhiello"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titolo scheda"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Testo scheda"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Piè di pagina"
+    }
+  ]
+}

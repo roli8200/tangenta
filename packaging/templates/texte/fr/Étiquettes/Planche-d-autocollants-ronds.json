@@ -1,0 +1,805 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Aufkleberbogen-rund.vte",
+ "sourceHash": "09a0f867260a5553",
+ "language": "fr",
+ "title": {
+  "source": "Aufkleberbogen rund",
+  "translation": "Planche d’autocollants ronds"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logo",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 17 pt #6b3e26"
+   ],
+   "source": [
+    "LUMA"
+   ],
+   "translation": [
+    "LUMA"
+   ],
+   "style": "Logo"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logozusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 5.4 pt Sperrung 360 #6b3e26"
+   ],
+   "source": [
+    "ATELIER"
+   ],
+   "translation": [
+    "ATELIER"
+   ],
+   "style": "Logozusatz"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logo",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 17 pt #f4e9d4"
+   ],
+   "source": [
+    "LUMA"
+   ],
+   "translation": [
+    "LUMA"
+   ],
+   "style": "Logo"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logozusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 5.4 pt Sperrung 360 #f4e9d4"
+   ],
+   "source": [
+    "ATELIER"
+   ],
+   "translation": [
+    "ATELIER"
+   ],
+   "style": "Logozusatz"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logo",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 17 pt #e0a030"
+   ],
+   "source": [
+    "LUMA"
+   ],
+   "translation": [
+    "LUMA"
+   ],
+   "style": "Logo"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logozusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 5.4 pt Sperrung 360 #e0a030"
+   ],
+   "source": [
+    "ATELIER"
+   ],
+   "translation": [
+    "ATELIER"
+   ],
+   "style": "Logozusatz"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logo",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 17 pt #d9622b"
+   ],
+   "source": [
+    "LUMA"
+   ],
+   "translation": [
+    "LUMA"
+   ],
+   "style": "Logo"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Logozusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 5.4 pt Sperrung 360 #d9622b"
+   ],
+   "source": [
+    "ATELIER"
+   ],
+   "translation": [
+    "ATELIER"
+   ],
+   "style": "Logozusatz"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #6b3e26"
+   ],
+   "source": [
+    "HANDGEMACHT"
+   ],
+   "translation": [
+    "FAIT MAIN"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #6b3e26"
+   ],
+   "source": [
+    "MIT LIEBE"
+   ],
+   "translation": [
+    "AVEC AMOUR"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #f4e9d4"
+   ],
+   "source": [
+    "HANDGEMACHT"
+   ],
+   "translation": [
+    "FAIT MAIN"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #f4e9d4"
+   ],
+   "source": [
+    "MIT LIEBE"
+   ],
+   "translation": [
+    "AVEC AMOUR"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #e0a030"
+   ],
+   "source": [
+    "HANDGEMACHT"
+   ],
+   "translation": [
+    "FAIT MAIN"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #e0a030"
+   ],
+   "source": [
+    "MIT LIEBE"
+   ],
+   "translation": [
+    "AVEC AMOUR"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #d9622b"
+   ],
+   "source": [
+    "HANDGEMACHT"
+   ],
+   "translation": [
+    "FAIT MAIN"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Righteous 7.4 pt Sperrung 120 #d9622b"
+   ],
+   "source": [
+    "MIT LIEBE"
+   ],
+   "translation": [
+    "AVEC AMOUR"
+   ],
+   "style": "Bogenschrift"
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Danke",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #6b3e26"
+   ],
+   "source": [
+    "Danke!"
+   ],
+   "translation": [
+    "Merci !"
+   ],
+   "style": "Danke"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Danke",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #f4e9d4"
+   ],
+   "source": [
+    "Danke!"
+   ],
+   "translation": [
+    "Merci !"
+   ],
+   "style": "Danke"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Danke",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #e0a030"
+   ],
+   "source": [
+    "Danke!"
+   ],
+   "translation": [
+    "Merci !"
+   ],
+   "style": "Danke"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Danke",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #d9622b"
+   ],
+   "source": [
+    "Danke!"
+   ],
+   "translation": [
+    "Merci !"
+   ],
+   "style": "Danke"
+  },
+  {
+   "key": "text/245/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Neu",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #6b3e26"
+   ],
+   "source": [
+    "NEU"
+   ],
+   "translation": [
+    "NOUVEAU"
+   ],
+   "style": "Neu",
+   "scale": 0.85
+  },
+  {
+   "key": "text/253/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Neu",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #6b3e26"
+   ],
+   "source": [
+    "NEU"
+   ],
+   "translation": [
+    "NOUVEAU"
+   ],
+   "style": "Neu",
+   "scale": 0.85
+  },
+  {
+   "key": "text/261/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Neu",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #f4e9d4"
+   ],
+   "source": [
+    "NEU"
+   ],
+   "translation": [
+    "NOUVEAU"
+   ],
+   "style": "Neu",
+   "scale": 0.85
+  },
+  {
+   "key": "text/269/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Neu",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 15 pt #d9622b"
+   ],
+   "source": [
+    "NEU"
+   ],
+   "translation": [
+    "NOUVEAU"
+   ],
+   "style": "Neu",
+   "scale": 0.85
+  },
+  {
+   "key": "text/274/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Aufkleberbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Righteous 6 pt #8c877f"
+   ],
+   "source": [
+    "Aufkleberbogen · 24 Aufkleber Ø 40 mm · Stanzlinie druckt nicht"
+   ],
+   "translation": [
+    "Planche d’autocollants · 24 autocollants Ø 40 mm · la ligne de découpe ne s’imprime pas"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Aufkleberbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleberbogen",
+   "translation": "Planche d’autocollants",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Aufkleber",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber",
+   "translation": "Autocollants",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Aufkleber Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber Logo",
+   "translation": "Autocollant logo",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Aufklebergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufklebergrund",
+   "translation": "Fond d’autocollant",
+   "info": "Ellipse (24×)"
+  },
+  {
+   "key": "name/Zierring",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierring",
+   "translation": "Anneau décoratif",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Signet Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet Sonne",
+   "translation": "Emblème soleil",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Sonnenstrahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonnenstrahl",
+   "translation": "Rayon de soleil",
+   "info": "Kurve (28×)"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Logozusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Logozusatz",
+   "translation": "Complément du logo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Aufkleber Handgemacht",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber Handgemacht",
+   "translation": "Autocollant fait main",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Mittelkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Mittelkreis",
+   "translation": "Cercle central",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Cœur",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift oben",
+   "translation": "Tracé texte en arc haut",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift unten",
+   "translation": "Tracé texte en arc bas",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift oben",
+   "translation": "Texte en arc haut",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift unten",
+   "translation": "Texte en arc bas",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Aufkleber Danke",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber Danke",
+   "translation": "Autocollant merci",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Regenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Regenbogen",
+   "translation": "Arc-en-ciel",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Danke",
+   "kind": "name",
+   "page": 1,
+   "source": "Danke",
+   "translation": "Merci",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Aufkleber Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber Herz",
+   "translation": "Autocollant cœur",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Herz gross",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz gross",
+   "translation": "Grand cœur",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Herz klein",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz klein",
+   "translation": "Petit cœur",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Aufkleber Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber Stern",
+   "translation": "Autocollant étoile",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Strahlenkranz",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahlenkranz",
+   "translation": "Rayons",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Rayon",
+   "info": "Kurve (64×)"
+  },
+  {
+   "key": "name/Sternkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Sternkreis",
+   "translation": "Cercle étoile",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Aufkleber Neu",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufkleber Neu",
+   "translation": "Autocollant nouveau",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Wellenrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Wellenrand",
+   "translation": "Bord festonné",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Innenring",
+   "kind": "name",
+   "page": 1,
+   "source": "Innenring",
+   "translation": "Anneau intérieur",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Neu",
+   "kind": "name",
+   "page": 1,
+   "source": "Neu",
+   "translation": "Nouveau",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Funkelstern",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkelstern",
+   "translation": "Étoile scintillante",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Ligne de découpe",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Contour de découpe",
+   "info": "Ellipse (24×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Note de planche",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Logo",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Logo",
+   "translation": "Logo"
+  },
+  {
+   "key": "style/paragraph/Logozusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Logozusatz",
+   "translation": "Complément du logo"
+  },
+  {
+   "key": "style/paragraph/Bogenschrift",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bogenschrift",
+   "translation": "Texte en arc"
+  },
+  {
+   "key": "style/paragraph/Danke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Danke",
+   "translation": "Merci"
+  },
+  {
+   "key": "style/paragraph/Neu",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Neu",
+   "translation": "Nouveau"
+  }
+ ]
+}

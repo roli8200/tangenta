@@ -1,0 +1,283 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Valentinskarte-Papierherzen.vte",
+  "sourceHash": "bcae7f7db30ab0d8",
+  "language": "fr",
+  "title": {
+    "source": "Valentinskarte (quadratisch)",
+    "translation": "Carte de Saint-Valentin (carrée)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Anlass",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.6 pt fett Sperrung 260 #FFF6F1"
+      ],
+      "source": [
+        "ZUM VALENTINSTAG · 14. FEBRUAR"
+      ],
+      "translation": [
+        "SAINT-VALENTIN · 14 FÉVRIER"
+      ]
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 40 pt #FFF6F1"
+      ],
+      "source": [
+        "Du & ich"
+      ],
+      "translation": [
+        "Toi & moi"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Alex Brush 34 pt #F4B6C2"
+      ],
+      "source": [
+        "für immer"
+      ],
+      "translation": [
+        "à jamais"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Anrede",
+      "info": "Grafiktext",
+      "runs": [
+        "Alex Brush 34 pt #B3122E"
+      ],
+      "source": [
+        "Mein Schatz"
+      ],
+      "translation": [
+        "Mon amour"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liebesbrief",
+      "info": "Mengentext 112×52 mm",
+      "runs": [
+        "Karla 10.5 pt #4A2230"
+      ],
+      "source": [
+        "Mit dir wird jeder gewöhnliche Dienstag zu etwas Besonderem. Danke für dein Lachen, deine Geduld und jeden Kaffee, den du mir ans Bett bringst."
+      ],
+      "translation": [
+        "Avec toi, chaque mardi ordinaire devient un jour spécial. Merci pour ton rire, ta patience et chaque café que tu m’apportes au lit."
+      ]
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Liebesbrief",
+      "info": "Mengentext 112×52 mm",
+      "runs": [
+        "Karla 10.5 pt kursiv #4A2230"
+      ],
+      "source": [
+        "Ich freue mich auf alles, was noch kommt."
+      ],
+      "translation": [
+        "J’ai hâte de vivre tout ce qui nous attend."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Alex Brush 28 pt #6E0B1F"
+      ],
+      "source": [
+        "Deine Mira"
+      ],
+      "translation": [
+        "Ta Mira"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6 pt fett Sperrung 260 #B3122E"
+      ],
+      "source": [
+        "VALENTINSTAG [YYYY]"
+      ],
+      "translation": [
+        "SAINT-VALENTIN [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Papierherzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Papierherzen",
+      "translation": "Cœurs en papier",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Anlass",
+      "kind": "name",
+      "page": 1,
+      "source": "Anlass",
+      "translation": "Occasion",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Herz {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Herz {}",
+      "translation": "Cœur {}",
+      "info": "Namensmuster für 3 Objekte (Herz 1 … Herz 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Anrede",
+      "kind": "name",
+      "page": 2,
+      "source": "Anrede",
+      "translation": "Formule d’appel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Liebesbrief",
+      "kind": "name",
+      "page": 2,
+      "source": "Liebesbrief",
+      "translation": "Lettre d’amour",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift",
+      "translation": "Signature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahr",
+      "translation": "Année",
+      "info": "Text"
+    }
+  ]
+}

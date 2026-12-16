@@ -162,6 +162,23 @@ Restablecer solo los atajos de teclado es más sencillo: **Herramientas > Opcion
 
 En Windows, los tipos de archivo se asocian en **Herramientas > Opciones > Global > Filtros > Asociar**. Al marcar «VEK (TANGENTA)», TANGENTA se convierte en el programa predeterminado para los archivos `.vek`. SVG, NEF y PNG aparecen en el Explorador en «Abrir con» sin sustituir el programa predeterminado existente. En macOS y Linux, el paquete de la aplicación o el archivo de escritorio asigna los tipos de archivo.
 
+### ¿El Explorador no muestra la vista previa de los archivos .vek?
+
+En Windows, el setup configura las miniaturas y el panel de vista previa (en el Explorador, `Alt+P`) para los dibujos `.vek` y las plantillas `.vte`. Ambos muestran la imagen de vista previa que TANGENTA escribe en el archivo al guardar. Los archivos sin imagen de vista previa, como los generados por scripts, muestran en el panel de vista previa «No hay vista previa guardada»; ábralos y guárdelos una vez con TANGENTA.
+
+### ¿Qué opciones de línea de comandos hay?
+
+`tangenta --help` muestra las opciones sin abrir ninguna ventana:
+
+| Llamada | Efecto |
+|---|---|
+| `tangenta archivo …` | abre los archivos (también los enlaces `tangenta:`) |
+| `tangenta --mcp` o `--mcp=PORT` | activa la [interfaz MCP](09-ki.md#dlg-mcp) |
+| `tangenta --template-refresh …` | herramienta para plantillas: recalcula la imagen de vista previa y escribe un informe; sin ventana |
+| `tangenta --install-fonts`, `--remove-fonts`, `--apply-fonts` | instalar o quitar fuentes (para el setup) |
+
+Si recibe una opción desconocida, TANGENTA lo indica y se cierra, en lugar de tomarla como nombre de archivo.
+
 ### ¿Puedo abrir archivos de CorelDRAW?
 
 Sí. **Archivo > Abrir …** lee los archivos CDR y CMX como curvas y texto editables. Consulte [Archivos](12-dateien.md#cdr).

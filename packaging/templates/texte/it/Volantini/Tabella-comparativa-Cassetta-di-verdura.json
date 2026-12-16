@@ -1,0 +1,826 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Vergleichstabelle-Gemueseabo.vte",
+ "sourceHash": "a34db574140f0ea7",
+ "language": "it",
+ "title": {
+  "source": "Vergleichstabelle Gemüseabo",
+  "translation": "Tabella comparativa – Cassetta di verdura"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 32 pt #3e8e41"
+   ],
+   "source": [
+    "Dein Gemüseabo"
+   ],
+   "translation": [
+    "La tua cassetta di verdura"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 10.5 pt #1e3b21"
+   ],
+   "source": [
+    "Frisch vom Hof Sonnenrain – jede Woche, saisonal und aus der Region."
+   ],
+   "translation": [
+    "Fresca dalla Fattoria Al Sole – ogni settimana, di stagione e della regione."
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Abo",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 17 pt #1e3b21"
+   ],
+   "source": [
+    "Klein"
+   ],
+   "translation": [
+    "Piccola"
+   ],
+   "style": "Abo"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 19 pt #3e8e41"
+   ],
+   "source": [
+    "CHF 24.–"
+   ],
+   "translation": [
+    "CHF 24.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Preis Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8 pt #1e3b21"
+   ],
+   "source": [
+    "pro Woche"
+   ],
+   "translation": [
+    "alla settimana"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Abo",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 17 pt #ffffff"
+   ],
+   "source": [
+    "Mittel"
+   ],
+   "translation": [
+    "Media"
+   ],
+   "style": "Abo"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 19 pt #f2c14e"
+   ],
+   "source": [
+    "CHF 36.–"
+   ],
+   "translation": [
+    "CHF 36.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Preis Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8 pt #ffffff"
+   ],
+   "source": [
+    "pro Woche"
+   ],
+   "translation": [
+    "alla settimana"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Abo",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 17 pt #1e3b21"
+   ],
+   "source": [
+    "Gross"
+   ],
+   "translation": [
+    "Grande"
+   ],
+   "style": "Abo"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 19 pt #3e8e41"
+   ],
+   "source": [
+    "CHF 52.–"
+   ],
+   "translation": [
+    "CHF 52.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Preis Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8 pt #1e3b21"
+   ],
+   "source": [
+    "pro Woche"
+   ],
+   "translation": [
+    "alla settimana"
+   ]
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Marke Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 7.5 pt fett Sperrung 160 #1e3b21"
+   ],
+   "source": [
+    "BELIEBT"
+   ],
+   "translation": [
+    "POPOLARE"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Tabellentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 17 pt #1e3b21"
+   ],
+   "source": [
+    "Vergleich"
+   ],
+   "translation": [
+    "Confronto"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Tabellenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8 pt #9aa59b"
+   ],
+   "source": [
+    "Preise mit Lieferung"
+   ],
+   "translation": [
+    "Prezzi con consegna"
+   ]
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Für wie viele Personen"
+   ],
+   "translation": [
+    "Per quante persone"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Gemüse pro Woche"
+   ],
+   "translation": [
+    "Verdura alla settimana"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Wert",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt fett #1e3b21"
+   ],
+   "source": [
+    "3 kg"
+   ],
+   "translation": [
+    "3 kg"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Wert",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt fett #1e3b21"
+   ],
+   "source": [
+    "5 kg"
+   ],
+   "translation": [
+    "5 kg"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Wert",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt fett #1e3b21"
+   ],
+   "source": [
+    "8 kg"
+   ],
+   "translation": [
+    "8 kg"
+   ],
+   "style": "Wert"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Sorten je nach Saison"
+   ],
+   "translation": [
+    "Varietà secondo stagione"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Salat oder frische Kräuter"
+   ],
+   "translation": [
+    "Insalata o erbe fresche"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Früchte vom Hof"
+   ],
+   "translation": [
+    "Frutta della fattoria"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "6 Eier aus Freilandhaltung"
+   ],
+   "translation": [
+    "6 uova di galline libere"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Rezeptkarte mit Saisontipp"
+   ],
+   "translation": [
+    "Scheda ricetta di stagione"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Merkmal",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Lieferung bis vor die Tür"
+   ],
+   "translation": [
+    "Consegna a domicilio"
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Bestellen Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 16 pt #3e8e41"
+   ],
+   "source": [
+    "So einfach geht’s"
+   ],
+   "translation": [
+    "È facilissimo"
+   ]
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Bestellen Text",
+   "info": "Mengentext 128×20 mm",
+   "runs": [
+    "Mulish 9.5 pt #1e3b21"
+   ],
+   "source": [
+    "Abo wählen, online bestellen oder QR-Code scannen. Die erste Kiste kommt schon nächste Woche – pausieren oder kündigen geht jederzeit."
+   ],
+   "translation": [
+    "Scegli la cassetta, ordina online o scansiona il codice QR. La prima cassetta arriva già la settimana prossima – puoi sospendere o disdire in qualsiasi momento."
+   ],
+   "style": "Merkmal"
+  },
+  {
+   "key": "qr/85/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "QR-Code Bestellung",
+   "info": "QR-Code (url): url",
+   "source": "https://hof-sonnenrain.ch/abo",
+   "translation": "https://fattoria-alsole.ch/cassetta"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Webadresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8.5 pt fett #1e3b21"
+   ],
+   "source": [
+    "hof-sonnenrain.ch/abo"
+   ],
+   "translation": [
+    "fattoria-alsole.ch/cassetta"
+   ]
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gemüseabo",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Hof Sonnenrain · Familie Gerber · Sonnenrain 3 · 3438 Lauperswil · 034 555 21 70"
+   ],
+   "translation": [
+    "Fattoria Al Sole · Famiglia Pedrini · Via Cantonale 3 · 6814 Lamone · 091 555 21 70"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Gemüseabo",
+   "kind": "name",
+   "page": 1,
+   "source": "Gemüseabo",
+   "translation": "Cassetta di verdura",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Immagine",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Gemüsekiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Gemüsekiste",
+   "translation": "Immagine cassetta di verdura",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Tabelle",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle",
+   "translation": "Tabella",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile",
+   "translation": "Riga",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Hervorhebung",
+   "kind": "name",
+   "page": 1,
+   "source": "Hervorhebung",
+   "translation": "Evidenziazione",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Abo-Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Abo-Kopf",
+   "translation": "Intestazione abbonamento",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Marke beliebt",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke beliebt",
+   "translation": "Badge popolare",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Enthalten",
+   "kind": "name",
+   "page": 1,
+   "source": "Enthalten",
+   "translation": "Incluso",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Häkchen Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Häkchen Kreis",
+   "translation": "Cerchio spunta",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Häkchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Häkchen",
+   "translation": "Spunta",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Nicht enthalten",
+   "kind": "name",
+   "page": 1,
+   "source": "Nicht enthalten",
+   "translation": "Non incluso",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Abo",
+   "kind": "name",
+   "page": 1,
+   "source": "Abo",
+   "translation": "Abbonamento",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis",
+   "translation": "Prezzo",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Preis Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis Zusatz",
+   "translation": "Nota prezzo",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Marke Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke Text",
+   "translation": "Testo badge",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabellentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabellentitel",
+   "translation": "Titolo tabella",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabellenzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabellenzusatz",
+   "translation": "Nota tabella",
+   "info": "Text"
+  },
+  {
+   "key": "name/Merkmal",
+   "kind": "name",
+   "page": 1,
+   "source": "Merkmal",
+   "translation": "Caratteristica",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Wert",
+   "kind": "name",
+   "page": 1,
+   "source": "Wert",
+   "translation": "Valore",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Bestellen Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Bestellen Titel",
+   "translation": "Titolo ordine",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bestellen Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Bestellen Text",
+   "translation": "Testo ordine",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Bestellung",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code Bestellung",
+   "translation": "Codice QR ordine",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Webadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Webadresse",
+   "translation": "Indirizzo web",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussband",
+   "translation": "Fascia piè di pagina",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Abo",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abo",
+   "translation": "Abbonamento"
+  },
+  {
+   "key": "style/paragraph/Preis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Preis",
+   "translation": "Prezzo"
+  },
+  {
+   "key": "style/paragraph/Merkmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Merkmal",
+   "translation": "Caratteristica"
+  },
+  {
+   "key": "style/paragraph/Wert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wert",
+   "translation": "Valore"
+  }
+ ]
+}

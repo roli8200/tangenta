@@ -1,0 +1,1505 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Naturkosmetik-Etiketten.vte",
+ "sourceHash": "45432033cca3a1af",
+ "language": "en",
+ "title": {
+  "source": "Naturkosmetik-Etiketten",
+  "translation": "Natural cosmetics labels"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7.2 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Alex Brush 16 pt #6e6e6e"
+   ],
+   "source": [
+    "Tagescreme"
+   ],
+   "translation": [
+    "Day cream"
+   ],
+   "style": "Produktname"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6.4 pt fett #6e6e6e"
+   ],
+   "source": [
+    "50 ml"
+   ],
+   "translation": [
+    "50 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hauttyp",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.8 pt #6e6e6e"
+   ],
+   "source": [
+    "für normale Haut"
+   ],
+   "translation": [
+    "for normal skin"
+   ],
+   "style": "Hauttyp"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7.2 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Alex Brush 16 pt #6e6e6e"
+   ],
+   "source": [
+    "Nachtcreme"
+   ],
+   "translation": [
+    "Night cream"
+   ],
+   "style": "Produktname"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6.4 pt fett #6e6e6e"
+   ],
+   "source": [
+    "50 ml"
+   ],
+   "translation": [
+    "50 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hauttyp",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.8 pt #6e6e6e"
+   ],
+   "source": [
+    "für trockene Haut"
+   ],
+   "translation": [
+    "for dry skin"
+   ],
+   "style": "Hauttyp"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7.2 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Alex Brush 16 pt #6e6e6e"
+   ],
+   "source": [
+    "Körperbutter"
+   ],
+   "translation": [
+    "Body butter"
+   ],
+   "style": "Produktname"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6.4 pt fett #6e6e6e"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hauttyp",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.8 pt #6e6e6e"
+   ],
+   "source": [
+    "für sehr trockene Haut"
+   ],
+   "translation": [
+    "for very dry skin"
+   ],
+   "style": "Hauttyp"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7.2 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Alex Brush 16 pt #6e6e6e"
+   ],
+   "source": [
+    "Lippenbalsam"
+   ],
+   "translation": [
+    "Lip balm"
+   ],
+   "style": "Produktname"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6.4 pt fett #6e6e6e"
+   ],
+   "source": [
+    "15 g"
+   ],
+   "translation": [
+    "15 g"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hauttyp",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.8 pt #6e6e6e"
+   ],
+   "source": [
+    "für alle Hauttypen"
+   ],
+   "translation": [
+    "for all skin types"
+   ],
+   "style": "Hauttyp"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7.2 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Alex Brush 16 pt #6e6e6e"
+   ],
+   "source": [
+    "Gesichtsmaske"
+   ],
+   "translation": [
+    "Face mask"
+   ],
+   "style": "Produktname"
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6.4 pt fett #6e6e6e"
+   ],
+   "source": [
+    "50 ml"
+   ],
+   "translation": [
+    "50 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hauttyp",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.8 pt #6e6e6e"
+   ],
+   "source": [
+    "für Mischhaut"
+   ],
+   "translation": [
+    "for combination skin"
+   ],
+   "style": "Hauttyp"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7.2 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/175/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Alex Brush 16 pt #6e6e6e"
+   ],
+   "source": [
+    "Körperpeeling"
+   ],
+   "translation": [
+    "Body scrub"
+   ],
+   "style": "Produktname"
+  },
+  {
+   "key": "text/176/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6.4 pt fett #6e6e6e"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hauttyp",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.8 pt #6e6e6e"
+   ],
+   "source": [
+    "für alle Hauttypen"
+   ],
+   "translation": [
+    "for all skin types"
+   ],
+   "style": "Hauttyp"
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 8 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/185/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.8 pt Sperrung 300 #6e6e6e"
+   ],
+   "source": [
+    "NATURKOSMETIK"
+   ],
+   "translation": [
+    "NATURAL COSMETICS"
+   ],
+   "style": "Markenzusatz"
+  },
+  {
+   "key": "text/206/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Mengentext 32×13 mm",
+   "runs": [
+    "Alex Brush 15 pt #6e6e6e"
+   ],
+   "source": [
+    "Gesichtsöl"
+   ],
+   "translation": [
+    "Face oil"
+   ],
+   "style": "Produktname Flasche"
+  },
+  {
+   "key": "text/208/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7 pt fett #6e6e6e"
+   ],
+   "source": [
+    "30 ml"
+   ],
+   "translation": [
+    "30 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/209/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "mit Wildrosenöl"
+   ],
+   "translation": [
+    "with rosehip oil"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/209/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "für reife Haut"
+   ],
+   "translation": [
+    "for mature skin"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/212/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Haltbarkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.6 pt fett #6e6e6e"
+   ],
+   "source": [
+    "6M"
+   ],
+   "translation": [
+    "6M"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/214/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 8 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/221/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.8 pt Sperrung 300 #6e6e6e"
+   ],
+   "source": [
+    "NATURKOSMETIK"
+   ],
+   "translation": [
+    "NATURAL COSMETICS"
+   ],
+   "style": "Markenzusatz"
+  },
+  {
+   "key": "text/242/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Mengentext 32×13 mm",
+   "runs": [
+    "Alex Brush 15 pt #6e6e6e"
+   ],
+   "source": [
+    "Reinigungsmilch"
+   ],
+   "translation": [
+    "Cleansing milk"
+   ],
+   "style": "Produktname Flasche"
+  },
+  {
+   "key": "text/244/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7 pt fett #6e6e6e"
+   ],
+   "source": [
+    "100 ml"
+   ],
+   "translation": [
+    "100 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/245/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "mit Hafer"
+   ],
+   "translation": [
+    "with oat"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/245/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "für empfindliche Haut"
+   ],
+   "translation": [
+    "for sensitive skin"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/248/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Haltbarkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.6 pt fett #6e6e6e"
+   ],
+   "source": [
+    "6M"
+   ],
+   "translation": [
+    "6M"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/256/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 8 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/257/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.8 pt Sperrung 300 #6e6e6e"
+   ],
+   "source": [
+    "NATURKOSMETIK"
+   ],
+   "translation": [
+    "NATURAL COSMETICS"
+   ],
+   "style": "Markenzusatz"
+  },
+  {
+   "key": "text/278/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Mengentext 32×13 mm",
+   "runs": [
+    "Alex Brush 15 pt #6e6e6e"
+   ],
+   "source": [
+    "Gesichtswasser"
+   ],
+   "translation": [
+    "Toner"
+   ],
+   "style": "Produktname Flasche"
+  },
+  {
+   "key": "text/280/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7 pt fett #6e6e6e"
+   ],
+   "source": [
+    "100 ml"
+   ],
+   "translation": [
+    "100 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/281/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "mit Rosenblütenwasser"
+   ],
+   "translation": [
+    "with rose water"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/281/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "für jede Haut"
+   ],
+   "translation": [
+    "for all skin types"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/284/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Haltbarkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.6 pt fett #6e6e6e"
+   ],
+   "source": [
+    "6M"
+   ],
+   "translation": [
+    "6M"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/286/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/292/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 8 pt fett #6e6e6e"
+   ],
+   "source": [
+    "nuura"
+   ],
+   "translation": [
+    "nuura"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/293/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.8 pt Sperrung 300 #6e6e6e"
+   ],
+   "source": [
+    "NATURKOSMETIK"
+   ],
+   "translation": [
+    "NATURAL COSMETICS"
+   ],
+   "style": "Markenzusatz"
+  },
+  {
+   "key": "text/314/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Produktname",
+   "info": "Mengentext 32×13 mm",
+   "runs": [
+    "Alex Brush 15 pt #6e6e6e"
+   ],
+   "source": [
+    "Serum"
+   ],
+   "translation": [
+    "Serum"
+   ],
+   "style": "Produktname Flasche"
+  },
+  {
+   "key": "text/316/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 7 pt fett #6e6e6e"
+   ],
+   "source": [
+    "30 ml"
+   ],
+   "translation": [
+    "30 ml"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/317/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "mit Hyaluron und Aloe"
+   ],
+   "translation": [
+    "with hyaluron and aloe"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/317/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Beschreibung",
+   "info": "Mengentext 30×10 mm",
+   "runs": [
+    "Comfortaa 5 pt #6e6e6e"
+   ],
+   "source": [
+    "für jede Haut"
+   ],
+   "translation": [
+    "for all skin types"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/320/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Haltbarkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 3.6 pt fett #6e6e6e"
+   ],
+   "source": [
+    "6M"
+   ],
+   "translation": [
+    "6M"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/322/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Charge",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 4.2 pt #6e6e6e"
+   ],
+   "source": [
+    "Charge"
+   ],
+   "translation": [
+    "Batch"
+   ],
+   "style": "Charge"
+  },
+  {
+   "key": "text/326/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 6 pt #8c877f"
+   ],
+   "source": [
+    "Naturkosmetik-Etiketten nuura · 6 Tiegel Ø 50 mm · 4 Flaschen 40 × 90 mm · Stanzlinie druckt nicht"
+   ],
+   "translation": [
+    "Natural cosmetics labels nuura · 6 jars Ø 50 mm · 4 bottles 40 × 90 mm · die line does not print"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenbogen",
+   "translation": "Label sheet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Etiketten",
+   "kind": "name",
+   "page": 1,
+   "source": "Etiketten",
+   "translation": "Labels",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Tiegel Tagescreme",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel Tagescreme",
+   "translation": "Jar day cream",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Etikettengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettengrund",
+   "translation": "Label background",
+   "info": "Ellipse, Rechteck (10×)"
+  },
+  {
+   "key": "name/Zierring",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierring",
+   "translation": "Decorative ring",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Botanik-Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Botanik-Linie",
+   "translation": "Botanical line",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Stem",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Leaf",
+   "info": "Gruppe, Kurve (120×)"
+  },
+  {
+   "key": "name/Blattrippe",
+   "kind": "name",
+   "page": 1,
+   "source": "Blattrippe",
+   "translation": "Leaf vein",
+   "info": "Kurve (60×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Brand",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Produktname",
+   "kind": "name",
+   "page": 1,
+   "source": "Produktname",
+   "translation": "Product name",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Contents",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Hauttyp",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauttyp",
+   "translation": "Skin type",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Charge",
+   "kind": "name",
+   "page": 1,
+   "source": "Charge",
+   "translation": "Batch",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Chargenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Chargenlinie",
+   "translation": "Batch line",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Tiegel Nachtcreme",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel Nachtcreme",
+   "translation": "Jar night cream",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tiegel Körperbutter",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel Körperbutter",
+   "translation": "Jar body butter",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tiegel Lippenbalsam",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel Lippenbalsam",
+   "translation": "Jar lip balm",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tiegel Gesichtsmaske",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel Gesichtsmaske",
+   "translation": "Jar face mask",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tiegel Körperpeeling",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel Körperpeeling",
+   "translation": "Jar body scrub",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Flasche Gesichtsöl",
+   "kind": "name",
+   "page": 1,
+   "source": "Flasche Gesichtsöl",
+   "translation": "Bottle face oil",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zierrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierrahmen",
+   "translation": "Decorative frame",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Markenzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Markenzusatz",
+   "translation": "Brand descriptor",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Beschreibung",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschreibung",
+   "translation": "Description",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Symbol Haltbarkeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Haltbarkeit",
+   "translation": "Period-after-opening symbol",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Tiegel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tiegel",
+   "translation": "Jar",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckel",
+   "translation": "Lid",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Haltbarkeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Haltbarkeit",
+   "translation": "Shelf life",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Flasche Reinigungsmilch",
+   "kind": "name",
+   "page": 1,
+   "source": "Flasche Reinigungsmilch",
+   "translation": "Bottle cleansing milk",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Flasche Gesichtswasser",
+   "kind": "name",
+   "page": 1,
+   "source": "Flasche Gesichtswasser",
+   "translation": "Bottle toner",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Flasche Serum",
+   "kind": "name",
+   "page": 1,
+   "source": "Flasche Serum",
+   "translation": "Bottle serum",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Die line",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Die-cut contour",
+   "info": "Ellipse, Rechteck (10×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Sheet note",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Brand"
+  },
+  {
+   "key": "style/paragraph/Markenzusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Markenzusatz",
+   "translation": "Brand descriptor"
+  },
+  {
+   "key": "style/paragraph/Produktname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Produktname",
+   "translation": "Product name"
+  },
+  {
+   "key": "style/paragraph/Produktname Flasche",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Produktname Flasche",
+   "translation": "Product name bottle"
+  },
+  {
+   "key": "style/paragraph/Inhalt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Inhalt",
+   "translation": "Contents"
+  },
+  {
+   "key": "style/paragraph/Hauttyp",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hauttyp",
+   "translation": "Skin type"
+  },
+  {
+   "key": "style/paragraph/Beschreibung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschreibung",
+   "translation": "Description"
+  },
+  {
+   "key": "style/paragraph/Charge",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Charge",
+   "translation": "Batch"
+  },
+  {
+   "key": "style/paragraph/Symboltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Symboltext",
+   "translation": "Symbol text"
+  }
+ ]
+}

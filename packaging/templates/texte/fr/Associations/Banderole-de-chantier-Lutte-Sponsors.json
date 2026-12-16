@@ -1,0 +1,1101 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Verein/Bauzaunbanner-Sponsoren.vte",
+ "sourceHash": "5fbc92d4ab88578a",
+ "language": "fr",
+ "title": {
+  "source": "Bauzaunbanner – Schwingfest mit Sponsoren",
+  "translation": "Banderole de chantier – Fête de lutte avec sponsors"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 165 pt fett Sperrung 120 #f3e7cf"
+   ],
+   "source": [
+    "REGIONALES SCHWINGFEST"
+   ],
+   "translation": [
+    "FÊTE DE LUTTE SUISSE"
+   ],
+   "style": "Kopfzeile"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Ultra 400 pt #ffffff"
+   ],
+   "source": [
+    "Hirzenberg"
+   ],
+   "translation": [
+    "Montbovon"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 230 pt fett #ffffff"
+   ],
+   "source": [
+    "Sonntag, 27. Juni 2027"
+   ],
+   "translation": [
+    "Dimanche 27 juin 2027"
+   ],
+   "style": "Datum"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Info",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 125 pt #f3e7cf"
+   ],
+   "source": [
+    "Festplatz Allmend · Anschwingen 8 Uhr"
+   ],
+   "translation": [
+    "Place de fête des Prés · Premières passes 8 h"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Info",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 125 pt #f3e7cf"
+   ],
+   "source": [
+    "Aktive · Jungschwinger · Festwirtschaft"
+   ],
+   "translation": [
+    "Actifs · Garçons lutteurs · Cantine"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Rubrik Sponsoren",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 150 pt fett Sperrung 100 #c8102e"
+   ],
+   "source": [
+    "HERZLICHEN DANK UNSEREN SPONSOREN"
+   ],
+   "translation": [
+    "MERCI À NOS SPONSORS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #8a5a33"
+   ],
+   "source": [
+    "HOLZBAU"
+   ],
+   "translation": [
+    "CHARPENTE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Gerber AG"
+   ],
+   "translation": [
+    "Rochat SA"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #d9a21b"
+   ],
+   "source": [
+    "KÄSEREI"
+   ],
+   "translation": [
+    "FROMAGERIE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Talmatt"
+   ],
+   "translation": [
+    "Les Prés"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #3a3f44"
+   ],
+   "source": [
+    "GARAGE"
+   ],
+   "translation": [
+    "GARAGE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Hirzen AG"
+   ],
+   "translation": [
+    "du Pont SA"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #c07a2c"
+   ],
+   "source": [
+    "BÄCKEREI"
+   ],
+   "translation": [
+    "BOULANGERIE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Moser"
+   ],
+   "translation": [
+    "Pasquier"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #e0a100"
+   ],
+   "source": [
+    "ELEKTRO"
+   ],
+   "translation": [
+    "ÉLECTRICITÉ"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Wyss GmbH"
+   ],
+   "translation": [
+    "Jaquet Sàrl"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #2f6b3f"
+   ],
+   "source": [
+    "GASTHOF"
+   ],
+   "translation": [
+    "AUBERGE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Linde"
+   ],
+   "translation": [
+    "du Tilleul"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #2e6db4"
+   ],
+   "source": [
+    "MALEREI"
+   ],
+   "translation": [
+    "PEINTURE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Frey"
+   ],
+   "translation": [
+    "Morel"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #6e747a"
+   ],
+   "source": [
+    "SÄGEREI"
+   ],
+   "translation": [
+    "SCIERIE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Hirzenberg"
+   ],
+   "translation": [
+    "Montbovon"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Monogramm",
+   "info": "Grafiktext",
+   "runs": [
+    "Ultra 166.75 pt #23395b"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ]
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #23395b"
+   ],
+   "source": [
+    "TREUHAND"
+   ],
+   "translation": [
+    "FIDUCIAIRE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Lüthi & Partner"
+   ],
+   "translation": [
+    "Lambelet & Cie"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #c4561b"
+   ],
+   "source": [
+    "LANDTECHNIK"
+   ],
+   "translation": [
+    "MACHINES AGRICOLES"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Baumann"
+   ],
+   "translation": [
+    "Rossier"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #1f7a6e"
+   ],
+   "source": [
+    "GETRÄNKE"
+   ],
+   "translation": [
+    "BOISSONS"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Hofer"
+   ],
+   "translation": [
+    "Clément"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Monogramm",
+   "info": "Grafiktext",
+   "runs": [
+    "Ultra 178.25 pt #ffffff"
+   ],
+   "source": [
+    "Z"
+   ],
+   "translation": [
+    "Z"
+   ]
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Branche",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett Sperrung 60 #c8102e"
+   ],
+   "source": [
+    "DRUCKEREI"
+   ],
+   "translation": [
+    "IMPRIMERIE"
+   ],
+   "style": "Sponsor Branche"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 140 pt #23302a"
+   ],
+   "source": [
+    "Zaugg"
+   ],
+   "translation": [
+    "Zbinden"
+   ],
+   "style": "Sponsor Name"
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banner",
+   "object": "Webadresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow Condensed 100 pt fett #1f4d3a"
+   ],
+   "source": [
+    "schwingfest-hirzenberg.ch"
+   ],
+   "translation": [
+    "lutte-montbovon.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Banner",
+   "kind": "name",
+   "page": 1,
+   "source": "Banner",
+   "translation": "Banderole",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Holzgrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Holzgrund",
+   "translation": "Fond bois",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Sägemehlring",
+   "kind": "name",
+   "page": 1,
+   "source": "Sägemehlring",
+   "translation": "Rond de sciure",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titelfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelfeld",
+   "translation": "Panneau de titre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Zierstreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierstreifen",
+   "translation": "Bande décorative",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Ebene, Text (2×)"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Surtitre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datumsband",
+   "kind": "name",
+   "page": 1,
+   "source": "Datumsband",
+   "translation": "Bandeau de date",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Info",
+   "kind": "name",
+   "page": 1,
+   "source": "Info",
+   "translation": "Info",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Edelweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Edelweiss",
+   "translation": "Edelweiss",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Pétale",
+   "info": "Kurve (9×)"
+  },
+  {
+   "key": "name/Blütenmitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Blütenmitte",
+   "translation": "Cœur de fleur",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Sponsoren",
+   "kind": "name",
+   "page": 1,
+   "source": "Sponsoren",
+   "translation": "Sponsors",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rubrik Sponsoren",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Sponsoren",
+   "translation": "Rubrique sponsors",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie links",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie links",
+   "translation": "Filet gauche",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Linie rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie rechts",
+   "translation": "Filet droit",
+   "info": "Kurve"
+  },
+  {
+   "key": "names/Sponsor {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Sponsor {}",
+   "translation": "Sponsor {}",
+   "info": "Namensmuster für 12 Objekte (Sponsor 1 … Sponsor 12); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld",
+   "translation": "Champ",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Signet",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet",
+   "translation": "Symbole",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Dach",
+   "kind": "name",
+   "page": 1,
+   "source": "Dach",
+   "translation": "Toit",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Poutre",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Branche",
+   "kind": "name",
+   "page": 1,
+   "source": "Branche",
+   "translation": "Secteur",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Firmenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Firmenname",
+   "translation": "Nom de l’entreprise",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Käsestück",
+   "kind": "name",
+   "page": 1,
+   "source": "Käsestück",
+   "translation": "Morceau de fromage",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rinde",
+   "kind": "name",
+   "page": 1,
+   "source": "Rinde",
+   "translation": "Croûte",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Loch",
+   "kind": "name",
+   "page": 1,
+   "source": "Loch",
+   "translation": "Trou",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Reifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Reifen",
+   "translation": "Pneu",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Nabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Nabe",
+   "translation": "Moyeu",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Speiche",
+   "kind": "name",
+   "page": 1,
+   "source": "Speiche",
+   "translation": "Rayon",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Halm",
+   "kind": "name",
+   "page": 1,
+   "source": "Halm",
+   "translation": "Tige",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Korn",
+   "kind": "name",
+   "page": 1,
+   "source": "Korn",
+   "translation": "Grain",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Spitze",
+   "translation": "Pointe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cercle",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Blitz",
+   "kind": "name",
+   "page": 1,
+   "source": "Blitz",
+   "translation": "Éclair",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Stamm",
+   "kind": "name",
+   "page": 1,
+   "source": "Stamm",
+   "translation": "Tronc",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Krone",
+   "kind": "name",
+   "page": 1,
+   "source": "Krone",
+   "translation": "Couronne",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Farbroller",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbroller",
+   "translation": "Rouleau de peinture",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bügel",
+   "kind": "name",
+   "page": 1,
+   "source": "Bügel",
+   "translation": "Étrier",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Poignée",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Sägeblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Sägeblatt",
+   "translation": "Lame de scie",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Achse",
+   "kind": "name",
+   "page": 1,
+   "source": "Achse",
+   "translation": "Axe",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Cadre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Monogramm",
+   "kind": "name",
+   "page": 1,
+   "source": "Monogramm",
+   "translation": "Monogramme",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Zahnrad",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahnrad",
+   "translation": "Roue dentée",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Flasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Flasche",
+   "translation": "Bouteille",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Etikett",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett",
+   "translation": "Étiquette",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Carré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Webadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Webadresse",
+   "translation": "Adresse web",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ösen (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Ösen (nicht drucken)",
+   "translation": "Œillets (ne pas imprimer)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Öse",
+   "kind": "name",
+   "page": 1,
+   "source": "Öse",
+   "translation": "Œillet",
+   "info": "Gruppe (22×)"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Anneau",
+   "info": "Ellipse (22×)"
+  },
+  {
+   "key": "name/Kreuz",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreuz",
+   "translation": "Croix",
+   "info": "Kurve (44×)"
+  },
+  {
+   "key": "style/paragraph/Kopfzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopfzeile",
+   "translation": "Surtitre"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titre"
+  },
+  {
+   "key": "style/paragraph/Datum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Datum",
+   "translation": "Date"
+  },
+  {
+   "key": "style/paragraph/Info",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info",
+   "translation": "Info"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Sponsor Branche",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sponsor Branche",
+   "translation": "Secteur sponsor"
+  },
+  {
+   "key": "style/paragraph/Sponsor Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sponsor Name",
+   "translation": "Nom sponsor"
+  }
+ ]
+}

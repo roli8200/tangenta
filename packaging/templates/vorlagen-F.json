@@ -1,6 +1,6 @@
 [
  {
-  "datei": "Flyer/Osterflyer-Hof.vte",
+  "datei": "de/Flyer/Osterflyer-Hof.vte",
   "titel_de": "Osterflyer Ostermarkt und Eiersuche",
   "titel_en": "Easter flyer (market and egg hunt)",
   "kategorie": "Flyer",
@@ -19,7 +19,7 @@
   "quelle": "Vorbild: Osterflyer / Eiersuche-Einladung (Canva, Gemeinde-Flyer), eigene Gestaltung"
  },
  {
-  "datei": "Karten/Muttertagskarte-Pfingstrosen.vte",
+  "datei": "de/Karten/Muttertagskarte-Pfingstrosen.vte",
   "titel_de": "Muttertagskarte (Postkarte)",
   "titel_en": "Mother's Day card (postcard)",
   "kategorie": "Karten",
@@ -38,7 +38,7 @@
   "quelle": "Vorbild: Muttertagskarte mit Aquarellblumen (Canva, Edraw), eigene Gestaltung"
  },
  {
-  "datei": "Karten/Valentinskarte-Papierherzen.vte",
+  "datei": "de/Karten/Valentinskarte-Papierherzen.vte",
   "titel_de": "Valentinskarte (quadratisch)",
   "titel_en": "Valentine's card (square)",
   "kategorie": "Karten",
@@ -58,7 +58,7 @@
   "quelle": "Vorbild: Valentinskarte (Adobe Express, Vistacreate), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Plakat-Sommerfest-Seepark.vte",
+  "datei": "de/Plakate/Plakat-Sommerfest-Seepark.vte",
   "titel_de": "Plakat Sommerfest (Retro)",
   "titel_en": "Summer party poster (retro)",
   "kategorie": "Plakate",
@@ -77,7 +77,7 @@
   "quelle": "Vorbild: Sommerfest-/Quartierfest-Plakat im Retro-Siebdruckstil (Canva), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Plakat-1-August-Feier.vte",
+  "datei": "de/Plakate/Plakat-1-August-Feier.vte",
   "titel_de": "Plakat 1.-August-Feier (Gemeinde)",
   "titel_en": "Swiss National Day poster (municipality)",
   "kategorie": "Plakate",
@@ -96,7 +96,7 @@
   "quelle": "Vorbild: 1.-August-Flyer Schweizer Gemeinden (Nottwil, Biezwil, Maschwanden), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Flyer-Herbstmarkt.vte",
+  "datei": "de/Flyer/Flyer-Herbstmarkt.vte",
   "titel_de": "Flyer Herbstmarkt",
   "titel_en": "Autumn market flyer",
   "kategorie": "Flyer",
@@ -115,7 +115,7 @@
   "quelle": "Vorbild: Herbstmarkt-/Kürbisfest-Flyer (Canva «Herbst Markt Fest»), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Plakat-Chilbi-Erntedank.vte",
+  "datei": "de/Plakate/Plakat-Chilbi-Erntedank.vte",
   "titel_de": "Plakat Chilbi und Erntedank",
   "titel_en": "Village fair and harvest festival poster",
   "kategorie": "Plakate",
@@ -134,7 +134,7 @@
   "quelle": "Vorbild: Chilbi-/Erntedankplakate Schweizer Gemeinden (Urdorf, Stans), Vintage-Jahrmarktplakat, eigene Gestaltung"
  },
  {
-  "datei": "Einladungen/Einladung-Halloween-Party.vte",
+  "datei": "de/Einladungen/Einladung-Halloween-Party.vte",
   "titel_de": "Einladung Halloween-Party",
   "titel_en": "Halloween party invitation",
   "kategorie": "Einladungen",
@@ -153,7 +153,7 @@
   "quelle": "Vorbild: Halloween-Partyeinladung (Canva «gruselig schöne Halloween-Einladungen»), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Plakat-Weihnachtsmarkt.vte",
+  "datei": "de/Plakate/Plakat-Weihnachtsmarkt.vte",
   "titel_de": "Plakat Weihnachtsmarkt",
   "titel_en": "Christmas market poster",
   "kategorie": "Plakate",
@@ -172,7 +172,7 @@
   "quelle": "Vorbild: Weihnachtsmarkt-Plakat (Canva «Weihnachtsmarkt», klassisch-elegant), eigene Gestaltung"
  },
  {
-  "datei": "Kalender/Adventskalender-Zahlen.vte",
+  "datei": "de/Kalender/Adventskalender-Zahlen.vte",
   "titel_de": "Adventskalender-Zahlen zum Ausdrucken",
   "titel_en": "Advent calendar number tags (printable)",
   "kategorie": "Kalender",
@@ -192,7 +192,7 @@
   "quelle": "Vorbild: Adventskalenderzahlen zum Ausdrucken (kribbelbunt.de, WWF-Familienkalender, Canva), eigene Gestaltung"
  },
  {
-  "datei": "Einladungen/Einladung-Neujahrsapero.vte",
+  "datei": "de/Einladungen/Einladung-Neujahrsapero.vte",
   "titel_de": "Einladung Neujahrsapéro",
   "titel_en": "New Year's reception invitation",
   "kategorie": "Einladungen",
@@ -212,7 +212,7 @@
   "quelle": "Vorbild: Silvester-/Neujahrsapéro-Einladung im Art-déco-Stil (Canva), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Plakat-Fasnacht.vte",
+  "datei": "de/Plakate/Plakat-Fasnacht.vte",
   "titel_de": "Plakat Fasnacht",
   "titel_en": "Carnival poster (Fasnacht)",
   "kategorie": "Plakate",

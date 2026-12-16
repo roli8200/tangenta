@@ -1,0 +1,411 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Briefumschlag-DL-Treuhand.vte",
+  "sourceHash": "c110807345b78fb8",
+  "language": "fr",
+  "title": {
+    "source": "Briefumschlag DL mit Absender",
+    "translation": "Enveloppe DL avec expéditeur"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Absender Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 13 pt fett #1D3557"
+      ],
+      "source": [
+        "Seeblick Treuhand AG"
+      ],
+      "translation": [
+        "Fiduciaire Bellerive SA"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Absender Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 7.4 pt #6B7280"
+      ],
+      "source": [
+        "Seestrasse 88  ·  8274 Tägerwilen"
+      ],
+      "translation": [
+        "Rue du Lac 88  ·  1800 Vevey"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Absender Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6.4 pt Sperrung 60 #B88A4A"
+      ],
+      "source": [
+        "Treuhand · Steuern · Lohnwesen"
+      ],
+      "translation": [
+        "Fiduciaire · Impôts · Salaires"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 90×34 mm",
+      "runs": [
+        "Public Sans 10 pt #1E2430"
+      ],
+      "source": [
+        "Frau"
+      ],
+      "translation": [
+        "Madame"
+      ]
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 90×34 mm",
+      "runs": [
+        "Public Sans 10 pt #1E2430"
+      ],
+      "source": [
+        "Andrea Muster"
+      ],
+      "translation": [
+        "Andrée Rochat"
+      ]
+    },
+    {
+      "key": "text/15/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 90×34 mm",
+      "runs": [
+        "Public Sans 10 pt #1E2430"
+      ],
+      "source": [
+        "Musterweg 12"
+      ],
+      "translation": [
+        "Chemin des Prés 12"
+      ]
+    },
+    {
+      "key": "text/15/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Empfängeradresse",
+      "info": "Mengentext 90×34 mm",
+      "runs": [
+        "Public Sans 10 pt #1E2430"
+      ],
+      "source": [
+        "8500 Frauenfeld"
+      ],
+      "translation": [
+        "1700 Fribourg"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 7 pt fett Sperrung 40 #1D3557"
+      ],
+      "source": [
+        "www.seeblick-treuhand.ch"
+      ],
+      "translation": [
+        "www.fiduciaire-bellerive.ch"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Hinweis Frankierzone",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6.5 pt #AEB5C0"
+      ],
+      "source": [
+        "Frankierzone frei lassen"
+      ],
+      "translation": [
+        "Laisser libre pour l’affranchissement"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Claim",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 11 pt kursiv #1D3557"
+      ],
+      "source": [
+        "Zahlen, auf die Sie sich verlassen können."
+      ],
+      "translation": [
+        "Des chiffres sur lesquels vous pouvez compter."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6.8 pt #6B7280"
+      ],
+      "source": [
+        "Seeblick Treuhand AG · 071 669 41 00 · info@seeblick-treuhand.ch"
+      ],
+      "translation": [
+        "Fiduciaire Bellerive SA · 021 669 41 00 · info@fiduciaire-bellerive.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Mise en page",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Randleiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Randleiste",
+      "translation": "Bande latérale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Randlinie",
+      "translation": "Filet de bord",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Firmenzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzeichen",
+      "translation": "Logo société",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Zeichen Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Grund",
+      "translation": "Fond logo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Welle 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle 1",
+      "translation": "Vague 1",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Welle 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle 2",
+      "translation": "Vague 2",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Horizont",
+      "kind": "name",
+      "page": 1,
+      "source": "Horizont",
+      "translation": "Horizon",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Absender Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender Firma",
+      "translation": "Expéditeur société",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender Adresse",
+      "translation": "Adresse expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender Zusatz",
+      "translation": "Complément expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfängeradresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Empfängeradresse",
+      "translation": "Adresse destinataire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Adresse web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 1,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Repères (ne pas imprimer)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Frankierzone 74×40 mm (frei lassen)",
+      "kind": "name",
+      "page": 1,
+      "source": "Frankierzone 74×40 mm (frei lassen)",
+      "translation": "Zone d’affranchissement 74×40 mm (laisser libre)",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Frankierzone",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Frankierzone",
+      "translation": "Note zone d’affranchissement",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Klappe (Richtwert)",
+      "kind": "name",
+      "page": 2,
+      "source": "Klappe (Richtwert)",
+      "translation": "Rabat (valeur indicative)",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Klappenkante",
+      "kind": "name",
+      "page": 2,
+      "source": "Klappenkante",
+      "translation": "Bord du rabat",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Claim",
+      "kind": "name",
+      "page": 2,
+      "source": "Claim",
+      "translation": "Slogan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    }
+  ]
+}

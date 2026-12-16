@@ -1,10 +1,15 @@
 #pragma once
 
+#include "AiDevice.h"
+
 #include <QByteArray>
 #include <QImage>
+#include <QList>
+#include <QStringList>
 #include <QString>
 
 #include <atomic>
+#include <vector>
 
 namespace vek::matting {
 
@@ -15,6 +20,7 @@ namespace vek::matting {
 // ONNX Runtime (MIT, Microsoft) wird zur Laufzeit geladen (onnxruntime.dll neben dem Programm,
 // libonnxruntime.so(.1) bzw. .dylib aus dem System oder neben dem Programm, oder die Datei aus
 // VEK_ONNXRUNTIME). Fehlt sie, ist die Funktion nicht verfügbar; TANGENTA läuft trotzdem.
+// Alle Modelle rechnen auf der Grafikkarte, wenn eine passende da ist (AiDevice.h), sonst auf dem Prozessor.
 struct Model {
     QString file;        // Dateiname im Modellordner
     QString name;        // für die Oberfläche
@@ -26,6 +32,8 @@ struct Model {
     float mean[3] = {0.485f, 0.456f, 0.406f};
     float std[3] = {0.229f, 0.224f, 0.225f};
     bool sigmoid = true; // Ausgabe sind Logits
+    aidevice::Needs needs; // was das Modell von der Grafikkarte braucht
+    QString group;         // Modelle, die zusammen rechnen (AdaIN: Encoder und Decoder), bleiben zusammen auf der Karte
 };
 // BiRefNet (general, Swin-T, MIT): saubere Kanten, auch Haare
 const Model& defaultModel();
@@ -72,6 +80,40 @@ bool styleTransferReady();
 // content in der Malweise von style; alpha 0..1 = Anteil des Stils an den Merkmalen; maxSide = Rechengrösse (lange
 // Seite). Ergebnis in der Grösse von content (ARGB32), leer bei Fehler. Darf in einem eigenen Thread laufen.
 QImage styleTransfer(const QImage& content, const QImage& style, double alpha, int maxSide, QString* error = nullptr);
+
+// Hochrechnen «Real-ESRGAN» (X. Wang, L. Xie, C. Dong, Y. Shan 2021; BSD-3-Clause; ONNX-Fassung julienkay/Real-ESRGAN-onnx):
+// vierfache Auflösung mit erfundenen, aber passenden Einzelheiten. x4plus = beste Qualität für Fotos, General x4v3 = schnell.
+// Eingabe 1x3xHxW RGB 0..1, Ausgabe 1x3x4Hx4W; H und W beliebig. Gerechnet wird in Kacheln (Upscale.h).
+const Model& upscaleModel();
+const Model& upscaleFastModel();
+
+// Ein Lauf eines Bildmodells mit beliebiger Eingabegrösse: input = 3 x height x width (NCHW, float), output = 3 x outHeight x
+// outWidth. false mit Meldung bei Fehler. Eine Rechnung zur Zeit (ONNX nutzt dafür alle Kerne); darf in einem eigenen Faden laufen.
+bool runImageModel(const Model& model, const std::vector<float>& input, int width, int height, std::vector<float>& output, int& outWidth,
+                   int& outHeight, QString* error = nullptr);
+
+// --- Grafikkarte (AiDevice.h) ---
+// Grafikkarten, die ONNX Runtime auf diesem Rechner erreicht (lädt dazu ONNX Runtime und die Erweiterungen WebGPU bzw.
+// CUDA, falls sie da sind); leer ohne Karte oder ohne ONNX Runtime 1.22+
+QList<aidevice::Adapter> adapters();
+// Was bei der Suche schiefging (z.B. Erweiterung ohne Treiber), für die Optionen
+QStringList deviceNotes();
+// Womit ein Modell rechnen wird (oder zuletzt gerechnet hat): Rechenweg, Kennung (aidevice::attemptKey), Name
+struct DeviceUse {
+    aidevice::Provider provider = aidevice::Provider::Cpu;
+    QString key = QStringLiteral("cpu");
+    QString label;
+    qint64 memoryMB = 0;
+    bool discrete = false;
+};
+DeviceUse deviceFor(const Model& model);
+// Geladene Modelle freigeben (Tests; eine neue Einstellung tut es von selbst)
+void releaseSessions();
+// Geladene Modelle als «Datei@Rechenweg» (aidevice::attemptKey), für Prüfungen
+QStringList loadedModels();
+// Tests: Scheitern der Grafikkarte vortäuschen (beim Laden bzw. beim ersten Rechnen); der Prozessor rechnet normal
+enum class SimulatedFailure { None, Session, Run };
+void simulateGpuFailure(SimulatedFailure failure);
 
 // Maske mit Kantenhärte anwenden: hardness 0 = Maske wie berechnet, 100 = fast hart. Das Ergebnis
 // behält die Farbtiefe (16 Bit bleibt 16 Bit), der Hintergrund wird durchsichtig.

@@ -291,7 +291,40 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Für alle Arten gibt es <strong>Freihandglättung</strong> und <strong>Strichbreite</strong> (bei der Sprühdose <strong>Grösse der Objekte</strong>).</p>
-<p>Die Bibliothek mit Vorschaubildern öffnen Sie unter <strong>Fenster &gt; Andockfenster &gt; Künstlerische Medien</strong>: ein Klick wendet einen Strich auf die Auswahl an, mit «Speichern» legen Sie ausgewählte Objekte als eigenen Pinselstrich oder als Sprühliste ab. <code>Strg+K</code> (<strong>Kombination aufheben</strong>) zerlegt einen Pinsel- oder Sprühstrich in die farbigen Teile und den Pfad.</p>
+<p><code>Strg+K</code> (<strong>Kombination aufheben</strong>) zerlegt einen Pinsel- oder Sprühstrich in die farbigen Teile und den Pfad.</p>
+<h3 id="docker-artistic"><a name="docker-artistic"></a>Andockfenster Künstlerische Medien</h3>
+<p><strong>Fenster &gt; Andockfenster &gt; Künstlerische Medien</strong> zeigt die Strichbibliothek mit Vorschaubildern.</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auswahl oben</td>
+<td><strong>Zuletzt verwendet</strong>, <strong>Voreinstellungen</strong>, <strong>Pinsel</strong>, <strong>Sprühlisten</strong> oder <strong>Eigene Striche</strong></td>
+</tr>
+<tr>
+<td>Liste</td>
+<td>ein Klick wendet den Strich auf die ausgewählten Objekte an; die Statusleiste nennt ihn</td>
+</tr>
+<tr>
+<td><strong>Anwenden</strong></td>
+<td>wie ein Klick auf den markierten Strich</td>
+</tr>
+<tr>
+<td><strong>Löschen</strong></td>
+<td>löscht einen eigenen Strich aus der Bibliothek</td>
+</tr>
+<tr>
+<td><strong>Gewählte Objekte speichern als:</strong></td>
+<td><strong>Pinselstrich</strong> (die Objekte werden entlang des Pfads gestreckt) oder <strong>Sprühliste</strong> (die Objekte werden entlang des Pfads gesprüht), mit <strong>Name</strong> und <strong>Speichern</strong>; dafür brauchen die Objekte eine Füllung oder Kontur</td>
+</tr>
+</tbody>
+</table>
+<p>Eigene Striche erscheinen danach unter <strong>Eigene Striche</strong> und in der Eigenschaftsleiste des Werkzeugs.</p>
 <h2 id="tool-rectangle"><a name="tool-rectangle"></a>Rechteck</h2>
 <ul>
 <li><strong>Rechteck</strong> (<code>F6</code>): Ziehen Sie das Rechteck auf. <code>Strg</code> ergibt ein Quadrat, <code>Umschalt</code> zeichnet vom Mittelpunkt aus. Start- und Endpunkt rasten ein. Danach ist wieder das Werkzeug Auswahl aktiv und das neue Rechteck ausgewählt.</li>
@@ -392,7 +425,8 @@ a { color: #1f5fae; }
 <h2 id="tool-table"><a name="tool-table"></a>Tabelle</h2>
 <ul>
 <li>Ziehen Sie mit <strong>Tabelle</strong> eine Tabelle auf. Zeilen und Spalten kommen aus <strong>Extras &gt; Optionen …</strong>, Seite <strong>Hilfsmittel 'Tabelle'</strong>.</li>
-<li>Ein Klick in eine Zelle beginnt die Bearbeitung; tippen Sie den Text.</li>
+<li>Ein Klick in eine Zelle beginnt die Bearbeitung; tippen Sie den Text. Mit dem Auswahlwerkzeug genügt ein Doppelklick in die Zelle. Die Schreibmarke steht am Ende des Inhalts, Getipptes kommt dazu.</li>
+<li><code>Strg+A</code> markiert den ganzen Inhalt der Zelle; die nächste Eingabe ersetzt ihn, <code>Rücktaste</code> oder <code>Entf</code> leert die Zelle, eine Pfeiltaste hebt die Markierung auf.</li>
 <li><code>Tab</code> springt je nach Option zur nächsten Zelle oder fügt ein Tabulatorzeichen ein, <code>Umschalt+Tab</code> springt zurück. Die Pfeiltasten wechseln die Zelle, wenn sie leer ist.</li>
 <li><code>Umschalt</code>+Klick oder Ziehen über Zellen markiert einen Bereich.</li>
 <li>Eine Palettenfarbe (Linksklick) färbt den Hintergrund der aktuellen Zelle.</li>
@@ -406,6 +440,79 @@ a { color: #1f5fae; }
 <li><strong>Tabelle in Bearbeitung:</strong> Die Werte kommen ab der aktuellen Zelle, der eingefügte Bereich ist danach markiert.</li>
 <li>Eine einzelne Zelle ohne markierte Tabelle wird Text. <strong>Bearbeiten &gt; Inhalte einfügen …</strong> bietet auch <strong>Tabelle (Excel, Calc)</strong> oder <strong>Bild</strong> zur Wahl.</li>
 </ul>
+<h3 id="dlg-new-table"><a name="dlg-new-table"></a>Neue Tabelle erstellen</h3>
+<p><strong>Tabelle &gt; Neue Tabelle erstellen …</strong> legt eine Tabelle in der Mitte der aktuellen Seite an, ohne sie aufzuziehen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zeilen:</strong></td>
+<td>Anzahl Zeilen (1 bis 200)</td>
+<td>wie unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Hilfsmittelpalette &gt; Hilfsmittel 'Tabelle'</strong></td>
+</tr>
+<tr>
+<td><strong>Spalten:</strong></td>
+<td>Anzahl Spalten (1 bis 200)</td>
+<td>ebenso</td>
+</tr>
+<tr>
+<td><strong>Höhe:</strong></td>
+<td>Höhe der ganzen Tabelle in mm; die Zeilen teilen sie gleichmässig</td>
+<td>60 mm</td>
+</tr>
+<tr>
+<td><strong>Breite:</strong></td>
+<td>Breite der ganzen Tabelle in mm; die Spalten teilen sie gleichmässig</td>
+<td>120 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Die Felder rechnen (<code>297/2</code>). <strong>OK</strong> legt die Tabelle an, ein Rückgängig-Schritt.</p>
+<h3 id="dlg-table-import"><a name="dlg-table-import"></a>Tabelle importieren</h3>
+<p>Der Dialog <strong>Tabelle importieren</strong> erscheint, wenn Sie Zellen aus Excel oder Calc einfügen (<code>Strg+V</code>, nichts markiert), eine Tabellendatei mit <strong>Tabelle &gt; Tabelle importieren (CSV, Excel, Calc) …</strong> wählen oder sie mit <strong>Datei &gt; Importieren …</strong> öffnen. Oben steht, was eingefügt wird («… als Tabelle einfügen.»).</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tabellenblatt:</strong></td>
+<td>nur bei Dateien mit mehreren Blättern: welches Blatt</td>
+</tr>
+<tr>
+<td><strong>Importieren: eine Kopie der Daten, unabhängig von der Datei</strong></td>
+<td>(Vorgabe) die Werte kommen einmal ins Dokument</td>
+</tr>
+<tr>
+<td><strong>Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch</strong></td>
+<td>die Tabelle bleibt mit der Datei verbunden. Diese Wahl gibt es nur beim Import einer Datei, nicht aus der Zwischenablage</td>
+</tr>
+<tr>
+<td><strong>Sichtbarer Ausschnitt</strong></td>
+<td>welcher Teil der Tabelle auf der Seite zu sehen ist, siehe <a href="#dlg-table-window">Ausschnitt festlegen</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Einfügen</strong> legt die Tabelle an.</p>
+<h3 id="dlg-table-window"><a name="dlg-table-window"></a>Ausschnitt festlegen</h3>
+<p>Eine grosse Tabelle muss nicht ganz auf der Seite stehen: Der Ausschnitt bestimmt, welche Zeilen und Spalten sichtbar sind. Sie legen ihn beim Import fest (Bereich <strong>Sichtbarer Ausschnitt</strong>) oder später für eine ausgewählte Tabelle mit <strong>Tabelle &gt; Ausschnitt &gt; Ausschnitt festlegen …</strong> (auch im Kontextmenü der Tabelle). Beide zeigen dasselbe:</p>
+<ul>
+<li><strong>Vorschau</strong> wie in einer Tabellenkalkulation, mit Spaltenbuchstaben und Zeilennummern. Markieren Sie mit der Maus den Bereich, der sichtbar sein soll. Der Bereich ist ein Rahmen mit Griffen: an Ecken und Kanten ziehen ändert ihn, innen ziehen verschiebt ihn, ausserhalb ziehen markiert neu. Ein Klick auf Spaltenbuchstaben oder Zeilennummern wählt ganze Spalten oder Zeilen.</li>
+<li><strong>Sichtbar von</strong> … <strong>bis</strong> …: derselbe Bereich als Zelladressen, zum Beispiel <code>A1</code> bis <code>P34</code>.</li>
+<li><strong>Alles zeigen</strong>: die ganze Tabelle.</li>
+<li><strong>Feste Kopfzeilen:</strong> und <strong>Feste Spalten links:</strong> bleiben beim Blättern stehen (in der Vorschau blau hinterlegt), zum Beispiel die Überschriftenzeile.</li>
+<li>Darunter eine Zusammenfassung, etwa «Sichtbar: Zeilen 1–20 von 300, dazu Kopfzeile 1; alle 6 Spalten.» Ist nicht alles sichtbar, blättern Sie auf der Seite mit dem Mausrad, <code>Umschalt</code>+Mausrad oder den Bildlaufleisten der Tabelle.</li>
+</ul>
+<p><strong>Übernehmen</strong> (bzw. <strong>Einfügen</strong> beim Import) setzt den Ausschnitt.</p>
 <p>Im Menü <strong>Tabelle</strong> finden Sie <strong>Neue Tabelle erstellen …</strong>, <strong>Text in Tabelle konvertieren …</strong>, Zeilen und Spalten einfügen, auswählen und löschen, <strong>Zeilen gleichmässig verteilen</strong>, <strong>Spalten gleichmässig verteilen</strong> und <strong>Zellen verbinden</strong> (<code>Strg+M</code>).</p>
 <h2 id="tool-dimension"><a name="tool-dimension"></a>Bemassung</h2>
 <p>Drei Werkzeuge im Ausklappmenü: <strong>Parallelbemassung</strong>, <strong>Horizontal- oder Vertikalbemassung</strong> und <strong>Winkelbemassung</strong>.</p>

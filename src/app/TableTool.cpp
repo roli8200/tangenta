@@ -7,6 +7,7 @@
 #include "SpreadsheetImport.h"
 #include "TableFormula.h"
 
+#include <QApplication>
 #include <QClipboard>
 #include <QColorDialog>
 #include <QGuiApplication>
@@ -16,6 +17,8 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QWheelEvent>
+
+#include <utility>
 
 namespace vek {
 
@@ -106,6 +109,7 @@ void TableTool::beginEditing(NodeId table, int row, int column)
     m_col = std::clamp(column, 0, m_proto->columns() - 1);
     m_anchorRow = m_row;
     m_anchorCol = m_col;
+    m_contentSelected = false; // wie in Calc: Schreibmarke am Ende des Inhalts
     m_canvas.update();
 }
 
@@ -569,6 +573,7 @@ void TableTool::step(int direction)
 {
     if (!m_proto)
         return;
+    m_contentSelected = false;
     const int cols = m_proto->columns();
     const int count = m_proto->rows() * cols;
     // Tabulatorreihenfolge: 0 = links nach rechts, 1 = rechts nach links (je von oben nach unten)
@@ -591,6 +596,7 @@ void TableTool::step(int direction)
 
 void TableTool::mousePress(QMouseEvent* event, const QPointF& doc)
 {
+    m_contentSelected = false; // ein Klick hebt die Markierung des Zellinhalts auf
     if (event->button() == Qt::RightButton && m_proto) {
         const auto [r, c] = m_proto->cellAt(m_proto->transform().inverted().map(doc));
         if (r >= 0) {
@@ -798,7 +804,17 @@ bool TableTool::keyPress(QKeyEvent* e)
         }
         return false;
     }
+    if (e->matches(QKeySequence::SelectAll)) {
+        // ganzer Inhalt der Zelle (nicht alle Objekte); die nächste Eingabe ersetzt ihn
+        m_contentSelected = !currentText().isEmpty();
+        m_canvas.update();
+        return true;
+    }
+    if (e->key() == Qt::Key_Shift || e->key() == Qt::Key_Control || e->key() == Qt::Key_Alt || e->key() == Qt::Key_Meta)
+        return false; // Umschalttasten allein lassen die Markierung stehen
     if (e->matches(QKeySequence::Paste)) {
+        if (std::exchange(m_contentSelected, false))
+            m_proto->setCellText(m_row, m_col, QString());
         pasteClipboard();
         return true;
     }
@@ -822,8 +838,11 @@ bool TableTool::keyPress(QKeyEvent* e)
         }
     }
     QString text = m_proto->cell(m_row, m_col).text;
-    if (e->key() != Qt::Key_Shift && e->key() != Qt::Key_Control && e->key() != Qt::Key_Alt)
-        m_lastReference.clear(); // nach einer Taste fügt ein Klick wieder einen neuen Bezug an
+    m_lastReference.clear(); // nach einer Taste fügt ein Klick wieder einen neuen Bezug an
+    // Markierter Inhalt: Eingabe, Rückschritt und Entf ersetzen ihn; Bewegen und Esc lassen ihn stehen
+    const bool replace = std::exchange(m_contentSelected, false);
+    if (replace)
+        text.clear();
     switch (e->key()) {
     case Qt::Key_Escape:
         // Bearbeitung abschliessen und zurück zum Auswahlwerkzeug; die Tabelle bleibt ausgewählt
@@ -864,8 +883,9 @@ bool TableTool::keyPress(QKeyEvent* e)
         return true;
     }
     case Qt::Key_Backspace:
-        if (!text.isEmpty()) {
-            text.chop(1);
+        if (replace || !text.isEmpty()) {
+            if (!replace)
+                text.chop(1);
             m_proto->setCellText(m_row, m_col, text);
             m_canvas.update();
         }
@@ -1019,6 +1039,46 @@ void TableTool::paintHeaders(QPainter& p, const Canvas& canvas, const TableObjec
     p.restore();
 }
 
+std::optional<TableTool::Caret> TableTool::cellCaret() const
+{
+    if (!m_proto || !m_proto->rowVisible(m_row) || !m_proto->columnVisible(m_col))
+        return std::nullopt;
+    const double margin = m_proto->cellMargin();
+    const QRectF cr = m_proto->cellRect(m_row, m_col).adjusted(margin, margin, -margin, -margin);
+    const double lineHeight = m_proto->textFormat().sizePt * 25.4 / 72.0 * 1.2;
+    QPointF top = cr.topLeft();
+    Caret caret;
+    if (const QString text = currentText(); !text.isEmpty()) {
+        TextObject probe(TextObject::Kind::Paragraph, cr.size());
+        probe.setPlainText(text.endsWith(u'\n') ? text + QStringLiteral("x") : text, m_proto->textFormat());
+        // Ausrichtung wie in der Zelle (automatisch: Zahlen rechts, Text links); sonst stand die Schreibmarke bei einer
+        // Zahl vor statt hinter ihr
+        const TableObject::Cell& cell = m_proto->cell(m_row, m_col);
+        const int align = cell.align != 0 ? cell.align : (m_proto->isNumericCell(m_row, m_col) ? 3 : 1);
+        QList<TextParagraph> paragraphs = probe.paragraphs();
+        for (TextParagraph& para : paragraphs)
+            para.align = align == 2 ? TextParagraph::Align::Center : align == 3 ? TextParagraph::Align::Right : TextParagraph::Align::Left;
+        probe.setParagraphs(paragraphs);
+        QRectF ink;
+        for (const TextObject::Piece& piece : probe.pieces())
+            ink = ink.united(piece.path.boundingRect());
+        // senkrecht wie in der Zelle (Mitte, unten)
+        const double used = (text.count(u'\n') + 1) * lineHeight;
+        const double dy = cell.valign == 1 ? (cr.height() - used) / 2.0 : cell.valign == 2 ? cr.height() - used : 0.0;
+        ink.translate(0.0, std::max(0.0, dy));
+        if (text.endsWith(u'\n')) {
+            const double x = align == 3 ? cr.width() - 0.3 : align == 2 ? cr.width() / 2.0 : 0.0;
+            top = QPointF(cr.left() + x, cr.top() + ink.bottom() - lineHeight * 0.85);
+        } else if (!ink.isEmpty()) {
+            top = QPointF(cr.left() + ink.right() + 0.3, cr.top() + ink.bottom() - lineHeight * 0.85);
+        }
+        if (m_contentSelected && !ink.isEmpty())
+            caret.marked = QRectF(cr.left() + ink.left() - 0.4, cr.top() + ink.top() - 0.4, ink.width() + 0.8, ink.height() + 0.8).intersected(cr);
+    }
+    caret.line = QLineF(top, top + QPointF(0.0, lineHeight));
+    return caret;
+}
+
 void TableTool::paintOverlay(QPainter& p)
 {
     p.save();
@@ -1029,24 +1089,17 @@ void TableTool::paintOverlay(QPainter& p)
         m_canvas.paintObjectDirect(p, *m_proto);
         const QTransform toScreen = m_proto->transform() * view;
         // Schreibmarke hinter dem Text der Zelle (nicht, wenn die Zelle ausserhalb des Ausschnitts liegt)
-        if (m_proto->rowVisible(m_row) && m_proto->columnVisible(m_col)) {
-            const double margin = m_proto->cellMargin();
-            const QRectF cr = m_proto->cellRect(m_row, m_col).adjusted(margin, margin, -margin, -margin);
-            const double lineHeight = m_proto->textFormat().sizePt * 25.4 / 72.0 * 1.2;
-            QPointF top = cr.topLeft();
-            if (const QString text = currentText(); !text.isEmpty()) {
-                TextObject probe(TextObject::Kind::Paragraph, cr.size());
-                probe.setPlainText(text.endsWith(u'\n') ? text + QStringLiteral("x") : text, m_proto->textFormat());
-                QRectF ink;
-                for (const TextObject::Piece& piece : probe.pieces())
-                    ink = ink.united(piece.path.boundingRect());
-                if (text.endsWith(u'\n'))
-                    top = QPointF(cr.left(), cr.top() + ink.bottom() - lineHeight * 0.85);
-                else if (!ink.isEmpty())
-                    top = QPointF(cr.left() + ink.right() + 0.3, cr.top() + ink.bottom() - lineHeight * 0.85);
+        if (const std::optional<Caret> caret = cellCaret()) {
+            if (!caret->marked.isEmpty()) {
+                // Strg+A: ganzer Inhalt markiert (Farbe der Textmarkierung)
+                QColor highlight = QApplication::palette().color(QPalette::Highlight);
+                highlight.setAlpha(110);
+                p.setPen(Qt::NoPen);
+                p.setBrush(highlight);
+                p.drawPolygon(toScreen.map(QPolygonF(caret->marked)));
             }
             p.setPen(QPen(QColor(20, 20, 20), 1.5));
-            p.drawLine(toScreen.map(QLineF(top, top + QPointF(0, lineHeight))));
+            p.drawLine(toScreen.map(caret->line));
         }
         // Bezug der Formel gestrichelt
         if (!m_lastReference.isEmpty() && currentText().endsWith(m_lastReference)) {

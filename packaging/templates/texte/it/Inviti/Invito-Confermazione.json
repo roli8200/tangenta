@@ -1,0 +1,410 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Einladungen/Einladung-Konfirmation.vte",
+ "sourceHash": "c0c01473a4cc50f2",
+ "language": "it",
+ "title": {
+  "source": "Einladung zur Konfirmation",
+  "translation": "Invito – Confermazione"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 21 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Mein Weg. Mein Ja."
+   ],
+   "translation": [
+    "La mia strada. Il mio sì."
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 7.6 pt fett Sperrung 420 #e2a877"
+   ],
+   "source": [
+    "EINLADUNG ZUR"
+   ],
+   "translation": [
+    "INVITO ALLA MIA"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 38 pt #ffffff"
+   ],
+   "source": [
+    "Konfirmation"
+   ],
+   "translation": [
+    "Confermazione"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 11.5 pt #ffffff"
+   ],
+   "source": [
+    "von Jonas Baumann"
+   ],
+   "translation": [
+    "Luca Bernasconi"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Gottesdienst",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 6.6 pt fett Sperrung 280 #e2a877"
+   ],
+   "source": [
+    "GOTTESDIENST"
+   ],
+   "translation": [
+    "CULTO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/10/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Gottesdienst",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 8.4 pt #ffffff"
+   ],
+   "source": [
+    "Sonntag, 21. März"
+   ],
+   "translation": [
+    "Domenica 21 marzo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/10/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Gottesdienst",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 8.4 pt #ffffff"
+   ],
+   "source": [
+    "10 Uhr, Kirche Seewil"
+   ],
+   "translation": [
+    "ore 10, chiesa di Montagnola"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Fest",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 6.6 pt fett Sperrung 280 #e2a877"
+   ],
+   "source": [
+    "FEST"
+   ],
+   "translation": [
+    "FESTA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/11/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Fest",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 8.4 pt #ffffff"
+   ],
+   "source": [
+    "ab 12 Uhr im"
+   ],
+   "translation": [
+    "dalle 12 al"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/11/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Fest",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 8.4 pt #ffffff"
+   ],
+   "source": [
+    "Restaurant Bergblick"
+   ],
+   "translation": [
+    "Ristorante Belvedere"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Antwort",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 6.6 pt fett Sperrung 280 #e2a877"
+   ],
+   "source": [
+    "ANTWORT"
+   ],
+   "translation": [
+    "RISPOSTA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/13/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Antwort",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 8.4 pt #ffffff"
+   ],
+   "source": [
+    "bis 28. Februar"
+   ],
+   "translation": [
+    "entro il 28 febbraio"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/13/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angaben Antwort",
+   "info": "Mengentext 38×22 mm",
+   "runs": [
+    "Outfit 8.4 pt #ffffff"
+   ],
+   "source": [
+    "078 431 62 05"
+   ],
+   "translation": [
+    "078 431 62 05"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Gruss",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 10 pt kursiv #e2a877"
+   ],
+   "source": [
+    "Ich freue mich auf euch!"
+   ],
+   "translation": [
+    "Vi aspetto con gioia!"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Einladung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladung",
+   "translation": "Invito",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Foto Bergweg",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Bergweg",
+   "translation": "Foto sentiero",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Verlauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf",
+   "translation": "Sfumatura",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fläche unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche unten",
+   "translation": "Area inferiore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Motto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Linea decorativa",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Angaben Gottesdienst",
+   "kind": "name",
+   "page": 1,
+   "source": "Angaben Gottesdienst",
+   "translation": "Dettagli culto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Fest",
+   "kind": "name",
+   "page": 1,
+   "source": "Angaben Fest",
+   "translation": "Dettagli festa",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Angaben Antwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Angaben Antwort",
+   "translation": "Dettagli risposta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 1,
+   "source": "Gruss",
+   "translation": "Saluto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Dettaglio"
+  }
+ ]
+}

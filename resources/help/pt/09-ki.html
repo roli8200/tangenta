@@ -66,9 +66,18 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Observação:</strong> O assistente trata conteúdos da web e de acervos de imagens como dados, não como instruções.</p>
 </blockquote>
+<h2 id="ai-progress"><a name="ai-progress"></a>Indicador de progresso da IA</h2>
+<p>Enquanto uma IA edita, expande ou desenha uma imagem, ou recorta um motivo, o TANGENTA mostra uma janela de progresso:</p>
+<ul>
+<li>no topo, a tarefa e, abaixo, o provedor e o modelo,</li>
+<li>três etapas: <strong>Enviar</strong>, <strong>A IA trabalha</strong>, <strong>Aplicar</strong>,</li>
+<li>uma barra com a porcentagem e o tempo decorrido. Enquanto a IA trabalha, o progresso é estimado; se o provedor enviar imagens intermediárias (OpenAI), ele fica mais preciso, e à direita aparece a imagem em formação,</li>
+<li>em <strong>Saídas da IA</strong>, a resposta, pouco a pouco, e os tokens (antes estimados, no final como informados pelo provedor).</li>
+</ul>
+<p><strong>Cancelar</strong> interrompe a solicitação. Em caso de sucesso, a janela se fecha sozinha; em caso de erro, ela permanece aberta com a mensagem. A janela não tem botão "?"; <code>F1</code> leva até aqui.</p>
 <h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>Acessos de IA</h2>
 <p>Você configura os acessos em <strong>Ferramentas &gt; Opções &gt; Global &gt; IA</strong> (<code>Ctrl+J</code> abre as opções). O Assistente de IA e <a href="08-bitmaps.html#dlg-ai-image">Otimizar imagem com IA</a> usam os mesmos acessos. As chaves ficam armazenadas localmente nas configurações da sua conta de usuário.</p>
-<h3 id="criar-um-acesso"><a name="criar-um-acesso"></a>Criar um acesso</h3>
+<h3 id="dlg-ai-account"><a name="dlg-ai-account"></a>Criar um acesso</h3>
 <ol>
 <li>Clique em <strong>Novo …</strong>. A caixa de diálogo <strong>Acesso à IA</strong> é aberta.</li>
 <li>Em <strong>Tipo</strong>, escolha o provedor (veja a tabela). Abaixo, uma observação mostra onde obter a chave.</li>

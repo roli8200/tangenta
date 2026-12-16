@@ -53,6 +53,9 @@ public:
     d3::RenderResult renderNow(d3::RenderRequest request);
     // Beliebige Arbeit im Hintergrundfaden ausführen und warten (Geräteabfrage)
     void runInWorker(const std::function<void()>& fn);
+    // Arbeit im Hintergrundfaden vor allen Ansichtsaufträgen anstellen, ohne zu warten (Druck und Export in hoher
+    // Auflösung, während ein Fenster den Fortschritt zeigt); das Ergebnis wird true, sobald sie fertig ist
+    std::shared_ptr<std::atomic<bool>> post(const std::function<void()>& fn);
     void forget(quint64 slot);
     void clear();
 
@@ -80,6 +83,7 @@ private:
         std::function<void()> task;                  // statt eines Bildes: Arbeit im Faden
         std::shared_ptr<d3::RenderResult> syncResult; // synchroner Auftrag
         std::shared_ptr<bool> syncDone;
+        std::shared_ptr<std::atomic<bool>> asyncDone; // post()
     };
     void workerLoop();
     void startWorker();

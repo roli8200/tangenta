@@ -16,19 +16,53 @@ I file raw delle fotocamere digitali si aprono e si importano come qualsiasi alt
 
 > **Suggerimento:** Sotto **Strumenti > Opzioni > Globale > Filtri > Associa** si può stabilire che i file NEF si aprano in TANGENTA con un doppio clic (su Windows).
 
-## Convertire in bitmap
+## Convertire in bitmap {#dlg-convert-bitmap}
 
-**Bitmap > Converti in bitmap …** converte gli oggetti vettoriali selezionati in un'immagine a pixel. Nella finestra di dialogo si sceglie la **Risoluzione** in dpi e se lo sfondo resta trasparente (**Sfondo trasparente**).
+**Bitmap > Converti in bitmap …** converte gli oggetti vettoriali selezionati in un'immagine a pixel.
 
-## Ritaglia bitmap, maschera colore, modalità
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Risoluzione:** | da 36 a 2400 dpi; più dpi danno un'immagine più nitida ma più grande | la risoluzione di rendering in **Strumenti > Opzioni … > Documento > Dimensioni pagina** |
+| **Sfondo trasparente** | attorno agli oggetti l'immagine resta trasparente; senza segno di spunta viene riempita di bianco | attivato |
+
+## Ritaglia bitmap, maschera colore, modalità {#bitmap-commands}
 
 | Comando | Effetto |
 |---|---|
 | **Bitmap > Ritaglia bitmap** | Per un'immagine ritagliata (cornice più piccola dell'immagine), i pixel all'esterno della cornice vengono rimossi definitivamente. Il file diventa più piccolo. |
 | **Bitmap > Maschera colore bitmap …** | Nasconde un colore: scegliere il colore sotto **Nascondi colore** e sotto **Tolleranza** (0–100 %) impostare fino a che punto vengono inclusi i colori simili. |
 | **Bitmap > Modalità** | Converte l'immagine in **Bianco e nero (1 bit) …** (con **Soglia**), **Scala di grigi (8 bit)**, **Scala di grigi (16 bit)**, **Bicromia (8 bit) …** oppure **Bicromia (16 bit) …** (due colori, ponderazione del secondo colore). |
-| **Bitmap > Ricampiona …** | Ricalcola l'immagine con una nuova **Risoluzione** (dpi); **Nuova dimensione** mostra il numero di pixel. La dimensione sulla pagina resta invariata. |
-| **Bitmap > Raddrizza immagine …** | Ruota l'immagine di un piccolo angolo (a passi di 0.1°) e, se lo si desidera, rifila i bordi inclinati. |
+| **Bitmap > Ricampiona …** | Ricalcola l'immagine con una nuova risoluzione, vedere sotto. |
+| **Bitmap > Raddrizza immagine …** | Raddrizza un'immagine storta, vedere sotto. |
+
+Le finestre di dialogo di **Bianco e nero (1 bit) …** e **Bicromia …** sono descritte in [Effetti bitmap in dettaglio](19-bitmap-effekte.md#fx-mode-bw).
+
+### Maschera colore bitmap {#dlg-color-mask}
+
+**Bitmap > Maschera colore bitmap …** rende trasparente un colore dell'immagine, ad esempio uno sfondo bianco. L'anteprima mostra il risultato su una scacchiera.
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Nascondi colore:** | il colore che deve scomparire (campione di colore) | bianco |
+| **Tolleranza (%):** | da 0 a 100: quanto può discostarsi un colore per essere comunque nascosto; un valore più alto include anche toni simili (ombre, antialiasing) | 10 |
+
+### Ricampiona {#dlg-resample}
+
+**Bitmap > Ricampiona …** ricalcola l'immagine con un nuovo numero di pixel. La dimensione sulla pagina resta invariata.
+
+| Campo | Effetto |
+|---|---|
+| **Risoluzione:** | da 10 a 4800 dpi, riferiti alla dimensione sulla pagina; è proposta la risoluzione attuale. Un valore più basso rende il file più piccolo (ad es. 150 dpi per lo schermo, 300 dpi per la stampa), un valore più alto non rende un'immagine più nitida |
+| **Nuova dimensione:** | mostra il numero di pixel che ne risulta |
+
+### Raddrizza immagine {#dlg-straighten}
+
+**Bitmap > Raddrizza immagine …** raddrizza un'immagine fotografata o scansionata storta, con anteprima.
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Angolo di rotazione (0,1°):** | da −450 a 450 in decimi di grado, cioè da −45° a +45°; 15 significa 1,5° | 0 |
+| **Ritaglia (1/0):** | 1: l'immagine viene ingrandita quanto basta perché non restino bordi storti (i bordi vengono tagliati); 0: l'immagine viene solo ruotata, negli angoli restano cunei trasparenti | 1 |
 
 ## Finestre di dialogo con anteprima
 
@@ -63,9 +97,9 @@ Sotto **Strumenti > Opzioni > Globale > Effetti bitmap** si stabilisce con quale
 
 **Bitmap > Regolazione automatica** applica solo la correzione tonale automatica, senza finestra di dialogo.
 
-### Altre correzioni del colore
+### Altre correzioni del colore {#dlg-color-corrections}
 
-Sotto **Effetti > Regola** e **Effetti > Correzione** sono disponibili altre correzioni con anteprima:
+Sotto **Effetti > Regola** e **Effetti > Correzione** sono disponibili altre correzioni con anteprima. Ogni finestra di dialogo con tutti i campi è descritta nel capitolo [Effetti bitmap in dettaglio](19-bitmap-effekte.md#fx-adjust-bci):
 
 | Comando | Breve descrizione |
 |---|---|
@@ -107,7 +141,7 @@ Nel menu **Bitmap** gli effetti sono ordinati per gruppi:
 | **Disturbo** | Aggiungi disturbo, Rimuovi disturbo |
 | **Nitidezza** | Nitidezza, Maschera di contrasto |
 
-Ogni effetto con impostazioni apre una finestra di dialogo di anteprima con cursori. **Ripristina** ripristina i valori predefiniti.
+Ogni effetto con impostazioni apre una finestra di dialogo di anteprima con cursori. **Ripristina** ripristina i valori predefiniti. Ognuna di queste finestre di dialogo con tutti i campi, gli intervalli e i valori predefiniti è descritta nel capitolo [Effetti bitmap in dettaglio](19-bitmap-effekte.md); `F1` o **?** nella finestra di dialogo portano direttamente alla sezione corrispondente.
 
 **Applicato a un'immagine**, l'effetto modifica direttamente i pixel.
 
@@ -115,9 +149,7 @@ Ogni effetto con impostazioni apre una finestra di dialogo di anteprima con curs
 
 ### Finestre di dialogo speciali
 
-- **Cilindro**: **Modalità** orizzontale o verticale, intensità in **Percentuale**.
-- **Arricciatura pagina**: scegliere l'**Angolo**, la **Direzione** verticale o orizzontale, la **Carta** opaca o trasparente, il **Colore arricciatura**, il **Colore di sfondo** (o trasparente), larghezza e altezza dell'arricciatura.
-- **Cornice** (Creativo): sotto **Modello cornice** scegliere una forma del bordo (ad esempio carta sfrangiata, pennellata, bordo morbido, timbro). La **Modalità** **Maschera (bordo trasparente)** rende il bordo trasparente, **Bordo colorato** lo dipinge nel **Colore cornice**. Inoltre ci sono larghezza del bordo, opacità, morbidezza, scala, rotazione e variazione. Su una cornice SuperClip, il contenuto viene ritagliato lungo il bordo calcolato.
+**Cilindro**, **Arricciatura pagina** e **Cornice** (Creativo) hanno finestre di dialogo proprie: vedere [Cilindro](19-bitmap-effekte.md#fx-3d-cylinder), [Arricciatura pagina](19-bitmap-effekte.md#fx-3d-pagecurl) e [Cornice](19-bitmap-effekte.md#fx-creative-frame). Su una cornice SuperClip, l'effetto **Cornice** ritaglia il contenuto lungo il bordo calcolato.
 
 ### Disegnare e dipingere come a mano
 
@@ -132,7 +164,7 @@ Nel **Blocco da schizzi** si controllano inoltre il tratteggio, la distanza del 
 
 L'**Impressionismo** ha in alto l'elenco **Stile**: Monet (da "Impressione, levar del sole": TANGENTA osserva prima l'immagine – ciò che è vicino ed essenziale viene elaborato, la lontananza solo accennata nella foschia –, stende un sottile fondo con pochi segni mirati e poi dipinge il tutto con il trasferimento di stile, con la pennellata del dipinto di Monet; **Pennellata del modello** imposta con quale intensità, **Colori (foto – modello)** se restano i colori della foto o si usa l'armonia cromatica di Monet), Renoir (morbido e caldo), Pissarro (tratti fitti e incrociati), Sisley (chiaro e freddo), Van Gogh (pennellate lunghe e ampie con contorni), Seurat (punti di colore puro) e Cézanne (piani di colore obliqui con contorni blu). **Lunghezza del tratto** e **Ombre colorate** partono dallo stile scelto (al centro = come il pittore); **Tela visibile** e **Contorni** si aggiungono.
 
-**Modelli di disegno:** Blocco da schizzi, Carboncino e il disegno preparatorio dell'Acquerello tracciano i contorni come a mano con i modelli “Informative Drawings” (licenza MIT). Se mancano, la finestra di dialogo mostra in alto **Scarica i modelli di disegno** (circa 34 MB, una sola volta, con somma di controllo). Senza i modelli TANGENTA calcola le linee da sé; tutti i controlli funzionano comunque. Gli effetti vengono calcolati in background: il puntatore del mouse mostra la clessidra e sotto l'anteprima scorre una barra di avanzamento.
+**Modelli di disegno:** Blocco da schizzi, Carboncino e il disegno preparatorio dell'Acquerello tracciano i contorni come a mano con i modelli “Informative Drawings” (licenza MIT); con il modello di profondità “Depth Anything V2” (Apache-2.0) TANGENTA riconosce che cosa sta in primo piano e che cosa in lontananza va solo accennato. Se mancano, la finestra di dialogo mostra in alto **Scarica i modelli di disegno**: due modelli di disegno di circa 17 MB ciascuno e il modello di profondità di circa 27 MB, in tutto circa 61 MB, scaricati una sola volta e verificati con una somma di controllo. Senza i modelli TANGENTA calcola le linee da sé; tutti i controlli funzionano comunque. Gli effetti vengono calcolati in background: il puntatore del mouse mostra la clessidra e sotto l'anteprima scorre una barra di avanzamento.
 
 [Video: Effetti bitmap in sintesi: 8 effetti su una foto](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
@@ -151,6 +183,8 @@ L'**Impressionismo** ha in alto l'elenco **Stile**: Monet (da "Impressione, leva
 L'IA mantiene composizione e proporzioni, ma inventa di nuovo i dettagli. Gli effetti calcolati invece funzionano senza Internet, esattamente sull'originale e come effetti live.
 
 ## SuperTrace e Ricalco rapido {#dlg-trace}
+
+> **Procedura:** passo dopo passo in [Vettorizzare un logo o uno schizzo](18-ablaeufe.md#workflow-trace).
 
 SuperTrace converte un'immagine a pixel in curve vettoriali, ad esempio un logo scansionato.
 
@@ -234,15 +268,15 @@ Il campo è bloccato se non è configurato un accesso adatto. La finestra di dia
 1. Scegliere l'**Accesso IA** e, sotto **Modello di immagini**, il modello del fornitore (per OpenAI ad esempio gpt-image-2, gpt-image-1.5, gpt-image-1-mini; per Gemini gemini-2.5-flash-image o gemini-3-pro-image-preview). Si possono digitare nomi di modello propri. Per OpenAI si sceglie inoltre la qualità **Alta**, **Media** o **Bassa**: più alta è più precisa, richiede più tempo e costa di più.
 2. Sotto **Obiettivo** scegliere l'aspetto desiderato: **Naturale ed equilibrato**, **Vivace, colori intensi**, **Caldo**, **Freddo**, **Luminoso e allegro**, **Suggestivo, più scuro** oppure **Per la stampa**.
 3. Sotto **Migliora** spuntare i compiti:
-   - **Rimuovi dominante di colore, bilanciamento del bianco**
-   - **Esposizione e contrasto**
-   - **Colori naturali e vivaci**
-   - **Esalta il cielo**
-   - **Nitidezza, evidenzia i dettagli**
-   - **Rimuovi disturbo**
-   - **Leviga la pelle (ritratto)**
-   - **Restaura foto vecchia**
-   - **Colora foto in bianco e nero**
+    - **Rimuovi dominante di colore, bilanciamento del bianco**
+    - **Esposizione e contrasto**
+    - **Colori naturali e vivaci**
+    - **Esalta il cielo**
+    - **Nitidezza, evidenzia i dettagli**
+    - **Rimuovi disturbo**
+    - **Leviga la pelle (ritratto)**
+    - **Restaura foto vecchia**
+    - **Colora foto in bianco e nero**
 4. Sotto **Richiesta** si può inoltre descrivere con parole proprie che cosa deve cambiare, ad esempio "cielo un po' più blu, volti più chiari".
 5. Sotto **Applica** scegliere come il risultato entra nell'immagine (vedere sotto).
 6. Fare clic su **Fai elaborare all'IA** (Invio nel campo **Richiesta** ha lo stesso effetto). La risposta richiede di solito da mezzo minuto a due minuti.
@@ -303,6 +337,8 @@ Buono a sapersi:
 - Per l'abbondanza senza IA, l'imposizione offre **Completa l’abbondanza mancante (rifletti il bordo pagina)**, vedere [Preparare per la stampa](12-dateien.md#print-ready).
 
 ## Assistente di scontorno {#dlg-cutout-assistant}
+
+> **Procedura:** passo dopo passo in [Scontornare un'immagine](18-ablaeufe.md#workflow-cutout).
 
 **Bitmap > Assistente di scontorno …** rimuove lo sfondo di una foto. Provare prima l'IA: **Scontorna con IA** trova il soggetto e lo marca. Se non è del tutto corretto, ritoccare a mano oppure marcare tutto a mano: si dipinge una fascia sopra il bordo, si riempie l'interno e TANGENTA calcola l'opacità di ogni pixel nella fascia. I capelli sottili vengono preservati e gli aloni di colore del vecchio sfondo si possono rimuovere.
 

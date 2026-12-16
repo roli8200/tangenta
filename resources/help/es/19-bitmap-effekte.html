@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Efectos de mapa de bits en detalle</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="efectos-de-mapa-de-bits-en-detalle"><a name="efectos-de-mapa-de-bits-en-detalle"></a>Efectos de mapa de bits en detalle</h1>
+<p>Este capítulo describe cada cuadro de diálogo de efecto de los menús <strong>Mapas de bits</strong> y <strong>Efectos</strong> con todos sus campos, sus rangos, sus valores predeterminados y su efecto. Encontrará un resumen de los grupos en <a href="08-bitmaps.html#dlg-bitmap-effects">Efectos de mapa de bits</a>.</p>
+<h2 id="c-mo-funcionan-los-cuadros-de-di-logo"><a name="c-mo-funcionan-los-cuadros-de-di-logo"></a>Cómo funcionan los cuadros de diálogo</h2>
+<p>Todos los cuadros de diálogo de efectos tienen la misma estructura (consulte también <a href="08-bitmaps.html">Cuadros de diálogo con vista previa</a>):</p>
+<ul>
+<li>A la izquierda está la vista previa; a la derecha, los campos y, debajo, un histograma del resultado. Debajo de la vista previa puede cambiar entre <strong>Solo resultado</strong> y <strong>Antes/después</strong>. En Antes/después, el lado izquierdo muestra el original; la línea divisoria se puede arrastrar o desplazar con un clic en la imagen. <strong>−</strong>, <strong>+</strong> e <strong>Imagen completa</strong> hacen zoom, al igual que la rueda del ratón; con la imagen ampliada, desplace el encuadre arrastrando; un doble clic vuelve a mostrar la imagen completa.</li>
+<li>El control deslizante y el campo numérico van juntos: arrastre el control deslizante o escriba el valor. Los campos con «(1/0)» en el nombre son interruptores: 1 = activado, 0 = desactivado. Los cuadros de diálogo con muchos controles deslizantes los muestran en un área desplazable.</li>
+<li>Un clic en una muestra de color abre la <a href="05-fuellung-kontur.html#dlg-color">selección de color</a>.</li>
+<li><strong>Restablecer</strong> recupera los valores predeterminados de las tablas siguientes. Solo los cuadros de diálogo <strong>Cilindro</strong> y <strong>Rizo de página</strong> no tienen este botón.</li>
+<li><strong>OK</strong> aplica el efecto; <strong>Cancelar</strong> lo descarta.</li>
+<li><strong>Aplicado a una imagen</strong>, el efecto cambia los píxeles con la resolución completa. Es un único paso de deshacer (<code>Ctrl+Z</code>). Los efectos costosos se calculan en segundo plano; si tardan más, aparece una ventana de progreso con <strong>Cancelar</strong>.</li>
+<li><strong>Aplicado a un objeto vectorial, a un texto o a un grupo</strong>, el efecto se añade como efecto en vivo; el objeto sigue siendo editable. En la ventana acoplable <strong>Efectos</strong> puede volver a abrirlo con un doble clic, desactivarlo, cambiar el orden o eliminarlo (consulte <a href="07-effekte.html#docker-effects">Efectos</a>).</li>
+<li><strong>Valores en píxeles</strong> (indicados en las tablas con «píxeles» en el rango): en una imagen, se refieren a píxeles de esa imagen. En los efectos en vivo se refieren a 300 ppp, es decir, unos 12 píxeles por milímetro. Si TANGENTA rasteriza con más o menos resolución según el zoom o la salida, convierte estos valores en consecuencia para que el efecto mantenga el mismo tamaño.</li>
+<li>Los efectos con azar (por ejemplo, Añadir ruido, Difuminar, Viento, Mosaico de baldosas, Cristalizar) generan siempre el mismo patrón con los mismos valores.</li>
+<li>En <strong>Herramientas &gt; Opciones &gt; Global &gt; Efectos de mapa de bits</strong> puede establecer con qué vista previa se abren los cuadros de diálogo (<strong>Modo de vista previa al abrir</strong>) y si muestran los últimos valores utilizados.</li>
+</ul>
+<h2 id="fx-group-mode"><a name="fx-group-mode"></a>Modo</h2>
+<p>En <strong>Mapas de bits &gt; Modo</strong> se convierten los colores de una imagen. <strong>Escala de grises (8 bits)</strong> y <strong>Escala de grises (16 bits)</strong> actúan sin cuadro de diálogo: cada píxel se vuelve gris según su luminosidad; con 8 bits se redondea a 256 niveles.</p>
+<h3 id="fx-mode-bw"><a name="fx-mode-bw"></a>Blanco y negro</h3>
+<p><strong>Mapas de bits &gt; Modo &gt; Blanco y negro (1 bit) …</strong></p>
+<p>Convierte la imagen en blanco y negro puros. Las zonas transparentes siguen siendo transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Umbral:</strong></td>
+<td>0 a 255 (128)</td>
+<td>Los píxeles cuya luminosidad alcanza este valor se vuelven blancos; todos los demás, negros. Más alto = más negro.</td>
+</tr>
+</tbody>
+</table>
+<p>Si se pierden líneas oscuras finas, aumente el umbral; si la imagen queda demasiado oscura, redúzcalo.</p>
+<h3 id="fx-mode-duotone"><a name="fx-mode-duotone"></a>Duotono</h3>
+<p><strong>Mapas de bits &gt; Modo &gt; Duotono (8 bits) …</strong> y <strong>Mapas de bits &gt; Modo &gt; Duotono (16 bits) …</strong></p>
+<p>Convierte la imagen, según su luminosidad, en dos tintas de impresión sobre papel blanco; los colores se superponen como en la impresión. El color 1 lleva las sombras y el color 2 los medios tonos. Ambas entradas de menú abren el mismo cuadro de diálogo: con 8 bits, el resultado se redondea a 256 niveles por canal; con 16 bits conserva toda la profundidad.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color 1 (sombras):</strong></td>
+<td>muestra de color (#000000, negro)</td>
+<td>color de los tonos oscuros</td>
+</tr>
+<tr>
+<td><strong>Color 2:</strong></td>
+<td>muestra de color (#965f28, un marrón)</td>
+<td>color de los medios tonos</td>
+</tr>
+<tr>
+<td><strong>Peso del color 2:</strong></td>
+<td>0 a 100 (50)</td>
+<td>Más alto = el color 2 se vuelve más intenso y llega más lejos hacia los claros; el color 1 se retira a los tonos más profundos. Más bajo = más color 1.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-adjust"><a name="fx-group-adjust"></a>Ajustar y Corrección</h2>
+<p><strong>Efectos &gt; Ajustar</strong> y <strong>Efectos &gt; Corrección</strong> contienen correcciones de color y de valores tonales. Hay un resumen breve en <a href="08-bitmaps.html#dlg-color-corrections">Más correcciones de color</a>. Sin cuadro de diálogo actúan:</p>
+<ul>
+<li><strong>Mejora de contraste</strong>: estira las luminosidades de todos los canales a la vez hasta el rango completo; los colores se mantienen.</li>
+<li><strong>Desaturar</strong>: convierte la imagen a escala de grises.</li>
+<li><strong>Invertir</strong> (en <strong>Efectos &gt; Corrección</strong>): crea un negativo.</li>
+</ul>
+<p><strong>Curva tonal …</strong> se describe en la sección <a href="08-bitmaps.html#dlg-tone-curve">Curva tonal</a>.</p>
+<h3 id="fx-adjust-localequalize"><a name="fx-adjust-localequalize"></a>Ecualización local</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Ecualización local …</strong></p>
+<p>Iguala la luminosidad por zonas: TANGENTA divide la imagen en ventanas del tamaño ajustado, redistribuye las luminosidades en cada ventana y funde suavemente las transiciones entre ventanas. Así, las partes apagadas de la imagen ganan contraste. La amplificación está limitada para que el ruido no destaque. Los colores solo se aclaran u oscurecen; los píxeles transparentes no se modifican.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anchura (píxeles):</strong></td>
+<td>4 a 2000 píxeles (100)</td>
+<td>anchura de una ventana</td>
+</tr>
+<tr>
+<td><strong>Altura (píxeles):</strong></td>
+<td>4 a 2000 píxeles (100)</td>
+<td>altura de una ventana</td>
+</tr>
+</tbody>
+</table>
+<p>Las ventanas pequeñas actúan de forma muy local; una ventana tan grande como la imagen iguala toda la imagen en conjunto.</p>
+<h3 id="fx-adjust-sampletarget"><a name="fx-adjust-sampletarget"></a>Equilibrio muestra/destino</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Equilibrio muestra/destino …</strong></p>
+<p>Corrige dominantes de color y valores tonales mediante tres pares de colores: para las sombras, los medios tonos y las iluminaciones, tome en cada caso una <strong>Muestra</strong> de la imagen y establezca qué color debe tener en el resultado (<strong>Destino</strong>). TANGENTA traza en cada canal de color una curva que pasa por los tres pares. En cada canal se aplica: lo que es más oscuro que la muestra de sombras recibe el valor del destino de sombras, y lo que es más claro que la muestra de iluminaciones, el valor del destino de iluminaciones.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sombras:</strong> Muestra, Destino</td>
+<td>muestras de color (#000000 y #000000)</td>
+<td>Muestra: color de una zona oscura de la imagen; Destino: el color que debe recibir</td>
+</tr>
+<tr>
+<td><strong>Medios tonos:</strong> Muestra, Destino</td>
+<td>muestras de color (#808080 y #808080)</td>
+<td>lo mismo para un tono medio</td>
+</tr>
+<tr>
+<td><strong>Iluminaciones:</strong> Muestra, Destino</td>
+<td>muestras de color (#ffffff y #ffffff)</td>
+<td>lo mismo para una zona clara</td>
+</tr>
+<tr>
+<td><strong>Cuentagotas</strong> (en cada fila)</td>
+<td>botón</td>
+<td>Active el cuentagotas y haga clic en la vista previa: el color de ese punto se convierte en la muestra. En los medios tonos, el cuentagotas pone además el destino en el gris neutro de la misma luminosidad.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Consejo:</strong> Con el cuentagotas de los medios tonos, haga clic en una zona que debería ser gris, como un muro o una calle. Así elimina una dominante de color en un solo paso.</p>
+</blockquote>
+<h3 id="fx-adjust-bci"><a name="fx-adjust-bci"></a>Brillo/contraste/intensidad</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Brillo/contraste/intensidad …</strong> (<code>Ctrl+B</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>desplaza todos los valores tonales por igual hacia más claro (+) o más oscuro (−)</td>
+</tr>
+<tr>
+<td><strong>Contraste:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ separa los tonos en torno al gris medio (lo oscuro, más oscuro; lo claro, más claro); − hace la imagen más apagada</td>
+</tr>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>aclara (+) u oscurece (−) los medios tonos; los extremos de la escala tonal se mantienen</td>
+</tr>
+</tbody>
+</table>
+<p>Al editar texto, <code>Ctrl+B</code> aplica en cambio la negrita.</p>
+<h3 id="fx-adjust-colorbalance"><a name="fx-adjust-colorbalance"></a>Equilibrio de color</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Equilibrio de color …</strong> (<code>Ctrl+Shift+B</code>)</p>
+<p>Desplaza los colores entre colores complementarios, sobre todo en los medios tonos; las sombras y las luces cambian menos. Así se compensan las dominantes de color.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cian – Rojo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más rojo, − más cian</td>
+</tr>
+<tr>
+<td><strong>Magenta – Verde:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más verde, − más magenta</td>
+</tr>
+<tr>
+<td><strong>Amarillo – Azul:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más azul, − más amarillo</td>
+</tr>
+</tbody>
+</table>
+<p>Si una foto tiene una dominante amarilla, lleve <strong>Amarillo – Azul</strong> un poco hacia el positivo.</p>
+<h3 id="fx-adjust-gamma"><a name="fx-adjust-gamma"></a>Gamma</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Gamma …</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valor gamma (×100):</strong></td>
+<td>10 a 500 (100)</td>
+<td>el valor gamma multiplicado por 100. 100 (= 1.0) deja la imagen sin cambios; los valores más altos aclaran los medios tonos y los más bajos los oscurecen. El negro y el blanco se mantienen.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-hsl"><a name="fx-adjust-hsl"></a>Tono/saturación/brillo</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Tono/saturación/brillo …</strong> (<code>Ctrl+Shift+U</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tono:</strong></td>
+<td>−180 a 180 (0)</td>
+<td>gira todos los colores ese número de grados en el círculo cromático; el gris sigue siendo gris. ±180 da los colores complementarios.</td>
+</tr>
+<tr>
+<td><strong>Saturación:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>− más pálido, con −100 totalmente gris; + más intenso</td>
+</tr>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ hacia el blanco, − hacia el negro; ±100 da blanco total o negro total</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-selectivecolor"><a name="fx-adjust-selectivecolor"></a>Corrección selectiva</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Corrección selectiva …</strong></p>
+<p>Cambia solo un rango de colores, por ejemplo los rojos, mediante las proporciones de las tintas cian, magenta, amarillo y negro. Los controles deslizantes valen para cada rango de colores por separado: elija arriba el rango, ajuste los controles y pase luego al siguiente. Todos los rangos actúan juntos. Un píxel pertenece tanto más a un rango de colores cuanto más claramente muestra ese tono; los blancos son los píxeles claros, los negros los oscuros y los neutros los intermedios y poco coloreados.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colores:</strong></td>
+<td>Rojos, Amarillos, Verdes, Cianes, Azules, Magentas, Blancos, Neutros, Negros (Rojos)</td>
+<td>qué rango se edita; los controles deslizantes muestran sus valores</td>
+</tr>
+<tr>
+<td><strong>Cian (%):</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más cian (menos rojo), − menos cian</td>
+</tr>
+<tr>
+<td><strong>Magenta (%):</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más magenta (menos verde), − menos magenta</td>
+</tr>
+<tr>
+<td><strong>Amarillo (%):</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más amarillo (menos azul), − menos amarillo</td>
+</tr>
+<tr>
+<td><strong>Negro (%):</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ más oscuro, − más claro; actúa sobre los tres canales de color</td>
+</tr>
+<tr>
+<td><strong>Método:</strong></td>
+<td>Relativo, Absoluto (Relativo)</td>
+<td>Relativo: el cambio depende de la cantidad de color existente. Absoluto: el cambio es una cantidad fija.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-replacecolors"><a name="fx-adjust-replacecolors"></a>Reemplazar colores</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Reemplazar colores …</strong></p>
+<p>Sustituye un color, junto con los colores similares, por otro. Los sombreados se conservan: TANGENTA desplaza el tono, la saturación y el brillo de los píxeles afectados según la diferencia entre el color antiguo y el nuevo. Si el color antiguo es un gris, los píxeles reciben el tono del color nuevo.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color antiguo:</strong></td>
+<td>muestra de color (#ff0000, rojo) con el botón <strong>Cuentagotas</strong></td>
+<td>el color que se sustituye; con el cuentagotas, haga clic sobre él en la vista previa</td>
+</tr>
+<tr>
+<td><strong>Color nuevo:</strong></td>
+<td>muestra de color (#0000ff, azul)</td>
+<td>el color que ocupa su lugar</td>
+</tr>
+<tr>
+<td><strong>Intervalo:</strong></td>
+<td>0 a 100 (30)</td>
+<td>cuánto debe parecerse un color al antiguo para sustituirse también. En la mitad interior del intervalo se sustituye por completo; hacia fuera, la transición es suave; 0 = solo exactamente ese color.</td>
+</tr>
+<tr>
+<td><strong>Tono:</strong></td>
+<td>−180 a 180 (0)</td>
+<td>gira además el tono de los píxeles sustituidos (en grados)</td>
+</tr>
+<tr>
+<td><strong>Saturación:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>hace los píxeles sustituidos además más pálidos (−) o más intensos (+)</td>
+</tr>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>hace los píxeles sustituidos además más oscuros (−) o más claros (+)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-adjust-channelmixer"><a name="fx-adjust-channelmixer"></a>Mezclador de canales</h3>
+<p><strong>Efectos &gt; Ajustar &gt; Mezclador de canales …</strong></p>
+<p>Recompone cada canal de color del resultado a partir de proporciones de los tres canales de entrada. Elija arriba el <strong>Canal de salida</strong> y ajuste su mezcla; cada canal de salida conserva sus propios valores. El canal de salida resulta de rojo × proporción de rojo + verde × proporción de verde + azul × proporción de azul + constante, dividido entre 100.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Canal de salida:</strong></td>
+<td>Rojo, Verde, Azul (Rojo)</td>
+<td>qué canal del resultado se ajusta</td>
+</tr>
+<tr>
+<td><strong>Rojo (%):</strong></td>
+<td>−200 a 200 (100 en el canal de salida Rojo; si no, 0)</td>
+<td>proporción del canal de entrada rojo</td>
+</tr>
+<tr>
+<td><strong>Verde (%):</strong></td>
+<td>−200 a 200 (100 en el canal de salida Verde; si no, 0)</td>
+<td>proporción del canal de entrada verde</td>
+</tr>
+<tr>
+<td><strong>Azul (%):</strong></td>
+<td>−200 a 200 (100 en el canal de salida Azul; si no, 0)</td>
+<td>proporción del canal de entrada azul</td>
+</tr>
+<tr>
+<td><strong>Constante (%):</strong></td>
+<td>−100 a 100 (0)</td>
+<td>sube (+) o baja (−) el canal de salida en una proporción fija del valor máximo</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Consejo:</strong> Para una imagen en escala de grises, ajuste la misma mezcla en los tres canales de salida, por ejemplo rojo 30, verde 59, azul 11. Con esta misma ponderación trabaja también <strong>Desaturar</strong>.</p>
+</blockquote>
+<h3 id="fx-correction-posterize"><a name="fx-correction-posterize"></a>Posterizar</h3>
+<p><strong>Efectos &gt; Corrección &gt; Posterizar …</strong></p>
+<p>Reduce el número de niveles tonales; los degradados se convierten en escalones.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Niveles:</strong></td>
+<td>2 a 32 (4)</td>
+<td>número de niveles tonales por canal de color; menos niveles = superficies más toscas</td>
+</tr>
+</tbody>
+</table>
+<p>Un efecto parecido tiene <strong>Mapas de bits &gt; Trazos artísticos &gt; Posterizar …</strong> (valor predeterminado: 6 niveles).</p>
+<h2 id="fx-group-3d"><a name="fx-group-3d"></a>Efectos 3D</h2>
+<p><strong>Mapas de bits &gt; Efectos 3D</strong> deforma la imagen como si estuviera en el espacio o sobre una superficie curva. El resultado conserva el tamaño de la imagen.</p>
+<h3 id="fx-3d-rotate"><a name="fx-3d-rotate"></a>Rotación 3D</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Rotación 3D …</strong></p>
+<p>Gira la imagen como una tarjeta en el espacio, con escorzo en perspectiva. La imagen girada se ajusta al formato anterior; las zonas restantes se vuelven transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vertical (grados):</strong></td>
+<td>−75 a 75 (20)</td>
+<td>inclina la imagen alrededor del eje horizontal</td>
+</tr>
+<tr>
+<td><strong>Horizontal (grados):</strong></td>
+<td>−75 a 75 (20)</td>
+<td>gira la imagen alrededor del eje vertical</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-perspective"><a name="fx-3d-perspective"></a>Perspectiva</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Perspectiva …</strong></p>
+<p>Acorta un borde de la imagen, de modo que parece alejarse en diagonal hacia el fondo. La imagen distorsionada se ajusta al formato anterior; las zonas restantes se vuelven transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal (%):</strong></td>
+<td>−100 a 100 (40)</td>
+<td>+ acorta el borde derecho, − el izquierdo</td>
+</tr>
+<tr>
+<td><strong>Vertical (%):</strong></td>
+<td>−100 a 100 (0)</td>
+<td>+ acorta el borde superior, − el inferior</td>
+</tr>
+</tbody>
+</table>
+<p>Con 100, el borde acortado mide solo una décima parte del borde opuesto.</p>
+<h3 id="fx-3d-sphere"><a name="fx-3d-sphere"></a>Esfera</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Esfera …</strong></p>
+<p>Abomba el centro de la imagen hacia delante como una esfera: en un círculo alrededor del centro de la imagen, cuyo diámetro corresponde al lado más corto de la imagen, el centro se amplía y el borde se comprime. Fuera del círculo, la imagen no cambia.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>0 a 100 (60)</td>
+<td>0 = sin abombamiento, 100 = esfera completa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-cylinder"><a name="fx-3d-cylinder"></a>Cilindro</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Cilindro …</strong></p>
+<p>Curva la imagen en una dirección, como si estuviera colocada alrededor de un cilindro.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modo:</strong></td>
+<td>Horizontal, Vertical (Horizontal)</td>
+<td>Horizontal: la imagen se curva a lo ancho (eje vertical). Vertical: se curva a lo alto (eje horizontal).</td>
+</tr>
+<tr>
+<td><strong>Porcentaje:</strong></td>
+<td>−100 a 100 (40)</td>
+<td>+ hacia fuera: centro ampliado, bordes comprimidos; − hacia dentro: centro comprimido; 0 = sin cambios</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pagecurl"><a name="fx-3d-pagecurl"></a>Rizo de página</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Rizo de página …</strong></p>
+<p>Enrolla una esquina de la imagen como una hoja de papel. El rizo está sombreado y proyecta una sombra sobre la imagen; bajo la esquina enrollada aparece el fondo.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Esquina:</strong></td>
+<td>cuatro botones: superior izquierda, superior derecha, inferior derecha, inferior izquierda (inferior derecha)</td>
+<td>qué esquina se enrolla</td>
+</tr>
+<tr>
+<td><strong>Dirección:</strong></td>
+<td>Vertical, Horizontal (Vertical)</td>
+<td>Vertical: la esquina se enrolla hacia arriba o hacia abajo. Horizontal: se enrolla hacia un lado.</td>
+</tr>
+<tr>
+<td><strong>Papel:</strong></td>
+<td>Opaco, Transparente (Opaco)</td>
+<td>Opaco: el reverso muestra el color del rizo. Transparente: la imagen se transparenta invertida como en un espejo, aclarada con el color del rizo.</td>
+</tr>
+<tr>
+<td><strong>Color del rizo:</strong></td>
+<td>muestra de color (#ffffff, blanco)</td>
+<td>color del reverso del papel</td>
+</tr>
+<tr>
+<td><strong>Color de fondo:</strong></td>
+<td>muestra de color (#ffffff, blanco) e interruptor <strong>Transparente</strong> (desactivado)</td>
+<td>lo que se ve bajo la esquina enrollada; con <strong>Transparente</strong>, esa zona sigue siendo transparente</td>
+</tr>
+<tr>
+<td><strong>Anchura (%):</strong></td>
+<td>1 a 100 (50)</td>
+<td>hasta dónde llega la zona enrollada en la anchura de la imagen</td>
+</tr>
+<tr>
+<td><strong>Altura (%):</strong></td>
+<td>1 a 100 (50)</td>
+<td>hasta dónde llega la zona enrollada en la altura de la imagen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-emboss"><a name="fx-3d-emboss"></a>Relieve</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Relieve …</strong></p>
+<p>Hace que la imagen parezca estampada en relieve: las diferencias de luminosidad se convierten en aristas con un lado claro y otro oscuro. También los bordes de las superficies opacas reciben una arista; las zonas transparentes siguen siendo transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Otro color:</strong></td>
+<td>muestra de color (#c8a03c, un tono dorado)</td>
+<td>color base del relieve cuando <strong>Color</strong> está en 3</td>
+</tr>
+<tr>
+<td><strong>Profundidad:</strong></td>
+<td>1 a 100 (20)</td>
+<td>cuánto destacan las aristas</td>
+</tr>
+<tr>
+<td><strong>Dirección (grados):</strong></td>
+<td>0 a 359 (135)</td>
+<td>dirección del relieve: determina qué lado de una arista queda claro y cuál oscuro</td>
+</tr>
+<tr>
+<td><strong>Color (0 original, 1 gris, 2 negro, 3 otro):</strong></td>
+<td>0 a 3 (0)</td>
+<td>color base: 0 = colores de la imagen, 1 = gris medio, 2 = negro, 3 = <strong>Otro color</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-3d-pinch"><a name="fx-3d-pinch"></a>Pellizcar/Abombar</h3>
+<p><strong>Mapas de bits &gt; Efectos 3D &gt; Pellizcar/Abombar …</strong></p>
+<p>Abomba el centro de la imagen hacia fuera o lo hunde hacia dentro. El efecto actúa en un círculo alrededor del centro de la imagen cuyo diámetro corresponde al lado más corto de la imagen; fuera de él, la imagen no cambia.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad (− pellizcar, + abombar):</strong></td>
+<td>−100 a 100 (50)</td>
+<td>+ abomba el centro hacia fuera (lo amplía), − lo hunde hacia dentro (lo reduce)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-art"><a name="fx-group-art"></a>Trazos artísticos</h2>
+<p><strong>Mapas de bits &gt; Trazos artísticos</strong> convierte la imagen en un dibujo o una pintura. Cómo trabajan <strong>Bloc de bocetos</strong>, <strong>Carboncillo</strong>, <strong>Acuarela</strong> e <strong>Impresionismo</strong> se describe en el capítulo <a href="08-bitmaps.html#dlg-bitmap-effects">Mapas de bits</a>, en la sección «Dibujar y pintar como a mano». Estos efectos tardan más en calcularse; mientras tanto, bajo la vista previa avanza una barra de progreso. Al final del menú está <strong>Dibujar con IA …</strong>, consulte <a href="08-bitmaps.html#dlg-ai-art">Dibujar con IA</a>.</p>
+<p><strong>Modelos de dibujo:</strong> En <strong>Bloc de bocetos</strong>, <strong>Carboncillo</strong> y <strong>Acuarela</strong>, el cuadro de diálogo muestra arriba un aviso con el botón <strong>Descargar modelos de dibujo</strong> si faltan los modelos «Informative Drawings» (líneas como a mano) o el modelo de profundidad «Depth Anything V2» (qué está delante y qué a lo lejos). El aviso indica el tamaño, el origen y la ubicación de almacenamiento. Los modelos se descargan y se comprueban una sola vez; después el aviso desaparece y la vista previa muestra las líneas de los modelos. Sin los modelos, TANGENTA calcula las líneas por sí mismo. El aviso solo aparece si ONNX Runtime está disponible.</p>
+<h3 id="fx-art-posterize"><a name="fx-art-posterize"></a>Posterizar</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Posterizar …</strong></p>
+<p>Reduce el número de niveles de color y da a la imagen un aspecto de cartel, con superficies planas. Las zonas transparentes siguen siendo transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Niveles:</strong></td>
+<td>2 a 32 (6)</td>
+<td>número de niveles por canal de color; menos niveles = superficies de color más grandes y uniformes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-charcoal"><a name="fx-art-charcoal"></a>Carboncillo</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Carboncillo …</strong></p>
+<p>Dibuja la imagen al carboncillo sobre papel claro: pocos niveles tonales en trazos anchos, contornos marcados, grano del papel. Las zonas transparentes siguen siendo transparentes. Sobre los modelos de dibujo, consulte más arriba.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño:</strong></td>
+<td>1 a 20 píxeles (3)</td>
+<td>anchura del carboncillo: los contornos, los trazos anchos y el grano se vuelven más gruesos</td>
+</tr>
+<tr>
+<td><strong>Borde:</strong></td>
+<td>0 a 100 (50)</td>
+<td>fuerza de los contornos</td>
+</tr>
+<tr>
+<td><strong>Detalles (pocos – muchos):</strong></td>
+<td>0 a 100 (40)</td>
+<td>a la izquierda solo las formas grandes, a la derecha cada detalle</td>
+</tr>
+<tr>
+<td><strong>Soltura (limpio – gestual):</strong></td>
+<td>0 a 100 (65)</td>
+<td>a la izquierda contornos limpios, a la derecha trazos sueltos y gestuales</td>
+</tr>
+<tr>
+<td><strong>Carboncillo en superficies:</strong></td>
+<td>0 a 100 (60)</td>
+<td>cuánto carboncillo reciben las superficies (trazos con el lateral de la barra de carboncillo)</td>
+</tr>
+<tr>
+<td><strong>Difuminar:</strong></td>
+<td>0 a 100 (50)</td>
+<td>frotado con el dedo en la dirección del trazo; 0 = sin difuminar</td>
+</tr>
+<tr>
+<td><strong>Borrar las luces:</strong></td>
+<td>0 a 100 (50)</td>
+<td>trazos claros sacados con la goma en las luces; 0 = ninguno</td>
+</tr>
+<tr>
+<td><strong>Textura del papel:</strong></td>
+<td>0 a 100 (50)</td>
+<td>intensidad del grano del papel; el carboncillo solo se adhiere a las partes elevadas</td>
+</tr>
+<tr>
+<td><strong>Ángulo de la mano (grados):</strong></td>
+<td>−90 a 90 (−55)</td>
+<td>dirección básica de los trazos, tal como los guía la mano; en las formas claras siguen en parte la forma</td>
+</tr>
+<tr>
+<td><strong>Borde abierto:</strong></td>
+<td>0 a 100 (0)</td>
+<td>el dibujo se desvanece de forma irregular en el papel hacia el borde de la imagen; 0 = dibujado hasta el borde</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-impressionism"><a name="fx-art-impressionism"></a>Impresionismo</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Impresionismo …</strong></p>
+<p>Vuelve a pintar la imagen con pinceladas al estilo de un pintor. La lista <strong>Estilo</strong> está arriba en el cuadro de diálogo. Con <strong>Monet</strong>, TANGENTA pinta además la imagen preparada mediante transferencia de estilo con la pincelada de «Impresión, sol naciente» de Monet; para ello se necesitan los modelos de transferencia de estilo incluidos y ONNX Runtime; de lo contrario, <strong>Pincelada del modelo</strong> no tiene efecto. En una foto, el cálculo puede tardar un rato.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estilo:</strong></td>
+<td>Sin modelo; Monet – impresión, luz y bruma; Renoir – suave y cálido; Pissarro – trazos densos y cruzados; Sisley – luminoso y frío; Van Gogh – pinceladas onduladas; Seurat – puntos de color puro; Cézanne – planos de color y contornos (Monet)</td>
+<td>manera de pintar: longitud y dirección del trazo, armonía de colores, sombras, contornos y lienzo según el modelo</td>
+</tr>
+<tr>
+<td><strong>Tamaño de trazo (píxeles):</strong></td>
+<td>3 a 100 píxeles (16)</td>
+<td>tamaño de las pinceladas</td>
+</tr>
+<tr>
+<td><strong>Coloración:</strong></td>
+<td>0 a 100 (30)</td>
+<td>lo coloridas y quebradas que resultan las pinceladas</td>
+</tr>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>más claro o más oscuro</td>
+</tr>
+<tr>
+<td><strong>Resolución (detallado – suelto):</strong></td>
+<td>0 a 100 (40)</td>
+<td>a la izquierda las formas siguen siendo legibles con trazos finos; a la derecha los detalles se disuelven en trazos más grandes y en bruma</td>
+</tr>
+<tr>
+<td><strong>Longitud del trazo (corta – larga):</strong></td>
+<td>0 a 100 (50)</td>
+<td>50 = como el estilo elegido; a la izquierda más corto, a la derecha más largo; sin efecto en Seurat (puntos)</td>
+</tr>
+<tr>
+<td><strong>Sombras de color:</strong></td>
+<td>0 a 100 (50)</td>
+<td>sombras hacia el azul violáceo; 50 = como el estilo. Sin efecto con «Sin modelo» y con Monet.</td>
+</tr>
+<tr>
+<td><strong>Lienzo visible:</strong></td>
+<td>0 a 100 (0)</td>
+<td>el lienzo claro se ve entre los trazos (además del estilo)</td>
+</tr>
+<tr>
+<td><strong>Contornos:</strong></td>
+<td>0 a 100 (0)</td>
+<td>contornos oscuros además del estilo; sin efecto con Monet</td>
+</tr>
+<tr>
+<td><strong>Pincelada del modelo:</strong></td>
+<td>0 a 100 (80)</td>
+<td>solo con Monet: intensidad de la transferencia de estilo; 0 = desactivada</td>
+</tr>
+<tr>
+<td><strong>Colores (foto – modelo):</strong></td>
+<td>0 a 100 (0)</td>
+<td>solo con Monet: a la izquierda se mantienen los colores de la foto; a la derecha la imagen adopta la armonía de colores de Monet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-watercolor"><a name="fx-art-watercolor"></a>Acuarela</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Acuarela …</strong></p>
+<p>Pinta la imagen como una acuarela: aguadas de claro a oscuro, bordes corridos, granulado en el papel y, si se desea, un dibujo previo a lápiz. El papel blanco se transparenta. Sobre los modelos de dibujo, consulte más arriba.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño del pincel:</strong></td>
+<td>1 a 50 píxeles (5)</td>
+<td>tamaño de las aguadas</td>
+</tr>
+<tr>
+<td><strong>Granulosidad:</strong></td>
+<td>0 a 100 (50)</td>
+<td>el color se acumula en los poros del papel</td>
+</tr>
+<tr>
+<td><strong>Cantidad de agua:</strong></td>
+<td>0 a 100 (50)</td>
+<td>hasta dónde se corre el color y con qué fuerza se marcan los bordes de las aguadas</td>
+</tr>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>más claro o más oscuro</td>
+</tr>
+<tr>
+<td><strong>Resolución (detallado – suelto):</strong></td>
+<td>0 a 100 (40)</td>
+<td>a la izquierda más aguadas y más finas, a la derecha superficies más grandes y sueltas</td>
+</tr>
+<tr>
+<td><strong>Detalles (pocos – muchos):</strong></td>
+<td>0 a 100 (50)</td>
+<td>a la izquierda superficies de color tranquilas en lugar de pequeños detalles, a la derecha cada detalle</td>
+</tr>
+<tr>
+<td><strong>Dibujo previo a lápiz:</strong></td>
+<td>0 a 100 (30)</td>
+<td>líneas ligeras de lápiz que se transparentan a través de las aguadas; 0 = ninguna</td>
+</tr>
+<tr>
+<td><strong>Reservar las luces:</strong></td>
+<td>0 a 100 (30)</td>
+<td>las zonas muy claras se quedan como papel blanco</td>
+</tr>
+<tr>
+<td><strong>Intensidad del color:</strong></td>
+<td>0 a 100 (50)</td>
+<td>50 = colores como en la imagen; a la izquierda más pálidos, a la derecha más intensos</td>
+</tr>
+<tr>
+<td><strong>Borde abierto:</strong></td>
+<td>0 a 100 (0)</td>
+<td>la acuarela se desvanece en el papel hacia el borde de la imagen; 0 = pintada hasta el borde</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-scraperboard"><a name="fx-art-scraperboard"></a>Esgrafiado</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Esgrafiado …</strong></p>
+<p>Compone la imagen con líneas claras e inclinadas sobre negro, como en un cartón para esgrafiar: cuanto más clara es una zona, más anchas son las líneas. Las zonas transparentes siguen siendo transparentes.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Densidad:</strong></td>
+<td>1 a 100 (50)</td>
+<td>separación de las líneas; más alto = líneas más juntas</td>
+</tr>
+<tr>
+<td><strong>Grosor de trazo:</strong></td>
+<td>1 a 100 (50)</td>
+<td>lo anchas que se vuelven las líneas en las zonas claras</td>
+</tr>
+<tr>
+<td><strong>Color (1/0):</strong></td>
+<td>0 a 1 (0)</td>
+<td>0 = líneas blancas, 1 = líneas con los colores de la imagen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-wavypaper"><a name="fx-art-wavypaper"></a>Papel ondulado</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Papel ondulado …</strong></p>
+<p>Lleva la imagen a un papel ondulado con estructura de fibras: ondas irregulares desplazan y sombrean ligeramente la imagen, y las fibras claras y oscuras absorben el color de forma distinta. La longitud de onda depende del tamaño de la imagen.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Presión del pincel:</strong></td>
+<td>0 a 100 (50)</td>
+<td>intensidad de las ondas y de la estructura del papel</td>
+</tr>
+<tr>
+<td><strong>Color (1/0):</strong></td>
+<td>0 a 1 (1)</td>
+<td>1 = colores de la imagen, 0 = escala de grises</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-sketch"><a name="fx-art-sketch"></a>Bloc de bocetos</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Bloc de bocetos …</strong></p>
+<p>Dibuja la imagen como un boceto a lápiz sobre papel: contornos con presión variable, sombreado en grupos de trazos, grafito ligeramente difuminado, mucho papel blanco en las luces. Las zonas transparentes siguen siendo transparentes. Sobre los modelos de dibujo, consulte más arriba.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ancho del trazo (píxeles):</strong></td>
+<td>1 a 20 píxeles (3)</td>
+<td>anchura del lápiz; determina también la anchura y la separación de los trazos de sombreado</td>
+</tr>
+<tr>
+<td><strong>Detalles (pocos – muchos):</strong></td>
+<td>0 a 100 (50)</td>
+<td>a la izquierda un boceto rápido de las formas grandes, a la derecha cada detalle</td>
+</tr>
+<tr>
+<td><strong>Líneas:</strong></td>
+<td>0 a 100 (70)</td>
+<td>intensidad de los contornos; 0 = sin contornos</td>
+</tr>
+<tr>
+<td><strong>Soltura (limpio – esbozado):</strong></td>
+<td>0 a 100 (40)</td>
+<td>a la izquierda líneas limpias y continuas, a la derecha trazos de boceto sueltos con pequeños huecos</td>
+</tr>
+<tr>
+<td><strong>Sombreado:</strong></td>
+<td>0 a 100 (60)</td>
+<td>tono mediante sombreado; 0 = solo líneas</td>
+</tr>
+<tr>
+<td><strong>Separación del sombreado (estrecha – amplia):</strong></td>
+<td>0 a 100 (50)</td>
+<td>separación de los trazos de sombreado</td>
+</tr>
+<tr>
+<td><strong>Dirección (forma – mano):</strong></td>
+<td>0 a 100 (25)</td>
+<td>a la izquierda el sombreado sigue más la forma; a la derecha va siempre en el ángulo de la mano</td>
+</tr>
+<tr>
+<td><strong>Ángulo de la mano (grados):</strong></td>
+<td>−90 a 90 (−50)</td>
+<td>dirección del sombreado según la mano</td>
+</tr>
+<tr>
+<td><strong>Sombreado cruzado:</strong></td>
+<td>0 a 100 (50)</td>
+<td>sombreado adicional en sentido transversal en las sombras; 0 = ninguno</td>
+</tr>
+<tr>
+<td><strong>Dejar las luces:</strong></td>
+<td>0 a 100 (50)</td>
+<td>cuánto de las zonas claras se queda como papel blanco</td>
+</tr>
+<tr>
+<td><strong>Lápiz (H – 6B):</strong></td>
+<td>0 a 100 (50)</td>
+<td>dureza del lápiz: a la izquierda H (claro y fino), a la derecha 6B (blando y oscuro)</td>
+</tr>
+<tr>
+<td><strong>Textura del papel:</strong></td>
+<td>0 a 100 (50)</td>
+<td>intensidad de la textura del papel; en los valles del papel queda blanco</td>
+</tr>
+<tr>
+<td><strong>Borde abierto:</strong></td>
+<td>0 a 100 (0)</td>
+<td>el dibujo se desvanece de forma irregular en el papel hacia el borde de la imagen; 0 = dibujado hasta el borde</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-art-oilpaint"><a name="fx-art-oilpaint"></a>Pintura al óleo</h3>
+<p><strong>Mapas de bits &gt; Trazos artísticos &gt; Pintura al óleo …</strong></p>
+<p>Agrupa los píxeles vecinos en manchas de color, como pinceladas al óleo: cada píxel recibe el color medio del nivel de luminosidad más frecuente de su entorno.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño del pincel:</strong></td>
+<td>1 a 8 (3)</td>
+<td>radio del entorno en píxeles de la imagen rasterizada (en los efectos en vivo no se convierte); más grande = manchas más toscas</td>
+</tr>
+<tr>
+<td><strong>Niveles de color:</strong></td>
+<td>2 a 64 (20)</td>
+<td>en cuántos niveles de luminosidad se divide el entorno; menos = superficies más grandes y tranquilas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-blur"><a name="fx-group-blur"></a>Desenfoque</h2>
+<h3 id="fx-blur-smooth"><a name="fx-blur-smooth"></a>Suavizar</h3>
+<p><strong>Mapas de bits &gt; Desenfoque &gt; Suavizar …</strong></p>
+<p>Suaviza la imagen con un pequeño filtro de media (3 × 3 píxeles), varias veces seguidas según la intensidad.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 100 (40)</td>
+<td>número de pasadas: por debajo de 40, una; a partir de 40, dos; a partir de 60, tres; a partir de 80, cuatro; con 100, cinco. Los valores dentro de un mismo escalón tienen el mismo efecto.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-soften"><a name="fx-blur-soften"></a>Atenuar</h3>
+<p><strong>Mapas de bits &gt; Desenfoque &gt; Atenuar …</strong></p>
+<p>Mezcla con la imagen una versión ligeramente desenfocada. La opacidad sigue siendo la del original; solo los colores se suavizan.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Porcentaje:</strong></td>
+<td>1 a 100 (50)</td>
+<td>con qué intensidad se mezcla la versión suave</td>
+</tr>
+</tbody>
+</table>
+<p>Incluso con 100, el efecto sigue siendo suave. Para un desenfoque claro, use <strong>Desenfoque gaussiano</strong>.</p>
+<h3 id="fx-blur-gaussian"><a name="fx-blur-gaussian"></a>Desenfoque gaussiano</h3>
+<p><strong>Mapas de bits &gt; Desenfoque &gt; Desenfoque gaussiano …</strong></p>
+<p>Desenfoca la imagen de manera uniforme. En los efectos en vivo, el área rasterizada crece en consecuencia para que el borde suave no quede cortado.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radio (píxeles):</strong></td>
+<td>1 a 200 píxeles (10)</td>
+<td>intensidad del desenfoque; se extiende aproximadamente 1.5 veces el radio</td>
+</tr>
+</tbody>
+</table>
+<p>Para un desenfoque ligero bastan de 2 a 5 píxeles; los valores grandes difuminan mucho el motivo.</p>
+<h3 id="fx-blur-motion"><a name="fx-blur-motion"></a>Desenfoque de movimiento</h3>
+<p><strong>Mapas de bits &gt; Desenfoque &gt; Desenfoque de movimiento …</strong></p>
+<p>Difumina la imagen en una dirección, como si se hubieran movido el motivo o la cámara.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distancia (píxeles):</strong></td>
+<td>1 a 200 píxeles (20)</td>
+<td>longitud del difuminado</td>
+</tr>
+<tr>
+<td><strong>Dirección (grados):</strong></td>
+<td>0 a 359 (0)</td>
+<td>0 = horizontal, 90 = vertical. El difuminado llega igual de lejos hacia ambos lados; por eso 0 y 180 tienen el mismo efecto.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-radial"><a name="fx-blur-radial"></a>Desenfoque radial</h3>
+<p><strong>Mapas de bits &gt; Desenfoque &gt; Desenfoque radial …</strong></p>
+<p>Difumina la imagen en un giro alrededor del centro de la imagen; cuanto más hacia fuera, más fuerte.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 100 (20)</td>
+<td>ángulo de giro del difuminado; 100 corresponde a 30 grados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-blur-zoom"><a name="fx-blur-zoom"></a>Desenfoque de zoom</h3>
+<p><strong>Mapas de bits &gt; Desenfoque &gt; Desenfoque de zoom …</strong></p>
+<p>Difumina la imagen en forma de rayos hacia el centro de la imagen; el centro sigue nítido y el desenfoque aumenta hacia fuera.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 100 (30)</td>
+<td>longitud del difuminado; con 100 alcanza una cuarta parte del camino hasta el centro de la imagen</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-color"><a name="fx-group-color"></a>Transformación de color</h2>
+<h3 id="fx-color-solarize"><a name="fx-color-solarize"></a>Solarizar</h3>
+<p><strong>Mapas de bits &gt; Transformación de color &gt; Solarizar …</strong></p>
+<p>Invierte en cada canal de color los valores que están por encima del nivel (como un negativo); los valores inferiores se mantienen.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nivel:</strong></td>
+<td>0 a 255 (128)</td>
+<td>a partir de qué valor se invierte; 255 = sin cambios, 0 = negativo casi completo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-psychedelic"><a name="fx-color-psychedelic"></a>Psicodélico</h3>
+<p><strong>Mapas de bits &gt; Transformación de color &gt; Psicodélico …</strong></p>
+<p>Triplica los valores de color y deja que se desborden: los degradados se convierten en bandas de color chillonas que se repiten varias veces.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nivel:</strong></td>
+<td>0 a 255 (60)</td>
+<td>desplaza las bandas de color; otros valores dan otros colores</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-color-halftone"><a name="fx-color-halftone"></a>Semitono</h3>
+<p><strong>Mapas de bits &gt; Transformación de color &gt; Semitono …</strong></p>
+<p>Convierte la imagen en una trama de puntos negros sobre blanco: cuanto más oscura es una zona, más grande es el punto. Los colores se pierden. Las zonas transparentes siguen siendo transparentes y las semitransparentes conservan su opacidad.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño de celda (píxeles):</strong></td>
+<td>2 a 100 píxeles (8)</td>
+<td>separación de los puntos de la trama; más grande = trama más gruesa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-contour"><a name="fx-group-contour"></a>Contorno</h2>
+<p>Los efectos de <strong>Mapas de bits &gt; Contorno</strong> producen una imagen opaca en escala de grises; los colores y la transparencia del original se pierden.</p>
+<h3 id="fx-contour-findedges"><a name="fx-contour-findedges"></a>Buscar bordes</h3>
+<p><strong>Mapas de bits &gt; Contorno &gt; Buscar bordes …</strong></p>
+<p>Dibuja los bordes de la imagen en oscuro sobre blanco.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 100 (50)</td>
+<td>más alto = bordes más oscuros; también se hacen visibles los bordes débiles</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-detectedges"><a name="fx-contour-detectedges"></a>Detectar bordes</h3>
+<p><strong>Mapas de bits &gt; Contorno &gt; Detectar bordes …</strong></p>
+<p>Dibuja los bordes de la imagen en claro sobre negro.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 100 (50)</td>
+<td>más alto = bordes más claros; también se hacen visibles los bordes débiles</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-contour-trace"><a name="fx-contour-trace"></a>Trazar contorno</h3>
+<p><strong>Mapas de bits &gt; Contorno &gt; Trazar contorno …</strong></p>
+<p>Traza líneas negras finas sobre blanco allí donde la luminosidad supera el umbral o queda por debajo de él.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Umbral:</strong></td>
+<td>0 a 255 (128)</td>
+<td>luminosidad en cuyo límite se forman las líneas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-creative"><a name="fx-group-creative"></a>Creativo</h2>
+<h3 id="fx-creative-fabric"><a name="fx-creative-fabric"></a>Tejido</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Tejido …</strong></p>
+<p>Teje la imagen con ligamento tafetán: los hilos pasan alternativamente por encima y por debajo de los hilos transversales y adoptan los colores de la imagen.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño (píxeles):</strong></td>
+<td>3 a 200 píxeles (16)</td>
+<td>anchura de un hilo</td>
+</tr>
+<tr>
+<td><strong>Complejidad:</strong></td>
+<td>0 a 100 (50)</td>
+<td>más hebras por hilo (hasta cuatro), más retorcidas e irregulares</td>
+</tr>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>−100 a 100 (0)</td>
+<td>más claro o más oscuro</td>
+</tr>
+<tr>
+<td><strong>Rotación (grados):</strong></td>
+<td>−90 a 90 (0)</td>
+<td>gira la dirección de los hilos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-glassblock"><a name="fx-creative-glassblock"></a>Bloque de vidrio</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Bloque de vidrio …</strong></p>
+<p>Muestra la imagen a través de bloques de vidrio: cada bloque amplía ligeramente su sección y la distorsiona con ondas finas; juntas oscuras y biseles con un lado claro y otro oscuro separan los bloques.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anchura del bloque (píxeles):</strong></td>
+<td>4 a 2000 píxeles (60)</td>
+<td>anchura de un bloque</td>
+</tr>
+<tr>
+<td><strong>Altura del bloque (píxeles):</strong></td>
+<td>4 a 2000 píxeles (60)</td>
+<td>altura de un bloque</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-frame"><a name="fx-creative-frame"></a>Marco</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Marco …</strong></p>
+<p>Coloca un borde decorativo alrededor de la imagen. Las plantillas se calculan y se escalan con la imagen; el resultado no depende de la resolución.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plantilla de marco:</strong></td>
+<td>Papel rasgado, Pincelada, Borde suave, Sello postal, Salpicaduras, Onda, Óvalo, Tijeras dentadas (Papel rasgado)</td>
+<td>forma del borde; la lista muestra una miniatura de cada plantilla</td>
+</tr>
+<tr>
+<td><strong>Modo:</strong></td>
+<td>Máscara (borde transparente), Borde de color (Máscara)</td>
+<td>Máscara: el borde se vuelve transparente. Borde de color: el borde se pinta con el color del marco sobre la imagen; la opacidad de la imagen se mantiene.</td>
+</tr>
+<tr>
+<td><strong>Color del marco:</strong></td>
+<td>muestra de color (#ffffff, blanco)</td>
+<td>color del borde, solo en el modo <strong>Borde de color</strong></td>
+</tr>
+<tr>
+<td><strong>Anchura del borde (%):</strong></td>
+<td>1 a 50 (12)</td>
+<td>anchura del borde en porcentaje del lado más corto de la imagen</td>
+</tr>
+<tr>
+<td><strong>Opacidad (%):</strong></td>
+<td>0 a 100 (100)</td>
+<td>intensidad del borde; por debajo de 100, la imagen sigue siendo parcialmente visible en el borde</td>
+</tr>
+<tr>
+<td><strong>Suavidad (%):</strong></td>
+<td>0 a 100 (10)</td>
+<td>suavidad de la transición entre la imagen y el borde</td>
+</tr>
+<tr>
+<td><strong>Escala (%):</strong></td>
+<td>10 a 300 (100)</td>
+<td>tamaño del marco en relación con la imagen; lo que queda fuera de un marco reducido forma parte del borde</td>
+</tr>
+<tr>
+<td><strong>Rotación (grados):</strong></td>
+<td>−180 a 180 (0)</td>
+<td>gira el marco alrededor del centro de la imagen</td>
+</tr>
+<tr>
+<td><strong>Variación:</strong></td>
+<td>1 a 100 (1)</td>
+<td>otra forma aleatoria en <strong>Papel rasgado</strong>, <strong>Pincelada</strong> y <strong>Salpicaduras</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Vídeo: Foto con marco deshilachado y tinte rojo: efecto de marco y multiplicar</a></p>
+<h3 id="fx-creative-smokedglass"><a name="fx-creative-smokedglass"></a>Vidrio ahumado</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Vidrio ahumado …</strong></p>
+<p>Muestra la imagen como detrás de un vidrio tintado y esmerilado: el color del vidrio filtra y vela, y el esmerilado dispersa y difumina; se añaden un grano fino y un leve brillo de luz arriba a la izquierda.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color:</strong></td>
+<td>muestra de color (#202020, gris oscuro)</td>
+<td>color del vidrio</td>
+</tr>
+<tr>
+<td><strong>Matiz (%):</strong></td>
+<td>0 a 100 (50)</td>
+<td>intensidad del tintado del vidrio; 0 = sin tintado</td>
+</tr>
+<tr>
+<td><strong>Desenfoque (%):</strong></td>
+<td>0 a 100 (20)</td>
+<td>intensidad del esmerilado; depende del tamaño de la imagen (con 100, unos 2 % del lado más largo). 0 = vidrio transparente</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-crystallize"><a name="fx-creative-crystallize"></a>Cristalizar</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Cristalizar …</strong></p>
+<p>Divide la imagen en celdas poligonales irregulares; cada celda recibe el color de su núcleo.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño de celda (píxeles):</strong></td>
+<td>2 a 200 píxeles (16)</td>
+<td>tamaño aproximado de una celda</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-mosaic"><a name="fx-creative-mosaic"></a>Mosaico</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Mosaico …</strong></p>
+<p>Compone la imagen con teselas cuadradas de su color medio, separadas por juntas claras.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño de tesela (píxeles):</strong></td>
+<td>2 a 200 píxeles (12)</td>
+<td>longitud del lado de una tesela</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-creative-vignette"><a name="fx-creative-vignette"></a>Viñeta</h3>
+<p><strong>Mapas de bits &gt; Creativo &gt; Viñeta …</strong></p>
+<p>Funde el borde de la imagen hacia el color elegido; el centro no se modifica. La forma sigue la relación de aspecto de la imagen.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Color:</strong></td>
+<td>muestra de color (#000000, negro)</td>
+<td>color hacia el que se funde el borde</td>
+</tr>
+<tr>
+<td><strong>Intensidad (%):</strong></td>
+<td>0 a 100 (60)</td>
+<td>cobertura del color en las esquinas; 100 = esquinas totalmente del color</td>
+</tr>
+<tr>
+<td><strong>Zona interior (%):</strong></td>
+<td>5 a 100 (50)</td>
+<td>tamaño del centro sin modificar; más grande = la viñeta empieza más hacia fuera</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-distort"><a name="fx-group-distort"></a>Distorsionar</h2>
+<h3 id="fx-distort-pixelate"><a name="fx-distort-pixelate"></a>Pixelar</h3>
+<p><strong>Mapas de bits &gt; Distorsionar &gt; Pixelar …</strong></p>
+<p>Compone la imagen con bloques cuadrados toscos; cada bloque recibe el color medio de sus píxeles.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño de píxel:</strong></td>
+<td>1 a 200 píxeles (10)</td>
+<td>longitud del lado de un bloque</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-ripple"><a name="fx-distort-ripple"></a>Onda</h3>
+<p><strong>Mapas de bits &gt; Distorsionar &gt; Onda …</strong></p>
+<p>Desplaza la imagen en ondas, en horizontal y en vertical a la vez.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amplitud (píxeles):</strong></td>
+<td>0 a 200 píxeles (8)</td>
+<td>cuánto se desvían los píxeles</td>
+</tr>
+<tr>
+<td><strong>Período (píxeles):</strong></td>
+<td>2 a 1000 píxeles (60)</td>
+<td>longitud de onda</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-swirl"><a name="fx-distort-swirl"></a>Remolino</h3>
+<p><strong>Mapas de bits &gt; Distorsionar &gt; Remolino …</strong></p>
+<p>Gira la imagen con más fuerza en el centro; hacia las esquinas, el giro disminuye hasta cero.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rotaciones completas:</strong></td>
+<td>−10 a 10 (0)</td>
+<td>giros completos de 360 grados cada uno</td>
+</tr>
+<tr>
+<td><strong>Grados adicionales:</strong></td>
+<td>−359 a 359 (120)</td>
+<td>ángulo que se suma</td>
+</tr>
+</tbody>
+</table>
+<p>El ángulo de giro en el centro es rotaciones × 360 + grados; los valores negativos giran en el otro sentido.</p>
+<h3 id="fx-distort-wind"><a name="fx-distort-wind"></a>Viento</h3>
+<p><strong>Mapas de bits &gt; Distorsionar &gt; Viento …</strong></p>
+<p>Arrastra estelas desde los píxeles hacia la derecha, como si el viento se las llevara; los píxeles claros dejan estelas más largas que los oscuros.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 200 píxeles (30)</td>
+<td>longitud máxima de las estelas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-tiles"><a name="fx-distort-tiles"></a>Mosaico de baldosas</h3>
+<p><strong>Mapas de bits &gt; Distorsionar &gt; Mosaico de baldosas …</strong></p>
+<p>Corta la imagen en baldosas del mismo tamaño y las desplaza aleatoriamente unas respecto a otras; lo que queda libre es blanco.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Baldosas por fila:</strong></td>
+<td>1 a 100 (8)</td>
+<td>número de baldosas una al lado de otra; una encima de otra hay el mismo número</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento (%):</strong></td>
+<td>0 a 100 (20)</td>
+<td>cuánto se desplazan aleatoriamente las baldosas; 0 = sin desplazar</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-distort-diffuse"><a name="fx-distort-diffuse"></a>Difuminar</h3>
+<p><strong>Mapas de bits &gt; Distorsionar &gt; Difuminar …</strong></p>
+<p>Sustituye cada píxel por un píxel aleatorio de su entorno; las superficies se vuelven granuladas y los bordes, deshilachados.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distancia (píxeles):</strong></td>
+<td>1 a 50 píxeles (4)</td>
+<td>a qué distancia máxima está el píxel sustituto</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fx-group-noise"><a name="fx-group-noise"></a>Ruido</h2>
+<h3 id="fx-noise-add"><a name="fx-noise-add"></a>Añadir ruido</h3>
+<p><strong>Mapas de bits &gt; Ruido &gt; Añadir ruido …</strong></p>
+<p>Coloca un grano aleatorio sobre la imagen. Las zonas transparentes quedan libres.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad (%):</strong></td>
+<td>0 a 100 (25)</td>
+<td>cuánto se desvían aleatoriamente los valores de color; 0 = sin ruido</td>
+</tr>
+<tr>
+<td><strong>Monocromo (1/0):</strong></td>
+<td>0 a 1 (0)</td>
+<td>1 = la misma desviación en todos los canales (grano gris), 0 = cada canal por separado (ruido de color)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-noise-median"><a name="fx-noise-median"></a>Eliminar ruido</h3>
+<p><strong>Mapas de bits &gt; Ruido &gt; Eliminar ruido …</strong></p>
+<p>Sustituye cada valor de color por el valor central (mediana) de su entorno. Desaparecen los valores atípicos aislados, como el polvo o los píxeles parásitos.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Radio (píxeles):</strong></td>
+<td>1 a 10 (2)</td>
+<td>tamaño del entorno: 1 = 3 × 3 píxeles, 2 = 5 × 5 píxeles, etc. El valor se aplica en píxeles de la imagen rasterizada y en los efectos en vivo no se convierte.</td>
+</tr>
+</tbody>
+</table>
+<p>Para píxeles parásitos aislados bastan 1 o 2; los valores más altos también eliminan los detalles finos al suavizar.</p>
+<h2 id="fx-group-sharpen"><a name="fx-group-sharpen"></a>Enfoque</h2>
+<h3 id="fx-sharpen-sharpen"><a name="fx-sharpen-sharpen"></a>Enfocar</h3>
+<p><strong>Mapas de bits &gt; Enfoque &gt; Enfocar …</strong></p>
+<p>Refuerza los bordes de la imagen. El efecto equivale a <strong>Máscara de enfoque</strong> con el doble de la intensidad como valor porcentual, radio de 1.5 píxeles y umbral 0.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>1 a 100 (40)</td>
+<td>cuánto se refuerzan los bordes; 40 corresponde a 80 % en la máscara de enfoque</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fx-sharpen-unsharp"><a name="fx-sharpen-unsharp"></a>Máscara de enfoque</h3>
+<p><strong>Mapas de bits &gt; Enfoque &gt; Máscara de enfoque …</strong></p>
+<p>Enfoca reforzando la diferencia entre la imagen y una versión desenfocada. Con los tres controles deslizantes, el enfoque se controla con más precisión que con <strong>Enfocar</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Rango (valor predeterminado)</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Porcentaje:</strong></td>
+<td>1 a 500 (100)</td>
+<td>intensidad; con 100, la diferencia se suma una vez</td>
+</tr>
+<tr>
+<td><strong>Radio (píxeles):</strong></td>
+<td>1 a 50 píxeles (2)</td>
+<td>radio del desenfoque para la comparación; pequeño = bordes finos, grande = halos de contraste más anchos</td>
+</tr>
+<tr>
+<td><strong>Umbral:</strong></td>
+<td>0 a 255 (0)</td>
+<td>las diferencias por debajo de este valor no se modifican; 0 = se enfoca todo</td>
+</tr>
+</tbody>
+</table>
+<p>Si al enfocar aparece ruido en las superficies lisas, aumente el <strong>Umbral</strong>.</p>
+</body></html>

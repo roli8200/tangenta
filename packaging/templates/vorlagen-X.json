@@ -1,0 +1,384 @@
+[
+ {
+  "plan_id": "X01",
+  "datei": "de/Schule/Klassenregeln-Poster.vte",
+  "titel_de": "Klassenregeln – Poster",
+  "titel_en": "Classroom rules poster",
+  "titel_fr": "Règles de classe – Affiche",
+  "titel_it": "Regole della classe – Poster",
+  "dateien": {
+   "en": "en/School/Classroom-Rules-Poster.vte",
+   "fr": "fr/École/Affiche-Regles-de-classe.vte",
+   "it": "it/Scuola/Poster-Regole-della-classe.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Atkinson Hyperlegible",
+   "Lilita One"
+  ],
+  "bilder": [
+   {
+    "datei": "x01-a.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft children's book illustration in gouache and coloured pencil, gentle textured strokes, muted friendly palette of dusty teal, ochre yellow, terracotta, sage green, dusty blue and soft plum, isolated on a pure white background with soft vignette edges, no frame, no border. Two separate small vignettes side by side, each centred in its own half of the image, with wide pure white space between and around them, nothing touching the image edges. Left vignette: two children seen from behind walking side by side on a path, one has an arm around the other's shoulder, friendly. Right vignette: three children seen from behind sitting on a round rug in a circle, one child holds up a picture book and talks while the others listen. Children appear small and are seen from behind or from the side, faces not visible, fictional. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (zwei Vignetten, zugeschnitten)"
+   },
+   {
+    "datei": "x01-b.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft children's book illustration in gouache and coloured pencil, gentle textured strokes, muted friendly palette of dusty teal, ochre yellow, terracotta, sage green, dusty blue and soft plum, isolated on a pure white background with soft vignette edges, no frame, no border. Two separate small vignettes side by side, each centred in its own half of the image, with wide pure white space between and around them, nothing touching the image edges. Left vignette: a child seen from behind sitting at a wooden school desk and raising one hand high. Right vignette: a child kneeling and helping another child pick up a few dropped books and pencils from the floor, both seen from the side and behind. Children appear small and are seen from behind or from the side, faces not visible, fictional. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (zwei Vignetten, zugeschnitten)"
+   },
+   {
+    "datei": "x01-c.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft children's book illustration in gouache and coloured pencil, gentle textured strokes, muted friendly palette of dusty teal, ochre yellow, terracotta, sage green, dusty blue and soft plum, isolated on a pure white background with soft vignette edges, no frame, no border. Two separate small vignettes side by side, each centred in its own half of the image, with wide pure white space between and around them, nothing touching the image edges. Left vignette: a neat low wooden classroom shelf with coloured pencils standing in cups, stacked picture books, a glue stick, children's scissors and a small potted plant, no people. Right vignette: a tidy small school desk with the chair pushed in, a closed pencil case and a closed exercise book on top, a little broom and dustpan leaning beside it, no people. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (zwei Vignetten, zugeschnitten)"
+   },
+   {
+    "datei": "x01-d.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft children's book illustration in gouache and coloured pencil, gentle textured strokes, muted friendly palette of dusty teal, ochre yellow, terracotta, sage green, dusty blue and soft plum, isolated on a pure white background with soft vignette edges, no frame, no border. Two separate small vignettes side by side, each centred in its own half of the image, with wide pure white space between and around them, nothing touching the image edges. Left vignette: a child with a small backpack seen from behind walking calmly along a school corridor past a row of coat hooks with jackets. Right vignette: a child seen from behind building a tall tower of wooden blocks again, a few fallen blocks on the floor beside, determined. Children appear small and are seen from behind or from the side, faces not visible, fictional. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (zwei Vignetten, zugeschnitten)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Arbeitsblätter/Klassenzimmer, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X02",
+  "datei": "de/Schule/Aemtliplan-Klasse.vte",
+  "titel_de": "Ämtliplan – Klasse",
+  "titel_en": "Class jobs chart",
+  "titel_fr": "Tableau des responsabilités – Classe",
+  "titel_it": "Tabella degli incarichi – Classe",
+  "dateien": {
+   "en": "en/School/Class-Jobs-Chart.vte",
+   "fr": "fr/École/Tableau-des-responsabilites.vte",
+   "it": "it/Scuola/Tabella-degli-incarichi.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A3 quer",
+  "seiten": 2,
+  "schriften": [
+   "Comfortaa",
+   "Patrick Hand"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Klassenzimmer, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X03",
+  "datei": "de/Schule/Rechenblatt-Zahlenraum-20.vte",
+  "titel_de": "Rechenblatt – Zahlenraum 20 mit Lösungen",
+  "titel_en": "Maths worksheet numbers to 20 with answers",
+  "titel_fr": "Fiche de calcul – Nombres jusqu’à 20 avec corrigé",
+  "titel_it": "Scheda di calcolo – Numeri fino a 20 con soluzioni",
+  "dateien": {
+   "en": "en/School/Maths-Worksheet-Numbers-to-20.vte",
+   "fr": "fr/École/Fiche-de-calcul-Nombres-jusqu-a-20.vte",
+   "it": "it/Scuola/Scheda-di-calcolo-Numeri-fino-a-20.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Lexend",
+   "Sniglet"
+  ],
+  "bilder": [
+   {
+    "datei": "x03-eichhorn.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Cute red squirrel sitting upright and holding a hazelnut in its front paws, a small heap of hazelnuts and two acorns beside it on the left, children's book watercolour illustration with soft coloured pencil details, warm orange and brown tones, isolated on a pure white background, no ground, no shadow, generous white space around. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Arbeitsblätter, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X04",
+  "datei": "de/Schule/Lernposter-Planeten.vte",
+  "titel_de": "Lernposter – Planeten",
+  "titel_en": "Learning poster planets",
+  "titel_fr": "Affiche didactique – Les planètes",
+  "titel_it": "Poster didattico – I pianeti",
+  "dateien": {
+   "en": "en/School/Learning-Poster-Planets.vte",
+   "fr": "fr/École/Affiche-didactique-Planetes.vte",
+   "it": "it/Scuola/Poster-didattico-Pianeti.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Audiowide",
+   "Ubuntu"
+  ],
+  "bilder": [
+   {
+    "datei": "x04-sonne.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft painterly digital illustration for a children's science poster: the Sun as a large glowing sphere filling most of the image height, centred, swirling golden yellow and warm orange surface with gentle flares at the edge and a soft warm glow fading into a solid pure black background, no stars, nothing else. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (freigestellt)"
+   },
+   {
+    "datei": "x04-innen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft painterly digital illustration for a children's science poster, dreamy gentle glow, fine texture, the planet fully and evenly lit from the front with no dark night side, isolated on a solid pure black background, no stars, no nebula, nothing else in the image. Four separate spheres in one row from left to right, all the same size, evenly spaced with wide black gaps between them: Mercury (grey and cratered), Venus (pale creamy yellow with soft clouds), Earth (blue oceans, green and brown continents, white cloud swirls), Mars (rusty orange-red with darker markings and a small white polar cap). No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (freigestellt)"
+   },
+   {
+    "datei": "x04-riesen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft painterly digital illustration for a children's science poster, dreamy gentle glow, fine texture, the planet fully and evenly lit from the front with no dark night side, isolated on a solid pure black background, no stars, no nebula, nothing else in the image. Two separate planets side by side with a wide black gap between them: on the left Jupiter with cream, beige and rusty-brown bands and the great red spot; on the right Saturn with pale golden bands and its wide ring system tilted about twenty degrees, the rings fully visible. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (freigestellt)"
+   },
+   {
+    "datei": "x04-eis.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Soft painterly digital illustration for a children's science poster, dreamy gentle glow, fine texture, the planet fully and evenly lit from the front with no dark night side, isolated on a solid pure black background, no stars, no nebula, nothing else in the image. Two separate planets side by side, same size, with a wide black gap between them: on the left Uranus, smooth pale cyan-turquoise with a faint thin vertical ring; on the right Neptune, deep cobalt blue with soft white wisps and a dark oval spot. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (freigestellt)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Bildung/Poster, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X05",
+  "datei": "de/Schule/Malvorlagen-Bauernhof.vte",
+  "titel_de": "Malvorlagen – Bauernhof",
+  "titel_en": "Colouring pages farm",
+  "titel_fr": "Coloriages – La ferme",
+  "titel_it": "Disegni da colorare – La fattoria",
+  "dateien": {
+   "en": "en/School/Colouring-Pages-Farm.vte",
+   "fr": "fr/École/Coloriages-Ferme.vte",
+   "it": "it/Scuola/Disegni-da-colorare-Fattoria.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 4,
+  "schriften": [
+   "Sniglet"
+  ],
+  "bilder": [
+   {
+    "datei": "x05-kuh.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring book page for young children: thick clean black outlines of uniform weight, no shading, no grey tones, no hatching, no solid black fills, large simple closed shapes that are easy to colour, pure white background, the whole motif fully inside the frame with a generous white margin, no frame line. A friendly cow with big spots standing in a meadow in front of a simple wooden fence, a few flowers and a small cloud. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (vektorisiert)"
+   },
+   {
+    "datei": "x05-traktor.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring book page for young children: thick clean black outlines of uniform weight, no shading, no grey tones, no hatching, no solid black fills, large simple closed shapes that are easy to colour, pure white background, the whole motif fully inside the frame with a generous white margin, no frame line. A cute small farm tractor with big back wheels on a field, a few furrows, a round hay bale and the sun. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (vektorisiert)"
+   },
+   {
+    "datei": "x05-huehner.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring book page for young children: thick clean black outlines of uniform weight, no shading, no grey tones, no hatching, no solid black fills, large simple closed shapes that are easy to colour, pure white background, the whole motif fully inside the frame with a generous white margin, no frame line. A mother hen with three little chicks pecking grain next to a small wooden henhouse, a few grass tufts. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (vektorisiert)"
+   },
+   {
+    "datei": "x05-scheune.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Black and white colouring book page for young children: thick clean black outlines of uniform weight, no shading, no grey tones, no hatching, no solid black fills, large simple closed shapes that are easy to colour, pure white background, the whole motif fully inside the frame with a generous white margin, no frame line. A classic wooden barn with a big door, a simple fence, a tree beside it, a cat sitting in front and a few birds in the sky. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (vektorisiert)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Arbeitsblätter, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X06",
+  "datei": "de/Schule/Raetselblatt-Labyrinth.vte",
+  "titel_de": "Rätselblatt – Labyrinth und Punkte verbinden",
+  "titel_en": "Puzzle sheet with maze and dot-to-dot",
+  "titel_fr": "Fiche d’énigmes – Labyrinthe et points à relier",
+  "titel_it": "Scheda di rompicapi – Labirinto e unisci i punti",
+  "dateien": {
+   "en": "en/School/Puzzle-Sheet-Maze-Dot-to-Dot.vte",
+   "fr": "fr/École/Fiche-enigmes-Labyrinthe-Points.vte",
+   "it": "it/Scuola/Scheda-rompicapi-Labirinto-Punti.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Lexend",
+   "Titan One"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Arbeitsblätter, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X07",
+  "datei": "de/Schule/Namensschilder-Schulzimmer.vte",
+  "titel_de": "Namensschilder – Schulzimmer",
+  "titel_en": "Name tags for the classroom",
+  "titel_fr": "Étiquettes prénoms – Classe",
+  "titel_it": "Targhette con il nome – Aula",
+  "dateien": {
+   "en": "en/School/Classroom-Name-Tags.vte",
+   "fr": "fr/École/Etiquettes-prenoms-Classe.vte",
+   "it": "it/Scuola/Targhette-nome-Aula.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 hoch (2 Pult-Zeltkarten, 8 Schilder 90 × 50 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Fredoka",
+   "Playwrite DE Grund"
+  ],
+  "bilder": [
+   {
+    "datei": "x07-tiere-a.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Cute friendly animal in delicate pastel watercolour with fine pencil details, children's nursery art, soft colours, isolated on a pure white background. Four separate animals arranged in a two by two grid, each centred in its own quarter with plenty of white space between them, all facing the viewer and the same size: top left a fox sitting, top right a hedgehog, bottom left an owl, bottom right a rabbit. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (vier Tiere je Bild, zugeschnitten)"
+   },
+   {
+    "datei": "x07-tiere-b.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Cute friendly animal in delicate pastel watercolour with fine pencil details, children's nursery art, soft colours, isolated on a pure white background. Four separate animals arranged in a two by two grid, each centred in its own quarter with plenty of white space between them, all facing the viewer and the same size: top left a small brown bear sitting, top right a young deer (roe deer fawn) lying, bottom left a green frog sitting, bottom right a snail with a spiral shell. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (vier Tiere je Bild, zugeschnitten)"
+   }
+  ],
+  "quelle": "Vorbild: VistaCreate Namensschild, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X08",
+  "datei": "de/Plakate/Plakat-Projektwoche-Zirkus.vte",
+  "titel_de": "Plakat – Projektwoche Zirkus",
+  "titel_en": "Circus project week poster",
+  "titel_fr": "Affiche – Semaine à thème Cirque",
+  "titel_it": "Manifesto – Settimana a progetto Circo",
+  "dateien": {
+   "en": "en/Posters/Circus-Project-Week-Poster.vte",
+   "fr": "fr/Affiches/Affiche-Semaine-a-theme-Cirque.vte",
+   "it": "it/Manifesti/Manifesto-Settimana-a-progetto-Circo.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Barlow",
+   "Bungee Shade"
+  ],
+  "bilder": [
+   {
+    "datei": "x08-zirkus.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Retro vintage circus poster illustration without any lettering, slightly grainy screen-printed texture: a large red and cream striped circus big top tent at dusk, festoon strings of warm glowing light bulbs running from the tent tip down to poles, small pennant flags on top, deep blue evening sky with first stars filling the upper third of the image as calm empty space, a few tiny silhouettes of families seen from behind walking towards the glowing entrance across a grass field. Palette of warm red, golden yellow, cream and deep blue. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (Rand abgeschnitten, ×1.35)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Poster, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X09",
+  "datei": "de/Schule/Forscherblatt-Natur.vte",
+  "titel_de": "Forscherblatt – Naturbeobachtung",
+  "titel_en": "Nature observation sheet",
+  "titel_fr": "Fiche d’observation – Nature",
+  "titel_it": "Scheda di osservazione – Natura",
+  "dateien": {
+   "en": "en/School/Nature-Observation-Sheet.vte",
+   "fr": "fr/École/Fiche-d-observation-Nature.vte",
+   "it": "it/Scuola/Scheda-di-osservazione-Natura.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Patrick Hand",
+   "Zilla Slab"
+  ],
+  "bilder": [
+   {
+    "datei": "x09-lupe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Natural history notebook illustration in watercolour with fine brown ink lines: a round brass magnifying glass lying diagonally across a large fresh green beech leaf, a small shiny green-gold leaf beetle sitting on the leaf partly seen through the lens and magnified, a few small twigs, isolated on a pure white background, generous white space around. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Arbeitsblätter, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X10",
+  "datei": "de/Schule/Leiterspiel-Bergwelt.vte",
+  "titel_de": "Leiterspiel – Bergwelt",
+  "titel_en": "Snakes and ladders mountain game",
+  "titel_fr": "Jeu de l’échelle – Montagnes",
+  "titel_it": "Scale e serpenti – Montagne",
+  "dateien": {
+   "en": "en/School/Snakes-and-Ladders-Mountains.vte",
+   "fr": "fr/École/Jeu-de-l-echelle-Montagnes.vte",
+   "it": "it/Scuola/Scale-e-serpenti-Montagne.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A3 quer",
+  "seiten": 2,
+  "schriften": [
+   "Lilita One",
+   "Signika"
+  ],
+  "bilder": [
+   {
+    "datei": "x10-berge.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector style illustration of a friendly Swiss alpine landscape as a children's board game background, seen from the front: soft green meadows at the bottom, a small blue lake on one side, dark green fir forests in the middle, light green alpine pastures higher up, grey rocky mountains with white snow caps at the top under a pale blue sky with two soft clouds, a few tiny wooden chalets, simple clean shapes, soft cheerful colours, calm even composition without strong contrast so that a grid can be printed over it, no roads, no people. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks. (×1.18)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Spiele/Bildung, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X11",
+  "datei": "de/Flyer/Nachhilfe-Abreisszettel.vte",
+  "titel_de": "Aushang – Nachhilfe mit Abreisszetteln",
+  "titel_en": "Tutoring notice with tear-off strips",
+  "titel_fr": "Annonce – Cours d’appui avec languettes",
+  "titel_it": "Annuncio – Ripetizioni con linguette da strappare",
+  "dateien": {
+   "en": "en/Flyers/Tutoring-Notice-Tear-Off-Strips.vte",
+   "fr": "fr/Flyers/Annonce-Cours-d-appui-Languettes.vte",
+   "it": "it/Volantini/Annuncio-Ripetizioni-Linguette.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Nothing You Could Do",
+   "Poppins"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: VistaCreate Flyer, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X12",
+  "datei": "de/Schule/Steckbrief-Das-bin-ich.vte",
+  "titel_de": "Steckbrief – Das bin ich",
+  "titel_en": "All about me profile sheet",
+  "titel_fr": "Fiche d’identité – C’est moi",
+  "titel_it": "Scheda personale – Ecco chi sono",
+  "dateien": {
+   "en": "en/School/All-About-Me-Profile.vte",
+   "fr": "fr/École/Fiche-d-identite-C-est-moi.vte",
+   "it": "it/Scuola/Scheda-personale-Ecco-chi-sono.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Luckiest Guy",
+   "Varela Round"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Arbeitsblätter, eigene Gestaltung"
+ },
+ {
+  "plan_id": "X13",
+  "datei": "de/Flyer/Flyer-Musikschule.vte",
+  "titel_de": "Flyer – Musikschule",
+  "titel_en": "Music school flyer",
+  "titel_fr": "Flyer – École de musique",
+  "titel_it": "Volantino – Scuola di musica",
+  "dateien": {
+   "en": "en/Flyers/Music-School-Flyer.vte",
+   "fr": "fr/Flyers/Flyer-Ecole-de-musique.vte",
+   "it": "it/Volantini/Volantino-Scuola-di-musica.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A5 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Abril Fatface",
+   "Fira Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "x13-geige.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Elegant studio product photograph on a deep navy blue background, soft warm side light with a subtle coral rim light, shallow depth of field, rich detail, no people, no hands. A violin with its bow lying diagonally, warm reddish-brown varnished wood, strings and scroll in sharp focus. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "x13-gitarre.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Elegant studio product photograph on a deep navy blue background, soft warm side light with a subtle coral rim light, shallow depth of field, rich detail, no people, no hands. An acoustic guitar body and sound hole in a diagonal close crop, warm honey spruce top, rosewood fingerboard, strings catching the light. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "x13-klavier.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Elegant studio product photograph on a deep navy blue background, soft warm side light with a subtle coral rim light, shallow depth of field, rich detail, no people, no hands. Close-up of upright piano keys seen diagonally from the side, glossy black and ivory white keys, the polished black piano front reflecting coral light. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "x13-schlagzeug.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Elegant studio product photograph on a deep navy blue background, soft warm side light with a subtle coral rim light, shallow depth of field, rich detail, no people, no hands. A compact drum kit with a snare drum, tom-toms and golden cymbals in a close diagonal view, drumsticks resting on the snare. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Wix Musik/Bildung, eigene Gestaltung"
+ }
+]

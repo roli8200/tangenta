@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.21)
 if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET 13.0 CACHE STRING "Älteste unterstützte macOS-Version")
 endif()
-project(Tangenta VERSION 0.94 LANGUAGES C CXX)
+project(Tangenta VERSION 0.95 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,6 +21,7 @@ endif()
 
 option(VEK_BUILD_TESTS "Build unit tests" ON)
 option(VEK_BUILD_APP "Build the application" ON)
+option(VEK_BUILD_SETUP "Build the Windows setup front-end (tangenta-setup)" ON)
 
 if(MSVC)
     add_compile_options(/W4 /permissive-)
@@ -36,9 +37,10 @@ if(NOT MSVC)
 endif()
 
 # --- Explorer-Vorschau (.vek/.vte): COM-DLL ohne Qt, liest thumbnail.png aus dem Container -------------------
+# Miniaturansicht (IThumbnailProvider) und Vorschaufenster (IPreviewHandler, Alt+P) in einer DLL
 if(WIN32)
-    add_library(tangenta-thumbs SHARED src/shell/ThumbnailProvider.cpp)
-    target_link_libraries(tangenta-thumbs PRIVATE miniz ole32 windowscodecs shlwapi shell32 uuid advapi32 gdi32)
+    add_library(tangenta-thumbs SHARED src/shell/ShellModule.cpp src/shell/ThumbnailProvider.cpp src/shell/PreviewHandler.cpp)
+    target_link_libraries(tangenta-thumbs PRIVATE miniz ole32 windowscodecs shlwapi shell32 uuid advapi32 gdi32 user32)
     set_target_properties(tangenta-thumbs PROPERTIES PREFIX "")
     if(NOT MSVC)
         # läuft im Explorer-Hilfsprozess: keine MinGW-Laufzeit-DLLs nachladen müssen
@@ -61,6 +63,14 @@ target_include_directories(qrcodegen PUBLIC third_party/qrcodegen)
 set_target_properties(qrcodegen PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(NOT MSVC)
     target_compile_options(qrcodegen PRIVATE -w)
+endif()
+
+# --- TweetNaCl 20140427 (Ed25519-Signatur der CI-Pakete; gemeinfrei) -----------
+add_library(tweetnacl STATIC third_party/tweetnacl/tweetnacl.c)
+target_include_directories(tweetnacl PUBLIC third_party/tweetnacl)
+set_target_properties(tweetnacl PROPERTIES POSITION_INDEPENDENT_CODE ON)
+if(NOT MSVC)
+    target_compile_options(tweetnacl PRIVATE -w)
 endif()
 
 # --- LibRaw (Kamera-Rohdaten wie NEF; LGPL 2.1 oder CDDL 1.0) ------------------
@@ -114,10 +124,13 @@ add_library(vekcore STATIC
     src/core/RectangleObject.cpp
     src/core/DimensionObject.cpp
     src/core/QrCodeObject.cpp
+    src/core/QrBill.cpp
+    src/core/QrBillObject.cpp
     src/core/TableObject.cpp
     src/core/AutoCorrect.cpp
     src/core/Align.cpp
     src/core/CloneObject.cpp
+    src/core/PlacedPageObject.cpp
     src/core/Blend.cpp
     src/core/Effects.cpp
     src/core/Mosaic.cpp
@@ -145,6 +158,8 @@ add_library(vekcore STATIC
     src/core/TextFlow.cpp
     src/core/BaselineGrid.cpp
     src/core/Matting.cpp
+    src/core/AiDevice.cpp
+    src/core/Upscale.cpp
     src/core/Cutout.cpp
     src/core/ColorTransfer.cpp
     src/core/StyleSheet.cpp
@@ -179,8 +194,13 @@ add_library(vekcore STATIC
     src/core/FontPrograms.cpp
     src/core/FontMatch.cpp
     src/core/BundledFonts.cpp
+    src/core/BundledFontIndex.cpp
     src/core/Imposition.cpp
     src/core/DocumentIO.cpp
+    src/core/Ed25519.cpp
+    src/core/CiPackage.cpp
+    src/core/CiCascade.cpp
+    src/core/Project.cpp
     src/core/Busy.cpp
     src/core/CdrImport.cpp
     src/core/CdrExport.cpp
@@ -191,6 +211,7 @@ add_library(vekcore STATIC
     src/core/MaterialLibrary.cpp
     src/core/Object3D.cpp
     src/core/Render3D.cpp
+    src/core/Print3D.cpp
     src/core/Denoise3D.cpp
     src/core/rt/RtCpu.cpp
     src/core/rt/RtRhi.cpp
@@ -201,7 +222,7 @@ target_include_directories(vekcore PUBLIC src/core)
 target_include_directories(vekcore PRIVATE third_party/onnxruntime/include)
 # Vulkan-Header (Khronos, Apache 2.0) für den Raytracer über Qt RHI; die Bibliothek lädt Qt zur Laufzeit
 target_include_directories(vekcore PRIVATE third_party/vulkan-headers/include)
-target_link_libraries(vekcore PUBLIC Qt6::Core Qt6::Gui PRIVATE Qt6::GuiPrivate miniz libraw hunspell potrace qrcodegen vek_cdr)
+target_link_libraries(vekcore PUBLIC Qt6::Core Qt6::Gui PRIVATE Qt6::GuiPrivate miniz libraw hunspell potrace qrcodegen tweetnacl vek_cdr)
 if(WIN32)
     # Mitgelieferte Schriften: Installation über die Shell, Entfernen (RemoveFontResource, WM_FONTCHANGE), Rechteprüfung
     target_link_libraries(vekcore PRIVATE gdi32 user32 advapi32 ole32 shell32 uuid)
@@ -219,6 +240,8 @@ qt_add_resources(vekcore "hyphenation" PREFIX "/hyphenation" BASE resources/hyph
           resources/hyphenation/hyph-pt.pat)
 # Google-Fonts-Familien (tools/google-fonts-list.py) für die Schriftersetzung beim PDF-Import
 qt_add_resources(vekcore "fonts" PREFIX "/fonts" BASE resources/fonts FILES resources/fonts/googlefonts.tsv)
+# Empfohlene Schriftfamilien: eine Liste für Setup, MSI (FONTS=Recommended) und Schriftendialog
+qt_add_resources(vekcore "fontsrecommended" PREFIX "/fonts" BASE packaging/fonts FILES packaging/fonts/fonts-recommended.json)
 # Stilvorlagen für den Stiltransfer (gemeinfrei): Monet, «Impression, soleil levant» (1872)
 qt_add_resources(vekcore "styles" PREFIX "/styles" BASE resources/styles FILES resources/styles/monet-impression-soleil-levant.jpg
     resources/styles/shishkin-waldlichtung-bleistift.jpg resources/styles/seurat-zwei-maenner-feld-conte.jpg)
@@ -233,10 +256,19 @@ if(VEK_BUILD_APP)
     # Alles ausser main() als Bibliothek, damit die UI-Tests dieselben Klassen benutzen
     add_library(vekapp STATIC
         src/app/Editor.cpp
+        src/app/EditorCi.cpp
+        src/app/CiSupport.cpp
+        src/app/CiDialogs.cpp
+        src/app/CiEditor.cpp
+        src/app/ProjectDocker.cpp
+        src/app/MainWindowCi.cpp
         src/app/EditorShaping.cpp
         src/app/EditorEffects.cpp
         src/app/Editor3D.cpp
+        src/app/EditorPlacedPages.cpp
+        src/app/PlacePageDialog.cpp
         src/app/Render3DQueue.cpp
+        src/app/Output3D.cpp
         src/app/Rotate3DTool.cpp
         src/app/Docker3D.cpp
         src/app/MaterialBrowser.cpp
@@ -248,6 +280,7 @@ if(VEK_BUILD_APP)
         src/app/PerfectShapeTool.cpp
         src/app/PatternDialog.cpp
         src/app/QrCodeDialog.cpp
+        src/app/QrBillDialog.cpp
         src/app/ExportDialog.cpp
         src/app/VectorRecorder.cpp
         src/app/FontMatchDialog.cpp
@@ -305,6 +338,7 @@ if(VEK_BUILD_APP)
         src/app/AdjustmentsDocker.cpp
         src/app/RemoteDocument.cpp
         src/app/TemplateLibrary.cpp
+        src/app/TemplateRefresh.cpp
         src/app/TemplateDialog.cpp
         src/app/ExpressionSpinBox.cpp
         src/app/Blur.cpp
@@ -330,6 +364,7 @@ if(VEK_BUILD_APP)
         src/app/CutoutAssistant.cpp
         src/app/SubjectFinder.cpp
         src/app/ModelDownload.cpp
+        src/app/UpscaleDialog.cpp
         src/app/McpServer.cpp
         src/app/ClaudeCode.cpp
         src/app/WebSearch.cpp
@@ -342,6 +377,7 @@ if(VEK_BUILD_APP)
         src/app/FlyoutButton.cpp
         src/app/UiScale.cpp
         src/app/TangentaStyle.cpp
+        src/app/Theme.cpp
         src/app/Splash.cpp
         src/app/StartPanel.cpp
         src/app/BusyStripe.cpp
@@ -351,6 +387,7 @@ if(VEK_BUILD_APP)
         src/app/UpdateCheck.cpp
         src/app/MaterialDownloader.cpp
         src/app/HelpWindow.cpp
+        src/app/HelpButton.cpp
         src/app/Language.cpp
         src/app/FreehandTool.cpp
         src/app/ShapeTool.cpp
@@ -363,8 +400,8 @@ if(VEK_BUILD_APP)
     target_include_directories(vekapp PUBLIC src/app)
     target_link_libraries(vekapp PUBLIC vekcore Qt6::Widgets Qt6::Svg Qt6::PrintSupport Qt6::Qml Qt6::Network)
     if(WIN32)
-        # Farbtiefe des Bildschirms (DisplayDepth)
-        target_link_libraries(vekapp PRIVATE dxgi dxguid)
+        # Farbtiefe des Bildschirms (DisplayDepth); dunkle Titelleisten (Theme)
+        target_link_libraries(vekapp PRIVATE dxgi dxguid dwmapi)
     endif()
 
     # Symbole (eigene Zeichnungen aus tools/make-icons.py) fest eingebettet
@@ -396,6 +433,15 @@ if(VEK_BUILD_APP)
 
     if(WIN32)
         set(TANGENTA_RC ${CMAKE_CURRENT_SOURCE_DIR}/resources/brand/tangenta.rc)
+        # Versionsangaben (Herausgeber, Copyright) in den Dateieigenschaften: Nummern für FILEVERSION
+        # (als erzeugte Kopfdatei: Anführungszeichen in -D gehen auf dem Weg über windres verloren)
+        set(VEK_RC_PATCH 0)
+        if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
+            set(VEK_RC_PATCH ${PROJECT_VERSION_PATCH})
+        endif()
+        file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT
+            "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_RC_PATCH}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n")
+        set_source_files_properties(${TANGENTA_RC} PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_CURRENT_BINARY_DIR}/generated)
     elseif(APPLE)
         set(TANGENTA_RC ${CMAKE_CURRENT_SOURCE_DIR}/resources/brand/tangenta.icns)
         set_source_files_properties(${TANGENTA_RC} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
@@ -464,6 +510,38 @@ if(VEK_BUILD_APP)
     endif()
 endif()
 
+# Eigenes Windows-Setup (ROKA 14.12.2026): Oberfläche und erhöhter Teil tangenta-setup.exe (Qt Widgets, ohne
+# vekcore), vom Stub packaging/windows/setup-stub.cpp entpackt; tools/package-windows.ps1 baut das Paket
+if(WIN32 AND VEK_BUILD_SETUP)
+    add_library(veksetup STATIC
+        src/setup/SetupManifest.cpp
+        src/setup/SetupPlan.cpp
+        src/setup/SetupTexts.cpp
+        src/setup/SetupSystem.cpp
+        src/setup/SetupEngine.cpp
+        src/setup/SetupWorker.cpp
+        src/setup/SetupWindow.cpp
+        src/core/BundledFontIndex.cpp)
+    target_include_directories(veksetup PUBLIC src/setup PRIVATE src/core)
+    target_link_libraries(veksetup PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network PRIVATE msi advapi32 shell32)
+    qt_add_resources(veksetup "setupui" PREFIX "/setup" BASE packaging/windows/setup-ui FILES
+        packaging/windows/setup-ui/logo.png packaging/windows/setup-ui/logo@2x.png
+        packaging/windows/setup-ui/Inter-400.ttf packaging/windows/setup-ui/Inter-600.ttf)
+    qt_add_resources(veksetup "setupfonts" PREFIX "/fonts" BASE packaging/fonts FILES packaging/fonts/fonts-recommended.json)
+    # Symbol und Versionsangaben (Herausgeber, Copyright) wie bei tangenta.exe
+    set(VEK_SETUP_RC_PATCH 0)
+    if(NOT "${PROJECT_VERSION_PATCH}" STREQUAL "")
+        set(VEK_SETUP_RC_PATCH ${PROJECT_VERSION_PATCH})
+    endif()
+    file(CONFIGURE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/tangenta-version-rc.h CONTENT
+        "#define VEK_RC_MAJOR ${PROJECT_VERSION_MAJOR}\n#define VEK_RC_MINOR ${PROJECT_VERSION_MINOR}\n#define VEK_RC_PATCH ${VEK_SETUP_RC_PATCH}\n#define VEK_RC_VERSION \"${PROJECT_VERSION}\"\n")
+    set(VEK_SETUP_RC ${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows/tangenta-setup.rc)
+    set_source_files_properties(${VEK_SETUP_RC} PROPERTIES INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR}/generated;${CMAKE_CURRENT_SOURCE_DIR}/packaging/windows")
+    qt_add_executable(tangenta-setup src/setup/main.cpp ${VEK_SETUP_RC})
+    target_link_libraries(tangenta-setup PRIVATE veksetup)
+    target_include_directories(tangenta-setup PRIVATE src/core)
+endif()
+
 if(VEK_BUILD_TESTS)
     enable_testing()
     qt_add_executable(tst_core tests/tst_core.cpp)
@@ -474,14 +552,31 @@ if(VEK_BUILD_TESTS)
     if(WIN32)
         list(APPEND VEK_TEST_ENV "QT_QPA_FONTDIR=$ENV{SystemRoot}/Fonts")
     endif()
-    set_tests_properties(tst_core PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
+    # Linux: jedes Testprogramm bekommt eigene Home-, Einstellungs-, Daten-, Cache- und Temp-Ordner im
+    # Bauordner. So stören sich die Programme bei «ctest -j» nicht (gemeinsame QSettings, feste Dateinamen
+    # in /tmp), und Einstellungen des Benutzers fliessen nicht in die Tests ein.
+    function(vek_test_environment test)
+        set(env ${VEK_TEST_ENV})
+        if(UNIX AND NOT APPLE)
+            set(home ${CMAKE_BINARY_DIR}/test-home/${test})
+            file(MAKE_DIRECTORY ${home}/config ${home}/data ${home}/cache ${home}/tmp)
+            list(APPEND env HOME=${home} XDG_CONFIG_HOME=${home}/config XDG_DATA_HOME=${home}/data
+                 XDG_CACHE_HOME=${home}/cache TMPDIR=${home}/tmp)
+        endif()
+        set_tests_properties(${test} PROPERTIES ENVIRONMENT "${env}")
+    endfunction()
+    vek_test_environment(tst_core)
     # Echtes 3D: Raytracer auf CPU und GPU (Vulkan/Direct3D/OpenGL/CUDA, soweit vorhanden)
     qt_add_executable(tst_render tests/tst_render.cpp)
     target_link_libraries(tst_render PRIVATE vekcore Qt6::Test Qt6::GuiPrivate)
     target_compile_definitions(tst_render PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_definitions(tst_core PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    # tst_core ist inzwischen ebenso gross: MinGW braucht auch hier das grosse Objektformat
+    if(MINGW)
+        target_compile_options(tst_core PRIVATE -Wa,-mbig-obj)
+    endif()
     add_test(NAME tst_render COMMAND tst_render)
-    set_tests_properties(tst_render PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
+    vek_test_environment(tst_render)
 
     if(VEK_BUILD_APP)
         qt_add_executable(tst_tools tests/tst_tools.cpp tests/thumbs_probe.cpp)
@@ -497,12 +592,26 @@ if(VEK_BUILD_TESTS)
         endif()
         target_compile_definitions(tst_tools PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
         add_test(NAME tst_tools COMMAND tst_tools)
-        set_tests_properties(tst_tools PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
+        vek_test_environment(tst_tools)
         # Release-Prüfung: alle Menübefehle, Dialoge und Werkzeuge im Hauptfenster (docs/release-tests.md)
         qt_add_executable(tst_release tests/tst_release.cpp)
         target_link_libraries(tst_release PRIVATE vekapp Qt6::Test)
         target_compile_definitions(tst_release PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
         add_test(NAME tst_release COMMAND tst_release)
-        set_tests_properties(tst_release PROPERTIES ENVIRONMENT "${VEK_TEST_ENV}")
+        vek_test_environment(tst_release)
+        set_property(TARGET tst_tools tst_release PROPERTY AUTOGEN_ORIGIN_DEPENDS OFF)
     endif()
+    if(WIN32 AND VEK_BUILD_SETUP)
+        # Setup: Auswahl → MSI-Eigenschaften, Platzbedarf, Manifest, Paketformat, Seiten im Probelauf
+        qt_add_executable(tst_setup tests/tst_setup.cpp)
+        target_link_libraries(tst_setup PRIVATE veksetup Qt6::Test bcrypt cabinet)
+        target_include_directories(tst_setup PRIVATE src/core packaging/windows)
+        target_compile_definitions(tst_setup PRIVATE VEK_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+        add_test(NAME tst_setup COMMAND tst_setup)
+        vek_test_environment(tst_setup)
+    endif()
+    # moc der Testprogramme braucht nur die Quelldateien, nicht die fertigen Bibliotheken: so beginnt
+    # das Übersetzen der grossen Testdateien (tst_tools.cpp allein mehrere Minuten) gleich am Anfang
+    # und nicht erst, wenn vekapp fertig ist
+    set_property(TARGET tst_core tst_render PROPERTY AUTOGEN_ORIGIN_DEPENDS OFF)
 endif()

@@ -1,4 +1,5 @@
 #include "ShapingDocker.h"
+#include "Theme.h"
 #include "Options.h"
 
 #include "Canvas.h"
@@ -39,7 +40,12 @@ ShapingDocker::ShapingDocker(Editor& editor, Canvas& canvas, QWidget* parent)
     m_preview->setFrameShape(QFrame::StyledPanel);
     m_preview->setAlignment(Qt::AlignCenter);
     m_preview->setMinimumHeight(70);
-    m_preview->setStyleSheet(QStringLiteral("background: white;"));
+    // Skizze der Formung: im dunklen Schema auf dunklem Grund, nach einem Wechsel neu gezeichnet
+    theme::bind(m_preview, [this] {
+        m_preview->setStyleSheet(QStringLiteral("background: %1;").arg(theme::pick(Qt::white, theme::darkPalette().color(QPalette::Base)).name()));
+        if (m_ops)
+            drawPreview();
+    });
     layout->addWidget(m_preview);
     m_keepSource = new QCheckBox(tr("Originalquellobjekt beibehalten"), this);
     m_keepTarget = new QCheckBox(tr("Originalzielobjekt beibehalten"), this);
@@ -130,7 +136,8 @@ void ShapingDocker::drawPreview()
     const qreal dpr = devicePixelRatioF();
     QPixmap pix(QSize(150, 66) * dpr);
     pix.setDevicePixelRatio(dpr);
-    pix.fill(Qt::white);
+    const bool dark = theme::isDark();
+    pix.fill(dark ? theme::darkPalette().color(QPalette::Base) : QColor(Qt::white));
     QPainterPath tri;
     tri.addPolygon(QPolygonF({QPointF(45, 30), QPointF(75, 30), QPointF(60, 60)}));
     tri.closeSubpath();
@@ -138,15 +145,15 @@ void ShapingDocker::drawPreview()
     rect.addRect(QRectF(62, 10, 46, 30));
     QPainter p(&pix);
     p.setRenderHint(QPainter::Antialiasing);
-    const QColor result(0x1f, 0x5f, 0xae);
-    auto ghost = [&p](const QPainterPath& path) {
-        QPen pen(QColor(0x80, 0x80, 0x80), 1, Qt::DashLine);
+    const QColor result = dark ? QColor(0x3d, 0x7b, 0xd6) : QColor(0x1f, 0x5f, 0xae);
+    auto ghost = [&p, dark](const QPainterPath& path) {
+        QPen pen(dark ? QColor(0x9a, 0x9f, 0xa7) : QColor(0x80, 0x80, 0x80), 1, Qt::DashLine);
         p.setPen(pen);
         p.setBrush(Qt::NoBrush);
         p.drawPath(path);
     };
-    auto solid = [&p](const QPainterPath& path, const QColor& c) {
-        p.setPen(QPen(c.darker(150), 1));
+    auto solid = [&p, dark](const QPainterPath& path, const QColor& c) {
+        p.setPen(QPen(dark ? c.lighter(140) : c.darker(150), 1));
         p.setBrush(c);
         p.drawPath(path);
     };
@@ -184,7 +191,7 @@ void ShapingDocker::drawPreview()
     case Op::Boundary:
         solid(rect, QColor(0xd6, 0xdd, 0xe8));
         solid(tri, QColor(0xd6, 0xdd, 0xe8));
-        p.setPen(QPen(Qt::black, 1.6));
+        p.setPen(QPen(dark ? QColor(0xe3, 0xe5, 0xe8) : QColor(Qt::black), 1.6));
         p.setBrush(Qt::NoBrush);
         p.drawPath(rect.united(tri));
         break;

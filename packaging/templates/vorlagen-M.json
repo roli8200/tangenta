@@ -1,6 +1,6 @@
 [
  {
-  "datei": "Etiketten/Etiketten-Gefrierdosen.vte",
+  "datei": "de/Etiketten/Etiketten-Gefrierdosen.vte",
   "titel_de": "Gefrierdosen-Etiketten",
   "titel_en": "Freezer container labels",
   "kategorie": "Etiketten",
@@ -15,7 +15,7 @@
   "quelle": "Vorbild: Gefrieretiketten mit Feldern für Inhalt und Datum (Handelsware Tupperware/Lecokit, Canva «Küchenetiketten»), eigene Gestaltung"
  },
  {
-  "datei": "Karten/Umzugskarte-Neues-Zuhause.vte",
+  "datei": "de/Karten/Umzugskarte-Neues-Zuhause.vte",
   "titel_de": "Umzugskarte «Wir sind umgezogen»",
   "titel_en": "Moving announcement card",
   "kategorie": "Karten",
@@ -34,7 +34,7 @@
   "quelle": "Vorbild: Umzugs-/Adressänderungskarten (Canva «Umzugskarten», Vistaprint), eigene Gestaltung"
  },
  {
-  "datei": "Haushalt/Putzplan-WG.vte",
+  "datei": "de/Haushalt/Putzplan-WG.vte",
   "titel_de": "Putzplan für WG und Familie",
   "titel_en": "Cleaning schedule (shared flat / family)",
   "kategorie": "Haushalt",
@@ -53,7 +53,7 @@
   "quelle": "Vorbild: WG-/Familien-Putzpläne (wg-gesucht.de, Rossmann, Vorwerk Kobold, Canva «Putzplan»), eigene Gestaltung"
  },
  {
-  "datei": "Haushalt/Budgetplaner-Haushalt.vte",
+  "datei": "de/Haushalt/Budgetplaner-Haushalt.vte",
   "titel_de": "Budgetplaner Haushalt (Monat und Jahr)",
   "titel_en": "Household budget planner (month and year)",
   "kategorie": "Haushalt",
@@ -72,7 +72,7 @@
   "quelle": "Vorbild: Budgetvorlagen (ZKB Budgetvorlage, Budgetberatung Schweiz/Magic Heidi, Adobe «Budgetvorlagen», Canva «Budget»), eigene Gestaltung"
  },
  {
-  "datei": "Haushalt/Reise-Checkliste-Packliste.vte",
+  "datei": "de/Haushalt/Reise-Checkliste-Packliste.vte",
   "titel_de": "Reise-Checkliste / Packliste",
   "titel_en": "Travel checklist / packing list",
   "kategorie": "Haushalt",
@@ -91,7 +91,7 @@
   "quelle": "Vorbild: Packlisten zum Ausdrucken (Canva «Packliste», Reiseblogs, Adobe Express «Checkliste»), eigene Gestaltung"
  },
  {
-  "datei": "Karten/Rezeptkarten-A6.vte",
+  "datei": "de/Karten/Rezeptkarten-A6.vte",
   "titel_de": "Rezeptkarten A6 (Vorder- und Rückseite)",
   "titel_en": "Recipe cards A6 (front and back)",
   "kategorie": "Karten",
@@ -114,7 +114,7 @@
   "quelle": "Vorbild: Rezeptkarten zum Ausdrucken (Canva «Rezeptkarten», Adobe Acrobat «Rezeptkarten-Vorlagen»), eigene Gestaltung und eigene Rezepte"
  },
  {
-  "datei": "Haushalt/Notizblock-Wildblumen.vte",
+  "datei": "de/Haushalt/Notizblock-Wildblumen.vte",
   "titel_de": "Notizblock-Seiten Wildblumen (Notizen, To-do)",
   "titel_en": "Notepad pages with wildflowers (notes, to-do)",
   "kategorie": "Haushalt",
@@ -133,7 +133,7 @@
   "quelle": "Vorbild: Notizblock-/Planer-Seiten (Canva «Notizblock», Etsy-Planer «Daily To-do»), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Plakat-Flohmarkt.vte",
+  "datei": "de/Plakate/Plakat-Flohmarkt.vte",
   "titel_de": "Plakat Quartier-Flohmarkt",
   "titel_en": "Neighbourhood flea market poster",
   "kategorie": "Plakate",
@@ -153,7 +153,7 @@
   "quelle": "Vorbild: Flohmarkt-Flyer und -Plakate (Canva «Flohmarkt-Flyer», Adobe Express «Flohmarkt Flyer»), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Aushang-Vermisst-Gefunden.vte",
+  "datei": "de/Plakate/Aushang-Vermisst-Gefunden.vte",
   "titel_de": "Aushang «Vermisst» / «Gefunden» mit Abreisszetteln",
   "titel_en": "Lost / found notice with tear-off tabs",
   "kategorie": "Plakate",
@@ -176,7 +176,7 @@
   "quelle": "Vorbild: Vermisst-Plakate für Haustiere (Tasso/Findefix-Suchplakat, Catster, Vista Create «Vermisstenposter»), Abreisszettel-Aushänge, eigene Gestaltung"
  },
  {
-  "datei": "Etiketten/Tuerschild-Klingelschilder.vte",
+  "datei": "de/Etiketten/Tuerschild-Klingelschilder.vte",
   "titel_de": "Türschild, Briefkasten- und Klingelschilder",
   "titel_en": "Door sign, mailbox and doorbell labels",
   "kategorie": "Etiketten",
@@ -195,7 +195,7 @@
   "quelle": "Vorbild: Familien-Türschilder und Klingelschilder (Canva «Türschild», Etsy «Klingelschild zum Ausdrucken»), eigene Gestaltung"
  },
  {
-  "datei": "Etiketten/Pflanzenstecker-Kraeuter.vte",
+  "datei": "de/Etiketten/Pflanzenstecker-Kraeuter.vte",
   "titel_de": "Pflanzen-Stecketiketten Kräuter",
   "titel_en": "Herb plant markers (stakes)",
   "kategorie": "Etiketten",
@@ -214,7 +214,7 @@
   "quelle": "Vorbild: Kräuter-Stecker und Pflanzenetiketten (Canva «Küchenetiketten», heimwerker.de «Pflanzenstecker selber machen»), eigene Gestaltung"
  },
  {
-  "datei": "Etiketten/Geschenkanhaenger.vte",
+  "datei": "de/Etiketten/Geschenkanhaenger.vte",
   "titel_de": "Geschenkanhänger (10 Motive)",
   "titel_en": "Gift tags (10 designs)",
   "kategorie": "Etiketten",

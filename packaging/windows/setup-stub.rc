@@ -1,0 +1,8 @@
+// Ressourcen des Setup-Stubs: Symbol und Manifest (asInvoker, Windows 10/11, DPI-bewusst)
+#include <winuser.h>
+1 ICON "../../resources/brand/tangenta.ico"
+1 RT_MANIFEST "setup-stub.manifest"
+// Herausgeber und Copyright in den Dateieigenschaften (ROKA 15.12.2026)
+#define VEK_RC_FILE "TANGENTA-setup.exe"
+#define VEK_RC_DESCRIPTION "TANGENTA Setup"
+#include "setup-versioninfo.rc"

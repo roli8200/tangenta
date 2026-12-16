@@ -1,0 +1,365 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Fotografie.vte",
+ "sourceHash": "65e675c3df62e8fb",
+ "language": "fr",
+ "title": {
+  "source": "Visitenkarte Fotografie",
+  "translation": "Carte de visite – Photographie"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Name vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 10.5 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Mara Lienhard"
+   ],
+   "translation": [
+    "Mara Chappuis"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Beruf vorne",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 5.6 pt fett Sperrung 320 #ffffff"
+   ],
+   "source": [
+    "FOTOGRAFIE"
+   ],
+   "translation": [
+    "PHOTOGRAPHIE"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Cardo 13 pt #1a1a1a"
+   ],
+   "source": [
+    "Mara Lienhard"
+   ],
+   "translation": [
+    "Mara Chappuis"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Beruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 5.6 pt fett Sperrung 180 #8a8279"
+   ],
+   "source": [
+    "LANDSCHAFT UND PORTRÄT"
+   ],
+   "translation": [
+    "PAYSAGE ET PORTRAIT"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 48×18 mm",
+   "runs": [
+    "Karla 6.8 pt #1a1a1a"
+   ],
+   "source": [
+    "079 555 18 42"
+   ],
+   "translation": [
+    "079 555 18 42"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/11/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 48×18 mm",
+   "runs": [
+    "Karla 6.8 pt #1a1a1a"
+   ],
+   "source": [
+    "mara@lienhard-bild.ch"
+   ],
+   "translation": [
+    "mara@chappuis-photo.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/11/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 48×18 mm",
+   "runs": [
+    "Karla 6.8 pt #1a1a1a"
+   ],
+   "source": [
+    "lienhard-bild.ch"
+   ],
+   "translation": [
+    "chappuis-photo.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/11/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 48×18 mm",
+   "runs": [
+    "Karla 6.8 pt #1a1a1a"
+   ],
+   "source": [
+    "Mühlegasse 7, 3400 Burgdorf"
+   ],
+   "translation": [
+    "Rue du Moulin 7, 1700 Fribourg"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "qr/12/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Portfolio",
+   "info": "QR-Code (url): url",
+   "source": "https://lienhard-bild.ch/portfolio",
+   "translation": "https://chappuis-photo.ch/portfolio"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 5.6 pt fett Sperrung 120 #8a8279"
+   ],
+   "source": [
+    "Portfolio"
+   ],
+   "translation": [
+    "Portfolio"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Karla 6.2 pt #1a1a1a"
+   ],
+   "source": [
+    "Landschaft · Porträt · Reportage · Hochzeit"
+   ],
+   "translation": [
+    "Paysage · Portrait · Reportage · Mariage"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Foto und Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto und Text",
+   "translation": "Photo et texte",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Foto Morgennebel",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Morgennebel",
+   "translation": "Photo brume matinale",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Name vorne",
+   "kind": "name",
+   "page": 1,
+   "source": "Name vorne",
+   "translation": "Nom recto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf vorne",
+   "kind": "name",
+   "page": 1,
+   "source": "Beruf vorne",
+   "translation": "Métier recto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Text",
+   "translation": "Texte",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 2,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 2,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf",
+   "kind": "name",
+   "page": 2,
+   "source": "Beruf",
+   "translation": "Métier",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie",
+   "translation": "Filet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Portfolio",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Portfolio",
+   "translation": "Code QR portfolio",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR-Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Hinweis",
+   "translation": "Mention QR",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie unten",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie unten",
+   "translation": "Filet du bas",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Leistungen",
+   "kind": "name",
+   "page": 2,
+   "source": "Leistungen",
+   "translation": "Prestations",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Nom"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Ligne de mention"
+  }
+ ]
+}

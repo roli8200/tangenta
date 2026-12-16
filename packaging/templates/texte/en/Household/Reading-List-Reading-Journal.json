@@ -1,0 +1,723 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Haushalt/Leseliste-Lesetagebuch.vte",
+ "sourceHash": "fdc777a2e9bb47c9",
+ "language": "en",
+ "title": {
+  "source": "Leseliste und Lesetagebuch (2 Seiten)",
+  "translation": "Reading list and reading journal (2 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 7 pt fett Sperrung 300 #c9a227"
+   ],
+   "source": [
+    "EX LIBRIS"
+   ],
+   "translation": [
+    "EX LIBRIS"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 24 pt #2d4739"
+   ],
+   "source": [
+    "Meine Leseliste"
+   ],
+   "translation": [
+    "My reading list"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9 pt kursiv #6f756b"
+   ],
+   "source": [
+    "Bücher, die ich lesen will – und gelesen habe."
+   ],
+   "translation": [
+    "Books I want to read – and have read."
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "NR."
+   ],
+   "translation": [
+    "NO."
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "TITEL"
+   ],
+   "translation": [
+    "TITLE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "AUTOR"
+   ],
+   "translation": [
+    "AUTHOR"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "BEWERTUNG"
+   ],
+   "translation": [
+    "RATING"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Buchtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9.5 pt #2a2f2b"
+   ],
+   "source": [
+    "Der Leuchtturm am See"
+   ],
+   "translation": [
+    "The Lighthouse on the Lake"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Autor",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9.5 pt kursiv #2a2f2b"
+   ],
+   "source": [
+    "Mara Steiner"
+   ],
+   "translation": [
+    "Mara Steiner"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Buchtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9.5 pt #2a2f2b"
+   ],
+   "source": [
+    "Winter in Valdor"
+   ],
+   "translation": [
+    "Winter in Valdor"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Autor",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9.5 pt kursiv #2a2f2b"
+   ],
+   "source": [
+    "Jon Caflisch"
+   ],
+   "translation": [
+    "Jon Caflisch"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Buchtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9.5 pt #2a2f2b"
+   ],
+   "source": [
+    "Die Kartografin"
+   ],
+   "translation": [
+    "The Cartographer"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Leseliste",
+   "object": "Autor",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 9.5 pt kursiv #2a2f2b"
+   ],
+   "source": [
+    "Elena Rossi"
+   ],
+   "translation": [
+    "Elena Rossi"
+   ]
+  },
+  {
+   "key": "text/188/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 7 pt fett Sperrung 300 #c9a227"
+   ],
+   "source": [
+    "LESETAGEBUCH"
+   ],
+   "translation": [
+    "READING JOURNAL"
+   ]
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 24 pt #2d4739"
+   ],
+   "source": [
+    "Buchnotiz"
+   ],
+   "translation": [
+    "Book notes"
+   ]
+  },
+  {
+   "key": "text/196/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "BEWERTUNG"
+   ],
+   "translation": [
+    "RATING"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "TITEL"
+   ],
+   "translation": [
+    "TITLE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/199/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "AUTOR"
+   ],
+   "translation": [
+    "AUTHOR"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/201/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "GENRE"
+   ],
+   "translation": [
+    "GENRE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/203/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "BEGONNEN"
+   ],
+   "translation": [
+    "STARTED"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/205/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "BEENDET"
+   ],
+   "translation": [
+    "FINISHED"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/207/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 140 #6f756b"
+   ],
+   "source": [
+    "SEITEN"
+   ],
+   "translation": [
+    "PAGES"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/211/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 12 pt kursiv #2d4739"
+   ],
+   "source": [
+    "Lieblingszitat"
+   ],
+   "translation": [
+    "Favourite quote"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/216/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 12 pt kursiv #2d4739"
+   ],
+   "source": [
+    "Meine Gedanken"
+   ],
+   "translation": [
+    "My thoughts"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/223/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Buchnotiz",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "IM Fell English 10 pt kursiv #2d4739"
+   ],
+   "source": [
+    "Weiterempfehlen an"
+   ],
+   "translation": [
+    "Recommend to"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Leseliste",
+   "kind": "name",
+   "page": 1,
+   "source": "Leseliste",
+   "translation": "Reading list",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Rahmen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen aussen",
+   "translation": "Outer frame",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Rahmen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen innen",
+   "translation": "Inner frame",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Kupferstich Bücher",
+   "kind": "name",
+   "page": 1,
+   "source": "Kupferstich Bücher",
+   "translation": "Book engraving",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Header row",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linie Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Kopf",
+   "translation": "Header line",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Spaltenkopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltenkopf",
+   "translation": "Column header",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "names/Zeile {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Zeile {}",
+   "translation": "Row {}",
+   "info": "Namensmuster für 16 Objekte (Zeile 01 … Zeile 16); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Number",
+   "info": "Text (16×)"
+  },
+  {
+   "key": "name/Buchtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Buchtitel",
+   "translation": "Book title",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Autor",
+   "kind": "name",
+   "page": 1,
+   "source": "Autor",
+   "translation": "Author",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Sterne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sterne",
+   "translation": "Stars",
+   "info": "Gruppe (16×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Star",
+   "info": "Kurve (85×)"
+  },
+  {
+   "key": "name/Kästchen gelesen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen gelesen",
+   "translation": "Read checkbox",
+   "info": "Rechteck (16×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Line",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "name/Buchnotiz",
+   "kind": "name",
+   "page": 2,
+   "source": "Buchnotiz",
+   "translation": "Book notes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bewertung",
+   "kind": "name",
+   "page": 2,
+   "source": "Bewertung",
+   "translation": "Rating",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 2,
+   "source": "Feldname",
+   "translation": "Field label",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Feldlinie",
+   "translation": "Field line",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Fläche Zitat",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Zitat",
+   "translation": "Quote area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Anführungszeichen",
+   "kind": "name",
+   "page": 2,
+   "source": "Anführungszeichen",
+   "translation": "Quotation mark",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik",
+   "translation": "Section heading",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Linien Zitat",
+   "kind": "name",
+   "page": 2,
+   "source": "Linien Zitat",
+   "translation": "Quote lines",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linien Gedanken",
+   "kind": "name",
+   "page": 2,
+   "source": "Linien Gedanken",
+   "translation": "Thought lines",
+   "info": "Gruppe"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Field label"
+  },
+  {
+   "key": "style/paragraph/Eintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag",
+   "translation": "Entry"
+  }
+ ]
+}

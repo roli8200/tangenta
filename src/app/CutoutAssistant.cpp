@@ -85,6 +85,8 @@ bool anySet(const QImage& layer)
 CutoutView::CutoutView(CutoutAssistant& owner) : QWidget(&owner), m_owner(owner)
 {
     setObjectName(QStringLiteral("cutoutView"));
+    // zeigt das Bild selbst: echte Farben auch im dunklen Farbschema
+    setProperty("documentPreview", true);
     setMouseTracking(true);
     setFocusPolicy(Qt::StrongFocus);
     setMinimumSize(420, 360);

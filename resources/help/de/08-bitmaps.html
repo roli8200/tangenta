@@ -28,9 +28,30 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Tipp:</strong> Unter <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong> lässt sich festlegen, dass sich NEF-Dateien per Doppelklick in TANGENTA öffnen (unter Windows).</p>
 </blockquote>
-<h2 id="in-bitmap-konvertieren"><a name="in-bitmap-konvertieren"></a>In Bitmap konvertieren</h2>
-<p><strong>Bitmaps &gt; In Bitmap konvertieren …</strong> wandelt die ausgewählten Vektorobjekte in ein Pixelbild um. Im Dialog wählen Sie die <strong>Auflösung</strong> in dpi und, ob der Hintergrund transparent bleibt (<strong>Transparenter Hintergrund</strong>).</p>
-<h2 id="bitmap-zuschneiden-farbmaske-modus"><a name="bitmap-zuschneiden-farbmaske-modus"></a>Bitmap zuschneiden, Farbmaske, Modus</h2>
+<h2 id="dlg-convert-bitmap"><a name="dlg-convert-bitmap"></a>In Bitmap konvertieren</h2>
+<p><strong>Bitmaps &gt; In Bitmap konvertieren …</strong> wandelt die ausgewählten Vektorobjekte in ein Pixelbild um.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auflösung:</strong></td>
+<td>36 bis 2400 dpi; mehr dpi ergibt ein schärferes, aber grösseres Bild</td>
+<td>die Wiedergabeauflösung unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Seitengrösse</strong></td>
+</tr>
+<tr>
+<td><strong>Transparenter Hintergrund</strong></td>
+<td>um die Objekte bleibt das Bild durchsichtig; ohne Haken wird es weiss gefüllt</td>
+<td>ein</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bitmap-commands"><a name="bitmap-commands"></a>Bitmap zuschneiden, Farbmaske, Modus</h2>
 <table>
 <thead>
 <tr>
@@ -53,11 +74,78 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Bitmaps &gt; Bitmap neu aufbauen …</strong></td>
-<td>Rechnet das Bild auf eine neue <strong>Auflösung</strong> (dpi) um; <strong>Neue Grösse</strong> zeigt die Pixelzahl. Die Grösse auf der Seite bleibt gleich.</td>
+<td>Rechnet das Bild auf eine neue Auflösung um, siehe unten.</td>
 </tr>
 <tr>
 <td><strong>Bitmaps &gt; Bild geraderichten …</strong></td>
-<td>Dreht das Bild um einen kleinen Winkel (in 0,1°-Schritten) und schneidet auf Wunsch die schiefen Ränder weg.</td>
+<td>Dreht ein schiefes Bild gerade, siehe unten.</td>
+</tr>
+</tbody>
+</table>
+<p>Die Dialoge von <strong>Schwarzweiss (1 Bit) …</strong> und <strong>Duoton …</strong> beschreibt <a href="19-bitmap-effekte.html#fx-mode-bw">Bitmap-Effekte im Einzelnen</a>.</p>
+<h3 id="dlg-color-mask"><a name="dlg-color-mask"></a>Bitmap-Farbmaske</h3>
+<p><strong>Bitmaps &gt; Bitmap-Farbmaske …</strong> macht eine Farbe des Bildes durchsichtig, etwa einen weissen Hintergrund. Die Vorschau zeigt das Ergebnis auf einem Schachbrett.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Farbe ausblenden:</strong></td>
+<td>die Farbe, die verschwinden soll (Farbfeld)</td>
+<td>Weiss</td>
+</tr>
+<tr>
+<td><strong>Toleranz (%):</strong></td>
+<td>0 bis 100: wie stark eine Farbe abweichen darf und trotzdem ausgeblendet wird; höher nimmt auch ähnliche Töne (Schatten, Kantenglättung) mit</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-resample"><a name="dlg-resample"></a>Bitmap neu aufbauen</h3>
+<p><strong>Bitmaps &gt; Bitmap neu aufbauen …</strong> rechnet das Bild auf eine neue Pixelzahl um. Die Grösse auf der Seite bleibt gleich.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auflösung:</strong></td>
+<td>10 bis 4800 dpi, bezogen auf die Grösse auf der Seite; vorgeschlagen ist die jetzige Auflösung. Kleiner macht die Datei kleiner (z. B. 150 dpi für den Bildschirm, 300 dpi für den Druck), grösser macht ein Bild nicht schärfer</td>
+</tr>
+<tr>
+<td><strong>Neue Grösse:</strong></td>
+<td>zeigt die Pixelzahl, die sich daraus ergibt</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-straighten"><a name="dlg-straighten"></a>Bild geraderichten</h3>
+<p><strong>Bitmaps &gt; Bild geraderichten …</strong> dreht ein schief fotografiertes oder eingescanntes Bild gerade, mit Vorschau.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+<th>Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Drehwinkel (0,1°):</strong></td>
+<td>−450 bis 450 in Zehntelgrad, also −45° bis +45°; 15 bedeutet 1,5°</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Zuschneiden (1/0):</strong></td>
+<td>1: das Bild wird so weit vergrössert, dass keine schiefen Ränder bleiben (die Ränder fallen weg); 0: das Bild wird nur gedreht, in den Ecken entstehen durchsichtige Keile</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -121,8 +209,8 @@ a { color: #1f5fae; }
 </table>
 <p><strong>Auf Original zurücksetzen</strong> stellt alle Regler auf null und schaltet die automatische Anpassung aus.</p>
 <p><strong>Bitmaps &gt; Automatische Anpassung</strong> wendet nur die automatische Tonwertkorrektur an, ohne Dialog.</p>
-<h3 id="weitere-farbkorrekturen"><a name="weitere-farbkorrekturen"></a>Weitere Farbkorrekturen</h3>
-<p>Unter <strong>Effekte &gt; Anpassen</strong> und <strong>Effekte &gt; Korrektur</strong> stehen weitere Korrekturen mit Vorschau:</p>
+<h3 id="dlg-color-corrections"><a name="dlg-color-corrections"></a>Weitere Farbkorrekturen</h3>
+<p>Unter <strong>Effekte &gt; Anpassen</strong> und <strong>Effekte &gt; Korrektur</strong> stehen weitere Korrekturen mit Vorschau. Jeden Dialog mit allen Feldern beschreibt das Kapitel <a href="19-bitmap-effekte.html#fx-adjust-bci">Bitmap-Effekte im Einzelnen</a>:</p>
 <table>
 <thead>
 <tr>
@@ -230,15 +318,11 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. <strong>Zurücksetzen</strong> stellt die Vorgaben wieder her.</p>
+<p>Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. <strong>Zurücksetzen</strong> stellt die Vorgaben wieder her. Jeden dieser Dialoge mit allen Feldern, Bereichen und Vorgaben beschreibt das Kapitel <a href="19-bitmap-effekte.html">Bitmap-Effekte im Einzelnen</a>; <code>F1</code> oder <strong>?</strong> im Dialog springen direkt zum passenden Abschnitt.</p>
 <p><strong>Auf ein Bild angewendet</strong>, ändert der Effekt die Pixel direkt.</p>
 <p><strong>Auf ein Vektorobjekt, einen Text oder eine Gruppe angewendet</strong>, wird der Effekt als Live-Effekt angehängt: Das Objekt bleibt bearbeitbar. Das Andockfenster <strong>Effekte</strong> listet die Effekte des Objekts; dort lassen sie sich ein- und ausblenden, bearbeiten, umordnen, löschen oder mit <strong>Effekte anwenden</strong> endgültig in ein Bitmap umwandeln (siehe <a href="07-effekte.html#docker-effects">Effekte</a>).</p>
 <h3 id="besondere-dialoge"><a name="besondere-dialoge"></a>Besondere Dialoge</h3>
-<ul>
-<li><strong>Zylinder</strong>: <strong>Modus</strong> Waagrecht oder Senkrecht, Stärke in <strong>Prozent</strong>.</li>
-<li><strong>Seite aufrollen</strong>: <strong>Ecke</strong> wählen, <strong>Richtung</strong> senkrecht oder waagrecht, <strong>Papier</strong> undurchsichtig oder durchsichtig, <strong>Rollenfarbe</strong>, <strong>Hintergrundfarbe</strong> (oder durchsichtig), Breite und Höhe der Rolle.</li>
-<li><strong>Rahmen</strong> (Kreativ): Wählen Sie unter <strong>Rahmenvorlage</strong> eine Randform (zum Beispiel ausgefranstes Papier, Pinselstrich, weiche Kante, Stempel). <strong>Modus</strong> <strong>Maske (Rand durchsichtig)</strong> macht den Rand transparent, <strong>Farbrand</strong> malt ihn in der <strong>Rahmenfarbe</strong>. Dazu kommen Randbreite, Deckkraft, Weichheit, Skalierung, Drehung und Variation. Auf einem SuperClip-Rahmen wird der Inhalt an der gerechneten Kante beschnitten.</li>
-</ul>
+<p><strong>Zylinder</strong>, <strong>Seite aufrollen</strong> und <strong>Rahmen</strong> (Kreativ) haben eigene Dialoge: siehe <a href="19-bitmap-effekte.html#fx-3d-cylinder">Zylinder</a>, <a href="19-bitmap-effekte.html#fx-3d-pagecurl">Seite aufrollen</a> und <a href="19-bitmap-effekte.html#fx-creative-frame">Rahmen</a>. Auf einem SuperClip-Rahmen beschneidet der Effekt <strong>Rahmen</strong> den Inhalt an der gerechneten Kante.</p>
 <h3 id="zeichnen-und-malen-wie-von-hand"><a name="zeichnen-und-malen-wie-von-hand"></a>Zeichnen und Malen wie von Hand</h3>
 <p><strong>Skizzenblock</strong>, <strong>Kohle</strong>, <strong>Wasserfarben</strong> und <strong>Impressionismus</strong> gehen vor wie ein Künstler: Sie fassen das Bild zuerst zusammen (Laub, Netze und Kleinkram werden ruhige Flächen), ziehen dann die Umrisse und legen zuletzt Ton, Schraffur oder Farbe an. Ist ein Regler bei allen gleich benannt, wirkt er auch gleich:</p>
 <ul>
@@ -249,7 +333,7 @@ a { color: #1f5fae; }
 </ul>
 <p>Beim <strong>Skizzenblock</strong> steuern Sie zusätzlich Schraffur, Schraffurabstand, Richtung (der Form folgend oder immer im <strong>Handwinkel</strong>), Kreuzschraffur in den Schatten, die <strong>Bleistifthärte</strong> von H (hell und fein) bis 6B (weich und dunkel) und die Papierstruktur. Bei <strong>Kohle</strong> kommen <strong>Kohle auf Flächen</strong> und <strong>Verwischen</strong> dazu, bei <strong>Wasserfarben</strong> eine <strong>Bleistift-Vorzeichnung</strong>, die durch die Lasuren scheint, und die <strong>Farbkraft</strong>.</p>
 <p><strong>Impressionismus</strong> hat oben die Auswahl <strong>Stil</strong>: Monet (nach «Impression, soleil levant»: TANGENTA sieht zuerst hin – was nah und wesentlich ist, wird ausgeführt, die Ferne nur im Dunst angedeutet –, legt einen dünnen Grund mit wenigen bewussten Zeichen an und malt das Ganze dann per Stiltransfer mit der Malstruktur von Monets Bild; <strong>Malstruktur des Vorbilds</strong> regelt, wie stark, <strong>Farben (Foto – Vorbild)</strong> ob die Farben des Fotos bleiben oder Monets Farbklang übernommen wird), Renoir (weich und warm), Pissarro (dichte, gekreuzte Striche), Sisley (licht und kühl), Van Gogh (lange, geschwungene Pinselzüge mit Konturen), Seurat (Punkte reiner Farbe) und Cézanne (schräge Farbflächen mit blauen Konturen). <strong>Strichlänge</strong> und <strong>Farbige Schatten</strong> gehen vom gewählten Stil aus (Mitte = wie der Maler), <strong>Leinwand sichtbar</strong> und <strong>Konturen</strong> kommen dazu.</p>
-<p><strong>Zeichenmodelle:</strong> Skizzenblock, Kohle und die Vorzeichnung der Wasserfarben zeichnen die Umrisse mit den Modellen «Informative Drawings» (MIT-Lizenz) wie von Hand. Fehlen sie, zeigt der Dialog oben <strong>Zeichenmodelle herunterladen</strong> (rund 34 MB, einmalig, mit Prüfsumme). Ohne Modelle rechnet TANGENTA die Linien selbst; alle Regler wirken trotzdem. Die Effekte rechnen im Hintergrund: Der Mauszeiger zeigt die Sanduhr, unter der Vorschau läuft ein Fortschrittsbalken.</p>
+<p><strong>Zeichenmodelle:</strong> Skizzenblock, Kohle und die Vorzeichnung der Wasserfarben zeichnen die Umrisse mit den Modellen «Informative Drawings» (MIT-Lizenz) wie von Hand; mit dem Tiefenmodell «Depth Anything V2» (Apache-2.0) sieht TANGENTA, was vorne liegt und was in der Ferne nur angedeutet wird. Fehlen sie, zeigt der Dialog oben <strong>Zeichenmodelle herunterladen</strong>: zwei Zeichenmodelle mit je rund 17 MB und das Tiefenmodell mit rund 27 MB, zusammen rund 61 MB, einmalig geladen und mit Prüfsumme geprüft. Ohne Modelle rechnet TANGENTA die Linien selbst; alle Regler wirken trotzdem. Die Effekte rechnen im Hintergrund: Der Mauszeiger zeigt die Sanduhr, unter der Vorschau läuft ein Fortschrittsbalken.</p>
 <p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Video: Bitmap-Effekte im Überblick: 8 Effekte an einem Foto</a></p>
 <p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Video: Foto mit ausgefranstem Rahmen und roter Einfärbung – Rahmen-Effekt und Multiplizieren</a></p>
 <h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>Mit KI zeichnen lassen</h3>
@@ -263,6 +347,9 @@ a { color: #1f5fae; }
 </ul>
 <p>Die KI hält sich an Bildaufbau und Proportionen, erfindet aber Einzelheiten neu. Die gerechneten Effekte arbeiten dagegen ohne Internet, genau auf dem Original und als Live-Effekt.</p>
 <h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace und Blitzvektorisierung</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-trace">Logo oder Skizze vektorisieren</a>.</p>
+</blockquote>
 <p>SuperTrace wandelt ein Pixelbild in Vektorkurven um, zum Beispiel ein eingescanntes Logo.</p>
 <ul>
 <li><strong>Bitmaps &gt; Blitzvektorisierung</strong> vektorisiert ohne Dialog. Welche Voreinstellung dabei gilt, wählen Sie unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; SuperTrace</strong> (<strong>Blitzvektorisierung:</strong> «Zuletzt benutzt» oder ein fester Bildtyp). Dort regelt <strong>Leistung</strong> auch, wie stark das Bild vorher verkleinert wird (schneller gegenüber genauer).</li>
@@ -386,16 +473,18 @@ a { color: #1f5fae; }
 <ol>
 <li>Wählen Sie den <strong>KI-Zugang</strong> und unter <strong>Bildmodell</strong> das Modell des Anbieters (bei OpenAI zum Beispiel gpt-image-2, gpt-image-1.5, gpt-image-1-mini; bei Gemini gemini-2.5-flash-image oder gemini-3-pro-image-preview). Eigene Modellnamen lassen sich eintippen. Bei OpenAI wählen Sie daneben die Qualität <strong>Hoch</strong>, <strong>Mittel</strong> oder <strong>Niedrig</strong>: höher ist genauer, dauert länger und kostet mehr.</li>
 <li>Wählen Sie unter <strong>Ziel</strong> den gewünschten Look: <strong>Natürlich und ausgewogen</strong>, <strong>Lebendig, kräftige Farben</strong>, <strong>Warm</strong>, <strong>Kühl</strong>, <strong>Hell und freundlich</strong>, <strong>Stimmungsvoll, dunkler</strong> oder <strong>Für den Druck</strong>.</li>
-<li>Kreuzen Sie unter <strong>Verbessern</strong> die Aufgaben an:
-   - <strong>Farbstich entfernen, Weissabgleich</strong>
-   - <strong>Belichtung und Kontrast</strong>
-   - <strong>Natürliche, kräftige Farben</strong>
-   - <strong>Himmel betonen</strong>
-   - <strong>Schärfen, Details herausarbeiten</strong>
-   - <strong>Rauschen entfernen</strong>
-   - <strong>Haut glätten (Porträt)</strong>
-   - <strong>Altes Foto restaurieren</strong>
-   - <strong>Schwarzweissfoto kolorieren</strong></li>
+<li>Kreuzen Sie unter <strong>Verbessern</strong> die Aufgaben an:<ul>
+<li><strong>Farbstich entfernen, Weissabgleich</strong></li>
+<li><strong>Belichtung und Kontrast</strong></li>
+<li><strong>Natürliche, kräftige Farben</strong></li>
+<li><strong>Himmel betonen</strong></li>
+<li><strong>Schärfen, Details herausarbeiten</strong></li>
+<li><strong>Rauschen entfernen</strong></li>
+<li><strong>Haut glätten (Porträt)</strong></li>
+<li><strong>Altes Foto restaurieren</strong></li>
+<li><strong>Schwarzweissfoto kolorieren</strong></li>
+</ul>
+</li>
 <li>Unter <strong>Wunsch</strong> können Sie zusätzlich in eigenen Worten beschreiben, was sich ändern soll, zum Beispiel «Himmel etwas blauer, Gesichter heller».</li>
 <li>Wählen Sie unter <strong>Übernehmen</strong>, wie das Ergebnis ins Bild kommt (siehe unten).</li>
 <li>Klicken Sie <strong>KI bearbeiten lassen</strong> (Enter im Feld <strong>Wunsch</strong> wirkt gleich). Die Antwort dauert meist eine halbe bis zwei Minuten.</li>
@@ -488,6 +577,9 @@ a { color: #1f5fae; }
 <li>Für Anschnitt ohne KI gibt es beim Ausschiessen <strong>Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)</strong>, siehe <a href="12-dateien.html#print-ready">Für den Druck vorbereiten</a>.</li>
 </ul>
 <h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>Freistellungs-Assistent</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-cutout">Bild freistellen</a>.</p>
+</blockquote>
 <p><strong>Bitmaps &gt; Freistellungs-Assistent …</strong> entfernt den Hintergrund eines Fotos. Versuchen Sie es zuerst mit KI: <strong>Mit KI freistellen</strong> sucht das Motiv und markiert es. Klappt das nicht ganz, bessern Sie von Hand nach oder markieren ganz von Hand: Sie malen ein Band über die Kante, füllen das Innere, und TANGENTA berechnet für jedes Pixel im Band die Deckkraft. Feine Haare bleiben erhalten, Farbsäume des alten Hintergrunds lassen sich entfernen.</p>
 <p><img alt="Freistellungs-Assistent mit grünem Band um eine Person mit Haaren" src="../img/de/dlg-cutout-assistant.jpg" width="760" /></p>
 <h3 id="dlg-cutout"><a name="dlg-cutout"></a>Mit KI freistellen</h3>

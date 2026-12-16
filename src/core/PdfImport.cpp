@@ -1430,11 +1430,24 @@ private:
         };
         static const QRegularExpression charRe(QStringLiteral(R"(<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>)"));
         static const QRegularExpression rangeRe(QStringLiteral(R"(<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>)"));
+        // Bereich mit Liste: <von> <bis> [<u1> <u2> …], je Code ein eigener Wert (so schreibt Qt die Teilschriften)
+        static const QRegularExpression arrayRe(QStringLiteral(R"(<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]*)\])"));
+        static const QRegularExpression hexRe(QStringLiteral(R"(<([0-9A-Fa-f]*)>)"));
         const QString text = QString::fromLatin1(cmap);
         qsizetype pos = 0;
         while ((pos = text.indexOf(QLatin1String("beginbfrange"), pos)) >= 0) {
             const qsizetype end = text.indexOf(QLatin1String("endbfrange"), pos);
-            for (auto it = rangeRe.globalMatch(text.mid(pos, end - pos)); it.hasNext();) {
+            QString ranges = text.mid(pos, end < 0 ? -1 : end - pos);
+            for (auto it = arrayRe.globalMatch(ranges); it.hasNext();) {
+                const auto m = it.next();
+                quint32 code = m.captured(1).toUInt(nullptr, 16);
+                const quint32 hi = m.captured(2).toUInt(nullptr, 16);
+                for (auto h = hexRe.globalMatch(m.captured(3)); h.hasNext() && code <= hi; ++code)
+                    map.insert(code, hexToString(h.next().captured(1).toLatin1()));
+            }
+            // Die Listen sind erledigt; sonst hielte die Suche drei Werte darin für einen Bereich
+            ranges.remove(arrayRe);
+            for (auto it = rangeRe.globalMatch(ranges); it.hasNext();) {
                 const auto m = it.next();
                 const quint32 lo = m.captured(1).toUInt(nullptr, 16), hi = m.captured(2).toUInt(nullptr, 16);
                 const QString base = hexToString(m.captured(3).toLatin1());

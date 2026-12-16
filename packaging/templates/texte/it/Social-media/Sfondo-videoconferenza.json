@@ -1,0 +1,357 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Videokonferenz-Hintergrund.vte",
+  "sourceHash": "de6736bd40639f0a",
+  "language": "it",
+  "title": {
+    "source": "Videokonferenz-Hintergrund – zwei Varianten",
+    "translation": "Sfondo per videoconferenze – Due varianti"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Büro",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 30 pt fett Sperrung 160 #5f7458"
+      ],
+      "source": [
+        "GRÜNRAUM"
+      ],
+      "translation": [
+        "VERDEVIVO"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Büro",
+      "object": "Wortmarke Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 18 pt Sperrung 60 #5f7458"
+      ],
+      "source": [
+        "Landschaftsarchitektur"
+      ],
+      "translation": [
+        "Paesaggistica"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 30 pt fett Sperrung 160 #ffffff"
+      ],
+      "source": [
+        "GRÜNRAUM"
+      ],
+      "translation": [
+        "VERDEVIVO"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Wortmarke Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 18 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "Landschaftsarchitektur"
+      ],
+      "translation": [
+        "Paesaggistica"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 39 pt fett #ffffff"
+      ],
+      "source": [
+        "Anna Meier"
+      ],
+      "translation": [
+        "Anna Moretti"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 24 pt #ffffff"
+      ],
+      "source": [
+        "Projektleiterin Gartenplanung"
+      ],
+      "translation": [
+        "Responsabile progetti giardini"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 19.5 pt #2f3a2c"
+      ],
+      "source": [
+        "gruenraum-architektur.ch"
+      ],
+      "translation": [
+        "verdevivo-paesaggio.ch"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 21 pt fett #00a3ff"
+      ],
+      "source": [
+        "Hier sitzt die Person (Mitte frei lassen)"
+      ],
+      "translation": [
+        "Qui siede la persona (lasciare libero il centro)"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Variante Büro",
+      "kind": "name",
+      "page": 1,
+      "source": "Variante Büro",
+      "translation": "Variante ufficio",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Foto",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Logo Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Feld",
+      "translation": "Riquadro logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Firmenzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzeichen",
+      "translation": "Marchio aziendale",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Zeichen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Kreis",
+      "translation": "Cerchio emblema",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Zeichen Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Blatt",
+      "translation": "Foglia emblema",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Blattader",
+      "kind": "name",
+      "page": 1,
+      "source": "Blattader",
+      "translation": "Venatura",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotipo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Wortmarke Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke Zusatz",
+      "translation": "Complemento logotipo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Variante Markenfläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Variante Markenfläche",
+      "translation": "Variante superficie del marchio",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 2,
+      "source": "Gestaltung",
+      "translation": "Grafica",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Blattform",
+      "kind": "name",
+      "page": 2,
+      "source": "Blattform",
+      "translation": "Forma di foglia",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Holzleiste",
+      "kind": "name",
+      "page": 2,
+      "source": "Holzleiste",
+      "translation": "Listello in legno",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Maserung",
+      "kind": "name",
+      "page": 2,
+      "source": "Maserung",
+      "translation": "Venatura del legno",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Holzkante",
+      "kind": "name",
+      "page": 2,
+      "source": "Holzkante",
+      "translation": "Bordo in legno",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 2,
+      "source": "Funktion",
+      "translation": "Funzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Webadresse",
+      "translation": "Indirizzo web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 2,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Guide (non stampare)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Bereich Person",
+      "kind": "name",
+      "page": 2,
+      "source": "Bereich Person",
+      "translation": "Area persona",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Nota guide",
+      "info": "Text"
+    }
+  ]
+}

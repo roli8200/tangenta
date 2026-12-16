@@ -1,0 +1,885 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/SWOT-Analyse.vte",
+ "sourceHash": "b74559c6a7af4d69",
+ "language": "fr",
+ "title": {
+  "source": "SWOT-Analyse",
+  "translation": "Analyse SWOT"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Buchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 120 pt fett #ffffff"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 21 pt fett #ffffff"
+   ],
+   "source": [
+    "Stärken"
+   ],
+   "translation": [
+    "Forces"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 8.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "INTERN · HILFREICH"
+   ],
+   "translation": [
+    "INTERNE · FAVORABLE"
+   ],
+   "style": "Feldzusatz"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Stärken",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Persönliche Beratung und Probefahrten"
+   ],
+   "translation": [
+    "Conseil personnalisé et essais"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/11/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Stärken",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Eigene Werkstatt mit kurzen Wartezeiten"
+   ],
+   "translation": [
+    "Atelier maison, délais courts"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/11/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Stärken",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Treue Stammkundschaft seit 1998"
+   ],
+   "translation": [
+    "Clientèle fidèle depuis 1998"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/11/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Stärken",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Zentrale Lage beim Bahnhof"
+   ],
+   "translation": [
+    "Emplacement central près de la gare"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Buchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 120 pt fett #ffffff"
+   ],
+   "source": [
+    "W"
+   ],
+   "translation": [
+    "W"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 21 pt fett #ffffff"
+   ],
+   "source": [
+    "Schwächen"
+   ],
+   "translation": [
+    "Faiblesses"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 8.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "INTERN · HINDERLICH"
+   ],
+   "translation": [
+    "INTERNE · DÉFAVORABLE"
+   ],
+   "style": "Feldzusatz"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Schwächen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Kleine Ausstellungsfläche"
+   ],
+   "translation": [
+    "Petite surface d’exposition"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/17/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Schwächen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Veralteter Onlineshop"
+   ],
+   "translation": [
+    "Boutique en ligne dépassée"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/17/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Schwächen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Wenig Lagerplatz für E-Bikes"
+   ],
+   "translation": [
+    "Stock limité de vélos électriques"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/17/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Schwächen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Abhängig von zwei Lieferanten"
+   ],
+   "translation": [
+    "Dépendance envers deux fournisseurs"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Buchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 120 pt fett #ffffff"
+   ],
+   "source": [
+    "O"
+   ],
+   "translation": [
+    "O"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 21 pt fett #ffffff"
+   ],
+   "source": [
+    "Chancen"
+   ],
+   "translation": [
+    "Opportunités"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 8.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "EXTERN · HILFREICH"
+   ],
+   "translation": [
+    "EXTERNE · FAVORABLE"
+   ],
+   "style": "Feldzusatz"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Chancen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Wachsende Nachfrage nach E-Bikes"
+   ],
+   "translation": [
+    "Demande croissante de vélos électriques"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/23/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Chancen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Firmen suchen Velos für ihr Team"
+   ],
+   "translation": [
+    "Vélos d’entreprise pour les équipes"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/23/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Chancen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Neuer Veloweg ab [YYYY+1]"
+   ],
+   "translation": [
+    "Nouvelle piste cyclable dès [YYYY+1]"
+   ],
+   "style": "Punkt",
+   "placeholders": [
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "text/23/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Chancen",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Service-Abos für den Arbeitsweg"
+   ],
+   "translation": [
+    "Abonnements d’entretien pour pendulaires"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Buchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 120 pt fett #ffffff"
+   ],
+   "source": [
+    "T"
+   ],
+   "translation": [
+    "T"
+   ]
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 21 pt fett #ffffff"
+   ],
+   "source": [
+    "Gefahren"
+   ],
+   "translation": [
+    "Menaces"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Feldzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 8.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "EXTERN · HINDERLICH"
+   ],
+   "translation": [
+    "EXTERNE · DÉFAVORABLE"
+   ],
+   "style": "Feldzusatz"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Gefahren",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Onlinehändler mit tiefen Preisen"
+   ],
+   "translation": [
+    "Vente en ligne à prix bas"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/29/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Gefahren",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Lieferengpässe bei Ersatzteilen"
+   ],
+   "translation": [
+    "Pénurie de pièces de rechange"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/29/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Gefahren",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Fachkräftemangel in der Werkstatt"
+   ],
+   "translation": [
+    "Pénurie de mécaniciens qualifiés"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/29/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Punkte Gefahren",
+   "info": "Mengentext 94×32 mm",
+   "runs": [
+    "Exo 2 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Wetterabhängige Saison"
+   ],
+   "translation": [
+    "Saison dépendante de la météo"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 26 pt fett #1f2630"
+   ],
+   "source": [
+    "SWOT-Analyse"
+   ],
+   "translation": [
+    "Analyse SWOT"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 10 pt #6a717c"
+   ],
+   "source": [
+    "Velo Kessler GmbH · Standortbestimmung für die nächsten drei Jahre"
+   ],
+   "translation": [
+    "Cycles Chappuis Sàrl · Positionnement pour les trois prochaines années"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 9.5 pt fett #1f2630"
+   ],
+   "source": [
+    "Klausur vom 15. März [YYYY]"
+   ],
+   "translation": [
+    "Séminaire du 15 mars [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Moderation",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 9 pt #6a717c"
+   ],
+   "source": [
+    "Moderation: Corinne Kessler"
+   ],
+   "translation": [
+    "Animation : Corinne Chappuis"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Fazit Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Exo 2 9 pt fett Sperrung 200 #9fd3b0"
+   ],
+   "source": [
+    "FAZIT"
+   ],
+   "translation": [
+    "BILAN"
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "SWOT-Analyse",
+   "object": "Fazit Text",
+   "info": "Mengentext 220×15 mm",
+   "runs": [
+    "Exo 2 11 pt #ffffff"
+   ],
+   "source": [
+    "Stärken in Beratung und Werkstatt nutzen, um mit E-Bike-Service und Velos für Firmen neue Kundschaft zu gewinnen. Bis Sommer [YYYY] den Onlineshop erneuern und einen zweiten Lieferanten aufbauen."
+   ],
+   "translation": [
+    "Miser sur le conseil et l’atelier pour gagner de nouveaux clients avec l’entretien des vélos électriques et les vélos d’entreprise. Renouveler la boutique en ligne d’ici l’été [YYYY] et trouver un second fournisseur."
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/SWOT-Analyse",
+   "kind": "name",
+   "page": 1,
+   "source": "SWOT-Analyse",
+   "translation": "Analyse SWOT",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Felder",
+   "kind": "name",
+   "page": 1,
+   "source": "Felder",
+   "translation": "Champs",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stärken",
+   "kind": "name",
+   "page": 1,
+   "source": "Stärken",
+   "translation": "Forces",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld Stärken",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Stärken",
+   "translation": "Champ forces",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Buchstabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Buchstabe",
+   "translation": "Lettre",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Feldtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldtitel",
+   "translation": "Titre de champ",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Feldzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldzusatz",
+   "translation": "Précision de champ",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Punkte Stärken",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkte Stärken",
+   "translation": "Points forces",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schwächen",
+   "kind": "name",
+   "page": 1,
+   "source": "Schwächen",
+   "translation": "Faiblesses",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld Schwächen",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Schwächen",
+   "translation": "Champ faiblesses",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Punkte Schwächen",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkte Schwächen",
+   "translation": "Points faiblesses",
+   "info": "Text"
+  },
+  {
+   "key": "name/Chancen",
+   "kind": "name",
+   "page": 1,
+   "source": "Chancen",
+   "translation": "Opportunités",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld Chancen",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Chancen",
+   "translation": "Champ opportunités",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Punkte Chancen",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkte Chancen",
+   "translation": "Points opportunités",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gefahren",
+   "kind": "name",
+   "page": 1,
+   "source": "Gefahren",
+   "translation": "Menaces",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld Gefahren",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Gefahren",
+   "translation": "Champ menaces",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Punkte Gefahren",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkte Gefahren",
+   "translation": "Points menaces",
+   "info": "Text"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Moderation",
+   "kind": "name",
+   "page": 1,
+   "source": "Moderation",
+   "translation": "Animation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fazit",
+   "kind": "name",
+   "page": 1,
+   "source": "Fazit",
+   "translation": "Conclusion",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fazitleiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Fazitleiste",
+   "translation": "Bandeau conclusion",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fazit Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fazit Titel",
+   "translation": "Titre conclusion",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fazit Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Fazit Text",
+   "translation": "Texte conclusion",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Feldtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldtitel",
+   "translation": "Titre de champ"
+  },
+  {
+   "key": "style/paragraph/Feldzusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldzusatz",
+   "translation": "Précision de champ"
+  },
+  {
+   "key": "style/paragraph/Punkt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Punkt",
+   "translation": "Point"
+  }
+ ]
+}

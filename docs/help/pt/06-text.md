@@ -80,16 +80,16 @@ Enquanto você digita, os dois comandos valem para o parágrafo em que está o c
 - **Organizar > Separar** (`Ctrl+K`) divide o texto artístico: texto de várias linhas em linhas, uma linha em palavras, uma palavra em caracteres individuais. As partes continuam sendo texto e permanecem no mesmo lugar.
 - **Organizar > Converter em curvas** (`Ctrl+Q`) transforma o texto em curvas. Depois disso, você não pode mais editar o texto, mas pode remodelar cada letra com a ferramenta Forma.
 
-### Pesquisar e substituir texto
+### Pesquisar e substituir texto {#dlg-replace-text}
 
 - **Editar > Selecionar tudo > Texto** seleciona todos os objetos de texto.
-- **Editar > Pesquisar e substituir > Substituir texto …** substitui um texto no documento inteiro.
+- **Editar > Pesquisar e substituir > Substituir texto …** substitui um texto no documento inteiro. Na caixa de diálogo, informe **Localizar:** e **Substituir por:**; **Diferenciar maiúsculas e minúsculas** e **Somente palavras inteiras** restringem a pesquisa. **Substituir tudo** substitui cada ocorrência, e a barra de status informa quantas foram. Um único `Ctrl+Z` desfaz tudo.
 
 [Vídeo: Criar um folheto imobiliário completo – molduras de foto, SuperClip e tipografia](https://www.youtube.com/watch?v=2BEWZDCxU9A)
 
-## Espaçamentos, recuos e colunas {#docker-text}
+## Janela de encaixe Propriedades do texto: espaçamentos, recuos e colunas {#docker-text}
 
-A janela de encaixe **Propriedades do texto** (**Janela > Janelas de encaixe > Propriedades do texto**) define espaçamentos e colunas. Enquanto você edita com a ferramenta Texto, ela age sobre os caracteres selecionados ou sobre os parágrafos em que está o cursor; caso contrário, age sobre os textos selecionados inteiros.
+A janela de encaixe **Propriedades do texto** (**Janela > Janelas de encaixe > Propriedades do texto**) define o espaçamento de caracteres, o parágrafo, as colunas e o contorno de texto. Enquanto você edita com a ferramenta Texto, ela age sobre os caracteres selecionados ou sobre os parágrafos em que está o cursor; caso contrário, age sobre os textos selecionados inteiros.
 
 | Configuração | Efeito |
 |---|---|
@@ -98,6 +98,7 @@ A janela de encaixe **Propriedades do texto** (**Janela > Janelas de encaixe > P
 | **Espaço antes:** / **Espaço depois:** | espaço antes ou depois do parágrafo em pontos (antes do primeiro parágrafo de um quadro não é adicionado espaço) |
 | **Recuo esquerdo:** / **Recuo direito:** | distância do parágrafo até a borda do quadro em mm |
 | **Primeira linha:** | recuo adicional da primeira linha; valores negativos produzem um recuo deslocado |
+| **Grade de linha de base:** | como o parágrafo segue a [grade de linha de base](#baseline-grid) do documento: **Todas as linhas**, **Só a primeira linha** ou **Não alinhar** |
 | **Evitar viúvas e órfãs** / **Pelo menos:** | quando um parágrafo passa para a próxima coluna ou para o próximo quadro vinculado, pelo menos esse número de linhas fica junto no início e no fim dele (2 a 5). Uma **órfã** (primeira linha sozinha embaixo) faz o parágrafo inteiro passar adiante; contra uma **viúva** (última linha sozinha em cima), mais linhas passam junto. Uma **palavra sozinha na última linha** de um parágrafo também é evitada: o TANGENTA leva a palavra anterior para a última linha. Os novos textos de parágrafo têm a configuração ativada com 2 linhas; ela também faz parte dos estilos de parágrafo. |
 | **Última tabulação alinhada à direita na margem** / **Caractere de preenchimento:** | a última tabulação do parágrafo salta, alinhada à direita, para a borda do quadro; pontos, uma linha ou traços preenchem o espaço (sumário, lista de preços: "Café ....... 4.50") |
 | **Moldura** – **Colunas:** / **Espaço entre colunas:** | divide um quadro de texto de parágrafo em colunas de mesma largura; o texto flui de coluna em coluna e depois para os quadros vinculados |
@@ -120,20 +121,7 @@ Os estilos guardam formatações sob um nome. Quando você altera um estilo, tod
 - **Estilos de objeto**: preenchimento e contorno de uma forma.
 - **Estilos de cor**: uma cor com nome para preenchimento ou contorno.
 
-Como trabalhar com estilos:
-
-Os **estilos de parágrafo e de caractere** são criados com **Novo …** e alterados com **Editar …**. Uma caixa de diálogo mostra todas as propriedades:
-
-- **Nome**, **Baseado em** (usa os valores de um estilo existente como ponto de partida) e **Estilo do parágrafo
-  seguinte** (depois de Enter no fim de um parágrafo desse tipo, a digitação continua nesse estilo, por exemplo "Corpo do texto" depois de
-  "Título 1").
-- **Fonte**: tipo de letra, tamanho, negrito, itálico, sublinhado, cor da fonte (ou **Cor do objeto**), espaçamento.
-- **Parágrafo** (somente estilos de parágrafo): alinhamento, espaçamento entre linhas, espaço antes e depois, recuos, marcador, capitular,
-  **Evitar viúvas e órfãs** e **Última tabulação alinhada à direita na margem** com caractere de preenchimento.
-- Uma **visualização** e uma linha com todos os valores.
-
-Se um texto estiver selecionado ou em edição quando você criar o estilo, a caixa de diálogo adota a formatação dele e atribui o novo estilo
-imediatamente. Altere um estilo com **Editar …**, e todos os textos com esse estilo acompanham.
+Os **estilos de parágrafo e de caractere** são criados com **Novo …** e alterados com **Editar …** na [caixa de diálogo Estilo](#dlg-style).
 
 Para estilos de objeto e de cor:
 
@@ -143,6 +131,40 @@ Para estilos de objeto e de cor:
 4. Para alterar um estilo, formate novamente um objeto que o usa, selecione-o e clique em **Redefinir**. Todos os objetos com esse estilo acompanham.
 
 Nos estilos de cor, **Novo …** define a cor na caixa de diálogo de cores; **Como preenchimento** e **Como contorno** a aplicam, e **Alterar cor …** a altera para todos os objetos. **Renomear …** e **Excluir** existem para todos os tipos; depois de excluir, os objetos mantêm a aparência, mas deixam de estar vinculados ao estilo. Os estilos são salvos no documento, e toda alteração pode ser desfeita.
+
+### Caixa de diálogo Estilo {#dlg-style}
+
+**Novo …** ou **Editar …** na janela de encaixe **Estilos** abre a caixa de diálogo **Novo estilo de parágrafo** / **Alterar estilo de parágrafo** ou **Novo estilo de caractere** / **Alterar estilo de caractere**. Se um texto estiver selecionado ou em edição quando você criar o estilo, a caixa de diálogo adota a formatação dele e atribui o novo estilo imediatamente. Quando você altera um estilo, todos os textos com esse estilo acompanham.
+
+**Propriedades**
+
+| Campo | Efeito |
+|---|---|
+| **Nome:** | nome do estilo, por exemplo "Título 1" ou "Ênfase" |
+| **Baseado em:** | usa os valores de um estilo existente como ponto de partida; **(nenhum – valores abaixo)** |
+| **Estilo do parágrafo seguinte:** | só estilos de parágrafo: depois de Enter no fim de um parágrafo com esse estilo, a digitação continua nesse estilo, por exemplo "Corpo do texto" depois de "Título 1"; **(mesmo estilo)** |
+
+**Formatação**
+
+| Campo | Efeito |
+|---|---|
+| Fonte e **Tamanho da fonte** | tipo de letra (lista com pesquisa) e tamanho em pontos |
+| **Negrito**, **Itálico**, **Sublinhado** | estilo da fonte e sublinhado |
+| **Cor do texto** | **Escolher cor …** ou **Cor do objeto**: sem cor própria, o texto usa o preenchimento do objeto de texto |
+| Alinhamento | só estilos de parágrafo: **Esquerda**, **Centrado**, **Direita**, **Justificado** |
+| Espaçamento entre linhas | só estilos de parágrafo: **Espaçamento simples**, **Espaçamento 1,5**, **Espaçamento duplo** |
+| Espaçamentos e recuos | só estilos de parágrafo: botões **Aumentar espaço acima (+6 pt)** / **Reduzir espaço acima (−6 pt)** e **Aumentar recuo (+5 mm)** / **Diminuir recuo (−5 mm)** |
+
+Abaixo ficam as abas (estilos de parágrafo: todas; estilos de caractere: só **Caracteres**):
+
+| Aba | Campos |
+|---|---|
+| **Espaçamentos e recuos** | **Espaço acima:** e **Espaço abaixo:** (espaço em relação ao texto ou objeto anterior ou seguinte, em pontos), **Espaçamento entre linhas:** (em % da altura normal da linha), **Esquerda:**, **Direita:** e **Primeira linha:** (recuos em mm; um valor negativo na primeira linha produz um recuo deslocado), **Grade de linha de base:** (**Todas as linhas** para o corpo do texto, **Só a primeira linha** para títulos, **Não alinhar** para legendas, notas de rodapé e citações) e **Espaçamento = grade** (cada linha tem exatamente a altura de um passo da grade) |
+| **Fluxo do texto** | **Evitar viúvas e órfãs** com **Pelo menos:** … linhas; **Última tabulação alinhada à direita na margem** com **Caractere de preenchimento:** **Nenhum**, **Pontos ……**, **Linha ____** ou **Traços – – –** |
+| **Marcadores e capitular** | **Marcador**; **Capitular em:** … linhas (**nenhuma**) |
+| **Caracteres** | **Espaçamento:** em milésimos do tamanho da fonte |
+
+Uma visualização mostra o estilo entre um parágrafo anterior e um seguinte; uma linha abaixo dela descreve todos os valores por extenso. Se o estilo estiver bloqueado por um [CI](17-ci-projekte.md#ci-rules), a caixa de diálogo mostra um aviso na parte superior e só permite visualizar (**Fechar**).
 
 ## Vincular quadros de texto de parágrafo
 

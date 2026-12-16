@@ -959,6 +959,48 @@ void absorbEdgeColors(std::vector<int>& labels, int w, int h, std::vector<Rgb>& 
 
 } // namespace
 
+QPainterPath maskOutline(const std::vector<char>& mask, int w, int h, double alphamax, double tolerance)
+{
+    QPainterPath out;
+    out.setFillRule(Qt::WindingFill);
+    if (w <= 0 || h <= 0 || mask.size() < std::size_t(w) * std::size_t(h))
+        return out;
+    for (const std::vector<QPoint>& loop : traceMask(mask, w, h)) {
+        std::vector<long> xy;
+        xy.reserve(loop.size() * 2);
+        for (const QPoint& p : loop) {
+            xy.push_back(p.x());
+            xy.push_back(p.y());
+        }
+        vek_fit_segment_t* segments = nullptr;
+        const int n = vek_fit(xy.data(), int(loop.size()), alphamax, tolerance, &segments);
+        if (n <= 0) {
+            // Kurvenanpassung misslungen: die Pixelkanten selbst
+            free(segments);
+            out.moveTo(QPointF(loop.front()));
+            for (std::size_t i = 1; i < loop.size(); ++i)
+                out.lineTo(QPointF(loop[i]));
+            out.closeSubpath();
+            continue;
+        }
+        // Potrace beginnt jedes Segment am Ende des vorigen
+        const vek_fit_segment_t& last = segments[n - 1];
+        out.moveTo(last.c[4], last.c[5]);
+        for (int i = 0; i < n; ++i) {
+            const vek_fit_segment_t& seg = segments[i];
+            if (seg.corner) {
+                out.lineTo(seg.c[2], seg.c[3]);
+                out.lineTo(seg.c[4], seg.c[5]);
+            } else {
+                out.cubicTo(seg.c[0], seg.c[1], seg.c[2], seg.c[3], seg.c[4], seg.c[5]);
+            }
+        }
+        out.closeSubpath();
+        free(segments);
+    }
+    return out;
+}
+
 QList<Preset> presets()
 {
     return {Preset::LineArt, Preset::Logo, Preset::DetailedLogo, Preset::Clipart, Preset::LowQuality, Preset::HighQuality};

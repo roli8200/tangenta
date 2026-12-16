@@ -1,0 +1,1462 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Programmheft-Chorkonzert.vte",
+  "sourceHash": "940b26f1f5114830",
+  "language": "en",
+  "title": {
+    "source": "Programmheft Chorkonzert (4 Seiten)",
+    "translation": "Concert programme booklet (4 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Chor",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 7.5 pt fett Sperrung 260 #FFFFFF"
+      ],
+      "source": [
+        "KAMMERCHOR LINDWIL"
+      ],
+      "translation": [
+        "LINDWIL CHAMBER CHOIR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8 pt fett Sperrung 300 #C2974A"
+      ],
+      "source": [
+        "Sommerkonzert"
+      ],
+      "translation": [
+        "Summer concert"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 27 pt #FFFFFF"
+      ],
+      "source": [
+        "Licht und Schatten"
+      ],
+      "translation": [
+        "Light and Shadow"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 10.5 pt kursiv #E6D9C2"
+      ],
+      "source": [
+        "Chorwerke von Bach, Mendelssohn und Fauré"
+      ],
+      "translation": [
+        "Choral works by Bach, Mendelssohn and Fauré"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Termin 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 19. Juni, 19.30 Uhr"
+      ],
+      "translation": [
+        "Saturday, 19 June, 7.30 pm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Termin 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Sonntag, 20. Juni, 17.00 Uhr"
+      ],
+      "translation": [
+        "Sunday, 20 June, 5 pm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8.5 pt #CDBFD1"
+      ],
+      "source": [
+        "Reformierte Kirche Lindwil"
+      ],
+      "translation": [
+        "Lindwil Reformed Church"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Leitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9 pt kursiv #CDBFD1"
+      ],
+      "source": [
+        "Leitung: Martina Odermatt"
+      ],
+      "translation": [
+        "Conductor: Martina Odermatt"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 24 pt #36263B"
+      ],
+      "source": [
+        "Programm"
+      ],
+      "translation": [
+        "Programme"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Encode Sans 7.5 pt fett Sperrung 160 #C2974A"
+      ],
+      "source": [
+        "JOHANN SEBASTIAN BACH (1685–1750)"
+      ],
+      "translation": [
+        "JOHANN SEBASTIAN BACH (1685–1750)"
+      ],
+      "style": "Komponist"
+    },
+    {
+      "key": "text/22/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 13 pt fett #36263B"
+      ],
+      "source": [
+        "Jesu, meine Freude"
+      ],
+      "translation": [
+        "Jesu, meine Freude"
+      ],
+      "style": "Werk"
+    },
+    {
+      "key": "text/22/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Motette für fünfstimmigen Chor, BWV 227"
+      ],
+      "translation": [
+        "Motet for five-part choir, BWV 227"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Choral – Es ist nun nichts – Choral"
+      ],
+      "translation": [
+        "Choral – Es ist nun nichts – Choral"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Encode Sans 7.5 pt fett Sperrung 160 #C2974A"
+      ],
+      "source": [
+        "FELIX MENDELSSOHN BARTHOLDY (1809–1847)"
+      ],
+      "translation": [
+        "FELIX MENDELSSOHN BARTHOLDY (1809–1847)"
+      ],
+      "style": "Komponist"
+    },
+    {
+      "key": "text/22/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 13 pt fett #36263B"
+      ],
+      "source": [
+        "Denn er hat seinen Engeln"
+      ],
+      "translation": [
+        "Denn er hat seinen Engeln"
+      ],
+      "style": "Werk"
+    },
+    {
+      "key": "text/22/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "aus «Elias», für Doppelchor"
+      ],
+      "translation": [
+        "from “Elijah”, for double choir"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 13 pt fett #36263B"
+      ],
+      "source": [
+        "Richte mich, Gott"
+      ],
+      "translation": [
+        "Richte mich, Gott"
+      ],
+      "style": "Werk"
+    },
+    {
+      "key": "text/22/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Psalm 43, op. 78 Nr. 2"
+      ],
+      "translation": [
+        "Psalm 43, Op. 78 No. 2"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Encode Sans 7.5 pt fett Sperrung 200 #6B6470"
+      ],
+      "source": [
+        "Pause · 20 Minuten"
+      ],
+      "translation": [
+        "Interval · 20 minutes"
+      ]
+    },
+    {
+      "key": "text/22/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Encode Sans 7.5 pt fett Sperrung 160 #C2974A"
+      ],
+      "source": [
+        "GABRIEL FAURÉ (1845–1924)"
+      ],
+      "translation": [
+        "GABRIEL FAURÉ (1845–1924)"
+      ],
+      "style": "Komponist"
+    },
+    {
+      "key": "text/22/11",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 13 pt fett #36263B"
+      ],
+      "source": [
+        "Cantique de Jean Racine"
+      ],
+      "translation": [
+        "Cantique de Jean Racine"
+      ],
+      "style": "Werk"
+    },
+    {
+      "key": "text/22/12",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "op. 11, für Chor, Streicher und Orgel"
+      ],
+      "translation": [
+        "Op. 11, for choir, strings and organ"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/13",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 13 pt fett #36263B"
+      ],
+      "source": [
+        "Requiem in d-Moll, op. 48"
+      ],
+      "translation": [
+        "Requiem in D minor, Op. 48"
+      ],
+      "style": "Werk"
+    },
+    {
+      "key": "text/22/14",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Introït et Kyrie · Offertoire · Sanctus"
+      ],
+      "translation": [
+        "Introït et Kyrie · Offertoire · Sanctus"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/15",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Pie Jesu · Agnus Dei · Libera me"
+      ],
+      "translation": [
+        "Pie Jesu · Agnus Dei · Libera me"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/22/16",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Programm",
+      "info": "Mengentext 116×140 mm",
+      "runs": [
+        "Cardo 9.5 pt kursiv #2A2330"
+      ],
+      "source": [
+        "In Paradisum"
+      ],
+      "translation": [
+        "In Paradisum"
+      ],
+      "style": "Satz"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Hinweis",
+      "info": "Mengentext 106×13 mm",
+      "runs": [
+        "Encode Sans 7.5 pt fett #2A2330",
+        "Encode Sans 7.5 pt #6B6470"
+      ],
+      "source": [
+        "Bitte schalten Sie Ihr Mobiltelefon aus. ",
+        "Applaus erst nach dem letzten Satz des Requiems. Liedtexte und Übersetzungen finden Sie online."
+      ],
+      "translation": [
+        "Please switch off your mobile phone. ",
+        "Kindly hold your applause until the last movement of the Requiem. Texts and translations are available online."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 20 pt #36263B"
+      ],
+      "source": [
+        "Mitwirkende"
+      ],
+      "translation": [
+        "Performers"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Cardo 12 pt fett #36263B"
+      ],
+      "source": [
+        "Kammerchor Lindwil"
+      ],
+      "translation": [
+        "Lindwil Chamber Choir"
+      ],
+      "style": "Mitwirkende Name"
+    },
+    {
+      "key": "text/31/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7 pt fett Sperrung 140 #C2974A"
+      ],
+      "source": [
+        "CHOR"
+      ],
+      "translation": [
+        "CHOIR"
+      ],
+      "style": "Mitwirkende Rolle"
+    },
+    {
+      "key": "text/31/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7.8 pt #2A2330"
+      ],
+      "source": [
+        "Rund 30 Sängerinnen und Sänger aus der Region. Der Chor pflegt seit 1986 geistliche und weltliche A-cappella-Musik und gibt jährlich zwei Konzertprogramme."
+      ],
+      "translation": [
+        "Around 30 singers from the region. Since 1986 the choir has cultivated sacred and secular a cappella music and presents two concert programmes each year."
+      ],
+      "style": "Biografie"
+    },
+    {
+      "key": "text/31/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Cardo 12 pt fett #36263B"
+      ],
+      "source": [
+        "Martina Odermatt"
+      ],
+      "translation": [
+        "Martina Odermatt"
+      ],
+      "style": "Mitwirkende Name"
+    },
+    {
+      "key": "text/31/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7 pt fett Sperrung 140 #C2974A"
+      ],
+      "source": [
+        "LEITUNG"
+      ],
+      "translation": [
+        "CONDUCTOR"
+      ],
+      "style": "Mitwirkende Rolle"
+    },
+    {
+      "key": "text/31/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7.8 pt #2A2330"
+      ],
+      "source": [
+        "Studierte Schul- und Chormusik in Luzern und Basel, leitet den Chor seit 2015 und unterrichtet an der Musikschule Seetal."
+      ],
+      "translation": [
+        "Studied school and choral music in Lucerne and Basel, has conducted the choir since 2015 and teaches at the Seetal music school."
+      ],
+      "style": "Biografie"
+    },
+    {
+      "key": "text/31/6",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Cardo 12 pt fett #36263B"
+      ],
+      "source": [
+        "Lea Imfeld, Sopran · Jonas Arnold, Bariton"
+      ],
+      "translation": [
+        "Lea Imfeld, soprano · Jonas Arnold, baritone"
+      ],
+      "style": "Mitwirkende Name"
+    },
+    {
+      "key": "text/31/7",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7 pt fett Sperrung 140 #C2974A"
+      ],
+      "source": [
+        "SOLISTEN"
+      ],
+      "translation": [
+        "SOLOISTS"
+      ],
+      "style": "Mitwirkende Rolle"
+    },
+    {
+      "key": "text/31/8",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7.8 pt #2A2330"
+      ],
+      "source": [
+        "Beide sind in Oratorienkonzerten im ganzen Land zu hören und dem Chor seit Jahren verbunden."
+      ],
+      "translation": [
+        "Both sing oratorio all over Switzerland and have been friends of the choir for years."
+      ],
+      "style": "Biografie"
+    },
+    {
+      "key": "text/31/9",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Cardo 12 pt fett #36263B"
+      ],
+      "source": [
+        "Ensemble Tramonto"
+      ],
+      "translation": [
+        "Ensemble Tramonto"
+      ],
+      "style": "Mitwirkende Name"
+    },
+    {
+      "key": "text/31/10",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7 pt fett Sperrung 140 #C2974A"
+      ],
+      "source": [
+        "STREICHER UND ORGEL"
+      ],
+      "translation": [
+        "STRINGS AND ORGAN"
+      ],
+      "style": "Mitwirkende Rolle"
+    },
+    {
+      "key": "text/31/11",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Mitwirkende",
+      "info": "Mengentext 116×84 mm",
+      "runs": [
+        "Encode Sans 7.8 pt #2A2330"
+      ],
+      "source": [
+        "Projektorchester aus Berufsmusikerinnen und -musikern; an der Orgel: Samuel Kälin."
+      ],
+      "translation": [
+        "Project orchestra of professional musicians; at the organ: Samuel Kälin."
+      ],
+      "style": "Biografie"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Es singen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 7 pt fett Sperrung 200 #C2974A"
+      ],
+      "source": [
+        "ES SINGEN"
+      ],
+      "translation": [
+        "SINGERS"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Besetzung",
+      "info": "Mengentext 116×26 mm",
+      "runs": [
+        "Encode Sans 7.4 pt fett #36263B",
+        "Cardo 8.6 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Sopran  ",
+        "Anna, Barbara, Claudia, Eva, Ines, Nadja, Ruth, Sara"
+      ],
+      "translation": [
+        "Soprano  ",
+        "Anna, Barbara, Claudia, Eva, Ines, Nadja, Ruth, Sara"
+      ],
+      "style": "Besetzung"
+    },
+    {
+      "key": "text/34/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Besetzung",
+      "info": "Mengentext 116×26 mm",
+      "runs": [
+        "Encode Sans 7.4 pt fett #36263B",
+        "Cardo 8.6 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Alt  ",
+        "Brigitte, Doris, Franziska, Heidi, Lisa, Monika, Yvonne"
+      ],
+      "translation": [
+        "Alto  ",
+        "Brigitte, Doris, Franziska, Heidi, Lisa, Monika, Yvonne"
+      ],
+      "style": "Besetzung"
+    },
+    {
+      "key": "text/34/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Besetzung",
+      "info": "Mengentext 116×26 mm",
+      "runs": [
+        "Encode Sans 7.4 pt fett #36263B",
+        "Cardo 8.6 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Tenor  ",
+        "Andreas, Daniel, Fabian, Kurt, Marco, Thomas"
+      ],
+      "translation": [
+        "Tenor  ",
+        "Andreas, Daniel, Fabian, Kurt, Marco, Thomas"
+      ],
+      "style": "Besetzung"
+    },
+    {
+      "key": "text/34/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Mitwirkende",
+      "object": "Besetzung",
+      "info": "Mengentext 116×26 mm",
+      "runs": [
+        "Encode Sans 7.4 pt fett #36263B",
+        "Cardo 8.6 pt kursiv #2A2330"
+      ],
+      "source": [
+        "Bass  ",
+        "Beat, Christian, Hans, Peter, Reto, Simon, Urs"
+      ],
+      "translation": [
+        "Bass  ",
+        "Beat, Christian, Hans, Peter, Reto, Simon, Urs"
+      ],
+      "style": "Besetzung"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Dank Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 20 pt #FFFFFF"
+      ],
+      "source": [
+        "Herzlichen Dank"
+      ],
+      "translation": [
+        "Many thanks"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Dank Text",
+      "info": "Mengentext 104×20 mm",
+      "runs": [
+        "Encode Sans 8 pt #DCD0DF"
+      ],
+      "source": [
+        "Dieses Konzert wird unterstützt von der Kulturkommission Lindwil, der Ersparniskasse Seetal, der Bäckerei Hofer und vielen Gönnerinnen und Gönnern."
+      ],
+      "translation": [
+        "This concert is supported by the Lindwil Cultural Commission, Ersparniskasse Seetal, Hofer Bakery and many generous patrons."
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Konzerte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 7.5 pt fett Sperrung 220 #C2974A"
+      ],
+      "source": [
+        "NÄCHSTE KONZERTE"
+      ],
+      "translation": [
+        "UPCOMING CONCERTS"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Datum 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8.2 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Fr 17. September"
+      ],
+      "translation": [
+        "Fri 17 September"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Konzert 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9.5 pt #E6D9C2"
+      ],
+      "source": [
+        "Offenes Singen im Kirchgemeindehaus"
+      ],
+      "translation": [
+        "Open singing in the parish hall"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Datum 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8.2 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Sa 11. Dezember"
+      ],
+      "translation": [
+        "Sat 11 December"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Konzert 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9.5 pt #E6D9C2"
+      ],
+      "source": [
+        "Adventskonzert «Es kommt ein Schiff»"
+      ],
+      "translation": [
+        "Advent concert “Veni, Emmanuel”"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Datum 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8.2 pt fett #FFFFFF"
+      ],
+      "source": [
+        "So 12. Dezember"
+      ],
+      "translation": [
+        "Sun 12 December"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Konzert 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9.5 pt #E6D9C2"
+      ],
+      "source": [
+        "Adventskonzert, Wiederholung"
+      ],
+      "translation": [
+        "Advent concert, repeat performance"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kollekte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 14 pt #FFFFFF"
+      ],
+      "source": [
+        "Eintritt frei – Kollekte"
+      ],
+      "translation": [
+        "Free admission – collection"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kollekte Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 7.8 pt #CDBFD1"
+      ],
+      "source": [
+        "Richtpreis CHF 30.–, herzlichen Dank für Ihre Unterstützung."
+      ],
+      "translation": [
+        "Suggested donation CHF 30.–, thank you for your support."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "qr/56/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Chor",
+      "info": "QR-Code (url): url",
+      "source": "https://kammerchor-lindwil.ch",
+      "translation": "https://lindwil-chamber-choir.ch"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8 pt Sperrung 60 #C2974A"
+      ],
+      "source": [
+        "kammerchor-lindwil.ch"
+      ],
+      "translation": [
+        "lindwil-chamber-choir.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Werbung",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 7 pt #CDBFD1"
+      ],
+      "source": [
+        "Neue Stimmen sind willkommen – Probe jeweils am Dienstag, 19.45 Uhr"
+      ],
+      "translation": [
+        "New voices are welcome – rehearsals every Tuesday, 7.45 pm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Foto Kirche",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Kirche",
+      "translation": "Church photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Chor",
+      "kind": "name",
+      "page": 1,
+      "source": "Chor",
+      "translation": "Choir",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ornament",
+      "kind": "name",
+      "page": 1,
+      "source": "Ornament",
+      "translation": "Ornament",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Ornament links",
+      "kind": "name",
+      "page": 1,
+      "source": "Ornament links",
+      "translation": "Ornament left",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Ornament Raute",
+      "kind": "name",
+      "page": 1,
+      "source": "Ornament Raute",
+      "translation": "Ornament diamond",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Ornament rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Ornament rechts",
+      "translation": "Ornament right",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Termin 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin 1",
+      "translation": "Concert date 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin 2",
+      "translation": "Concert date 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Venue",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitung",
+      "translation": "Conductor",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 2,
+      "source": "Programm",
+      "translation": "Programme",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Programm Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Programm Titel",
+      "translation": "Programme title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Zierlinie",
+      "translation": "Decorative line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hinweis Kasten",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Kasten",
+      "translation": "Notice box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis",
+      "translation": "Notice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Page number",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Mitwirkende",
+      "kind": "name",
+      "page": 3,
+      "source": "Mitwirkende",
+      "translation": "Performers",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Foto Cello",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Cello",
+      "translation": "Cello photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Mitwirkende Titel",
+      "kind": "name",
+      "page": 3,
+      "source": "Mitwirkende Titel",
+      "translation": "Performers title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 3,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Es singen",
+      "kind": "name",
+      "page": 3,
+      "source": "Es singen",
+      "translation": "Singers",
+      "info": "Text"
+    },
+    {
+      "key": "name/Besetzung",
+      "kind": "name",
+      "page": 3,
+      "source": "Besetzung",
+      "translation": "Line-up",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 4,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Dank Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Dank Titel",
+      "translation": "Thanks title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dank Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Dank Text",
+      "translation": "Thanks text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Konzerte",
+      "kind": "name",
+      "page": 4,
+      "source": "Kasten Konzerte",
+      "translation": "Concerts box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Konzerte Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Konzerte Titel",
+      "translation": "Concerts title",
+      "info": "Text"
+    },
+    {
+      "key": "names/Datum {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Datum {}",
+      "translation": "Date {}",
+      "info": "Namensmuster für 3 Objekte (Datum 1 … Datum 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Konzert {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Konzert {}",
+      "translation": "Concert {}",
+      "info": "Namensmuster für 3 Objekte (Konzert 1 … Konzert 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kollekte Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Kollekte Titel",
+      "translation": "Collection title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kollekte Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Kollekte Text",
+      "translation": "Collection text",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Chor",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Chor",
+      "translation": "QR choir",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 4,
+      "source": "Webseite",
+      "translation": "Website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Werbung",
+      "kind": "name",
+      "page": 4,
+      "source": "Werbung",
+      "translation": "Recruitment",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Komponist",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Komponist",
+      "translation": "Composer"
+    },
+    {
+      "key": "style/paragraph/Werk",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Werk",
+      "translation": "Work"
+    },
+    {
+      "key": "style/paragraph/Satz",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Satz",
+      "translation": "Movement"
+    },
+    {
+      "key": "style/paragraph/Mitwirkende Name",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Mitwirkende Name",
+      "translation": "Performer name"
+    },
+    {
+      "key": "style/paragraph/Mitwirkende Rolle",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Mitwirkende Rolle",
+      "translation": "Performer role"
+    },
+    {
+      "key": "style/paragraph/Besetzung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Besetzung",
+      "translation": "Line-up"
+    },
+    {
+      "key": "style/paragraph/Biografie",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Biografie",
+      "translation": "Biography"
+    }
+  ]
+}

@@ -1,0 +1,897 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Plakate/Familienstammbaum.vte",
+ "sourceHash": "2e3db0cb72688550",
+ "language": "fr",
+ "title": {
+  "source": "Familienstammbaum",
+  "translation": "Arbre généalogique familial"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Herr Von Muellerhoff 80 pt #3f5b3a"
+   ],
+   "source": [
+    "Unser Stammbaum"
+   ],
+   "translation": [
+    "Notre arbre généalogique"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 11 pt Sperrung 350 #7a5a3c"
+   ],
+   "source": [
+    "FAMILIE KELLER · SEEWIL"
+   ],
+   "translation": [
+    "FAMILLE ROCHAT · LUTRY"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Walter Keller"
+   ],
+   "translation": [
+    "André Rochat"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1925–2003"
+   ],
+   "translation": [
+    "1925–2003"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Rosa Keller-Huber"
+   ],
+   "translation": [
+    "Marguerite Rochat-Gay"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1928–2011"
+   ],
+   "translation": [
+    "1928–2011"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Ernst Moser"
+   ],
+   "translation": [
+    "Henri Bovet"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1926–1999"
+   ],
+   "translation": [
+    "1926–1999"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Frieda Moser-Graf"
+   ],
+   "translation": [
+    "Germaine Bovet-Cuche"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1930–2016"
+   ],
+   "translation": [
+    "1930–2016"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Fritz Brunner"
+   ],
+   "translation": [
+    "Louis Monnier"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1924–1990"
+   ],
+   "translation": [
+    "1924–1990"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Anna Brunner-Wyss"
+   ],
+   "translation": [
+    "Jeanne Monnier-Perret"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1927–2008"
+   ],
+   "translation": [
+    "1927–2008"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Karl Frei"
+   ],
+   "translation": [
+    "Charles Favre"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1929–2012"
+   ],
+   "translation": [
+    "1929–2012"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Elsa Frei-Roth"
+   ],
+   "translation": [
+    "Simone Favre-Jaquet"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1931–2019"
+   ],
+   "translation": [
+    "1931–2019"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Peter Keller"
+   ],
+   "translation": [
+    "Pierre Rochat"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1955"
+   ],
+   "translation": [
+    "* 1955"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Ruth Keller-Moser"
+   ],
+   "translation": [
+    "Monique Rochat-Bovet"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1957"
+   ],
+   "translation": [
+    "* 1957"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Hans Brunner"
+   ],
+   "translation": [
+    "Jean Monnier"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "1952–2020"
+   ],
+   "translation": [
+    "1952–2020"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Verena Brunner-Frei"
+   ],
+   "translation": [
+    "Françoise Monnier-Favre"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1954"
+   ],
+   "translation": [
+    "* 1954"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Marco Keller"
+   ],
+   "translation": [
+    "Julien Rochat"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1986"
+   ],
+   "translation": [
+    "* 1986"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 10 pt fett #3a3128"
+   ],
+   "source": [
+    "Sandra Keller-Brunner"
+   ],
+   "translation": [
+    "Sophie Rochat-Monnier"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 1988"
+   ],
+   "translation": [
+    "* 1988"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 11.5 pt fett #3a3128"
+   ],
+   "source": [
+    "Lina Keller"
+   ],
+   "translation": [
+    "Léa Rochat"
+   ],
+   "style": "Name gross"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Lebensdaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #7a5a3c"
+   ],
+   "source": [
+    "* 2019"
+   ],
+   "translation": [
+    "* 2019"
+   ],
+   "style": "Lebensdaten"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Stammbaum",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 13 pt kursiv #3f5b3a"
+   ],
+   "source": [
+    "Unsere Wurzeln tragen uns."
+   ],
+   "translation": [
+    "Nos racines nous portent."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stammbaum",
+   "kind": "name",
+   "page": 1,
+   "source": "Stammbaum",
+   "translation": "Arbre généalogique",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Cadre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rahmen fein",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen fein",
+   "translation": "Cadre fin",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Aquarellbaum",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarellbaum",
+   "translation": "Arbre aquarelle",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Urgrosseltern",
+   "kind": "name",
+   "page": 1,
+   "source": "Urgrosseltern",
+   "translation": "Arrière-grands-parents",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paar",
+   "kind": "name",
+   "page": 1,
+   "source": "Paar",
+   "translation": "Couple",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Walter Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Walter Keller",
+   "translation": "André Rochat",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Namensfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Namensfeld",
+   "translation": "Case du nom",
+   "info": "Rechteck (15×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text (15×)"
+  },
+  {
+   "key": "name/Lebensdaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebensdaten",
+   "translation": "Dates de vie",
+   "info": "Text (15×)"
+  },
+  {
+   "key": "name/Rosa Keller-Huber",
+   "kind": "name",
+   "page": 1,
+   "source": "Rosa Keller-Huber",
+   "translation": "Marguerite Rochat-Gay",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ernst Moser",
+   "kind": "name",
+   "page": 1,
+   "source": "Ernst Moser",
+   "translation": "Henri Bovet",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Frieda Moser-Graf",
+   "kind": "name",
+   "page": 1,
+   "source": "Frieda Moser-Graf",
+   "translation": "Germaine Bovet-Cuche",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fritz Brunner",
+   "kind": "name",
+   "page": 1,
+   "source": "Fritz Brunner",
+   "translation": "Louis Monnier",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Anna Brunner-Wyss",
+   "kind": "name",
+   "page": 1,
+   "source": "Anna Brunner-Wyss",
+   "translation": "Jeanne Monnier-Perret",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karl Frei",
+   "kind": "name",
+   "page": 1,
+   "source": "Karl Frei",
+   "translation": "Charles Favre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Elsa Frei-Roth",
+   "kind": "name",
+   "page": 1,
+   "source": "Elsa Frei-Roth",
+   "translation": "Simone Favre-Jaquet",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Grosseltern",
+   "kind": "name",
+   "page": 1,
+   "source": "Grosseltern",
+   "translation": "Grands-parents",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Peter Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Peter Keller",
+   "translation": "Pierre Rochat",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ruth Keller-Moser",
+   "kind": "name",
+   "page": 1,
+   "source": "Ruth Keller-Moser",
+   "translation": "Monique Rochat-Bovet",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hans Brunner",
+   "kind": "name",
+   "page": 1,
+   "source": "Hans Brunner",
+   "translation": "Jean Monnier",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Verena Brunner-Frei",
+   "kind": "name",
+   "page": 1,
+   "source": "Verena Brunner-Frei",
+   "translation": "Françoise Monnier-Favre",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Eltern",
+   "kind": "name",
+   "page": 1,
+   "source": "Eltern",
+   "translation": "Parents",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Marco Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Marco Keller",
+   "translation": "Julien Rochat",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sandra Keller-Brunner",
+   "kind": "name",
+   "page": 1,
+   "source": "Sandra Keller-Brunner",
+   "translation": "Sophie Rochat-Monnier",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kind",
+   "kind": "name",
+   "page": 1,
+   "source": "Kind",
+   "translation": "Enfant",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Lina Keller",
+   "kind": "name",
+   "page": 1,
+   "source": "Lina Keller",
+   "translation": "Léa Rochat",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Devise",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Nom"
+  },
+  {
+   "key": "style/paragraph/Name gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name gross",
+   "translation": "Nom grand"
+  },
+  {
+   "key": "style/paragraph/Lebensdaten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lebensdaten",
+   "translation": "Dates de vie"
+  }
+ ]
+}

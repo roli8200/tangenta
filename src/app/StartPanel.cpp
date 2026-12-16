@@ -2,6 +2,7 @@
 
 #include "BusyStripe.h"
 #include "Icons.h"
+#include "Theme.h"
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -30,12 +31,28 @@ namespace vek {
 
 namespace {
 
-const QColor kText(0x1d, 0x1f, 0x23);
-const QColor kMuted(0x6b, 0x70, 0x79);
-const QColor kFaint(0xa5, 0xaa, 0xb2);
-const QColor kHover(0xe6, 0xee, 0xf9);
-const QColor kPressed(0xd6, 0xe3, 0xf5);
-const QColor kBlue(0x2f, 0x6f, 0xcf);
+// Farben der Startseite: folgen dem Farbschema (theme)
+QColor textColor()
+{
+    return theme::color(theme::Ui::Text);
+}
+QColor mutedColor()
+{
+    return theme::color(theme::Ui::MutedText);
+}
+QColor faintColor()
+{
+    return theme::color(theme::Ui::FaintText);
+}
+QColor blueColor()
+{
+    return theme::color(theme::Ui::Blue);
+}
+// Schwacher Hinweis («Noch keine Dateien geöffnet», «hierher ziehen»), in beiden Schemen mindestens 4.5:1
+QString hintHex()
+{
+    return theme::pick(QColor(0x62, 0x66, 0x6e), QColor(0x9b, 0xa0, 0xa8)).name();
+}
 
 QList<QString> localFiles(const QMimeData* mime)
 {
@@ -80,7 +97,7 @@ protected:
         if (isEnabled() && (isDown() || underMouse() || hasFocus())) {
             QPainterPath shape;
             shape.addRoundedRect(box, 5, 5);
-            p.fillPath(shape, isDown() ? kPressed : kHover);
+            p.fillPath(shape, theme::color(isDown() ? theme::Ui::PanelPressed : theme::Ui::PanelHover));
         }
         const int pad = 10;
         const QRect iconRect(pad, (height() - m_iconSize) / 2, m_iconSize, m_iconSize);
@@ -88,7 +105,7 @@ protected:
         int right = width() - pad;
         if (!m_trailing.isEmpty()) {
             p.setFont(scaled(font(), 0.92));
-            p.setPen(kMuted);
+            p.setPen(mutedColor());
             const int w = p.fontMetrics().horizontalAdvance(m_trailing);
             p.drawText(QRect(right - w, 0, w, height()), Qt::AlignVCenter | Qt::AlignRight, m_trailing);
             right -= w + 16;
@@ -97,7 +114,7 @@ protected:
         const int textWidth = std::max(10, right - left);
         const QFont titleFont = scaled(font(), 1.0, m_subtitle.isEmpty() ? QFont::Normal : QFont::DemiBold);
         p.setFont(titleFont);
-        p.setPen(isEnabled() ? kText : kFaint);
+        p.setPen(isEnabled() ? textColor() : faintColor());
         const QFontMetrics tm(titleFont);
         if (m_subtitle.isEmpty()) {
             p.drawText(QRect(left, 0, textWidth, height()), Qt::AlignVCenter | Qt::AlignLeft,
@@ -111,7 +128,7 @@ protected:
         p.drawText(QRect(left, top, textWidth, tm.height()), Qt::AlignVCenter | Qt::AlignLeft,
                    tm.elidedText(m_title, Qt::ElideRight, textWidth));
         p.setFont(subFont);
-        p.setPen(isEnabled() ? kMuted : kFaint);
+        p.setPen(isEnabled() ? mutedColor() : faintColor());
         p.drawText(QRect(left, top + tm.height() + 2, textWidth, sm.height()), Qt::AlignVCenter | Qt::AlignLeft,
                    sm.elidedText(m_subtitle, Qt::ElideMiddle, textWidth));
     }
@@ -130,7 +147,7 @@ QLabel* sectionLabel(const QString& text, QWidget* parent)
     QFont f = scaled(parent->font(), 0.85, QFont::DemiBold);
     f.setLetterSpacing(QFont::AbsoluteSpacing, 1.2);
     label->setFont(f);
-    label->setStyleSheet(QStringLiteral("color: #6b7079; padding-left: 10px;"));
+    theme::bind(label, [label] { label->setStyleSheet(QStringLiteral("color: %1; padding-left: 10px;").arg(mutedColor().name())); });
     return label;
 }
 
@@ -151,10 +168,12 @@ protected:
         const QRectF box = QRectF(rect()).adjusted(14, 14, -14, -14);
         QPainterPath shape;
         shape.addRoundedRect(box, 10, 10);
-        p.fillPath(shape, QColor(47, 111, 207, 22));
-        p.setPen(QPen(kBlue, 2.0, Qt::DashLine));
+        QColor veil = blueColor();
+        veil.setAlpha(theme::isDark() ? 40 : 22);
+        p.fillPath(shape, veil);
+        p.setPen(QPen(blueColor(), 2.0, Qt::DashLine));
         p.drawPath(shape);
-        p.setPen(kBlue);
+        p.setPen(blueColor());
         p.setFont(scaled(font(), 1.3, QFont::DemiBold));
         p.drawText(box, Qt::AlignCenter, QCoreApplication::translate("vek::StartPanel", "Zum Öffnen loslassen"));
     }
@@ -175,7 +194,7 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
     setMinimumSize(1, 1);
     setAcceptDrops(true);
     setAttribute(Qt::WA_StyledBackground, true);
-    setStyleSheet(QStringLiteral("QWidget#startPanel { background: #f4f5f7; }"));
+    theme::bind(this, [this] { setStyleSheet(theme::css(QStringLiteral("QWidget#startPanel { background: @panel; }"))); });
 
     // Inhalt mittig, höchstens 920 Punkte breit, etwas über der Mitte
     auto* outer = new QVBoxLayout(this);
@@ -208,11 +227,9 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
     QFont titleFont = scaled(font(), 1.75, QFont::DemiBold);
     titleFont.setLetterSpacing(QFont::AbsoluteSpacing, 2.5);
     title->setFont(titleFont);
-    title->setStyleSheet(QStringLiteral("color: #1d1f23;"));
     names->addWidget(title);
     const QString version = QApplication::applicationVersion();
     auto* versionLabel = new QLabel(version.isEmpty() ? QString() : tr("Version %1").arg(version), content);
-    versionLabel->setStyleSheet(QStringLiteral("color: #6b7079;"));
     names->addWidget(versionLabel);
     head->addLayout(names, 1);
     column->addLayout(head);
@@ -267,11 +284,9 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
     m_recentList->setSpacing(2);
     right->addLayout(m_recentList);
     m_recentEmpty = new QLabel(tr("Noch keine Dateien geöffnet."), m_home);
-    m_recentEmpty->setStyleSheet(QStringLiteral("color: #8a9099; padding: 8px 10px;"));
     right->addWidget(m_recentEmpty);
     auto* hint = new QLabel(tr("Dateien lassen sich auch einfach hierher ziehen."), m_home);
     hint->setWordWrap(true);
-    hint->setStyleSheet(QStringLiteral("color: #8a9099; padding: 12px 10px 0px 10px;"));
     right->addWidget(hint);
     right->addStretch(1);
     columns->addLayout(right, 1);
@@ -292,10 +307,8 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
     m_loadingName = new QLabel(m_loading);
     m_loadingName->setObjectName(QStringLiteral("startLoadingName"));
     m_loadingName->setFont(scaled(font(), 1.3, QFont::DemiBold));
-    m_loadingName->setStyleSheet(QStringLiteral("color: #1d1f23;"));
     fileText->addWidget(m_loadingName);
     m_loadingFolder = new QLabel(m_loading);
-    m_loadingFolder->setStyleSheet(QStringLiteral("color: #6b7079;"));
     // lange Pfade dürfen die Seite nicht verbreitern
     m_loadingFolder->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     m_loadingName->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
@@ -309,8 +322,19 @@ StartPanel::StartPanel(QWidget* parent) : QWidget(parent)
     loading->addWidget(m_stripe);
     m_loadingStatus = new QLabel(m_loading);
     m_loadingStatus->setObjectName(QStringLiteral("startLoadingStatus"));
-    m_loadingStatus->setStyleSheet(QStringLiteral("color: #3a3d42;"));
     loading->addWidget(m_loadingStatus);
+    // Schriftfarben nach dem Farbschema, auch nach einem Wechsel
+    theme::bind(this, [this, title, versionLabel, hint] {
+        const QString text = QStringLiteral("color: %1;").arg(textColor().name());
+        const QString muted = QStringLiteral("color: %1;").arg(mutedColor().name());
+        title->setStyleSheet(text);
+        versionLabel->setStyleSheet(muted);
+        m_recentEmpty->setStyleSheet(QStringLiteral("color: %1; padding: 8px 10px;").arg(hintHex()));
+        hint->setStyleSheet(QStringLiteral("color: %1; padding: 12px 10px 0px 10px;").arg(hintHex()));
+        m_loadingName->setStyleSheet(text);
+        m_loadingFolder->setStyleSheet(muted);
+        m_loadingStatus->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::BarText)));
+    });
     loading->addStretch(1);
     m_pages->addWidget(m_loading);
 

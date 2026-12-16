@@ -1,0 +1,641 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Etiketten-Honig.vte",
+  "sourceHash": "cd71001104c3ba71",
+  "language": "fr",
+  "title": {
+    "source": "Etiketten Honig",
+    "translation": "Étiquettes – Miel"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Imkerei",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt fett Sperrung 180 #8A5A10"
+      ],
+      "source": [
+        "IMKEREI SONNHALDE"
+      ],
+      "translation": [
+        "RUCHER BEAUSOLEIL"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sorte",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 30 pt kursiv #3B2A14"
+      ],
+      "source": [
+        "Blütenhonig"
+      ],
+      "translation": [
+        "Miel de fleurs"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Beschreibung",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt #6E5B3E"
+      ],
+      "source": [
+        "cremig gerührt · aus Talwiese"
+      ],
+      "translation": [
+        "crémeux · de Corcelles"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gewicht",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 17 pt fett #3B2A14"
+      ],
+      "source": [
+        "500 g"
+      ],
+      "translation": [
+        "500 g"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "MHD",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 5.5 pt #6E5B3E"
+      ],
+      "source": [
+        "Mindestens haltbar"
+      ],
+      "translation": [
+        "À consommer de préférence"
+      ]
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "MHD",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 5.5 pt #6E5B3E"
+      ],
+      "source": [
+        "bis 09.2029"
+      ],
+      "translation": [
+        "avant fin 09.2029"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sorte 50 g",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 16 pt kursiv #3B2A14"
+      ],
+      "source": [
+        "Blütenhonig"
+      ],
+      "translation": [
+        "Miel de fleurs"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gewicht 50 g",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt fett #8A5A10"
+      ],
+      "source": [
+        "Probierglas · 50 g"
+      ],
+      "translation": [
+        "Pot dégustation · 50 g"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Imkerei EN",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "SONNHALDE APIARY · SWITZERLAND"
+      ],
+      "translation": [
+        "BEAUSOLEIL APIARY · SWITZERLAND"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sorte EN",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 20 pt kursiv #3B2A14"
+      ],
+      "source": [
+        "Wildflower Honey"
+      ],
+      "translation": [
+        "Wildflower Honey"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Beschreibung EN",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt #6E5B3E"
+      ],
+      "source": [
+        "Creamed · Product of Switzerland"
+      ],
+      "translation": [
+        "Creamed · Product of Switzerland"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Net Wt",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt #6E5B3E"
+      ],
+      "source": [
+        "Net Wt"
+      ],
+      "translation": [
+        "Net Wt"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Unzen",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 13 pt fett #3B2A14"
+      ],
+      "source": [
+        "17.6 oz"
+      ],
+      "translation": [
+        "17.6 oz"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gramm",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt #6E5B3E"
+      ],
+      "source": [
+        "(500 g)"
+      ],
+      "translation": [
+        "(500 g)"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Karton",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt fett Sperrung 180 #8A5A10"
+      ],
+      "source": [
+        "VERSANDKARTON"
+      ],
+      "translation": [
+        "CARTON D’EXPÉDITION"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10 pt fett #3B2A14"
+      ],
+      "source": [
+        "12 × Blütenhonig"
+      ],
+      "translation": [
+        "12 × Miel de fleurs"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Inhalt 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt #6E5B3E"
+      ],
+      "source": [
+        "Glas à 500 g, cremig"
+      ],
+      "translation": [
+        "Pots de 500 g, crémeux"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "MHD Karton",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett #3B2A14"
+      ],
+      "source": [
+        "MHD 09.2029 · Charge 27-09"
+      ],
+      "translation": [
+        "DDM 09.2029 · Lot 27-09"
+      ]
+    },
+    {
+      "key": "barcode/36",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Code 128",
+      "info": "Strichcode code128",
+      "source": "SH-2709-15",
+      "translation": "SH-2709-15"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Etikett 500 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett 500 g",
+      "translation": "Étiquette 500 g",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto 500 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto 500 g",
+      "translation": "Photo 500 g",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Fotorahmen 500 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotorahmen 500 g",
+      "translation": "Cadre photo 500 g",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Honigwabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Honigwabe",
+      "translation": "Rayon de miel",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Imkerei",
+      "kind": "name",
+      "page": 1,
+      "source": "Imkerei",
+      "translation": "Rucher",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sorte",
+      "kind": "name",
+      "page": 1,
+      "source": "Sorte",
+      "translation": "Variété",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschreibung",
+      "translation": "Description",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gewicht",
+      "kind": "name",
+      "page": 1,
+      "source": "Gewicht",
+      "translation": "Poids",
+      "info": "Text"
+    },
+    {
+      "key": "name/MHD",
+      "kind": "name",
+      "page": 1,
+      "source": "MHD",
+      "translation": "DDM",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld EAN-13",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld EAN-13",
+      "translation": "Cadre EAN-13",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/EAN-13",
+      "kind": "name",
+      "page": 1,
+      "source": "EAN-13",
+      "translation": "EAN-13",
+      "info": "Strichcode"
+    },
+    {
+      "key": "name/Etikett 50 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett 50 g",
+      "translation": "Étiquette 50 g",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto 50 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto 50 g",
+      "translation": "Photo 50 g",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Fotorahmen 50 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotorahmen 50 g",
+      "translation": "Cadre photo 50 g",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Biene",
+      "kind": "name",
+      "page": 1,
+      "source": "Biene",
+      "translation": "Abeille",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Sorte 50 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Sorte 50 g",
+      "translation": "Variété 50 g",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gewicht 50 g",
+      "kind": "name",
+      "page": 1,
+      "source": "Gewicht 50 g",
+      "translation": "Poids 50 g",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld EAN-8",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld EAN-8",
+      "translation": "Cadre EAN-8",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/EAN-8",
+      "kind": "name",
+      "page": 1,
+      "source": "EAN-8",
+      "translation": "EAN-8",
+      "info": "Strichcode"
+    },
+    {
+      "key": "name/Etikett Export",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Export",
+      "translation": "Étiquette export",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band Export",
+      "kind": "name",
+      "page": 1,
+      "source": "Band Export",
+      "translation": "Bandeau export",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Imkerei EN",
+      "kind": "name",
+      "page": 1,
+      "source": "Imkerei EN",
+      "translation": "Rucher EN",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sorte EN",
+      "kind": "name",
+      "page": 1,
+      "source": "Sorte EN",
+      "translation": "Variété EN",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung EN",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschreibung EN",
+      "translation": "Description EN",
+      "info": "Text"
+    },
+    {
+      "key": "name/Net Wt",
+      "kind": "name",
+      "page": 1,
+      "source": "Net Wt",
+      "translation": "Net Wt",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Unzen",
+      "translation": "Onces",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gramm",
+      "kind": "name",
+      "page": 1,
+      "source": "Gramm",
+      "translation": "Grammes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld UPC-A",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld UPC-A",
+      "translation": "Cadre UPC-A",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/UPC-A",
+      "kind": "name",
+      "page": 1,
+      "source": "UPC-A",
+      "translation": "UPC-A",
+      "info": "Strichcode"
+    },
+    {
+      "key": "name/Etikett Karton",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Karton",
+      "translation": "Étiquette carton",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karton",
+      "kind": "name",
+      "page": 1,
+      "source": "Karton",
+      "translation": "Carton",
+      "info": "Text"
+    },
+    {
+      "key": "name/Inhalt",
+      "kind": "name",
+      "page": 1,
+      "source": "Inhalt",
+      "translation": "Contenu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Inhalt 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Inhalt 2",
+      "translation": "Contenu 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/MHD Karton",
+      "kind": "name",
+      "page": 1,
+      "source": "MHD Karton",
+      "translation": "DDM carton",
+      "info": "Text"
+    },
+    {
+      "key": "name/Code 128",
+      "kind": "name",
+      "page": 1,
+      "source": "Code 128",
+      "translation": "Code 128",
+      "info": "Strichcode"
+    },
+    {
+      "key": "name/ITF-14",
+      "kind": "name",
+      "page": 1,
+      "source": "ITF-14",
+      "translation": "ITF-14",
+      "info": "Strichcode"
+    }
+  ]
+}

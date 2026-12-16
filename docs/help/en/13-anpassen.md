@@ -1,8 +1,10 @@
 # Customizing
 
-You can adapt TANGENTA to the way you work: settings in the Options dialog, custom toolbars, custom shortcuts, the interface language, and the size of icons and bars.
+You can adapt TANGENTA to the way you work: settings in the Options dialog, custom toolbars, custom shortcuts, the interface language, a light or dark color scheme, and the size of icons and bars.
 
 ## The Options dialog {#dlg-options}
+
+Every page of the dialog with all its fields is described in the chapter [Options in Detail](20-optionen.md); `F1` and **?** jump there.
 
 Open **Tools > Options …** (`Ctrl+J`). On the left is a tree of pages; on the right, the selected page with a blue title. At the bottom are the OK, Cancel, and Help buttons.
 
@@ -20,7 +22,7 @@ Settings that apply to your work with TANGENTA, regardless of the document.
 
 | Page | Contents |
 |---|---|
-| General | startup behavior, 'New Document' dialog box, number of undo levels, Language, center dialog boxes, check for new versions at startup |
+| General | startup behavior, 'New Document' dialog box, number of undo levels, Language, color scheme (light or dark), center dialog boxes, check for new versions at startup |
 | Display | tooltips, full-screen preview with page border, default mouse wheel action (zoom or scroll) |
 | Edit | constrain angle (default 15 degrees), edit bitmaps by double-clicking, behavior of new SuperClip frames |
 | Snap to Objects | snapping on and off (`Alt+Z`), snap radius, markers, screen tip, snap to page, snap modes node, edge, and center |
@@ -46,7 +48,7 @@ Settings that belong to the current document.
 | General | fill open curves, view mode, duplicate distance |
 | Page Size | size and orientation, page border, rendering resolution, bleed |
 | Layout | Full Page, Book, Booklet, Tent Card, Side-Fold or Top-Fold, Parallel Fold; facing pages |
-| Label | normal paper or label sheet |
+| Label | normal paper or label sheet (see [Labels](12-dateien.md#labels)) |
 | Background | no background, solid color, or bitmap |
 | Guidelines | show and snap to guidelines, colors; subpages Horizontal, Vertical, Guidelines (slanted), and Presets |
 | Grid | document grid, baseline grid, pixel grid |
@@ -64,11 +66,33 @@ Settings for the entire program.
 |---|---|
 | Print | default print style, print current page only; subpage Driver Compatibility |
 | Bitmap Effects | preview method for bitmap effects, last used values |
+| QR-bill | creditor (account and address) for the Swiss QR-bill, currency and language of new QR-bills (see [below](#dlg-options-qrbill)) |
 | Filters | supported image formats; subpage Associate (associate file types with TANGENTA, on Windows) |
 | Color | spot colors (planned) |
 | Image Search | API keys for the image archives, with test (see [Image Search](10-bildersuche.md)) |
 | AI | AI access, default for "may edit", path to Claude Code (see [AI Assistant](09-ki.md#dlg-ai-accounts)) |
 | Web Search | the AI's search service: SearXNG or Brave Search |
+
+### QR-bill {#dlg-options-qrbill}
+
+The **Global > QR-bill** page contains the details about you as the creditor that a Swiss QR-bill needs. They apply to every QR-bill with **Creditor from the options** – newly inserted ones and those from templates such as **Invoice and quotation (Swiss QR bill)**. How the QR-bill itself works is described under [Swiss QR-bill](07-effekte.md#dlg-qrbill).
+
+| Field | Contents |
+|---|---|
+| **Account (IBAN or QR-IBAN):** | IBAN from Switzerland or Liechtenstein, 21 characters; typed with or without spaces, shown in blocks of four when you leave the field |
+| **Name:** | account holder (company or name), at most 70 characters |
+| **Street and building number:** | in separate fields, as required since November 2025 (structured address) |
+| **Postal code and town:** | postal code without country prefix (8000, not CH-8000), town at most 35 characters |
+| **Country:** | two-letter code, e.g. CH, LI or DE (default CH) |
+| **Currency:** | CHF or EUR for newly inserted QR-bills |
+| **Payment part language:** | **Language of the page** or a fixed language: German, French, Italian, English, Romansh – for newly inserted QR-bills |
+
+TANGENTA checks as you type, with the same rules as the QR-bill: a wrong or missing field gets a red frame, and the reasons appear below it (for example "The IBAN check digits are wrong – please check the IBAN."). "✔ Complete and valid" means everything is correct. With a **QR-IBAN**, a note appears: bills with it need a QR reference and the currency CHF; new QR-bills therefore set the reference type to QR reference right away.
+
+- The details only take effect with **OK**. After that, all QR-bills with **Creditor from the options** follow immediately, also in open documents.
+- They stay local to your user. Saved documents contain a copy so that another computer without its own details shows the same bill; if it has its own, those apply there.
+- Existing QR-bills keep their currency and language; these two defaults only apply when inserting.
+- The **Save in the options** button in the QR-bill dialog also fills in this page.
 
 ## Custom toolbars {#dlg-customize-toolbars}
 
@@ -152,6 +176,23 @@ TANGENTA speaks Deutsch, English, Français, Italiano, Español, Português, and
 You find the same choice under **Tools > Options > Workspace > General** in the "Language:" field.
 
 > **Tip:** The spell-check language is independent of this. It is set under **Tools > Options > Workspace > Text > QuickCorrect** in the "Language:" field.
+
+## Color scheme: light or dark {#color-scheme}
+
+TANGENTA can show its interface light (as before) or dark. Dark is easier on the eyes in low light and makes the drawing stand out more.
+
+1. Open **Tools > Options > Workspace > General**.
+2. In the "Color scheme:" field, choose one of the options:
+
+| Entry | Effect |
+|---|---|
+| Same as system | follows the setting of the operating system (on Windows: **Settings > Personalization > Colors > Choose your default app mode**) and changes along when you change it |
+| Light | light interface (default) |
+| Dark | dark menus, bars, dockers, dialogs, help and title bars; the area around the page becomes dark gray |
+
+3. Click OK. The color scheme changes immediately, without a restart.
+
+In the dark scheme, the page and everything you draw keep their real colors: a white page stays white, and preview images in the dialogs show the drawing as on paper. In the dark scheme, icons are drawn light so that they are clearly visible on the dark bars. In both schemes, text has enough contrast to its background (at least 4.5:1).
 
 ## Interface size
 

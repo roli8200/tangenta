@@ -1,0 +1,807 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Stellenanzeige-Polymechaniker.vte",
+  "sourceHash": "16e27c86fe2feabf",
+  "language": "en",
+  "title": {
+    "source": "Stellenanzeige Polymechaniker",
+    "translation": "Job advertisement (polymechanic)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Störer Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 12 pt fett Sperrung 200 #121A2B"
+      ],
+      "source": [
+        "WIR SUCHEN"
+      ],
+      "translation": [
+        "WE’RE HIRING"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt fett Sperrung 80 #121A2B"
+      ],
+      "source": [
+        "RIEDMATT"
+      ],
+      "translation": [
+        "RIEDMATT"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 5.4 pt Sperrung 160 #5D6576"
+      ],
+      "source": [
+        "PRÄZISION AG"
+      ],
+      "translation": [
+        "PRECISION LTD"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Stellentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 34 pt fett #121A2B"
+      ],
+      "source": [
+        "Polymechaniker"
+      ],
+      "translation": [
+        "Polymechanic"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Pensum",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 10.5 pt #5D6576"
+      ],
+      "source": [
+        "80–100 %  ·  Sirnach TG  ·  ab sofort oder nach Vereinbarung"
+      ],
+      "translation": [
+        "80–100%  ·  Sirnach TG  ·  immediately or by arrangement"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Einleitung",
+      "info": "Mengentext 174×22 mm",
+      "runs": [
+        "Lexend 10 pt #1C2333"
+      ],
+      "source": [
+        "Wir fertigen Präzisionsteile für die Medizinaltechnik und die Uhrenindustrie – in Losgrössen von 1 bis 10 000. Für unser Team in der CNC-Fertigung suchen wir eine Fachperson, die Freude an kniffligen Teilen hat."
+      ],
+      "translation": [
+        "We manufacture precision parts for medical technology and the watch industry – in batch sizes from 1 to 10,000. For our CNC production team we are looking for a skilled professional who enjoys working on tricky parts."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Aufgaben",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 12.5 pt fett #121A2B"
+      ],
+      "source": [
+        "Ihre Aufgaben"
+      ],
+      "translation": [
+        "Your tasks"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Aufgaben",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Programmieren und Einrichten von 5-Achs-Fräszentren"
+      ],
+      "translation": [
+        "Programming and setting up 5-axis milling centres"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/15/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Aufgaben",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Selbstständige Fertigung von Prototypen und Kleinserien"
+      ],
+      "translation": [
+        "Independent production of prototypes and small series"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/15/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Aufgaben",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Messen und Dokumentieren nach ISO 13485"
+      ],
+      "translation": [
+        "Measuring and documenting according to ISO 13485"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/15/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Aufgaben",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Mitarbeit bei der Optimierung von Abläufen und Werkzeugen"
+      ],
+      "translation": [
+        "Helping to optimise processes and tools"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Profil",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 12.5 pt fett #121A2B"
+      ],
+      "source": [
+        "Ihr Profil"
+      ],
+      "translation": [
+        "Your profile"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Profil",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Abgeschlossene Lehre als Polymechaniker EFZ oder gleichwertig"
+      ],
+      "translation": [
+        "Completed apprenticeship as a polymechanic (Federal VET Diploma) or equivalent"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Profil",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Erfahrung in der CAM-Programmierung von Vorteil"
+      ],
+      "translation": [
+        "Experience in CAM programming an advantage"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/16/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Profil",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Exakte, selbstständige Arbeitsweise und Teamgeist"
+      ],
+      "translation": [
+        "Precise, independent way of working and team spirit"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/16/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Profil",
+      "info": "Mengentext 82×58 mm",
+      "runs": [
+        "Lexend 9.3 pt #1C2333"
+      ],
+      "source": [
+        "Gute Deutschkenntnisse in Wort und Schrift"
+      ],
+      "translation": [
+        "Good spoken and written German"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Titel Angebot",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 12.5 pt fett #121A2B"
+      ],
+      "source": [
+        "Wir bieten"
+      ],
+      "translation": [
+        "We offer"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.2 pt fett #121A2B"
+      ],
+      "source": [
+        "4-Tage-Woche"
+      ],
+      "translation": [
+        "4-day week"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.4 pt #5D6576"
+      ],
+      "source": [
+        "möglich ab 90 %"
+      ],
+      "translation": [
+        "possible from 90%"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.2 pt fett #121A2B"
+      ],
+      "source": [
+        "Moderne Maschinen"
+      ],
+      "translation": [
+        "Modern machines"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.4 pt #5D6576"
+      ],
+      "source": [
+        "5-Achs-Zentren, klimatisiert"
+      ],
+      "translation": [
+        "5-axis centres, air-conditioned"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.2 pt fett #121A2B"
+      ],
+      "source": [
+        "Weiterbildung"
+      ],
+      "translation": [
+        "Further training"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.4 pt #5D6576"
+      ],
+      "source": [
+        "bis 5 Tage pro Jahr"
+      ],
+      "translation": [
+        "up to 5 days per year"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Titel 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.2 pt fett #121A2B"
+      ],
+      "source": [
+        "Gratis-Parkplatz"
+      ],
+      "translation": [
+        "Free parking"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kachel Text 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.4 pt #5D6576"
+      ],
+      "source": [
+        "und Bahnhof in 5 Min."
+      ],
+      "translation": [
+        "and station 5 min away"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 11 pt fett #121A2B"
+      ],
+      "source": [
+        "Interessiert? Wir freuen uns auf Ihre Bewerbung."
+      ],
+      "translation": [
+        "Interested? We look forward to receiving your application."
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kontakt",
+      "info": "Mengentext 120×16 mm",
+      "runs": [
+        "Lexend 8.6 pt #1C2333"
+      ],
+      "source": [
+        "Ihre Ansprechperson: Daniela Frei, Leiterin Personal"
+      ],
+      "translation": [
+        "Your contact: Daniela Frei, Head of HR"
+      ]
+    },
+    {
+      "key": "text/36/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kontakt",
+      "info": "Mengentext 120×16 mm",
+      "runs": [
+        "Lexend 8.6 pt #1C2333"
+      ],
+      "source": [
+        "071 969 33 20 · jobs@riedmatt-praezision.ch"
+      ],
+      "translation": [
+        "+41 71 969 33 20 · jobs@riedmatt-precision.ch"
+      ]
+    },
+    {
+      "key": "text/36/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "Kontakt",
+      "info": "Mengentext 120×16 mm",
+      "runs": [
+        "Lexend 8.6 pt #5D6576"
+      ],
+      "source": [
+        "Riedmatt Präzision AG · Fabrikweg 6 · 8370 Sirnach"
+      ],
+      "translation": [
+        "Riedmatt Precision Ltd · Fabrikweg 6 · 8370 Sirnach"
+      ]
+    },
+    {
+      "key": "qr/38/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "QR-Code Bewerbung",
+      "info": "QR-Code (url): url",
+      "source": "https://www.riedmatt-praezision.ch/jobs",
+      "translation": "https://www.riedmatt-precision.ch/jobs"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stellenanzeige",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #5D6576"
+      ],
+      "source": [
+        "Online bewerben"
+      ],
+      "translation": [
+        "Apply online"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Stellenanzeige",
+      "kind": "name",
+      "page": 1,
+      "source": "Stellenanzeige",
+      "translation": "Job ad",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Werkstatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Werkstatt",
+      "translation": "Workshop photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Störer",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer",
+      "translation": "Badge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Störer Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Text",
+      "translation": "Badge text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grund",
+      "translation": "Logo background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Riedmatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Riedmatt",
+      "translation": "Logo Riedmatt",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Logo Dreieck",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Dreieck",
+      "translation": "Logo triangle",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Dreieck 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Dreieck 2",
+      "translation": "Logo triangle 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Logo name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Logo subline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stellentitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stellentitel",
+      "translation": "Job title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pensum",
+      "kind": "name",
+      "page": 1,
+      "source": "Pensum",
+      "translation": "Workload",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgaben",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgaben",
+      "translation": "Tasks",
+      "info": "Text"
+    },
+    {
+      "key": "name/Profil",
+      "kind": "name",
+      "page": 1,
+      "source": "Profil",
+      "translation": "Profile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot Grund",
+      "translation": "Offer background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Angebot",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Angebot",
+      "translation": "Offer title",
+      "info": "Text"
+    },
+    {
+      "key": "names/Kachel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kachel {}",
+      "translation": "Tile {}",
+      "info": "Namensmuster für 4 Objekte (Kachel 1 … Kachel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kachel Akzent {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kachel Akzent {}",
+      "translation": "Tile accent {}",
+      "info": "Namensmuster für 4 Objekte (Kachel Akzent 1 … Kachel Akzent 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kachel Titel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kachel Titel {}",
+      "translation": "Tile title {}",
+      "info": "Namensmuster für 4 Objekte (Kachel Titel 1 … Kachel Titel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kachel Text {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kachel Text {}",
+      "translation": "Tile text {}",
+      "info": "Namensmuster für 4 Objekte (Kachel Text 1 … Kachel Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf",
+      "translation": "Call to action",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Bewerbung",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code Bewerbung",
+      "translation": "QR code application",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Text",
+      "translation": "QR text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusskante",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusskante",
+      "translation": "Footer edge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Subheading"
+    },
+    {
+      "key": "style/paragraph/Aufzählung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Aufzählung",
+      "translation": "Bullet list"
+    }
+  ]
+}

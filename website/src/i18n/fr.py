@@ -17,6 +17,7 @@ T = {
     'help': {'title': 'Guide de l’utilisateur', 'contents': 'Sommaire', 'note': 'L’aide existe en français, allemand, anglais, italien, espagnol, portugais et chinois.'},
     'footer': {'claim': 'Dessin vectoriel libre pour Windows, macOS et Linux.', 'program': 'Programme', 'project': 'Projet',
                'build': 'Compiler soi-même', 'issues': 'Signaler un bug', 'publisher': 'Éditeur', 'license': 'Licence GPLv3',
+               'developer': 'Développé par Roland Käser',
                'fine': 'TANGENTA est un logiciel libre sous licence GPLv3. Photos de la recherche d’images : Wikimedia Commons, licences indiquées sur chaque vignette.'},
     'final': {'h2': 'À vos crayons.', 'p': 'Gratuit, pour Windows, macOS et Linux, avec IA.', 'gh': 'Voir sur GitHub'},
     'providers_short': ['Claude via votre abonnement', 'Claude API', 'OpenAI', 'Gemini', 'DeepSeek', 'Ollama', 'LiteLLM'],

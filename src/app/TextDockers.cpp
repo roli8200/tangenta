@@ -5,6 +5,7 @@
 #include "ColorDialog.h"
 #include "Editor.h"
 #include "ExpressionSpinBox.h"
+#include "Icons.h"
 #include "StyleSheet.h"
 #include "TextTool.h"
 
@@ -43,6 +44,26 @@ TextTool* activeTextTool(Canvas& canvas)
 }
 
 } // namespace
+
+bool applyTextStyleAtCursor(Canvas& canvas, const StyleSheet& sheet, const QString& kind, const QString& name)
+{
+    TextTool* tool = activeTextTool(canvas);
+    if (!tool || (kind != QLatin1String("paragraph") && kind != QLatin1String("character")))
+        return false;
+    if (kind == QLatin1String("character")) {
+        tool->applyFormat([&](CharFormat& f) { sheet.applyCharacter(f, name); });
+    } else {
+        tool->applyParagraphFormat([&](TextParagraph& p) { sheet.applyParagraph(p, name); });
+        if (const ParagraphStyle* s = sheet.paragraph(name))
+            tool->applyFormatToParagraphs([s, &sheet](CharFormat& f) {
+                if (f.style.isEmpty()) {
+                    f = s->chars;
+                    sheet.resolveColor(f);
+                }
+            });
+    }
+    return true;
+}
 
 // --- Texteigenschaften ----------------------------------------------------------------------------
 
@@ -320,11 +341,17 @@ StylesDocker::StylesDocker(Editor& editor, Canvas& canvas, QWidget* parent)
     connect(m_list, &QListWidget::itemDoubleClicked, this, [this] { applyCurrent(true); });
     connect(m_list, &QListWidget::currentRowChanged, this, [this] {
         const bool any = !currentName().isEmpty();
-        m_redefine->setEnabled(any);
+        // Durch das CI gesperrt (ROKA 07.12.2026): zuweisen und ansehen ja, ändern, umbenennen, löschen nein
+        QString by;
+        const bool locked = any && m_editor.isStyleCiLocked(kind(), currentName(), &by);
+        const QString tip = locked ? Editor::ciLockedText(by) : QString();
+        for (QPushButton* b : {m_redefine, m_rename, m_delete}) {
+            b->setEnabled(any && !locked);
+            b->setToolTip(tip);
+        }
         m_apply->setEnabled(any);
         m_applyStroke->setEnabled(any);
-        m_rename->setEnabled(any);
-        m_delete->setEnabled(any);
+        m_edit->setToolTip(locked ? tip + tr(" – nur ansehen") : QString());
     });
     connect(m_new, &QPushButton::clicked, this, &StylesDocker::create);
     connect(m_redefine, &QPushButton::clicked, this, &StylesDocker::redefine);
@@ -361,9 +388,30 @@ void StylesDocker::refresh()
     const QString k = kind();
     QSignalBlocker block(m_list);
     m_list->clear();
-    auto add = [&](const QString& name, const QString& detail, const QIcon& icon = {}) {
-        auto* item = new QListWidgetItem(icon, detail.isEmpty() ? name : QStringLiteral("%1  (%2)").arg(name, detail), m_list);
+    const ci::Link link = m_editor.ciLink();
+    const std::optional<ci::Kind> ciKind = k == QLatin1String("paragraph") ? std::optional(ci::Kind::Paragraph)
+                                           : k == QLatin1String("character") ? std::optional(ci::Kind::Character)
+                                           : k == QLatin1String("color")     ? std::optional(ci::Kind::Color)
+                                                                             : std::nullopt;
+    auto add = [&](const QString& name, const QString& detail, const QIcon& swatchIcon = {}) {
+        // Stile aus dem CI: Herkunft im Tooltip, gesperrte mit Schloss (ROKA 07.12.2026)
+        const ci::ResolvedElement* fromCi = ciKind ? link.find(*ciKind, name) : nullptr;
+        QIcon itemIcon = swatchIcon;
+        if (fromCi && fromCi->element.locked) {
+            QPixmap pm(swatchIcon.isNull() ? QPixmap(16, 16) : swatchIcon.pixmap(16, 16));
+            if (swatchIcon.isNull())
+                pm.fill(Qt::transparent);
+            QPainter painter(&pm);
+            painter.drawPixmap(swatchIcon.isNull() ? QRect(0, 0, 16, 16) : QRect(6, 6, 10, 10), icon(QStringLiteral("lock")).pixmap(16, 16));
+            itemIcon = QIcon(pm);
+        }
+        QString text = detail.isEmpty() ? name : QStringLiteral("%1  (%2)").arg(name, detail);
+        if (fromCi)
+            text += QStringLiteral("  · ") + tr("aus CI");
+        auto* item = new QListWidgetItem(itemIcon, text, m_list);
         item->setData(Qt::UserRole, name);
+        if (fromCi)
+            item->setToolTip(fromCi->originText());
         if (name == keep)
             m_list->setCurrentItem(item);
     };
@@ -417,20 +465,8 @@ void StylesDocker::applyCurrent(bool fill)
         return;
     const QString k = kind();
     // Im Textwerkzeug: nur auf die markierten Zeichen bzw. Absätze
-    if (TextTool* tool = activeTextTool(m_canvas); tool && (k == QLatin1String("paragraph") || k == QLatin1String("character"))) {
-        const StyleSheet sheet = m_editor.styles();
-        if (k == QLatin1String("character")) {
-            tool->applyFormat([&](CharFormat& f) { sheet.applyCharacter(f, name); });
-        } else {
-            tool->applyParagraphFormat([&](TextParagraph& p) { sheet.applyParagraph(p, name); });
-            if (const ParagraphStyle* s = sheet.paragraph(name))
-                tool->applyFormatToParagraphs([s](CharFormat& f) {
-                    if (f.style.isEmpty())
-                        f = s->chars;
-                });
-        }
+    if (applyTextStyleAtCursor(m_canvas, m_editor.styles(), k, name))
         return;
-    }
     m_editor.applyStyle(k, name, fill);
 }
 
@@ -440,7 +476,7 @@ bool StylesDocker::editTextStyle(const QString& original)
     const QString k = kind();
     const bool para = k == QLatin1String("paragraph");
     const StyleSheet sheet = m_editor.styles();
-    CharFormat chars = m_editor.shapeDefaults().paragraphText;
+    CharFormat chars = m_editor.textDefaults(TextObject::Kind::Paragraph);
     TextParagraph paragraph;
     if (para && sheet.paragraph(original)) {
         chars = sheet.paragraph(original)->chars;

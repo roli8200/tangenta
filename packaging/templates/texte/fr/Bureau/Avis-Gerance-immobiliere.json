@@ -1,0 +1,741 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Aushang-Hausverwaltung-Mitteilung.vte",
+  "sourceHash": "64756df99381074d",
+  "language": "fr",
+  "title": {
+    "source": "Aushang Hausverwaltung (Mitteilung)",
+    "translation": "Avis – Gérance immobilière"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Verwaltung",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 11 pt #1D4E89"
+      ],
+      "source": [
+        "Verwaltung Seeblick AG"
+      ],
+      "translation": [
+        "Gérance Beau-Lac SA"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Verwaltung Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 7.6 pt #596577"
+      ],
+      "source": [
+        "Liegenschaftsverwaltung · Talbrunnen"
+      ],
+      "translation": [
+        "Gérance immobilière · Cully"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Adressat",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8.4 pt fett #1B2430"
+      ],
+      "source": [
+        "Mitteilung an alle Mieter"
+      ],
+      "translation": [
+        "Avis à tous les locataires"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Liegenschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8.4 pt #596577"
+      ],
+      "source": [
+        "Liegenschaft Birkenweg 4–8"
+      ],
+      "translation": [
+        "Immeubles Chemin des Bouleaux 4–8"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 8 pt Sperrung 160 #E4572E"
+      ],
+      "source": [
+        "WICHTIGE MITTEILUNG"
+      ],
+      "translation": [
+        "AVIS IMPORTANT"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 30 pt fett Sperrung -10 #1B2430"
+      ],
+      "source": [
+        "Kein Warmwasser"
+      ],
+      "translation": [
+        "Pas d’eau chaude"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #596577"
+      ],
+      "source": [
+        "wegen Ersatz des zentralen Boilers im Untergeschoss"
+      ],
+      "translation": [
+        "en raison du remplacement du chauffe-eau central au sous-sol"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Datum Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 7 pt Sperrung 180 #BFD0E6"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUAND"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 14.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Dienstag, 13. April"
+      ],
+      "translation": [
+        "Mardi 13 avril"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 10.5 pt #FFFFFF"
+      ],
+      "source": [
+        "08.00 bis ca. 16.00 Uhr"
+      ],
+      "translation": [
+        "De 8 h à 16 h environ"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Ort Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 7 pt Sperrung 180 #1D4E89"
+      ],
+      "source": [
+        "BETROFFEN"
+      ],
+      "translation": [
+        "CONCERNÉS"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Betroffen",
+      "info": "Mengentext 74×20 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt fett #1B2430"
+      ],
+      "source": [
+        "Alle Wohnungen Birkenweg 4, 6 und 8 sowie die Waschküchen"
+      ],
+      "translation": [
+        "Tous les appartements du chemin des Bouleaux 4, 6 et 8 ainsi que les buanderies"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Hinweise Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 12.5 pt #1D4E89"
+      ],
+      "source": [
+        "Was bedeutet das für Sie?"
+      ],
+      "translation": [
+        "Qu’est-ce que cela signifie pour vous ?"
+      ],
+      "style": "Titel klein"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Hinweis",
+      "info": "Mengentext 162×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt fett #1B2430",
+        "Atkinson Hyperlegible 10.5 pt #1B2430"
+      ],
+      "source": [
+        "Kaltwasser fliesst normal. ",
+        "Nur das warme Wasser ist während der Arbeiten abgestellt."
+      ],
+      "translation": [
+        "L’eau froide coule normalement. ",
+        "Seule l’eau chaude est coupée pendant les travaux."
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Hinweis",
+      "info": "Mengentext 162×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt fett #1B2430",
+        "Atkinson Hyperlegible 10.5 pt #1B2430"
+      ],
+      "source": [
+        "Waschküchen bleiben geschlossen. ",
+        "Bitte planen Sie Ihre Wäsche am Vortag oder am Mittwoch."
+      ],
+      "translation": [
+        "Les buanderies restent fermées. ",
+        "Merci de prévoir votre lessive la veille ou le mercredi."
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Hinweis",
+      "info": "Mengentext 162×14 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt fett #1B2430",
+        "Atkinson Hyperlegible 10.5 pt #1B2430"
+      ],
+      "source": [
+        "Warmwasserhahnen geschlossen halten. ",
+        "Nach den Arbeiten kann kurz Luft im Leitungsnetz sein – Hahnen dann einige Sekunden laufen lassen."
+      ],
+      "translation": [
+        "Gardez les robinets d’eau chaude fermés. ",
+        "Après les travaux, il peut y avoir un peu d’air dans les conduites – laissez alors couler les robinets quelques secondes."
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Kontakt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 12.5 pt #1D4E89"
+      ],
+      "source": [
+        "Fragen?"
+      ],
+      "translation": [
+        "Des questions ?"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Hauswart",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 10 pt fett #1B2430"
+      ],
+      "source": [
+        "Hauswart Peter Ammann"
+      ],
+      "translation": [
+        "Concierge Pierre Aubert"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Hauswart Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.4 pt #1B2430"
+      ],
+      "source": [
+        "079 555 62 18 · Mo–Fr 7–17 Uhr"
+      ],
+      "translation": [
+        "079 555 62 18 · lu–ve 7 h–17 h"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Notfall Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8 pt #596577"
+      ],
+      "source": [
+        "Notfall ausserhalb der Bürozeiten"
+      ],
+      "translation": [
+        "Urgences en dehors des heures de bureau"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Notfall Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 13 pt #1B2430"
+      ],
+      "source": [
+        "052 555 90 90"
+      ],
+      "translation": [
+        "021 555 90 90"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Mitteilung",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.2 pt #596577"
+      ],
+      "source": [
+        "Vielen Dank für Ihr Verständnis. Verwaltung Seeblick AG · Seestrasse 41 · 8997 Talbrunnen · info@seeblick-verwaltung.ch"
+      ],
+      "translation": [
+        "Merci de votre compréhension. Gérance Beau-Lac SA · Route du Lac 41 · 1096 Cully · info@gerance-beaulac.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Mitteilung",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitteilung",
+      "translation": "Avis",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Dach",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach",
+      "translation": "Toit",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Haus",
+      "kind": "name",
+      "page": 1,
+      "source": "Haus",
+      "translation": "Maison",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tür",
+      "kind": "name",
+      "page": 1,
+      "source": "Tür",
+      "translation": "Porte",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verwaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Verwaltung",
+      "translation": "Société",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verwaltung Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Verwaltung Zusatz",
+      "translation": "Sous-titre société",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adressat",
+      "kind": "name",
+      "page": 1,
+      "source": "Adressat",
+      "translation": "Destinataires",
+      "info": "Text"
+    },
+    {
+      "key": "name/Liegenschaft",
+      "kind": "name",
+      "page": 1,
+      "source": "Liegenschaft",
+      "translation": "Immeuble",
+      "info": "Text"
+    },
+    {
+      "key": "name/Illustration Wohnhaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Wohnhaus",
+      "translation": "Illustration immeuble",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelkarte",
+      "translation": "Carte titre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Warnkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Warnkante",
+      "translation": "Bord d’alerte",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Accroche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tropfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Tropfen",
+      "translation": "Goutte",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Durchgestrichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Durchgestrichen",
+      "translation": "Barré",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Feld",
+      "translation": "Cadre date",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Label",
+      "translation": "Libellé date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Heure",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Feld",
+      "translation": "Cadre lieu",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ort Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Label",
+      "translation": "Libellé lieu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betroffen",
+      "kind": "name",
+      "page": 1,
+      "source": "Betroffen",
+      "translation": "Concernés",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweise Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweise Titel",
+      "translation": "Titre consignes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Kreis",
+      "translation": "Cercle numéro",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Numéro",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Consigne",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kontakt Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt Titel",
+      "translation": "Titre contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hauswart",
+      "kind": "name",
+      "page": 1,
+      "source": "Hauswart",
+      "translation": "Concierge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hauswart Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Hauswart Telefon",
+      "translation": "Téléphone concierge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfall Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Feld",
+      "translation": "Cadre urgence",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Notfall Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Label",
+      "translation": "Libellé urgence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfall Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Nummer",
+      "translation": "Numéro d’urgence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Titel klein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel klein",
+      "translation": "Petit titre"
+    },
+    {
+      "key": "style/paragraph/Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Text",
+      "translation": "Texte"
+    }
+  ]
+}

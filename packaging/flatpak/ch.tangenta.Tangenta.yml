@@ -12,6 +12,7 @@ finish-args:
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
+  # Grafikkarte: Qt-Zeichnung, Raytracer und die KI-Modelle (WebGPU über Vulkan)
   - --device=dri
   # KI-Anbieter und Bildersuche
   - --share=network
@@ -36,6 +37,20 @@ modules:
         url: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg
         sha256: a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db
         strip-components: 0
+  # WebGPU-Erweiterung (MIT) von ONNX Runtime: KI-Modelle auf der Grafikkarte über Vulkan (Treiber aus den GL-Erweiterungen
+  # der Laufzeit). TANGENTA meldet sie zur Laufzeit an; ohne Grafikkarte rechnet alles auf dem Prozessor
+  - name: onnxruntime-webgpu
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 runtimes/linux-x64/native/libonnxruntime_providers_webgpu.so /app/lib/libonnxruntime_providers_webgpu.so
+      - install -Dm644 LICENSE /app/share/licenses/ch.tangenta.Tangenta/ONNXRuntime-WebGPU-MIT.txt
+      - install -Dm644 ThirdPartyNotices.txt /app/share/licenses/ch.tangenta.Tangenta/ONNXRuntime-WebGPU-ThirdPartyNotices.txt
+    sources:
+      - type: archive
+        archive-type: zip
+        url: https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.ep.webgpu/0.6.0/microsoft.ml.onnxruntime.ep.webgpu.0.6.0.nupkg
+        sha256: ec1123d85edff3dd4aa6ed40adcf55df6d69c60319f4430732d930e3db5f83e7
+        strip-components: 0
   - name: tangenta
     buildsystem: cmake-ninja
     builddir: true
@@ -47,9 +62,11 @@ modules:
         - --share=network
     post-install:
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/linux/tangenta-mime.xml /app/share/mime/packages/ch.tangenta.Tangenta.xml
+      - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/third_party/tweetnacl/LICENSE /app/share/licenses/ch.tangenta.Tangenta/TweetNaCl-PublicDomain.txt
       - install -Dm644 $FLATPAK_BUILDER_BUILDDIR/packaging/flatpak/ch.tangenta.Tangenta.metainfo.xml /app/share/metainfo/ch.tangenta.Tangenta.metainfo.xml
-      # Mitgelieferte Vorlagen: globaler Vorlagenordner im Flatpak (templates::defaultGlobalFolder)
-      - cd $FLATPAK_BUILDER_BUILDDIR/packaging/templates && find . -name '*.vte' -exec install -Dm644 {} /app/share/tangenta/vorlagen/{} \;
+      # Mitgelieferte Vorlagen: globaler Vorlagenordner im Flatpak (templates::defaultGlobalFolder), alle vier
+      # Sprachen nach vorlagen/<sprache>/<Kategorie>; TANGENTA zeigt die der Oberflächensprache (ROKA 07.12.2026)
+      - cd $FLATPAK_BUILDER_BUILDDIR/packaging/templates && find de en fr it -name '*.vte' -exec install -Dm644 {} /app/share/tangenta/vorlagen/{} \;
     sources:
       - type: dir
         path: ../..

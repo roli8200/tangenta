@@ -3,9 +3,11 @@
 #include "DrawObject.h"
 
 #include <QMap>
+#include <QPainterPath>
 #include <QSizeF>
 #include <QStringList>
 
+#include <functional>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -39,11 +41,17 @@ QStringList errorCorrectionLabels();
 struct Matrix {
     int size = 0;    // Module je Seite (21 … 177), 0 = nichts kodiert
     int version = 0; // 1 … 40
+    int errorCorrection = -1; // tatsächliche Stufe (0 = L … 3 = H)
     std::vector<bool> dark;
     bool at(int x, int y) const { return x >= 0 && y >= 0 && x < size && y < size && dark[std::size_t(y * size + x)]; }
 };
-// Leere Matrix, wenn der Text zu lang ist (error nennt dann den Grund)
-Matrix encode(const QString& text, int errorCorrection, QString* error = nullptr);
+// Leere Matrix, wenn der Text zu lang ist (error nennt dann den Grund). Ohne boost bleibt die Fehlerkorrektur genau
+// die verlangte Stufe, und der Text wird als UTF-8-Bytes kodiert (Swiss QR Code: Stufe M, Byte-Modus)
+Matrix encode(const QString& text, int errorCorrection, QString* error = nullptr, bool boost = true);
+
+// Umriss der dunklen Module als geschlossene Polygone (WindingFill, ohne Haarlinien zwischen Nachbarmodulen);
+// include wählt die Module, corner bildet eine Modulecke (x, y) auf lokale Koordinaten ab
+QPainterPath traceModules(const Matrix& m, const std::function<bool(int, int)>& include, const std::function<QPointF(int, int)>& corner);
 
 } // namespace qr
 

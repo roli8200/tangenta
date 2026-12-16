@@ -1,0 +1,708 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Namensschilder-Schulzimmer.vte",
+ "sourceHash": "530e66826e4d3652",
+ "language": "fr",
+ "title": {
+  "source": "Namensschilder – Schulzimmer",
+  "translation": "Étiquettes prénoms – Classe"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Léa"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #d9875a"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 4P · École des Vignes"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Léa"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #d9875a"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 4P · École des Vignes"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Hugo"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #a98557"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 4P · École des Vignes"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 40 pt #3b3a4a"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Hugo"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Pult-Zeltkarten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 12 pt fett #a98557"
+   ],
+   "source": [
+    "Klasse 2a · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 4P · École des Vignes"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 17 pt fett #3b3a4a"
+   ],
+   "source": [
+    "Garderoben- und Fachschilder"
+   ],
+   "translation": [
+    "Étiquettes vestiaire et casiers"
+   ]
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredoka 10.5 pt #7a7889"
+   ],
+   "source": [
+    "Ausschneiden, laminieren und mit Klebeband befestigen."
+   ],
+   "translation": [
+    "Découper, plastifier et fixer avec du ruban adhésif."
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Léa"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Hugo"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Elin"
+   ],
+   "translation": [
+    "Chloé"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Leon"
+   ],
+   "translation": [
+    "Louis"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Sofia"
+   ],
+   "translation": [
+    "Zoé"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Nathan"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Emma"
+   ],
+   "translation": [
+    "Emma"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Garderobenschilder",
+   "object": "Name Schild",
+   "info": "Grafiktext",
+   "runs": [
+    "Playwrite DE Grund 26 pt #3b3a4a"
+   ],
+   "source": [
+    "Jonas"
+   ],
+   "translation": [
+    "Lucas"
+   ],
+   "style": "Name Schild"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Pult-Zeltkarten",
+   "kind": "name",
+   "page": 1,
+   "source": "Pult-Zeltkarten",
+   "translation": "Chevalets de pupitre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Zeltkarten",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarten",
+   "translation": "Chevalets",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeltkarte Lena",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarte Lena",
+   "translation": "Chevalet Léa",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche",
+   "translation": "Surface",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Zierrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierrahmen",
+   "translation": "Cadre décoratif",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Bildkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildkreis",
+   "translation": "Cercle image",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Fuchs",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuchs",
+   "translation": "Renard",
+   "info": "SuperClip, Bild (6×)"
+  },
+  {
+   "key": "name/Fuchs Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuchs Rahmen",
+   "translation": "Cadre renard",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Prénom",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Complément",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zeltkarte Noah",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarte Noah",
+   "translation": "Chevalet Hugo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Igel",
+   "kind": "name",
+   "page": 1,
+   "source": "Igel",
+   "translation": "Hérisson",
+   "info": "SuperClip, Bild (6×)"
+  },
+  {
+   "key": "name/Igel Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Igel Rahmen",
+   "translation": "Cadre hérisson",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Hilfslinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien",
+   "translation": "Repères",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Ligne de pliage",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Ligne de coupe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Garderobenschilder",
+   "kind": "name",
+   "page": 2,
+   "source": "Garderobenschilder",
+   "translation": "Étiquettes vestiaire",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Schilder",
+   "kind": "name",
+   "page": 2,
+   "source": "Schilder",
+   "translation": "Étiquettes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schild Lena",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Lena",
+   "translation": "Étiquette Léa",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Name Schild",
+   "kind": "name",
+   "page": 2,
+   "source": "Name Schild",
+   "translation": "Prénom étiquette",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Schild Noah",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Noah",
+   "translation": "Étiquette Hugo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schild Elin",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Elin",
+   "translation": "Étiquette Chloé",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Eule",
+   "kind": "name",
+   "page": 2,
+   "source": "Eule",
+   "translation": "Chouette",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Eule Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Eule Rahmen",
+   "translation": "Cadre chouette",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Leon",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Leon",
+   "translation": "Étiquette Louis",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hase",
+   "kind": "name",
+   "page": 2,
+   "source": "Hase",
+   "translation": "Lapin",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Hase Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Hase Rahmen",
+   "translation": "Cadre lapin",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Sofia",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Sofia",
+   "translation": "Étiquette Zoé",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bär",
+   "kind": "name",
+   "page": 2,
+   "source": "Bär",
+   "translation": "Ours",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bär Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bär Rahmen",
+   "translation": "Cadre ours",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Luca",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Luca",
+   "translation": "Étiquette Nathan",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Reh",
+   "kind": "name",
+   "page": 2,
+   "source": "Reh",
+   "translation": "Faon",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Reh Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Reh Rahmen",
+   "translation": "Cadre faon",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Emma",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Emma",
+   "translation": "Étiquette Emma",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Frosch",
+   "kind": "name",
+   "page": 2,
+   "source": "Frosch",
+   "translation": "Grenouille",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Frosch Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Frosch Rahmen",
+   "translation": "Cadre grenouille",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schild Jonas",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Jonas",
+   "translation": "Étiquette Lucas",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schnecke",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnecke",
+   "translation": "Escargot",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Schnecke Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnecke Rahmen",
+   "translation": "Cadre escargot",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittmarken",
+   "translation": "Traits de coupe",
+   "info": "Ebene, Gruppe (9×)"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Prénom"
+  },
+  {
+   "key": "style/paragraph/Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zusatz",
+   "translation": "Complément"
+  },
+  {
+   "key": "style/paragraph/Name Schild",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name Schild",
+   "translation": "Prénom étiquette"
+  }
+ ]
+}

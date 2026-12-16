@@ -85,6 +85,13 @@ public:
     // Hinweis aus dem Laden (z.B. reparierte doppelte Ids); leer = nichts. Nur im Speicher.
     QString loadNotice() const { return m_loadNotice; }
     void setLoadNotice(const QString& notice) { m_loadNotice = notice; }
+    // Vorlage (ROKA 07.12.2026): Anzeigename im Vorlagen-Dialog und Sprache (de, en, fr …) aus manifest.json; beim
+    // Laden übernommen, beim Speichern wieder ins Manifest geschrieben. Leer = keine Angabe (Titel aus dem Dateinamen).
+    // Nicht Teil des Dokuments (kein Rückgängig); Datumsfelder und QR-Zahlteil einer Vorlage folgen aber ihrer Sprache.
+    QString templateTitle() const { return m_templateTitle; }
+    void setTemplateTitle(const QString& title) { m_templateTitle = title; }
+    QString templateLanguage() const { return m_templateLanguage; }
+    void setTemplateLanguage(const QString& code);
     // Stile des Dokuments (Optionen der Masterseite, Schlüssel «styles»)
     StyleSheet styles() const;
     // Eigene Farben der Dokumentpalette (ROKA 03.12.; Optionen der Masterseite, Schlüssel «palette», Hex-Werte)
@@ -94,6 +101,7 @@ public:
     //                                     Seite, sonst der letzte davor
     //  date[:<Format>]                    heutiges Datum (Format wie QDate, sonst kurz in der Sprache)
     //  file                               Dateiname ohne Endung (setFileName)
+    //  ci:<Name>                          Textvariable aus dem verknüpften CI (CiCascade.h)
     QString variableValue(int page, const QString& spec) const;
     // Absätze eines Stils in Lesereihenfolge: Seite (0-basiert) und Text; zwischengespeichert bis zur nächsten Änderung
     struct StyledParagraph {
@@ -137,6 +145,9 @@ public:
 
     bool isModified() const { return !m_history.isClean(); }
     void setClean();
+    // Abgeleitete Stände (Textfluss, Klone, platzierte Seiten) neu bestimmen und changed() melden, ohne Verlauf und
+    // ohne das Dokument als geändert zu markieren (z.B. eine verknüpfte Datei hat sich geändert)
+    void refreshDerived();
 
 signals:
     // Nach jeder abgeschlossenen Transaktion, nach Undo und Redo
@@ -172,6 +183,7 @@ private:
     History m_history;
     bool m_inTransaction = false;
     QString m_loadNotice;
+    QString m_templateTitle, m_templateLanguage;
     QString m_language; // aktive Sprache, leer = Originalsprache
     // Zwischenspeicher: Seiten der aktiven Sprache, Originalseiten, Index je Seiten-Id
     mutable bool m_listDirty = true;

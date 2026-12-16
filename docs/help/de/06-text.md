@@ -80,16 +80,16 @@ Während Sie tippen, wirken beide Befehle auf den Absatz mit der Schreibmarke bz
 - **Anordnen > Kombination aufheben** (`Strg+K`) teilt Grafiktext auf: mehrzeiliger Text in Zeilen, eine Zeile in Wörter, ein Wort in einzelne Zeichen. Die Teile bleiben Text und stehen an derselben Stelle.
 - **Anordnen > In Kurven konvertieren** (`Strg+Q`) macht aus Text Kurven. Danach lässt sich der Text nicht mehr bearbeiten, aber jeder Buchstabe mit dem Formwerkzeug verformen.
 
-### Text suchen und ersetzen
+### Text suchen und ersetzen {#dlg-replace-text}
 
 - **Bearbeiten > Alles auswählen > Text** wählt alle Textobjekte aus.
-- **Bearbeiten > Suchen und ersetzen > Text ersetzen …** ersetzt einen Text im ganzen Dokument.
+- **Bearbeiten > Suchen und ersetzen > Text ersetzen …** ersetzt einen Text im ganzen Dokument. Im Dialog geben Sie **Suchen nach:** und **Ersetzen durch:** ein; **Gross-/Kleinschreibung beachten** und **Nur ganze Wörter** grenzen die Suche ein. **Alle ersetzen** ersetzt jede Fundstelle, die Statusleiste meldet die Anzahl. Ein `Strg+Z` nimmt alles zurück.
 
 [Video: Immobilien-Flyer komplett gestalten – Fotofelder, SuperClip und Typografie](https://www.youtube.com/watch?v=2BEWZDCxU9A)
 
-## Abstände, Einzüge und Spalten {#docker-text}
+## Andockfenster Texteigenschaften: Abstände, Einzüge und Spalten {#docker-text}
 
-Das Andockfenster **Texteigenschaften** (**Fenster > Andockfenster > Texteigenschaften**) stellt Abstände und Spalten ein. Beim Bearbeiten im Textwerkzeug wirkt es auf die markierten Zeichen bzw. die Absätze mit der Schreibmarke, sonst auf die ganzen gewählten Texte.
+Das Andockfenster **Texteigenschaften** (**Fenster > Andockfenster > Texteigenschaften**) stellt Zeichenabstand, Absatz, Spalten und Textumfluss ein. Beim Bearbeiten im Textwerkzeug wirkt es auf die markierten Zeichen bzw. die Absätze mit der Schreibmarke, sonst auf die ganzen gewählten Texte.
 
 | Einstellung | Wirkung |
 |---|---|
@@ -98,6 +98,7 @@ Das Andockfenster **Texteigenschaften** (**Fenster > Andockfenster > Texteigensc
 | **Abstand vor:** / **Abstand nach:** | Leerraum vor bzw. nach dem Absatz in Punkt (vor dem ersten Absatz eines Rahmens gilt kein Abstand) |
 | **Einzug links:** / **Einzug rechts:** | Abstand des Absatzes vom Rahmenrand in mm |
 | **Erste Zeile:** | zusätzlicher Einzug der ersten Zeile; negative Werte ergeben einen hängenden Einzug |
+| **Grundlinienraster:** | wie der Absatz dem [Grundlinienraster](#baseline-grid) des Dokuments folgt: **Alle Zeilen**, **Nur erste Zeile** oder **Nicht ausrichten** |
 | **Hurenkinder und Schusterjungen vermeiden** / **Mindestens:** | bricht ein Absatz in die nächste Spalte oder den nächsten verknüpften Rahmen um, bleiben am Anfang und am Ende mindestens so viele Zeilen beisammen (2 bis 5). Ein **Schusterjunge** (erste Zeile allein unten) zieht den ganzen Absatz hinüber, gegen ein **Hurenkind** (letzte Zeile allein oben) wandern weitere Zeilen mit. Ebenso gilt ein **einzelnes Wort allein auf der letzten Zeile** eines Absatzes als Hurenkind: TANGENTA nimmt dann das vorletzte Wort mit auf die letzte Zeile. Neue Mengentexte haben die Einstellung mit 2 Zeilen eingeschaltet; sie gehört auch zu den Absatzstilen. |
 | **Letzter Tabulator rechtsbündig am Rand** / **Füllzeichen:** | der letzte Tabulator im Absatz springt rechtsbündig an den Rahmenrand; Punkte, Linie oder Striche füllen die Lücke (Inhaltsverzeichnis, Preisliste: «Kaffee ....... 4.50») |
 | **Rahmen** – **Spalten:** / **Spaltenabstand:** | teilt einen Mengentextrahmen in gleich breite Spalten; der Text fliesst von Spalte zu Spalte und danach in verknüpfte Rahmen |
@@ -120,19 +121,7 @@ Stile speichern Formatierungen unter einem Namen. Ändern Sie einen Stil, änder
 - **Objektstile**: Füllung und Kontur einer Form.
 - **Farbstile**: eine benannte Farbe für Füllung oder Kontur.
 
-**Absatz- und Zeichenstile** legen Sie mit **Neu …** an und ändern sie mit **Bearbeiten …**. Ein Dialog zeigt alle
-Eigenschaften:
-
-- **Name**, **Ausgehend von** (übernimmt die Werte eines bestehenden Stils als Ausgangspunkt) und **Stil für folgenden
-  Absatz** (nach Enter am Ende eines solchen Absatzes geht es in diesem Stil weiter, z. B. nach «Überschrift 1» mit
-  «Fliesstext»).
-- **Schrift**: Schriftart, Grösse, fett, kursiv, unterstrichen, Schriftfarbe (oder **Farbe des Objekts**), Zeichenabstand.
-- **Absatz** (nur Absatzstile): Ausrichtung, Zeilenabstand, Abstand vor und nach, Einzüge, Aufzählungszeichen, Initiale,
-  **Hurenkinder und Schusterjungen vermeiden** und **Letzter Tabulator rechtsbündig am Rand** mit Füllzeichen.
-- Eine **Vorschau** und eine Zeile mit allen Werten.
-
-Ist beim Anlegen ein Text ausgewählt oder in Bearbeitung, übernimmt der Dialog dessen Format und weist den neuen Stil
-gleich zu. Ändern Sie einen Stil mit **Bearbeiten …**, folgen alle Texte mit diesem Stil.
+**Absatz- und Zeichenstile** legen Sie mit **Neu …** an und ändern sie mit **Bearbeiten …** im [Stil-Dialog](#dlg-style).
 
 So arbeiten Sie mit Objekt- und Farbstilen:
 
@@ -142,6 +131,40 @@ So arbeiten Sie mit Objekt- und Farbstilen:
 4. Um einen Stil zu ändern, formatieren Sie ein Objekt mit diesem Stil um, wählen es aus und klicken auf **Neu festlegen**. Alle Objekte mit diesem Stil folgen.
 
 Bei Farbstilen legt **Neu …** die Farbe über den Farbdialog fest; **Als Füllung** und **Als Kontur** weisen sie zu, **Farbe ändern …** ändert sie für alle Objekte. **Umbenennen …** und **Löschen** gibt es für alle Arten; nach dem Löschen behalten die Objekte ihr Aussehen, sie hängen nur nicht mehr am Stil. Stile werden im Dokument gespeichert, und jede Änderung lässt sich rückgängig machen.
+
+### Stil-Dialog {#dlg-style}
+
+**Neu …** bzw. **Bearbeiten …** im Andockfenster **Stile** öffnet den Dialog **Neuer Absatzstil** / **Absatzstil ändern** bzw. **Neuer Zeichenstil** / **Zeichenstil ändern**. Ist beim Anlegen ein Text ausgewählt oder in Bearbeitung, übernimmt der Dialog dessen Format und weist den neuen Stil gleich zu. Ändern Sie einen Stil, folgen alle Texte mit diesem Stil.
+
+**Eigenschaften**
+
+| Feld | Wirkung |
+|---|---|
+| **Name:** | Name des Stils, z. B. «Überschrift 1» bzw. «Hervorhebung» |
+| **Ausgehend von:** | übernimmt die Werte eines bestehenden Stils als Ausgangspunkt; **(keiner – Werte unten)** |
+| **Stil für folgenden Absatz:** | nur Absatzstile: nach Enter am Ende eines Absatzes mit diesem Stil geht es in diesem Stil weiter, z. B. nach «Überschrift 1» mit «Fliesstext»; **(derselbe Stil)** |
+
+**Formatierung**
+
+| Feld | Wirkung |
+|---|---|
+| Schrift und **Schriftgrösse** | Schriftart (Liste mit Suche) und Grösse in Punkt |
+| **Fett**, **Kursiv**, **Unterstrichen** | Schnitt und Unterstreichung |
+| **Schriftfarbe** | **Farbe wählen …** oder **Farbe des Objekts**: ohne eigene Farbe nimmt der Text die Füllung des Textobjekts |
+| Ausrichtung | nur Absatzstile: **Links**, **Zentriert**, **Rechts**, **Blocksatz** |
+| Zeilenabstand | nur Absatzstile: **Zeilenabstand einfach**, **Zeilenabstand 1,5**, **Zeilenabstand doppelt** |
+| Abstände und Einzüge | nur Absatzstile: Knöpfe **Abstand oben vergrössern (+6 pt)** / **verkleinern (−6 pt)** und **Einzug vergrössern (+5 mm)** / **verkleinern (−5 mm)** |
+
+Darunter die Register (Absatzstile alle, Zeichenstile nur **Zeichen**):
+
+| Register | Felder |
+|---|---|
+| **Abstände und Einzüge** | **Abstand oben:** und **Abstand unten:** (Leerraum zum vorherigen bzw. nächsten Text oder Objekt, in Punkt), **Zeilenabstand:** (in % der normalen Zeilenhöhe), **Links:**, **Rechts:** und **Erste Zeile:** (Einzüge in mm; ein negativer Wert bei der ersten Zeile ergibt einen hängenden Einzug), **Grundlinienraster:** (**Alle Zeilen** für Fliesstext, **Nur erste Zeile** für Überschriften, **Nicht ausrichten** für Legenden, Fussnoten, Zitate) und **Zeilenabstand = Raster** (jede Zeile genau einen Rasterschritt hoch) |
+| **Textfluss** | **Hurenkinder und Schusterjungen vermeiden** mit **Mindestens:** … Zeilen; **Letzter Tabulator rechtsbündig am Rand** mit **Füllzeichen:** **Keine**, **Punkte ……**, **Linie ____** oder **Striche – – –** |
+| **Aufzählung und Initiale** | **Aufzählungszeichen**; **Initiale über:** … Zeilen (**keine**) |
+| **Zeichen** | **Zeichenabstand:** in Tausendstel der Schriftgrösse |
+
+Eine Vorschau zeigt den Stil zwischen einem vorhergehenden und einem folgenden Absatz, eine Zeile darunter alle Werte in Worten. Ist der Stil durch ein [CI](17-ci-projekte.md#ci-rules) gesperrt, zeigt der Dialog oben einen Hinweis und lässt sich nur ansehen (**Schliessen**).
 
 ## Mengentextrahmen verknüpfen
 

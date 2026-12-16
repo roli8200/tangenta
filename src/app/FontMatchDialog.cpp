@@ -1,4 +1,5 @@
 #include "FontMatchDialog.h"
+#include "Theme.h"
 
 #include <QApplication>
 #include <QComboBox>
@@ -194,7 +195,9 @@ void FontMatchDialog::rescan()
         fillChoices(row);
         updatePreview(row);
         if (!row.font->installed.isEmpty())
-            row.status->setText(row.status->text() + tr("<br><span style='color:#2a7a2a'>jetzt installiert</span>"));
+            row.status->setText(row.status->text()
+                                + tr("<br><span style='color:#2a7a2a'>jetzt installiert</span>")
+                                      .replace(QLatin1String("#2a7a2a"), theme::pick(QColor(0x2a, 0x7a, 0x2a), theme::color(theme::Ui::Success)).name()));
     }
     QApplication::restoreOverrideCursor();
 }

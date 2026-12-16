@@ -232,6 +232,6 @@ La **Pipette d'attributs** transfère des propriétés entières d'un objet à d
 
 `Ctrl`+clic prélève un nouvel objet source, `Esc` termine.
 
-### Copier des propriétés
+### Copier des propriétés {#dlg-copy-properties}
 
 **Édition > Copier les propriétés de …** transfère des propriétés de façon ciblée aux objets sélectionnés : cochez **Plume de contour (largeur, style de ligne, flèches)**, **Couleur de contour**, **Remplissage** et/ou **Propriétés du texte**, puis cliquez sur l'objet dont proviennent les propriétés.

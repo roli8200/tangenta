@@ -1,0 +1,1711 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Catering-Apero-Angebot.vte",
+ "sourceHash": "3a6c06f5600bd0ec",
+ "language": "it",
+ "title": {
+  "source": "Apéro- und Catering-Angebot (4 Seiten)",
+  "translation": "Offerta aperitivi e catering (4 pagine)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt fett Sperrung 260 #66752f"
+   ],
+   "source": [
+    "OLIVIA CATERING"
+   ],
+   "translation": [
+    "OLIVIA CATERING"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 30 pt #1a1a1a"
+   ],
+   "source": [
+    "Apéro & Catering"
+   ],
+   "translation": [
+    "Aperitivi & catering"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 13 pt kursiv #66752f"
+   ],
+   "source": [
+    "Angebot [YYYY]"
+   ],
+   "translation": [
+    "Offerta [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Einleitung",
+   "info": "Mengentext 117×14 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Fingerfood, Platten und Getränke für Firmenanlässe, Vernissagen und private Feste – frisch zubereitet und geliefert."
+   ],
+   "translation": [
+    "Stuzzichini, taglieri e bevande per eventi aziendali, vernissage e feste private – preparati al momento e consegnati."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 21 pt #1a1a1a"
+   ],
+   "source": [
+    "Apéro-Pakete"
+   ],
+   "translation": [
+    "Pacchetti aperitivo"
+   ],
+   "style": "Titel 2"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "Preise pro Person, ab 20 Personen, Lieferung in der Stadt Zürich inbegriffen"
+   ],
+   "translation": [
+    "Prezzi a persona, da 20 persone, consegna a Lugano inclusa"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketname",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #ffffff"
+   ],
+   "source": [
+    "Klein"
+   ],
+   "translation": [
+    "Piccolo"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Stückzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #ffffff"
+   ],
+   "source": [
+    "5 Stück"
+   ],
+   "translation": [
+    "5 pezzi"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketpreis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11.5 pt fett #ffffff"
+   ],
+   "source": [
+    "CHF 18.–"
+   ],
+   "translation": [
+    "CHF 18.–"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketinhalt",
+   "info": "Mengentext 72×21 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Canapés mit Rauchlachs und Dill, Bruschetta mit Tomate und Basilikum, Bergkäse-Würfel, Oliven"
+   ],
+   "translation": [
+    "Tartine al salmone affumicato e aneto, bruschetta pomodoro e basilico, dadini di formaggio d’alpe, olive"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketname",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #ffffff"
+   ],
+   "source": [
+    "Mittel"
+   ],
+   "translation": [
+    "Medio"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Stückzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #ffffff"
+   ],
+   "source": [
+    "8 Stück"
+   ],
+   "translation": [
+    "8 pezzi"
+   ]
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketpreis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11.5 pt fett #ffffff"
+   ],
+   "source": [
+    "CHF 27.–"
+   ],
+   "translation": [
+    "CHF 27.–"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketinhalt",
+   "info": "Mengentext 72×21 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Wie «Klein», dazu Rohschinken-Röllchen, Mini-Quiche mit Lauch, Gemüse-Spiessli und Grissini"
+   ],
+   "translation": [
+    "Come «Piccolo», più involtini di crudo, mini quiche ai porri, spiedini di verdura e grissini"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketname",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #ffffff"
+   ],
+   "source": [
+    "Gross"
+   ],
+   "translation": [
+    "Grande"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Stückzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #ffffff"
+   ],
+   "source": [
+    "12 Stück"
+   ],
+   "translation": [
+    "12 pezzi"
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketpreis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11.5 pt fett #ffffff"
+   ],
+   "source": [
+    "CHF 39.–"
+   ],
+   "translation": [
+    "CHF 39.–"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Paketinhalt",
+   "info": "Mengentext 72×21 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Wie «Mittel», dazu Tartar vom Rind auf Roggen, Risotto-Bällchen und drei Mini-Desserts im Glas"
+   ],
+   "translation": [
+    "Come «Medio», più tartare di manzo su segale, arancini e tre mini dessert al bicchiere"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Hinweis",
+   "info": "Mengentext 124×6 mm",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "Vegetarisch oder glutenfrei? Wir stellen Ihr Paket gerne um."
+   ],
+   "translation": [
+    "Vegetariano o senza glutine? Adattiamo volentieri il Suo pacchetto."
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Apéro-Pakete",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "Olivia Catering · Apéro-Angebot"
+   ],
+   "translation": [
+    "Olivia Catering · Offerta aperitivi"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #1a1a1a"
+   ],
+   "source": [
+    "Platten"
+   ],
+   "translation": [
+    "Taglieri"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "für 8 bis 10 Personen, in CHF"
+   ],
+   "translation": [
+    "per 8–10 persone, in CHF"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Platten",
+   "info": "Mengentext 60×34 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Käseplatte aus der Region\t85.–"
+   ],
+   "translation": [
+    "Formaggi locali\t85.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/49/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Platten",
+   "info": "Mengentext 60×34 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Antipasti-Platte\t95.–"
+   ],
+   "translation": [
+    "Tagliere di antipasti\t95.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/49/2",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Platten",
+   "info": "Mengentext 60×34 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Rohkost mit drei Dips\t55.–"
+   ],
+   "translation": [
+    "Verdure crude e tre salse\t55.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/49/3",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Platten",
+   "info": "Mengentext 60×34 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Lachs- und Forellenplatte\t120.–"
+   ],
+   "translation": [
+    "Salmone e trota\t120.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/49/4",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Platten",
+   "info": "Mengentext 60×34 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Süsse Platte mit Mini-Desserts\t75.–"
+   ],
+   "translation": [
+    "Vassoio di mini dessert\t75.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #1a1a1a"
+   ],
+   "source": [
+    "Einzelstücke"
+   ],
+   "translation": [
+    "Pezzi singoli"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "ab 20 Stück pro Sorte, in CHF"
+   ],
+   "translation": [
+    "da 20 pezzi per tipo, in CHF"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Einzelstücke",
+   "info": "Mengentext 60×28 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Canapés nach Saison\t3.20"
+   ],
+   "translation": [
+    "Tartine di stagione\t3.20"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/52/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Einzelstücke",
+   "info": "Mengentext 60×28 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Mini-Quiche\t2.80"
+   ],
+   "translation": [
+    "Mini quiche\t2.80"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/52/2",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Einzelstücke",
+   "info": "Mengentext 60×28 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Gemüse-Spiessli\t2.50"
+   ],
+   "translation": [
+    "Spiedino di verdura\t2.50"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/52/3",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Einzelstücke",
+   "info": "Mengentext 60×28 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Tartelette mit Beeren\t3.50"
+   ],
+   "translation": [
+    "Tortina ai frutti di bosco\t3.50"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #1a1a1a"
+   ],
+   "source": [
+    "Getränke"
+   ],
+   "translation": [
+    "Bevande"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "pro Flasche, in CHF"
+   ],
+   "translation": [
+    "a bottiglia, in CHF"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Weisswein aus der Region, 75 cl\t32.–"
+   ],
+   "translation": [
+    "Vino bianco locale, 75 cl\t32.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/55/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Rotwein aus der Region, 75 cl\t36.–"
+   ],
+   "translation": [
+    "Vino rosso locale, 75 cl\t36.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/55/2",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Prosecco, 75 cl\t34.–"
+   ],
+   "translation": [
+    "Prosecco, 75 cl\t34.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/55/3",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Mineralwasser, 1,5 l\t6.–"
+   ],
+   "translation": [
+    "Acqua minerale, 1,5 l\t6.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/55/4",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Orangensaft, 1 l\t7.–"
+   ],
+   "translation": [
+    "Succo d’arancia, 1 l\t7.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/55/5",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Holunder-Schorle, 1 l\t8.–"
+   ],
+   "translation": [
+    "Sambuco frizzante, 1 l\t8.–"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/55/6",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Getränke",
+   "info": "Mengentext 60×48 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Bier alkoholfrei, 33 cl\t4.50"
+   ],
+   "translation": [
+    "Birra analcolica, 33 cl\t4.50"
+   ],
+   "style": "Preisliste",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Tipp",
+   "info": "Mengentext 52×22 mm",
+   "runs": [
+    "Encode Sans 8.5 pt #1a1a1a"
+   ],
+   "source": [
+    "Unser Tipp: Zum Apéro passt ein frischer Weisswein aus der Region. Gläser leihen wir Ihnen gerne dazu."
+   ],
+   "translation": [
+    "Il nostro consiglio: con l’aperitivo un bianco fresco locale. Le prestiamo volentieri i bicchieri."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Preisvermerk",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "Alle Preise inkl. MWST"
+   ],
+   "translation": [
+    "Tutti i prezzi IVA inclusa"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Platten und Getränke",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "Olivia Catering · Apéro-Angebot"
+   ],
+   "translation": [
+    "Olivia Catering · Offerta aperitivi"
+   ]
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #1a1a1a"
+   ],
+   "source": [
+    "Gut zu wissen"
+   ],
+   "translation": [
+    "Buono a sapersi"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Bedingungen",
+   "info": "Mengentext 124×32 mm",
+   "runs": [
+    "Encode Sans 8 pt fett #1a1a1a",
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Bestellung: ",
+    "bis fünf Arbeitstage vor dem Anlass."
+   ],
+   "translation": [
+    "Ordinazione: ",
+    "fino a cinque giorni lavorativi prima dell’evento."
+   ],
+   "style": "Bedingung"
+  },
+  {
+   "key": "text/68/1",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Bedingungen",
+   "info": "Mengentext 124×32 mm",
+   "runs": [
+    "Encode Sans 8 pt fett #1a1a1a",
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Lieferung: ",
+    "in der Stadt Zürich kostenlos, ausserhalb CHF 1.50 pro km."
+   ],
+   "translation": [
+    "Consegna: ",
+    "gratuita a Lugano, fuori città CHF 1.50 al km."
+   ],
+   "style": "Bedingung"
+  },
+  {
+   "key": "text/68/2",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Bedingungen",
+   "info": "Mengentext 124×32 mm",
+   "runs": [
+    "Encode Sans 8 pt fett #1a1a1a",
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Geschirr und Gläser: ",
+    "leihweise, Rückgabe am folgenden Werktag."
+   ],
+   "translation": [
+    "Stoviglie e bicchieri: ",
+    "in prestito, da restituire il giorno feriale seguente."
+   ],
+   "style": "Bedingung"
+  },
+  {
+   "key": "text/68/3",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Bedingungen",
+   "info": "Mengentext 124×32 mm",
+   "runs": [
+    "Encode Sans 8 pt fett #1a1a1a",
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Servicepersonal: ",
+    "auf Wunsch, CHF 52.– pro Stunde und Person."
+   ],
+   "translation": [
+    "Personale di servizio: ",
+    "su richiesta, CHF 52.– all’ora per persona."
+   ],
+   "style": "Bedingung"
+  },
+  {
+   "key": "text/68/4",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Bedingungen",
+   "info": "Mengentext 124×32 mm",
+   "runs": [
+    "Encode Sans 8 pt fett #1a1a1a",
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Annullation: ",
+    "bis 48 Stunden vor dem Anlass kostenlos."
+   ],
+   "translation": [
+    "Annullamento: ",
+    "gratuito fino a 48 ore prima dell’evento."
+   ],
+   "style": "Bedingung"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Newsreader 15 pt #1a1a1a"
+   ],
+   "source": [
+    "Bestellformular"
+   ],
+   "translation": [
+    "Modulo d’ordine"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt #6b6b66"
+   ],
+   "source": [
+    "per E-Mail oder Post"
+   ],
+   "translation": [
+    "per e-mail o per posta"
+   ],
+   "style": "Zusatz"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "NAME"
+   ],
+   "translation": [
+    "NOME"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "FIRMA"
+   ],
+   "translation": [
+    "DITTA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "TELEFON"
+   ],
+   "translation": [
+    "TELEFONO"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "E-MAIL"
+   ],
+   "translation": [
+    "E-MAIL"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "DATUM DES ANLASSES"
+   ],
+   "translation": [
+    "DATA DELL’EVENTO"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "UHRZEIT"
+   ],
+   "translation": [
+    "ORA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "LIEFERADRESSE"
+   ],
+   "translation": [
+    "INDIRIZZO DI CONSEGNA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "ANZAHL PERSONEN"
+   ],
+   "translation": [
+    "NUMERO DI PERSONE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "PAKET"
+   ],
+   "translation": [
+    "PACCHETTO"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Klein"
+   ],
+   "translation": [
+    "Piccolo"
+   ]
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Mittel"
+   ],
+   "translation": [
+    "Medio"
+   ]
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Auswahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt #1a1a1a"
+   ],
+   "source": [
+    "Gross"
+   ],
+   "translation": [
+    "Grande"
+   ]
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "BEMERKUNGEN, ALLERGIEN"
+   ],
+   "translation": [
+    "OSSERVAZIONI, ALLERGIE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "ORT, DATUM"
+   ],
+   "translation": [
+    "LUOGO, DATA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6.5 pt fett Sperrung 140 #66752f"
+   ],
+   "source": [
+    "UNTERSCHRIFT"
+   ],
+   "translation": [
+    "FIRMA"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt fett #1a1a1a"
+   ],
+   "source": [
+    "Olivia Catering · Seefeldstrasse 112 · 8008 Zürich"
+   ],
+   "translation": [
+    "Olivia Catering · Via dei Faggi 12 · 6900 Lugano"
+   ]
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Bestellung",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt #66752f"
+   ],
+   "source": [
+    "044 555 83 10 · bestellung@olivia-catering.ch · olivia-catering.ch"
+   ],
+   "translation": [
+    "091 555 83 10 · ordini@olivia-catering.ch · olivia-catering.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titelseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelseite",
+   "translation": "Copertina",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Bilder",
+   "kind": "name",
+   "page": 1,
+   "source": "Bilder",
+   "translation": "Immagini",
+   "info": "Ebene (3×)"
+  },
+  {
+   "key": "name/Bild Apéroplatte",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Apéroplatte",
+   "translation": "Immagine tagliere aperitivo",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Forme",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Akzentbalken",
+   "kind": "name",
+   "page": 1,
+   "source": "Akzentbalken",
+   "translation": "Barra d’accento",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Ditta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einleitung",
+   "translation": "Introduzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Apéro-Pakete",
+   "kind": "name",
+   "page": 2,
+   "source": "Apéro-Pakete",
+   "translation": "Pacchetti aperitivo",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild Buffet",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Buffet",
+   "translation": "Immagine buffet",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Paketfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Paketfeld",
+   "translation": "Riquadro pacchetto",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Paketinhalt Feld",
+   "kind": "name",
+   "page": 2,
+   "source": "Paketinhalt Feld",
+   "translation": "Riquadro contenuto",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 2,
+   "source": "Zusatz",
+   "translation": "Dicitura",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Paketname",
+   "kind": "name",
+   "page": 2,
+   "source": "Paketname",
+   "translation": "Nome pacchetto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Stückzahl",
+   "kind": "name",
+   "page": 2,
+   "source": "Stückzahl",
+   "translation": "Numero di pezzi",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Paketpreis",
+   "kind": "name",
+   "page": 2,
+   "source": "Paketpreis",
+   "translation": "Prezzo pacchetto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Paketinhalt",
+   "kind": "name",
+   "page": 2,
+   "source": "Paketinhalt",
+   "translation": "Contenuto pacchetto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenzahl",
+   "translation": "Numero di pagina",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Fusszeile",
+   "translation": "Piè di pagina",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Platten und Getränke",
+   "kind": "name",
+   "page": 3,
+   "source": "Platten und Getränke",
+   "translation": "Taglieri e bevande",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild Canapés",
+   "kind": "name",
+   "page": 3,
+   "source": "Bild Canapés",
+   "translation": "Immagine tartine",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Weisswein",
+   "kind": "name",
+   "page": 3,
+   "source": "Bild Weisswein",
+   "translation": "Immagine vino bianco",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Tippfeld",
+   "kind": "name",
+   "page": 3,
+   "source": "Tippfeld",
+   "translation": "Riquadro consiglio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 3,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Platten",
+   "kind": "name",
+   "page": 3,
+   "source": "Platten",
+   "translation": "Taglieri",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einzelstücke",
+   "kind": "name",
+   "page": 3,
+   "source": "Einzelstücke",
+   "translation": "Pezzi singoli",
+   "info": "Text"
+  },
+  {
+   "key": "name/Getränke",
+   "kind": "name",
+   "page": 3,
+   "source": "Getränke",
+   "translation": "Bevande",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tipp",
+   "kind": "name",
+   "page": 3,
+   "source": "Tipp",
+   "translation": "Consiglio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Preisvermerk",
+   "kind": "name",
+   "page": 3,
+   "source": "Preisvermerk",
+   "translation": "Nota sui prezzi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bestellung",
+   "kind": "name",
+   "page": 4,
+   "source": "Bestellung",
+   "translation": "Ordinazione",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 4,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 4,
+   "source": "Schreiblinie",
+   "translation": "Riga di scrittura",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 4,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Fussfeld",
+   "kind": "name",
+   "page": 4,
+   "source": "Fussfeld",
+   "translation": "Riquadro piè di pagina",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bedingungen",
+   "kind": "name",
+   "page": 4,
+   "source": "Bedingungen",
+   "translation": "Condizioni",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 4,
+   "source": "Feldname",
+   "translation": "Etichetta campo",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Auswahl",
+   "kind": "name",
+   "page": 4,
+   "source": "Auswahl",
+   "translation": "Opzione",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 4,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 4,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Titel 2",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel 2",
+   "translation": "Titolo 2"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zusatz",
+   "translation": "Dicitura"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Testo"
+  },
+  {
+   "key": "style/paragraph/Paket",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Paket",
+   "translation": "Pacchetto"
+  },
+  {
+   "key": "style/paragraph/Preisliste",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Preisliste",
+   "translation": "Listino prezzi"
+  },
+  {
+   "key": "style/paragraph/Bedingung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bedingung",
+   "translation": "Condizione"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Etichetta campo"
+  }
+ ]
+}

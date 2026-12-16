@@ -1,6 +1,6 @@
 [
  {
-  "datei": "Schule/Kita-Infoblatt-Chaeferhuus.vte",
+  "datei": "de/Schule/Kita-Infoblatt-Chaeferhuus.vte",
   "titel_de": "Kita-Infoblatt für Eltern",
   "titel_en": "Daycare information sheet",
   "kategorie": "Schule",
@@ -19,7 +19,7 @@
   "quelle": "Vorbild: Kita-Steckbrief/Elterninformation, eigene Gestaltung"
  },
  {
-  "datei": "Schule/Elternbrief-Schule.vte",
+  "datei": "de/Schule/Elternbrief-Schule.vte",
   "titel_de": "Elternbrief mit Rückmeldetalon",
   "titel_en": "Letter to parents with reply slip",
   "kategorie": "Schule",
@@ -38,7 +38,7 @@
   "quelle": "Vorbild: Elternbrief Schule (bfu-Elternbrief, Schulfahrten-Bayern), eigene Gestaltung"
  },
  {
-  "datei": "Karten/Lesezeichen-Kinder.vte",
+  "datei": "de/Karten/Lesezeichen-Kinder.vte",
   "titel_de": "Lesezeichen für Kinder (4 auf A4)",
   "titel_en": "Bookmarks for kids (4 per sheet)",
   "kategorie": "Karten",
@@ -69,10 +69,10 @@
   "quelle": "Vorbild: Kinder-Lesezeichen (Canva, Ausmal-Lesezeichen), eigene Gestaltung"
  },
  {
-  "datei": "Gutscheine-Urkunden/Sternen-Pass-Belohnungskarte.vte",
+  "datei": "de/Gutscheine-und-Urkunden/Sternen-Pass-Belohnungskarte.vte",
   "titel_de": "Sternen-Pass (Belohnungs- und Stickerkarte)",
   "titel_en": "Star pass (reward sticker chart)",
-  "kategorie": "Gutscheine-Urkunden",
+  "kategorie": "Gutscheine-und-Urkunden",
   "format": "A4 hoch, 2 Karten A5 quer",
   "seiten": 1,
   "schriften": [
@@ -88,10 +88,10 @@
   "quelle": "Vorbild: Belohnungs-/Stickerkarten für Kinder (Betzold, Adobe Express), eigene Gestaltung"
  },
  {
-  "datei": "Broschueren/Ferienpass-Programm.vte",
+  "datei": "de/Broschüren/Ferienpass-Programm.vte",
   "titel_de": "Ferienpass-Programm",
   "titel_en": "Holiday pass programme",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "A4 hoch, 2 Seiten",
   "seiten": 2,
   "schriften": [
@@ -107,7 +107,7 @@
   "quelle": "Vorbild: Ferienpass-Hefte Schweizer Gemeinden (Pro Juventute feriennet), eigene Gestaltung"
  },
  {
-  "datei": "Schule/Vokabelkarten-Englisch-Tiere.vte",
+  "datei": "de/Schule/Vokabelkarten-Englisch-Tiere.vte",
   "titel_de": "Vokabelkarten Englisch (Tiere)",
   "titel_en": "English vocabulary cards (animals)",
   "kategorie": "Schule",
@@ -157,7 +157,7 @@
   "quelle": "Vorbild: Vokabel-/Bildkarten Englisch Primarschule, eigene Gestaltung"
  },
  {
-  "datei": "Schule/Zahlenposter-1-bis-10.vte",
+  "datei": "de/Schule/Zahlenposter-1-bis-10.vte",
   "titel_de": "Zahlenposter 1 bis 10",
   "titel_en": "Numbers poster 1 to 10",
   "kategorie": "Schule",
@@ -176,10 +176,10 @@
   "quelle": "Vorbild: Lernposter Zahlen mit Zehnerfeld (Kindergarten/1. Klasse), eigene Gestaltung"
  },
  {
-  "datei": "Broschueren/Kinderbuch-Doppelseite.vte",
+  "datei": "de/Broschüren/Kinderbuch-Doppelseite.vte",
   "titel_de": "Kinderbuch-Doppelseite",
   "titel_en": "Picture book spread",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "2 Seiten 210×210 mm als Doppelseite",
   "seiten": 2,
   "schriften": [
@@ -199,7 +199,7 @@
   "quelle": "Vorbild: Bilderbuch-Doppelseite mit durchgehender Illustration, eigene Geschichte und Gestaltung"
  },
  {
-  "datei": "Kalender/Geburtstagszug-Kalender.vte",
+  "datei": "de/Kalender/Geburtstagszug-Kalender.vte",
   "titel_de": "Geburtstagszug (immerwährender Geburtstagskalender)",
   "titel_en": "Birthday train (perpetual birthday calendar)",
   "kategorie": "Kalender",
@@ -218,7 +218,7 @@
   "quelle": "Vorbild: Geburtstagszug/immerwährender Geburtstagskalender Kita, eigene Gestaltung"
  },
  {
-  "datei": "Schule/Natur-Bingo-Spielkarten.vte",
+  "datei": "de/Schule/Natur-Bingo-Spielkarten.vte",
   "titel_de": "Natur-Bingo (2 Spielkarten)",
   "titel_en": "Nature bingo (2 game cards)",
   "kategorie": "Schule",
@@ -297,7 +297,7 @@
   "quelle": "Vorbild: Wald-/Naturbingo zum Ausdrucken (Familienportal NRW, Kribbelbunt), eigene Gestaltung"
  },
  {
-  "datei": "Schule/Schulreise-Infoblatt.vte",
+  "datei": "de/Schule/Schulreise-Infoblatt.vte",
   "titel_de": "Schulreise-Infoblatt mit Packliste",
   "titel_en": "School trip information sheet",
   "kategorie": "Schule",
@@ -316,10 +316,10 @@
   "quelle": "Vorbild: bfu «Sichere Schulreise» (Elternbrief, Checkliste), eigene Gestaltung"
  },
  {
-  "datei": "Gutscheine-Urkunden/Kindergarten-Urkunde-Schulstart.vte",
+  "datei": "de/Gutscheine-und-Urkunden/Kindergarten-Urkunde-Schulstart.vte",
   "titel_de": "Kindergarten-Urkunde zum Schulstart",
   "titel_en": "Kindergarten graduation certificate",
-  "kategorie": "Gutscheine-Urkunden",
+  "kategorie": "Gutscheine-und-Urkunden",
   "format": "A4 quer",
   "seiten": 1,
   "schriften": [

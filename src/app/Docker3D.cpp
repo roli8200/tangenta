@@ -884,6 +884,33 @@ QWidget* Object3DDocker::buildSceneTab()
     group(v, tr("Rechnen"), &f);
     addCombo(f, QStringLiteral("d3-quality"), tr("Qualität:"), {tr("Entwurf"), tr("Normal"), tr("Hoch")},
              [](const d3::Scene& s) { return int(s.quality); }, [](d3::Scene& s, int q) { s.quality = d3::Quality(std::clamp(q, 0, 2)); });
+
+    // Druck und Export (Stufe 5): Raster hochauflösend (Auflösung, Abtastwerte, Kante als Vektorpfad) oder Vektor vereinfacht
+    group(v, tr("Druck und Export"), &f);
+    auto raster = [](const d3::Scene& s) { return s.output.mode == d3::PrintOutput::Mode::Raster; };
+    if (auto* cb = qobject_cast<QComboBox*>(addCombo(f, QStringLiteral("d3-printMode"), tr("Ausgabe:"), {tr("Raster hochauflösend"), tr("Vektor vereinfacht")},
+                                                     [](const d3::Scene& s) { return int(s.output.mode); },
+                                                     [](d3::Scene& s, int i) { s.output.mode = i == 1 ? d3::PrintOutput::Mode::Vector : d3::PrintOutput::Mode::Raster; })))
+        cb->setToolTip(tr("Vektor vereinfacht: flache, nach dem Licht schattierte Flächen statt eines Bildes, der Schatten in Stufen. "
+                          "Nur für deckende, nicht spiegelnde Szenen ohne Glas, Feuer und Tiefenschärfe; sonst wird das Bild ausgegeben."));
+    if (auto* sb = qobject_cast<QDoubleSpinBox*>(addSpin(f, QStringLiteral("d3-printDpi"), tr("Auflösung höchstens:"), 72.0, 2400.0,
+                                                         QStringLiteral(" dpi"), 0, [](const d3::Scene& s) { return s.output.dpi; },
+                                                         [](d3::Scene& s, double x) { s.output.dpi = x; }, raster))) {
+        sb->setSingleStep(100.0);
+        sb->setToolTip(tr("PDF, SVG und EPS rechnen das 3D-Bild in dieser Auflösung; Drucker und Bilder mit weniger dpi in ihrer "
+                          "eigenen. 600 dpi zeigen im Druck keine Bildpunkte mehr."));
+    }
+    if (auto* sb = qobject_cast<QDoubleSpinBox*>(addSpin(f, QStringLiteral("d3-printSamples"), tr("Abtastwerte:"), 0.0, 4096.0, QString(), 0,
+                                                         [](const d3::Scene& s) { return double(s.output.samples); },
+                                                         [](d3::Scene& s, double x) { s.output.samples = int(std::lround(x)); }, raster))) {
+        sb->setSpecialValueText(tr("wie Qualität"));
+        sb->setSingleStep(16.0);
+        sb->setToolTip(tr("Abtastwerte je Bildpunkt für Druck und Export; mehr = ruhigere weiche Schatten und Glas, aber länger"));
+    }
+    if (auto* cb = addCheck(f, QStringLiteral("d3-printSharpEdges"), tr("Kanten als Vektorpfad (scharf in jeder Vergrösserung)"),
+                            [](const d3::Scene& s) { return s.output.sharpEdges; }, [](d3::Scene& s, bool x) { s.output.sharpEdges = x; }, raster))
+        cb->setToolTip(tr("Die Körper werden in PDF, SVG und im Druck mit ihrem Umriss als Vektorpfad beschnitten; Schatten auf der "
+                          "Seite und Schein bleiben weich"));
     auto* tip = new QLabel(tr("Den Rechenweg (Grafikkarte oder CPU) wählt man unter Extras > Optionen > Global > 3D."), page);
     tip->setWordWrap(true);
     v->addWidget(tip);

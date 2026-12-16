@@ -1,4 +1,5 @@
 #include "ImageDialogs.h"
+#include "Theme.h"
 #include "ColorDialog.h"
 #include "CorrectionDialogs.h"
 #include <QSettings>
@@ -111,6 +112,9 @@ QSlider* addEffectSlider(QFormLayout* form, const SliderSpec& spec, QWidget* par
 HistogramWidget::HistogramWidget(QWidget* parent) : QWidget(parent)
 {
     setMinimumSize(200, 64);
+    // zeigt die Farben des Bildes (Kanäle addiert, Weiss = alle drei): in beiden Farbschemen gleich
+    setObjectName(QStringLiteral("histogram"));
+    setProperty("documentPreview", true);
 }
 
 void HistogramWidget::setImage(const QImage& image)
@@ -264,7 +268,8 @@ void PreviewView::paintEvent(QPaintEvent*)
     QPainter p(this);
     drawFrame(&p);
     const QRectF area = contentsRect();
-    p.fillRect(area, palette().color(QPalette::Mid).lighter(150));
+    // Fläche um das Bild: im dunklen Schema wie die Ablage um die Seite
+    p.fillRect(area, theme::isDark() ? theme::color(theme::Ui::Desk) : palette().color(QPalette::Mid).lighter(150));
     const QRectF r = imageRect();
     if (r.isEmpty())
         return;
@@ -899,6 +904,10 @@ void EffectDialog::offerDrawingModels()
     rows->addWidget(button);
     rows->addWidget(bar);
     layout->insertWidget(0, box);
+    // Den Platz für den Hinweis gibt das Histogramm her, solange er steht: sonst passte der Dialog mit 13 Reglern nicht mehr
+    // auf 1366 x 768 (Prüfstand mit ONNX Runtime, aber ohne Zeichenmodelle: 781 px hoch)
+    if (histogram())
+        histogram()->hide();
     auto* download = new ModelDownload(this);
     connect(button, &QPushButton::clicked, download, [download, button, bar, missing] {
         button->setEnabled(false);
@@ -912,6 +921,8 @@ void EffectDialog::offerDrawingModels()
     });
     connect(download, &ModelDownload::finished, this, [this, box] {
         box->hide();
+        if (histogram())
+            histogram()->show();
         refreshPreview(); // jetzt mit den Modell-Linien
     });
     connect(download, &ModelDownload::failed, this, [text, button, bar](const QString& message) {
@@ -1022,8 +1033,35 @@ FrameDialog::FrameDialog(const QString& title, const QImage& image, const QList<
 
 // --- Dialoge der Bitmap-Effekte ------------------------------------------------------------
 
+namespace {
+std::unique_ptr<ImagePreviewDialog> createEffectDialog(const fx::Definition& def, const QImage& image, double referenceWidth,
+                                                       QWidget* parent);
+} // namespace
+
+QString effectHelpTopic(const fx::Definition& def)
+{
+    if (def.group == QLatin1String("panel"))
+        return QStringLiteral("docker-adjustments");
+    if (def.dialog == fx::Dialog::ImageAdjust)
+        return QStringLiteral("dlg-image-adjust");
+    if (def.id.startsWith(QLatin1String("mode.duotone")))
+        return QStringLiteral("fx-mode-duotone"); // ein Dialog für 8 und 16 Bit
+    return QStringLiteral("fx-") + QString(def.id).replace(QLatin1Char('.'), QLatin1Char('-'));
+}
+
 std::unique_ptr<ImagePreviewDialog> createBitmapEffectDialog(const fx::Definition& def, const QImage& image, double referenceWidth,
                                                              QWidget* parent)
+{
+    std::unique_ptr<ImagePreviewDialog> dialog = createEffectDialog(def, image, referenceWidth, parent);
+    if (dialog)
+        dialog->setProperty("helpTopic", effectHelpTopic(def)); // F1 und «?» zum Abschnitt dieses Effekts
+    return dialog;
+}
+
+namespace {
+
+std::unique_ptr<ImagePreviewDialog> createEffectDialog(const fx::Definition& def, const QImage& image, double referenceWidth,
+                                                       QWidget* parent)
 {
     if (def.dialog == fx::Dialog::None)
         return nullptr;
@@ -1069,6 +1107,8 @@ std::unique_ptr<ImagePreviewDialog> createBitmapEffectDialog(const fx::Definitio
         dialog->offerDrawingModels();
     return dialog;
 }
+
+} // namespace
 
 QImage computeInBackground(QWidget* parent, const QString& text, std::function<QImage()> job)
 {
@@ -1201,14 +1241,16 @@ QPointF CurveWidget::toPos(const QPointF& value) const
 void CurveWidget::paintEvent(QPaintEvent*)
 {
     QPainter p(this);
-    p.fillRect(rect(), Qt::white);
+    // Diagramm der Oberfläche: folgt dem Farbschema
+    const bool dark = theme::isDark();
+    p.fillRect(rect(), dark ? palette().color(QPalette::Base) : QColor(Qt::white));
     const QRectF r = plot();
-    p.setPen(QColor(0xdd, 0xdd, 0xdd));
+    p.setPen(dark ? QColor(0x3e, 0x42, 0x48) : QColor(0xdd, 0xdd, 0xdd));
     for (int i = 1; i < 8; ++i) {
         p.drawLine(QPointF(r.left() + r.width() * i / 8, r.top()), QPointF(r.left() + r.width() * i / 8, r.bottom()));
         p.drawLine(QPointF(r.left(), r.top() + r.height() * i / 8), QPointF(r.right(), r.top() + r.height() * i / 8));
     }
-    p.setPen(QColor(0x99, 0x99, 0x99));
+    p.setPen(dark ? QColor(0x6c, 0x71, 0x79) : QColor(0x99, 0x99, 0x99));
     p.drawRect(r);
     p.drawLine(r.bottomLeft(), r.topRight());
     const std::array<int, 256> table = adjust::curveTable(m_points);
@@ -1221,10 +1263,11 @@ void CurveWidget::paintEvent(QPaintEvent*)
             curve.lineTo(pos);
     }
     p.setRenderHint(QPainter::Antialiasing);
-    p.setPen(QPen(Qt::black, 1.6));
+    const QColor ink = dark ? QColor(0xe3, 0xe5, 0xe8) : QColor(Qt::black);
+    p.setPen(QPen(ink, 1.6));
     p.drawPath(curve);
-    p.setBrush(Qt::white);
-    p.setPen(QPen(Qt::black, 1.0));
+    p.setBrush(dark ? palette().color(QPalette::Base) : QColor(Qt::white));
+    p.setPen(QPen(ink, 1.0));
     for (const QPointF& pt : m_points)
         p.drawRect(QRectF(toPos(pt) - QPointF(3.5, 3.5), QSizeF(7, 7)));
 }

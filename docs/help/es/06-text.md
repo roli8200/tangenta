@@ -80,16 +80,16 @@ Mientras escribe, ambos comandos se aplican al párrafo que contiene el cursor o
 - **Organizar > Separar** (`Ctrl+K`) divide el texto artístico: un texto de varias líneas en líneas, una línea en palabras, una palabra en caracteres individuales. Las partes siguen siendo texto y permanecen en el mismo lugar.
 - **Organizar > Convertir en curvas** (`Ctrl+Q`) convierte el texto en curvas. Después ya no puede editar el texto, pero puede remodelar cada letra con la herramienta Forma.
 
-### Buscar y reemplazar texto
+### Buscar y reemplazar texto {#dlg-replace-text}
 
 - **Edición > Seleccionar todo > Texto** selecciona todos los objetos de texto.
-- **Edición > Buscar y reemplazar > Reemplazar texto …** reemplaza un texto en todo el documento.
+- **Edición > Buscar y reemplazar > Reemplazar texto …** reemplaza un texto en todo el documento. En el cuadro de diálogo, introduzca **Buscar:** y **Reemplazar por:**; **Distinguir mayúsculas y minúsculas** y **Solo palabras completas** limitan la búsqueda. **Reemplazar todo** reemplaza cada coincidencia y la barra de estado indica cuántas. Un solo `Ctrl+Z` lo deshace todo.
 
 [Vídeo: Diseñar un folleto inmobiliario completo – marcos de foto, SuperClip y tipografía](https://www.youtube.com/watch?v=2BEWZDCxU9A)
 
-## Espaciado, sangrías y columnas {#docker-text}
+## Ventana acoplable Propiedades de texto: espaciado, sangrías y columnas {#docker-text}
 
-La ventana acoplable **Propiedades de texto** (**Ventana > Ventanas acoplables > Propiedades de texto**) ajusta el espaciado y las columnas. Mientras edita con la herramienta Texto, actúa sobre los caracteres seleccionados o los párrafos que contienen el cursor; en caso contrario, actúa sobre los textos seleccionados completos.
+La ventana acoplable **Propiedades de texto** (**Ventana > Ventanas acoplables > Propiedades de texto**) ajusta el espaciado de caracteres, el párrafo, las columnas y el ajuste de texto. Mientras edita con la herramienta Texto, actúa sobre los caracteres seleccionados o los párrafos que contienen el cursor; en caso contrario, actúa sobre los textos seleccionados completos.
 
 | Ajuste | Efecto |
 |---|---|
@@ -98,6 +98,7 @@ La ventana acoplable **Propiedades de texto** (**Ventana > Ventanas acoplables >
 | **Espacio antes:** / **Espacio después:** | espacio antes o después del párrafo en puntos (no se añade espacio antes del primer párrafo de un marco) |
 | **Sangría izquierda:** / **Sangría derecha:** | distancia del párrafo al borde del marco en mm |
 | **Primera línea:** | sangría adicional de la primera línea; los valores negativos dan una sangría francesa |
+| **Cuadrícula base:** | cómo sigue el párrafo la [cuadrícula de línea base](#baseline-grid) del documento: **Todas las líneas**, **Solo la primera línea** o **No alinear** |
 | **Evitar viudas y huérfanas** / **Al menos:** | cuando un párrafo pasa a la columna siguiente o al marco enlazado, al menos este número de líneas permanecen juntas al principio y al final (de 2 a 5). Una **huérfana** (primera línea sola abajo) hace pasar todo el párrafo; contra una **viuda** (última línea sola arriba) pasan más líneas. También se evita una **palabra sola en la última línea** de un párrafo: TANGENTA baja a la última línea la palabra anterior. El texto de párrafo nuevo tiene el ajuste activado con 2 líneas; también forma parte de los estilos de párrafo. |
 | **Última tabulación alineada a la derecha en el borde** / **Carácter de relleno:** | la última tabulación del párrafo salta, alineada a la derecha, al borde del marco; puntos, una línea o guiones rellenan el hueco (índice, lista de precios: «Café ....... 4.50») |
 | **Marco** – **Columnas:** / **Medianil:** | divide un marco de texto de párrafo en columnas de igual anchura; el texto fluye de columna en columna y después a los marcos enlazados |
@@ -120,20 +121,7 @@ Los estilos guardan un formato con un nombre. Cuando cambia un estilo, cambian t
 - **Estilos de objeto**: relleno y contorno de una forma.
 - **Estilos de color**: un color con nombre para el relleno o el contorno.
 
-Cómo trabajar con estilos:
-
-Los **estilos de párrafo y de carácter** se crean con **Nuevo …** y se modifican con **Editar …**. Un diálogo muestra todas las propiedades:
-
-- **Nombre**, **Basado en** (toma los valores de un estilo existente como punto de partida) y **Estilo del párrafo
-  siguiente** (tras pulsar Enter al final de un párrafo así, se sigue escribiendo con ese estilo, p. ej. «Texto normal» después de
-  «Título 1»).
-- **Fuente**: tipo de letra, tamaño, negrita, cursiva, subrayado, color de fuente (o **Color del objeto**), interletraje.
-- **Párrafo** (solo estilos de párrafo): alineación, interlineado, espacio antes y después, sangrías, viñeta, letra capitular,
-  **Evitar viudas y huérfanas** y **Última tabulación alineada a la derecha en el borde** con carácter de relleno.
-- Una **vista previa** y una línea que enumera todos los valores.
-
-Si hay un texto seleccionado o en edición cuando crea el estilo, el diálogo toma su formato y asigna el nuevo estilo
-de inmediato. Modifique un estilo con **Editar …** y todos los textos con ese estilo lo siguen.
+Los **estilos de párrafo y de carácter** se crean con **Nuevo …** y se modifican con **Editar …** en el [cuadro de diálogo de estilo](#dlg-style).
 
 Para los estilos de objeto y de color:
 
@@ -143,6 +131,40 @@ Para los estilos de objeto y de color:
 4. Para cambiar un estilo, vuelva a dar formato a un objeto que lo use, selecciónelo y haga clic en **Redefinir**. Todos los objetos con este estilo lo siguen.
 
 En los estilos de color, **Nuevo …** define el color en el diálogo de color; **Como relleno** y **Como contorno** lo aplican, y **Cambiar color …** lo cambia para todos los objetos. **Cambiar nombre …** y **Eliminar** existen para todos los tipos; tras eliminar un estilo, los objetos conservan su aspecto, pero ya no están vinculados al estilo. Los estilos se guardan en el documento y cada cambio se puede deshacer.
+
+### Cuadro de diálogo de estilo {#dlg-style}
+
+**Nuevo …** o **Editar …** en la ventana acoplable **Estilos** abre el cuadro de diálogo **Nuevo estilo de párrafo** / **Modificar estilo de párrafo** o **Nuevo estilo de carácter** / **Modificar estilo de carácter**. Si hay un texto seleccionado o en edición cuando crea el estilo, el cuadro de diálogo toma su formato y asigna el nuevo estilo de inmediato. Si modifica un estilo, todos los textos con ese estilo lo siguen.
+
+**Propiedades**
+
+| Campo | Efecto |
+|---|---|
+| **Nombre:** | nombre del estilo, p. ej. «Título 1» o «Énfasis» |
+| **Basado en:** | toma los valores de un estilo existente como punto de partida; **(ninguno – valores abajo)** |
+| **Estilo del párrafo siguiente:** | solo estilos de párrafo: tras pulsar Intro al final de un párrafo con este estilo, se sigue escribiendo con este estilo, p. ej. «Texto normal» después de «Título 1»; **(mismo estilo)** |
+
+**Formato**
+
+| Campo | Efecto |
+|---|---|
+| Fuente y **Tamaño de fuente** | tipo de letra (lista con búsqueda) y tamaño en puntos |
+| **Negrita**, **Cursiva**, **Subrayado** | estilo de la fuente y subrayado |
+| **Color de fuente** | **Elegir color …** o **Color del objeto**: sin color propio, el texto toma el relleno del objeto de texto |
+| Alineación | solo estilos de párrafo: **Izquierda**, **Centrado**, **Derecha**, **Justificado** |
+| Interlineado | solo estilos de párrafo: **Interlineado sencillo**, **Interlineado 1,5**, **Interlineado doble** |
+| Espaciado y sangrías | solo estilos de párrafo: botones **Aumentar espacio arriba (+6 pt)** / **Reducir espacio arriba (−6 pt)** y **Aumentar sangría (+5 mm)** / **Reducir sangría (−5 mm)** |
+
+Debajo están las pestañas (los estilos de párrafo, todas; los estilos de carácter, solo **Caracteres**):
+
+| Pestaña | Campos |
+|---|---|
+| **Espaciado y sangrías** | **Espacio arriba:** y **Espacio abajo:** (espacio hasta el texto u objeto anterior o siguiente, en puntos), **Interlineado:** (en % de la altura normal de línea), **Izquierda:**, **Derecha:** y **Primera línea:** (sangrías en mm; un valor negativo en la primera línea da una sangría francesa), **Cuadrícula base:** (**Todas las líneas** para el texto continuo, **Solo la primera línea** para los títulos, **No alinear** para pies de foto, notas y citas) e **Interlineado = cuadrícula** (cada línea mide exactamente un paso de la cuadrícula) |
+| **Flujo del texto** | **Evitar viudas y huérfanas** con **Al menos:** … líneas; **Última tabulación alineada a la derecha en el borde** con **Carácter de relleno:** **Ninguno**, **Puntos ……**, **Línea ____** o **Guiones – – –** |
+| **Viñetas y letra capital** | **Viñeta**; **Letra capital de:** … líneas (**ninguna**) |
+| **Caracteres** | **Interletraje:** en milésimas del tamaño de fuente |
+
+Una vista previa muestra el estilo entre un párrafo anterior y uno siguiente, y una línea debajo enumera todos los valores en palabras. Si el estilo está bloqueado por un [CI](17-ci-projekte.md#ci-rules), el cuadro de diálogo muestra un aviso arriba y solo se puede consultar (**Cerrar**).
 
 ## Enlazar marcos de texto de párrafo
 

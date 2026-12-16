@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>Organizar &gt; Separar</strong> (<code>Ctrl+K</code>) divide el texto artístico: un texto de varias líneas en líneas, una línea en palabras, una palabra en caracteres individuales. Las partes siguen siendo texto y permanecen en el mismo lugar.</li>
 <li><strong>Organizar &gt; Convertir en curvas</strong> (<code>Ctrl+Q</code>) convierte el texto en curvas. Después ya no puede editar el texto, pero puede remodelar cada letra con la herramienta Forma.</li>
 </ul>
-<h3 id="buscar-y-reemplazar-texto"><a name="buscar-y-reemplazar-texto"></a>Buscar y reemplazar texto</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>Buscar y reemplazar texto</h3>
 <ul>
 <li><strong>Edición &gt; Seleccionar todo &gt; Texto</strong> selecciona todos los objetos de texto.</li>
-<li><strong>Edición &gt; Buscar y reemplazar &gt; Reemplazar texto …</strong> reemplaza un texto en todo el documento.</li>
+<li><strong>Edición &gt; Buscar y reemplazar &gt; Reemplazar texto …</strong> reemplaza un texto en todo el documento. En el cuadro de diálogo, introduzca <strong>Buscar:</strong> y <strong>Reemplazar por:</strong>; <strong>Distinguir mayúsculas y minúsculas</strong> y <strong>Solo palabras completas</strong> limitan la búsqueda. <strong>Reemplazar todo</strong> reemplaza cada coincidencia y la barra de estado indica cuántas. Un solo <code>Ctrl+Z</code> lo deshace todo.</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Vídeo: Diseñar un folleto inmobiliario completo – marcos de foto, SuperClip y tipografía</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>Espaciado, sangrías y columnas</h2>
-<p>La ventana acoplable <strong>Propiedades de texto</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Propiedades de texto</strong>) ajusta el espaciado y las columnas. Mientras edita con la herramienta Texto, actúa sobre los caracteres seleccionados o los párrafos que contienen el cursor; en caso contrario, actúa sobre los textos seleccionados completos.</p>
+<h2 id="docker-text"><a name="docker-text"></a>Ventana acoplable Propiedades de texto: espaciado, sangrías y columnas</h2>
+<p>La ventana acoplable <strong>Propiedades de texto</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Propiedades de texto</strong>) ajusta el espaciado de caracteres, el párrafo, las columnas y el ajuste de texto. Mientras edita con la herramienta Texto, actúa sobre los caracteres seleccionados o los párrafos que contienen el cursor; en caso contrario, actúa sobre los textos seleccionados completos.</p>
 <table>
 <thead>
 <tr>
@@ -170,6 +170,10 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Primera línea:</strong></td>
 <td>sangría adicional de la primera línea; los valores negativos dan una sangría francesa</td>
+</tr>
+<tr>
+<td><strong>Cuadrícula base:</strong></td>
+<td>cómo sigue el párrafo la <a href="#baseline-grid">cuadrícula de línea base</a> del documento: <strong>Todas las líneas</strong>, <strong>Solo la primera línea</strong> o <strong>No alinear</strong></td>
 </tr>
 <tr>
 <td><strong>Evitar viudas y huérfanas</strong> / <strong>Al menos:</strong></td>
@@ -200,19 +204,7 @@ a { color: #1f5fae; }
 <li><strong>Estilos de objeto</strong>: relleno y contorno de una forma.</li>
 <li><strong>Estilos de color</strong>: un color con nombre para el relleno o el contorno.</li>
 </ul>
-<p>Cómo trabajar con estilos:</p>
-<p>Los <strong>estilos de párrafo y de carácter</strong> se crean con <strong>Nuevo …</strong> y se modifican con <strong>Editar …</strong>. Un diálogo muestra todas las propiedades:</p>
-<ul>
-<li><strong>Nombre</strong>, <strong>Basado en</strong> (toma los valores de un estilo existente como punto de partida) y <strong>Estilo del párrafo
-  siguiente</strong> (tras pulsar Enter al final de un párrafo así, se sigue escribiendo con ese estilo, p. ej. «Texto normal» después de
-  «Título 1»).</li>
-<li><strong>Fuente</strong>: tipo de letra, tamaño, negrita, cursiva, subrayado, color de fuente (o <strong>Color del objeto</strong>), interletraje.</li>
-<li><strong>Párrafo</strong> (solo estilos de párrafo): alineación, interlineado, espacio antes y después, sangrías, viñeta, letra capitular,
-  <strong>Evitar viudas y huérfanas</strong> y <strong>Última tabulación alineada a la derecha en el borde</strong> con carácter de relleno.</li>
-<li>Una <strong>vista previa</strong> y una línea que enumera todos los valores.</li>
-</ul>
-<p>Si hay un texto seleccionado o en edición cuando crea el estilo, el diálogo toma su formato y asigna el nuevo estilo
-de inmediato. Modifique un estilo con <strong>Editar …</strong> y todos los textos con ese estilo lo siguen.</p>
+<p>Los <strong>estilos de párrafo y de carácter</strong> se crean con <strong>Nuevo …</strong> y se modifican con <strong>Editar …</strong> en el <a href="#dlg-style">cuadro de diálogo de estilo</a>.</p>
 <p>Para los estilos de objeto y de color:</p>
 <ol>
 <li>Dé a un objeto o a un texto el aspecto que debe tener el estilo y selecciónelo.</li>
@@ -221,6 +213,94 @@ de inmediato. Modifique un estilo con <strong>Editar …</strong> y todos los te
 <li>Para cambiar un estilo, vuelva a dar formato a un objeto que lo use, selecciónelo y haga clic en <strong>Redefinir</strong>. Todos los objetos con este estilo lo siguen.</li>
 </ol>
 <p>En los estilos de color, <strong>Nuevo …</strong> define el color en el diálogo de color; <strong>Como relleno</strong> y <strong>Como contorno</strong> lo aplican, y <strong>Cambiar color …</strong> lo cambia para todos los objetos. <strong>Cambiar nombre …</strong> y <strong>Eliminar</strong> existen para todos los tipos; tras eliminar un estilo, los objetos conservan su aspecto, pero ya no están vinculados al estilo. Los estilos se guardan en el documento y cada cambio se puede deshacer.</p>
+<h3 id="dlg-style"><a name="dlg-style"></a>Cuadro de diálogo de estilo</h3>
+<p><strong>Nuevo …</strong> o <strong>Editar …</strong> en la ventana acoplable <strong>Estilos</strong> abre el cuadro de diálogo <strong>Nuevo estilo de párrafo</strong> / <strong>Modificar estilo de párrafo</strong> o <strong>Nuevo estilo de carácter</strong> / <strong>Modificar estilo de carácter</strong>. Si hay un texto seleccionado o en edición cuando crea el estilo, el cuadro de diálogo toma su formato y asigna el nuevo estilo de inmediato. Si modifica un estilo, todos los textos con ese estilo lo siguen.</p>
+<p><strong>Propiedades</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nombre:</strong></td>
+<td>nombre del estilo, p. ej. «Título 1» o «Énfasis»</td>
+</tr>
+<tr>
+<td><strong>Basado en:</strong></td>
+<td>toma los valores de un estilo existente como punto de partida; <strong>(ninguno – valores abajo)</strong></td>
+</tr>
+<tr>
+<td><strong>Estilo del párrafo siguiente:</strong></td>
+<td>solo estilos de párrafo: tras pulsar Intro al final de un párrafo con este estilo, se sigue escribiendo con este estilo, p. ej. «Texto normal» después de «Título 1»; <strong>(mismo estilo)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formato</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuente y <strong>Tamaño de fuente</strong></td>
+<td>tipo de letra (lista con búsqueda) y tamaño en puntos</td>
+</tr>
+<tr>
+<td><strong>Negrita</strong>, <strong>Cursiva</strong>, <strong>Subrayado</strong></td>
+<td>estilo de la fuente y subrayado</td>
+</tr>
+<tr>
+<td><strong>Color de fuente</strong></td>
+<td><strong>Elegir color …</strong> o <strong>Color del objeto</strong>: sin color propio, el texto toma el relleno del objeto de texto</td>
+</tr>
+<tr>
+<td>Alineación</td>
+<td>solo estilos de párrafo: <strong>Izquierda</strong>, <strong>Centrado</strong>, <strong>Derecha</strong>, <strong>Justificado</strong></td>
+</tr>
+<tr>
+<td>Interlineado</td>
+<td>solo estilos de párrafo: <strong>Interlineado sencillo</strong>, <strong>Interlineado 1,5</strong>, <strong>Interlineado doble</strong></td>
+</tr>
+<tr>
+<td>Espaciado y sangrías</td>
+<td>solo estilos de párrafo: botones <strong>Aumentar espacio arriba (+6 pt)</strong> / <strong>Reducir espacio arriba (−6 pt)</strong> y <strong>Aumentar sangría (+5 mm)</strong> / <strong>Reducir sangría (−5 mm)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Debajo están las pestañas (los estilos de párrafo, todas; los estilos de carácter, solo <strong>Caracteres</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Pestaña</th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Espaciado y sangrías</strong></td>
+<td><strong>Espacio arriba:</strong> y <strong>Espacio abajo:</strong> (espacio hasta el texto u objeto anterior o siguiente, en puntos), <strong>Interlineado:</strong> (en % de la altura normal de línea), <strong>Izquierda:</strong>, <strong>Derecha:</strong> y <strong>Primera línea:</strong> (sangrías en mm; un valor negativo en la primera línea da una sangría francesa), <strong>Cuadrícula base:</strong> (<strong>Todas las líneas</strong> para el texto continuo, <strong>Solo la primera línea</strong> para los títulos, <strong>No alinear</strong> para pies de foto, notas y citas) e <strong>Interlineado = cuadrícula</strong> (cada línea mide exactamente un paso de la cuadrícula)</td>
+</tr>
+<tr>
+<td><strong>Flujo del texto</strong></td>
+<td><strong>Evitar viudas y huérfanas</strong> con <strong>Al menos:</strong> … líneas; <strong>Última tabulación alineada a la derecha en el borde</strong> con <strong>Carácter de relleno:</strong> <strong>Ninguno</strong>, <strong>Puntos ……</strong>, <strong>Línea ____</strong> o <strong>Guiones – – –</strong></td>
+</tr>
+<tr>
+<td><strong>Viñetas y letra capital</strong></td>
+<td><strong>Viñeta</strong>; <strong>Letra capital de:</strong> … líneas (<strong>ninguna</strong>)</td>
+</tr>
+<tr>
+<td><strong>Caracteres</strong></td>
+<td><strong>Interletraje:</strong> en milésimas del tamaño de fuente</td>
+</tr>
+</tbody>
+</table>
+<p>Una vista previa muestra el estilo entre un párrafo anterior y uno siguiente, y una línea debajo enumera todos los valores en palabras. Si el estilo está bloqueado por un <a href="17-ci-projekte.html#ci-rules">CI</a>, el cuadro de diálogo muestra un aviso arriba y solo se puede consultar (<strong>Cerrar</strong>).</p>
 <h2 id="enlazar-marcos-de-texto-de-p-rrafo"><a name="enlazar-marcos-de-texto-de-p-rrafo"></a>Enlazar marcos de texto de párrafo</h2>
 <p>Si un texto no cabe en su marco, hágalo fluir a marcos adicionales. Los marcos enlazados forman una cadena; el texto pasa de un marco al siguiente.</p>
 <p><strong>Con la pestaña del marco:</strong></p>

@@ -15,6 +15,7 @@ namespace vek {
 class Canvas;
 class Editor;
 struct TextParagraph;
+struct StyleSheet;
 
 // Andockfenster "Texteigenschaften": Zeichenabstand, Zeilenabstand, Abstand vor/nach Absätzen,
 // Einzüge, Spalten im Mengentextrahmen und Textumfluss der gewählten Objekte. Beim Bearbeiten
@@ -66,6 +67,10 @@ private:
     QWidget* m_textGroup = nullptr;
     QWidget* m_frameGroup = nullptr;
 };
+
+// Absatz- bzw. Zeichenstil im Textwerkzeug zuweisen: auf die Absätze an der Schreibmarke bzw. die markierten Zeichen.
+// false, wenn gerade kein Text bearbeitet wird (dann gilt der Stil für die gewählten Objekte)
+bool applyTextStyleAtCursor(Canvas& canvas, const StyleSheet& sheet, const QString& kind, const QString& name);
 
 // Andockfenster "Stile": Absatz-, Zeichen-, Objekt- und Farbstile anlegen (aus der Auswahl),
 // zuweisen (Doppelklick), neu festlegen, umbenennen und löschen. Ändert sich ein Stil, folgen

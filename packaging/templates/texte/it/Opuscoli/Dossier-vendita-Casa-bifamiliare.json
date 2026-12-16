@@ -1,0 +1,3045 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Expose-Doppeleinfamilienhaus.vte",
+  "sourceHash": "0d8511e390e43c1c",
+  "language": "it",
+  "title": {
+    "source": "Immobilien-Exposé (4 Seiten)",
+    "translation": "Dossier di vendita – Casa bifamiliare (4 pagine)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 10 pt Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "LINDENHOF"
+      ],
+      "translation": [
+        "BELVEDERE"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Light 5.6 pt Sperrung 520 #FFFFFF"
+      ],
+      "source": [
+        "IMMOBILIEN"
+      ],
+      "translation": [
+        "IMMOBILIARE"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.6 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "ZU VERKAUFEN"
+      ],
+      "translation": [
+        "IN VENDITA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.2 pt Sperrung 220 #B8955F"
+      ],
+      "source": [
+        "TALBRUNNEN · REBHALDE 12"
+      ],
+      "translation": [
+        "VICO MORCOTE · VIA DEI VIGNETI 12"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 170×34 mm",
+      "runs": [
+        "Spectral Medium 25 pt #1F2529"
+      ],
+      "source": [
+        "5½-Zimmer-Doppeleinfamilienhaus mit Weitsicht über den See"
+      ],
+      "translation": [
+        "Casa bifamiliare di 5½ locali con ampia vista sul lago"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.4 pt Sperrung 140 #69717A"
+      ],
+      "source": [
+        "WOHNFLÄCHE"
+      ],
+      "translation": [
+        "SUPERFICIE ABITABILE"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 13.5 pt #22333B"
+      ],
+      "source": [
+        "186 m²"
+      ],
+      "translation": [
+        "186 m²"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.4 pt Sperrung 140 #69717A"
+      ],
+      "source": [
+        "GRUNDSTÜCK"
+      ],
+      "translation": [
+        "TERRENO"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 13.5 pt #22333B"
+      ],
+      "source": [
+        "412 m²"
+      ],
+      "translation": [
+        "412 m²"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.4 pt Sperrung 140 #69717A"
+      ],
+      "source": [
+        "BAUJAHR"
+      ],
+      "translation": [
+        "COSTRUZIONE"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 13.5 pt #22333B"
+      ],
+      "source": [
+        "2019"
+      ],
+      "translation": [
+        "2019"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 6.4 pt Sperrung 140 #69717A"
+      ],
+      "source": [
+        "KAUFPREIS"
+      ],
+      "translation": [
+        "PREZZO DI VENDITA"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Eckdaten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 13.5 pt #B8955F"
+      ],
+      "source": [
+        "CHF 1 485 000"
+      ],
+      "translation": [
+        "CHF 1’485’000"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Bezug nach Vereinbarung · Besichtigung auf Anfrage"
+      ],
+      "translation": [
+        "Entrata da concordare · Visite su richiesta"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.2 pt Sperrung 220 #B8955F"
+      ],
+      "source": [
+        "DAS OBJEKT"
+      ],
+      "translation": [
+        "L’IMMOBILE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Titel",
+      "info": "Mengentext 170×22 mm",
+      "runs": [
+        "Spectral Medium 20 pt #1F2529"
+      ],
+      "source": [
+        "Licht, Raum und ein Garten mit Abendsonne"
+      ],
+      "translation": [
+        "Luce, spazio e un giardino con il sole della sera"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Beschreibung",
+      "info": "Mengentext 80×70 mm",
+      "runs": [
+        "Outfit Light 9.2 pt #1F2529"
+      ],
+      "source": [
+        "Das 2019 erstellte Doppeleinfamilienhaus liegt in einem ruhigen Wohnquartier am Sonnenhang von Talbrunnen. Grosse Fensterfronten verbinden den offenen Wohn- und Essbereich mit der gedeckten Terrasse und dem gepflegten Garten."
+      ],
+      "translation": [
+        "Costruita nel 2019, la casa bifamiliare sorge in un quartiere tranquillo sul pendio soleggiato di Vico Morcote. Ampie vetrate collegano il soggiorno-pranzo aperto alla terrazza coperta e al giardino curato."
+      ],
+      "style": "Text"
+    },
+    {
+      "key": "text/30/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Beschreibung",
+      "info": "Mengentext 80×70 mm",
+      "runs": [
+        "Outfit Light 9.2 pt #1F2529"
+      ],
+      "source": [
+        "Im Obergeschoss befinden sich drei Schlafzimmer, ein Bad mit bodenebener Dusche und eine begehbare Ankleide. Die Erdsonden-Wärmepumpe, die Photovoltaikanlage und die kontrollierte Lüftung sorgen für tiefe Nebenkosten."
+      ],
+      "translation": [
+        "Al piano superiore: tre camere, un bagno con doccia a filo pavimento e una cabina armadio. Pompa di calore geotermica, impianto fotovoltaico e ventilazione controllata garantiscono spese basse."
+      ],
+      "style": "Text"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 6.8 pt Sperrung 200 #B8955F"
+      ],
+      "source": [
+        "OBJEKTDATEN"
+      ],
+      "translation": [
+        "DATI DELL’IMMOBILE"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Objektart"
+      ],
+      "translation": [
+        "Tipo di immobile"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "Doppeleinfamilienhaus"
+      ],
+      "translation": [
+        "Casa bifamiliare"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Zimmer"
+      ],
+      "translation": [
+        "Locali"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "5½"
+      ],
+      "translation": [
+        "5½"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Nettowohnfläche"
+      ],
+      "translation": [
+        "Superficie abitabile netta"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "186 m²"
+      ],
+      "translation": [
+        "186 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Grundstück"
+      ],
+      "translation": [
+        "Superficie del terreno"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "412 m²"
+      ],
+      "translation": [
+        "412 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Baujahr"
+      ],
+      "translation": [
+        "Anno di costruzione"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "2019"
+      ],
+      "translation": [
+        "2019"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Heizung"
+      ],
+      "translation": [
+        "Riscaldamento"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "Wärmepumpe, Erdsonde"
+      ],
+      "translation": [
+        "Pompa di calore geotermica"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Energie"
+      ],
+      "translation": [
+        "Energia"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "PV-Anlage 9,8 kWp"
+      ],
+      "translation": [
+        "Fotovoltaico 9,8 kWp"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Parkierung"
+      ],
+      "translation": [
+        "Posteggi"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "Carport, 1 Aussenplatz"
+      ],
+      "translation": [
+        "Carport, 1 posteggio esterno"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Bezug"
+      ],
+      "translation": [
+        "Disponibilità"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.2 pt #1F2529"
+      ],
+      "source": [
+        "nach Vereinbarung"
+      ],
+      "translation": [
+        "da concordare"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.2 pt #69717A"
+      ],
+      "source": [
+        "Kaufpreis"
+      ],
+      "translation": [
+        "Prezzo di vendita"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Daten Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 8.2 pt #1F2529"
+      ],
+      "source": [
+        "CHF 1 485 000"
+      ],
+      "translation": [
+        "CHF 1’485’000"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #69717A"
+      ],
+      "source": [
+        "Lindenhof Immobilien AG · Exposé Rebhalde 12, Talbrunnen"
+      ],
+      "translation": [
+        "Belvedere Immobiliare SA · Dossier di vendita Via dei Vigneti 12, Vico Morcote"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Objekt",
+      "object": "Seitenzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #69717A"
+      ],
+      "source": [
+        "2 / 4"
+      ],
+      "translation": [
+        "2 / 4"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.2 pt Sperrung 220 #B8955F"
+      ],
+      "source": [
+        "GRUNDRISSE"
+      ],
+      "translation": [
+        "PIANTE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Titel",
+      "info": "Mengentext 170×14 mm",
+      "runs": [
+        "Spectral Medium 20 pt #1F2529"
+      ],
+      "source": [
+        "Durchdacht auf zwei Geschossen"
+      ],
+      "translation": [
+        "Ben studiata su due piani"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Wohnen / Essen"
+      ],
+      "translation": [
+        "Soggiorno / Pranzo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "59,4 m²"
+      ],
+      "translation": [
+        "59,4 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Küche"
+      ],
+      "translation": [
+        "Cucina"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "15,8 m²"
+      ],
+      "translation": [
+        "15,8 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Entrée"
+      ],
+      "translation": [
+        "Entrata"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "7,2 m²"
+      ],
+      "translation": [
+        "7,2 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Büro"
+      ],
+      "translation": [
+        "Ufficio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "7,2 m²"
+      ],
+      "translation": [
+        "7,2 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Du/WC"
+      ],
+      "translation": [
+        "Doccia"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "3,4 m²"
+      ],
+      "translation": [
+        "3,4 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Plan Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 11 pt #1F2529"
+      ],
+      "source": [
+        "Erdgeschoss"
+      ],
+      "translation": [
+        "Pianterreno"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Eltern"
+      ],
+      "translation": [
+        "Camera genitori"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/115/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "23,0 m²"
+      ],
+      "translation": [
+        "23,0 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Zimmer 1"
+      ],
+      "translation": [
+        "Camera 1"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "21,6 m²"
+      ],
+      "translation": [
+        "21,6 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Bad"
+      ],
+      "translation": [
+        "Bagno"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "15,8 m²"
+      ],
+      "translation": [
+        "15,8 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Zimmer 2"
+      ],
+      "translation": [
+        "Camera 2"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "17,8 m²"
+      ],
+      "translation": [
+        "17,8 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raumname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 7 pt #1F2529"
+      ],
+      "source": [
+        "Ankleide"
+      ],
+      "translation": [
+        "Cabina armadio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "7,2 m²"
+      ],
+      "translation": [
+        "7,2 m²"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/141/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Korridor Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #69717A"
+      ],
+      "source": [
+        "Korridor"
+      ],
+      "translation": [
+        "Corridoio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Plan Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 11 pt #1F2529"
+      ],
+      "source": [
+        "Obergeschoss"
+      ],
+      "translation": [
+        "Piano superiore"
+      ]
+    },
+    {
+      "key": "text/151/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Flächen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.2 pt Sperrung 220 #B8955F"
+      ],
+      "source": [
+        "FLÄCHEN"
+      ],
+      "translation": [
+        "SUPERFICI"
+      ]
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Geschoss",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 10.5 pt #1F2529"
+      ],
+      "source": [
+        "Erdgeschoss"
+      ],
+      "translation": [
+        "Pianterreno"
+      ]
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Wohnen / Essen"
+      ],
+      "translation": [
+        "Soggiorno / Pranzo"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "59,4 m²"
+      ],
+      "translation": [
+        "59,4 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Küche"
+      ],
+      "translation": [
+        "Cucina"
+      ]
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "15,8 m²"
+      ],
+      "translation": [
+        "15,8 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Entrée"
+      ],
+      "translation": [
+        "Entrata"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "7,2 m²"
+      ],
+      "translation": [
+        "7,2 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/159/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Büro"
+      ],
+      "translation": [
+        "Ufficio"
+      ]
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "7,2 m²"
+      ],
+      "translation": [
+        "7,2 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Du/WC"
+      ],
+      "translation": [
+        "Doccia/WC"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "3,4 m²"
+      ],
+      "translation": [
+        "3,4 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Total",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 8 pt #1F2529"
+      ],
+      "source": [
+        "Total"
+      ],
+      "translation": [
+        "Totale"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Total Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 8 pt #1F2529"
+      ],
+      "source": [
+        "93,0 m²"
+      ],
+      "translation": [
+        "93,0 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Geschoss",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 10.5 pt #1F2529"
+      ],
+      "source": [
+        "Obergeschoss"
+      ],
+      "translation": [
+        "Piano superiore"
+      ]
+    },
+    {
+      "key": "text/167/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Eltern"
+      ],
+      "translation": [
+        "Camera genitori"
+      ]
+    },
+    {
+      "key": "text/168/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "23,0 m²"
+      ],
+      "translation": [
+        "23,0 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/169/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Zimmer 1"
+      ],
+      "translation": [
+        "Camera 1"
+      ]
+    },
+    {
+      "key": "text/170/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "21,6 m²"
+      ],
+      "translation": [
+        "21,6 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Bad"
+      ],
+      "translation": [
+        "Bagno"
+      ]
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "15,8 m²"
+      ],
+      "translation": [
+        "15,8 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Zimmer 2"
+      ],
+      "translation": [
+        "Camera 2"
+      ]
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "17,8 m²"
+      ],
+      "translation": [
+        "17,8 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Ankleide"
+      ],
+      "translation": [
+        "Cabina armadio"
+      ]
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "7,2 m²"
+      ],
+      "translation": [
+        "7,2 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/177/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #69717A"
+      ],
+      "source": [
+        "Korridor"
+      ],
+      "translation": [
+        "Corridoio"
+      ]
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #1F2529"
+      ],
+      "source": [
+        "7,6 m²"
+      ],
+      "translation": [
+        "7,6 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/180/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Total",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 8 pt #1F2529"
+      ],
+      "source": [
+        "Total"
+      ],
+      "translation": [
+        "Totale"
+      ]
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Total Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 8 pt #1F2529"
+      ],
+      "source": [
+        "93,0 m²"
+      ],
+      "translation": [
+        "93,0 m²"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/183/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Netto Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 7.6 pt #69717A"
+      ],
+      "source": [
+        "Nettowohnfläche"
+      ],
+      "translation": [
+        "Superficie abitabile netta"
+      ]
+    },
+    {
+      "key": "text/184/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Netto Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 14 pt #22333B"
+      ],
+      "source": [
+        "186 m²"
+      ],
+      "translation": [
+        "186 m²"
+      ]
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "N",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7 pt #22333B"
+      ],
+      "source": [
+        "N"
+      ],
+      "translation": [
+        "N"
+      ]
+    },
+    {
+      "key": "text/188/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Hinweis Pläne",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.6 pt #69717A"
+      ],
+      "source": [
+        "Pläne schematisch, nicht massstäblich. Flächen gerundet."
+      ],
+      "translation": [
+        "Piante schematiche, non in scala. Superfici arrotondate."
+      ]
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #69717A"
+      ],
+      "source": [
+        "Lindenhof Immobilien AG · Exposé Rebhalde 12, Talbrunnen"
+      ],
+      "translation": [
+        "Belvedere Immobiliare SA · Dossier di vendita Via dei Vigneti 12, Vico Morcote"
+      ]
+    },
+    {
+      "key": "text/191/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Grundrisse",
+      "object": "Seitenzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #69717A"
+      ],
+      "source": [
+        "3 / 4"
+      ],
+      "translation": [
+        "3 / 4"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/196/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.2 pt Sperrung 220 #B8955F"
+      ],
+      "source": [
+        "LAGE"
+      ],
+      "translation": [
+        "POSIZIONE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/197/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Titel",
+      "info": "Mengentext 90×24 mm",
+      "runs": [
+        "Spectral Medium 20 pt #FFFFFF"
+      ],
+      "source": [
+        "Ruhig wohnen, schnell überall"
+      ],
+      "translation": [
+        "Vivere in pace,\nvicino a tutto"
+      ]
+    },
+    {
+      "key": "text/198/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Lage Text",
+      "info": "Mengentext 82×40 mm",
+      "runs": [
+        "Outfit Light 9.2 pt #D8DEE1"
+      ],
+      "source": [
+        "Talbrunnen liegt am Sonnenhang über dem See. Schule, Dorfladen und Bushaltestelle erreichen Sie zu Fuss, die Stadt in einer knappen Viertelstunde."
+      ],
+      "translation": [
+        "Vico Morcote si trova su un pendio soleggiato sopra il lago. Scuola, negozio e fermata del bus sono raggiungibili a piedi, la città in poco meno di un quarto d’ora."
+      ]
+    },
+    {
+      "key": "text/200/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Bushaltestelle"
+      ],
+      "translation": [
+        "Fermata del bus"
+      ]
+    },
+    {
+      "key": "text/201/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.6 pt #B7C1C6"
+      ],
+      "source": [
+        "3 Min. zu Fuss"
+      ],
+      "translation": [
+        "3 min a piedi"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/203/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Primarschule"
+      ],
+      "translation": [
+        "Scuola elementare"
+      ]
+    },
+    {
+      "key": "text/204/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.6 pt #B7C1C6"
+      ],
+      "source": [
+        "6 Min. zu Fuss"
+      ],
+      "translation": [
+        "6 min a piedi"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Bahnhof"
+      ],
+      "translation": [
+        "Stazione"
+      ]
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.6 pt #B7C1C6"
+      ],
+      "source": [
+        "8 Min. mit dem Bus"
+      ],
+      "translation": [
+        "8 min in bus"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Seebad"
+      ],
+      "translation": [
+        "Lido"
+      ]
+    },
+    {
+      "key": "text/210/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.6 pt #B7C1C6"
+      ],
+      "source": [
+        "5 Min. mit dem Velo"
+      ],
+      "translation": [
+        "5 min in bici"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/212/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Medium 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Autobahnanschluss"
+      ],
+      "translation": [
+        "Svincolo autostradale"
+      ]
+    },
+    {
+      "key": "text/213/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Distanz Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.6 pt #B7C1C6"
+      ],
+      "source": [
+        "7 Min. mit dem Auto"
+      ],
+      "translation": [
+        "7 min in auto"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/223/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Ortsname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #D8DEE1"
+      ],
+      "source": [
+        "Bahnhof"
+      ],
+      "translation": [
+        "Stazione"
+      ]
+    },
+    {
+      "key": "text/225/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Ortsname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #D8DEE1"
+      ],
+      "source": [
+        "Schule"
+      ],
+      "translation": [
+        "Scuola"
+      ]
+    },
+    {
+      "key": "text/227/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Ortsname",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt #D8DEE1"
+      ],
+      "source": [
+        "Seebad"
+      ],
+      "translation": [
+        "Lido"
+      ]
+    },
+    {
+      "key": "text/231/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Kartenhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 5.6 pt #9FB0B8"
+      ],
+      "source": [
+        "Kartenskizze, nicht massstäblich"
+      ],
+      "translation": [
+        "Schizzo, non in scala"
+      ]
+    },
+    {
+      "key": "text/234/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 7.2 pt Sperrung 220 #B8955F"
+      ],
+      "source": [
+        "IHR KONTAKT"
+      ],
+      "translation": [
+        "IL SUO CONTATTO"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/236/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Initialen",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 16 pt #22333B"
+      ],
+      "source": [
+        "SK"
+      ],
+      "translation": [
+        "SC"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/237/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral SemiBold 15 pt #1F2529"
+      ],
+      "source": [
+        "Sandra Keller"
+      ],
+      "translation": [
+        "Sara Cattaneo"
+      ]
+    },
+    {
+      "key": "text/238/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.4 pt #69717A"
+      ],
+      "source": [
+        "Immobilienberaterin mit eidg. Fachausweis"
+      ],
+      "translation": [
+        "Consulente immobiliare con attestato federale"
+      ]
+    },
+    {
+      "key": "text/240/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 10.5 pt #1F2529"
+      ],
+      "source": [
+        "052 555 38 20"
+      ],
+      "translation": [
+        "091 555 38 20"
+      ]
+    },
+    {
+      "key": "text/241/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.6 pt #1F2529"
+      ],
+      "source": [
+        "s.keller@lindenhof-immobilien.ch"
+      ],
+      "translation": [
+        "s.cattaneo@belvedere-immobiliare.ch"
+      ]
+    },
+    {
+      "key": "qr/243/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "QR Objekt",
+      "info": "QR-Code (url): url",
+      "source": "https://www.lindenhof-immobilien.ch/rebhalde-12",
+      "translation": "https://www.belvedere-immobiliare.ch/via-dei-vigneti-12"
+    },
+    {
+      "key": "text/244/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #69717A"
+      ],
+      "source": [
+        "Online-Rundgang"
+      ],
+      "translation": [
+        "Visita virtuale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/246/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Rechtliches",
+      "info": "Mengentext 150×14 mm",
+      "runs": [
+        "Outfit 6.8 pt #69717A"
+      ],
+      "source": [
+        "Lindenhof Immobilien AG · Seestrasse 41 · 8997 Talbrunnen · lindenhof-immobilien.ch. Alle Angaben ohne Gewähr; Zwischenverkauf vorbehalten. Dieses Exposé ist kein Vertragsbestandteil."
+      ],
+      "translation": [
+        "Belvedere Immobiliare SA · Via Cantonale 41 · 6921 Vico Morcote · belvedere-immobiliare.ch. Indicazioni senza garanzia; con riserva di vendita. Il presente dossier non ha valore contrattuale."
+      ]
+    },
+    {
+      "key": "text/249/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Logo 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit SemiBold 10 pt Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "LINDENHOF"
+      ],
+      "translation": [
+        "BELVEDERE"
+      ]
+    },
+    {
+      "key": "text/250/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Logo 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit Light 5.6 pt Sperrung 520 #FFFFFF"
+      ],
+      "source": [
+        "IMMOBILIEN"
+      ],
+      "translation": [
+        "IMMOBILIARE"
+      ]
+    },
+    {
+      "key": "text/253/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #C9CFD3"
+      ],
+      "source": [
+        "Lindenhof Immobilien AG · Exposé Rebhalde 12, Talbrunnen"
+      ],
+      "translation": [
+        "Belvedere Immobiliare SA · Dossier di vendita Via dei Vigneti 12, Vico Morcote"
+      ]
+    },
+    {
+      "key": "text/254/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Lage und Kontakt",
+      "object": "Seitenzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.8 pt #C9CFD3"
+      ],
+      "source": [
+        "4 / 4"
+      ],
+      "translation": [
+        "4 / 4"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (5×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/expose-aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "expose-aussen",
+      "translation": "dossier-esterno",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung",
+      "translation": "Oscuramento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Dach",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach",
+      "translation": "Tetto",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Sockel",
+      "kind": "name",
+      "page": 1,
+      "source": "Sockel",
+      "translation": "Zoccolo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Logo 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo 1",
+      "translation": "Logo 1",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo 2",
+      "translation": "Logo 2",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Etichetta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Testo etichetta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve (14×)"
+    },
+    {
+      "key": "name/Eckdaten Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckdaten Label",
+      "translation": "Etichetta dati chiave",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Eckdaten Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckdaten Wert",
+      "translation": "Valore dati chiave",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Objekt",
+      "kind": "name",
+      "page": 2,
+      "source": "Objekt",
+      "translation": "Immobile",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Beschreibung",
+      "kind": "name",
+      "page": 2,
+      "source": "Beschreibung",
+      "translation": "Descrizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datenfeld",
+      "kind": "name",
+      "page": 2,
+      "source": "Datenfeld",
+      "translation": "Riquadro dati",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Daten Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Daten Titel",
+      "translation": "Titolo dati",
+      "info": "Text"
+    },
+    {
+      "key": "name/Daten Label",
+      "kind": "name",
+      "page": 2,
+      "source": "Daten Label",
+      "translation": "Etichetta dati",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Daten Wert",
+      "kind": "name",
+      "page": 2,
+      "source": "Daten Wert",
+      "translation": "Valore dati",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Wohnen und Essen",
+      "kind": "name",
+      "page": 2,
+      "source": "Wohnen und Essen",
+      "translation": "Soggiorno e pranzo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Küche",
+      "kind": "name",
+      "page": 2,
+      "source": "Küche",
+      "translation": "Cucina",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bad",
+      "kind": "name",
+      "page": 2,
+      "source": "Bad",
+      "translation": "Bagno",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 2,
+      "source": "Fuss",
+      "translation": "Piede",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Linea piede",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Numero di pagina",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Grundrisse",
+      "kind": "name",
+      "page": 3,
+      "source": "Grundrisse",
+      "translation": "Piante",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Grundriss Erdgeschoss",
+      "kind": "name",
+      "page": 3,
+      "source": "Grundriss Erdgeschoss",
+      "translation": "Pianta pianterreno",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Korridor",
+      "kind": "name",
+      "page": 3,
+      "source": "Korridor",
+      "translation": "Corridoio",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Raum Wohnen / Essen",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Wohnen / Essen",
+      "translation": "Locale soggiorno / pranzo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raumname",
+      "kind": "name",
+      "page": 3,
+      "source": "Raumname",
+      "translation": "Nome locale",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Fläche",
+      "kind": "name",
+      "page": 3,
+      "source": "Fläche",
+      "translation": "Superficie",
+      "info": "Text (21×)"
+    },
+    {
+      "key": "name/Raum Küche",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Küche",
+      "translation": "Locale cucina",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Entrée",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Entrée",
+      "translation": "Locale entrata",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Büro",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Büro",
+      "translation": "Locale ufficio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Du/WC",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Du/WC",
+      "translation": "Locale doccia/WC",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Treppe",
+      "kind": "name",
+      "page": 3,
+      "source": "Treppe",
+      "translation": "Scala",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Stufe",
+      "kind": "name",
+      "page": 3,
+      "source": "Stufe",
+      "translation": "Gradino",
+      "info": "Kurve (22×)"
+    },
+    {
+      "key": "name/Laufrichtung",
+      "kind": "name",
+      "page": 3,
+      "source": "Laufrichtung",
+      "translation": "Linea di salita",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Aussenwand",
+      "kind": "name",
+      "page": 3,
+      "source": "Aussenwand",
+      "translation": "Muro esterno",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Fenster",
+      "kind": "name",
+      "page": 3,
+      "source": "Fenster",
+      "translation": "Finestra",
+      "info": "Rechteck (12×)"
+    },
+    {
+      "key": "name/Plan Titel",
+      "kind": "name",
+      "page": 3,
+      "source": "Plan Titel",
+      "translation": "Titolo pianta",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Grundriss Obergeschoss",
+      "kind": "name",
+      "page": 3,
+      "source": "Grundriss Obergeschoss",
+      "translation": "Pianta piano superiore",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Raum Eltern",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Eltern",
+      "translation": "Locale camera genitori",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Zimmer 1",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Zimmer 1",
+      "translation": "Locale camera 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Bad",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Bad",
+      "translation": "Locale bagno",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Zimmer 2",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Zimmer 2",
+      "translation": "Locale camera 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Raum Ankleide",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum Ankleide",
+      "translation": "Locale cabina armadio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Korridor Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Korridor Text",
+      "translation": "Testo corridoio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Flächen Titel",
+      "kind": "name",
+      "page": 3,
+      "source": "Flächen Titel",
+      "translation": "Titolo superfici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Geschoss",
+      "kind": "name",
+      "page": 3,
+      "source": "Geschoss",
+      "translation": "Piano",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Raum",
+      "kind": "name",
+      "page": 3,
+      "source": "Raum",
+      "translation": "Locale",
+      "info": "Text (11×)"
+    },
+    {
+      "key": "name/Total",
+      "kind": "name",
+      "page": 3,
+      "source": "Total",
+      "translation": "Totale",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Total Wert",
+      "kind": "name",
+      "page": 3,
+      "source": "Total Wert",
+      "translation": "Valore totale",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Netto Feld",
+      "kind": "name",
+      "page": 3,
+      "source": "Netto Feld",
+      "translation": "Riquadro netto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Netto Label",
+      "kind": "name",
+      "page": 3,
+      "source": "Netto Label",
+      "translation": "Etichetta netto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Netto Wert",
+      "kind": "name",
+      "page": 3,
+      "source": "Netto Wert",
+      "translation": "Valore netto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nordpfeil",
+      "kind": "name",
+      "page": 3,
+      "source": "Nordpfeil",
+      "translation": "Freccia nord",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Pfeil",
+      "kind": "name",
+      "page": 3,
+      "source": "Pfeil",
+      "translation": "Freccia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/N",
+      "kind": "name",
+      "page": 3,
+      "source": "N",
+      "translation": "N",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Pläne",
+      "kind": "name",
+      "page": 3,
+      "source": "Hinweis Pläne",
+      "translation": "Nota piante",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lage und Kontakt",
+      "kind": "name",
+      "page": 4,
+      "source": "Lage und Kontakt",
+      "translation": "Posizione e contatto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Lage Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Lage Text",
+      "translation": "Testo posizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Punkt",
+      "translation": "Punto",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Distanz Ort",
+      "kind": "name",
+      "page": 4,
+      "source": "Distanz Ort",
+      "translation": "Luogo distanza",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Distanz Zeit",
+      "kind": "name",
+      "page": 4,
+      "source": "Distanz Zeit",
+      "translation": "Tempo distanza",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Lageskizze",
+      "kind": "name",
+      "page": 4,
+      "source": "Lageskizze",
+      "translation": "Schizzo posizione",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Fläche",
+      "kind": "name",
+      "page": 4,
+      "source": "Karte Fläche",
+      "translation": "Sfondo mappa",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/See",
+      "kind": "name",
+      "page": 4,
+      "source": "See",
+      "translation": "Lago",
+      "info": "SuperClip, Kurve (2×)"
+    },
+    {
+      "key": "name/Kartenrahmen",
+      "kind": "name",
+      "page": 4,
+      "source": "Kartenrahmen",
+      "translation": "Cornice mappa",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Strasse",
+      "kind": "name",
+      "page": 4,
+      "source": "Strasse",
+      "translation": "Strada",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 4,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Ortsname",
+      "kind": "name",
+      "page": 4,
+      "source": "Ortsname",
+      "translation": "Nome luogo",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Standort",
+      "kind": "name",
+      "page": 4,
+      "source": "Standort",
+      "translation": "Ubicazione",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kartenhinweis",
+      "kind": "name",
+      "page": 4,
+      "source": "Kartenhinweis",
+      "translation": "Nota mappa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontaktkarte",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontaktkarte",
+      "translation": "Scheda contatto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Initialen Kreis",
+      "kind": "name",
+      "page": 4,
+      "source": "Initialen Kreis",
+      "translation": "Cerchio iniziali",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Initialen",
+      "kind": "name",
+      "page": 4,
+      "source": "Initialen",
+      "translation": "Iniziali",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 4,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 4,
+      "source": "Funktion",
+      "translation": "Funzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 4,
+      "source": "Telefon",
+      "translation": "Telefono",
+      "info": "Kurve, Text (2×)"
+    },
+    {
+      "key": "name/E-Mail",
+      "kind": "name",
+      "page": 4,
+      "source": "E-Mail",
+      "translation": "E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Feld",
+      "translation": "Riquadro QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Objekt",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Objekt",
+      "translation": "QR immobile",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Text",
+      "translation": "Testo QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rechtliches",
+      "kind": "name",
+      "page": 4,
+      "source": "Rechtliches",
+      "translation": "Note legali",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Occhiello"
+    },
+    {
+      "key": "style/paragraph/Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Text",
+      "translation": "Testo"
+    }
+  ]
+}

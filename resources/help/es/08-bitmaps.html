@@ -28,9 +28,30 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Consejo:</strong> En <strong>Herramientas &gt; Opciones &gt; Global &gt; Filtros &gt; Asociar</strong> puede especificar que los archivos NEF se abran en TANGENTA al hacer doble clic en ellos (en Windows).</p>
 </blockquote>
-<h2 id="convertir-en-mapa-de-bits"><a name="convertir-en-mapa-de-bits"></a>Convertir en mapa de bits</h2>
-<p><strong>Mapas de bits &gt; Convertir en mapa de bits …</strong> convierte los objetos vectoriales seleccionados en una imagen de píxeles. En el cuadro de diálogo, elija la <strong>Resolución</strong> en ppp y si el fondo debe seguir siendo transparente (<strong>Fondo transparente</strong>).</p>
-<h2 id="recortar-mapa-de-bits-m-scara-de-color-modo"><a name="recortar-mapa-de-bits-m-scara-de-color-modo"></a>Recortar mapa de bits, máscara de color, modo</h2>
+<h2 id="dlg-convert-bitmap"><a name="dlg-convert-bitmap"></a>Convertir en mapa de bits</h2>
+<p><strong>Mapas de bits &gt; Convertir en mapa de bits …</strong> convierte los objetos vectoriales seleccionados en una imagen de píxeles.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resolución:</strong></td>
+<td>de 36 a 2400 ppp; más ppp da una imagen más nítida, pero más grande</td>
+<td>la resolución de representación de <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Tamaño de página</strong></td>
+</tr>
+<tr>
+<td><strong>Fondo transparente</strong></td>
+<td>alrededor de los objetos, la imagen sigue siendo transparente; sin la marca, se rellena de blanco</td>
+<td>activado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bitmap-commands"><a name="bitmap-commands"></a>Recortar mapa de bits, máscara de color, modo</h2>
 <table>
 <thead>
 <tr>
@@ -53,11 +74,78 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Mapas de bits &gt; Remuestrear …</strong></td>
-<td>Vuelve a calcular la imagen con una nueva <strong>Resolución</strong> (ppp); <strong>Nuevo tamaño</strong> muestra el número de píxeles. El tamaño en la página no cambia.</td>
+<td>Vuelve a calcular la imagen con una nueva resolución; consulte más abajo.</td>
 </tr>
 <tr>
 <td><strong>Mapas de bits &gt; Enderezar imagen …</strong></td>
-<td>Gira la imagen un ángulo pequeño (en pasos de 0.1°) y, si lo desea, recorta los bordes inclinados.</td>
+<td>Endereza una imagen torcida; consulte más abajo.</td>
+</tr>
+</tbody>
+</table>
+<p>Los cuadros de diálogo de <strong>Blanco y negro (1 bit) …</strong> y <strong>Duotono …</strong> se describen en <a href="19-bitmap-effekte.html#fx-mode-bw">Efectos de mapa de bits en detalle</a>.</p>
+<h3 id="dlg-color-mask"><a name="dlg-color-mask"></a>Máscara de color de mapa de bits</h3>
+<p><strong>Mapas de bits &gt; Máscara de color de mapa de bits …</strong> hace transparente un color de la imagen, por ejemplo un fondo blanco. La vista previa muestra el resultado sobre un tablero de ajedrez.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ocultar color:</strong></td>
+<td>el color que debe desaparecer (muestra de color)</td>
+<td>blanco</td>
+</tr>
+<tr>
+<td><strong>Tolerancia (%):</strong></td>
+<td>de 0 a 100: cuánto puede desviarse un color para que se oculte igualmente; un valor más alto incluye también tonos similares (sombras, suavizado de bordes)</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-resample"><a name="dlg-resample"></a>Remuestrear</h3>
+<p><strong>Mapas de bits &gt; Remuestrear …</strong> vuelve a calcular la imagen con un nuevo número de píxeles. El tamaño en la página no cambia.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resolución:</strong></td>
+<td>de 10 a 4800 ppp, referida al tamaño en la página; se propone la resolución actual. Un valor menor reduce el archivo (p. ej. 150 ppp para pantalla, 300 ppp para impresión); un valor mayor no hace más nítida una imagen</td>
+</tr>
+<tr>
+<td><strong>Nuevo tamaño:</strong></td>
+<td>muestra el número de píxeles resultante</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-straighten"><a name="dlg-straighten"></a>Enderezar imagen</h3>
+<p><strong>Mapas de bits &gt; Enderezar imagen …</strong> endereza una imagen fotografiada o escaneada torcida, con vista previa.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ángulo de rotación (0,1°):</strong></td>
+<td>de −450 a 450 en décimas de grado, es decir, de −45° a +45°; 15 significa 1,5°</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Recortar (1/0):</strong></td>
+<td>1: la imagen se amplía lo suficiente para que no queden bordes inclinados (los bordes desaparecen); 0: la imagen solo se gira y en las esquinas quedan cuñas transparentes</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -121,8 +209,8 @@ a { color: #1f5fae; }
 </table>
 <p><strong>Restablecer original</strong> pone todos los controles deslizantes a cero y desactiva el ajuste automático.</p>
 <p><strong>Mapas de bits &gt; Ajuste automático</strong> aplica solo la corrección tonal automática, sin cuadro de diálogo.</p>
-<h3 id="m-s-correcciones-de-color"><a name="m-s-correcciones-de-color"></a>Más correcciones de color</h3>
-<p>En <strong>Efectos &gt; Ajustar</strong> y <strong>Efectos &gt; Corrección</strong> hay más correcciones con vista previa:</p>
+<h3 id="dlg-color-corrections"><a name="dlg-color-corrections"></a>Más correcciones de color</h3>
+<p>En <strong>Efectos &gt; Ajustar</strong> y <strong>Efectos &gt; Corrección</strong> hay más correcciones con vista previa. Cada cuadro de diálogo con todos sus campos se describe en el capítulo <a href="19-bitmap-effekte.html#fx-adjust-bci">Efectos de mapa de bits en detalle</a>:</p>
 <table>
 <thead>
 <tr>
@@ -230,15 +318,11 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<p>Cada efecto con ajustes abre un cuadro de diálogo de vista previa con controles deslizantes. <strong>Restablecer</strong> recupera los valores predeterminados.</p>
+<p>Cada efecto con ajustes abre un cuadro de diálogo de vista previa con controles deslizantes. <strong>Restablecer</strong> recupera los valores predeterminados. Cada uno de estos cuadros de diálogo, con todos sus campos, rangos y valores predeterminados, se describe en el capítulo <a href="19-bitmap-effekte.html">Efectos de mapa de bits en detalle</a>; <code>F1</code> o <strong>?</strong> en el cuadro de diálogo saltan directamente a la sección correspondiente.</p>
 <p><strong>Aplicado a una imagen</strong>, el efecto cambia los píxeles directamente.</p>
 <p><strong>Aplicado a un objeto vectorial, a un texto o a un grupo</strong>, el efecto se añade como efecto en vivo: el objeto sigue siendo editable. La ventana acoplable <strong>Efectos</strong> enumera los efectos del objeto; allí puede mostrarlos y ocultarlos, editarlos, reordenarlos o eliminarlos, o convertirlos definitivamente en un mapa de bits con <strong>Aplicar efectos</strong> (consulte <a href="07-effekte.html#docker-effects">Efectos</a>).</p>
 <h3 id="cuadros-de-di-logo-especiales"><a name="cuadros-de-di-logo-especiales"></a>Cuadros de diálogo especiales</h3>
-<ul>
-<li><strong>Cilindro</strong>: <strong>Modo</strong> horizontal o vertical, intensidad en <strong>Porcentaje</strong>.</li>
-<li><strong>Rizo de página</strong>: elija la <strong>Esquina</strong>, la <strong>Dirección</strong> vertical u horizontal, el <strong>Papel</strong> opaco o transparente, el <strong>Color del rizo</strong>, el <strong>Color de fondo</strong> (o transparente), y la anchura y la altura del rizo.</li>
-<li><strong>Marco</strong> (Creativo): en <strong>Plantilla de marco</strong>, elija una forma de borde (por ejemplo papel deshilachado, pincelada, borde suave, sello). El <strong>Modo</strong> <strong>Máscara (borde transparente)</strong> hace transparente el borde; <strong>Borde de color</strong> lo pinta con el <strong>Color del marco</strong>. Además hay anchura del borde, opacidad, suavidad, escala, rotación y variación. En un marco SuperClip, el contenido se recorta por el borde calculado.</li>
-</ul>
+<p><strong>Cilindro</strong>, <strong>Rizo de página</strong> y <strong>Marco</strong> (Creativo) tienen cuadros de diálogo propios: consulte <a href="19-bitmap-effekte.html#fx-3d-cylinder">Cilindro</a>, <a href="19-bitmap-effekte.html#fx-3d-pagecurl">Rizo de página</a> y <a href="19-bitmap-effekte.html#fx-creative-frame">Marco</a>. En un marco SuperClip, el efecto <strong>Marco</strong> recorta el contenido por el borde calculado.</p>
 <h3 id="dibujar-y-pintar-como-a-mano"><a name="dibujar-y-pintar-como-a-mano"></a>Dibujar y pintar como a mano</h3>
 <p><strong>Bloc de bocetos</strong>, <strong>Carboncillo</strong>, <strong>Acuarela</strong> e <strong>Impresionismo</strong> trabajan como un artista: primero simplifican la imagen (el follaje, las redes y los pequeños detalles desordenados se convierten en superficies tranquilas), después dibujan los contornos y por último añaden tono, sombreado o color. Un control con el mismo nombre funciona igual en todos ellos:</p>
 <ul>
@@ -249,7 +333,7 @@ a { color: #1f5fae; }
 </ul>
 <p>En <strong>Bloc de bocetos</strong> también controla el sombreado, la separación del sombreado, la dirección (siguiendo la forma o siempre con el <strong>Ángulo de la mano</strong>), el sombreado cruzado en las sombras, la dureza del <strong>Lápiz</strong> desde H (claro y fino) hasta 6B (blando y oscuro) y la textura del papel. <strong>Carboncillo</strong> añade <strong>Carboncillo en superficies</strong> y <strong>Difuminar</strong>; <strong>Acuarela</strong> añade un <strong>Dibujo previo a lápiz</strong> que se transparenta a través de las aguadas, e <strong>Intensidad del color</strong>.</p>
 <p><strong>Impresionismo</strong> tiene arriba la lista <strong>Estilo</strong>: Monet (según «Impresión, sol naciente»: TANGENTA observa primero la imagen –se elabora lo cercano y esencial, la lejanía solo se insinúa en la bruma–, aplica un fondo fino con unas pocas marcas deliberadas y luego lo pinta todo mediante transferencia de estilo con la pincelada del cuadro de Monet; <strong>Pincelada del modelo</strong> establece con qué intensidad, <strong>Colores (foto – modelo)</strong> si se mantienen los colores de la foto o se utiliza la armonía de colores de Monet), Renoir (suave y cálido), Pissarro (trazos densos y cruzados), Sisley (luminoso y frío), Van Gogh (pinceladas largas y amplias con contornos), Seurat (puntos de color puro) y Cézanne (planos de color inclinados con contornos azules). <strong>Longitud del trazo</strong> y <strong>Sombras de color</strong> parten del estilo elegido (en el centro = como el pintor); <strong>Lienzo visible</strong> y <strong>Contornos</strong> se suman a él.</p>
-<p><strong>Modelos de dibujo:</strong> Bloc de bocetos, Carboncillo y el dibujo previo de Acuarela dibujan los contornos como a mano con los modelos «Informative Drawings» (licencia MIT). Si faltan, el cuadro de diálogo muestra arriba <strong>Descargar modelos de dibujo</strong> (unos 34 MB, una sola vez, con suma de comprobación). Sin los modelos, TANGENTA calcula las líneas por sí mismo; todos los controles siguen funcionando. Los efectos se calculan en segundo plano: el puntero del ratón muestra el reloj de arena y bajo la vista previa avanza una barra de progreso.</p>
+<p><strong>Modelos de dibujo:</strong> Bloc de bocetos, Carboncillo y el dibujo previo de Acuarela dibujan los contornos como a mano con los modelos «Informative Drawings» (licencia MIT); con el modelo de profundidad «Depth Anything V2» (Apache-2.0), TANGENTA ve qué está delante y qué solo se insinúa en la lejanía. Si faltan, el cuadro de diálogo muestra arriba <strong>Descargar modelos de dibujo</strong>: dos modelos de dibujo de unos 17 MB cada uno y el modelo de profundidad de unos 27 MB, en total unos 61 MB, descargados una sola vez y verificados con suma de comprobación. Sin los modelos, TANGENTA calcula las líneas por sí mismo; todos los controles siguen funcionando. Los efectos se calculan en segundo plano: el puntero del ratón muestra el reloj de arena y bajo la vista previa avanza una barra de progreso.</p>
 <p><a href="https://www.youtube.com/watch?v=zhL5F3JGeNI">Vídeo: Efectos de mapa de bits de un vistazo: 8 efectos en una foto</a></p>
 <p><a href="https://www.youtube.com/watch?v=ErBpKuSLqDo">Vídeo: Foto con marco deshilachado y tinte rojo: efecto de marco y multiplicar</a></p>
 <h3 id="dlg-ai-art"><a name="dlg-ai-art"></a>Dibujar con IA</h3>
@@ -263,6 +347,9 @@ a { color: #1f5fae; }
 </ul>
 <p>La IA mantiene la composición y las proporciones, pero inventa los detalles de nuevo. Los efectos calculados, en cambio, funcionan sin internet, exactamente sobre el original y como efectos en vivo.</p>
 <h2 id="dlg-trace"><a name="dlg-trace"></a>SuperTrace y Calco rápido</h2>
+<blockquote>
+<p><strong>Procedimiento:</strong> paso a paso en <a href="18-ablaeufe.html#workflow-trace">Vectorizar un logotipo o un boceto</a>.</p>
+</blockquote>
 <p>SuperTrace convierte una imagen de píxeles en curvas vectoriales, por ejemplo un logotipo escaneado.</p>
 <ul>
 <li><strong>Mapas de bits &gt; Calco rápido</strong> calca sin cuadro de diálogo. El valor preestablecido que utiliza se elige en <strong>Herramientas &gt; Opciones &gt; Espacio de trabajo &gt; SuperTrace</strong> (<strong>Calco rápido:</strong> «Último utilizado» o un tipo de imagen fijo). Allí, <strong>Rendimiento</strong> controla también cuánto se reduce la imagen previamente (más rápido frente a más preciso).</li>
@@ -386,16 +473,18 @@ a { color: #1f5fae; }
 <ol>
 <li>Elija el <strong>Acceso a IA</strong> y, en <strong>Modelo de imagen</strong>, el modelo del proveedor (para OpenAI, por ejemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image o gemini-3-pro-image-preview). Puede escribir nombres de modelo propios. Para OpenAI, elija además la calidad <strong>Alta</strong>, <strong>Media</strong> o <strong>Baja</strong>: más alta es más precisa, tarda más y cuesta más.</li>
 <li>En <strong>Destino</strong>, elija el aspecto deseado: <strong>Natural y equilibrado</strong>, <strong>Vivo, colores intensos</strong>, <strong>Cálido</strong>, <strong>Frío</strong>, <strong>Luminoso y alegre</strong>, <strong>Atmosférico, más oscuro</strong> o <strong>Para impresión</strong>.</li>
-<li>En <strong>Mejorar</strong>, marque las tareas:
-   - <strong>Eliminar dominante de color, balance de blancos</strong>
-   - <strong>Exposición y contraste</strong>
-   - <strong>Colores naturales e intensos</strong>
-   - <strong>Realzar el cielo</strong>
-   - <strong>Enfocar, resaltar detalles</strong>
-   - <strong>Eliminar ruido</strong>
-   - <strong>Suavizar la piel (retrato)</strong>
-   - <strong>Restaurar foto antigua</strong>
-   - <strong>Colorear foto en blanco y negro</strong></li>
+<li>En <strong>Mejorar</strong>, marque las tareas:<ul>
+<li><strong>Eliminar dominante de color, balance de blancos</strong></li>
+<li><strong>Exposición y contraste</strong></li>
+<li><strong>Colores naturales e intensos</strong></li>
+<li><strong>Realzar el cielo</strong></li>
+<li><strong>Enfocar, resaltar detalles</strong></li>
+<li><strong>Eliminar ruido</strong></li>
+<li><strong>Suavizar la piel (retrato)</strong></li>
+<li><strong>Restaurar foto antigua</strong></li>
+<li><strong>Colorear foto en blanco y negro</strong></li>
+</ul>
+</li>
 <li>En <strong>Petición</strong> también puede describir con sus propias palabras lo que debe cambiar, por ejemplo «cielo un poco más azul, caras más claras».</li>
 <li>En <strong>Aplicar</strong>, elija cómo llega el resultado a la imagen (consulte más abajo).</li>
 <li>Haga clic en <strong>Editar con IA</strong> (pulsar Intro en el campo <strong>Petición</strong> tiene el mismo efecto). La respuesta suele tardar entre medio minuto y dos minutos.</li>
@@ -488,6 +577,9 @@ a { color: #1f5fae; }
 <li>Para el sangrado sin IA, la imposición ofrece <strong>Completar el sangrado que falta (reflejar el borde de la página)</strong>, consulte <a href="12-dateien.html#print-ready">Preparar para la impresión</a>.</li>
 </ul>
 <h2 id="dlg-cutout-assistant"><a name="dlg-cutout-assistant"></a>Asistente de recorte</h2>
+<blockquote>
+<p><strong>Procedimiento:</strong> paso a paso en <a href="18-ablaeufe.html#workflow-cutout">Recortar una imagen</a>.</p>
+</blockquote>
 <p><strong>Mapas de bits &gt; Asistente de recorte …</strong> elimina el fondo de una foto. Pruebe primero con IA: <strong>Recortar con IA</strong> encuentra el motivo y lo marca. Si no queda del todo bien, retóquelo a mano o márquelo todo a mano: se pinta una banda sobre el borde, se rellena el interior y TANGENTA calcula la opacidad de cada píxel de la banda. El pelo fino se conserva y los halos de color del fondo anterior se pueden eliminar.</p>
 <p><img alt="Asistente de recorte con una banda verde alrededor de una persona con pelo" src="../img/en/dlg-cutout-assistant.jpg" width="760" /></p>
 <h3 id="dlg-cutout"><a name="dlg-cutout"></a>Recortar con IA</h3>

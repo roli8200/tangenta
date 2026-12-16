@@ -1,0 +1,996 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Kundenumfrage-Formular-Optik.vte",
+  "sourceHash": "0e5043d9e02f8411",
+  "language": "fr",
+  "title": {
+    "source": "Kundenumfrage-Formular (Optiker)",
+    "translation": "Questionnaire de satisfaction – Opticien"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 18 pt fett #4B2E5C"
+      ],
+      "source": [
+        "Wie zufrieden sind Sie?"
+      ],
+      "translation": [
+        "Votre avis compte !"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Einleitung",
+      "info": "Mengentext 102×14 mm",
+      "runs": [
+        "Karla 8.8 pt #6B6670"
+      ],
+      "source": [
+        "Ihre Meinung hilft uns, noch besser zu werden. Das Ausfüllen dauert etwa drei Minuten."
+      ],
+      "translation": [
+        "Vos réponses nous aident à nous améliorer encore. Le questionnaire prend environ trois minutes."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 7.5 pt fett Sperrung 120 #4B2E5C"
+      ],
+      "source": [
+        "OPTIK LINDENHOF"
+      ],
+      "translation": [
+        "OPTIQUE DU TILLEUL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Frage 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 12 pt fett #4B2E5C"
+      ],
+      "source": [
+        "Wie zufrieden sind Sie mit …"
+      ],
+      "translation": [
+        "Votre satisfaction concernant …"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "sehr"
+      ],
+      "translation": [
+        "très"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "unzufrieden"
+      ],
+      "translation": [
+        "insatisfait"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "unzu-"
+      ],
+      "translation": [
+        "insatis-"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "frieden"
+      ],
+      "translation": [
+        "fait"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "neutral"
+      ],
+      "translation": [
+        "neutre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "zufrieden"
+      ],
+      "translation": [
+        "satisfait"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "sehr"
+      ],
+      "translation": [
+        "très"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Skala 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt #6B6670"
+      ],
+      "source": [
+        "zufrieden"
+      ],
+      "translation": [
+        "satisfait"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Aspekt 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "der Freundlichkeit des Teams"
+      ],
+      "translation": [
+        "l’amabilité de l’équipe"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Aspekt 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "der Beratung bei der Brillenwahl"
+      ],
+      "translation": [
+        "le conseil en lunetterie"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Aspekt 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "der Auswahl an Fassungen"
+      ],
+      "translation": [
+        "le choix de montures"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Aspekt 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "dem Sehtest und der Messung"
+      ],
+      "translation": [
+        "l’examen de la vue et les mesures"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Aspekt 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "der Wartezeit bis zur Abholung"
+      ],
+      "translation": [
+        "le délai jusqu’au retrait"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Aspekt 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "dem Preis-Leistungs-Verhältnis"
+      ],
+      "translation": [
+        "le rapport qualité-prix"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Frage 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 12 pt fett #4B2E5C"
+      ],
+      "source": [
+        "Wie wahrscheinlich empfehlen Sie uns weiter?"
+      ],
+      "translation": [
+        "Nous recommanderiez-vous à vos proches ?"
+      ]
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "NPS links",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7 pt #6B6670"
+      ],
+      "source": [
+        "gar nicht wahrscheinlich"
+      ],
+      "translation": [
+        "pas du tout probable"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "NPS rechts",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7 pt #6B6670"
+      ],
+      "source": [
+        "äusserst wahrscheinlich"
+      ],
+      "translation": [
+        "extrêmement probable"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Frage 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 12 pt fett #4B2E5C"
+      ],
+      "source": [
+        "Wie sind Sie auf uns aufmerksam geworden?"
+      ],
+      "translation": [
+        "Comment nous avez-vous connus ?"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Option 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "Empfehlung"
+      ],
+      "translation": [
+        "Recommandation"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Option 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "Internet / Suche"
+      ],
+      "translation": [
+        "Internet / recherche"
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Option 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "Inserat / Flyer"
+      ],
+      "translation": [
+        "Annonce / flyer"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Option 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "Im Vorbeigehen"
+      ],
+      "translation": [
+        "En passant devant"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Option 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "Ärztliche Überweisung"
+      ],
+      "translation": [
+        "Ordonnance médicale"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Option 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 9.5 pt #222026"
+      ],
+      "source": [
+        "Anderes: __________"
+      ],
+      "translation": [
+        "Autre : __________"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Frage 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 12 pt fett #4B2E5C"
+      ],
+      "source": [
+        "Was können wir besser machen?"
+      ],
+      "translation": [
+        "Que pouvons-nous améliorer ?"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Verlosung Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 10.5 pt fett #4B2E5C"
+      ],
+      "source": [
+        "Mitmachen und gewinnen (freiwillig)"
+      ],
+      "translation": [
+        "Participez et gagnez (facultatif)"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Verlosung Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 8 pt #6B6670"
+      ],
+      "source": [
+        "Unter allen Antworten verlosen wir monatlich einen Gutschein über CHF 100.–."
+      ],
+      "translation": [
+        "Chaque mois, nous tirons au sort un bon de CHF 100.– parmi toutes les réponses."
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Feld Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 8 pt #222026"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nom"
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Feld E-Mail oder Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 8 pt #222026"
+      ],
+      "source": [
+        "E-Mail oder Telefon"
+      ],
+      "translation": [
+        "E-mail ou tél."
+      ]
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Datenschutz",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.5 pt kursiv #6B6670"
+      ],
+      "source": [
+        "Ihre Angaben verwenden wir nur für die Verlosung und geben sie nicht weiter."
+      ],
+      "translation": [
+        "Nous utilisons vos données uniquement pour le tirage au sort et ne les transmettons pas."
+      ]
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Dank",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Herzlichen Dank! Bitte an der Kasse abgeben."
+      ],
+      "translation": [
+        "Merci beaucoup ! Veuillez remettre ce formulaire à la caisse."
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umfrage",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #D9CCE3"
+      ],
+      "source": [
+        "Optik Lindenhof · Lindenstrasse 5 · 9500 Wil"
+      ],
+      "translation": [
+        "Optique du Tilleul · Rue des Tilleuls 5 · 1530 Payerne"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Umfrage",
+      "kind": "name",
+      "page": 1,
+      "source": "Umfrage",
+      "translation": "Enquête",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfbild Brillen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfbild Brillen",
+      "translation": "Image d’en-tête lunettes",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Grund",
+      "translation": "Fond titre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grund",
+      "translation": "Fond logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Optik Lindenhof",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Optik Lindenhof",
+      "translation": "Logo Optique du Tilleul",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Logo Glas links",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Glas links",
+      "translation": "Logo verre gauche",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Logo Glas rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Glas rechts",
+      "translation": "Logo verre droit",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Logo Steg",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Steg",
+      "translation": "Logo pont",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nom logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer 1 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer 1 Kreis",
+      "translation": "Cercle numéro 1",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Nummer {}",
+      "translation": "Numéro {}",
+      "info": "Namensmuster für 4 Objekte (Nummer 1 … Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Frage {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Frage {}",
+      "translation": "Question {}",
+      "info": "Namensmuster für 4 Objekte (Frage 1 … Frage 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Skala {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Skala {}",
+      "translation": "Échelle {}",
+      "info": "Namensmuster für 8 Objekte (Skala 1 … Skala 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zeile 1 Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile 1 Grund",
+      "translation": "Fond ligne 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Aspekt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Aspekt {}",
+      "translation": "Critère {}",
+      "info": "Namensmuster für 6 Objekte (Aspekt 1 … Aspekt 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kreis {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kreis {}",
+      "translation": "Cercle {}",
+      "info": "Namensmuster für 30 Objekte (Kreis 1-1 … Kreis 6-5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zeile 3 Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile 3 Grund",
+      "translation": "Fond ligne 3",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeile 5 Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile 5 Grund",
+      "translation": "Fond ligne 5",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Nummer 2 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer 2 Kreis",
+      "translation": "Cercle numéro 2",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Feld {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Feld {}",
+      "translation": "Champ {}",
+      "info": "Namensmuster für 11 Objekte (Feld 0 … Feld 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Zahl {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zahl {}",
+      "translation": "Note {}",
+      "info": "Namensmuster für 11 Objekte (Zahl 0 … Zahl 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/NPS links",
+      "kind": "name",
+      "page": 1,
+      "source": "NPS links",
+      "translation": "NPS gauche",
+      "info": "Text"
+    },
+    {
+      "key": "name/NPS rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "NPS rechts",
+      "translation": "NPS droite",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer 3 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer 3 Kreis",
+      "translation": "Cercle numéro 3",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Kästchen {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kästchen {}",
+      "translation": "Case {}",
+      "info": "Namensmuster für 6 Objekte (Kästchen 1 … Kästchen 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Option {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Option {}",
+      "translation": "Option {}",
+      "info": "Namensmuster für 6 Objekte (Option 1 … Option 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Nummer 4 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer 4 Kreis",
+      "translation": "Cercle numéro 4",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Schreiblinie {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Schreiblinie {}",
+      "translation": "Ligne d’écriture {}",
+      "info": "Namensmuster für 3 Objekte (Schreiblinie 1 … Schreiblinie 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Verlosung Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlosung Grund",
+      "translation": "Fond tirage au sort",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlosung Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlosung Titel",
+      "translation": "Titre tirage au sort",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verlosung Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlosung Text",
+      "translation": "Texte tirage au sort",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Name",
+      "translation": "Champ nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name",
+      "translation": "Ligne nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld E-Mail oder Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld E-Mail oder Telefon",
+      "translation": "Champ e-mail ou téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie E-Mail oder Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie E-Mail oder Telefon",
+      "translation": "Ligne e-mail ou téléphone",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datenschutz",
+      "kind": "name",
+      "page": 1,
+      "source": "Datenschutz",
+      "translation": "Protection des données",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dank",
+      "kind": "name",
+      "page": 1,
+      "source": "Dank",
+      "translation": "Remerciements",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    }
+  ]
+}

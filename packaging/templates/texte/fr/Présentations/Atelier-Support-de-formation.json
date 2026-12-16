@@ -1,0 +1,2385 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Workshop-Schulung.vte",
+  "sourceHash": "34b74f77cadaecd3",
+  "language": "fr",
+  "title": {
+    "source": "Schulungsunterlagen – Workshop (7 Folien)",
+    "translation": "Support de formation – atelier (7 diapositives)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9 pt fett Sperrung 150 #f26b5b"
+      ],
+      "source": [
+        "WORKSHOP FÜR DEN ALLTAG"
+      ],
+      "translation": [
+        "ATELIER POUR LE QUOTIDIEN"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 110×42 mm",
+      "runs": [
+        "Poppins 38 pt fett #1d2b53"
+      ],
+      "source": [
+        "Sicher im Internet"
+      ],
+      "translation": [
+        "Sécurité sur Internet"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 132×22 mm",
+      "runs": [
+        "Noticia Text 14 pt #5a6481"
+      ],
+      "source": [
+        "Passwörter, Phishing und Updates – einfach erklärt und gleich ausprobiert."
+      ],
+      "translation": [
+        "Mots de passe, hameçonnage et mises à jour – expliqués simplement et testés sur place."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Info Zeichen",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "i"
+      ],
+      "translation": [
+        "i"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kursleitung",
+      "info": "Mengentext 112×14 mm",
+      "runs": [
+        "Poppins 10 pt fett #1d2b53"
+      ],
+      "source": [
+        "Daniel Frei, Kursleitung"
+      ],
+      "translation": [
+        "Daniel Rey, responsable du cours"
+      ]
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kursleitung",
+      "info": "Mengentext 112×14 mm",
+      "runs": [
+        "Noticia Text 10 pt #5a6481"
+      ],
+      "source": [
+        "Kurszentrum Am Bach, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Centre de cours du Ruisseau, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9 pt fett Sperrung 150 #f26b5b"
+      ],
+      "source": [
+        "ABLAUF UND ZIELE"
+      ],
+      "translation": [
+        "DÉROULEMENT ET OBJECTIFS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Folientitel",
+      "info": "Mengentext 290×14 mm",
+      "runs": [
+        "Poppins 26 pt fett #1d2b53"
+      ],
+      "source": [
+        "Was Sie heute erwartet"
+      ],
+      "translation": [
+        "Ce qui vous attend aujourd’hui"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt #5a6481"
+      ],
+      "source": [
+        "Kurs «Sicher im Internet» · Kurszentrum Am Bach"
+      ],
+      "translation": [
+        "Cours « Sécurité sur Internet » · Centre de cours du Ruisseau"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 09.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "09.00"
+      ],
+      "translation": [
+        "9 h 00"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 09.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt #1d2b53"
+      ],
+      "source": [
+        "Begrüssung und Lernziele"
+      ],
+      "translation": [
+        "Accueil et objectifs"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 09.15",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "09.15"
+      ],
+      "translation": [
+        "9 h 15"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 09.15",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt #1d2b53"
+      ],
+      "source": [
+        "Sichere Passwörter"
+      ],
+      "translation": [
+        "Des mots de passe sûrs"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 09.45",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "09.45"
+      ],
+      "translation": [
+        "9 h 45"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 09.45",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt #1d2b53"
+      ],
+      "source": [
+        "Phishing erkennen"
+      ],
+      "translation": [
+        "Reconnaître l’hameçonnage"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 10.15",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "10.15"
+      ],
+      "translation": [
+        "10 h 15"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 10.15",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt kursiv #5a6481"
+      ],
+      "source": [
+        "Pause"
+      ],
+      "translation": [
+        "Pause"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 10.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "10.30"
+      ],
+      "translation": [
+        "10 h 30"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 10.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt #1d2b53"
+      ],
+      "source": [
+        "Updates und Datensicherung"
+      ],
+      "translation": [
+        "Mises à jour et sauvegardes"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 11.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "11.00"
+      ],
+      "translation": [
+        "11 h 00"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 11.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt #1d2b53"
+      ],
+      "source": [
+        "Übung am eigenen Gerät"
+      ],
+      "translation": [
+        "Exercice sur votre appareil"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Zeit 11.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 11 pt fett #f26b5b"
+      ],
+      "source": [
+        "11.30"
+      ],
+      "translation": [
+        "11 h 30"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Programmpunkt 11.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt #1d2b53"
+      ],
+      "source": [
+        "Zusammenfassung und Feedback"
+      ],
+      "translation": [
+        "Résumé et avis"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Lernziele Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Nach dem Kurs können Sie …"
+      ],
+      "translation": [
+        "Après le cours, vous saurez …"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Ziel",
+      "info": "Mengentext 114.67×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "ein starkes Passwort bilden und sicher aufbewahren,"
+      ],
+      "translation": [
+        "créer un mot de passe solide et le conserver en lieu sûr,"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Ziel",
+      "info": "Mengentext 114.67×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "verdächtige E-Mails und Nachrichten erkennen,"
+      ],
+      "translation": [
+        "reconnaître les e-mails et messages suspects,"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Ziel",
+      "info": "Mengentext 114.67×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "Updates und Sicherungskopien selbst einrichten,"
+      ],
+      "translation": [
+        "configurer vous-même mises à jour et sauvegardes,"
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Agenda und Lernziele",
+      "object": "Ziel",
+      "info": "Mengentext 114.67×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "wissen, was im Ernstfall zu tun ist."
+      ],
+      "translation": [
+        "savoir que faire en cas d’urgence."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Folientitel",
+      "info": "Mengentext 230×14 mm",
+      "runs": [
+        "Poppins 26 pt fett #1d2b53"
+      ],
+      "source": [
+        "Sichere Passwörter"
+      ],
+      "translation": [
+        "Des mots de passe sûrs"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Untertitel",
+      "info": "Mengentext 230×10 mm",
+      "runs": [
+        "Noticia Text 12 pt kursiv #5a6481"
+      ],
+      "source": [
+        "Lang schlägt kompliziert."
+      ],
+      "translation": [
+        "Long vaut mieux que compliqué."
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt #5a6481"
+      ],
+      "source": [
+        "Kurs «Sicher im Internet» · Kurszentrum Am Bach"
+      ],
+      "translation": [
+        "Cours « Sécurité sur Internet » · Centre de cours du Ruisseau"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp",
+      "info": "Mengentext 140×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Lang statt kompliziert"
+      ],
+      "translation": [
+        "Long plutôt que compliqué"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp Text",
+      "info": "Mengentext 140×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Mindestens 12 Zeichen – ein Satz aus vier Wörtern ist leicht zu merken."
+      ],
+      "translation": [
+        "Au moins 12 caractères – une phrase de quatre mots se retient facilement."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp",
+      "info": "Mengentext 140×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Für jedes Konto ein eigenes"
+      ],
+      "translation": [
+        "Un mot de passe par compte"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp Text",
+      "info": "Mengentext 140×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Wird ein Dienst gehackt, bleiben alle anderen Konten sicher."
+      ],
+      "translation": [
+        "Si un service est piraté, tous les autres comptes restent protégés."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp",
+      "info": "Mengentext 140×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Passwortmanager nutzen"
+      ],
+      "translation": [
+        "Utiliser un gestionnaire de mots de passe"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp Text",
+      "info": "Mengentext 140×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Er merkt sich alles – Sie brauchen nur noch ein Hauptpasswort."
+      ],
+      "translation": [
+        "Il retient tout – il ne vous faut plus qu’un mot de passe principal."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp",
+      "info": "Mengentext 140×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Zwei-Faktor-Anmeldung"
+      ],
+      "translation": [
+        "Double authentification"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Tipp Text",
+      "info": "Mengentext 140×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Zusätzlich ein Code auf dem Handy schützt auch bei einem Datenleck."
+      ],
+      "translation": [
+        "Un code supplémentaire sur le téléphone protège même en cas de fuite de données."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Beispiel Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt fett Sperrung 120 #fcdcd6"
+      ],
+      "source": [
+        "BEISPIEL FÜR EINEN PASSWORT-SATZ"
+      ],
+      "translation": [
+        "EXEMPLE DE PHRASE DE PASSE"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Beispiel Passwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 16 pt fett #ffffff"
+      ],
+      "source": [
+        "Velo-Kaffee-Mond-Treppe!"
+      ],
+      "translation": [
+        "Vélo-Café-Lune-Escalier !"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Passwörter",
+      "object": "Beispiel Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 9.5 pt kursiv #c9d0e6"
+      ],
+      "source": [
+        "Bitte nicht übernehmen – nur ein Muster."
+      ],
+      "translation": [
+        "Ne pas reprendre – ce n’est qu’un exemple."
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Folientitel",
+      "info": "Mengentext 230×14 mm",
+      "runs": [
+        "Poppins 26 pt fett #1d2b53"
+      ],
+      "source": [
+        "Phishing erkennen"
+      ],
+      "translation": [
+        "Reconnaître l’hameçonnage"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Untertitel",
+      "info": "Mengentext 230×10 mm",
+      "runs": [
+        "Noticia Text 12 pt kursiv #5a6481"
+      ],
+      "source": [
+        "Erst prüfen, dann klicken."
+      ],
+      "translation": [
+        "Vérifier d’abord, cliquer ensuite."
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt #5a6481"
+      ],
+      "source": [
+        "Kurs «Sicher im Internet» · Kurszentrum Am Bach"
+      ],
+      "translation": [
+        "Cours « Sécurité sur Internet » · Centre de cours du Ruisseau"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Mail Feld Von:",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9.5 pt fett #5a6481"
+      ],
+      "source": [
+        "Von:"
+      ],
+      "translation": [
+        "De :"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Mail Wert Von:",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 10.5 pt #1d2b53"
+      ],
+      "source": [
+        "Ihre Bank <service@sicher-konto-hilfe.net>"
+      ],
+      "translation": [
+        "Votre banque <service@aide-compte-securise.net>"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Mail Feld Betreff:",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9.5 pt fett #5a6481"
+      ],
+      "source": [
+        "Betreff:"
+      ],
+      "translation": [
+        "Objet :"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Mail Wert Betreff:",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 10.5 pt #1d2b53"
+      ],
+      "source": [
+        "DRINGEND: Ihr Konto wird heute gesperrt!"
+      ],
+      "translation": [
+        "URGENT : votre compte sera bloqué aujourd’hui !"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Mail Text",
+      "info": "Mengentext 152×26 mm",
+      "runs": [
+        "Noticia Text 10.5 pt #1d2b53"
+      ],
+      "source": [
+        "Sehr geehrter Kunde, wir haben ungewöhnliche Aktivitäten festgestellt. Bestätigen Sie innert 24 Stunden Ihre Daten, sonst wird Ihr Konto gelöscht."
+      ],
+      "translation": [
+        "Cher client, nous avons constaté des activités inhabituelles. Confirmez vos données dans les 24 heures, sinon votre compte sera supprimé."
+      ]
+    },
+    {
+      "key": "text/115/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Mail Knopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Jetzt bestätigen"
+      ],
+      "translation": [
+        "Confirmer"
+      ]
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen 1",
+      "info": "Mengentext 96.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Fremde Absenderadresse"
+      ],
+      "translation": [
+        "Adresse d’expéditeur étrange"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen Text 1",
+      "info": "Mengentext 96.67×15 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Die Adresse passt nicht zum Namen der Bank."
+      ],
+      "translation": [
+        "L’adresse ne correspond pas au nom de la banque."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen 2",
+      "info": "Mengentext 96.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Druck und Drohung"
+      ],
+      "translation": [
+        "Pression et menaces"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/131/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen Text 2",
+      "info": "Mengentext 96.67×15 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "«Dringend», «gesperrt», «heute»: Angst soll schnell machen."
+      ],
+      "translation": [
+        "« Urgent », « bloqué », « aujourd’hui » : la peur doit vous presser."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen 3",
+      "info": "Mengentext 96.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Unpersönliche Anrede"
+      ],
+      "translation": [
+        "Formule impersonnelle"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen Text 3",
+      "info": "Mengentext 96.67×15 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Echte Firmen kennen Ihren Namen."
+      ],
+      "translation": [
+        "Les vraies entreprises connaissent votre nom."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen 4",
+      "info": "Mengentext 96.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Link oder Knopf"
+      ],
+      "translation": [
+        "Lien ou bouton"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Phishing",
+      "object": "Warnzeichen Text 4",
+      "info": "Mengentext 96.67×15 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Nie über den Link anmelden – lieber die App oder die bekannte Adresse."
+      ],
+      "translation": [
+        "Ne jamais se connecter par le lien – passer par l’appli ou l’adresse connue."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Folientitel",
+      "info": "Mengentext 230×14 mm",
+      "runs": [
+        "Poppins 26 pt fett #1d2b53"
+      ],
+      "source": [
+        "Updates und Datensicherung"
+      ],
+      "translation": [
+        "Mises à jour et sauvegardes"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Untertitel",
+      "info": "Mengentext 230×10 mm",
+      "runs": [
+        "Noticia Text 12 pt kursiv #5a6481"
+      ],
+      "source": [
+        "Aktuell halten, doppelt sichern."
+      ],
+      "translation": [
+        "Tenir à jour, sauvegarder deux fois."
+      ]
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt #5a6481"
+      ],
+      "source": [
+        "Kurs «Sicher im Internet» · Kurszentrum Am Bach"
+      ],
+      "translation": [
+        "Cours « Sécurité sur Internet » · Centre de cours du Ruisseau"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Karte Titel 1",
+      "info": "Mengentext 112×9 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Updates sofort installieren"
+      ],
+      "translation": [
+        "Installer les mises à jour sans attendre"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Karte Text 1",
+      "info": "Mengentext 112×28 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Sie schliessen Sicherheitslücken. Automatische Updates einschalten – auch für Apps und Router."
+      ],
+      "translation": [
+        "Elles comblent les failles de sécurité. Activez les mises à jour automatiques – aussi pour les applis et le routeur."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Karte Titel 2",
+      "info": "Mengentext 112×9 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Regelmässig sichern"
+      ],
+      "translation": [
+        "Sauvegarder régulièrement"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Karte Text 2",
+      "info": "Mengentext 112×28 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "Fotos und Dokumente mindestens einmal pro Woche sichern, am besten automatisch."
+      ],
+      "translation": [
+        "Sauvegarder photos et documents au moins une fois par semaine, idéalement automatiquement."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 16 pt fett #1d2b53"
+      ],
+      "source": [
+        "Die 3-2-1-Regel"
+      ],
+      "translation": [
+        "La règle 3-2-1"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel 3",
+      "info": "Mengentext 110.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Kopien Ihrer Daten"
+      ],
+      "translation": [
+        "copies de vos données"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/163/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel Text 3",
+      "info": "Mengentext 110.67×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "das Original und zwei Sicherungen"
+      ],
+      "translation": [
+        "l’original et deux sauvegardes"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/167/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel 2",
+      "info": "Mengentext 110.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "verschiedene Speicher"
+      ],
+      "translation": [
+        "supports différents"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/168/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel Text 2",
+      "info": "Mengentext 110.67×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "zum Beispiel Computer und externe Festplatte"
+      ],
+      "translation": [
+        "par exemple ordinateur et disque externe"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel 1",
+      "info": "Mengentext 110.67×8 mm",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Kopie ausser Haus"
+      ],
+      "translation": [
+        "copie hors de la maison"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Updates",
+      "object": "Regel Text 1",
+      "info": "Mengentext 110.67×13 mm",
+      "runs": [
+        "Noticia Text 11 pt #5a6481"
+      ],
+      "source": [
+        "in der Cloud oder bei einer Vertrauensperson"
+      ],
+      "translation": [
+        "dans le cloud ou chez une personne de confiance"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/177/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9 pt fett Sperrung 150 #f26b5b"
+      ],
+      "source": [
+        "ÜBUNG"
+      ],
+      "translation": [
+        "EXERCICE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Folientitel",
+      "info": "Mengentext 290×14 mm",
+      "runs": [
+        "Poppins 26 pt fett #1d2b53"
+      ],
+      "source": [
+        "Prüfen Sie Ihr eigenes Gerät"
+      ],
+      "translation": [
+        "Vérifiez votre propre appareil"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/180/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt #5a6481"
+      ],
+      "source": [
+        "Kurs «Sicher im Internet» · Kurszentrum Am Bach"
+      ],
+      "translation": [
+        "Cours « Sécurité sur Internet » · Centre de cours du Ruisseau"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/183/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Anleitung",
+      "info": "Mengentext 280×10 mm",
+      "runs": [
+        "Noticia Text 12 pt kursiv #5a6481"
+      ],
+      "source": [
+        "Gehen Sie die Liste in Ruhe durch und kreuzen Sie an, was erledigt ist. Wir helfen gerne."
+      ],
+      "translation": [
+        "Parcourez la liste tranquillement et cochez ce qui est fait. Nous vous aidons volontiers."
+      ]
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Aufgabe 1",
+      "info": "Mengentext 109.335×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "Bildschirmsperre mit PIN oder Fingerabdruck ist eingeschaltet."
+      ],
+      "translation": [
+        "Le verrouillage par code ou empreinte est activé."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/189/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Aufgabe 2",
+      "info": "Mengentext 109.335×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "Automatische Updates sind für das System eingeschaltet."
+      ],
+      "translation": [
+        "Les mises à jour automatiques du système sont activées."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/192/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Aufgabe 3",
+      "info": "Mengentext 109.335×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "Die wichtigsten Konten haben die Zwei-Faktor-Anmeldung."
+      ],
+      "translation": [
+        "Les comptes importants ont la double authentification."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/195/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Aufgabe 4",
+      "info": "Mengentext 109.335×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "E-Mail-Konto und Bank-Login haben je ein eigenes Passwort."
+      ],
+      "translation": [
+        "Messagerie et e-banking ont chacun leur mot de passe."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/198/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Aufgabe 5",
+      "info": "Mengentext 109.335×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "Fotos werden automatisch gesichert."
+      ],
+      "translation": [
+        "Les photos sont sauvegardées automatiquement."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/201/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Übung",
+      "object": "Aufgabe 6",
+      "info": "Mengentext 109.335×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt #1d2b53"
+      ],
+      "source": [
+        "Ich weiss, wen ich bei einem verdächtigen Anruf frage."
+      ],
+      "translation": [
+        "Je sais à qui m’adresser après un appel suspect."
+      ],
+      "style": "Punkt"
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 9 pt fett Sperrung 150 #f26b5b"
+      ],
+      "source": [
+        "ZUSAMMENFASSUNG"
+      ],
+      "translation": [
+        "RÉSUMÉ"
+      ]
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Folientitel",
+      "info": "Mengentext 200×16 mm",
+      "runs": [
+        "Poppins 26 pt fett #ffffff"
+      ],
+      "source": [
+        "Drei Dinge für zu Hause"
+      ],
+      "translation": [
+        "Trois choses à retenir"
+      ]
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Merksatz 01",
+      "info": "Mengentext 150×18 mm",
+      "runs": [
+        "Noticia Text 13.5 pt #ffffff"
+      ],
+      "source": [
+        "Lange, eigene Passwörter – und ein Passwortmanager."
+      ],
+      "translation": [
+        "Des mots de passe longs et uniques – et un gestionnaire."
+      ]
+    },
+    {
+      "key": "text/211/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Merksatz 02",
+      "info": "Mengentext 150×18 mm",
+      "runs": [
+        "Noticia Text 13.5 pt #ffffff"
+      ],
+      "source": [
+        "Bei Druck und Links in Nachrichten: erst prüfen, dann klicken."
+      ],
+      "translation": [
+        "Pression et liens dans un message : vérifier d’abord, cliquer ensuite."
+      ]
+    },
+    {
+      "key": "text/213/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Merksatz 03",
+      "info": "Mengentext 150×18 mm",
+      "runs": [
+        "Noticia Text 13.5 pt #ffffff"
+      ],
+      "source": [
+        "Updates einschalten und Daten nach der 3-2-1-Regel sichern."
+      ],
+      "translation": [
+        "Activer les mises à jour et sauvegarder selon la règle 3-2-1."
+      ]
+    },
+    {
+      "key": "text/215/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Feedback Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 13 pt fett #1d2b53"
+      ],
+      "source": [
+        "Ihre Meinung zählt"
+      ],
+      "translation": [
+        "Votre avis compte"
+      ]
+    },
+    {
+      "key": "qr/216/url",
+      "kind": "code",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "QR-Code Feedback",
+      "info": "QR-Code (url): url",
+      "source": "https://www.kurszentrum-ambach.ch/feedback",
+      "translation": "https://www.centre-ruisseau.ch/avis"
+    },
+    {
+      "key": "text/217/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Feedback Text",
+      "info": "Mengentext 76.67×30 mm",
+      "runs": [
+        "Noticia Text 10.5 pt #5a6481"
+      ],
+      "source": [
+        "Code scannen und drei kurze Fragen beantworten. Danke!"
+      ],
+      "translation": [
+        "Scannez le code et répondez à trois questions courtes. Merci !"
+      ]
+    },
+    {
+      "key": "text/219/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Zusammenfassung",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 8 pt #c9d0e6"
+      ],
+      "source": [
+        "Unterlagen: www.kurszentrum-ambach.ch/sicher"
+      ],
+      "translation": [
+        "Documents : www.centre-ruisseau.ch/securite"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (7×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (7×)"
+    },
+    {
+      "key": "name/Titelbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild",
+      "translation": "Image de titre",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bild Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Rahmen",
+      "translation": "Cadre de l’image",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Titelbild Laptop",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Laptop",
+      "translation": "Image de titre ordinateur",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schild",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild",
+      "translation": "Bouclier",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Häkchen Schild",
+      "kind": "name",
+      "page": 1,
+      "source": "Häkchen Schild",
+      "translation": "Coche du bouclier",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Info Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Karte",
+      "translation": "Carte info",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Info Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Kreis",
+      "translation": "Cercle info",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Info Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Zeichen",
+      "translation": "Signe info",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kursleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Kursleitung",
+      "translation": "Responsable du cours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agenda und Lernziele",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda und Lernziele",
+      "translation": "Programme et objectifs",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titre de diapositive",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Schild Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Schild Fusszeile",
+      "translation": "Bouclier du pied de page",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Seitenkreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenkreis",
+      "translation": "Cercle de page",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numéro de diapositive",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Zeitlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeitlinie",
+      "translation": "Ligne du temps",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Zeit {}",
+      "translation": "Heure {}",
+      "info": "Namensmuster für 7 Objekte (Zeit 09.00 … Zeit 11.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Punkt {}",
+      "translation": "Point {}",
+      "info": "Namensmuster für 7 Objekte (Punkt 09.00 … Punkt 11.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Programmpunkt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Programmpunkt {}",
+      "translation": "Point du programme {}",
+      "info": "Namensmuster für 7 Objekte (Programmpunkt 09.00 … Programmpunkt 11.30); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lernziele Karte",
+      "kind": "name",
+      "page": 2,
+      "source": "Lernziele Karte",
+      "translation": "Carte objectifs",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lernziele Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Lernziele Titel",
+      "translation": "Titre objectifs",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Kreis",
+      "translation": "Cercle objectif",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Ziel Häkchen",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel Häkchen",
+      "translation": "Coche objectif",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Ziel",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziel",
+      "translation": "Objectif",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Passwörter",
+      "kind": "name",
+      "page": 3,
+      "source": "Passwörter",
+      "translation": "Mots de passe",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kapitelnummer",
+      "kind": "name",
+      "page": 3,
+      "source": "Kapitelnummer",
+      "translation": "Numéro de chapitre",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Punkt Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Punkt Grund",
+      "translation": "Fond de puce",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Punkt Häkchen",
+      "kind": "name",
+      "page": 3,
+      "source": "Punkt Häkchen",
+      "translation": "Coche de puce",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Tipp",
+      "kind": "name",
+      "page": 3,
+      "source": "Tipp",
+      "translation": "Conseil",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Tipp Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Tipp Text",
+      "translation": "Texte du conseil",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Bild Vorhängeschloss",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Vorhängeschloss",
+      "translation": "Image cadenas",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bild Schloss",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Schloss",
+      "translation": "Image serrure",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Beispiel Karte",
+      "kind": "name",
+      "page": 3,
+      "source": "Beispiel Karte",
+      "translation": "Carte exemple",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Beispiel Kicker",
+      "kind": "name",
+      "page": 3,
+      "source": "Beispiel Kicker",
+      "translation": "Surtitre exemple",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beispiel Passwort",
+      "kind": "name",
+      "page": 3,
+      "source": "Beispiel Passwort",
+      "translation": "Exemple de mot de passe",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beispiel Hinweis",
+      "kind": "name",
+      "page": 3,
+      "source": "Beispiel Hinweis",
+      "translation": "Remarque exemple",
+      "info": "Text"
+    },
+    {
+      "key": "name/Phishing",
+      "kind": "name",
+      "page": 4,
+      "source": "Phishing",
+      "translation": "Hameçonnage",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Mail Karte",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Karte",
+      "translation": "Carte e-mail",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mail Kopf",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Kopf",
+      "translation": "En-tête e-mail",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fensterpunkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Fensterpunkt",
+      "translation": "Point de fenêtre",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Mail Feld Von:",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Feld Von:",
+      "translation": "Champ e-mail De",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mail Wert Von:",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Wert Von:",
+      "translation": "Valeur e-mail De",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mail Feld Betreff:",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Feld Betreff:",
+      "translation": "Champ e-mail Objet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mail Wert Betreff:",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Wert Betreff:",
+      "translation": "Valeur e-mail Objet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mail Linie",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Linie",
+      "translation": "Ligne e-mail",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Mail Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Text",
+      "translation": "Texte e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mail Knopf",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Knopf",
+      "translation": "Bouton e-mail",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mail Knopf Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Mail Knopf Text",
+      "translation": "Texte du bouton",
+      "info": "Text"
+    },
+    {
+      "key": "names/Markierung {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Markierung {}",
+      "translation": "Repère {}",
+      "info": "Namensmuster für 4 Objekte (Markierung 1 … Markierung 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Markierung Nummer {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Markierung Nummer {}",
+      "translation": "Numéro de repère {}",
+      "info": "Namensmuster für 4 Objekte (Markierung Nummer 1 … Markierung Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Zeichen Kreis {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Zeichen Kreis {}",
+      "translation": "Cercle de signe {}",
+      "info": "Namensmuster für 4 Objekte (Zeichen Kreis 1 … Zeichen Kreis 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Zeichen Nummer {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Zeichen Nummer {}",
+      "translation": "Numéro de signe {}",
+      "info": "Namensmuster für 4 Objekte (Zeichen Nummer 1 … Zeichen Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Warnzeichen {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Warnzeichen {}",
+      "translation": "Signe d’alerte {}",
+      "info": "Namensmuster für 4 Objekte (Warnzeichen 1 … Warnzeichen 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Warnzeichen Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Warnzeichen Text {}",
+      "translation": "Texte du signe d’alerte {}",
+      "info": "Namensmuster für 4 Objekte (Warnzeichen Text 1 … Warnzeichen Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Updates",
+      "kind": "name",
+      "page": 5,
+      "source": "Updates",
+      "translation": "Mises à jour",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Karte 1",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte 1",
+      "translation": "Carte 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Band 1",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Band 1",
+      "translation": "Bande de carte 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Titel 1",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Titel 1",
+      "translation": "Titre de carte 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Text 1",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Text 1",
+      "translation": "Texte de carte 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte 2",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte 2",
+      "translation": "Carte 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Band 2",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Band 2",
+      "translation": "Bande de carte 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Titel 2",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Titel 2",
+      "translation": "Titre de carte 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Text 2",
+      "kind": "name",
+      "page": 5,
+      "source": "Karte Text 2",
+      "translation": "Texte de carte 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Regel Titel",
+      "kind": "name",
+      "page": 5,
+      "source": "Regel Titel",
+      "translation": "Titre de la règle",
+      "info": "Text"
+    },
+    {
+      "key": "names/Regel Karte {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Regel Karte {}",
+      "translation": "Carte règle {}",
+      "info": "Namensmuster für 3 Objekte (Regel Karte 3 … Regel Karte 1); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Kreis {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Regel Kreis {}",
+      "translation": "Cercle règle {}",
+      "info": "Namensmuster für 3 Objekte (Regel Kreis 3 … Regel Kreis 1); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Zahl {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Regel Zahl {}",
+      "translation": "Chiffre règle {}",
+      "info": "Namensmuster für 3 Objekte (Regel Zahl 3 … Regel Zahl 1); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Regel {}",
+      "translation": "Règle {}",
+      "info": "Namensmuster für 3 Objekte (Regel 3 … Regel 1); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Text {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Regel Text {}",
+      "translation": "Texte règle {}",
+      "info": "Namensmuster für 3 Objekte (Regel Text 3 … Regel Text 1); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Übung",
+      "kind": "name",
+      "page": 6,
+      "source": "Übung",
+      "translation": "Exercice",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Anleitung",
+      "kind": "name",
+      "page": 6,
+      "source": "Anleitung",
+      "translation": "Consigne",
+      "info": "Text"
+    },
+    {
+      "key": "names/Aufgabe Karte {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Aufgabe Karte {}",
+      "translation": "Carte tâche {}",
+      "info": "Namensmuster für 6 Objekte (Aufgabe Karte 1 … Aufgabe Karte 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kästchen {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Kästchen {}",
+      "translation": "Case à cocher {}",
+      "info": "Namensmuster für 6 Objekte (Kästchen 1 … Kästchen 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Aufgabe {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Aufgabe {}",
+      "translation": "Tâche {}",
+      "info": "Namensmuster für 6 Objekte (Aufgabe 1 … Aufgabe 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zusammenfassung",
+      "kind": "name",
+      "page": 7,
+      "source": "Zusammenfassung",
+      "translation": "Résumé",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kreis Deko",
+      "kind": "name",
+      "page": 7,
+      "source": "Kreis Deko",
+      "translation": "Cercle Décor",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 7,
+      "source": "Nummer {}",
+      "translation": "Numéro {}",
+      "info": "Namensmuster für 3 Objekte (Nummer 01 … Nummer 03); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Merksatz {}",
+      "kind": "names",
+      "page": 7,
+      "source": "Merksatz {}",
+      "translation": "À retenir {}",
+      "info": "Namensmuster für 3 Objekte (Merksatz 01 … Merksatz 03); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Feedback Karte",
+      "kind": "name",
+      "page": 7,
+      "source": "Feedback Karte",
+      "translation": "Carte avis",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Feedback Titel",
+      "kind": "name",
+      "page": 7,
+      "source": "Feedback Titel",
+      "translation": "Titre avis",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR-Code Feedback",
+      "kind": "name",
+      "page": 7,
+      "source": "QR-Code Feedback",
+      "translation": "Code QR avis",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Feedback Text",
+      "kind": "name",
+      "page": 7,
+      "source": "Feedback Text",
+      "translation": "Texte avis",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Titre de diapositive"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Surtitre"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Punkt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Punkt",
+      "translation": "Point"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titre de carte"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Texte de carte"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Pied de page"
+    }
+  ]
+}

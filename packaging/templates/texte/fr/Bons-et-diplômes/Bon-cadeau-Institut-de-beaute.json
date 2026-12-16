@@ -1,0 +1,675 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Gutscheine-und-Urkunden/Gutschein-Kosmetikstudio.vte",
+ "sourceHash": "a81fedceea9a824e",
+ "language": "fr",
+ "title": {
+  "source": "Geschenkgutschein – Kosmetikstudio",
+  "translation": "Bon cadeau – Institut de beauté"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kennzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt fett Sperrung 300 #8b7b6b"
+   ],
+   "source": [
+    "KOSMETIKSTUDIO"
+   ],
+   "translation": [
+    "INSTITUT DE BEAUTÉ"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Marck Script 22 pt #5e5045"
+   ],
+   "source": [
+    "Haut & Seele"
+   ],
+   "translation": [
+    "Peau & Âme"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Marck Script 46 pt #5e5045"
+   ],
+   "source": [
+    "Gutschein"
+   ],
+   "translation": [
+    "Bon cadeau"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt fett Sperrung 300 #8b7b6b"
+   ],
+   "source": [
+    "ZEIT FÜR DICH"
+   ],
+   "translation": [
+    "DU TEMPS POUR TOI"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Webadresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "haut-und-seele.ch"
+   ],
+   "translation": [
+    "peau-et-ame.ch"
+   ],
+   "style": "Beschriftung"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kennzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt fett Sperrung 300 #8b7b6b"
+   ],
+   "source": [
+    "GESCHENKGUTSCHEIN"
+   ],
+   "translation": [
+    "BON CADEAU"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Beschriftung Wert",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "im Wert von"
+   ],
+   "translation": [
+    "d’une valeur de"
+   ],
+   "style": "Beschriftung"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Wert",
+   "info": "Grafiktext",
+   "runs": [
+    "Marck Script 15 pt #5e5045"
+   ],
+   "source": [
+    "CHF 120.–"
+   ],
+   "translation": [
+    "CHF 120.–"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Beschriftung Behandlung",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "Behandlung"
+   ],
+   "translation": [
+    "Soin"
+   ],
+   "style": "Beschriftung"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Behandlung",
+   "info": "Grafiktext",
+   "runs": [
+    "Marck Script 15 pt #5e5045"
+   ],
+   "source": [
+    "Gesichtsbehandlung, 75 Minuten"
+   ],
+   "translation": [
+    "Soin du visage, 75 minutes"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Beschriftung Empfänger",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "Für"
+   ],
+   "translation": [
+    "Pour"
+   ],
+   "style": "Beschriftung"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Empfänger",
+   "info": "Grafiktext",
+   "runs": [
+    "Marck Script 15 pt #5e5045"
+   ],
+   "source": [
+    "Lea Fischer"
+   ],
+   "translation": [
+    "Léa Favre"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Beschriftung Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "Von"
+   ],
+   "translation": [
+    "De la part de"
+   ],
+   "style": "Beschriftung"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Marck Script 15 pt #5e5045"
+   ],
+   "source": [
+    "Marco"
+   ],
+   "translation": [
+    "Marc"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt fett Sperrung 100 #8b7b6b"
+   ],
+   "source": [
+    "Nr. 0148"
+   ],
+   "translation": [
+    "N° 0148"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gültigkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "Gültig bis 31.12.[YYYY+1]"
+   ],
+   "translation": [
+    "Valable jusqu’au 31.12.[YYYY+1]"
+   ],
+   "style": "Beschriftung",
+   "placeholders": [
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Beschriftung Unterschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt #7d746b"
+   ],
+   "source": [
+    "Datum und Unterschrift"
+   ],
+   "translation": [
+    "Date et signature"
+   ],
+   "style": "Beschriftung"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 55×26 mm",
+   "runs": [
+    "Lato 7.4 pt #7d746b"
+   ],
+   "source": [
+    "Haut & Seele · Kosmetikstudio"
+   ],
+   "translation": [
+    "Peau & Âme · Institut de beauté"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/33/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 55×26 mm",
+   "runs": [
+    "Lato 7.4 pt #7d746b"
+   ],
+   "source": [
+    "Rosenweg 8, 8200 Schaffhausen"
+   ],
+   "translation": [
+    "Chemin des Roses 8, 1950 Sion"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/33/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 55×26 mm",
+   "runs": [
+    "Lato 7.4 pt #7d746b"
+   ],
+   "source": [
+    "052 555 40 18"
+   ],
+   "translation": [
+    "027 555 40 18"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/33/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 55×26 mm",
+   "runs": [
+    "Lato 7.4 pt #7d746b"
+   ],
+   "source": [
+    "Termin nach Vereinbarung"
+   ],
+   "translation": [
+    "Sur rendez-vous"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Graphisme",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Wellness-Stillleben",
+   "kind": "name",
+   "page": 1,
+   "source": "Wellness-Stillleben",
+   "translation": "Nature morte bien-être",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kennzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzeile",
+   "translation": "Ligne de mention",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Filet décoratif",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zierpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierpunkt",
+   "translation": "Point décoratif",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Ligne secondaire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Webadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Webadresse",
+   "translation": "Adresse web",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Rahmen",
+   "translation": "Cadre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Beschriftung Wert",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Wert",
+   "translation": "Libellé valeur",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wert",
+   "kind": "name",
+   "page": 2,
+   "source": "Wert",
+   "translation": "Valeur",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Beschriftung Behandlung",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Behandlung",
+   "translation": "Libellé soin",
+   "info": "Text"
+  },
+  {
+   "key": "name/Behandlung",
+   "kind": "name",
+   "page": 2,
+   "source": "Behandlung",
+   "translation": "Soin",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beschriftung Empfänger",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Empfänger",
+   "translation": "Libellé destinataire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Empfänger",
+   "kind": "name",
+   "page": 2,
+   "source": "Empfänger",
+   "translation": "Destinataire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beschriftung Absender",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Absender",
+   "translation": "Libellé expéditeur",
+   "info": "Text"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 2,
+   "source": "Absender",
+   "translation": "Expéditeur",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie",
+   "translation": "Filet de séparation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gültigkeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Gültigkeit",
+   "translation": "Validité",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterschriftslinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Unterschriftslinie",
+   "translation": "Ligne de signature",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Beschriftung Unterschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschriftung Unterschrift",
+   "translation": "Libellé signature",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Ligne de mention"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marque"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titre"
+  },
+  {
+   "key": "style/paragraph/Beschriftung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschriftung",
+   "translation": "Libellé"
+  },
+  {
+   "key": "style/paragraph/Eintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag",
+   "translation": "Saisie"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

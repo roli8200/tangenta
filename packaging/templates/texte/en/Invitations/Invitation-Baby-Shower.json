@@ -1,0 +1,640 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Einladungen/Einladung-Babyparty.vte",
+ "sourceHash": "8d4fb887aa4dc894",
+ "language": "en",
+ "title": {
+  "source": "Einladung Babyparty",
+  "translation": "Baby shower invitation"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 6.8 pt fett Sperrung 180 #4e9a80"
+   ],
+   "source": [
+    "EIN KLEINES WUNDER IST UNTERWEGS"
+   ],
+   "translation": [
+    "A LITTLE MIRACLE IS ON THE WAY"
+   ]
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Henny Penny 36 pt #34506b"
+   ],
+   "source": [
+    "Babyparty"
+   ],
+   "translation": [
+    "Baby shower"
+   ]
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 12 pt fett #34506b"
+   ],
+   "source": [
+    "für Lena Hofer"
+   ],
+   "translation": [
+    "for Lena Hofer"
+   ]
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 9.2 pt fett #34506b"
+   ],
+   "source": [
+    "Samstag, 24. April · 14.30 Uhr"
+   ],
+   "translation": [
+    "Saturday, 24 April · 2:30 pm"
+   ]
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel Rückseite",
+   "info": "Grafiktext",
+   "runs": [
+    "Henny Penny 19 pt #34506b"
+   ],
+   "source": [
+    "Kommst du auch?"
+   ],
+   "translation": [
+    "Will you join us?"
+   ]
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wann",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 6.6 pt fett Sperrung 200 #4e9a80"
+   ],
+   "source": [
+    "WANN"
+   ],
+   "translation": [
+    "WHEN"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/72/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wann",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 9.4 pt #34506b"
+   ],
+   "source": [
+    "Samstag, 24. April"
+   ],
+   "translation": [
+    "Saturday, 24 April"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/72/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wann",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 9.4 pt #34506b"
+   ],
+   "source": [
+    "14.30 bis 17.30 Uhr"
+   ],
+   "translation": [
+    "2:30 to 5:30 pm"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wo",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 6.6 pt fett Sperrung 200 #4e9a80"
+   ],
+   "source": [
+    "WO"
+   ],
+   "translation": [
+    "WHERE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/73/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wo",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 9.4 pt #34506b"
+   ],
+   "source": [
+    "bei Sara Keller"
+   ],
+   "translation": [
+    "at Sara Keller’s"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/73/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wo",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 9.4 pt #34506b"
+   ],
+   "source": [
+    "Lindenweg 8, 3654 Seewil"
+   ],
+   "translation": [
+    "Lindenweg 8, 3654 Seewil"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Mitbringen",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 6.6 pt fett Sperrung 200 #4e9a80"
+   ],
+   "source": [
+    "MITBRINGEN"
+   ],
+   "translation": [
+    "PLEASE BRING"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/74/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Mitbringen",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 9.4 pt #34506b"
+   ],
+   "source": [
+    "gute Laune und deinen Tipp:"
+   ],
+   "translation": [
+    "good spirits and your guess:"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/74/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Mitbringen",
+   "info": "Mengentext 85×16.5 mm",
+   "runs": [
+    "Nunito 9.4 pt #34506b"
+   ],
+   "source": [
+    "Bub oder Mädchen?"
+   ],
+   "translation": [
+    "Boy or girl?"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "qr/76/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Wunschliste",
+   "info": "QR-Code (url): url",
+   "source": "https://www.wunschliste-lena.ch",
+   "translation": "https://www.wishlist-lena.ch"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Text Wunschliste",
+   "info": "Mengentext 49×21 mm",
+   "runs": [
+    "Nunito 6.6 pt fett Sperrung 200 #4e9a80"
+   ],
+   "source": [
+    "WUNSCHLISTE"
+   ],
+   "translation": [
+    "WISH LIST"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/77/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Text Wunschliste",
+   "info": "Mengentext 49×21 mm",
+   "runs": [
+    "Nunito 8.6 pt #34506b"
+   ],
+   "source": [
+    "Lenas Wünsche fürs Baby: einfach scannen und etwas aussuchen."
+   ],
+   "translation": [
+    "Lena’s wishes for the baby: just scan and pick something."
+   ],
+   "style": "Feldtext"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 8.6 pt fett #34506b"
+   ],
+   "source": [
+    "Antwort bis 10. April an Sara"
+   ],
+   "translation": [
+    "Please reply to Sara by 10 April"
+   ]
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 7.4 pt #34506b"
+   ],
+   "source": [
+    "079 315 42 86 · sara.keller@seewil-mail.ch"
+   ],
+   "translation": [
+    "079 315 42 86 · sara.keller@seewil-mail.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Front",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Himmelskreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Himmelskreis",
+   "translation": "Sky circle",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Mobile",
+   "kind": "name",
+   "page": 1,
+   "source": "Mobile",
+   "translation": "Mobile",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aufhängung",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufhängung",
+   "translation": "Hanger",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Faden",
+   "kind": "name",
+   "page": 1,
+   "source": "Faden",
+   "translation": "String",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Holzstab",
+   "kind": "name",
+   "page": 1,
+   "source": "Holzstab",
+   "translation": "Wooden bar",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Wolke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wolke",
+   "translation": "Cloud",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Wolkenteil",
+   "kind": "name",
+   "page": 1,
+   "source": "Wolkenteil",
+   "translation": "Cloud part",
+   "info": "Ellipse, Rechteck (20×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Star",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Mond",
+   "kind": "name",
+   "page": 1,
+   "source": "Mond",
+   "translation": "Moon",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Funkeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkeln",
+   "translation": "Sparkle",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Wolkenband",
+   "kind": "name",
+   "page": 1,
+   "source": "Wolkenband",
+   "translation": "Cloud band",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Rahmen Wolkenband",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Wolkenband",
+   "translation": "Cloud band frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Wolke hinten",
+   "kind": "name",
+   "page": 1,
+   "source": "Wolke hinten",
+   "translation": "Back cloud",
+   "info": "Ellipse, Rechteck (8×)"
+  },
+  {
+   "key": "name/Wolke vorne",
+   "kind": "name",
+   "page": 1,
+   "source": "Wolke vorne",
+   "translation": "Front cloud",
+   "info": "Ellipse, Rechteck (7×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Back",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Titel Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Rückseite",
+   "translation": "Back title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Wann",
+   "kind": "name",
+   "page": 2,
+   "source": "Angaben Wann",
+   "translation": "Details when",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Wo",
+   "kind": "name",
+   "page": 2,
+   "source": "Angaben Wo",
+   "translation": "Details where",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Mitbringen",
+   "kind": "name",
+   "page": 2,
+   "source": "Angaben Mitbringen",
+   "translation": "Details bring",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feld Wunschliste",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld Wunschliste",
+   "translation": "Wish list box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/QR-Code Wunschliste",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Wunschliste",
+   "translation": "Wish list QR code",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Text Wunschliste",
+   "kind": "name",
+   "page": 2,
+   "source": "Text Wunschliste",
+   "translation": "Wish list text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Antwort",
+   "kind": "name",
+   "page": 2,
+   "source": "Antwort",
+   "translation": "Reply",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Detail"
+  },
+  {
+   "key": "style/paragraph/Feldtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldtitel",
+   "translation": "Box title"
+  },
+  {
+   "key": "style/paragraph/Feldtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldtext",
+   "translation": "Box text"
+  }
+ ]
+}

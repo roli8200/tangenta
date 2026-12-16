@@ -1,0 +1,3311 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Kalender/Wandkalender-Lichtblicke.vte",
+  "sourceHash": "c87742591128f678",
+  "language": "en",
+  "title": {
+    "source": "Wandkalender Lichtblicke",
+    "translation": "Wall calendar “Rays of Light”"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 58 pt kursiv #26332B"
+      ],
+      "source": [
+        "Lichtblicke"
+      ],
+      "translation": [
+        "Rays of Light"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 14 pt #7D8577"
+      ],
+      "source": [
+        "Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Seasons in the mountains"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 64 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Wandkalender A4 · 12 Monate"
+      ],
+      "translation": [
+        "Wall calendar A4 · 12 months"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Januar"
+      ],
+      "translation": [
+        "January"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Neuschnee im Bergtal"
+      ],
+      "translation": [
+        "Fresh snow in the valley"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Feiertag 2027-01-01",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Neujahr"
+      ],
+      "translation": [
+        "New Year’s Day"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Feiertag 2027-01-02",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Berchtoldstag"
+      ],
+      "translation": [],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Januar",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Februar"
+      ],
+      "translation": [
+        "February"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Stille auf dem Eis"
+      ],
+      "translation": [
+        "Silence on the ice"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Februar",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "März"
+      ],
+      "translation": [
+        "March"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Krokusse an der Schneegrenze"
+      ],
+      "translation": [
+        "Crocuses at the snow line"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/131/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Feiertag 2027-03-26",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Karfreitag"
+      ],
+      "translation": [
+        "Good Friday"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/168/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Feiertag 2027-03-28",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Ostern"
+      ],
+      "translation": [
+        "Easter Sunday"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Feiertag 2027-03-29",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Ostermontag"
+      ],
+      "translation": [
+        "Easter Monday"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/180/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "März",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "April"
+      ],
+      "translation": [
+        "April"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/187/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/188/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Blühender Obstgarten"
+      ],
+      "translation": [
+        "Orchard in bloom"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/189/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/191/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/192/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/193/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/194/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/195/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/238/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/239/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "April",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/244/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Mai"
+      ],
+      "translation": [
+        "May"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/245/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/246/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Löwenzahnwiese im Mai"
+      ],
+      "translation": [
+        "Dandelion meadow in May"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/247/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/248/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/249/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/250/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/251/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/252/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/253/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/267/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Feiertag 2027-05-06",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Auffahrt"
+      ],
+      "translation": [
+        "Ascension Day"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/279/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Feiertag 2027-05-16",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Pfingsten"
+      ],
+      "translation": [
+        "Whit Sunday"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/282/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Feiertag 2027-05-17",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Pfingstmontag"
+      ],
+      "translation": [
+        "Whit Monday"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/307/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/308/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Mai",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/313/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Juni"
+      ],
+      "translation": [
+        "June"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/314/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/315/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Alpenrosen am Bergsee"
+      ],
+      "translation": [
+        "Alpine roses by the mountain lake"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/316/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/317/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/318/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/319/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/320/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/321/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/322/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/365/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/366/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Juni",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/371/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Juli"
+      ],
+      "translation": [
+        "July"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/372/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/373/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Auf dem Gratweg"
+      ],
+      "translation": [
+        "On the ridge trail"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/374/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/375/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/376/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/377/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/378/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/379/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/380/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/423/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/424/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Juli",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/429/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "August"
+      ],
+      "translation": [
+        "August"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/430/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/431/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Abend am Badesteg"
+      ],
+      "translation": [
+        "Evening on the bathing jetty"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/432/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/433/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/434/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/435/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/436/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/437/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/438/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/447/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Feiertag 2027-08-01",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Bundesfeier"
+      ],
+      "translation": [],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/490/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/491/0",
+      "kind": "text",
+      "page": 9,
+      "pageName": "August",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/496/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "September"
+      ],
+      "translation": [
+        "September"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/497/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/498/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Rebberg über dem See"
+      ],
+      "translation": [
+        "Vineyard above the lake"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/499/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/500/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/501/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/502/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/503/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/504/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/505/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/530/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Feiertag 2027-09-19",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Bettag"
+      ],
+      "translation": [],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/549/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/550/0",
+      "kind": "text",
+      "page": 10,
+      "pageName": "September",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/555/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Oktober"
+      ],
+      "translation": [
+        "October"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/556/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/557/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Lärchen am Bergsee"
+      ],
+      "translation": [
+        "Larches by the mountain lake"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/558/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/559/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/560/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/561/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/562/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/563/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/564/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/607/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/608/0",
+      "kind": "text",
+      "page": 11,
+      "pageName": "Oktober",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/613/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "November"
+      ],
+      "translation": [
+        "November"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/614/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/615/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Nebel im Buchenwald"
+      ],
+      "translation": [
+        "Mist in the beech forest"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/616/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/617/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/618/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/619/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/620/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/621/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/622/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/665/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/666/0",
+      "kind": "text",
+      "page": 12,
+      "pageName": "November",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "text/671/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 44 pt kursiv #26332B"
+      ],
+      "source": [
+        "Dezember"
+      ],
+      "translation": [
+        "December"
+      ],
+      "style": "Monat"
+    },
+    {
+      "key": "text/672/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 22 pt #C0782A"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ],
+      "style": "Jahr"
+    },
+    {
+      "key": "text/673/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Bildtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 11 pt kursiv #7D8577"
+      ],
+      "source": [
+        "Winterabend im Bergdorf"
+      ],
+      "translation": [
+        "Winter evening in the mountain village"
+      ],
+      "style": "Bildtitel",
+      "align": "right"
+    },
+    {
+      "key": "text/674/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "MO"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/675/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "TU"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/676/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "WE"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/677/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "TH"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/678/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "FR"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/679/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #7D8577"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "style": "Wochentag"
+    },
+    {
+      "key": "text/680/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett Sperrung 80 #B5432F"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "SU"
+      ],
+      "style": "Wochentag Sonntag"
+    },
+    {
+      "key": "text/711/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Feiertag 2027-12-24",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #C0782A"
+      ],
+      "source": [
+        "Heiligabend"
+      ],
+      "translation": [
+        "Christmas Eve"
+      ],
+      "style": "Gedenktag"
+    },
+    {
+      "key": "text/713/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Feiertag 2027-12-25",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Weihnachten"
+      ],
+      "translation": [
+        "Christmas Day"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/715/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Feiertag 2027-12-26",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #B5432F"
+      ],
+      "source": [
+        "Stephanstag"
+      ],
+      "translation": [
+        "Boxing Day"
+      ],
+      "style": "Feiertag"
+    },
+    {
+      "key": "text/722/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Feiertag 2027-12-31",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt fett #C0782A"
+      ],
+      "source": [
+        "Silvester"
+      ],
+      "translation": [
+        "New Year’s Eve"
+      ],
+      "style": "Gedenktag"
+    },
+    {
+      "key": "text/727/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Lichtblicke 2027 · Jahreszeiten in den Bergen"
+      ],
+      "translation": [
+        "Rays of Light 2027 · Seasons in the mountains"
+      ],
+      "style": "Band"
+    },
+    {
+      "key": "text/728/0",
+      "kind": "text",
+      "page": 13,
+      "pageName": "Dezember",
+      "object": "Bildnachweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #CFDCD3"
+      ],
+      "source": [
+        "Fotos KI-generiert"
+      ],
+      "translation": [
+        "AI-generated photos"
+      ],
+      "style": "Bildnachweis",
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (13×)"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Paper",
+      "info": "Rechteck (13×)"
+    },
+    {
+      "key": "name/Titelbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild",
+      "translation": "Cover picture",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Year",
+      "info": "Text (13×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Band unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Band unten",
+      "translation": "Bottom band",
+      "info": "Rechteck (13×)"
+    },
+    {
+      "key": "name/Reihe",
+      "kind": "name",
+      "page": 1,
+      "source": "Reihe",
+      "translation": "Series",
+      "info": "Text (13×)"
+    },
+    {
+      "key": "name/Bildnachweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildnachweis",
+      "translation": "Picture credit",
+      "info": "Text (13×)"
+    },
+    {
+      "key": "name/Januar",
+      "kind": "name",
+      "page": 2,
+      "source": "Januar",
+      "translation": "January",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Monatsbild",
+      "kind": "name",
+      "page": 2,
+      "source": "Monatsbild",
+      "translation": "Month picture",
+      "info": "Bild (12×)"
+    },
+    {
+      "key": "name/Monat",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat",
+      "translation": "Month",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Bildtitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Bildtitel",
+      "translation": "Picture title",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Kalenderraster",
+      "kind": "name",
+      "page": 2,
+      "source": "Kalenderraster",
+      "translation": "Calendar grid",
+      "info": "Gruppe (12×)"
+    },
+    {
+      "key": "names/Wochentag {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Wochentag {}",
+      "translation": "Weekday {}",
+      "info": "Namensmuster für 84 Objekte (Wochentag 1 … Wochentag 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Linie oben",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie oben",
+      "translation": "Top line",
+      "info": "Rechteck (12×)"
+    },
+    {
+      "key": "names/Tag {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Tag {}",
+      "translation": "Day {}",
+      "info": "Namensmuster für 427 Objekte (Tag 2026-12-28 … Tag 2028-01-02); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Feiertag {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Feiertag {}",
+      "translation": "Holiday {}",
+      "info": "Namensmuster für 14 Objekte (Feiertag 2027-01-01 … Feiertag 2027-12-31); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Linie {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Linie {}",
+      "translation": "Line {}",
+      "info": "Namensmuster für 49 Objekte (Linie 1 … Linie 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Februar",
+      "kind": "name",
+      "page": 3,
+      "source": "Februar",
+      "translation": "February",
+      "info": "Seite"
+    },
+    {
+      "key": "name/März",
+      "kind": "name",
+      "page": 4,
+      "source": "März",
+      "translation": "March",
+      "info": "Seite"
+    },
+    {
+      "key": "name/April",
+      "kind": "name",
+      "page": 5,
+      "source": "April",
+      "translation": "April",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Mai",
+      "kind": "name",
+      "page": 6,
+      "source": "Mai",
+      "translation": "May",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Juni",
+      "kind": "name",
+      "page": 7,
+      "source": "Juni",
+      "translation": "June",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Juli",
+      "kind": "name",
+      "page": 8,
+      "source": "Juli",
+      "translation": "July",
+      "info": "Seite"
+    },
+    {
+      "key": "name/August",
+      "kind": "name",
+      "page": 9,
+      "source": "August",
+      "translation": "August",
+      "info": "Seite"
+    },
+    {
+      "key": "name/September",
+      "kind": "name",
+      "page": 10,
+      "source": "September",
+      "translation": "September",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Oktober",
+      "kind": "name",
+      "page": 11,
+      "source": "Oktober",
+      "translation": "October",
+      "info": "Seite"
+    },
+    {
+      "key": "name/November",
+      "kind": "name",
+      "page": 12,
+      "source": "November",
+      "translation": "November",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Dezember",
+      "kind": "name",
+      "page": 13,
+      "source": "Dezember",
+      "translation": "December",
+      "info": "Seite"
+    },
+    {
+      "key": "style/paragraph/Band",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Band",
+      "translation": "Band"
+    },
+    {
+      "key": "style/paragraph/Bildnachweis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Bildnachweis",
+      "translation": "Picture credit"
+    },
+    {
+      "key": "style/paragraph/Monat",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Monat",
+      "translation": "Month"
+    },
+    {
+      "key": "style/paragraph/Jahr",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Jahr",
+      "translation": "Year"
+    },
+    {
+      "key": "style/paragraph/Bildtitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Bildtitel",
+      "translation": "Picture title"
+    },
+    {
+      "key": "style/paragraph/Wochentag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Wochentag",
+      "translation": "Weekday"
+    },
+    {
+      "key": "style/paragraph/Wochentag Sonntag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Wochentag Sonntag",
+      "translation": "Weekday Sunday"
+    },
+    {
+      "key": "style/paragraph/Tag Nachbarmonat",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tag Nachbarmonat",
+      "translation": "Day adjacent month"
+    },
+    {
+      "key": "style/paragraph/Tag Sonntag und Feiertag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tag Sonntag und Feiertag",
+      "translation": "Day Sunday and holiday"
+    },
+    {
+      "key": "style/paragraph/Feiertag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Feiertag",
+      "translation": "Holiday"
+    },
+    {
+      "key": "style/paragraph/Tag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tag",
+      "translation": "Day"
+    },
+    {
+      "key": "style/paragraph/Gedenktag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gedenktag",
+      "translation": "Observance"
+    }
+  ]
+}

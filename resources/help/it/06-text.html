@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>Disponi &gt; Separa</strong> (<code>Ctrl+K</code>) scompone il testo artistico: un testo su più righe in righe, una riga in parole, una parola in singoli caratteri. Le parti restano testo e rimangono nella stessa posizione.</li>
 <li><strong>Disponi &gt; Converti in curve</strong> (<code>Ctrl+Q</code>) trasforma il testo in curve. In seguito non è più possibile modificare il testo, ma si può rimodellare ogni lettera con lo strumento Forma.</li>
 </ul>
-<h3 id="trovare-e-sostituire-testo"><a name="trovare-e-sostituire-testo"></a>Trovare e sostituire testo</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>Trovare e sostituire testo</h3>
 <ul>
 <li><strong>Modifica &gt; Seleziona tutto &gt; Testo</strong> seleziona tutti gli oggetti di testo.</li>
-<li><strong>Modifica &gt; Trova e sostituisci &gt; Sostituisci testo …</strong> sostituisce un testo nell'intero documento.</li>
+<li><strong>Modifica &gt; Trova e sostituisci &gt; Sostituisci testo …</strong> sostituisce un testo nell'intero documento. Nella finestra di dialogo si indicano <strong>Trova:</strong> e <strong>Sostituisci con:</strong>; <strong>Maiuscole/minuscole</strong> e <strong>Solo parole intere</strong> restringono la ricerca. <strong>Sostituisci tutto</strong> sostituisce ogni occorrenza e la barra di stato ne indica il numero. Un solo <code>Ctrl+Z</code> annulla tutto.</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Creare un volantino immobiliare completo – cornici per foto, SuperClip e tipografia</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>Spaziature, rientri e colonne</h2>
-<p>La finestra mobile <strong>Proprietà testo</strong> (<strong>Finestra &gt; Finestre mobili &gt; Proprietà testo</strong>) imposta spaziature e colonne. Durante la modifica con lo strumento Testo agisce sui caratteri selezionati o sui paragrafi che contengono il cursore; altrimenti agisce sugli interi testi selezionati.</p>
+<h2 id="docker-text"><a name="docker-text"></a>Finestra mobile Proprietà testo: spaziature, rientri e colonne</h2>
+<p>La finestra mobile <strong>Proprietà testo</strong> (<strong>Finestra &gt; Finestre mobili &gt; Proprietà testo</strong>) imposta spaziatura dei caratteri, paragrafo, colonne e avvolgimento testo. Durante la modifica con lo strumento Testo agisce sui caratteri selezionati o sui paragrafi che contengono il cursore; altrimenti agisce sugli interi testi selezionati.</p>
 <table>
 <thead>
 <tr>
@@ -170,6 +170,10 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Prima riga:</strong></td>
 <td>rientro aggiuntivo della prima riga; i valori negativi danno un rientro sporgente</td>
+</tr>
+<tr>
+<td><strong>Griglia linea di base:</strong></td>
+<td>come il paragrafo segue la <a href="#baseline-grid">griglia delle linee di base</a> del documento: <strong>Tutte le righe</strong>, <strong>Solo la prima riga</strong> o <strong>Non allineare</strong></td>
 </tr>
 <tr>
 <td><strong>Evita righe vedove e orfane</strong> / <strong>Almeno:</strong></td>
@@ -200,19 +204,7 @@ a { color: #1f5fae; }
 <li><strong>Stili oggetto</strong>: riempimento e contorno di una forma.</li>
 <li><strong>Stili colore</strong>: un colore con nome per il riempimento o il contorno.</li>
 </ul>
-<p>Come lavorare con gli stili:</p>
-<p>Gli <strong>stili di paragrafo e di carattere</strong> si creano con <strong>Nuovo …</strong> e si modificano con <strong>Modifica …</strong>. Una finestra di dialogo mostra tutte le proprietà:</p>
-<ul>
-<li><strong>Nome</strong>, <strong>Basato su</strong> (prende come punto di partenza i valori di uno stile esistente) e <strong>Stile del paragrafo
-  successivo</strong> (dopo Enter alla fine di un paragrafo di questo tipo, la digitazione continua in quello stile, ad es. «Corpo del testo» dopo
-  «Titolo 1»).</li>
-<li><strong>Carattere</strong>: tipo di carattere, dimensione, grassetto, corsivo, sottolineato, colore del testo (o <strong>Colore dell’oggetto</strong>), spaziatura.</li>
-<li><strong>Paragrafo</strong> (solo stili di paragrafo): allineamento, interlinea, spazio prima e dopo, rientri, punto elenco, capolettera,
-  <strong>Evita righe vedove e orfane</strong> e <strong>Ultima tabulazione allineata a destra sul bordo</strong> con carattere di riempimento.</li>
-<li>Un'<strong>anteprima</strong> e una riga con tutti i valori.</li>
-</ul>
-<p>Se al momento della creazione dello stile un testo è selezionato o in modifica, la finestra di dialogo ne riprende il formato e assegna subito
-il nuovo stile. Se si modifica uno stile con <strong>Modifica …</strong>, tutti i testi con quello stile si adeguano.</p>
+<p>Gli <strong>stili di paragrafo e di carattere</strong> si creano con <strong>Nuovo …</strong> e si modificano con <strong>Modifica …</strong> nella <a href="#dlg-style">finestra di dialogo Stile</a>.</p>
 <p>Per gli stili oggetto e colore:</p>
 <ol>
 <li>Formattare un oggetto o un testo come deve apparire lo stile e selezionarlo.</li>
@@ -221,6 +213,94 @@ il nuovo stile. Se si modifica uno stile con <strong>Modifica …</strong>, tutt
 <li>Per modificare uno stile, riformattare un oggetto che lo usa, selezionarlo e fare clic su <strong>Ridefinisci</strong>. Tutti gli oggetti con questo stile si adeguano.</li>
 </ol>
 <p>Per gli stili colore, <strong>Nuovo …</strong> imposta il colore nella finestra di dialogo del colore; <strong>Come riempimento</strong> e <strong>Come contorno</strong> lo applicano e <strong>Modifica colore …</strong> lo cambia per tutti gli oggetti. <strong>Rinomina …</strong> ed <strong>Elimina</strong> esistono per tutti i tipi; dopo l'eliminazione, gli oggetti mantengono il loro aspetto ma non sono più collegati allo stile. Gli stili vengono salvati nel documento e ogni modifica si può annullare.</p>
+<h3 id="dlg-style"><a name="dlg-style"></a>Finestra di dialogo Stile</h3>
+<p><strong>Nuovo …</strong> o <strong>Modifica …</strong> nella finestra mobile <strong>Stili</strong> apre la finestra di dialogo <strong>Nuovo stile di paragrafo</strong> / <strong>Modifica stile di paragrafo</strong> oppure <strong>Nuovo stile di carattere</strong> / <strong>Modifica stile di carattere</strong>. Se al momento della creazione un testo è selezionato o in modifica, la finestra di dialogo ne riprende il formato e assegna subito il nuovo stile. Se si modifica uno stile, tutti i testi con quello stile si adeguano.</p>
+<p><strong>Proprietà</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>nome dello stile, ad es. «Titolo 1» o «Enfasi»</td>
+</tr>
+<tr>
+<td><strong>Basato su:</strong></td>
+<td>prende come punto di partenza i valori di uno stile esistente; <strong>(nessuno – valori sotto)</strong></td>
+</tr>
+<tr>
+<td><strong>Stile del paragrafo successivo:</strong></td>
+<td>solo stili di paragrafo: dopo Invio alla fine di un paragrafo con questo stile si continua in questo stile, ad es. «Corpo del testo» dopo «Titolo 1»; <strong>(stesso stile)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formattazione</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carattere e <strong>Dimensione carattere</strong></td>
+<td>tipo di carattere (elenco con ricerca) e dimensione in punti</td>
+</tr>
+<tr>
+<td><strong>Grassetto</strong>, <strong>Corsivo</strong>, <strong>Sottolineato</strong></td>
+<td>stile e sottolineatura</td>
+</tr>
+<tr>
+<td><strong>Colore del testo</strong></td>
+<td><strong>Scegli colore …</strong> o <strong>Colore dell’oggetto</strong>: senza colore proprio il testo usa il riempimento dell'oggetto di testo</td>
+</tr>
+<tr>
+<td>Allineamento</td>
+<td>solo stili di paragrafo: <strong>Sinistra</strong>, <strong>Centrato</strong>, <strong>Destra</strong>, <strong>Giustificato</strong></td>
+</tr>
+<tr>
+<td>Interlinea</td>
+<td>solo stili di paragrafo: <strong>Interlinea singola</strong>, <strong>Interlinea 1,5</strong>, <strong>Interlinea doppia</strong></td>
+</tr>
+<tr>
+<td>Spaziature e rientri</td>
+<td>solo stili di paragrafo: pulsanti <strong>Aumenta spazio sopra (+6 pt)</strong> / <strong>Riduci spazio sopra (−6 pt)</strong> e <strong>Aumenta rientro (+5 mm)</strong> / <strong>Riduci rientro (−5 mm)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sotto si trovano le schede (gli stili di paragrafo le hanno tutte, gli stili di carattere solo <strong>Caratteri</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Scheda</th>
+<th>Campi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spaziature e rientri</strong></td>
+<td><strong>Spazio sopra:</strong> e <strong>Spazio sotto:</strong> (spazio dal testo o oggetto precedente o fino a quello successivo, in punti), <strong>Interlinea:</strong> (in % dell'altezza normale della riga), <strong>Sinistra:</strong>, <strong>Destra:</strong> e <strong>Prima riga:</strong> (rientri in mm; un valore negativo per la prima riga dà un rientro sporgente), <strong>Griglia linea di base:</strong> (<strong>Tutte le righe</strong> per il testo corrente, <strong>Solo la prima riga</strong> per i titoli, <strong>Non allineare</strong> per didascalie, note, citazioni) e <strong>Interlinea = griglia</strong> (ogni riga alta esattamente un passo di griglia)</td>
+</tr>
+<tr>
+<td><strong>Flusso del testo</strong></td>
+<td><strong>Evita righe vedove e orfane</strong> con <strong>Almeno:</strong> … righe; <strong>Ultima tabulazione allineata a destra sul bordo</strong> con <strong>Carattere di riempimento:</strong> <strong>Nessuno</strong>, <strong>Punti ……</strong>, <strong>Linea ____</strong> o <strong>Trattini – – –</strong></td>
+</tr>
+<tr>
+<td><strong>Elenco e capolettera</strong></td>
+<td><strong>Punto elenco</strong>; <strong>Capolettera su:</strong> … righe (<strong>nessuna</strong>)</td>
+</tr>
+<tr>
+<td><strong>Caratteri</strong></td>
+<td><strong>Spaziatura:</strong> in millesimi della dimensione del carattere</td>
+</tr>
+</tbody>
+</table>
+<p>Un'anteprima mostra lo stile tra un paragrafo precedente e uno successivo, una riga sotto di essa tutti i valori a parole. Se lo stile è bloccato da un <a href="17-ci-projekte.html#ci-rules">CI</a>, la finestra di dialogo mostra un avviso in alto e permette solo la visualizzazione (<strong>Chiudi</strong>).</p>
 <h2 id="collegare-cornici-di-testo-paragrafo"><a name="collegare-cornici-di-testo-paragrafo"></a>Collegare cornici di testo paragrafo</h2>
 <p>Se un testo non entra nella sua cornice, lo si fa scorrere in altre cornici. Le cornici collegate formano una catena; il testo scorre da una cornice alla successiva.</p>
 <p><strong>Con la linguetta sulla cornice:</strong></p>

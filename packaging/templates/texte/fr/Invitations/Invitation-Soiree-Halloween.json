@@ -1,0 +1,316 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Halloween-Party.vte",
+  "sourceHash": "3369bfe092c4d81f",
+  "language": "fr",
+  "title": {
+    "source": "Einladung Halloween-Party",
+    "translation": "Invitation – Soirée Halloween"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett Sperrung 400 #F4EBDD"
+      ],
+      "source": [
+        "DU BIST EINGELADEN ZUR"
+      ],
+      "translation": [
+        "VIENS FÊTER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Creepster 62 pt #FF7A1A"
+      ],
+      "source": [
+        "Halloween"
+      ],
+      "translation": [
+        "Halloween"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 13 pt fett Sperrung 450 #B58BE8"
+      ],
+      "source": [
+        "GRUSEL-PARTY"
+      ],
+      "translation": [
+        "SOIRÉE FRISSONS"
+      ],
+      "align": "center",
+      "tracking": 300
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 15 pt fett Sperrung 60 #F4EBDD"
+      ],
+      "source": [
+        "SAMSTAG, 30. OKTOBER"
+      ],
+      "translation": [
+        "SAMEDI 30 OCTOBRE"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt fett #FF7A1A"
+      ],
+      "source": [
+        "ab 19 Uhr bis Geisterstunde"
+      ],
+      "translation": [
+        "dès 19 h jusqu’à l’heure des fantômes"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text",
+      "info": "Mengentext 116×22 mm",
+      "runs": [
+        "Figtree 9 pt #CBBFD9"
+      ],
+      "source": [
+        "Kostüm ist Pflicht! Es gibt ein Gruselbuffet, Kürbisschnitzen, Zaubertränke an der Bar und einen Preis für das schaurigste Kostüm."
+      ],
+      "translation": [
+        "Costume obligatoire ! Au programme : buffet terrifiant, citrouilles à sculpter, potions magiques au bar et un prix pour le costume le plus effrayant."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #F4EBDD"
+      ],
+      "source": [
+        "Hexenweg 13 · 8999 Talwil"
+      ],
+      "translation": [
+        "Chemin des Sorcières 13 · 1032 Romanel"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Zusage",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #B7E36A"
+      ],
+      "source": [
+        "Zusagen bis 20. Oktober"
+      ],
+      "translation": [
+        "Réponse d’ici au 20 octobre"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt #F4EBDD"
+      ],
+      "source": [
+        "Lena · 079 555 13 31"
+      ],
+      "translation": [
+        "Léa · 079 555 13 31"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einladung",
+      "translation": "Invitation",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Fond",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Kürbisse",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Kürbisse",
+      "translation": "Photo citrouilles",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Dégradé haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf unten",
+      "translation": "Dégradé bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Heure",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Lieu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusage",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusage",
+      "translation": "Réponse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    }
+  ]
+}

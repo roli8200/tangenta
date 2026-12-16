@@ -1,4 +1,5 @@
 #include "AdjustmentsDocker.h"
+#include "Theme.h"
 
 #include "DrawObject.h"
 #include "Editor.h"
@@ -143,7 +144,7 @@ AdjustmentsDocker::AdjustmentsDocker(Editor& editor, std::function<void()> apply
 
     m_info = new QLabel(tr("Ein Objekt auswählen (Bild oder Vektor). Die Anpassungen bleiben veränderbar."), this);
     m_info->setWordWrap(true);
-    m_info->setStyleSheet(QStringLiteral("color: palette(mid);"));
+    theme::bind(m_info, [this] { m_info->setStyleSheet(theme::hintStyle()); });
     layout->addWidget(m_info);
 
     m_sectionsArea = new QWidget(this);

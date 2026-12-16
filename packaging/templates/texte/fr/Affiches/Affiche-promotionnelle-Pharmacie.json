@@ -1,0 +1,585 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Aktionsplakat-Apotheke.vte",
+  "sourceHash": "c3d2ed54ef69f95d",
+  "language": "fr",
+  "title": {
+    "source": "Aktionsplakat Apotheke",
+    "translation": "Affiche promotionnelle – Pharmacie"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Apothekenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 17 pt fett #0F3D2E"
+      ],
+      "source": [
+        "Apotheke am Rosenplatz"
+      ],
+      "translation": [
+        "Pharmacie de la Roseraie"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Claim",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 10.5 pt #5E6B65"
+      ],
+      "source": [
+        "Ihre Gesundheit. Unsere Beratung."
+      ],
+      "translation": [
+        "Votre santé. Nos conseils."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Störer Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 14 pt fett Sperrung 250 #FFFFFF"
+      ],
+      "source": [
+        "JETZT"
+      ],
+      "translation": [
+        "PROMO"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Störer Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 92 pt fett #FFFFFF",
+        "Ubuntu 40 pt fett #FFFFFF"
+      ],
+      "source": [
+        "20",
+        " %"
+      ],
+      "translation": [
+        "20",
+        " %"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Störer Zeile 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 12.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "auf Sonnenschutz"
+      ],
+      "translation": [
+        "sur les solaires"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeitraum",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 13 pt fett Sperrung 200 #F2852E"
+      ],
+      "source": [
+        "AKTION · 2. BIS 30. JUNI"
+      ],
+      "translation": [
+        "PROMOTION · DU 2 AU 30 JUIN"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 56 pt fett #0F3D2E"
+      ],
+      "source": [
+        "Sonnenschutz-"
+      ],
+      "translation": [
+        "Semaines"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 56 pt fett #1E9E5A"
+      ],
+      "source": [
+        "Wochen"
+      ],
+      "translation": [
+        "solaires"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Angebot Text",
+      "info": "Mengentext 200×20 mm",
+      "runs": [
+        "Public Sans 15 pt fett #1D2A25",
+        "Public Sans 15 pt #1D2A25"
+      ],
+      "source": [
+        "20 % Rabatt ",
+        "auf das ganze Sonnenschutz-Sortiment für Gesicht, Körper und Kinder – inklusive After-Sun-Pflege."
+      ],
+      "translation": [
+        "20 % de rabais ",
+        "sur toute la gamme solaire pour le visage, le corps et les enfants – soins après-soleil compris."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tipp Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 15 pt fett #0F3D2E"
+      ],
+      "source": [
+        "Persönlich beraten"
+      ],
+      "translation": [
+        "Conseil sur mesure"
+      ],
+      "style": "Tipp Titel"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tipp Text 1",
+      "info": "Mengentext 67×20 mm",
+      "runs": [
+        "Public Sans 11.5 pt #5E6B65"
+      ],
+      "source": [
+        "Welcher Lichtschutzfaktor passt zu Ihrer Haut? Fragen Sie uns."
+      ],
+      "translation": [
+        "Quel indice de protection convient à votre peau ? Demandez-nous."
+      ],
+      "style": "Tipp Text"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tipp Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 15 pt fett #0F3D2E"
+      ],
+      "source": [
+        "Richtig auftragen"
+      ],
+      "translation": [
+        "Bien appliquer"
+      ],
+      "style": "Tipp Titel"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tipp Text 2",
+      "info": "Mengentext 67×20 mm",
+      "runs": [
+        "Public Sans 11.5 pt #5E6B65"
+      ],
+      "source": [
+        "Grosszügig verteilen und nach dem Baden erneut auftragen."
+      ],
+      "translation": [
+        "Appliquer généreusement et renouveler après la baignade."
+      ],
+      "style": "Tipp Text"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tipp Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 15 pt fett #0F3D2E"
+      ],
+      "source": [
+        "Kinder gut schützen"
+      ],
+      "translation": [
+        "Protéger les enfants"
+      ],
+      "style": "Tipp Titel"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tipp Text 3",
+      "info": "Mengentext 67×20 mm",
+      "runs": [
+        "Public Sans 11.5 pt #5E6B65"
+      ],
+      "source": [
+        "Sonnenhut, Shirt und Schatten – und Pflege speziell für Kinder."
+      ],
+      "translation": [
+        "Chapeau, t-shirt et ombre – et des soins adaptés aux enfants."
+      ],
+      "style": "Tipp Text"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 11.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Rosenplatz 7 · 8999 Seewilen · 044 555 90 30"
+      ],
+      "translation": [
+        "Place de la Roseraie 7 · 1095 Lutry · 021 555 90 30"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 11 pt #A8CDBE"
+      ],
+      "source": [
+        "Mo–Fr 8.00–18.30 · Sa 8.00–16.00 · apotheke-rosenplatz.ch"
+      ],
+      "translation": [
+        "Lu–ve 8 h–18 h 30 · sa 8 h–16 h · pharmacie-roseraie.ch"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kleingedrucktes",
+      "info": "Mengentext 92×14 mm",
+      "runs": [
+        "Public Sans 8.5 pt #A8CDBE"
+      ],
+      "source": [
+        "Gültig solange Vorrat. Nicht kumulierbar mit anderen Rabatten. Ausgenommen bereits reduzierte Artikel."
+      ],
+      "translation": [
+        "Valable jusqu’à épuisement du stock. Non cumulable avec d’autres rabais. Articles déjà réduits exclus."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Affiche",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sonnenschutz",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonnenschutz",
+      "translation": "Protection solaire",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Aufhellung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufhellung oben",
+      "translation": "Éclaircissement haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Apothekenkreuz",
+      "kind": "name",
+      "page": 1,
+      "source": "Apothekenkreuz",
+      "translation": "Croix de pharmacie",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Apothekenname",
+      "kind": "name",
+      "page": 1,
+      "source": "Apothekenname",
+      "translation": "Nom de la pharmacie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Claim",
+      "kind": "name",
+      "page": 1,
+      "source": "Claim",
+      "translation": "Slogan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer 20 Prozent",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer 20 Prozent",
+      "translation": "Macaron 20 pour cent",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Störer Zacken",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Zacken",
+      "translation": "Macaron étoile",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Störer Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Kreis",
+      "translation": "Macaron cercle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Störer Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Zeile 1",
+      "translation": "Macaron ligne 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Zahl",
+      "translation": "Macaron chiffre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Zeile 3",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Zeile 3",
+      "translation": "Macaron ligne 3",
+      "info": "Text"
+    },
+    {
+      "key": "name/Welle",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle",
+      "translation": "Vague",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeitraum",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeitraum",
+      "translation": "Période",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot Text",
+      "translation": "Texte de l’offre",
+      "info": "Text"
+    },
+    {
+      "key": "names/Tipp Karte {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp Karte {}",
+      "translation": "Carte conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp Karte 1 … Tipp Karte 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tipp Kreis {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp Kreis {}",
+      "translation": "Cercle conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp Kreis 1 … Tipp Kreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tipp Nummer {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp Nummer {}",
+      "translation": "Numéro conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp Nummer 1 … Tipp Nummer 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tipp Titel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp Titel {}",
+      "translation": "Titre conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp Titel 1 … Tipp Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tipp Text {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp Text {}",
+      "translation": "Texte conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp Text 1 … Tipp Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Horaires",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kleingedrucktes",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleingedrucktes",
+      "translation": "Petits caractères",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Tipp Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tipp Titel",
+      "translation": "Titre conseil"
+    },
+    {
+      "key": "style/paragraph/Tipp Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tipp Text",
+      "translation": "Texte conseil"
+    }
+  ]
+}

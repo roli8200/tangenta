@@ -1,0 +1,798 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Tuerhaenger-Umzugsfirma.vte",
+ "sourceHash": "748368d9456b4c61",
+ "language": "fr",
+ "title": {
+  "source": "Türhänger – Umzugsfirma",
+  "translation": "Accroche-porte – Entreprise de déménagement"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 10.5 pt Sperrung 40 #ffffff"
+   ],
+   "source": [
+    "BRUNNER UMZÜGE"
+   ],
+   "translation": [
+    "PERRIN DÉMÉNAGEMENTS"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Schlagzeile 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 31 pt #ffffff"
+   ],
+   "source": [
+    "Umzug"
+   ],
+   "translation": [
+    "Vous"
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Schlagzeile 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 31 pt #ffffff"
+   ],
+   "source": [
+    "geplant?"
+   ],
+   "translation": [
+    "déménagez ?"
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 15 pt #ff8c1a"
+   ],
+   "source": [
+    "Wir packen mit an."
+   ],
+   "translation": [
+    "On s’en occupe."
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 11.5 pt #ffffff"
+   ],
+   "source": [
+    "Gratis-Offerte: 031 555 47 20"
+   ],
+   "translation": [
+    "Offre gratuite : 021 555 47 20"
+   ],
+   "style": "Band"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Leistungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 13 pt #1f4fd1"
+   ],
+   "source": [
+    "Das übernehmen wir"
+   ],
+   "translation": [
+    "Nos prestations"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 10 pt #1b2440"
+   ],
+   "source": [
+    "Privat- und Firmenumzüge"
+   ],
+   "translation": [
+    "Particuliers et entreprises"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 10 pt #1b2440"
+   ],
+   "source": [
+    "Verpacken und Auspacken"
+   ],
+   "translation": [
+    "Emballage et déballage"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 10 pt #1b2440"
+   ],
+   "source": [
+    "Möbellift bis 8. Stock"
+   ],
+   "translation": [
+    "Monte-meubles jusqu’au 8e étage"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 10 pt #1b2440"
+   ],
+   "source": [
+    "Möbelmontage"
+   ],
+   "translation": [
+    "Montage de meubles"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 10 pt #1b2440"
+   ],
+   "source": [
+    "Reinigung mit Abnahmegarantie"
+   ],
+   "translation": [
+    "Nettoyage avec garantie de remise"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 10 pt #1b2440"
+   ],
+   "source": [
+    "Entsorgung und Räumung"
+   ],
+   "translation": [
+    "Débarras et élimination"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gutschein Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 12 pt Sperrung 60 #ff8c1a"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Gutschein Titel"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gutschein Wert",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 19 pt #1f4fd1"
+   ],
+   "source": [
+    "CHF 100.– Rabatt"
+   ],
+   "translation": [
+    "CHF 100.– de rabais"
+   ],
+   "style": "Gutschein Wert"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gutschein Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 9 pt #1b2440"
+   ],
+   "source": [
+    "auf Ihren Umzug ab 3 Zimmern"
+   ],
+   "translation": [
+    "sur votre déménagement dès 3 pièces"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gutschein Bedingung",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 7.5 pt #1b2440"
+   ],
+   "source": [
+    "Code TUER100 · gültig bis 30.6.[YYYY+1]"
+   ],
+   "translation": [
+    "Code PORTE100 · valable jusqu’au 30.6.[YYYY+1]"
+   ],
+   "placeholders": [
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "qr/58/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Offerte",
+   "info": "QR-Code (url): url",
+   "source": "https://brunner-umzuege.ch/offerte",
+   "translation": "https://perrin-demenagements.ch/offre"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo Black 9.5 pt #1f4fd1"
+   ],
+   "source": [
+    "Offerte in 2 Minuten"
+   ],
+   "translation": [
+    "Offre en 2 minutes"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 56×18 mm",
+   "runs": [
+    "Archivo 8.5 pt #1b2440"
+   ],
+   "source": [
+    "QR-Code scannen oder anrufen:"
+   ],
+   "translation": [
+    "Scannez le code QR ou appelez :"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/60/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 56×18 mm",
+   "runs": [
+    "Archivo 8.5 pt #1b2440"
+   ],
+   "source": [
+    "031 555 47 20"
+   ],
+   "translation": [
+    "021 555 47 20"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/60/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 56×18 mm",
+   "runs": [
+    "Archivo 8.5 pt #1b2440"
+   ],
+   "source": [
+    "brunner-umzuege.ch"
+   ],
+   "translation": [
+    "perrin-demenagements.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Archivo 7.5 pt #ffffff"
+   ],
+   "source": [
+    "Brunner Umzüge AG · Wankdorfweg 9 · 3014 Bern"
+   ],
+   "translation": [
+    "Perrin Déménagements SA · Ch. du Closel 9 · 1020 Renens"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Graphisme",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Lochring",
+   "kind": "name",
+   "page": 1,
+   "source": "Lochring",
+   "translation": "Anneau du trou",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Lochfläche (wird ausgestanzt)",
+   "kind": "name",
+   "page": 1,
+   "source": "Lochfläche (wird ausgestanzt)",
+   "translation": "Zone du trou (découpée)",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Signet Karton",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet Karton",
+   "translation": "Symbole carton",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckel",
+   "translation": "Couvercle",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Seite links",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite links",
+   "translation": "Côté gauche",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Seite rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite rechts",
+   "translation": "Côté droit",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile 1",
+   "translation": "Accroche 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile 2",
+   "translation": "Accroche 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Ligne secondaire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Umzugskartons",
+   "kind": "name",
+   "page": 1,
+   "source": "Umzugskartons",
+   "translation": "Cartons de déménagement",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Bandeau",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Telefon",
+   "kind": "name",
+   "page": 1,
+   "source": "Telefon",
+   "translation": "Téléphone",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stanzlinie (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie (nicht drucken)",
+   "translation": "Ligne de découpe (ne pas imprimer)",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Contour de découpe",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Aussenkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Aussenkontur",
+   "translation": "Contour extérieur",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Stanzloch",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzloch",
+   "translation": "Trou découpé",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Schlitz",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlitz",
+   "translation": "Fente",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Kopffläche",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopffläche",
+   "translation": "Zone du haut",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik Leistungen",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Leistungen",
+   "translation": "Rubrique prestations",
+   "info": "Text"
+  },
+  {
+   "key": "name/Häkchen",
+   "kind": "name",
+   "page": 2,
+   "source": "Häkchen",
+   "translation": "Coche",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreis",
+   "translation": "Cercle",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 2,
+   "source": "Haken",
+   "translation": "Coche",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Leistung",
+   "kind": "name",
+   "page": 2,
+   "source": "Leistung",
+   "translation": "Prestation",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Schnittlinie Gutschein",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittlinie Gutschein",
+   "translation": "Ligne de coupe bon",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Gutscheinfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Gutscheinfeld",
+   "translation": "Champ du bon",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Gutschein Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Gutschein Titel",
+   "translation": "Titre du bon",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gutschein Wert",
+   "kind": "name",
+   "page": 2,
+   "source": "Gutschein Wert",
+   "translation": "Valeur du bon",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gutschein Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Gutschein Text",
+   "translation": "Texte du bon",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gutschein Bedingung",
+   "kind": "name",
+   "page": 2,
+   "source": "Gutschein Bedingung",
+   "translation": "Conditions du bon",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Offerte",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Offerte",
+   "translation": "Code QR offre",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR-Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Titel",
+   "translation": "Titre QR",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 2,
+   "source": "Fussband",
+   "translation": "Bandeau de pied",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 2,
+   "source": "Adresse",
+   "translation": "Adresse",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marque"
+  },
+  {
+   "key": "style/paragraph/Schlagzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagzeile",
+   "translation": "Accroche"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Ligne secondaire"
+  },
+  {
+   "key": "style/paragraph/Band",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Band",
+   "translation": "Bandeau"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Leistung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leistung",
+   "translation": "Prestation"
+  },
+  {
+   "key": "style/paragraph/Gutschein Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gutschein Titel",
+   "translation": "Titre du bon"
+  },
+  {
+   "key": "style/paragraph/Gutschein Wert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gutschein Wert",
+   "translation": "Valeur du bon"
+  },
+  {
+   "key": "style/paragraph/Klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Klein",
+   "translation": "Petit"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

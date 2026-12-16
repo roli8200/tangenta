@@ -1,0 +1,228 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Glueckwunschkarte-Papierblumen.vte",
+  "sourceHash": "0f989762ad19345b",
+  "language": "en",
+  "title": {
+    "source": "Glückwunschkarte Papierblumen",
+    "translation": "Congratulations card “Paper flowers”"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Yellowtail 46 pt #E0573F"
+      ],
+      "source": [
+        "Alles Gute!"
+      ],
+      "translation": [
+        "All the best!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.4 pt fett Sperrung 360 #127C78"
+      ],
+      "source": [
+        "HERZLICHEN GLÜCKWUNSCH"
+      ],
+      "translation": [
+        "CONGRATULATIONS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Für dich",
+      "info": "Grafiktext",
+      "runs": [
+        "Yellowtail 30 pt #E0573F"
+      ],
+      "source": [
+        "Für dich"
+      ],
+      "translation": [
+        "For you"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Anlass",
+      "info": "Mengentext 107×16 mm",
+      "runs": [
+        "Karla 8.4 pt kursiv #8C8178"
+      ],
+      "source": [
+        "Zum Geburtstag, zur bestandenen Prüfung oder zum neuen Lebensabschnitt: Wir freuen uns mit dir!"
+      ],
+      "translation": [
+        "Whether it’s your birthday, a passed exam or the start of a new chapter in life: we’re so happy for you!"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Von",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 6.4 pt fett Sperrung 300 #127C78"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "FROM"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Papierblumen",
+      "kind": "name",
+      "page": 1,
+      "source": "Papierblumen",
+      "translation": "Paper flowers",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Konfetti",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti",
+      "translation": "Confetti",
+      "info": "Ellipse (9×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 2,
+      "source": "Band",
+      "translation": "Band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Für dich",
+      "kind": "name",
+      "page": 2,
+      "source": "Für dich",
+      "translation": "For you",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass",
+      "translation": "Occasion",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schreiblinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Schreiblinie",
+      "translation": "Writing line",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "name/Von",
+      "kind": "name",
+      "page": 2,
+      "source": "Von",
+      "translation": "From",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Absender",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Absender",
+      "translation": "Sender line",
+      "info": "Kurve"
+    }
+  ]
+}

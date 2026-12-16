@@ -1,0 +1,1056 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Fahrzeugbeschriftung-Spenglerei.vte",
+  "sourceHash": "7b16e36dc40a72a1",
+  "language": "it",
+  "title": {
+    "source": "Fahrzeugbeschriftung (Entwurf mit Ansichten)",
+    "translation": "Scritte per veicolo (bozza con viste)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Logo",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 11 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Fahrzeugbeschriftung – Entwurf zur Freigabe"
+      ],
+      "translation": [
+        "Scritte del veicolo – bozza da approvare"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 8 pt #B9BEC3"
+      ],
+      "source": [
+        "Kastenwagen hoch/lang · Spenglerei & Bedachungen Gerber AG"
+      ],
+      "translation": [
+        "Furgone alto/lungo · Lattoneria & Coperture Gerber SA"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Version",
+      "info": "Mengentext 70.7061×5.3975 mm",
+      "runs": [
+        "Archivo SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Entwurf 2 · [DD].[MM].[YYYY]"
+      ],
+      "translation": [
+        "Bozza 2 · [DD].[MM].[YYYY]"
+      ],
+      "placeholders": [
+        "[DD]",
+        "[MM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Massstab",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt #B9BEC3"
+      ],
+      "source": [
+        "Massstab ca. 1:25 · Masse am Fahrzeug prüfen"
+      ],
+      "translation": [
+        "Scala ca. 1:25 · verificare le misure sul veicolo"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Ansicht Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 160 #8A9096"
+      ],
+      "source": [
+        "ANSICHT LINKS (FAHRERSEITE)"
+      ],
+      "translation": [
+        "VISTA SINISTRA (LATO GUIDA)"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Firmenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 58 pt Sperrung 10 #1E2226"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tätigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 11.5 pt fett Sperrung 80 #B3261E"
+      ],
+      "source": [
+        "SPENGLEREI · BEDACHUNGEN · SOLAR"
+      ],
+      "translation": [
+        "LATTONERIA · COPERTURE · SOLARE"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo ExtraBold 22 pt #1E2226"
+      ],
+      "source": [
+        "052 555 81 30"
+      ],
+      "translation": [
+        "091 555 81 30"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 13 pt #5F666C"
+      ],
+      "source": [
+        "gerber-dach.ch"
+      ],
+      "translation": [
+        "gerber-tetti.ch"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tür Signet Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 9 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Ansicht Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 160 #8A9096"
+      ],
+      "source": [
+        "ANSICHT RECHTS (SCHIEBETÜR)"
+      ],
+      "translation": [
+        "VISTA DESTRA (PORTA SCORREVOLE)"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Firmenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 58 pt Sperrung 10 #1E2226"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tätigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 11.5 pt fett Sperrung 80 #B3261E"
+      ],
+      "source": [
+        "SPENGLEREI · BEDACHUNGEN · SOLAR"
+      ],
+      "translation": [
+        "LATTONERIA · COPERTURE · SOLARE"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo ExtraBold 22 pt #1E2226"
+      ],
+      "source": [
+        "052 555 81 30"
+      ],
+      "translation": [
+        "091 555 81 30"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 13 pt #5F666C"
+      ],
+      "source": [
+        "gerber-dach.ch"
+      ],
+      "translation": [
+        "gerber-tetti.ch"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Tür Signet Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 9 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Ansicht Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett Sperrung 160 #8A9096"
+      ],
+      "source": [
+        "ANSICHT HECK"
+      ],
+      "translation": [
+        "VISTA POSTERIORE"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 26 pt #FFFFFF"
+      ],
+      "source": [
+        "GERBER"
+      ],
+      "translation": [
+        "GERBER"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Tätigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.2 pt fett Sperrung 60 #1E2226"
+      ],
+      "source": [
+        "SPENGLEREI · BEDACHUNGEN"
+      ],
+      "translation": [
+        "LATTONERIA · COPERTURE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo ExtraBold 12 pt #1E2226"
+      ],
+      "source": [
+        "052 555 81 30"
+      ],
+      "translation": [
+        "091 555 81 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Heck Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8 pt #5F666C"
+      ],
+      "source": [
+        "gerber-dach.ch"
+      ],
+      "translation": [
+        "gerber-tetti.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt fett #1E2226"
+      ],
+      "source": [
+        "Farben und Folien"
+      ],
+      "translation": [
+        "Colori e pellicole"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8.2 pt #1E2226"
+      ],
+      "source": [
+        "Signalrot"
+      ],
+      "translation": [
+        "Rosso segnale"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Folie gegossen, matt · RAL 3001 ähnlich"
+      ],
+      "translation": [
+        "Pellicola colata, opaca · simile a RAL 3001"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8.2 pt #1E2226"
+      ],
+      "source": [
+        "Anthrazit"
+      ],
+      "translation": [
+        "Antracite"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Folie gegossen, matt"
+      ],
+      "translation": [
+        "Pellicola colata, opaca"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo SemiBold 8.2 pt #1E2226"
+      ],
+      "source": [
+        "Fahrzeug weiss"
+      ],
+      "translation": [
+        "Bianco del veicolo"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Farbe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Grundfarbe, bleibt unbeklebt"
+      ],
+      "translation": [
+        "Colore di base, senza pellicola"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt fett #1E2226"
+      ],
+      "source": [
+        "Schrift und Inhalte"
+      ],
+      "translation": [
+        "Caratteri e contenuti"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Archivo Black (Name), Archivo (Texte)"
+      ],
+      "translation": [
+        "Archivo Black (nome), Archivo (testi)"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/52/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Telefon gut lesbar: mind. 120 mm Zeichenhöhe"
+      ],
+      "translation": [
+        "Telefono ben leggibile: altezza dei caratteri min. 120 mm"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/52/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Keine Beschriftung über Fugen der Schiebetür"
+      ],
+      "translation": [
+        "Nessuna scritta sulle fughe della porta scorrevole"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/52/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Vorgaben",
+      "info": "Mengentext 114×30 mm",
+      "runs": [
+        "Archivo 7.6 pt #5F666C"
+      ],
+      "source": [
+        "Heck: Name, Telefon, Web – im Stadtverkehr wichtig"
+      ],
+      "translation": [
+        "Retro: nome, telefono, web – importante nel traffico urbano"
+      ],
+      "style": "Vorgabe"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Freigabe Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 9 pt fett #1E2226"
+      ],
+      "source": [
+        "Freigabe Kunde"
+      ],
+      "translation": [
+        "Approvazione cliente"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #1E2226"
+      ],
+      "source": [
+        "Freigegeben"
+      ],
+      "translation": [
+        "Approvato"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Kästchen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #1E2226"
+      ],
+      "source": [
+        "Änderungen gemäss Notiz"
+      ],
+      "translation": [
+        "Modifiche secondo nota"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Unterschrift Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #5F666C"
+      ],
+      "source": [
+        "Datum, Unterschrift"
+      ],
+      "translation": [
+        "Data, firma"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Entwurf",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.8 pt #8A9096"
+      ],
+      "source": [
+        "Werbetechnik Atelier Linde · Entwurf urheberrechtlich geschützt · Farben am Bildschirm und im Druck können abweichen."
+      ],
+      "translation": [
+        "Atelier Tiglio, insegne e scritte · Bozza protetta dal diritto d’autore · I colori su schermo e in stampa possono variare."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Entwurf",
+      "kind": "name",
+      "page": 1,
+      "source": "Entwurf",
+      "translation": "Bozza",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Fascia intestazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Feld",
+      "translation": "Campo logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Version",
+      "kind": "name",
+      "page": 1,
+      "source": "Version",
+      "translation": "Versione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massstab",
+      "kind": "name",
+      "page": 1,
+      "source": "Massstab",
+      "translation": "Scala",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ansicht Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht Label",
+      "translation": "Etichetta vista",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Ansicht links",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht links",
+      "translation": "Vista sinistra",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fahrzeug links",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrzeug links",
+      "translation": "Veicolo sinistra",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Keil",
+      "kind": "name",
+      "page": 1,
+      "source": "Keil",
+      "translation": "Cuneo",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Keil Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Keil Linie",
+      "translation": "Linea cuneo",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Firmenname",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenname",
+      "translation": "Nome ditta",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Tätigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Tätigkeit",
+      "translation": "Attività",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Tür Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Tür Signet",
+      "translation": "Logo portiera",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Tür Signet Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Tür Signet Text",
+      "translation": "Testo logo portiera",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Ansicht rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht rechts",
+      "translation": "Vista destra",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fahrzeug rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrzeug rechts",
+      "translation": "Veicolo destra",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Ansicht Heck",
+      "kind": "name",
+      "page": 1,
+      "source": "Ansicht Heck",
+      "translation": "Vista posteriore",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fahrzeug Heck",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrzeug Heck",
+      "translation": "Veicolo retro",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Heck Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Band",
+      "translation": "Fascia retro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Heck Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Name",
+      "translation": "Nome retro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heck Tätigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Tätigkeit",
+      "translation": "Attività retro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heck Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Telefon",
+      "translation": "Telefono retro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heck Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Heck Web",
+      "translation": "Web retro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vorgaben Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorgaben Titel",
+      "translation": "Titolo specifiche",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Farbfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbfeld",
+      "translation": "Campione colore",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Farbe",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe",
+      "translation": "Colore",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Farbe Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Text",
+      "translation": "Testo colore",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Vorgaben",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorgaben",
+      "translation": "Specifiche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Freigabe Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Freigabe Feld",
+      "translation": "Riquadro approvazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Freigabe Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Freigabe Titel",
+      "translation": "Titolo approvazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen",
+      "translation": "Casella",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kästchen Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Text",
+      "translation": "Testo casella",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Unterschriftslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschriftslinie",
+      "translation": "Linea firma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Unterschrift Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Text",
+      "translation": "Testo firma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Vorgabe",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorgabe",
+      "translation": "Specifica"
+    }
+  ]
+}

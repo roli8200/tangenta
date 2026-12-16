@@ -1,0 +1,1364 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Hochzeit-Menuekarte-Tischkarten.vte",
+  "sourceHash": "3d42c773e91859ba",
+  "language": "it",
+  "title": {
+    "source": "Hochzeit: Menükarte und Tischkarten",
+    "translation": "Matrimonio: menu e segnaposto"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Namen",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 7.4 pt Sperrung 320 #A9573A"
+      ],
+      "source": [
+        "ANNA & DAVID"
+      ],
+      "translation": [
+        "ANNA & DAVIDE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menü",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 60 pt #A9573A"
+      ],
+      "source": [
+        "Menü"
+      ],
+      "translation": [
+        "Menu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Datum Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "EB Garamond 8.2 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "11. September 2027 · Gasthof Rebstock"
+      ],
+      "translation": [
+        "11 settembre 2027 · Locanda della Vite"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "APÉRO"
+      ],
+      "translation": [
+        "APERITIVO"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Flammkuchen mit Ziegenkäse und Feigen"
+      ],
+      "translation": [
+        "Tarte flambée con caprino e fichi"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Lachstatar auf Gurkenscheiben"
+      ],
+      "translation": [
+        "Tartare di salmone su fettine di cetriolo"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Cava Brut"
+      ],
+      "translation": [
+        "Cava Brut"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/18/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "VORSPEISE"
+      ],
+      "translation": [
+        "ANTIPASTO"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/18/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Burrata mit Gartentomaten, Basilikumöl und Focaccia"
+      ],
+      "translation": [
+        "Burrata, pomodori dell’orto, olio al basilico e focaccia"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Chasselas, Lavaux"
+      ],
+      "translation": [
+        "Chasselas, Lavaux"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/18/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "SUPPE"
+      ],
+      "translation": [
+        "ZUPPA"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/18/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Kürbiscremesuppe mit Ingwerschaum"
+      ],
+      "translation": [
+        "Crema di zucca con spuma allo zenzero"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "HAUPTGANG"
+      ],
+      "translation": [
+        "PIATTO PRINCIPALE"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/18/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Rosa gebratenes Kalbsfilet an Morchelrahmsauce,"
+      ],
+      "translation": [
+        "Filetto di vitello rosa con salsa alle spugnole,"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Kartoffelgratin und Marktgemüse"
+      ],
+      "translation": [
+        "gratin di patate e verdure di stagione"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/12",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Pinot Noir, Bündner Herrschaft"
+      ],
+      "translation": [
+        "Pinot nero, Bündner Herrschaft"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/18/13",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "VEGETARISCH"
+      ],
+      "translation": [
+        "VEGETARIANO"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/18/14",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Steinpilzrisotto mit gehobeltem Parmesan"
+      ],
+      "translation": [
+        "Risotto ai porcini con scaglie di parmigiano"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/15",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "DESSERT"
+      ],
+      "translation": [
+        "DOLCE"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/18/16",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Unsere Hochzeitstorte"
+      ],
+      "translation": [
+        "La nostra torta nuziale"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/17",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "und Holunderblütensorbet"
+      ],
+      "translation": [
+        "e sorbetto ai fiori di sambuco"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/18/18",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Moscato d'Asti"
+      ],
+      "translation": [
+        "Moscato d’Asti"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Schluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 22 pt #A9573A"
+      ],
+      "source": [
+        "En Guete und schöne Stunden!"
+      ],
+      "translation": [
+        "Buon appetito e bella festa!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Namen",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 7.4 pt Sperrung 320 #A9573A"
+      ],
+      "source": [
+        "ANNA & DAVID"
+      ],
+      "translation": [
+        "ANNA & DAVIDE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menü",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 60 pt #A9573A"
+      ],
+      "source": [
+        "Menü"
+      ],
+      "translation": [
+        "Menu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Datum Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "EB Garamond 8.2 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "11. September 2027 · Gasthof Rebstock"
+      ],
+      "translation": [
+        "11 settembre 2027 · Locanda della Vite"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "APÉRO"
+      ],
+      "translation": [
+        "APERITIVO"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/36/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Flammkuchen mit Ziegenkäse und Feigen"
+      ],
+      "translation": [
+        "Tarte flambée con caprino e fichi"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Lachstatar auf Gurkenscheiben"
+      ],
+      "translation": [
+        "Tartare di salmone su fettine di cetriolo"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Cava Brut"
+      ],
+      "translation": [
+        "Cava Brut"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/36/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "VORSPEISE"
+      ],
+      "translation": [
+        "ANTIPASTO"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/36/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Burrata mit Gartentomaten, Basilikumöl und Focaccia"
+      ],
+      "translation": [
+        "Burrata, pomodori dell’orto, olio al basilico e focaccia"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Chasselas, Lavaux"
+      ],
+      "translation": [
+        "Chasselas, Lavaux"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/36/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "SUPPE"
+      ],
+      "translation": [
+        "ZUPPA"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/36/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Kürbiscremesuppe mit Ingwerschaum"
+      ],
+      "translation": [
+        "Crema di zucca con spuma allo zenzero"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "HAUPTGANG"
+      ],
+      "translation": [
+        "PIATTO PRINCIPALE"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/36/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Rosa gebratenes Kalbsfilet an Morchelrahmsauce,"
+      ],
+      "translation": [
+        "Filetto di vitello rosa con salsa alle spugnole,"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Kartoffelgratin und Marktgemüse"
+      ],
+      "translation": [
+        "gratin di patate e verdure di stagione"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/12",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Pinot Noir, Bündner Herrschaft"
+      ],
+      "translation": [
+        "Pinot nero, Bündner Herrschaft"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/36/13",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "VEGETARISCH"
+      ],
+      "translation": [
+        "VEGETARIANO"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/36/14",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Steinpilzrisotto mit gehobeltem Parmesan"
+      ],
+      "translation": [
+        "Risotto ai porcini con scaglie di parmigiano"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/15",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "Cinzel 6.8 pt fett Sperrung 260 #A9573A"
+      ],
+      "source": [
+        "DESSERT"
+      ],
+      "translation": [
+        "DOLCE"
+      ],
+      "style": "Gang"
+    },
+    {
+      "key": "text/36/16",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "Unsere Hochzeitstorte"
+      ],
+      "translation": [
+        "La nostra torta nuziale"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/17",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 10 pt #3B3330"
+      ],
+      "source": [
+        "und Holunderblütensorbet"
+      ],
+      "translation": [
+        "e sorbetto ai fiori di sambuco"
+      ],
+      "style": "Gericht"
+    },
+    {
+      "key": "text/36/18",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Menüfolge",
+      "info": "Mengentext 81×108 mm",
+      "runs": [
+        "EB Garamond 7.6 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Moscato d'Asti"
+      ],
+      "translation": [
+        "Moscato d’Asti"
+      ],
+      "style": "Wein"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Menükarten (2 × DL)",
+      "object": "Schluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 22 pt #A9573A"
+      ],
+      "source": [
+        "En Guete und schöne Stunden!"
+      ],
+      "translation": [
+        "Buon appetito e bella festa!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.2 pt Sperrung 240 #D9A08A"
+      ],
+      "source": [
+        "ANNA & DAVID · 11. 9. 2027"
+      ],
+      "translation": [
+        "ANNA & DAVIDE · 11.9.2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Gast",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 34 pt #3B3330"
+      ],
+      "source": [
+        "Martina Keller"
+      ],
+      "translation": [
+        "Martina Rossi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Tisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.4 pt fett Sperrung 300 #A9573A"
+      ],
+      "source": [
+        "TISCH 1"
+      ],
+      "translation": [
+        "TAVOLO 1"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.2 pt Sperrung 240 #D9A08A"
+      ],
+      "source": [
+        "ANNA & DAVID · 11. 9. 2027"
+      ],
+      "translation": [
+        "ANNA & DAVIDE · 11.9.2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Gast",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 34 pt #3B3330"
+      ],
+      "source": [
+        "Reto Ammann"
+      ],
+      "translation": [
+        "Marco Fontana"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Tisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.4 pt fett Sperrung 300 #A9573A"
+      ],
+      "source": [
+        "TISCH 1"
+      ],
+      "translation": [
+        "TAVOLO 1"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.2 pt Sperrung 240 #D9A08A"
+      ],
+      "source": [
+        "ANNA & DAVID · 11. 9. 2027"
+      ],
+      "translation": [
+        "ANNA & DAVIDE · 11.9.2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Gast",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 34 pt #3B3330"
+      ],
+      "source": [
+        "Claudia Vogt"
+      ],
+      "translation": [
+        "Claudia Galli"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Tisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.4 pt fett Sperrung 300 #A9573A"
+      ],
+      "source": [
+        "TISCH 2"
+      ],
+      "translation": [
+        "TAVOLO 2"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.2 pt Sperrung 240 #D9A08A"
+      ],
+      "source": [
+        "ANNA & DAVID · 11. 9. 2027"
+      ],
+      "translation": [
+        "ANNA & DAVIDE · 11.9.2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Gast",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 34 pt #3B3330"
+      ],
+      "source": [
+        "Simon Huber"
+      ],
+      "translation": [
+        "Simone Ferrari"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Tisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.4 pt fett Sperrung 300 #A9573A"
+      ],
+      "source": [
+        "TISCH 2"
+      ],
+      "translation": [
+        "TAVOLO 2"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.2 pt Sperrung 240 #D9A08A"
+      ],
+      "source": [
+        "ANNA & DAVID · 11. 9. 2027"
+      ],
+      "translation": [
+        "ANNA & DAVIDE · 11.9.2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Gast",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 34 pt #3B3330"
+      ],
+      "source": [
+        "Jasmin Frei"
+      ],
+      "translation": [
+        "Giulia Bernasconi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Tisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.4 pt fett Sperrung 300 #A9573A"
+      ],
+      "source": [
+        "TISCH 3"
+      ],
+      "translation": [
+        "TAVOLO 3"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.2 pt Sperrung 240 #D9A08A"
+      ],
+      "source": [
+        "ANNA & DAVID · 11. 9. 2027"
+      ],
+      "translation": [
+        "ANNA & DAVIDE · 11.9.2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Gast",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 34 pt #3B3330"
+      ],
+      "source": [
+        "Lukas Meier"
+      ],
+      "translation": [
+        "Luca Pedrazzini"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Tisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 6.4 pt fett Sperrung 300 #A9573A"
+      ],
+      "source": [
+        "TISCH 3"
+      ],
+      "translation": [
+        "TAVOLO 3"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischkarten (6 Stück)",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "EB Garamond 7 pt kursiv #8A7F78"
+      ],
+      "source": [
+        "Tischkarten auf festes Papier drucken, an den Marken schneiden und an der gestrichelten Linie falzen."
+      ],
+      "translation": [
+        "Stampare i segnaposto su carta spessa, tagliare ai segni di taglio e piegare lungo la linea tratteggiata."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Menükarten (2 × DL)",
+      "kind": "name",
+      "page": 1,
+      "source": "Menükarten (2 × DL)",
+      "translation": "Cartoncini menu (2 × DL)",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Schnittmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittmarke",
+      "translation": "Segno di taglio",
+      "info": "Kurve (64×)"
+    },
+    {
+      "key": "name/Zierrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierrahmen",
+      "translation": "Cornice decorativa",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Girlande",
+      "kind": "name",
+      "page": 1,
+      "source": "Girlande",
+      "translation": "Ghirlanda",
+      "info": "Bild (8×)"
+    },
+    {
+      "key": "name/Namen",
+      "kind": "name",
+      "page": 1,
+      "source": "Namen",
+      "translation": "Nomi",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Menü",
+      "kind": "name",
+      "page": 1,
+      "source": "Menü",
+      "translation": "Menu",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Datum Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Ort",
+      "translation": "Data e luogo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Raute",
+      "kind": "name",
+      "page": 1,
+      "source": "Raute",
+      "translation": "Rombo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Menüfolge",
+      "kind": "name",
+      "page": 1,
+      "source": "Menüfolge",
+      "translation": "Portate",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Schluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Schluss",
+      "translation": "Chiusura",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Tischkarten (6 Stück)",
+      "kind": "name",
+      "page": 2,
+      "source": "Tischkarten (6 Stück)",
+      "translation": "Segnaposto (6)",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Falzlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Falzlinie",
+      "translation": "Linea di piegatura",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Gast",
+      "kind": "name",
+      "page": 2,
+      "source": "Gast",
+      "translation": "Ospite",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Tisch",
+      "kind": "name",
+      "page": 2,
+      "source": "Tisch",
+      "translation": "Tavolo",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Gang",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gang",
+      "translation": "Portata"
+    },
+    {
+      "key": "style/paragraph/Gericht",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gericht",
+      "translation": "Piatto"
+    },
+    {
+      "key": "style/paragraph/Wein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Wein",
+      "translation": "Vino"
+    }
+  ]
+}

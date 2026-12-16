@@ -2,11 +2,13 @@
 
 #include "CurveObject.h"
 #include "GroupObject.h"
+#include "PlacedPageObject.h"
 #include "Icons.h"
 #include "RectangleObject.h"
 
 #include <QAction>
 #include <QContextMenuEvent>
+#include <QFileInfo>
 #include <QHash>
 #include <QHeaderView>
 #include <QMenu>
@@ -32,6 +34,14 @@ QString displayName(const Node& node)
                 }
         return QObject::tr("Seite %1").arg(number);
     }
+    // Platzierte Seite: «Seite 3 aus flyer.vek»
+    if (const auto* placedPage = node_cast<PlacedPageObject>(&node)) {
+        const QString page = placedPage->pageNumber() > 0 ? QObject::tr("Seite %1").arg(placedPage->pageNumber()) : QObject::tr("Seite");
+        if (!placedPage->isExternal())
+            return QObject::tr("%1 aus diesem Dokument").arg(page);
+        const QString file = QFileInfo(placedPage->absoluteFile().isEmpty() ? placedPage->file() : placedPage->absoluteFile()).fileName();
+        return QObject::tr("%1 aus %2").arg(page, file);
+    }
     if (node_cast<GroupObject>(&node))
         return QObject::tr("Gruppe aus %1 Objekten").arg(node.childCount());
     if (node_cast<RectangleObject>(&node))
@@ -51,6 +61,7 @@ QString displayName(const Node& node)
         {QStringLiteral("perfectshape"), QT_TRANSLATE_NOOP("QObject", "Perfekte Form")},
         {QStringLiteral("polygon"), QT_TRANSLATE_NOOP("QObject", "Polygon")},
         {QStringLiteral("qrcode"), QT_TRANSLATE_NOOP("QObject", "QR-Code")},
+        {QStringLiteral("qrbill"), QT_TRANSLATE_NOOP("QObject", "QR-Rechnung")},
         {QStringLiteral("superclip"), QT_TRANSLATE_NOOP("QObject", "SuperClip")},
         {QStringLiteral("table"), QT_TRANSLATE_NOOP("QObject", "Tabelle")},
         {QStringLiteral("text"), QT_TRANSLATE_NOOP("QObject", "Text")},

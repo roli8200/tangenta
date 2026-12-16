@@ -1,0 +1,673 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Taschenbuch-Umschlag.vte",
+ "sourceHash": "8ff38034abc4ff4d",
+ "language": "fr",
+ "title": {
+  "source": "Taschenbuch-Umschlag mit Rücken",
+  "translation": "Couverture de livre de poche avec dos"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Leitsatz",
+   "info": "Mengentext 99×16 mm",
+   "runs": [
+    "Playfair Display 15 pt kursiv #1f4a57"
+   ],
+   "source": [
+    "Ein Sommer, der alles verändert."
+   ],
+   "translation": [
+    "Un été qui change tout."
+   ],
+   "style": "Leitsatz"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Klappentext",
+   "info": "Mengentext 99×66 mm",
+   "runs": [
+    "PT Sans 9.2 pt #1f4a57"
+   ],
+   "source": [
+    "Nach zwanzig Jahren kehrt Nora in das Haus ihrer Grossmutter am See zurück. Sie will es verkaufen, schnell und ohne Erinnerungen. Doch im Bootshaus wartet ein altes Ruderboot, im Dorf eine Freundin von früher – und auf dem Dachboden ein Stapel Briefe, die nie abgeschickt wurden."
+   ],
+   "translation": [
+    "Vingt ans plus tard, Nora revient dans la maison de sa grand-mère au bord du lac. Elle veut la vendre, vite et sans souvenirs. Mais une vieille barque l’attend dans le hangar, une amie d’enfance au village – et au grenier, une pile de lettres jamais envoyées."
+   ],
+   "style": "Klappentext"
+  },
+  {
+   "key": "text/22/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Klappentext",
+   "info": "Mengentext 99×66 mm",
+   "runs": [
+    "PT Sans 9.2 pt #1f4a57"
+   ],
+   "source": [
+    "Woche für Woche rudert Nora weiter hinaus und tiefer in die Geschichte ihrer Familie. Aus dem kurzen Aufenthalt wird ein Sommer, der ihr Leben neu ordnet."
+   ],
+   "translation": [
+    "Semaine après semaine, Nora rame plus loin, et plus profond dans l’histoire de sa famille. Le court séjour devient un été qui bouleverse sa vie."
+   ],
+   "style": "Klappentext"
+  },
+  {
+   "key": "text/22/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Klappentext",
+   "info": "Mengentext 99×66 mm",
+   "runs": [
+    "PT Sans 9.2 pt #1f4a57"
+   ],
+   "source": [
+    "Ein leiser, warmer Roman über Herkunft, Freundschaft und Mut."
+   ],
+   "translation": [
+    "Un roman tendre et lumineux sur les racines, l’amitié et le courage."
+   ],
+   "style": "Klappentext"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Pressestimme",
+   "info": "Mengentext 99×22 mm",
+   "runs": [
+    "Playfair Display 10 pt kursiv #3e7c8c"
+   ],
+   "source": [
+    "«Man riecht das Wasser und hört die Ruder. Ein Buch wie ein langer Sommerabend.»"
+   ],
+   "translation": [
+    "« On sent l’eau et on entend les rames. Un livre comme un long soir d’été. »"
+   ],
+   "style": "Pressestimme"
+  },
+  {
+   "key": "text/24/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Pressestimme",
+   "info": "Mengentext 99×22 mm",
+   "runs": [
+    "PT Sans 6.8 pt fett Sperrung 160 #3e7c8c"
+   ],
+   "source": [
+    "LITERATURMAGAZIN SEITENWIND"
+   ],
+   "translation": [
+    "MAGAZINE LITTÉRAIRE VENT DE CÔTÉ"
+   ],
+   "style": "Quelle"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Kurzbiografie",
+   "info": "Mengentext 99×12 mm",
+   "runs": [
+    "PT Sans 7.2 pt fett #1f4a57",
+    "PT Sans 7.2 pt #1f4a57"
+   ],
+   "source": [
+    "Lea Imhof",
+    " lebt als Autorin und Übersetzerin am Seeufer im Berner Oberland. «Sommer am See» ist ihr zweiter Roman."
+   ],
+   "translation": [
+    "Léa Rochat",
+    " vit au bord du lac de Neuchâtel, où elle est autrice et traductrice. « Un été au lac » est son deuxième roman."
+   ],
+   "style": "Kurzbiografie"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Verlag",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 7.2 pt fett Sperrung 220 #f6e8d8"
+   ],
+   "source": [
+    "VERLAG UFERLICHT"
+   ],
+   "translation": [
+    "ÉDITIONS CLAIR-RIVAGE"
+   ],
+   "style": "Verlag"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 7.2 pt fett #f6e8d8"
+   ],
+   "source": [
+    "CHF 26.– · EUR 22.–"
+   ],
+   "translation": [
+    "CHF 26.– · EUR 22.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "ISBN",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6.2 pt #1f4a57"
+   ],
+   "source": [
+    "ISBN 978-3-000000-00-0"
+   ],
+   "translation": [
+    "ISBN 978-2-000000-00-0"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Strichcode-Ziffern",
+   "info": "Grafiktext",
+   "runs": [
+    "PT Sans 6 pt Sperrung 60 #151515"
+   ],
+   "source": [
+    "9 783000 000000"
+   ],
+   "translation": [
+    "9 782000 000000"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Rückentitel",
+   "info": "Mengentext 150×15 mm",
+   "runs": [
+    "PT Sans 8 pt fett Sperrung 260 #f6e8d8",
+    "PT Sans 8 pt #f6e8d8",
+    "Playfair Display 12 pt kursiv #ffffff"
+   ],
+   "source": [
+    "LEA IMHOF",
+    "     ",
+    "Sommer am See"
+   ],
+   "translation": [
+    "LÉA ROCHAT",
+    "     ",
+    "Un été au lac"
+   ],
+   "style": "Rücken"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Autorin",
+   "info": "Mengentext 82×6 mm",
+   "runs": [
+    "PT Sans 8.5 pt fett Sperrung 320 #1f4a57"
+   ],
+   "source": [
+    "LEA IMHOF"
+   ],
+   "translation": [
+    "LÉA ROCHAT"
+   ],
+   "style": "Autorin"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Buchtitel",
+   "info": "Mengentext 82×40 mm",
+   "runs": [
+    "Playfair Display 40 pt kursiv #1f4a57"
+   ],
+   "source": [
+    "Sommer"
+   ],
+   "translation": [
+    "Un été"
+   ],
+   "style": "Buchtitel"
+  },
+  {
+   "key": "text/8/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Buchtitel",
+   "info": "Mengentext 82×40 mm",
+   "runs": [
+    "Playfair Display 40 pt kursiv #1f4a57"
+   ],
+   "source": [
+    "am See"
+   ],
+   "translation": [
+    "au lac"
+   ],
+   "style": "Buchtitel"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Umschlag",
+   "object": "Gattung",
+   "info": "Mengentext 82×6 mm",
+   "runs": [
+    "PT Sans 8.5 pt Sperrung 320 #1f4a57"
+   ],
+   "source": [
+    "ROMAN"
+   ],
+   "translation": [
+    "ROMAN"
+   ],
+   "style": "Gattung"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Umschlag",
+   "kind": "name",
+   "page": 1,
+   "source": "Umschlag",
+   "translation": "Couverture",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Grund Rückseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Grund Rückseite",
+   "translation": "Fond du verso",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Seeband",
+   "kind": "name",
+   "page": 1,
+   "source": "Seeband",
+   "translation": "Bande lac",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Sonnenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonnenlinie",
+   "translation": "Ligne soleil",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rücken",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücken",
+   "translation": "Dos",
+   "info": "Rechteck, Ebene (2×)"
+  },
+  {
+   "key": "name/Illustration Seeufer",
+   "kind": "name",
+   "page": 1,
+   "source": "Illustration Seeufer",
+   "translation": "Illustration rive",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Accroche",
+   "info": "Text"
+  },
+  {
+   "key": "name/Klappentext",
+   "kind": "name",
+   "page": 1,
+   "source": "Klappentext",
+   "translation": "Texte de quatrième",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Pressestimme",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Pressestimme",
+   "translation": "Filet critique",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pressestimme",
+   "kind": "name",
+   "page": 1,
+   "source": "Pressestimme",
+   "translation": "Critique",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kurzbiografie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kurzbiografie",
+   "translation": "Biographie",
+   "info": "Text"
+  },
+  {
+   "key": "name/Verlagssignet hinten",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlagssignet hinten",
+   "translation": "Logo éditeur verso",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Signet Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet Kreis",
+   "translation": "Cercle du logo",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Welle",
+   "kind": "name",
+   "page": 1,
+   "source": "Welle",
+   "translation": "Vague",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Verlag",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlag",
+   "translation": "Éditeur",
+   "info": "Text"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis",
+   "translation": "Prix",
+   "info": "Text"
+  },
+  {
+   "key": "name/ISBN-Feld (Muster)",
+   "kind": "name",
+   "page": 1,
+   "source": "ISBN-Feld (Muster)",
+   "translation": "Zone ISBN (exemple)",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/ISBN-Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "ISBN-Feld",
+   "translation": "Zone ISBN",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/ISBN",
+   "kind": "name",
+   "page": 1,
+   "source": "ISBN",
+   "translation": "ISBN",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strichcode",
+   "kind": "name",
+   "page": 1,
+   "source": "Strichcode",
+   "translation": "Code-barres",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Barre",
+   "info": "Rechteck (38×)"
+  },
+  {
+   "key": "name/Strichcode-Ziffern",
+   "kind": "name",
+   "page": 1,
+   "source": "Strichcode-Ziffern",
+   "translation": "Chiffres code-barres",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückentitel",
+   "translation": "Titre du dos",
+   "info": "Text"
+  },
+  {
+   "key": "name/Verlagssignet Rücken",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlagssignet Rücken",
+   "translation": "Logo éditeur dos",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Autorin",
+   "kind": "name",
+   "page": 1,
+   "source": "Autorin",
+   "translation": "Autrice",
+   "info": "Text"
+  },
+  {
+   "key": "name/Buchtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Buchtitel",
+   "translation": "Titre du livre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gattung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gattung",
+   "translation": "Genre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Verlagssignet vorne",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlagssignet vorne",
+   "translation": "Logo éditeur recto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Repères (ne pas imprimer)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rückenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenlinie",
+   "translation": "Ligne de dos",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "style/paragraph/Autorin",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Autorin",
+   "translation": "Autrice"
+  },
+  {
+   "key": "style/paragraph/Buchtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Buchtitel",
+   "translation": "Titre du livre"
+  },
+  {
+   "key": "style/paragraph/Gattung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gattung",
+   "translation": "Genre"
+  },
+  {
+   "key": "style/paragraph/Leitsatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leitsatz",
+   "translation": "Accroche"
+  },
+  {
+   "key": "style/paragraph/Klappentext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Klappentext",
+   "translation": "Texte de quatrième"
+  },
+  {
+   "key": "style/paragraph/Pressestimme",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Pressestimme",
+   "translation": "Critique"
+  },
+  {
+   "key": "style/paragraph/Quelle",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Quelle",
+   "translation": "Source"
+  },
+  {
+   "key": "style/paragraph/Kurzbiografie",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kurzbiografie",
+   "translation": "Biographie"
+  },
+  {
+   "key": "style/paragraph/Verlag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Verlag",
+   "translation": "Éditeur"
+  },
+  {
+   "key": "style/paragraph/Preis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Preis",
+   "translation": "Prix"
+  },
+  {
+   "key": "style/paragraph/Rücken",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rücken",
+   "translation": "Dos"
+  }
+ ]
+}

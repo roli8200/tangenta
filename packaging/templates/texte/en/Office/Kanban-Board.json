@@ -1,0 +1,3032 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Kanban-Tafel.vte",
+ "sourceHash": "5467f77702074608",
+ "language": "en",
+ "title": {
+  "source": "Kanban-Tafel zum Ausdrucken (2 Seiten)",
+  "translation": "Printable kanban board (2 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 16 pt fett #1f2430"
+   ],
+   "source": [
+    "Ideen"
+   ],
+   "translation": [
+    "Ideas"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt #6b7280"
+   ],
+   "source": [
+    "Was wäre schön?"
+   ],
+   "translation": [
+    "What would be nice?"
+   ],
+   "style": "Spaltenzusatz"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 16 pt fett #1f2430"
+   ],
+   "source": [
+    "Zu tun"
+   ],
+   "translation": [
+    "To do"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt #6b7280"
+   ],
+   "source": [
+    "Bereit zum Start"
+   ],
+   "translation": [
+    "Ready to start"
+   ],
+   "style": "Spaltenzusatz"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 16 pt fett #1f2430"
+   ],
+   "source": [
+    "In Arbeit"
+   ],
+   "translation": [
+    "In progress"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt #6b7280"
+   ],
+   "source": [
+    "Höchstens drei Karten"
+   ],
+   "translation": [
+    "Three cards at most"
+   ],
+   "style": "Spaltenzusatz"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 16 pt fett #1f2430"
+   ],
+   "source": [
+    "Erledigt"
+   ],
+   "translation": [
+    "Done"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Spaltenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt #6b7280"
+   ],
+   "source": [
+    "Fertig und abgenommen"
+   ],
+   "translation": [
+    "Finished and approved"
+   ],
+   "style": "Spaltenzusatz"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Pflanzen für die Sitzecke"
+   ],
+   "translation": [
+    "Plants for the lounge corner"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Jana"
+   ],
+   "translation": [
+    "Jana"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "April"
+   ],
+   "translation": [
+    "April"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Einweihungsapéro planen"
+   ],
+   "translation": [
+    "Plan the opening drinks"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Luca"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Mai"
+   ],
+   "translation": [
+    "May"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Möbelplan zeichnen"
+   ],
+   "translation": [
+    "Draw the furniture plan"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Sara"
+   ],
+   "translation": [
+    "Sara"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "10. März"
+   ],
+   "translation": [
+    "10 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Internetanschluss bestellen"
+   ],
+   "translation": [
+    "Order the internet connection"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Ben"
+   ],
+   "translation": [
+    "Ben"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "12. März"
+   ],
+   "translation": [
+    "12 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Neue Adresse melden"
+   ],
+   "translation": [
+    "Report the new address"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Luca"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "20. März"
+   ],
+   "translation": [
+    "20 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Offerten Umzugsfirma vergleichen"
+   ],
+   "translation": [
+    "Compare removal quotes"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Sara"
+   ],
+   "translation": [
+    "Sara"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "8. März"
+   ],
+   "translation": [
+    "8 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "WLAN und Drucker einrichten"
+   ],
+   "translation": [
+    "Set up Wi-Fi and printer"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Ben"
+   ],
+   "translation": [
+    "Ben"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "15. März"
+   ],
+   "translation": [
+    "15 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Mietvertrag unterschreiben"
+   ],
+   "translation": [
+    "Sign the lease"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Jana"
+   ],
+   "translation": [
+    "Jana"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "1. März"
+   ],
+   "translation": [
+    "1 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Aufgabe",
+   "info": "Mengentext 52×14 mm",
+   "runs": [
+    "Space Grotesk 10 pt fett #1f2430"
+   ],
+   "source": [
+    "Umzugskartons besorgen"
+   ],
+   "translation": [
+    "Get moving boxes"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Wer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Luca"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Bis",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 8.5 pt fett #1f2430"
+   ],
+   "source": [
+    "5. März"
+   ],
+   "translation": [
+    "5 March"
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 28 pt fett #1f2430"
+   ],
+   "source": [
+    "Kanban-Tafel"
+   ],
+   "translation": [
+    "Kanban board"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 10 pt #6b7280"
+   ],
+   "source": [
+    "Projekt: Umzug ins neue Büro · Team Lindenstrasse · Start 1. März [YYYY]"
+   ],
+   "translation": [
+    "Project: moving to the new office · Lindenstrasse team · start 1 March [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 9 pt #1f2430"
+   ],
+   "source": [
+    "Planung"
+   ],
+   "translation": [
+    "Planning"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 9 pt #1f2430"
+   ],
+   "source": [
+    "Einkauf"
+   ],
+   "translation": [
+    "Purchasing"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 9 pt #1f2430"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tafel",
+   "object": "Legende Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 9 pt #1f2430"
+   ],
+   "source": [
+    "Kommunikation"
+   ],
+   "translation": [
+    "Communication"
+   ]
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/166/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/185/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/202/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/203/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/216/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/221/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/234/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "PLANUNG"
+   ],
+   "translation": [
+    "PLANNING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/238/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/239/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/252/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/256/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/257/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/270/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/274/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/275/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/288/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/292/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/293/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/306/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/310/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/311/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/324/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/328/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/329/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/342/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #1f2430"
+   ],
+   "source": [
+    "EINKAUF"
+   ],
+   "translation": [
+    "PURCHASING"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/346/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/347/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/360/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/364/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/365/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/378/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/382/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/383/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/396/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/400/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/401/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/414/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/418/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/419/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/432/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/436/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/437/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/450/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "IT"
+   ],
+   "translation": [
+    "IT"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/454/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/455/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/468/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/472/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/473/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/486/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/490/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/491/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/504/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/508/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/509/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/522/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/526/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/527/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/540/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/544/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/545/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/558/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Kategorie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 7 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "KOMMUNIKATION"
+   ],
+   "translation": [
+    "COMMUNICATION"
+   ],
+   "style": "Kategorie"
+  },
+  {
+   "key": "text/562/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "WER"
+   ],
+   "translation": [
+    "WHO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/563/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 6.5 pt fett Sperrung 120 #6b7280"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "DUE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 16 pt fett #1f2430"
+   ],
+   "source": [
+    "Aufgabenkärtchen zum Ausschneiden"
+   ],
+   "translation": [
+    "Task cards to cut out"
+   ]
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 9 pt #6b7280"
+   ],
+   "source": [
+    "Je Farbe eine Kategorie – Bezeichnung frei überschreibbar"
+   ],
+   "translation": [
+    "One category per colour – overwrite the label as you like"
+   ]
+  },
+  {
+   "key": "text/576/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 12 pt fett #1f2430"
+   ],
+   "source": [
+    "Ausschneiden"
+   ],
+   "translation": [
+    "Cut out"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/577/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Schritt Text",
+   "info": "Mengentext 105.333×16 mm",
+   "runs": [
+    "Space Grotesk 9 pt #6b7280"
+   ],
+   "source": [
+    "Kärtchen entlang der Kante ausschneiden, nach Wunsch auf Karton kleben."
+   ],
+   "translation": [
+    "Cut the cards out along the edge and glue them onto card if you like."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/580/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 12 pt fett #1f2430"
+   ],
+   "source": [
+    "Beschriften"
+   ],
+   "translation": [
+    "Fill in"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/581/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Schritt Text",
+   "info": "Mengentext 105.333×16 mm",
+   "runs": [
+    "Space Grotesk 9 pt #6b7280"
+   ],
+   "source": [
+    "Eine Aufgabe pro Kärtchen, dazu wer sie übernimmt und bis wann."
+   ],
+   "translation": [
+    "One task per card, plus who takes it on and by when."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/584/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Grotesk 12 pt fett #1f2430"
+   ],
+   "source": [
+    "Verschieben"
+   ],
+   "translation": [
+    "Move"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/585/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kärtchen",
+   "object": "Schritt Text",
+   "info": "Mengentext 105.333×16 mm",
+   "runs": [
+    "Space Grotesk 9 pt #6b7280"
+   ],
+   "source": [
+    "Kärtchen von links nach rechts schieben. In Arbeit höchstens drei gleichzeitig."
+   ],
+   "translation": [
+    "Move cards from left to right. No more than three in progress at once."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Tafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tafel",
+   "translation": "Board",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund Fläche",
+   "translation": "Background area",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Spalten",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalten",
+   "translation": "Columns",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Spalte Ideen",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Ideen",
+   "translation": "Column ideas",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Spalte Akzent",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Akzent",
+   "translation": "Column accent",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Spaltentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltentitel",
+   "translation": "Column title",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Spaltenzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltenzusatz",
+   "translation": "Column note",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zähler Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Zähler Kreis",
+   "translation": "Counter circle",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Zähler",
+   "kind": "name",
+   "page": 1,
+   "source": "Zähler",
+   "translation": "Counter",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Spalte Zu tun",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Zu tun",
+   "translation": "Column to do",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Spalte In Arbeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte In Arbeit",
+   "translation": "Column in progress",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Spalte Erledigt",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Erledigt",
+   "translation": "Column done",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karten",
+   "kind": "name",
+   "page": 1,
+   "source": "Karten",
+   "translation": "Cards",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte",
+   "translation": "Card",
+   "info": "Gruppe (9×)"
+  },
+  {
+   "key": "name/Karte Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte Fläche",
+   "translation": "Card area",
+   "info": "Rechteck (33×)"
+  },
+  {
+   "key": "name/Kategorie Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Kategorie Band",
+   "translation": "Category band",
+   "info": "Rechteck (33×)"
+  },
+  {
+   "key": "name/Kategorie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kategorie",
+   "translation": "Category",
+   "info": "Text (33×)"
+  },
+  {
+   "key": "name/Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufgabe",
+   "translation": "Task",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (33×)"
+  },
+  {
+   "key": "name/Feldbezeichnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldbezeichnung",
+   "translation": "Field label",
+   "info": "Text (66×)"
+  },
+  {
+   "key": "name/Wer",
+   "kind": "name",
+   "page": 1,
+   "source": "Wer",
+   "translation": "Who",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Bis",
+   "kind": "name",
+   "page": 1,
+   "source": "Bis",
+   "translation": "Due",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Freier Platz",
+   "kind": "name",
+   "page": 1,
+   "source": "Freier Platz",
+   "translation": "Free slot",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Header",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Legende Farbe",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Farbe",
+   "translation": "Legend swatch",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Legende Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Text",
+   "translation": "Legend text",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kärtchen",
+   "kind": "name",
+   "page": 2,
+   "source": "Kärtchen",
+   "translation": "Card to cut out",
+   "info": "Seite, Ebene, Gruppe (26×)"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Writing line",
+   "info": "Kurve (48×)"
+  },
+  {
+   "key": "name/Schritt Kreis",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Kreis",
+   "translation": "Step circle",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Schritt Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Nummer",
+   "translation": "Step number",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Schritt Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Titel",
+   "translation": "Step title",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Schritt Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Text",
+   "translation": "Step text",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittmarken",
+   "translation": "Crop marks",
+   "info": "Ebene, Gruppe (25×)"
+  },
+  {
+   "key": "style/paragraph/Spaltentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spaltentitel",
+   "translation": "Column title"
+  },
+  {
+   "key": "style/paragraph/Spaltenzusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spaltenzusatz",
+   "translation": "Column note"
+  },
+  {
+   "key": "style/paragraph/Aufgabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufgabe",
+   "translation": "Task"
+  },
+  {
+   "key": "style/paragraph/Kategorie",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kategorie",
+   "translation": "Category"
+  },
+  {
+   "key": "style/paragraph/Feldbezeichnung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldbezeichnung",
+   "translation": "Field label"
+  },
+  {
+   "key": "style/paragraph/Eintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag",
+   "translation": "Entry"
+  },
+  {
+   "key": "style/paragraph/Schritt Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Titel",
+   "translation": "Step title"
+  },
+  {
+   "key": "style/paragraph/Schritt Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Text",
+   "translation": "Step text"
+  }
+ ]
+}

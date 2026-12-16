@@ -1,0 +1,587 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Zertifikat-Weiterbildung.vte",
+  "sourceHash": "df57a5883902d75b",
+  "language": "it",
+  "title": {
+    "source": "Kurszertifikat Weiterbildung",
+    "translation": "Certificato – Formazione continua"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Institution",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 10 pt Sperrung 200 #1D3B34"
+      ],
+      "source": [
+        "WEITERBILDUNGSZENTRUM AARFELD"
+      ],
+      "translation": [
+        "CENTRO DI FORMAZIONE LOCARNO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 44 pt fett Sperrung 120 #1D3B34"
+      ],
+      "source": [
+        "ZERTIFIKAT"
+      ],
+      "translation": [
+        "CERTIFICATO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 15 pt kursiv #5E6662"
+      ],
+      "source": [
+        "Hiermit wird bestätigt, dass"
+      ],
+      "translation": [
+        "Si certifica che"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 36 pt #1E2522"
+      ],
+      "source": [
+        "Laura Bernasconi"
+      ],
+      "translation": [
+        "Laura Bernasconi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 15 pt kursiv #5E6662"
+      ],
+      "source": [
+        "den Lehrgang mit Erfolg abgeschlossen hat:"
+      ],
+      "translation": [
+        "ha concluso con successo il corso:"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Kurs",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 27 pt #1D3B34"
+      ],
+      "source": [
+        "Projektmanagement – Grundlagen"
+      ],
+      "translation": [
+        "Gestione di progetti – Fondamenti"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Kursdaten",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 12.5 pt #1E2522"
+      ],
+      "source": [
+        "24 Lektionen · 15. September bis 10. November · Abschlussarbeit «sehr gut»"
+      ],
+      "translation": [
+        "24 lezioni · dal 15 settembre al 10 novembre · Lavoro finale «molto buono»"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Inhalte",
+      "info": "Mengentext 170×12 mm",
+      "runs": [
+        "Cormorant 11 pt #5E6662"
+      ],
+      "source": [
+        "Inhalte: Projektauftrag und Ziele · Planung mit Meilensteinen · Risiken und Kosten · Führen im Projektteam · Abschluss und Auswertung"
+      ],
+      "translation": [
+        "Contenuti: mandato e obiettivi del progetto · pianificazione con milestone · rischi e costi · guida del team di progetto · chiusura e valutazione"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Unterschrift Beat Rüegg",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 14 pt #1D3B34"
+      ],
+      "source": [
+        "Beat Rüegg"
+      ],
+      "translation": [
+        "Bruno Rusconi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Name Beat Rüegg",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 10.5 pt #5E6662"
+      ],
+      "source": [
+        "Beat Rüegg, Schulleiter"
+      ],
+      "translation": [
+        "Bruno Rusconi, direttore"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Unterschrift Dr. Ana Sutter",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 14 pt #1D3B34"
+      ],
+      "source": [
+        "Dr. Ana Sutter"
+      ],
+      "translation": [
+        "Dr. Anna Sartori"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Name Dr. Ana Sutter",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 10.5 pt #5E6662"
+      ],
+      "source": [
+        "Dr. Ana Sutter, Kursleiterin"
+      ],
+      "translation": [
+        "Dr. Anna Sartori, responsabile del corso"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Siegel Kürzel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 11 pt fett #D8C08A"
+      ],
+      "source": [
+        "WZA"
+      ],
+      "translation": [
+        "CFL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Siegel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 4.2 pt Sperrung 80 #D8C08A"
+      ],
+      "source": [
+        "ZERTIFIZIERT"
+      ],
+      "translation": [
+        "CERTIFICATO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Ort Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 10 pt #5E6662"
+      ],
+      "source": [
+        "Aarfeld, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Locarno, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant 10 pt #5E6662"
+      ],
+      "source": [
+        "Zertifikat Nr. WZA-PM-[YYYY]-0317"
+      ],
+      "translation": [
+        "Certificato n. CFL-GP-[YYYY]-0317"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zertifikat",
+      "kind": "name",
+      "page": 1,
+      "source": "Zertifikat",
+      "translation": "Certificato",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen aussen",
+      "translation": "Cornice esterna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen innen",
+      "translation": "Cornice interna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Eckornament",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckornament",
+      "translation": "Ornamento angolare",
+      "info": "Gruppe (4×)"
+    },
+    {
+      "key": "name/Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen",
+      "translation": "Arco",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Raute",
+      "kind": "name",
+      "page": 1,
+      "source": "Raute",
+      "translation": "Rombo",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Institution",
+      "kind": "name",
+      "page": 1,
+      "source": "Institution",
+      "translation": "Istituto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie",
+      "translation": "Filetto",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name",
+      "translation": "Linea nome",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Text",
+      "translation": "Testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs",
+      "translation": "Corso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kursdaten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kursdaten",
+      "translation": "Dati del corso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Inhalte",
+      "kind": "name",
+      "page": 1,
+      "source": "Inhalte",
+      "translation": "Contenuti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift Beat Rüegg",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Beat Rüegg",
+      "translation": "Firma Bruno Rusconi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Beat Rüegg",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Beat Rüegg",
+      "translation": "Linea Bruno Rusconi",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Name Beat Rüegg",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Beat Rüegg",
+      "translation": "Nome Bruno Rusconi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift Dr. Ana Sutter",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift Dr. Ana Sutter",
+      "translation": "Firma Dr. Anna Sartori",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Dr. Ana Sutter",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Dr. Ana Sutter",
+      "translation": "Linea Dr. Anna Sartori",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Name Dr. Ana Sutter",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Dr. Ana Sutter",
+      "translation": "Nome Dr. Anna Sartori",
+      "info": "Text"
+    },
+    {
+      "key": "name/Siegel",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel",
+      "translation": "Sigillo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Siegel Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Grund",
+      "translation": "Fondo sigillo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Guilloche {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Guilloche {}",
+      "translation": "Guilloche {}",
+      "info": "Namensmuster für 30 Objekte (Guilloche 1 … Guilloche 30); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Siegel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Ring",
+      "translation": "Anello sigillo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Siegel Mitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Mitte",
+      "translation": "Centro sigillo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Siegel Kürzel",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Kürzel",
+      "translation": "Sigla sigillo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Siegel Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Text",
+      "translation": "Testo sigillo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Datum",
+      "translation": "Luogo data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Numero",
+      "info": "Text"
+    }
+  ]
+}

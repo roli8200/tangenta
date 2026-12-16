@@ -1,0 +1,632 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Wobbler-Bioladen.vte",
+ "sourceHash": "d232de80ec420c4f",
+ "language": "it",
+ "title": {
+  "source": "Wobbler – Bioladen (4 Stück)",
+  "translation": "Wobbler da scaffale – Negozio bio (4 pezzi)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Botschaft",
+   "info": "Grafiktext",
+   "runs": [
+    "Covered By Your Grace 66 pt #ffffff"
+   ],
+   "source": [
+    "Neu"
+   ],
+   "translation": [
+    "Novità"
+   ],
+   "style": "Botschaft"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 10 pt fett #2f5a26"
+   ],
+   "source": [
+    "frisch im Regal"
+   ],
+   "translation": [
+    "appena arrivato"
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6 pt fett Sperrung 220 #a9844f"
+   ],
+   "source": [
+    "BIOLADEN SONNMATT"
+   ],
+   "translation": [
+    "BIO LA SOLIVA"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Botschaft 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Covered By Your Grace 50 pt #ffffff"
+   ],
+   "source": [
+    "Aus der"
+   ],
+   "translation": [
+    "Dalla"
+   ],
+   "style": "Botschaft zweizeilig"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Botschaft 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Covered By Your Grace 50 pt #ffffff"
+   ],
+   "source": [
+    "Region"
+   ],
+   "translation": [
+    "regione"
+   ],
+   "style": "Botschaft zweizeilig"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 10 pt fett #2f5a26"
+   ],
+   "source": [
+    "von Höfen im Umkreis von 30 km"
+   ],
+   "translation": [
+    "da fattorie entro 30 km"
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6 pt fett Sperrung 220 #a9844f"
+   ],
+   "source": [
+    "BIOLADEN SONNMATT"
+   ],
+   "translation": [
+    "BIO LA SOLIVA"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Botschaft",
+   "info": "Grafiktext",
+   "runs": [
+    "Covered By Your Grace 66 pt #ffffff"
+   ],
+   "source": [
+    "Saison"
+   ],
+   "translation": [
+    "Di stagione"
+   ],
+   "style": "Botschaft",
+   "scale": 0.8
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 10 pt fett #2f5a26"
+   ],
+   "source": [
+    "jetzt am besten"
+   ],
+   "translation": [
+    "il momento giusto"
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6 pt fett Sperrung 220 #a9844f"
+   ],
+   "source": [
+    "BIOLADEN SONNMATT"
+   ],
+   "translation": [
+    "BIO LA SOLIVA"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Botschaft",
+   "info": "Grafiktext",
+   "runs": [
+    "Covered By Your Grace 66 pt #ffffff"
+   ],
+   "source": [
+    "Aktion"
+   ],
+   "translation": [
+    "Offerta"
+   ],
+   "style": "Botschaft"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 10 pt fett #2f5a26"
+   ],
+   "source": [
+    "diese Woche günstiger"
+   ],
+   "translation": [
+    "più conveniente questa settimana"
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6 pt fett Sperrung 220 #a9844f"
+   ],
+   "source": [
+    "BIOLADEN SONNMATT"
+   ],
+   "translation": [
+    "BIO LA SOLIVA"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Hinweis Lasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #e0007a"
+   ],
+   "source": [
+    "Klebefläche"
+   ],
+   "translation": [
+    "Area adesiva"
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Hinweis Lasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #e0007a"
+   ],
+   "source": [
+    "Klebefläche"
+   ],
+   "translation": [
+    "Area adesiva"
+   ]
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Hinweis Lasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #e0007a"
+   ],
+   "source": [
+    "Klebefläche"
+   ],
+   "translation": [
+    "Area adesiva"
+   ]
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Hinweis Lasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #e0007a"
+   ],
+   "source": [
+    "Klebefläche"
+   ],
+   "translation": [
+    "Area adesiva"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Foglio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Wobbler",
+   "kind": "name",
+   "page": 1,
+   "source": "Wobbler",
+   "translation": "Wobbler",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Wobbler Neu",
+   "kind": "name",
+   "page": 1,
+   "source": "Wobbler Neu",
+   "translation": "Wobbler novità",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kraftpapier",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraftpapier",
+   "translation": "Carta kraft",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Fasern dunkel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fasern dunkel",
+   "translation": "Fibre scure",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Fasern hell",
+   "kind": "name",
+   "page": 1,
+   "source": "Fasern hell",
+   "translation": "Fibre chiare",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Kreidering",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreidering",
+   "translation": "Cerchio a gesso",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Symbol Neu",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Neu",
+   "translation": "Icona novità",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Funkeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkeln",
+   "translation": "Scintilla",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Botschaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Botschaft",
+   "translation": "Messaggio",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kreidestrich",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreidestrich",
+   "translation": "Tratto di gesso",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Sottotitolo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Mittente",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Wobbler Aus der Region",
+   "kind": "name",
+   "page": 1,
+   "source": "Wobbler Aus der Region",
+   "translation": "Wobbler regione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Region",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Region",
+   "translation": "Icona regione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hügel",
+   "kind": "name",
+   "page": 1,
+   "source": "Hügel",
+   "translation": "Collina",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Boden",
+   "kind": "name",
+   "page": 1,
+   "source": "Boden",
+   "translation": "Terreno",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Scheune",
+   "kind": "name",
+   "page": 1,
+   "source": "Scheune",
+   "translation": "Fienile",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Horizont",
+   "kind": "name",
+   "page": 1,
+   "source": "Horizont",
+   "translation": "Orizzonte",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Botschaft 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Botschaft 1",
+   "translation": "Messaggio 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Botschaft 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Botschaft 2",
+   "translation": "Messaggio 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wobbler Saison",
+   "kind": "name",
+   "page": 1,
+   "source": "Wobbler Saison",
+   "translation": "Wobbler stagione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Saison",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Saison",
+   "translation": "Icona stagione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Stelo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Foglia",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Erde",
+   "kind": "name",
+   "page": 1,
+   "source": "Erde",
+   "translation": "Terra",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Wobbler Aktion",
+   "kind": "name",
+   "page": 1,
+   "source": "Wobbler Aktion",
+   "translation": "Wobbler offerta",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Aktion",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Aktion",
+   "translation": "Icona offerta",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Preisschild",
+   "kind": "name",
+   "page": 1,
+   "source": "Preisschild",
+   "translation": "Cartellino",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Öse",
+   "kind": "name",
+   "page": 1,
+   "source": "Öse",
+   "translation": "Occhiello",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Prozent",
+   "kind": "name",
+   "page": 1,
+   "source": "Prozent",
+   "translation": "Percentuale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stanzlinie (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie (nicht drucken)",
+   "translation": "Linea di fustella (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Contorno di fustella",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Hinweis Lasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Lasche",
+   "translation": "Nota linguetta",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "style/paragraph/Botschaft",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Botschaft",
+   "translation": "Messaggio"
+  },
+  {
+   "key": "style/paragraph/Botschaft zweizeilig",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Botschaft zweizeilig",
+   "translation": "Messaggio due righe"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Sottotitolo"
+  },
+  {
+   "key": "style/paragraph/Absender",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Absender",
+   "translation": "Mittente"
+  }
+ ]
+}

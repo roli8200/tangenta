@@ -1,0 +1,1497 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Kita-Infoblatt-Chaeferhuus.vte",
+  "sourceHash": "0d131e1fc8be21a8",
+  "language": "fr",
+  "title": {
+    "source": "Kita-Infoblatt für Eltern",
+    "translation": "Fiche d’information de la crèche"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Kita Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 13 pt fett #1F5E63"
+      ],
+      "source": [
+        "Kita Chäferhuus"
+      ],
+      "translation": [
+        "Crèche Les Coccinelles"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Kita Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.5 pt #5F6B6D"
+      ],
+      "source": [
+        "Krippe & Kita · Mattwil"
+      ],
+      "translation": [
+        "Nurserie & garderie · Villars-le-Pré"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 30 pt fett #1F5E63"
+      ],
+      "source": [
+        "Willkommen bei uns!"
+      ],
+      "translation": [
+        "Bienvenue chez nous !"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 10.5 pt fett #E8735A"
+      ],
+      "source": [
+        "Infoblatt für Eltern · Betreuungsjahr [YYYY]/[YYYY+1]"
+      ],
+      "translation": [
+        "Informations pour les parents · Année [YYYY]/[YYYY+1]"
+      ],
+      "placeholders": [
+        "[YYYY]",
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Einleitung",
+      "info": "Mengentext 178×20 mm",
+      "runs": [
+        "Nunito 10.5 pt #2C3436"
+      ],
+      "source": [
+        "Schön, dass Ihr Kind bald zu uns kommt! In unserem Chäferhuus spielen, entdecken und lachen 36 Kinder zwischen drei Monaten und dem Kindergarteneintritt. Auf diesem Blatt finden Sie das Wichtigste für den Start – bei Fragen sind wir jederzeit für Sie da."
+      ],
+      "translation": [
+        "Nous nous réjouissons d’accueillir bientôt votre enfant ! Aux Coccinelles, 36 enfants de trois mois à l’entrée à l’école jouent, découvrent et rient ensemble. Vous trouverez ici l’essentiel pour bien commencer – pour toute question, nous sommes volontiers à votre disposition."
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 13 pt fett #E8735A"
+      ],
+      "source": [
+        "Öffnungszeiten"
+      ],
+      "translation": [
+        "Horaires"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Öffnungszeiten",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Mo – Fr, 06.45 – 18.30 Uhr"
+      ],
+      "translation": [
+        "Lu – ve, 6 h 45 – 18 h 30"
+      ]
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Öffnungszeiten",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Bringen bis 09.00 Uhr"
+      ],
+      "translation": [
+        "Arrivée jusqu’à 9 h"
+      ]
+    },
+    {
+      "key": "text/28/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Öffnungszeiten",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Abholen ab 15.30 Uhr"
+      ],
+      "translation": [
+        "Départ dès 15 h 30"
+      ]
+    },
+    {
+      "key": "text/28/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Öffnungszeiten",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Betriebsferien: zwei Wochen über Weihnachten"
+      ],
+      "translation": [
+        "Fermeture : deux semaines à Noël"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel Unsere Gruppen",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 13 pt fett #6FA85E"
+      ],
+      "source": [
+        "Unsere Gruppen"
+      ],
+      "translation": [
+        "Nos groupes"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Unsere Gruppen",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Glühwürmli: 3 Mt. – 2 Jahre"
+      ],
+      "translation": [
+        "Lucioles : 3 mois – 2 ans"
+      ]
+    },
+    {
+      "key": "text/39/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Unsere Gruppen",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Marienchäfer: 2 – 4 Jahre"
+      ],
+      "translation": [
+        "Coccinelles : 2 – 4 ans"
+      ]
+    },
+    {
+      "key": "text/39/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Unsere Gruppen",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Grashüpfer: ab 4 Jahren"
+      ],
+      "translation": [
+        "Sauterelles : dès 4 ans"
+      ]
+    },
+    {
+      "key": "text/39/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Unsere Gruppen",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "je 12 Kinder und 3 Betreuerinnen"
+      ],
+      "translation": [
+        "12 enfants et 3 éducatrices par groupe"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel Tarife",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 13 pt fett #C98A12"
+      ],
+      "source": [
+        "Tarife"
+      ],
+      "translation": [
+        "Tarifs"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Tarife",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Ganzer Tag ab Fr. 98.–"
+      ],
+      "translation": [
+        "Journée dès CHF 98.–"
+      ]
+    },
+    {
+      "key": "text/47/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Tarife",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Halber Tag ab Fr. 62.–"
+      ],
+      "translation": [
+        "Demi-journée dès CHF 62.–"
+      ]
+    },
+    {
+      "key": "text/47/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Tarife",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Subventionen nach Einkommen"
+      ],
+      "translation": [
+        "Subventions selon le revenu"
+      ]
+    },
+    {
+      "key": "text/47/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Tarife",
+      "info": "Mengentext 45.7×33 mm",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "mindestens 2 Tage pro Woche"
+      ],
+      "translation": [
+        "au moins 2 jours par semaine"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel Tagesablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 14 pt fett #1F5E63"
+      ],
+      "source": [
+        "So sieht unser Tag aus"
+      ],
+      "translation": [
+        "Notre journée"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Ankommen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #E8735A"
+      ],
+      "source": [
+        "06.45"
+      ],
+      "translation": [
+        "6 h 45"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Ankommen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Ankommen"
+      ],
+      "translation": [
+        "Accueil"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Morgenkreis",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #F2B33D"
+      ],
+      "source": [
+        "09.00"
+      ],
+      "translation": [
+        "9 h"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Morgenkreis",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Morgenkreis"
+      ],
+      "translation": [
+        "Ronde du matin"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Znüni",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #6FA85E"
+      ],
+      "source": [
+        "09.30"
+      ],
+      "translation": [
+        "9 h 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Znüni",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Znüni"
+      ],
+      "translation": [
+        "Dix-heures"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Draussen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #1F5E63"
+      ],
+      "source": [
+        "10.00"
+      ],
+      "translation": [
+        "10 h"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Draussen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Draussen"
+      ],
+      "translation": [
+        "Dehors"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Zmittag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #E8735A"
+      ],
+      "source": [
+        "11.45"
+      ],
+      "translation": [
+        "11 h 45"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Zmittag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Zmittag"
+      ],
+      "translation": [
+        "Dîner"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Ruhezeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #F2B33D"
+      ],
+      "source": [
+        "12.30"
+      ],
+      "translation": [
+        "12 h 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Ruhezeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Ruhezeit"
+      ],
+      "translation": [
+        "Sieste"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Zvieri",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #6FA85E"
+      ],
+      "source": [
+        "14.30"
+      ],
+      "translation": [
+        "14 h 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Zvieri",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Zvieri"
+      ],
+      "translation": [
+        "Goûter"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Zeit Abholen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #1F5E63"
+      ],
+      "source": [
+        "15.30"
+      ],
+      "translation": [
+        "15 h 30"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Ablauf Abholen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.6 pt #2C3436"
+      ],
+      "source": [
+        "Abholen"
+      ],
+      "translation": [
+        "Départ"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel Mitbringen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.5 pt fett #1F5E63"
+      ],
+      "source": [
+        "Bitte mitbringen:"
+      ],
+      "translation": [
+        "À apporter :"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Mitbringen Finken",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Finken"
+      ],
+      "translation": [
+        "Couches"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Mitbringen Ersatzkleider",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Ersatzkleider"
+      ],
+      "translation": [
+        "Rechange"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Mitbringen Regenhose",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Regenhose"
+      ],
+      "translation": [
+        "Chaussons"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Mitbringen Nuggi/Nuscheli",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Nuggi/Nuscheli"
+      ],
+      "translation": [
+        "Pantalon de pluie"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Mitbringen Windeln",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.2 pt #2C3436"
+      ],
+      "source": [
+        "Windeln"
+      ],
+      "translation": [
+        "Tétine/doudou"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kita Chäferhuus · Wiesenstrasse 14 · 9512 Mattwil"
+      ],
+      "translation": [
+        "Crèche Les Coccinelles · Chemin des Prés 14 · 1418 Villars-le-Pré"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.8 pt #FFFFFF"
+      ],
+      "source": [
+        "Telefon 071 555 48 20 · hallo@kita-chaeferhuus.ch · www.kita-chaeferhuus.ch"
+      ],
+      "translation": [
+        "Téléphone 024 555 48 20 · bonjour@creche-coccinelles.ch · www.creche-coccinelles.ch"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Leitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.8 pt #CFE5E7"
+      ],
+      "source": [
+        "Leitung: Sandra Brändli · Besuchstermine nach Vereinbarung"
+      ],
+      "translation": [
+        "Direction : Nathalie Pittet · Visites sur rendez-vous"
+      ]
+    },
+    {
+      "key": "qr/93/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "QR Website",
+      "info": "QR-Code (url): url",
+      "source": "https://www.kita-chaeferhuus.ch",
+      "translation": "https://www.creche-coccinelles.ch"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Infoblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Infoblatt",
+      "translation": "Fiche d’information",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Kita-Garten",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Kita-Garten",
+      "translation": "Image jardin de la crèche",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Wellenkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Wellenkante",
+      "translation": "Bord ondulé",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Signet Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Fläche",
+      "translation": "Zone logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Marienkäfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Marienkäfer",
+      "translation": "Coccinelle",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf",
+      "translation": "Tête",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Körper",
+      "kind": "name",
+      "page": 1,
+      "source": "Körper",
+      "translation": "Corps",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Naht",
+      "kind": "name",
+      "page": 1,
+      "source": "Naht",
+      "translation": "Ligne des ailes",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Auge",
+      "kind": "name",
+      "page": 1,
+      "source": "Auge",
+      "translation": "Œil",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Kita Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Kita Name",
+      "translation": "Nom de la crèche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kita Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Kita Zusatz",
+      "translation": "Complément crèche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Infokarte Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Infokarte Öffnungszeiten",
+      "translation": "Carte info horaires",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Öffnungszeiten",
+      "translation": "Fond horaires",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Uhr",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Uhr",
+      "translation": "Icône horloge",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Zifferblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Zifferblatt",
+      "translation": "Cadran",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Mitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitte",
+      "translation": "Centre",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Öffnungszeiten",
+      "translation": "Titre horaires",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Öffnungszeiten",
+      "translation": "Texte horaires",
+      "info": "Text"
+    },
+    {
+      "key": "name/Infokarte Unsere Gruppen",
+      "kind": "name",
+      "page": 1,
+      "source": "Infokarte Unsere Gruppen",
+      "translation": "Carte info groupes",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Unsere Gruppen",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Unsere Gruppen",
+      "translation": "Fond groupes",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Gruppen",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Gruppen",
+      "translation": "Icône groupes",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Titel Unsere Gruppen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Unsere Gruppen",
+      "translation": "Titre groupes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Unsere Gruppen",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Unsere Gruppen",
+      "translation": "Texte groupes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Infokarte Tarife",
+      "kind": "name",
+      "page": 1,
+      "source": "Infokarte Tarife",
+      "translation": "Carte info tarifs",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Tarife",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Tarife",
+      "translation": "Fond tarifs",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Münze",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Münze",
+      "translation": "Icône pièce",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Münze",
+      "kind": "name",
+      "page": 1,
+      "source": "Münze",
+      "translation": "Pièce",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rand",
+      "kind": "name",
+      "page": 1,
+      "source": "Rand",
+      "translation": "Bord",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern",
+      "translation": "Étoile",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel Tarife",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Tarife",
+      "translation": "Titre tarifs",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Tarife",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Tarife",
+      "translation": "Texte tarifs",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Tagesablauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Tagesablauf",
+      "translation": "Titre journée",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitstrahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeitstrahl",
+      "translation": "Frise",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tagesablauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagesablauf",
+      "translation": "Journée",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Punkt Ankommen",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Ankommen",
+      "translation": "Point accueil",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Ankommen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Ankommen",
+      "translation": "Heure accueil",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Ankommen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Ankommen",
+      "translation": "Étape accueil",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Morgenkreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Morgenkreis",
+      "translation": "Point ronde du matin",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Morgenkreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Morgenkreis",
+      "translation": "Heure ronde du matin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Morgenkreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Morgenkreis",
+      "translation": "Étape ronde du matin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Znüni",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Znüni",
+      "translation": "Point dix-heures",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Znüni",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Znüni",
+      "translation": "Heure dix-heures",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Znüni",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Znüni",
+      "translation": "Étape dix-heures",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Draussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Draussen",
+      "translation": "Point dehors",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Draussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Draussen",
+      "translation": "Heure dehors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Draussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Draussen",
+      "translation": "Étape dehors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Zmittag",
+      "translation": "Point dîner",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Zmittag",
+      "translation": "Heure dîner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Zmittag",
+      "translation": "Étape dîner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Ruhezeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Ruhezeit",
+      "translation": "Point sieste",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Ruhezeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Ruhezeit",
+      "translation": "Heure sieste",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Ruhezeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Ruhezeit",
+      "translation": "Étape sieste",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Zvieri",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Zvieri",
+      "translation": "Point goûter",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Zvieri",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Zvieri",
+      "translation": "Heure goûter",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Zvieri",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Zvieri",
+      "translation": "Étape goûter",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Abholen",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Abholen",
+      "translation": "Point départ",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeit Abholen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit Abholen",
+      "translation": "Heure départ",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ablauf Abholen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ablauf Abholen",
+      "translation": "Étape départ",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Mitbringen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Mitbringen",
+      "translation": "Titre à apporter",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mitbringliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringliste",
+      "translation": "Liste à apporter",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kästchen Finken",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Finken",
+      "translation": "Case couches",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mitbringen Finken",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Finken",
+      "translation": "À apporter couches",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Ersatzkleider",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Ersatzkleider",
+      "translation": "Case rechange",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mitbringen Ersatzkleider",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Ersatzkleider",
+      "translation": "À apporter rechange",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Regenhose",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Regenhose",
+      "translation": "Case chaussons",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mitbringen Regenhose",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Regenhose",
+      "translation": "À apporter chaussons",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Nuggi/Nuscheli",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Nuggi/Nuscheli",
+      "translation": "Case pantalon de pluie",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mitbringen Nuggi/Nuscheli",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Nuggi/Nuscheli",
+      "translation": "À apporter pantalon de pluie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Windeln",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Windeln",
+      "translation": "Case tétine/doudou",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mitbringen Windeln",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Windeln",
+      "translation": "À apporter tétine/doudou",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontaktband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontaktband",
+      "translation": "Bandeau contact",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitung",
+      "translation": "Direction",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Fläche",
+      "translation": "Zone QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Website",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Website",
+      "translation": "QR site web",
+      "info": "QR-Code"
+    }
+  ]
+}

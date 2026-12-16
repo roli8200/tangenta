@@ -158,6 +158,37 @@ a { color: #1f5fae; }
 <p>Redefinir apenas os atalhos é mais fácil: <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Personalização &gt; Comandos</strong>, guia Teclas de atalho, <strong>Redefinir tudo</strong>.</p>
 <h3 id="arquivos-vek-n-o-abrem-com-um-clique-duplo"><a name="arquivos-vek-n-o-abrem-com-um-clique-duplo"></a>Arquivos .vek não abrem com um clique duplo?</h3>
 <p>No Windows, você associa os tipos de arquivo em <strong>Ferramentas &gt; Opções &gt; Global &gt; Filtros &gt; Associar</strong>. Marcar "VEK (TANGENTA)" torna o TANGENTA o programa padrão para arquivos <code>.vek</code>. SVG, NEF e PNG aparecem no Explorer em "Abrir com", sem substituir o programa padrão existente. No macOS e no Linux, o pacote do aplicativo ou o arquivo desktop atribui os tipos de arquivo.</p>
+<h3 id="o-explorer-n-o-mostra-a-visualiza-o-de-arquivos-vek"><a name="o-explorer-n-o-mostra-a-visualiza-o-de-arquivos-vek"></a>O Explorer não mostra a visualização de arquivos .vek?</h3>
+<p>No Windows, o setup configura as miniaturas e o painel de visualização (no Explorer, <code>Alt+P</code>) para desenhos <code>.vek</code> e modelos <code>.vte</code>. Ambos mostram a imagem de visualização que o TANGENTA grava no arquivo ao salvar. Arquivos sem imagem de visualização, como os gerados por scripts, mostram no painel de visualização "Nenhuma visualização salva"; abra-os e salve-os uma vez com o TANGENTA.</p>
+<h3 id="quais-op-es-de-linha-de-comando-existem"><a name="quais-op-es-de-linha-de-comando-existem"></a>Quais opções de linha de comando existem?</h3>
+<p><code>tangenta --help</code> mostra as opções sem abrir uma janela:</p>
+<table>
+<thead>
+<tr>
+<th>Chamada</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tangenta file …</code></td>
+<td>abre os arquivos (também links <code>tangenta:</code>)</td>
+</tr>
+<tr>
+<td><code>tangenta --mcp</code> ou <code>--mcp=PORT</code></td>
+<td>ativa a <a href="09-ki.html#dlg-mcp">interface MCP</a></td>
+</tr>
+<tr>
+<td><code>tangenta --template-refresh …</code></td>
+<td>ferramenta para modelos: recalcula a imagem de visualização e grava um relatório; sem janela</td>
+</tr>
+<tr>
+<td><code>tangenta --install-fonts</code>, <code>--remove-fonts</code>, <code>--apply-fonts</code></td>
+<td>instala ou remove fontes (para o setup)</td>
+</tr>
+</tbody>
+</table>
+<p>Uma opção desconhecida é informada pelo TANGENTA, que então se encerra, em vez de tratá-la como nome de arquivo.</p>
 <h3 id="posso-abrir-arquivos-do-coreldraw"><a name="posso-abrir-arquivos-do-coreldraw"></a>Posso abrir arquivos do CorelDRAW?</h3>
 <p>Sim. <strong>Arquivo &gt; Abrir …</strong> lê arquivos CDR e CMX como curvas e texto editáveis. Veja <a href="12-dateien.html#cdr">Arquivos</a>.</p>
 <h2 id="mais-ajuda"><a name="mais-ajuda"></a>Mais ajuda</h2>

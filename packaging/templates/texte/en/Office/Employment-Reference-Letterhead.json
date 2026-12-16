@@ -1,0 +1,1113 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Büro/Arbeitszeugnis-Firmenbriefbogen.vte",
+ "sourceHash": "d233de5cb3caccac",
+ "language": "en",
+ "title": {
+  "source": "Arbeitszeugnis auf Firmenbriefbogen",
+  "translation": "Employment reference on company letterhead"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 15 pt fett Sperrung 60 #3c4f63"
+   ],
+   "source": [
+    "RHYNER"
+   ],
+   "translation": [
+    "RHYNER"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.2 pt Sperrung 420 #6b7480"
+   ],
+   "source": [
+    "LOGISTIK"
+   ],
+   "translation": [
+    "LOGISTICS"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Firmenadresse",
+   "info": "Mengentext 62×16 mm",
+   "runs": [
+    "Source Sans 3 8.2 pt #6b7480"
+   ],
+   "source": [
+    "Rhyner Logistik AG"
+   ],
+   "translation": [
+    "Rhyner Logistics Ltd"
+   ]
+  },
+  {
+   "key": "text/9/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Firmenadresse",
+   "info": "Mengentext 62×16 mm",
+   "runs": [
+    "Source Sans 3 8.2 pt #6b7480"
+   ],
+   "source": [
+    "Industriestrasse 14, 8957 Seeberg"
+   ],
+   "translation": [
+    "Industriestrasse 14, 8957 Seeberg"
+   ]
+  },
+  {
+   "key": "text/9/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Firmenadresse",
+   "info": "Mengentext 62×16 mm",
+   "runs": [
+    "Source Sans 3 8.2 pt #6b7480"
+   ],
+   "source": [
+    "056 410 22 00 · rhyner-logistik.ch"
+   ],
+   "translation": [
+    "056 410 22 00 · rhyner-logistics.ch"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Serif 4 24 pt fett #3c4f63"
+   ],
+   "source": [
+    "Arbeitszeugnis"
+   ],
+   "translation": [
+    "Employment reference"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 7.8 pt fett Sperrung 80 #6b7480"
+   ],
+   "source": [
+    "NAME"
+   ],
+   "translation": [
+    "NAME"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/13/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 10 pt #262c33"
+   ],
+   "source": [
+    "{Vorname} {Nachname}"
+   ],
+   "translation": [
+    "{Firstname} {Lastname}"
+   ],
+   "style": "Feldwert",
+   "placeholders": [
+    "{Vorname}",
+    "{Nachname}"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 7.8 pt fett Sperrung 80 #6b7480"
+   ],
+   "source": [
+    "GEBURTSDATUM"
+   ],
+   "translation": [
+    "DATE OF BIRTH"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/14/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 10 pt #262c33"
+   ],
+   "source": [
+    "12. April 1988"
+   ],
+   "translation": [
+    "12 April 1988"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 7.8 pt fett Sperrung 80 #6b7480"
+   ],
+   "source": [
+    "HEIMATORT"
+   ],
+   "translation": [
+    "PLACE OF ORIGIN"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/15/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 10 pt #262c33"
+   ],
+   "source": [
+    "Seeberg"
+   ],
+   "translation": [
+    "Seeberg"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 7.8 pt fett Sperrung 80 #6b7480"
+   ],
+   "source": [
+    "FUNKTION"
+   ],
+   "translation": [
+    "POSITION"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/16/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 10 pt #262c33"
+   ],
+   "source": [
+    "Disponent Strassentransport"
+   ],
+   "translation": [
+    "Road transport dispatcher"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 7.8 pt fett Sperrung 80 #6b7480"
+   ],
+   "source": [
+    "EINTRITT"
+   ],
+   "translation": [
+    "START DATE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 10 pt #262c33"
+   ],
+   "source": [
+    "1. März 2019"
+   ],
+   "translation": [
+    "1 March 2019"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 7.8 pt fett Sperrung 80 #6b7480"
+   ],
+   "source": [
+    "AUSTRITT"
+   ],
+   "translation": [
+    "DEPARTURE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/18/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Personalien",
+   "info": "Mengentext 47×11 mm",
+   "runs": [
+    "Source Sans 3 10 pt #262c33"
+   ],
+   "source": [
+    "31. Dezember [YYYY]"
+   ],
+   "translation": [
+    "31 December [YYYY]"
+   ],
+   "style": "Feldwert",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Herr {Vorname} {Nachname}, geboren am 12. April 1988, von Seeberg, war vom 1. März 2019 bis 31. Dezember [YYYY] in unserem Unternehmen als Disponent im Strassentransport tätig. Die Rhyner Logistik AG ist ein familiengeführtes Transport- und Lagerunternehmen mit rund 140 Personen und 60 Fahrzeugen."
+   ],
+   "translation": [
+    "Mr {Firstname} {Lastname}, born on 12 April 1988, citizen of Seeberg, worked for our company as a road transport dispatcher from 1 March 2019 to 31 December [YYYY]. Rhyner Logistics Ltd is a family-run transport and warehousing company with around 140 people and 60 vehicles."
+   ],
+   "style": "Zeugnistext",
+   "placeholders": [
+    "[YYYY]",
+    "{Vorname}",
+    "{Nachname}"
+   ]
+  },
+  {
+   "key": "text/19/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Sans 3 9.4 pt fett Sperrung 60 #3c4f63"
+   ],
+   "source": [
+    "AUFGABEN"
+   ],
+   "translation": [
+    "DUTIES"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/19/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Zu seinen Hauptaufgaben gehörten:"
+   ],
+   "translation": [
+    "His main duties included:"
+   ],
+   "style": "Zeugnistext"
+  },
+  {
+   "key": "text/19/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Planung und Steuerung von täglich rund 45 Fahrzeugen im Nah- und Fernverkehr"
+   ],
+   "translation": [
+    "Planning and managing around 45 vehicles a day in local and long-distance transport"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Disposition von Sammelgut und Komplettladungen für Industrie und Handel"
+   ],
+   "translation": [
+    "Dispatching groupage and full loads for industry and trade"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Erste Ansprechperson für Kundschaft, Fahrer und Partnerunternehmen"
+   ],
+   "translation": [
+    "First point of contact for customers, drivers and partner companies"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Optimierung von Touren und Auslastung mit dem Transportmanagementsystem"
+   ],
+   "translation": [
+    "Optimising routes and capacity utilisation with the transport management system"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/7",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Einarbeitung neuer Teammitglieder und Betreuung der Lernenden in der Logistik"
+   ],
+   "translation": [
+    "Training new team members and supervising logistics apprentices"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/8",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Mitarbeit im Projekt zur Einführung elektronischer Lieferscheine"
+   ],
+   "translation": [
+    "Involvement in the project to introduce electronic delivery notes"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/9",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Sans 3 9.4 pt fett Sperrung 60 #3c4f63"
+   ],
+   "source": [
+    "LEISTUNG"
+   ],
+   "translation": [
+    "PERFORMANCE"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/19/10",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Herr {Nachname} hat sich rasch in sein vielseitiges Aufgabengebiet eingearbeitet und verfügt über ein ausgezeichnetes Fachwissen. Er arbeitete stets sehr selbstständig, genau und zuverlässig. Auch in hektischen Situationen behielt er den Überblick und fand gute Lösungen. Seine Leistungen haben uns jederzeit voll und ganz befriedigt."
+   ],
+   "translation": [
+    "Mr {Lastname} quickly settled into his varied area of responsibility and has excellent professional knowledge. He always worked very independently, accurately and reliably. Even in hectic situations he kept track of things and found good solutions. We were fully satisfied with his performance at all times."
+   ],
+   "style": "Zeugnistext",
+   "placeholders": [
+    "{Nachname}"
+   ]
+  },
+  {
+   "key": "text/19/11",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Sans 3 9.4 pt fett Sperrung 60 #3c4f63"
+   ],
+   "source": [
+    "VERHALTEN"
+   ],
+   "translation": [
+    "CONDUCT"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/19/12",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×168 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Bei Vorgesetzten, im Team sowie bei unserer Kundschaft war Herr {Nachname} sehr geschätzt. Er trat stets freundlich, hilfsbereit und korrekt auf. Sein Verhalten war jederzeit vorbildlich."
+   ],
+   "translation": [
+    "Mr {Lastname} was highly appreciated by his superiors, his team and our customers. He was always friendly, helpful and correct. His conduct was exemplary at all times."
+   ],
+   "style": "Zeugnistext",
+   "placeholders": [
+    "{Nachname}"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 7.6 pt #6b7480"
+   ],
+   "source": [
+    "Rhyner Logistik AG · Industriestrasse 14 · 8957 Seeberg · 056 410 22 00 · rhyner-logistik.ch"
+   ],
+   "translation": [
+    "Rhyner Logistics Ltd · Industriestrasse 14 · 8957 Seeberg · 056 410 22 00 · rhyner-logistics.ch"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite 1",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 7.6 pt #6b7480"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ of ⟦pages⟧"
+   ],
+   "style": "Fusszeile",
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 10.5 pt fett Sperrung 60 #3c4f63"
+   ],
+   "source": [
+    "RHYNER"
+   ],
+   "translation": [
+    "RHYNER"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.74 pt Sperrung 420 #6b7480"
+   ],
+   "source": [
+    "LOGISTIK"
+   ],
+   "translation": [
+    "LOGISTICS"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt #6b7480"
+   ],
+   "source": [
+    "Arbeitszeugnis {Vorname} {Nachname}"
+   ],
+   "translation": [
+    "Employment reference {Firstname} {Lastname}"
+   ],
+   "placeholders": [
+    "{Vorname}",
+    "{Nachname}"
+   ],
+   "align": "right"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×40 mm",
+   "runs": [
+    "Source Sans 3 9.4 pt fett Sperrung 60 #3c4f63"
+   ],
+   "source": [
+    "AUSTRITT"
+   ],
+   "translation": [
+    "DEPARTURE"
+   ],
+   "style": "Zwischentitel"
+  },
+  {
+   "key": "text/34/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Zeugnistext",
+   "info": "Mengentext 165×40 mm",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Herr {Nachname} verlässt uns auf eigenen Wunsch, um sich beruflich weiterzuentwickeln. Wir bedauern seinen Weggang sehr, danken ihm für seinen wertvollen Einsatz und wünschen ihm für die Zukunft beruflich wie privat alles Gute und viel Erfolg."
+   ],
+   "translation": [
+    "Mr {Lastname} is leaving us at his own request to develop his career further. We very much regret his departure, thank him for his valuable commitment and wish him all the best and every success for the future, both professionally and personally."
+   ],
+   "style": "Zeugnistext",
+   "placeholders": [
+    "{Nachname}"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Ort und Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Serif 4 10.2 pt #262c33"
+   ],
+   "source": [
+    "Seeberg, 31. Dezember [YYYY]"
+   ],
+   "translation": [
+    "Seeberg, 31 December [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Serif 4 10.2 pt fett #262c33"
+   ],
+   "source": [
+    "Rhyner Logistik AG"
+   ],
+   "translation": [
+    "Rhyner Logistics Ltd"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Unterschrift",
+   "info": "Mengentext 76×12 mm",
+   "runs": [
+    "Source Sans 3 9.6 pt fett #262c33"
+   ],
+   "source": [
+    "Martin Rhyner"
+   ],
+   "translation": [
+    "Martin Rhyner"
+   ]
+  },
+  {
+   "key": "text/38/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Unterschrift",
+   "info": "Mengentext 76×12 mm",
+   "runs": [
+    "Source Sans 3 9 pt #6b7480"
+   ],
+   "source": [
+    "Geschäftsführer"
+   ],
+   "translation": [
+    "Managing Director"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Unterschrift",
+   "info": "Mengentext 76×12 mm",
+   "runs": [
+    "Source Sans 3 9.6 pt fett #262c33"
+   ],
+   "source": [
+    "Sandra Imfeld"
+   ],
+   "translation": [
+    "Sandra Imfeld"
+   ]
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Unterschrift",
+   "info": "Mengentext 76×12 mm",
+   "runs": [
+    "Source Sans 3 9 pt #6b7480"
+   ],
+   "source": [
+    "Leiterin Personal"
+   ],
+   "translation": [
+    "Head of Human Resources"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 7.6 pt #6b7480"
+   ],
+   "source": [
+    "Rhyner Logistik AG · Industriestrasse 14 · 8957 Seeberg · 056 410 22 00 · rhyner-logistik.ch"
+   ],
+   "translation": [
+    "Rhyner Logistics Ltd · Industriestrasse 14 · 8957 Seeberg · 056 410 22 00 · rhyner-logistics.ch"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite 2",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 7.6 pt #6b7480"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ of ⟦pages⟧"
+   ],
+   "style": "Fusszeile",
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Seite 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite 1",
+   "translation": "Page 1",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Square",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Winkel",
+   "kind": "name",
+   "page": 1,
+   "source": "Winkel",
+   "translation": "Chevron",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Wortmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wortmarke",
+   "translation": "Word mark",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Suffix",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Firmenadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Firmenadresse",
+   "translation": "Company address",
+   "info": "Text"
+  },
+  {
+   "key": "name/Akzentlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Akzentlinie",
+   "translation": "Accent line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Personalien",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Personalien",
+   "translation": "Personal details area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Personalien",
+   "kind": "name",
+   "page": 1,
+   "source": "Personalien",
+   "translation": "Personal details",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Zeugnistext",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeugnistext",
+   "translation": "Reference text",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Linie Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Fusszeile",
+   "translation": "Footer line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Page number",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seite 2",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite 2",
+   "translation": "Page 2",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Logo klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Logo klein",
+   "translation": "Small logo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopfzeile",
+   "translation": "Running head",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ort und Datum",
+   "kind": "name",
+   "page": 2,
+   "source": "Ort und Datum",
+   "translation": "Place and date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 2,
+   "source": "Firma",
+   "translation": "Company",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Unterschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Unterschrift",
+   "translation": "Signature line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Unterschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Unterschrift",
+   "translation": "Signature",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "style/paragraph/Zeugnistext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeugnistext",
+   "translation": "Reference text"
+  },
+  {
+   "key": "style/paragraph/Zwischentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zwischentitel",
+   "translation": "Subheading"
+  },
+  {
+   "key": "style/paragraph/Aufzählung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufzählung",
+   "translation": "Bullet list"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Field label"
+  },
+  {
+   "key": "style/paragraph/Feldwert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldwert",
+   "translation": "Field value"
+  },
+  {
+   "key": "style/paragraph/Fusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fusszeile",
+   "translation": "Footer"
+  }
+ ]
+}

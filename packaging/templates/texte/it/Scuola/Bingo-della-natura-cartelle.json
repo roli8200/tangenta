@@ -1,0 +1,1383 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Natur-Bingo-Spielkarten.vte",
+  "sourceHash": "a8b7d22f00bd8199",
+  "language": "it",
+  "title": {
+    "source": "Natur-Bingo (2 Spielkarten)",
+    "translation": "Bingo della natura (2 cartelle)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 26 pt #7BA05B"
+      ],
+      "source": [
+        "Natur-"
+      ],
+      "translation": [
+        "Bingo"
+      ]
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 30 pt #8A5A3B"
+      ],
+      "source": [
+        "Bingo"
+      ],
+      "translation": [
+        "natura"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Kartenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "SPIELKARTE A"
+      ],
+      "translation": [
+        "CARTELLA A"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Geh mit offenen Augen durch Wald und Wiese."
+      ],
+      "translation": [
+        "Cammina nel bosco e nei prati con gli occhi ben aperti."
+      ]
+    },
+    {
+      "key": "text/7/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Was du findest, kreuzt du an."
+      ],
+      "translation": [
+        "Fai una crocetta su ciò che trovi."
+      ]
+    },
+    {
+      "key": "text/7/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Vier in einer Reihe – senkrecht, waagrecht oder schräg – ruf laut: BINGO!"
+      ],
+      "translation": [
+        "Quattro in fila – in verticale, in orizzontale o in diagonale – grida: BINGO!"
+      ]
+    },
+    {
+      "key": "text/7/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Bitte nichts ausreissen: nur anschauen, Tiere bleiben, wo sie sind."
+      ],
+      "translation": [
+        "Non strappare niente: guarda soltanto e lascia gli animali dove sono."
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #263127"
+      ],
+      "source": [
+        "Name:"
+      ],
+      "translation": [
+        "Nome:"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Tannzapfen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Tannzapfen"
+      ],
+      "translation": [
+        "Pigna"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Eichenblatt",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Eichenblatt"
+      ],
+      "translation": [
+        "Foglia di quercia"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Schnecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Schnecke"
+      ],
+      "translation": [
+        "Lumaca"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Pilz",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Pilz"
+      ],
+      "translation": [
+        "Fungo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Feder",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Feder"
+      ],
+      "translation": [
+        "Piuma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Stein",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Stein"
+      ],
+      "translation": [
+        "Sasso"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Gänseblümchen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 6.6 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Gänseblümchen"
+      ],
+      "translation": [
+        "Margheritina"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Marienkäfer",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Marienkäfer"
+      ],
+      "translation": [
+        "Coccinella"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Rotkehlchen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Rotkehlchen"
+      ],
+      "translation": [
+        "Pettirosso"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Eichel",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Eichel"
+      ],
+      "translation": [
+        "Ghianda"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Spinnennetz",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Spinnennetz"
+      ],
+      "translation": [
+        "Ragnatela"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Schmetterling",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 6.6 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Schmetterling"
+      ],
+      "translation": [
+        "Farfalla"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Ameise",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Ameise"
+      ],
+      "translation": [
+        "Formica"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Ast",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Ast"
+      ],
+      "translation": [
+        "Rametto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Farn",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Farn"
+      ],
+      "translation": [
+        "Felce"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Haselnuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Haselnuss"
+      ],
+      "translation": [
+        "Nocciola"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 26 pt #2F5D3A"
+      ],
+      "source": [
+        "Natur-"
+      ],
+      "translation": [
+        "Bingo"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 30 pt #8A5A3B"
+      ],
+      "source": [
+        "Bingo"
+      ],
+      "translation": [
+        "natura"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Kartenname",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "SPIELKARTE B"
+      ],
+      "translation": [
+        "CARTELLA B"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Geh mit offenen Augen durch Wald und Wiese."
+      ],
+      "translation": [
+        "Cammina nel bosco e nei prati con gli occhi ben aperti."
+      ]
+    },
+    {
+      "key": "text/80/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Was du findest, kreuzt du an."
+      ],
+      "translation": [
+        "Fai una crocetta su ciò che trovi."
+      ]
+    },
+    {
+      "key": "text/80/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Vier in einer Reihe – senkrecht, waagrecht oder schräg – ruf laut: BINGO!"
+      ],
+      "translation": [
+        "Quattro in fila – in verticale, in orizzontale o in diagonale – grida: BINGO!"
+      ]
+    },
+    {
+      "key": "text/80/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Spielregel",
+      "info": "Mengentext 44×70 mm",
+      "runs": [
+        "Nunito 8.6 pt #263127"
+      ],
+      "source": [
+        "Bitte nichts ausreissen: nur anschauen, Tiere bleiben, wo sie sind."
+      ],
+      "translation": [
+        "Non strappare niente: guarda soltanto e lascia gli animali dove sono."
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt fett #263127"
+      ],
+      "source": [
+        "Name:"
+      ],
+      "translation": [
+        "Nome:"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Marienkäfer",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Marienkäfer"
+      ],
+      "translation": [
+        "Coccinella"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Schnecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Schnecke"
+      ],
+      "translation": [
+        "Lumaca"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Ameise",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Ameise"
+      ],
+      "translation": [
+        "Formica"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Tannzapfen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Tannzapfen"
+      ],
+      "translation": [
+        "Pigna"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Haselnuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Haselnuss"
+      ],
+      "translation": [
+        "Nocciola"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Eichel",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Eichel"
+      ],
+      "translation": [
+        "Ghianda"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Feder",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Feder"
+      ],
+      "translation": [
+        "Piuma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Ast",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Ast"
+      ],
+      "translation": [
+        "Rametto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Eichenblatt",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Eichenblatt"
+      ],
+      "translation": [
+        "Foglia di quercia"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Schmetterling",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 6.6 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Schmetterling"
+      ],
+      "translation": [
+        "Farfalla"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Gänseblümchen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 6.6 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Gänseblümchen"
+      ],
+      "translation": [
+        "Margheritina"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Pilz",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Pilz"
+      ],
+      "translation": [
+        "Fungo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Farn",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Farn"
+      ],
+      "translation": [
+        "Felce"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Stein",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Stein"
+      ],
+      "translation": [
+        "Sasso"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/141/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Spinnennetz",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Spinnennetz"
+      ],
+      "translation": [
+        "Ragnatela"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Natur-Bingo",
+      "object": "Name Rotkehlchen",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.4 pt fett #2F5D3A"
+      ],
+      "source": [
+        "Rotkehlchen"
+      ],
+      "translation": [
+        "Pettirosso"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Natur-Bingo",
+      "kind": "name",
+      "page": 1,
+      "source": "Natur-Bingo",
+      "translation": "Bingo della natura",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Spielkarte A",
+      "kind": "name",
+      "page": 1,
+      "source": "Spielkarte A",
+      "translation": "Cartella A",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte A Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte A Hintergrund",
+      "translation": "Sfondo cartella A",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titolo 1",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titolo 2",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Kartenmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Kartenmarke",
+      "translation": "Etichetta cartella",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kartenname",
+      "kind": "name",
+      "page": 1,
+      "source": "Kartenname",
+      "translation": "Nome cartella",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Spielregel",
+      "kind": "name",
+      "page": 1,
+      "source": "Spielregel",
+      "translation": "Regole",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Name Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Text",
+      "translation": "Testo nome",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Name Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Linie",
+      "translation": "Linea nome",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Feld Tannzapfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Tannzapfen",
+      "translation": "Casella pigna",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld",
+      "translation": "Casella",
+      "info": "Rechteck (32×)"
+    },
+    {
+      "key": "name/Bild Tannzapfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Tannzapfen",
+      "translation": "Immagine pigna",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Tannzapfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Tannzapfen",
+      "translation": "Nome pigna",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Eichenblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Eichenblatt",
+      "translation": "Casella foglia di quercia",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Eichenblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Eichenblatt",
+      "translation": "Immagine foglia di quercia",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Eichenblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Eichenblatt",
+      "translation": "Nome foglia di quercia",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Schnecke",
+      "translation": "Casella lumaca",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Schnecke",
+      "translation": "Immagine lumaca",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Schnecke",
+      "translation": "Nome lumaca",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Pilz",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Pilz",
+      "translation": "Casella fungo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Pilz",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Pilz",
+      "translation": "Immagine fungo",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Pilz",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Pilz",
+      "translation": "Nome fungo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Feder",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Feder",
+      "translation": "Casella piuma",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Feder",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Feder",
+      "translation": "Immagine piuma",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Feder",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Feder",
+      "translation": "Nome piuma",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Stein",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Stein",
+      "translation": "Casella sasso",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Stein",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Stein",
+      "translation": "Immagine sasso",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Stein",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Stein",
+      "translation": "Nome sasso",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Gänseblümchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Gänseblümchen",
+      "translation": "Casella margheritina",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Gänseblümchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Gänseblümchen",
+      "translation": "Immagine margheritina",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Gänseblümchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Gänseblümchen",
+      "translation": "Nome margheritina",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Marienkäfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Marienkäfer",
+      "translation": "Casella coccinella",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Marienkäfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Marienkäfer",
+      "translation": "Immagine coccinella",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Marienkäfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Marienkäfer",
+      "translation": "Nome coccinella",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Rotkehlchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Rotkehlchen",
+      "translation": "Casella pettirosso",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Rotkehlchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Rotkehlchen",
+      "translation": "Immagine pettirosso",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Rotkehlchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Rotkehlchen",
+      "translation": "Nome pettirosso",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Eichel",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Eichel",
+      "translation": "Casella ghianda",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Eichel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Eichel",
+      "translation": "Immagine ghianda",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Eichel",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Eichel",
+      "translation": "Nome ghianda",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Spinnennetz",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Spinnennetz",
+      "translation": "Casella ragnatela",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Spinnennetz",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Spinnennetz",
+      "translation": "Immagine ragnatela",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Spinnennetz",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Spinnennetz",
+      "translation": "Nome ragnatela",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Schmetterling",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Schmetterling",
+      "translation": "Casella farfalla",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Schmetterling",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Schmetterling",
+      "translation": "Immagine farfalla",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Schmetterling",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Schmetterling",
+      "translation": "Nome farfalla",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Ameise",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Ameise",
+      "translation": "Casella formica",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Ameise",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Ameise",
+      "translation": "Immagine formica",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Ameise",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Ameise",
+      "translation": "Nome formica",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Ast",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Ast",
+      "translation": "Casella rametto",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Ast",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Ast",
+      "translation": "Immagine rametto",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Ast",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Ast",
+      "translation": "Nome rametto",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Farn",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Farn",
+      "translation": "Casella felce",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Farn",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Farn",
+      "translation": "Immagine felce",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Farn",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Farn",
+      "translation": "Nome felce",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Feld Haselnuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Haselnuss",
+      "translation": "Casella nocciola",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Bild Haselnuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Haselnuss",
+      "translation": "Immagine nocciola",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Name Haselnuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Haselnuss",
+      "translation": "Nome nocciola",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Spielkarte B",
+      "kind": "name",
+      "page": 1,
+      "source": "Spielkarte B",
+      "translation": "Cartella B",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte B Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte B Hintergrund",
+      "translation": "Sfondo cartella B",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Kurve"
+    }
+  ]
+}

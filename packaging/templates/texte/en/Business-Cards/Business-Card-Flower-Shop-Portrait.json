@@ -1,0 +1,454 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Blumenladen-Hochformat.vte",
+ "sourceHash": "6cb6382b7cc42927",
+ "language": "en",
+ "title": {
+  "source": "Visitenkarte Blumenladen (Hochformat)",
+  "translation": "Business card for a flower shop (portrait)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Parisienne 25 pt #4e5a55"
+   ],
+   "source": [
+    "Wiesenblüte"
+   ],
+   "translation": [
+    "Wildflower"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 5.6 pt fett Sperrung 240 #8aa79a"
+   ],
+   "source": [
+    "BLUMEN UND FLORISTIK"
+   ],
+   "translation": [
+    "FLOWERS AND FLORISTRY"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Name klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Parisienne 17 pt #4e5a55"
+   ],
+   "source": [
+    "Wiesenblüte"
+   ],
+   "translation": [
+    "Wildflower"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Zeiten",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 5.6 pt fett Sperrung 240 #8aa79a"
+   ],
+   "source": [
+    "ÖFFNUNGSZEITEN"
+   ],
+   "translation": [
+    "OPENING HOURS"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt #4e5a55"
+   ],
+   "source": [
+    "Di – Fr"
+   ],
+   "translation": [
+    "Tue – Fri"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt #4e5a55"
+   ],
+   "source": [
+    "9.00 – 18.30"
+   ],
+   "translation": [
+    "9.00 – 18.30"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt #4e5a55"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sat"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt #4e5a55"
+   ],
+   "source": [
+    "8.00 – 16.00"
+   ],
+   "translation": [
+    "8.00 – 16.00"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt #4e5a55"
+   ],
+   "source": [
+    "So und Mo"
+   ],
+   "translation": [
+    "Sun and Mon"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt #4e5a55"
+   ],
+   "source": [
+    "geschlossen"
+   ],
+   "translation": [
+    "closed"
+   ],
+   "style": "Zeiten"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 5.6 pt fett Sperrung 240 #8aa79a"
+   ],
+   "source": [
+    "KONTAKT"
+   ],
+   "translation": [
+    "CONTACT"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 43×20 mm",
+   "runs": [
+    "Josefin Sans 6.6 pt #4e5a55"
+   ],
+   "source": [
+    "Lindenplatz 4, 5400 Baden"
+   ],
+   "translation": [
+    "Lindenplatz 4, 5400 Baden"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/20/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 43×20 mm",
+   "runs": [
+    "Josefin Sans 6.6 pt #4e5a55"
+   ],
+   "source": [
+    "056 555 74 20"
+   ],
+   "translation": [
+    "056 555 74 20"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/20/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 43×20 mm",
+   "runs": [
+    "Josefin Sans 6.6 pt #4e5a55"
+   ],
+   "source": [
+    "hallo@wiesenbluete.ch"
+   ],
+   "translation": [
+    "hello@wildflower-baden.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/20/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 43×20 mm",
+   "runs": [
+    "Josefin Sans 6.6 pt #4e5a55"
+   ],
+   "source": [
+    "wiesenbluete.ch"
+   ],
+   "translation": [
+    "wildflower-baden.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Front",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Design",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Aquarellstrauss",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarellstrauss",
+   "translation": "Watercolour bouquet",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Ornamental rule",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descriptor",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Back",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Text",
+   "translation": "Text",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Name klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Name klein",
+   "translation": "Name small",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Zeiten",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Zeiten",
+   "translation": "Heading hours",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 2,
+   "source": "Tag",
+   "translation": "Day",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Zeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Zeit",
+   "translation": "Time",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Kontakt",
+   "translation": "Heading contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 2,
+   "source": "Punkt",
+   "translation": "Dot",
+   "info": "Ellipse"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Label line"
+  },
+  {
+   "key": "style/paragraph/Zeiten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeiten",
+   "translation": "Hours"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

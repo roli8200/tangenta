@@ -1,0 +1,3005 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Hang-Tags-Mode.vte",
+ "sourceHash": "dfb6ebcce32c22a8",
+ "language": "it",
+ "title": {
+  "source": "Hang-Tags für Mode",
+  "translation": "Cartellini per abbigliamento"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #f2ede4"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #f2ede4"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #f2ede4"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #141414"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #f2ede4"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #f2ede4"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #f2ede4"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #141414"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #141414"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #f2ede4"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #f2ede4"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #f2ede4"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #141414"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 25 pt #f2ede4"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt Sperrung 500 #f2ede4"
+   ],
+   "source": [
+    "ZÜRICH"
+   ],
+   "translation": [
+    "ZURIGO"
+   ],
+   "style": "Ort"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Kollektion",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 7.4 pt kursiv #f2ede4"
+   ],
+   "source": [
+    "Kollektion [YYYY]"
+   ],
+   "translation": [
+    "Collezione [YYYY]"
+   ],
+   "style": "Kollektion",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseiten",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6.4 pt #8c8378"
+   ],
+   "source": [
+    "Vorderseiten · 8 Anhänger 50 × 90 mm · Stanzkontur druckt nicht"
+   ],
+   "translation": [
+    "Fronte · 8 cartellini 50 × 90 mm · il contorno di fustella non si stampa"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-2417-XS"
+   ],
+   "translation": [
+    "ART. AR-2417-XS"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "129.–"
+   ],
+   "translation": [
+    "129.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/156/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/161/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/181/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-2417-S"
+   ],
+   "translation": [
+    "ART. AR-2417-S"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/183/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "129.–"
+   ],
+   "translation": [
+    "129.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/191/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/192/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/194/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/196/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/200/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/202/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/203/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/205/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/221/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/223/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-2417-M"
+   ],
+   "translation": [
+    "ART. AR-2417-M"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/225/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/226/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "129.–"
+   ],
+   "translation": [
+    "129.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/233/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/234/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/236/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/238/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/240/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/242/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/244/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/245/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/246/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/247/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/263/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/265/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-2417-L"
+   ],
+   "translation": [
+    "ART. AR-2417-L"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/267/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/268/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "129.–"
+   ],
+   "translation": [
+    "129.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/275/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/276/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/278/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/280/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/282/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/284/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/286/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/287/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/288/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/289/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/305/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/307/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-3102-S"
+   ],
+   "translation": [
+    "ART. AR-3102-S"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/309/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/310/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "89.–"
+   ],
+   "translation": [
+    "89.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/317/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/318/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/320/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/322/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/324/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/326/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/328/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/329/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/330/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/331/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/347/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/349/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-3102-M"
+   ],
+   "translation": [
+    "ART. AR-3102-M"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/351/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/352/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "89.–"
+   ],
+   "translation": [
+    "89.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/359/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/360/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/362/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/364/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/366/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/368/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/370/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/371/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/372/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/373/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/389/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/391/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-3102-L"
+   ],
+   "translation": [
+    "ART. AR-3102-L"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/393/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/394/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "89.–"
+   ],
+   "translation": [
+    "89.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/401/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Marke klein",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 10 pt #141414"
+   ],
+   "source": [
+    "ARVEN"
+   ],
+   "translation": [
+    "ARVEN"
+   ],
+   "style": "Marke klein"
+  },
+  {
+   "key": "text/402/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Grösse",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "GRÖSSE"
+   ],
+   "translation": [
+    "TAGLIA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/404/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XS",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "XS"
+   ],
+   "translation": [
+    "XS"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/406/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse S",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "S"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/408/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse M",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/410/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse L",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt #141414"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/412/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Grösse XL",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.6 pt fett #f2ede4"
+   ],
+   "source": [
+    "XL"
+   ],
+   "translation": [
+    "XL"
+   ],
+   "style": "Grösse"
+  },
+  {
+   "key": "text/413/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Material",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "MATERIAL"
+   ],
+   "translation": [
+    "MATERIALE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/414/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Material",
+   "info": "Mengentext 38×8 mm",
+   "runs": [
+    "Manrope 6.6 pt #141414"
+   ],
+   "source": [
+    "100 % Bio-Baumwolle, in Portugal genäht"
+   ],
+   "translation": [
+    "100 % cotone biologico, cucito in Portogallo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/415/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Rubrik Pflege",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett Sperrung 220 #8c8378"
+   ],
+   "source": [
+    "PFLEGE"
+   ],
+   "translation": [
+    "MANUTENZIONE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/431/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Reinigung P",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.2 pt fett #141414"
+   ],
+   "source": [
+    "P"
+   ],
+   "translation": [
+    "P"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/433/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Artikelnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 5.4 pt #141414"
+   ],
+   "source": [
+    "ART.-NR. AR-3102-XL"
+   ],
+   "translation": [
+    "ART. AR-3102-XL"
+   ],
+   "style": "Artikelnummer"
+  },
+  {
+   "key": "text/435/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6 pt fett Sperrung 100 #8c8378"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ],
+   "style": "Währung"
+  },
+  {
+   "key": "text/436/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 15 pt #141414"
+   ],
+   "source": [
+    "89.–"
+   ],
+   "translation": [
+    "89.–"
+   ],
+   "style": "Preis"
+  },
+  {
+   "key": "text/456/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseiten",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Manrope 6.4 pt #8c8378"
+   ],
+   "source": [
+    "Rückseiten gespiegelt angeordnet · beidseitig über die lange Kante drucken"
+   ],
+   "translation": [
+    "Retri disposti a specchio · stampare fronte-retro, capovolgendo sul lato lungo"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseiten",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseiten",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Anhänger",
+   "kind": "name",
+   "page": 1,
+   "source": "Anhänger",
+   "translation": "Cartellini",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Anhängergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Anhängergrund",
+   "translation": "Sfondo cartellino",
+   "info": "Rechteck (16×)"
+  },
+  {
+   "key": "name/Lochmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Lochmarke",
+   "translation": "Segno del foro",
+   "info": "Gruppe, Ellipse (32×)"
+  },
+  {
+   "key": "name/Lochmitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Lochmitte",
+   "translation": "Centro del foro",
+   "info": "Ellipse (16×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marchio",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Filetto decorativo",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Ort",
+   "kind": "name",
+   "page": 1,
+   "source": "Ort",
+   "translation": "Luogo",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Kollektion",
+   "kind": "name",
+   "page": 1,
+   "source": "Kollektion",
+   "translation": "Collezione",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittmarken",
+   "translation": "Crocini di taglio",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Linea di fustella",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Contorno di fustella",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Nota del foglio",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rückseiten",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseiten",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Rückseite XS",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite XS",
+   "translation": "Retro XS",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Marke klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Marke klein",
+   "translation": "Marchio piccolo",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rubrik Grösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Grösse",
+   "translation": "Rubrica taglia",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Grössenfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Grössenfeld",
+   "translation": "Casella taglia",
+   "info": "Rechteck (40×)"
+  },
+  {
+   "key": "name/Grösse XS",
+   "kind": "name",
+   "page": 2,
+   "source": "Grösse XS",
+   "translation": "Taglia XS",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Grösse S",
+   "kind": "name",
+   "page": 2,
+   "source": "Grösse S",
+   "translation": "Taglia S",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Grösse M",
+   "kind": "name",
+   "page": 2,
+   "source": "Grösse M",
+   "translation": "Taglia M",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Grösse L",
+   "kind": "name",
+   "page": 2,
+   "source": "Grösse L",
+   "translation": "Taglia L",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Grösse XL",
+   "kind": "name",
+   "page": 2,
+   "source": "Grösse XL",
+   "translation": "Taglia XL",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rubrik Material",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Material",
+   "translation": "Rubrica materiale",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Material",
+   "kind": "name",
+   "page": 2,
+   "source": "Material",
+   "translation": "Materiale",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rubrik Pflege",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Pflege",
+   "translation": "Rubrica manutenzione",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Pflegesymbole",
+   "kind": "name",
+   "page": 2,
+   "source": "Pflegesymbole",
+   "translation": "Simboli di manutenzione",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Bottich",
+   "kind": "name",
+   "page": 2,
+   "source": "Bottich",
+   "translation": "Vasca",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Wasserlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Wasserlinie",
+   "translation": "Linea dell’acqua",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Temperatur",
+   "kind": "name",
+   "page": 2,
+   "source": "Temperatur",
+   "translation": "Temperatura",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Dreieck",
+   "kind": "name",
+   "page": 2,
+   "source": "Dreieck",
+   "translation": "Triangolo",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Kreuz",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreuz",
+   "translation": "Croce",
+   "info": "Kurve (32×)"
+  },
+  {
+   "key": "name/Bügeleisen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bügeleisen",
+   "translation": "Ferro da stiro",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 2,
+   "source": "Griff",
+   "translation": "Manico",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 2,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Trockner",
+   "kind": "name",
+   "page": 2,
+   "source": "Trockner",
+   "translation": "Asciugatrice",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Trommel",
+   "kind": "name",
+   "page": 2,
+   "source": "Trommel",
+   "translation": "Cestello",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Reinigung",
+   "kind": "name",
+   "page": 2,
+   "source": "Reinigung",
+   "translation": "Lavaggio a secco",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Reinigung P",
+   "kind": "name",
+   "page": 2,
+   "source": "Reinigung P",
+   "translation": "Lavaggio a secco P",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Artikelnummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Artikelnummer",
+   "translation": "Numero articolo",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Preisfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Preisfeld",
+   "translation": "Casella prezzo",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Währung",
+   "kind": "name",
+   "page": 2,
+   "source": "Währung",
+   "translation": "Valuta",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 2,
+   "source": "Preis",
+   "translation": "Prezzo",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rückseite S",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite S",
+   "translation": "Retro S",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rückseite M",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite M",
+   "translation": "Retro M",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rückseite L",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite L",
+   "translation": "Retro L",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rückseite XL",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite XL",
+   "translation": "Retro XL",
+   "info": "Gruppe"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marchio"
+  },
+  {
+   "key": "style/paragraph/Ort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ort",
+   "translation": "Luogo"
+  },
+  {
+   "key": "style/paragraph/Kollektion",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kollektion",
+   "translation": "Collezione"
+  },
+  {
+   "key": "style/paragraph/Marke klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke klein",
+   "translation": "Marchio piccolo"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Indicazione"
+  },
+  {
+   "key": "style/paragraph/Artikelnummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Artikelnummer",
+   "translation": "Numero articolo"
+  },
+  {
+   "key": "style/paragraph/Währung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Währung",
+   "translation": "Valuta"
+  },
+  {
+   "key": "style/paragraph/Preis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Preis",
+   "translation": "Prezzo"
+  },
+  {
+   "key": "style/paragraph/Grösse",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Grösse",
+   "translation": "Taglia"
+  },
+  {
+   "key": "style/paragraph/Symboltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Symboltext",
+   "translation": "Testo simbolo"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Nota"
+  }
+ ]
+}

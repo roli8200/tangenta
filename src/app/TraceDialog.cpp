@@ -1,4 +1,5 @@
 #include "TraceDialog.h"
+#include "Theme.h"
 
 #include "Icons.h"
 #include "Options.h"
@@ -712,8 +713,12 @@ void TraceDialog::updateBusy()
         m_busyTimer->start();
     else if (!busy)
         m_busyTimer->stop();
+    // Farben im Text nach dem Farbschema, in beiden mindestens 4.5:1 zur Dialogfläche (die Übersetzungen enthalten
+    // dieselben Farbangaben)
     m_state->setText(busy ? tr("<span style='color:#2f6fcf'><b>wird berechnet …</b></span>")
-                          : tr("<span style='color:#2e9d5b'><b>✓ aktuell</b></span>"));
+                                .replace(QLatin1String("#2f6fcf"), theme::pick(QColor(0x1f, 0x5f, 0xae), theme::color(theme::Ui::Blue)).name())
+                          : tr("<span style='color:#2e9d5b'><b>✓ aktuell</b></span>")
+                                .replace(QLatin1String("#2e9d5b"), theme::hex(theme::Ui::Success)));
 }
 
 void TraceDialog::updateEnabled()

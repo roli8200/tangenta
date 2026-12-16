@@ -10,6 +10,7 @@
   <String Id="ModelsLabel" Value="KI-Modelle gleich mitinstallieren (werden aus dem Internet geladen):" />
   <String Id="DrawingModelsCheckbox" Value="&amp;Zeichenmodelle für Skizzenblock, Kohle und Wasserfarben (34 MB)" />
   <String Id="MattingModelCheckbox" Value="&amp;Freistellmodell für «Mit KI freistellen» (224 MB)" />
+  <String Id="UpscaleModelsCheckbox" Value="Hoch&amp;rechnungsmodelle für «Auflösung mit KI erhöhen» (36 MB)" />
   <String Id="DesktopCheckbox" Value="&amp;Verknüpfung auf dem Desktop" />
   <String Id="InstallButton" Value="&amp;Installieren" />
   <String Id="CancelButton" Value="Abbrechen" />
@@ -52,5 +53,5 @@
   <String Id="FilesInUseRetryButton" Value="&amp;Wiederholen" />
   <String Id="FilesInUseIgnoreButton" Value="&amp;Ignorieren" />
   <String Id="FilesInUseExitButton" Value="&amp;Beenden" />
-  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;Ordner&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log protokoll.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;Ordner&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;Ordner&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log protokoll.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;Ordner&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0&#xA;InstallUpscaleModels=0" />
 </WixLocalization>

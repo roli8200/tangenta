@@ -26,6 +26,39 @@ Vous trouvez les commandes de page dans le menu **Mise en page**, dans le menu c
 
 Le moyen le plus rapide de réordonner les pages consiste à faire glisser un onglet de page vers une nouvelle position.
 
+### Insérer des pages {#dlg-insert-pages}
+
+**Mise en page > Insérer une page** (également **Insérer des pages …** dans le menu contextuel d'un onglet de page ou dans le menu fixe Pages) :
+
+| Champ | Effet | Par défaut |
+|---|---|---|
+| **Nombre de pages :** | combien de pages vides (1 à 999) | 1 |
+| **Insérer :** | **Avant** ou **Après** | Après |
+| **Page :** | avant ou après quelle page | la page active |
+
+Dans un document multilingue, les nouvelles pages sont créées dans toutes les langues.
+
+### Dupliquer la page {#dlg-duplicate-page}
+
+**Mise en page > Dupliquer la page …** copie la page active :
+
+| Champ | Effet | Par défaut |
+|---|---|---|
+| **Insérer la nouvelle page :** | **Avant la page sélectionnée** ou **Après la page sélectionnée** | Après |
+| **Copier uniquement les calques** | une page vide avec les mêmes calques | |
+| **Copier les calques et leur contenu** | une copie complète avec tous les objets | activé |
+
+### Déplacer la page {#dlg-move-page}
+
+**Mise en page > Déplacer la page …** place une page à un autre endroit :
+
+| Champ | Effet | Par défaut |
+|---|---|---|
+| **Page :** | quelle page (numéro) | la page active |
+| **Nouvelle position :** | à quelle position elle va ; les autres pages se décalent | la page active |
+
+C'est plus rapide en faisant glisser l'onglet de page ou la miniature du menu fixe Pages vers la nouvelle position.
+
 > **Astuce :** Si vous avez supprimé une page par erreur, **Édition > Annuler** la rétablit.
 
 ### Taille de page
@@ -35,7 +68,7 @@ Lorsque rien n'est sélectionné, la barre de propriétés de l'outil Sélecteur
 | Champ | Effet |
 |---|---|
 | **Format de papier** | un format standard comme A4, ou **Personnalisé** |
-| **Largeur de la page**, **Hauteur de la page** | dimensions personnalisées |
+| **Largeur de la page**, **Hauteur de la page** | dimensions personnalisées ; la page s'agrandit ou se réduit de la même façon de tous les côtés, le contenu reste au milieu |
 | **Portrait**, **Paysage** | orientation |
 | **Toutes les pages** / **Page active** | si la taille s'applique à toutes les pages ou seulement à la page active |
 | **Unités :** | unité de mesure des règles et de tous les champs numériques |
@@ -79,6 +112,8 @@ Vous définissez la disposition dans le menu fixe **Pages**, sous l'icône d'eng
 
 ## Vue livre {#book-view}
 
+> **Procédures :** pas à pas dans [Livres et documents longs](18-ablaeufe.md#workflow-book) et [Brochure en piqûre à cheval](18-ablaeufe.md#workflow-booklet).
+
 **Affichage > Vue livre** affiche le document comme une brochure posée devant vous sur la table. Au début, vous ne voyez que la couverture ; la tranche à droite montre les pages encore à venir. Ensuite, deux pages sont toujours ouvertes côte à côte : 2 et 3, 4 et 5 … La dernière page (quatrième de couverture) est seule à gauche.
 
 - **Tourner les pages :** cliquez sur le coin corné en bas à droite ; il se soulève lorsque la souris passe dessus. La feuille tourne autour du dos, puis la double page suivante s'ouvre devant vous. Le coin corné en bas à gauche permet de revenir en arrière. `Page Down` et `Page Up` tournent aussi les pages.
@@ -99,14 +134,18 @@ La page maître contient tout ce qui doit apparaître sur **chaque** page, comme
 
 Lorsqu'un objet de la page maître est sélectionné, la barre d'état affiche le suffixe « (page maître) ». Dans le [Gestionnaire d'objets](#docker-objects), la page maître se trouve tout en haut.
 
+Une page de ce document ou d'un autre peut aussi être posée sur une autre page comme objet lié, par exemple une annonce dans un magazine ou un flyer réduit dans une vue d'ensemble : voir [Placer une page](12-dateien.md#dlg-place-page).
+
 ## Documents multilingues {#languages}
+
+> **Procédure :** pas à pas dans [Documents multilingues](18-ablaeufe.md#workflow-languages).
 
 Un document peut exister en plusieurs langues, par exemple une brochure en allemand, en anglais et en français. Chaque page existe alors dans chaque langue comme une page à part entière : les textes, les images et la mise en page peuvent être modifiés librement pour chaque langue, la structure des pages reste commune.
 
-### Ajouter une langue
+### Ajouter une langue {#dlg-new-language}
 
-1. Choisissez **Mise en page > Langues > Nouvelle langue …**.
-2. La première fois, choisissez la langue du document (par exemple « Deutsch (Schweiz) »), puis la nouvelle langue.
+1. Choisissez **Mise en page > Langues > Nouvelle langue …** (ou « + » dans la barre des langues). En haut, la boîte de dialogue **Nouvelle langue** explique : chaque page est créée comme copie dans la nouvelle langue ; textes, images et mise en page peuvent ensuite être modifiés librement par langue, et les nouvelles pages existent automatiquement dans toutes les langues.
+2. **Langue du document :** la première fois, choisissez la langue dans laquelle le document est rédigé (par exemple « Deutsch (Schweiz) ») ; ensuite, elle est seulement affichée. **Nouvelle langue :** choisissez la langue cible ; la liste propose une langue qui n'existe pas encore dans le document.
 3. Avec **Traduire tout de suite toutes les pages avec l’IA**, TANGENTA traduit toutes les pages à l'aide de l'accès IA défini sous **Outils > Options > Global > IA** (voir [IA](09-ki.md)). Sans cette option, chaque page est créée sous forme de copie ; vous traduisez plus tard page par page ou à la main.
 
 ### Changer de langue
@@ -175,7 +214,17 @@ Le **Gestionnaire d'objets** (**Fenêtre > Menus fixes > Gestionnaire d'objets**
 - Les groupes peuvent être dépliés (« Groupe de 3 objets »).
 - Les objets portant un nom personnalisé apparaissent sous ce nom. Vous attribuez le nom dans le menu fixe [Propriétés de l'objet](05-fuellung-kontur.md#docker-properties).
 - Les calques masqués apparaissent grisés, le calque actif en gras.
-- La barre au-dessus de l'arborescence contient les commandes des [calques](#layers).
+- La barre au-dessus de l'arborescence contient les commandes des [calques](#layers) :
+
+| Bouton | Effet |
+|---|---|
+| **Nouveau calque** | crée un nouveau calque au-dessus du calque actif |
+| **Nouveau calque maître (sur toutes les pages)** | crée un calque de la page maître ; son contenu apparaît sur toutes les pages |
+| **Supprimer le calque** | supprime le calque avec son contenu (le dernier calque d'une page est conservé) |
+| **Monter le calque**, **Descendre le calque** | modifient l'ordre des calques |
+| **Déplacer la sélection vers le calque actif** | place les objets sélectionnés dans le calque actif |
+
+À droite de chaque calque, trois symboles basculent entre **Visible**/**Masqué**, **Imprimé et exporté**/**Non imprimé** et **Modifiable**/**Verrouillé**. Un clic sur le nom fait d'un calque le calque actif (les nouveaux objets y arrivent), un double-clic renomme les calques et les objets.
 
 Cliquez sur une entrée pour sélectionner l'objet ; utilisez `Ctrl`+clic ou `Shift`+clic pour en sélectionner plusieurs. Si l'objet se trouve sur une autre page, TANGENTA passe à cette page. Inversement, le Gestionnaire d'objets met toujours en évidence ce que vous sélectionnez dans la zone de dessin, ce qui est utile pour retrouver un objet caché.
 
@@ -205,12 +254,23 @@ la date, le nom du fichier et le titre courant créent un nouveau texte en bas a
 | **Date (aujourd’hui)** | la date du jour à l'affichage, à l'impression et à l'exportation |
 | **Nom du fichier** | le nom du fichier sans son extension |
 | **Note de bas de page …** | une note de bas de page : un numéro en exposant dans le texte (numéroté sur tout le document) et, en bas du cadre de texte de paragraphe, un court filet et le texte de la note dans une taille plus petite ; le texte au-dessus remonte en conséquence. Pour la modifier, supprimez la note et insérez-la de nouveau. |
-| **Renvoi …** | une référence à un paragraphe ayant un style de paragraphe (par exemple un titre) : « voir page 12 », uniquement le numéro de page, le texte de la cible ou « ‹Texte›, page 12 ». La page et le texte restent à jour même si la cible est déplacée ou renommée ; si la cible manque, « ?? » apparaît. |
+| **Renvoi …** | une référence à un paragraphe ayant un style de paragraphe (par exemple un titre), voir [Renvoi](#dlg-cross-reference) |
 
 Pendant la modification, une variable apparaît sous forme de balise, par exemple « ‹Titre courant : Titre 1› », sinon sous forme de sa valeur. Un titre courant
 a généralement sa place sur la page maître (en-tête de page) : chaque page affiche alors le chapitre dans lequel elle se trouve, et il suit immédiatement lorsque
 vous modifiez un titre. Contrairement aux champs de date des modèles ([DD], [MMM] …), qui sont remplis une seule fois à l'ouverture du modèle,
 les variables de texte restent dynamiques. Elles sont conservées lorsqu'une page est traduite.
+
+### Renvoi {#dlg-cross-reference}
+
+**Texte > Insérer > Renvoi …** (pendant la saisie, également dans le menu contextuel) insère au curseur une référence à un autre paragraphe. La boîte de dialogue **Renvoi** liste les cibles possibles : tous les paragraphes ayant un style de paragraphe, par exemple les titres, chacun sous la forme « p. 3 · Titre 1 · Accès » (page, style, texte).
+
+| Champ | Effet |
+|---|---|
+| Liste | la cible ; un double-clic la reprend directement |
+| **Forme :** | **voir page 12**, **Numéro de page : 12** (uniquement le numéro), **Texte de la cible** ou **« Texte », page 12** |
+
+La page et le texte restent à jour même si la cible est déplacée ou renommée ; si la cible manque, « ?? » apparaît. S'il n'existe aucun paragraphe avec un style de paragraphe, **OK** est grisé : créez d'abord des titres avec un [style de paragraphe](06-text.md#docker-styles).
 
 ## Table des matières {#toc}
 
@@ -271,7 +331,7 @@ Sur la page principale **Repères**, vous réglez **Afficher les repères**, **A
 
 [Vidéo : créer une couverture de livre avec une forme de goutte : Remplissage intelligent et repères](https://www.youtube.com/watch?v=mnA88k2pVYM)
 
-## Grille
+## Grille {#grid}
 
 La grille du document est un quadrillage régulier sur la page.
 
@@ -289,7 +349,7 @@ Paramètres sous **Outils > Options … > Document > Grille** :
 
 Sur la même page, vous réglez la [Grille de ligne de base](06-text.md#baseline-grid) pour le texte de paragraphe et la **Grille de pixels**. La grille de pixels n'apparaît qu'à partir d'un grossissement de 800% ; **Aligner sur les pixels** fait s'aligner les objets sur des pixels entiers.
 
-## Règles
+## Règles {#rulers}
 
 **Affichage > Règles** affiche et masque les règles en haut et à gauche. Elles indiquent les mesures dans l'unité du document et la position de la souris.
 
@@ -310,3 +370,7 @@ Sous **Outils > Options … > Document > Règles** :
 | **Échelle du dessin** – **1 mm sur la page équivaut à (mm) :** | pour les dessins à l'échelle : avec 100, les règles et la barre d'état affichent les dimensions réelles pour 1:100 |
 
 Lorsque vous modifiez un texte de paragraphe, vous placez les tabulations dans la règle supérieure ; voir [Texte](06-text.md).
+
+### Étalonner les règles {#dlg-calibrate-rulers}
+
+Pour que le zoom à 100 % corresponde à la taille réelle, ajustez une fois la règle à l'écran avec une vraie règle : **Outils > Options … > Espace de travail > Boîte à outils > Zoom/Panoramique**, bouton **Étalonner les règles …**. Tenez une règle contre l'écran et réglez la taille en pourcentage de sorte que les centimètres de la règle dessinée correspondent à ceux de la vraie règle. **OK** applique la valeur ; elle vaut pour tous les documents.

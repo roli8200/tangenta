@@ -1,0 +1,1140 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Vereinsnewsletter-Turnverein.vte",
+  "sourceHash": "3c681b30ceecb641",
+  "language": "it",
+  "title": {
+    "source": "Vereinsnewsletter Turnverein",
+    "translation": "Notiziario – Società di ginnastica"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Fusszeile",
+      "info": "Mengentext 120×5 mm",
+      "runs": [
+        "Overpass 7.5 pt #5F6670"
+      ],
+      "source": [
+        "Turnverein Mattenbühl · Turnpost · tv-mattenbuehl.ch"
+      ],
+      "translation": [
+        "SFG Pratobello · La Capriola · sfg-pratobello.ch"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Seitenzahl",
+      "info": "Mengentext 50×5 mm",
+      "runs": [
+        "Overpass 7.5 pt #5F6670"
+      ],
+      "source": [
+        "Seite ⟦page⟧ von ⟦pages⟧"
+      ],
+      "translation": [
+        "Pagina ⟦page⟧ di ⟦pages⟧"
+      ],
+      "placeholders": [
+        "⟦page⟧",
+        "⟦pages⟧"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 7.5 pt fett Sperrung 160 #B3242F"
+      ],
+      "source": [
+        "TURNVEREIN MATTENBÜHL · GEGRÜNDET 1896"
+      ],
+      "translation": [
+        "SFG PRATOBELLO · FONDATA NEL 1896"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeitungstitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 54 pt fett #1F2328"
+      ],
+      "source": [
+        "Turnpost"
+      ],
+      "translation": [
+        "La Capriola"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ausgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 11 pt fett #1F2328"
+      ],
+      "source": [
+        "Ausgabe 3"
+      ],
+      "translation": [
+        "Numero 3"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 13 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Herbst [YYYY]"
+      ],
+      "translation": [
+        "Autunno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.5 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Mitteilungen für Mitglieder, Eltern und Gönner"
+      ],
+      "translation": [
+        "Notizie per soci, genitori e sostenitori"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Legende 1",
+      "info": "Mengentext 170×5 mm",
+      "runs": [
+        "Overpass 7.8 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Die Gymnastik-Gruppe am Kantonalen Turnfest: Note 9.42 und Rang 3 in der Kategorie Aktive."
+      ],
+      "translation": [
+        "Il gruppo di ginnastica alla Festa cantonale: nota 9.42 e 3° rango nella categoria attivi."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "TURNFEST"
+      ],
+      "translation": [
+        "FESTA CANTONALE"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Titel",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Newsreader 25 pt fett #1F2328"
+      ],
+      "source": [
+        "Bronze am Kantonalturnfest!"
+      ],
+      "translation": [
+        "Bronzo alla Festa cantonale!"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Titel",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Overpass 10.5 pt fett #1F2328"
+      ],
+      "source": [
+        "Drei Tage, 42 Turnerinnen und Turner und eine Medaille: Unser Ausflug ans Kantonale Turnfest wird uns lange in Erinnerung bleiben."
+      ],
+      "translation": [
+        "Tre giorni, 42 ginnasti e una medaglia: la nostra trasferta alla Festa cantonale resterà a lungo nei nostri ricordi."
+      ],
+      "style": "Lead"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Schon am Freitagabend stand das Zeltlager am Waldrand. Während die Jüngsten die Schlafplätze verteilten, übten die Aktiven ein letztes Mal die Übergänge ihrer Gymnastik-Choreografie. Die Nervosität war gross, die Stimmung noch grösser."
+      ],
+      "translation": [
+        "Già venerdì sera le tende erano montate al limitare del bosco. Mentre i più giovani si dividevano i posti letto, gli attivi provavano per l’ultima volta i passaggi della loro coreografia. La tensione era tanta, l’entusiasmo ancora di più."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Overpass 9 pt fett Sperrung 60 #B3242F"
+      ],
+      "source": [
+        "DER GROSSE AUFTRITT"
+      ],
+      "translation": [
+        "IL GRANDE MOMENTO"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Am Samstagmittag war es so weit: Vor vollen Rängen zeigte unsere Gymnastik-Gruppe ihre neue Vorführung zum Thema «Wind». Die Jury belohnte die saubere Synchronität mit der Note 9.42 – das bedeutete Rang 3 und die erste Medaille seit zwölf Jahren."
+      ],
+      "translation": [
+        "Sabato a mezzogiorno è arrivato il momento: davanti a tribune gremite, il nostro gruppo ha presentato la nuova esibizione sul tema «Vento». La giuria ha premiato la sincronia impeccabile con la nota 9.42 – ovvero il 3° posto e la prima medaglia da dodici anni."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Auch der Dreiteilige Vereinswettkampf gelang. In der Pendelstafette verbesserten wir uns gegenüber dem Vorjahr um fast zwei Sekunden."
+      ],
+      "translation": [
+        "Anche il concorso di sezione in tre parti è andato bene. Nella staffetta a navetta abbiamo guadagnato quasi due secondi sull’anno scorso."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Overpass 9 pt fett Sperrung 60 #B3242F"
+      ],
+      "source": [
+        "DANKE!"
+      ],
+      "translation": [
+        "GRAZIE!"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/18/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Ein grosser Dank geht an die Leiterinnen und Leiter, an die Helferinnen in der Festwirtschaft und an alle Fans, die uns lautstark unterstützt haben."
+      ],
+      "translation": [
+        "Un grande grazie ai monitori, ai volontari della buvette e a tutti i tifosi che ci hanno sostenuto a gran voce."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kasten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "KURZ NOTIERT"
+      ],
+      "translation": [
+        "IN BREVE"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kurz 1",
+      "info": "Mengentext 76×16 mm",
+      "runs": [
+        "Overpass 9 pt #1F2328"
+      ],
+      "source": [
+        "Neue Leiterin Jugi: Lea Baumgartner übernimmt ab den Herbstferien die Mädchenriege."
+      ],
+      "translation": [
+        "Nuova monitrice giovanile: Lea Bianchi assume il gruppo ragazze dopo le vacanze autunnali."
+      ],
+      "style": "Kasten"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kurz 2",
+      "info": "Mengentext 76×16 mm",
+      "runs": [
+        "Overpass 9 pt #1F2328"
+      ],
+      "source": [
+        "Mitgliederbeitrag: Bitte bis Ende Oktober einzahlen – der Einzahlungsschein liegt bei."
+      ],
+      "translation": [
+        "Quota sociale: da versare entro fine ottobre – la polizza di versamento è allegata."
+      ],
+      "style": "Kasten"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kolumnentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Turnpost · Ausgabe 3 · Herbst [YYYY]"
+      ],
+      "translation": [
+        "La Capriola · Numero 3 · Autunno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Legende 2",
+      "info": "Mengentext 104×5 mm",
+      "runs": [
+        "Overpass 7.8 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Balancieren, springen, lachen: Jugi-Training am Mittwochnachmittag."
+      ],
+      "translation": [
+        "Equilibrio, salti e risate: allenamento giovanile del mercoledì."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "JUGEND"
+      ],
+      "translation": [
+        "GIOVANI"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Jugi Text",
+      "info": "Mengentext 104×66 mm",
+      "runs": [
+        "Newsreader 25 pt fett #1F2328"
+      ],
+      "source": [
+        "Die Jugi wächst"
+      ],
+      "translation": [
+        "I giovani crescono"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/30/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Jugi Text",
+      "info": "Mengentext 104×66 mm",
+      "runs": [
+        "Overpass 10.5 pt fett #1F2328"
+      ],
+      "source": [
+        "68 Kinder turnen inzwischen jede Woche bei uns – so viele wie noch nie."
+      ],
+      "translation": [
+        "Ormai 68 bambini si allenano da noi ogni settimana – mai così tanti finora."
+      ],
+      "style": "Lead"
+    },
+    {
+      "key": "text/30/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Jugi Text",
+      "info": "Mengentext 104×66 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Seit dem Frühling bieten wir neu eine zweite Gruppe am Mittwochnachmittag an. Geturnt wird an Ringen, Barren und Trampolin, im Sommer auch draussen auf dem Sportplatz. Für die neue Gruppe suchen wir noch zwei Hilfsleiterinnen oder Hilfsleiter ab 15 Jahren."
+      ],
+      "translation": [
+        "Dalla primavera proponiamo un secondo gruppo il mercoledì pomeriggio. Ci si allena agli anelli, alle parallele e al trampolino, d’estate anche all’aperto sul campo sportivo. Per il nuovo gruppo cerchiamo ancora due aiuto-monitori dai 15 anni in su."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 160 #F3B8BD"
+      ],
+      "source": [
+        "AGENDA"
+      ],
+      "translation": [
+        "AGENDA"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 18 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Was läuft"
+      ],
+      "translation": [
+        "In programma"
+      ]
+    },
+    {
+      "key": "cell/34/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A1",
+      "source": "Sa 16.10.",
+      "translation": "Sa 16.10"
+    },
+    {
+      "key": "cell/34/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B1",
+      "source": "Herbstwanderung Hochegg",
+      "translation": "Escursione all’Alpe Foppa"
+    },
+    {
+      "key": "cell/34/1/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A2",
+      "source": "Fr 05.11.",
+      "translation": "Ve 05.11"
+    },
+    {
+      "key": "cell/34/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B2",
+      "source": "Lottomatch in der Turnhalle",
+      "translation": "Tombola in palestra"
+    },
+    {
+      "key": "cell/34/2/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A3",
+      "source": "Sa 27.11.",
+      "translation": "Sa 27.11"
+    },
+    {
+      "key": "cell/34/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B3",
+      "source": "Chlausturnen der Jugi",
+      "translation": "Ginnastica di San Nicolao"
+    },
+    {
+      "key": "cell/34/3/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A4",
+      "source": "Sa 11.12.",
+      "translation": "Sa 11.12"
+    },
+    {
+      "key": "cell/34/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B4",
+      "source": "Turnerabend «Zeitreise»",
+      "translation": "Serata ginnica «Viaggio nel tempo»"
+    },
+    {
+      "key": "cell/34/4/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A5",
+      "source": "So 12.12.",
+      "translation": "Do 12.12"
+    },
+    {
+      "key": "cell/34/4/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B5",
+      "source": "Turnerabend, Nachmittag",
+      "translation": "Replica pomeridiana"
+    },
+    {
+      "key": "cell/34/5/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A6",
+      "source": "Fr 14.01.",
+      "translation": "Ve 14.01"
+    },
+    {
+      "key": "cell/34/5/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B6",
+      "source": "Neujahrsapéro im Lokal",
+      "translation": "Aperitivo di Capodanno in sede"
+    },
+    {
+      "key": "cell/34/6/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A7",
+      "source": "Fr 03.03.",
+      "translation": "Ve 03.03"
+    },
+    {
+      "key": "cell/34/6/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B7",
+      "source": "Generalversammlung",
+      "translation": "Assemblea generale"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda Hinweis",
+      "info": "Mengentext 46×10 mm",
+      "runs": [
+        "Overpass 7.5 pt #C9CED4"
+      ],
+      "source": [
+        "Alle Termine auf der Webseite"
+      ],
+      "translation": [
+        "Tutte le date sul nostro sito"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Legende 3",
+      "info": "Mengentext 78×5 mm",
+      "runs": [
+        "Overpass 7.8 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Unterwegs zur Hochegg – mit Lärchen in Gold."
+      ],
+      "translation": [
+        "In cammino verso l’Alpe Foppa – larici d’oro."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "RÜCKBLICK"
+      ],
+      "translation": [
+        "RETROSPETTIVA"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wanderung Text",
+      "info": "Mengentext 84×58 mm",
+      "runs": [
+        "Newsreader 25 pt fett #1F2328"
+      ],
+      "source": [
+        "Turnen kann auch wandern"
+      ],
+      "translation": [
+        "Ginnasti anche in cammino"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/40/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wanderung Text",
+      "info": "Mengentext 84×58 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Zwanzig Mitglieder der Männer- und Frauenriege wanderten Ende September von Mattenbühl über den Grat zur Hochegg. Nach dreieinhalb Stunden gab es Käseschnitten in der Alpwirtschaft und viel Gesprächsstoff für den Abstieg."
+      ],
+      "translation": [
+        "A fine settembre venti soci dei gruppi uomini e donne hanno camminato da Pratobello all’Alpe Foppa lungo la cresta. Dopo tre ore e mezza, crostini al formaggio all’alpe e tanti argomenti di conversazione per la discesa."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Zitat",
+      "info": "Mengentext 159×22 mm",
+      "runs": [
+        "Newsreader 14 pt kursiv #1F2328"
+      ],
+      "source": [
+        "Ein Verein lebt von den Menschen, die anpacken. Danke, dass ihr dabei seid!"
+      ],
+      "translation": [
+        "Un’associazione vive grazie a chi si rimbocca le maniche. Grazie di esserci!"
+      ]
+    },
+    {
+      "key": "text/42/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Zitat",
+      "info": "Mengentext 159×22 mm",
+      "runs": [
+        "Overpass 8.5 pt fett #5F6670"
+      ],
+      "source": [
+        "Martina Keller, Präsidentin"
+      ],
+      "translation": [
+        "Marta Colombo, presidente"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 0,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfleiste",
+      "kind": "name",
+      "page": 0,
+      "source": "Kopfleiste",
+      "translation": "Barra intestazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 0,
+      "source": "Fusslinie",
+      "translation": "Linea piè di pagina",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 0,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 0,
+      "source": "Seitenzahl",
+      "translation": "Numero di pagina",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seite 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Seite 1",
+      "translation": "Pagina 1",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitungstitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeitungstitel",
+      "translation": "Testata",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausgabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausgabe",
+      "translation": "Numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Kopf",
+      "translation": "Linea intestazione",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Linie Kopf fein",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Kopf fein",
+      "translation": "Linea sottile intestazione",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Unterzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterzeile",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Turnfest",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Turnfest",
+      "translation": "Foto festa",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Legende {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Legende {}",
+      "translation": "Didascalia {}",
+      "info": "Namensmuster für 3 Objekte (Legende 1 … Legende 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik",
+      "translation": "Rubrica",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Aufmacher Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufmacher Titel",
+      "translation": "Titolo articolo principale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufmacher Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufmacher Text",
+      "translation": "Testo articolo principale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Kurz notiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Kurz notiert",
+      "translation": "Riquadro in breve",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kasten Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Titel",
+      "translation": "Titolo riquadro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurz 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurz 1",
+      "translation": "Breve 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurz 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurz 2",
+      "translation": "Breve 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie Kasten",
+      "translation": "Linea riquadro",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Seite 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Seite 2",
+      "translation": "Pagina 2",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kolumnentitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kolumnentitel",
+      "translation": "Titolo corrente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Jugi",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Jugi",
+      "translation": "Foto giovani",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Jugi Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Jugi Text",
+      "translation": "Testo giovani",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Agenda",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Agenda",
+      "translation": "Riquadro agenda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Agenda Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda Titel",
+      "translation": "Titolo agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agenda Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda Untertitel",
+      "translation": "Sottotitolo agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agenda",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda",
+      "translation": "Agenda",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Agenda Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda Hinweis",
+      "translation": "Nota agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto Wanderung",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Wanderung",
+      "translation": "Foto escursione",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Wanderung Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Wanderung Text",
+      "translation": "Testo escursione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 2,
+      "source": "Anführungszeichen",
+      "translation": "Virgolette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat",
+      "translation": "Citazione",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Titolo"
+    },
+    {
+      "key": "style/paragraph/Lead",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Lead",
+      "translation": "Sommario"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Sottotitolo"
+    },
+    {
+      "key": "style/paragraph/Bildlegende",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Bildlegende",
+      "translation": "Didascalia"
+    },
+    {
+      "key": "style/paragraph/Kasten",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kasten",
+      "translation": "Riquadro"
+    }
+  ]
+}

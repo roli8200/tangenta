@@ -1,0 +1,401 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Anwaltskanzlei.vte",
+ "sourceHash": "f233447a1d666f5f",
+ "language": "en",
+ "title": {
+  "source": "Visitenkarte Anwaltskanzlei",
+  "translation": "Business card for a law firm"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kanzleiname",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Caslon Text 10.5 pt Sperrung 220 #b39555"
+   ],
+   "source": [
+    "KELLER IMHOF"
+   ],
+   "translation": [
+    "KELLER IMHOF"
+   ],
+   "style": "Kanzlei"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kanzleizusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.6 pt fett Sperrung 260 #f7f2e6"
+   ],
+   "source": [
+    "RECHTSANWÄLTE · NOTARE"
+   ],
+   "translation": [
+    "ATTORNEYS AT LAW · NOTARIES"
+   ]
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Caslon Text 11 pt #183a2e"
+   ],
+   "source": [
+    "Dr. iur. Anna Keller"
+   ],
+   "translation": [
+    "Dr. iur. Anna Keller"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.6 pt fett Sperrung 220 #8c7038"
+   ],
+   "source": [
+    "RECHTSANWÄLTIN · PARTNERIN"
+   ],
+   "translation": [
+    "ATTORNEY AT LAW · PARTNER"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Fachgebiete",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 5.6 pt fett Sperrung 220 #8c7038"
+   ],
+   "source": [
+    "FACHGEBIETE"
+   ],
+   "translation": [
+    "PRACTICE AREAS"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Fachgebiete",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Caslon Text 7.2 pt kursiv #183a2e"
+   ],
+   "source": [
+    "Familienrecht · Erbrecht · Vertragsrecht"
+   ],
+   "translation": [
+    "Family law · Inheritance law · Contract law"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 70×14 mm",
+   "runs": [
+    "Source Sans 3 6.6 pt #183a2e"
+   ],
+   "source": [
+    "Bahnhofstrasse 21, 8400 Winterthur"
+   ],
+   "translation": [
+    "Bahnhofstrasse 21, 8400 Winterthur"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/42/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 70×14 mm",
+   "runs": [
+    "Source Sans 3 6.6 pt #183a2e"
+   ],
+   "source": [
+    "052 555 31 70 · anna.keller@keller-imhof.ch"
+   ],
+   "translation": [
+    "052 555 31 70 · anna.keller@keller-imhof.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/42/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 70×14 mm",
+   "runs": [
+    "Source Sans 3 6.6 pt #183a2e"
+   ],
+   "source": [
+    "keller-imhof.ch"
+   ],
+   "translation": [
+    "keller-imhof.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Front",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Design",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen",
+   "translation": "Gold frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Säule",
+   "kind": "name",
+   "page": 1,
+   "source": "Säule",
+   "translation": "Column",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Deckplatte",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckplatte",
+   "translation": "Abacus",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kapitell",
+   "kind": "name",
+   "page": 1,
+   "source": "Kapitell",
+   "translation": "Capital",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Volute",
+   "kind": "name",
+   "page": 1,
+   "source": "Volute",
+   "translation": "Volute",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Volutenauge",
+   "kind": "name",
+   "page": 1,
+   "source": "Volutenauge",
+   "translation": "Volute eye",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Schaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Schaft",
+   "translation": "Shaft",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kannelur",
+   "kind": "name",
+   "page": 1,
+   "source": "Kannelur",
+   "translation": "Fluting",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Basis oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Basis oben",
+   "translation": "Base top",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Basis unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Basis unten",
+   "translation": "Base bottom",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kanzleiname",
+   "kind": "name",
+   "page": 1,
+   "source": "Kanzleiname",
+   "translation": "Firm name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Goldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldlinie",
+   "translation": "Gold rule",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kanzleizusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Kanzleizusatz",
+   "translation": "Firm descriptor",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Back",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Text",
+   "translation": "Text",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Randstreifen",
+   "kind": "name",
+   "page": 2,
+   "source": "Randstreifen",
+   "translation": "Edge strip",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 2,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Fachgebiete",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Fachgebiete",
+   "translation": "Heading practice areas",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fachgebiete",
+   "kind": "name",
+   "page": 2,
+   "source": "Fachgebiete",
+   "translation": "Practice areas",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kanzlei",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kanzlei",
+   "translation": "Firm"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Label line"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

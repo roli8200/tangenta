@@ -1,0 +1,600 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Magazin-Reportage-Doppelseite.vte",
+ "sourceHash": "cec69205e73aa491",
+ "language": "en",
+ "title": {
+  "source": "Magazin-Reportage (Doppelseite)",
+  "translation": "Magazine feature spread"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8 pt fett Sperrung 220 #3e6b35"
+   ],
+   "source": [
+    "REPORTAGE · ALPWIRTSCHAFT"
+   ],
+   "translation": [
+    "FEATURE · ALPINE FARMING"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Titel",
+   "info": "Mengentext 153×36 mm",
+   "runs": [
+    "Merriweather 34 pt fett #1b1b1a"
+   ],
+   "source": [
+    "Ein Sommer"
+   ],
+   "translation": [
+    "A summer"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/8/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Titel",
+   "info": "Mengentext 153×36 mm",
+   "runs": [
+    "Merriweather 34 pt fett #1b1b1a"
+   ],
+   "source": [
+    "auf der Alp"
+   ],
+   "translation": [
+    "on the alp"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Lead",
+   "info": "Mengentext 145×24 mm",
+   "runs": [
+    "Merriweather 10.6 pt kursiv #1b1b1a"
+   ],
+   "source": [
+    "Hundert Tage, sechzig Kühe, ein Kupferkessel: Auf der Alp Hinterberg macht Familie Gerber jeden Morgen Käse wie vor hundert Jahren. Ein Besuch zwischen Melkstand und Käsekeller."
+   ],
+   "translation": [
+    "A hundred days, sixty cows, one copper cauldron: on the Hinterberg alp, the Gerber family makes cheese every morning just as it was made a hundred years ago. A visit between milking parlour and cheese cellar."
+   ],
+   "style": "Lead"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Autor",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.2 pt fett Sperrung 160 #5f625c"
+   ],
+   "source": [
+    "TEXT: ANNA MEIER · BILDER: LUKAS FREI"
+   ],
+   "translation": [
+    "TEXT: ANNA MEIER · PHOTOS: LUKAS FREI"
+   ],
+   "style": "Autor"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Um halb fünf ist die Nacht über der Alp Hinterberg noch kühl. Im Stall brennt eine einzelne Lampe, die Melkmaschine summt, und draussen warten sechzig Kühe geduldig, bis sie an der Reihe sind. Ueli Gerber verbringt diesen Sommer zum siebzehnten Mal hier oben."
+   ],
+   "translation": [
+    "At half past four, the night over the Hinterberg alp is still cool. A single lamp burns in the barn, the milking machine hums, and outside sixty cows wait patiently for their turn. Ueli Gerber is spending his seventeenth summer up here."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Von Mitte Juni bis Mitte September lebt die Familie auf 1600 Metern über Meer. Die Kühe gehören Bauern aus dem Tal; auf der Alp fressen sie Kräuter und Blumen, die es unten nicht gibt. Genau das schmeckt man später im Käse."
+   ],
+   "translation": [
+    "From mid-June to mid-September the family lives 1,600 metres above sea level. The cows belong to farmers in the valley; up here they graze on herbs and flowers that do not grow further down. You can taste exactly that in the cheese."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Nach dem Melken fliesst die Milch in den grossen Kupferkessel über dem Holzfeuer. Ueli erwärmt sie langsam, gibt Lab dazu und wartet. Wenn die Milch fest geworden ist, zerschneidet er sie mit der Käseharfe in Körner, so klein wie Weizen. Dann rührt er eine gute Stunde lang bei steigender Wärme. Wann der Bruch bereit ist, spürt er in den Händen – das lernt man in keinem Kurs."
+   ],
+   "translation": [
+    "After milking, the milk flows into the big copper cauldron over the wood fire. Ueli warms it slowly, adds rennet and waits. Once the milk has set, he cuts it with the cheese harp into grains as small as wheat. Then he stirs for a good hour as the heat rises. He feels in his hands when the curd is ready – no course can teach that."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Am späten Vormittag hebt er die Masse mit einem Tuch aus dem Kessel und presst sie in runde Holzformen. Im kühlen Keller nebenan liegen schon über hundert Laibe auf den Brettern. Jeden Tag reibt Ueli ihre Rinde mit Salzwasser ein, damit sie gleichmässig reifen."
+   ],
+   "translation": [
+    "In the late morning he lifts the mass out of the cauldron in a cloth and presses it into round wooden moulds. In the cool cellar next door, over a hundred wheels already lie on the boards. Every day Ueli rubs their rind with brine so that they ripen evenly."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Seine Frau Marianne kümmert sich um das Jungvieh, das Holz und die Gäste, die auf dem Wanderweg vorbeikommen und ein Stück Alpkäse kaufen. Die Kinder hüten in den Ferien die Ziegen. Es ist ein Leben nach dem Wetter, nicht nach der Uhr."
+   ],
+   "translation": [
+    "His wife Marianne looks after the young cattle, the firewood and the hikers who pass by and buy a piece of alpine cheese. In the holidays the children herd the goats. It is a life led by the weather, not by the clock."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Ende September, wenn die Kühe geschmückt ins Tal ziehen, ist der Keller voll. Die besten Laibe reifen noch bis zum Frühling. «Dann schmeckt man den ganzen Sommer», sagt Ueli. ■"
+   ],
+   "translation": [
+    "At the end of September, when the decorated cows walk down to the valley, the cellar is full. The best wheels ripen until spring. “Then you can taste the whole summer,” says Ueli. ■"
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Zitat",
+   "info": "Mengentext 153×21 mm",
+   "runs": [
+    "Merriweather 13 pt kursiv #3e6b35"
+   ],
+   "source": [
+    "«Man gewöhnt sich ans frühe Aufstehen – aber nie an diese Stille.»"
+   ],
+   "translation": [
+    "“You get used to getting up early – but never to this silence.”"
+   ],
+   "style": "Zitat"
+  },
+  {
+   "key": "text/14/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Zitat",
+   "info": "Mengentext 153×21 mm",
+   "runs": [
+    "Fira Sans 7.2 pt fett Sperrung 160 #5f625c"
+   ],
+   "source": [
+    "UELI GERBER, SENN AUF DER ALP HINTERBERG"
+   ],
+   "translation": [
+    "UELI GERBER, CHEESEMAKER ON THE HINTERBERG ALP"
+   ],
+   "style": "Zitat Quelle"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Bildlegende 1",
+   "info": "Mengentext 100.333×10 mm",
+   "runs": [
+    "Fira Sans 7 pt #5f625c"
+   ],
+   "source": [
+    "Sechzig Kühe aus dem Tal verbringen den Sommer auf der Alp Hinterberg."
+   ],
+   "translation": [
+    "Sixty cows from the valley spend the summer on the Hinterberg alp."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Bildlegende 2",
+   "info": "Mengentext 47.6667×14 mm",
+   "runs": [
+    "Fira Sans 7 pt #5f625c"
+   ],
+   "source": [
+    "Jeder Laib wird täglich gewendet und mit Salzwasser eingerieben."
+   ],
+   "translation": [
+    "Every wheel is turned daily and rubbed with brine."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.2 pt fett Sperrung 120 #5f625c"
+   ],
+   "source": [
+    "42   SELVA · OKTOBER [YYYY]"
+   ],
+   "translation": [
+    "42   SELVA · OCTOBER [YYYY]"
+   ],
+   "style": "Seitenzahl",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite rechts",
+   "object": "Bildlegende gross",
+   "info": "Mengentext 112×14 mm",
+   "runs": [
+    "Fira Sans 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Morgens am Kupferkessel: Ueli Gerber rührt den Bruch, bis er die richtige Festigkeit hat."
+   ],
+   "translation": [
+    "Morning at the copper cauldron: Ueli Gerber stirs the curd until it is just firm enough."
+   ],
+   "style": "Bildlegende hell"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Seite links",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite links",
+   "translation": "Left page",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Bild Alpkäserei links",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Alpkäserei links",
+   "translation": "Alpine dairy photo left",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bild Alpkäserei links Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Alpkäserei links Rahmen",
+   "translation": "Alpine dairy photo left frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Verlauf Bildlegende",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf Bildlegende",
+   "translation": "Caption gradient",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Linie Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Rubrik",
+   "translation": "Section rule",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Section heading",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lead",
+   "kind": "name",
+   "page": 1,
+   "source": "Lead",
+   "translation": "Lead",
+   "info": "Text"
+  },
+  {
+   "key": "name/Autor",
+   "kind": "name",
+   "page": 1,
+   "source": "Autor",
+   "translation": "Author",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Grundtext",
+   "kind": "name",
+   "page": 1,
+   "source": "Grundtext",
+   "translation": "Body text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Zitat",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Zitat",
+   "translation": "Quote rule",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zitat",
+   "kind": "name",
+   "page": 1,
+   "source": "Zitat",
+   "translation": "Quote",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild Kühe",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Kühe",
+   "translation": "Cows photo",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Käsekeller",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Käsekeller",
+   "translation": "Cheese cellar photo",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bildlegende 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildlegende 1",
+   "translation": "Caption 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bildlegende 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildlegende 2",
+   "translation": "Caption 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Page number",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seite rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite rechts",
+   "translation": "Right page",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild Alpkäserei rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Alpkäserei rechts",
+   "translation": "Alpine dairy photo right",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bild Alpkäserei rechts Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Alpkäserei rechts Rahmen",
+   "translation": "Alpine dairy photo right frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bildlegende gross",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildlegende gross",
+   "translation": "Main caption",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenzahl rechts",
+   "translation": "Page number right",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Title"
+  },
+  {
+   "key": "style/paragraph/Lead",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lead",
+   "translation": "Lead"
+  },
+  {
+   "key": "style/paragraph/Autor",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Autor",
+   "translation": "Author"
+  },
+  {
+   "key": "style/paragraph/Grundtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Grundtext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Zitat",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zitat",
+   "translation": "Quote"
+  },
+  {
+   "key": "style/paragraph/Zitat Quelle",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zitat Quelle",
+   "translation": "Quote source"
+  },
+  {
+   "key": "style/paragraph/Bildlegende",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildlegende",
+   "translation": "Caption"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl",
+   "translation": "Page number"
+  },
+  {
+   "key": "style/paragraph/Bildlegende hell",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildlegende hell",
+   "translation": "Caption light"
+  }
+ ]
+}

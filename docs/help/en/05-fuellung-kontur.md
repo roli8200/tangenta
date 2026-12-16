@@ -232,6 +232,6 @@ The **Attributes Eyedropper** transfers entire properties from one object to oth
 
 `Ctrl`+click picks up a new source object, `Esc` finishes.
 
-### Copying properties
+### Copying properties {#dlg-copy-properties}
 
 **Edit > Copy Properties From …** transfers properties specifically to the selected objects: check **Outline pen (width, line style, arrows)**, **Outline color**, **Fill**, and/or **Text properties**, and then click the object the properties come from.

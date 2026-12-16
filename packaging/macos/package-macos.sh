@@ -31,6 +31,8 @@ fi
 mkdir -p "$APP/Contents/Frameworks" "$APP/Contents/Resources/licenses"
 unzip -p "$ORT_PKG" runtimes/osx-arm64/native/libonnxruntime.dylib > "$APP/Contents/Frameworks/libonnxruntime.dylib"
 unzip -p "$ORT_PKG" LICENSE > "$APP/Contents/Resources/licenses/ONNXRuntime-MIT.txt"
+cp "$(dirname "$0")/../../third_party/tweetnacl/LICENSE" "$APP/Contents/Resources/licenses/TweetNaCl-PublicDomain.txt"
+cp "$(dirname "$0")/../LICENSE-RealESRGAN.txt" "$APP/Contents/Resources/licenses/RealESRGAN-BSD-3-Clause.txt"
 
 # Zusätze (ROKA 04.12.2026), nicht im Repo: TANGENTA_EXTRAS (Vorgabe <build-ordner>/extras) mit
 #   fonts/   Inhalt von build/fonts-cache (tools/fonts/fetch_fonts.py, mit fonts-index.json)
@@ -72,7 +74,8 @@ rm -rf "$STAGE"
 echo "$DMG"
 
 # --- Installationspaket (.pkg, ROKA 04.12.2026): Programm plus wählbare Teile unter «Anpassen» ---
-#   Vorlagen    -> /Library/Application Support/Tangenta/Vorlagen (globaler Vorlagenordner)
+#   Vorlagen    -> /Library/Application Support/Tangenta/Vorlagen/<sprache> (globaler Vorlagenordner; de, en, fr, it,
+#                  TANGENTA zeigt die der Oberflächensprache)
 #   Schriften   -> /Library/Fonts/TANGENTA (für alle Programme)
 #   KI-Modelle  -> /Library/Application Support/Tangenta/models
 # Ohne MACOS_INSTALLER_IDENTITY («Developer ID Installer») unsigniert. Ergebnis: TANGENTA-<version>-macos.pkg
@@ -85,8 +88,13 @@ pkgbuild --root "$PKGW/app" --install-location /Applications --identifier ch.tan
     --version "$VERSION" "$PKGW/parts/app.pkg"
 CHOICES=""
 OUTLINE=""
-part() { # part <kennung> <stage> <titel> <beschreibung>
-    pkgbuild --root "$2" --install-location / --identifier "ch.tangenta.$1" --version "$VERSION" "$PKGW/parts/$1.pkg"
+part() { # part <kennung> <stage> <titel> <beschreibung>; PART_SCRIPTS: Ordner mit preinstall/postinstall
+    if [ -n "${PART_SCRIPTS:-}" ]; then
+        pkgbuild --root "$2" --install-location / --identifier "ch.tangenta.$1" --version "$VERSION" --scripts "$PART_SCRIPTS" \
+            "$PKGW/parts/$1.pkg"
+    else
+        pkgbuild --root "$2" --install-location / --identifier "ch.tangenta.$1" --version "$VERSION" "$PKGW/parts/$1.pkg"
+    fi
     CHOICES="$CHOICES
     <choice id=\"$1\" title=\"$3\" description=\"$4\" start_selected=\"true\">
         <pkg-ref id=\"ch.tangenta.$1\"/>
@@ -96,8 +104,23 @@ part() { # part <kennung> <stage> <titel> <beschreibung>
 }
 S="$PKGW/vorlagen/Library/Application Support/Tangenta/Vorlagen"
 mkdir -p "$S"
-(cd "$SRC/packaging/templates" && find . -name '*.vte' | while read -r f; do mkdir -p "$S/$(dirname "$f")"; cp "$f" "$S/$f"; done)
-part vorlagen "$PKGW/vorlagen" "Vorlagen" "Mitgelieferte Vorlagen im globalen Vorlagenordner"
+(cd "$SRC/packaging/templates" && find de en fr it -name '*.vte' | while read -r f; do mkdir -p "$S/$(dirname "$f")"; cp "$f" "$S/$f"; done)
+# Ein .pkg entfernt keine Dateien der Vorversion: vorher die Vorlagen löschen, die das Teilpaket zuletzt
+# installiert hat (Beleg in pkgutil, bis 0.94 ohne Sprachebene); von der IT dazugelegte Dateien bleiben.
+mkdir -p "$PKGW/vorlagen-scripts"
+cat > "$PKGW/vorlagen-scripts/preinstall" <<'EOF'
+#!/bin/sh
+base="Library/Application Support/Tangenta/Vorlagen/"
+pkgutil --files ch.tangenta.vorlagen 2>/dev/null | sed 's|^\./||' | sort -r | while IFS= read -r f; do
+    case "$f" in
+        "$base"*.vte) rm -f "/$f" ;;
+        "$base"?*) [ -d "/$f" ] && rmdir "/$f" 2>/dev/null ;;
+    esac
+done
+exit 0
+EOF
+chmod 755 "$PKGW/vorlagen-scripts/preinstall"
+PART_SCRIPTS="$PKGW/vorlagen-scripts" part vorlagen "$PKGW/vorlagen" "Vorlagen" "Mitgelieferte Vorlagen im globalen Vorlagenordner (Deutsch, Englisch, Französisch, Italienisch)"
 if [ -f "$EXTRAS/fonts/fonts-index.json" ]; then
     python3 - "$EXTRAS/fonts" "$PKGW/schriften/Library/Fonts/TANGENTA" <<'PY'
 import json, os, shutil, sys
@@ -119,7 +142,7 @@ if ls "$EXTRAS/models/"*.onnx >/dev/null 2>&1; then
     for m in "$EXTRAS/models/"*.onnx; do
         case "$(basename "$m")" in adain-*) ;; *) cp "$m" "$M/" ;; esac
     done
-    part modelle "$PKGW/modelle" "KI-Modelle" "Bild freistellen, Strichzeichnung, Skizze und Tiefe ohne Internet"
+    part modelle "$PKGW/modelle" "KI-Modelle" "Bild freistellen, Strichzeichnung, Skizze, Tiefe und Hochrechnen ohne Internet"
 fi
 cat > "$PKGW/distribution.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>

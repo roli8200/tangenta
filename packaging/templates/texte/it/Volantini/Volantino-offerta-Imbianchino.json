@@ -1,0 +1,1040 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Angebotsflyer-Malergeschaeft.vte",
+  "sourceHash": "1cf5fbe9bb0f5892",
+  "language": "it",
+  "title": {
+    "source": "Angebotsflyer Handwerk (Malergeschäft)",
+    "translation": "Volantino offerta – Artigianato (imbianchino)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 12 pt fett #3D5340"
+      ],
+      "source": [
+        "Malerei Keller"
+      ],
+      "translation": [
+        "Pittura Fontana"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 5.5 pt Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "SEIT 1972 · FRAUENFELD"
+      ],
+      "translation": [
+        "DAL 1972 · BELLINZONA"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "AKTION"
+      ],
+      "translation": [
+        "AZIONE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Rabatt",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 22 pt fett #FFFFFF"
+      ],
+      "source": [
+        "–15 %"
+      ],
+      "translation": [
+        "–15%"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 6.5 pt #FFFFFF"
+      ],
+      "source": [
+        "bis 31. Mai"
+      ],
+      "translation": [
+        "fino al 31 maggio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 30 pt fett #3D5340"
+      ],
+      "source": [
+        "Frische Farbe"
+      ],
+      "translation": [
+        "Colori freschi"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 30 pt fett #C8553D"
+      ],
+      "source": [
+        "fürs Frühjahr."
+      ],
+      "translation": [
+        "per la primavera."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Angebot Text",
+      "info": "Mengentext 124×18 mm",
+      "runs": [
+        "Fira Sans 10 pt #263028"
+      ],
+      "source": [
+        "15 % Rabatt auf alle Innenmalerarbeiten, die Sie bis Ende Mai [YYYY] bei uns bestellen."
+      ],
+      "translation": [
+        "Sconto del 15% su tutti i lavori di pittura interna ordinati entro fine maggio [YYYY]."
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #263028"
+      ],
+      "source": [
+        "Kostenlose Farbberatung bei Ihnen zu Hause"
+      ],
+      "translation": [
+        "Consulenza colori gratuita a domicilio"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #263028"
+      ],
+      "source": [
+        "Möbel abdecken, schützen und wieder einräumen"
+      ],
+      "translation": [
+        "Mobili coperti, protetti e rimessi a posto"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #263028"
+      ],
+      "source": [
+        "Lösemittelarme Farben – sofort wieder bewohnbar"
+      ],
+      "translation": [
+        "Pitture povere di solventi – locali subito abitabili"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 14 pt fett #FFFFFF"
+      ],
+      "source": [
+        "071 722 18 40"
+      ],
+      "translation": [
+        "091 722 18 40"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #DCE6D9"
+      ],
+      "source": [
+        "www.malerei-keller.ch"
+      ],
+      "translation": [
+        "www.pittura-fontana.ch"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 20 pt fett #3D5340"
+      ],
+      "source": [
+        "So einfach geht's"
+      ],
+      "translation": [
+        "Ecco come funziona"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #263028"
+      ],
+      "source": [
+        "Anrufen"
+      ],
+      "translation": [
+        "Chiamata"
+      ]
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Fira Sans 8 pt #6A716B"
+      ],
+      "source": [
+        "Termin für die kostenlose Besichtigung vereinbaren."
+      ],
+      "translation": [
+        "Fissare un appuntamento per il sopralluogo gratuito."
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #263028"
+      ],
+      "source": [
+        "Offerte"
+      ],
+      "translation": [
+        "Preventivo"
+      ]
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Fira Sans 8 pt #6A716B"
+      ],
+      "source": [
+        "Innert 48 Stunden mit Fixpreis – ohne Überraschungen."
+      ],
+      "translation": [
+        "Entro 48 ore a prezzo fisso – senza sorprese."
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #263028"
+      ],
+      "source": [
+        "Fertig"
+      ],
+      "translation": [
+        "Fatto"
+      ]
+    },
+    {
+      "key": "text/41/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Fira Sans 8 pt #6A716B"
+      ],
+      "source": [
+        "Wir malen, räumen auf und Sie geniessen Ihr neues Zuhause."
+      ],
+      "translation": [
+        "Dipingiamo, riordiniamo e Lei si gode la nuova casa."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Preise",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 14 pt fett #3D5340"
+      ],
+      "source": [
+        "Preisbeispiele"
+      ],
+      "translation": [
+        "Esempi di prezzi"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Zimmer bis 15 m²\tab 690.–"
+      ],
+      "translation": [
+        "Locale fino a 15 m²\tda 690.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Wohnung 3½ Zimmer\tab 3 450.–"
+      ],
+      "translation": [
+        "Appartamento 3½ locali\tda 3’450.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Treppenhaus EFH\tab 1 280.–"
+      ],
+      "translation": [
+        "Vano scale, casa unifamiliare\tda 1’280.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Fensterrahmen innen\tab 85.–/Stk."
+      ],
+      "translation": [
+        "Telaio finestra, interno\tda 85.–/pz."
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 6.5 pt #6A716B"
+      ],
+      "source": [
+        "Preise in CHF inkl. MWST, Material und Abdeckarbeiten."
+      ],
+      "translation": [
+        "Prezzi in CHF, IVA, materiale e lavori di copertura inclusi."
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Rabatt Hinweis",
+      "info": "Mengentext 70×8 mm",
+      "runs": [
+        "Fira Sans 6.5 pt kursiv #C8553D"
+      ],
+      "source": [
+        "Aktionsrabatt wird von diesen Preisen abgezogen."
+      ],
+      "translation": [
+        "Lo sconto promozionale viene dedotto da questi prezzi."
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gutschein Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7.5 pt fett Sperrung 300 #C8553D"
+      ],
+      "source": [
+        "GUTSCHEIN"
+      ],
+      "translation": [
+        "BUONO"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gutschein Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 13 pt fett #3D5340"
+      ],
+      "source": [
+        "15 % auf Ihren Malerauftrag"
+      ],
+      "translation": [
+        "15% sui lavori di pittura"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gutschein Bedingungen",
+      "info": "Mengentext 80×10 mm",
+      "runs": [
+        "Fira Sans 6.8 pt #6A716B"
+      ],
+      "source": [
+        "Bei Auftragserteilung abgeben. Gültig bis 31. Mai [YYYY], nicht kumulierbar."
+      ],
+      "translation": [
+        "Consegnare con l’ordine. Valido fino al 31 maggio [YYYY]; non cumulabile."
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "qr/54/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://www.malerei-keller.ch/aktion",
+      "translation": "https://www.pittura-fontana.ch/azione"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 6 pt #6A716B"
+      ],
+      "source": [
+        "Online anfragen"
+      ],
+      "translation": [
+        "Richiesta online"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 12 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Malerei Keller"
+      ],
+      "translation": [
+        "Pittura Fontana"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 5.5 pt Sperrung 120 #F2C9BE"
+      ],
+      "source": [
+        "SEIT 1972 · FRAUENFELD"
+      ],
+      "translation": [
+        "DAL 1972 · BELLINZONA"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 52×16 mm",
+      "runs": [
+        "Fira Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Malerei Keller GmbH"
+      ],
+      "translation": [
+        "Pittura Fontana Sagl"
+      ]
+    },
+    {
+      "key": "text/62/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 52×16 mm",
+      "runs": [
+        "Fira Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Zürcherstrasse 112 · 8500 Frauenfeld"
+      ],
+      "translation": [
+        "Via San Gottardo 112 · 6500 Bellinzona"
+      ]
+    },
+    {
+      "key": "text/62/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 52×16 mm",
+      "runs": [
+        "Fira Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "071 722 18 40 · info@malerei-keller.ch"
+      ],
+      "translation": [
+        "091 722 18 40 · info@pittura-fontana.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Wohnraum",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Wohnraum",
+      "translation": "Foto soggiorno",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Logo Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grund",
+      "translation": "Sfondo logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Malerei Keller",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Malerei Keller",
+      "translation": "Logo Pittura Fontana",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Pinsel Borsten",
+      "kind": "name",
+      "page": 1,
+      "source": "Pinsel Borsten",
+      "translation": "Setole pennello",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Pinsel Stiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Pinsel Stiel",
+      "translation": "Manico pennello",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nome logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Sottotitolo logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Störer",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer",
+      "translation": "Bollino",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Störer Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Kicker",
+      "translation": "Occhiello bollino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Rabatt",
+      "translation": "Sconto bollino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Datum",
+      "translation": "Data bollino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titolo 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titolo 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot Text",
+      "translation": "Testo offerta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Punto",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken",
+      "translation": "Spunta",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Vorteil",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil",
+      "translation": "Vantaggio",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Fascia in basso",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ablauf",
+      "translation": "Titolo fasi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Kreis",
+      "translation": "Fase 1 cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 1 Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Nr",
+      "translation": "Fase 1 n.",
+      "info": "Text"
+    },
+    {
+      "key": "names/Schritt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt {}",
+      "translation": "Fase {}",
+      "info": "Namensmuster für 3 Objekte (Schritt 1 … Schritt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Schritt 2 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Kreis",
+      "translation": "Fase 2 cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 2 Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Nr",
+      "translation": "Fase 2 n.",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Kreis",
+      "translation": "Fase 3 cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 3 Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Nr",
+      "translation": "Fase 3 n.",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Pinsel",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Pinsel",
+      "translation": "Foto pennello",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel Preise",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Preise",
+      "translation": "Titolo prezzi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preisliste",
+      "kind": "name",
+      "page": 2,
+      "source": "Preisliste",
+      "translation": "Listino prezzi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Hinweis",
+      "translation": "Nota prezzi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rabatt Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Rabatt Hinweis",
+      "translation": "Nota sconto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Schere",
+      "kind": "name",
+      "page": 2,
+      "source": "Schere",
+      "translation": "Forbici",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Grund",
+      "translation": "Sfondo buono",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gutschein Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Kicker",
+      "translation": "Occhiello buono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Titel",
+      "translation": "Titolo buono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Bedingungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Bedingungen",
+      "translation": "Condizioni buono",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code",
+      "translation": "Codice QR",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Text",
+      "translation": "Testo QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    }
+  ]
+}

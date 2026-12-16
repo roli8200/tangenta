@@ -1,0 +1,911 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Moodboard-Markenwelt.vte",
+  "sourceHash": "71f8571db94c675f",
+  "language": "en",
+  "title": {
+    "source": "Moodboard Markenwelt",
+    "translation": "Brand mood board"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 15 pt fett Sperrung 250 #8A9A7B"
+      ],
+      "source": [
+        "MOODBOARD  ·  MARKENWELT"
+      ],
+      "translation": [
+        "MOODBOARD  ·  BRAND STYLE"
+      ]
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 63 pt #2F3A32"
+      ],
+      "source": [
+        "Bistro Salbei"
+      ],
+      "translation": [
+        "Bistro Sage"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Leitidee",
+      "info": "Mengentext 124.354×31.75 mm",
+      "runs": [
+        "IBM Plex Sans 16.5 pt #2F3A32"
+      ],
+      "source": [
+        "Saisonale Küche, ruhige Farben, ehrliche Materialien – wie ein Sonntagmittag bei Freunden."
+      ],
+      "translation": [
+        "Seasonal cooking, calm colours, honest materials – like Sunday lunch with friends."
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Stichworte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 12.75 pt fett Sperrung 250 #A67B5B"
+      ],
+      "source": [
+        "STICHWORTE"
+      ],
+      "translation": [
+        "KEYWORDS"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Stichwort Text ruhig",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 16.5 pt #2F3A32"
+      ],
+      "source": [
+        "ruhig"
+      ],
+      "translation": [
+        "calm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Stichwort Text saisonal",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 16.5 pt #2F3A32"
+      ],
+      "source": [
+        "saisonal"
+      ],
+      "translation": [
+        "seasonal"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Stichwort Text handgemacht",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 16.5 pt #2F3A32"
+      ],
+      "source": [
+        "handgemacht"
+      ],
+      "translation": [
+        "handmade"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Stichwort Text warm",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 16.5 pt #2F3A32"
+      ],
+      "source": [
+        "warm"
+      ],
+      "translation": [
+        "warm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Stichwort Text natürlich",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 16.5 pt #2F3A32"
+      ],
+      "source": [
+        "natürlich"
+      ],
+      "translation": [
+        "natural"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farben Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 12.75 pt fett Sperrung 250 #A67B5B"
+      ],
+      "source": [
+        "FARBEN"
+      ],
+      "translation": [
+        "COLOURS"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbname Salbei",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 13.5 pt fett #2F3A32"
+      ],
+      "source": [
+        "Salbei"
+      ],
+      "translation": [
+        "Sage"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbwert Salbei",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 11.25 pt #6B6B63"
+      ],
+      "source": [
+        "#8A9A7B"
+      ],
+      "translation": [
+        "#8A9A7B"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbname Hafer",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 13.5 pt fett #2F3A32"
+      ],
+      "source": [
+        "Hafer"
+      ],
+      "translation": [
+        "Oat"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbwert Hafer",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 11.25 pt #6B6B63"
+      ],
+      "source": [
+        "#E8DFCF"
+      ],
+      "translation": [
+        "#E8DFCF"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbname Kürbis",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 13.5 pt fett #2F3A32"
+      ],
+      "source": [
+        "Kürbis"
+      ],
+      "translation": [
+        "Pumpkin"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbwert Kürbis",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 11.25 pt #6B6B63"
+      ],
+      "source": [
+        "#D9822B"
+      ],
+      "translation": [
+        "#D9822B"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbname Eiche",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 13.5 pt fett #2F3A32"
+      ],
+      "source": [
+        "Eiche"
+      ],
+      "translation": [
+        "Oak"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbwert Eiche",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 11.25 pt #6B6B63"
+      ],
+      "source": [
+        "#A67B5B"
+      ],
+      "translation": [
+        "#A67B5B"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbname Tinte",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 13.5 pt fett #2F3A32"
+      ],
+      "source": [
+        "Tinte"
+      ],
+      "translation": [
+        "Ink"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Farbwert Tinte",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 11.25 pt #6B6B63"
+      ],
+      "source": [
+        "#2F3A32"
+      ],
+      "translation": [
+        "#2F3A32"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Schriften Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 12.75 pt fett Sperrung 250 #A67B5B"
+      ],
+      "source": [
+        "SCHRIFTEN"
+      ],
+      "translation": [
+        "TYPEFACES"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Muster Titelschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 57 pt #2F3A32"
+      ],
+      "source": [
+        "Aa"
+      ],
+      "translation": [
+        "Aa"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Name Titelschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 14.25 pt fett #2F3A32"
+      ],
+      "source": [
+        "DM Serif Display"
+      ],
+      "translation": [
+        "DM Serif Display"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Zweck Titelschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 12.75 pt #6B6B63"
+      ],
+      "source": [
+        "Titel, Speisekarte"
+      ],
+      "translation": [
+        "Headings, menu"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Muster Grundschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 52.5 pt #2F3A32"
+      ],
+      "source": [
+        "Aa"
+      ],
+      "translation": [
+        "Aa"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Name Grundschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 14.25 pt fett #2F3A32"
+      ],
+      "source": [
+        "IBM Plex Sans"
+      ],
+      "translation": [
+        "IBM Plex Sans"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Zweck Grundschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Sans 12.75 pt #6B6B63"
+      ],
+      "source": [
+        "Texte, Preise"
+      ],
+      "translation": [
+        "Body text, prices"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Zitat",
+      "info": "Mengentext 60.8542×74.0833 mm",
+      "runs": [
+        "DM Serif Display 21.75 pt #FFFFFF"
+      ],
+      "source": [
+        "Wir kochen, was gerade wächst – und servieren es so, wie wir selbst gerne essen."
+      ],
+      "translation": [
+        "We cook what’s growing right now – and serve it the way we like to eat ourselves."
+      ]
+    },
+    {
+      "key": "text/47/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Moodboard",
+      "object": "Zitat",
+      "info": "Mengentext 60.8542×74.0833 mm",
+      "runs": [
+        "IBM Plex Sans 13.5 pt fett #E8DFCF"
+      ],
+      "source": [
+        "Team Bistro Salbei"
+      ],
+      "translation": [
+        "Team Bistro Sage"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Moodboard",
+      "kind": "name",
+      "page": 1,
+      "source": "Moodboard",
+      "translation": "Mood board",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik",
+      "translation": "Section",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leitidee",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitidee",
+      "translation": "Key idea",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stichworte Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichworte Titel",
+      "translation": "Keywords title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stichwort ruhig",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort ruhig",
+      "translation": "Keyword calm",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stichwort Text ruhig",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort Text ruhig",
+      "translation": "Keyword text calm",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stichwort saisonal",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort saisonal",
+      "translation": "Keyword seasonal",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stichwort Text saisonal",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort Text saisonal",
+      "translation": "Keyword text seasonal",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stichwort handgemacht",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort handgemacht",
+      "translation": "Keyword handmade",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stichwort Text handgemacht",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort Text handgemacht",
+      "translation": "Keyword text handmade",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stichwort warm",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort warm",
+      "translation": "Keyword warm",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stichwort Text warm",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort Text warm",
+      "translation": "Keyword text warm",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stichwort natürlich",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort natürlich",
+      "translation": "Keyword natural",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stichwort Text natürlich",
+      "kind": "name",
+      "page": 1,
+      "source": "Stichwort Text natürlich",
+      "translation": "Keyword text natural",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farben Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Farben Titel",
+      "translation": "Colours title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe Salbei",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Salbei",
+      "translation": "Colour sage",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbname Salbei",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbname Salbei",
+      "translation": "Colour name sage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbwert Salbei",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbwert Salbei",
+      "translation": "Colour value sage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe Hafer",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Hafer",
+      "translation": "Colour oat",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbname Hafer",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbname Hafer",
+      "translation": "Colour name oat",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbwert Hafer",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbwert Hafer",
+      "translation": "Colour value oat",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe Kürbis",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Kürbis",
+      "translation": "Colour pumpkin",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbname Kürbis",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbname Kürbis",
+      "translation": "Colour name pumpkin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbwert Kürbis",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbwert Kürbis",
+      "translation": "Colour value pumpkin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe Eiche",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Eiche",
+      "translation": "Colour oak",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbname Eiche",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbname Eiche",
+      "translation": "Colour name oak",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbwert Eiche",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbwert Eiche",
+      "translation": "Colour value oak",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe Tinte",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbe Tinte",
+      "translation": "Colour ink",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbname Tinte",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbname Tinte",
+      "translation": "Colour name ink",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbwert Tinte",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbwert Tinte",
+      "translation": "Colour value ink",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schriften Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schriften Titel",
+      "translation": "Typefaces title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Muster Titelschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Muster Titelschrift",
+      "translation": "Sample heading font",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Titelschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Titelschrift",
+      "translation": "Name heading font",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zweck Titelschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Zweck Titelschrift",
+      "translation": "Use heading font",
+      "info": "Text"
+    },
+    {
+      "key": "name/Muster Grundschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Muster Grundschrift",
+      "translation": "Sample body font",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Grundschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Grundschrift",
+      "translation": "Name body font",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zweck Grundschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Zweck Grundschrift",
+      "translation": "Use body font",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Gastraum",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Gastraum",
+      "translation": "Dining room image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Salbei",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Salbei",
+      "translation": "Sage image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Brot und Öl",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Brot und Öl",
+      "translation": "Bread and oil image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Teller",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Teller",
+      "translation": "Plate image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bild Materialien",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Materialien",
+      "translation": "Materials image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zitatfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Zitatfeld",
+      "translation": "Quote box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Anführungszeichen",
+      "translation": "Quotation mark",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 1,
+      "source": "Zitat",
+      "translation": "Quote",
+      "info": "Text"
+    }
+  ]
+}

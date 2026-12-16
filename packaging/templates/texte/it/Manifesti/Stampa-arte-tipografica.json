@@ -1,0 +1,477 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kunstdruck-Typografie.vte",
+ "sourceHash": "94b1f7f70864c2a2",
+ "language": "it",
+ "title": {
+  "source": "Typografischer Kunstdruck",
+  "translation": "Stampa d’arte tipografica"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 32 pt fett #151515"
+   ],
+   "source": [
+    "N° 07"
+   ],
+   "translation": [
+    "N. 07"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Serie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "SERIE «WORTE»"
+   ],
+   "translation": [
+    "SERIE «PAROLE»"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Gattung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Typografischer Kunstdruck"
+   ],
+   "translation": [
+    "Stampa d’arte tipografica"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Format",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "50 × 70 cm"
+   ],
+   "translation": [
+    "50 × 70 cm"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Papierangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Giclée auf Naturpapier"
+   ],
+   "translation": [
+    "Giclée su carta naturale"
+   ],
+   "style": "Papierangabe"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wort",
+   "info": "Grafiktext",
+   "runs": [
+    "Staatliches 925.26 pt #151515"
+   ],
+   "source": [
+    "MUT"
+   ],
+   "translation": [
+    "CORAGGIO"
+   ]
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Untertitel",
+   "info": "Mengentext 263.333×92 mm",
+   "runs": [
+    "Space Mono 30 pt #151515"
+   ],
+   "source": [
+    "Mut heisst nicht, keine Angst zu haben."
+   ],
+   "translation": [
+    "Coraggio non vuol dire non avere paura."
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/63/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Untertitel",
+   "info": "Mengentext 263.333×92 mm",
+   "runs": [
+    "Space Mono 30 pt #151515"
+   ],
+   "source": [
+    "Mut heisst, trotzdem loszugehen."
+   ],
+   "translation": [
+    "Vuol dire mettersi in cammino lo stesso."
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 14 pt fett #151515"
+   ],
+   "source": [
+    "Mut, der"
+   ],
+   "translation": [
+    "coraggio, il"
+   ],
+   "style": "Eintrag Kopf"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 12.5 pt kursiv #5b554d"
+   ],
+   "source": [
+    "Substantiv, maskulin"
+   ],
+   "translation": [
+    "sostantivo maschile"
+   ]
+  },
+  {
+   "key": "text/64/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 12.5 pt #151515"
+   ],
+   "source": [
+    "Die Kraft, etwas zu wagen, obwohl der Ausgang ungewiss ist. Wächst mit jedem Schritt, den man trotzdem macht."
+   ],
+   "translation": [
+    "La forza di osare qualcosa anche se l’esito è incerto. Cresce a ogni passo che si fa comunque."
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Vier Sprachen",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "MUT · COURAGE · CORAGGIO · CURASCHI"
+   ],
+   "translation": [
+    "MUT · COURAGE · CORAGGIO · CURASCHI"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Atelier",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Atelier Weissacker · Bern"
+   ],
+   "translation": [
+    "Atelier Campobianco · Lugano"
+   ],
+   "style": "Papierangabe"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kunstdruck",
+   "kind": "name",
+   "page": 1,
+   "source": "Kunstdruck",
+   "translation": "Stampa d’arte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Raster",
+   "translation": "Griglia",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rasterlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rasterlinie",
+   "translation": "Linea di griglia",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Passkreuz",
+   "kind": "name",
+   "page": 1,
+   "source": "Passkreuz",
+   "translation": "Crocino di registro",
+   "info": "Gruppe (14×)"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Forme",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Roter Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Roter Kreis",
+   "translation": "Cerchio rosso",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Barra",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Quadrato",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Testo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numero",
+   "info": "Text"
+  },
+  {
+   "key": "name/Serie",
+   "kind": "name",
+   "page": 1,
+   "source": "Serie",
+   "translation": "Serie",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gattung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gattung",
+   "translation": "Genere",
+   "info": "Text"
+  },
+  {
+   "key": "name/Format",
+   "kind": "name",
+   "page": 1,
+   "source": "Format",
+   "translation": "Formato",
+   "info": "Text"
+  },
+  {
+   "key": "name/Papierangabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Papierangabe",
+   "translation": "Indicazione carta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filetto di testa",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Wort",
+   "kind": "name",
+   "page": 1,
+   "source": "Wort",
+   "translation": "Parola",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wörterbuch-Eintrag",
+   "kind": "name",
+   "page": 1,
+   "source": "Wörterbuch-Eintrag",
+   "translation": "Voce di dizionario",
+   "info": "Text"
+  },
+  {
+   "key": "name/Vier Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Vier Sprachen",
+   "translation": "Quattro lingue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Atelier",
+   "kind": "name",
+   "page": 1,
+   "source": "Atelier",
+   "translation": "Atelier",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Untertitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Untertitel",
+   "translation": "Sottotitolo"
+  },
+  {
+   "key": "style/paragraph/Eintrag Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag Kopf",
+   "translation": "Voce titolo"
+  },
+  {
+   "key": "style/paragraph/Eintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag",
+   "translation": "Voce"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Riga di riferimento"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Indicazione"
+  },
+  {
+   "key": "style/paragraph/Papierangabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Papierangabe",
+   "translation": "Indicazione carta"
+  }
+ ]
+}

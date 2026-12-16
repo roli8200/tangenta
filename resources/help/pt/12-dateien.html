@@ -93,10 +93,10 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="abrindo-e-importando"><a name="abrindo-e-importando"></a>Abrindo e importando</h3>
+<h3 id="import"><a name="import"></a>Abrindo e importando</h3>
 <ul>
 <li><strong>Arquivo &gt; Abrir …</strong> (<code>Ctrl+O</code>) abre um arquivo como documento separado. Arquivos vetoriais (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) recebem um novo documento no tamanho de página deles; cada página do arquivo se torna uma página do documento. Imagens são abertas em um novo documento A4.</li>
-<li><strong>Arquivo &gt; Importar …</strong> (<code>Ctrl+I</code>) coloca um ou mais arquivos no documento atual. Um arquivo vetorial chega como grupo na página atual.</li>
+<li><strong>Arquivo &gt; Importar …</strong> (<code>Ctrl+I</code>) coloca um ou mais arquivos no documento atual. Um arquivo vetorial chega como grupo na página atual. Se ele tiver várias páginas (por exemplo, um PDF), o diálogo <strong>Importar páginas</strong> pergunta quais: <strong>Todas as páginas</strong>, <strong>Somente a página:</strong> ou <strong>Páginas de:</strong> … <strong>até</strong> …. Uma única página vai para a página atual; várias, como novas páginas depois dela; o que já existe permanece inalterado (veja <a href="#dlg-import-pages">Importar páginas</a>).</li>
 </ul>
 <p>Se um arquivo TANGENTA contiver o mesmo número de objeto mais de uma vez (por exemplo, vindo de um script que gera arquivos), o TANGENTA torna os números únicos ao abri-lo. Referências como texto no caminho, clones e conectores passam então a apontar para o objeto na mesma página. Uma mensagem informa quantos números e referências foram ajustados; verifique o documento e salve-o. O texto no caminho só segue um caminho na mesma página ou na página mestre.</p>
 <p>Arquivos vetoriais são lidos como curvas e texto editáveis. Se faltarem fontes usadas no arquivo, o TANGENTA pergunta se deve substituí-las ou convertê-las em curvas (veja <a href="06-text.html#dlg-font-match">Substituição de fontes ao abrir</a>).</p>
@@ -130,9 +130,86 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h3 id="dlg-import-pages"><a name="dlg-import-pages"></a>Importar páginas</h3>
+<p>Se você importar com <strong>Arquivo &gt; Importar …</strong> um arquivo com várias páginas (PDF, AI, CDR …), a caixa de diálogo <strong>Importar páginas</strong> pergunta: "‹arquivo› tem n páginas. Quais devem ser importadas?"</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Todas as páginas</strong></td>
+<td>cada página do arquivo vira uma nova página depois da atual</td>
+</tr>
+<tr>
+<td><strong>Somente a página:</strong></td>
+<td>uma página; ela vai como grupo para a página atual</td>
+</tr>
+<tr>
+<td><strong>Páginas de:</strong> … <strong>até</strong> …</td>
+<td>um intervalo; várias páginas vão como novas páginas depois da atual</td>
+</tr>
+</tbody>
+</table>
+<p>Se o arquivo tiver de virar um documento próprio, abra-o com <strong>Arquivo &gt; Abrir …</strong> em vez de importá-lo.</p>
 <h3 id="cdr"><a name="cdr"></a>Arquivos do CorelDRAW (CDR, CMX)</h3>
 <p>O TANGENTA abre arquivos CDR e CMX diretamente, sem nenhum programa adicional. Ele importa curvas, preenchimentos (inclusive preenchimentos gradientes e preenchimentos de malha), contornos, transparência, conteúdos de PowerClip (como SuperClip no TANGENTA), texto, camadas e todas as páginas.</p>
 <p>Ao exportar, escolha entre <strong>CDR – desenho vetorial (versão 16, X6)</strong> e <strong>CDR – desenho vetorial (versão 13, X3)</strong> como tipo de arquivo. São gravados curvas, preenchimentos, contornos, camadas e páginas.</p>
+<h2 id="dlg-place-page"><a name="dlg-place-page"></a>Colocar página</h2>
+<p>Com <strong>Arquivo &gt; Colocar página …</strong> (também em <strong>Editar</strong>), você coloca uma página deste ou de outro documento do TANGENTA como <strong>objeto vinculado</strong> na página atual, de forma parecida com um arquivo colocado em um programa de diagramação. O objeto mostra a página com todos os objetos como vetores e a acompanha automaticamente: quando você altera a página de origem, o objeto muda junto.</p>
+<ol>
+<li>Escolha <strong>Este documento</strong> ou <strong>Outro arquivo:</strong> e, com <strong>Procurar …</strong>, um documento (.vek).</li>
+<li>Escolha a página na lista com as imagens de visualização. Páginas que mostrariam a si mesmas (por exemplo a página atual) ficam bloqueadas.</li>
+<li><strong>Colocar</strong> coloca a página em tamanho original no centro da página atual.</li>
+</ol>
+<p>O objeto pode ser movido, dimensionado, girado e inclinado como qualquer outro; o conteúdo é distorcido junto. No <a href="11-seiten-ebenen.html#docker-objects">Gerenciador de objetos</a>, ele se chama, por exemplo, "Página 3 de flyer.vek".</p>
+<p><strong>Barra de propriedades</strong> (objeto selecionado):</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origem</td>
+<td>nome do arquivo ou "Este documento"; em vermelho quando a origem está faltando (a dica de ferramenta mostra o caminho completo)</td>
+</tr>
+<tr>
+<td>Lista de páginas</td>
+<td>mostra outra página da mesma origem (um passo de desfazer)</td>
+</tr>
+<tr>
+<td>Recortar na página</td>
+<td>ativado: a moldura é a página de origem; desativado: a moldura é o retângulo delimitador do conteúdo</td>
+</tr>
+<tr>
+<td>Incluir os objetos da página mestre</td>
+<td>mostra também os objetos da página mestre da origem (padrão: ativado)</td>
+</tr>
+<tr>
+<td><strong>Editar origem</strong></td>
+<td>este documento: vai para a página de origem; outro arquivo: abre-o no TANGENTA. Um clique duplo no objeto tem o mesmo efeito</td>
+</tr>
+<tr>
+<td><strong>Atualizar</strong></td>
+<td>recarrega o arquivo de origem</td>
+</tr>
+<tr>
+<td><strong>Desvincular</strong></td>
+<td>substitui o objeto por um grupo de cópias editáveis dos objetos de origem, no mesmo lugar e no mesmo tamanho; se o conteúdo ultrapassar a moldura, um SuperClip o recorta como antes. Um passo de desfazer</td>
+</tr>
+</tbody>
+</table>
+<p>O preenchimento e o contorno do objeto funcionam como fundo e linha de moldura da página colocada; um objeto novo não tem nenhum dos dois.</p>
+<p><strong>Outros arquivos:</strong> é salvo o caminho relativo ao documento (e, como reserva, também o absoluto); se você mover os dois arquivos juntos, o vínculo continua valendo. O TANGENTA observa o arquivo: quando você o salva (também a partir do TANGENTA), o TANGENTA recarrega a página colocada; se o documento não estiver em primeiro plano no momento, isso acontece no mais tardar quando você voltar a ele. O documento guarda o último estado visto da origem. <strong>Se o arquivo estiver faltando</strong>, o objeto mostra esse estado com um sinal de aviso laranja "Arquivo ausente"; a barra de status informa isso ao abrir, e a comprovação em <strong>Compartilhar como PDF</strong> também. Se a página estiver faltando na origem, aparece uma cruz vermelha.</p>
+<p><strong>Autorreferência:</strong> uma página não pode mostrar a si mesma, nem diretamente nem por meio de outras páginas ou arquivos (A mostra B, B mostra A). O TANGENTA recusa isso ao colocar; se um círculo assim já existir em um arquivo, o objeto fica vazio e leva o sinal de aviso "A página mostra a si mesma".</p>
+<p><strong>Idiomas:</strong> se a página de origem tiver versões de idioma (veja <a href="11-seiten-ebenen.html#languages">Documentos multilíngues</a>), o objeto mostra a versão no idioma que o documento está mostrando ou gerando no momento; se ela não existir, o original. Números de página e variáveis de texto na página de origem mostram os valores do seu próprio documento.</p>
+<p><strong>Saída:</strong> PDF, SVG, impressão e as demais exportações geram a página colocada como vetores, e o texto continua sendo texto (como no restante do documento). <strong>Reunir para saída</strong> copia junto os documentos vinculados.</p>
 <h2 id="salvando"><a name="salvando"></a>Salvando</h2>
 <ul>
 <li><strong>Arquivo &gt; Salvar</strong> (<code>Ctrl+S</code>) salva no formato TANGENTA <code>.vek</code>.</li>
@@ -141,11 +218,54 @@ a { color: #1f5fae; }
 <p>Arquivos TANGENTA (<code>.vek</code>) são arquivos ZIP; as imagens inseridas são armazenadas neles sem alteração. Em <strong>Ferramentas &gt; Opções &gt; Área de trabalho &gt; Salvar</strong>, ative <strong>Criar cópia de backup ao salvar</strong>.</p>
 <p>No Windows, você pode definir em <strong>Ferramentas &gt; Opções &gt; Global &gt; Filtros &gt; Associar</strong> que arquivos <code>.vek</code> sejam abertos no TANGENTA com um clique duplo.</p>
 <h2 id="templates"><a name="templates"></a>Modelos</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-template">Criar e distribuir um modelo</a>.</p>
+</blockquote>
 <p>Um modelo (extensão <strong>.vte</strong>) é um documento a partir do qual você cria novos documentos repetidamente: papel timbrado, um calendário, um folheto com layout fixo. Ele se comporta como um modelo do Word:</p>
 <ul>
 <li><strong>Arquivo &gt; Salvar como modelo …</strong> armazena uma cópia do documento como modelo na sua <strong>própria pasta de modelos</strong> (padrão "TANGENTA-Vorlagen" em Documentos), com uma imagem de visualização da primeira página. Uma subpasta se torna uma categoria no diálogo de modelos. O documento aberto mantém seu nome.</li>
-<li><strong>Arquivo &gt; Novo a partir de modelo …</strong> (também na página inicial) abre o <strong>diálogo de modelos</strong>: categorias à esquerda (Folhetos, Convites, Cartões de visita …, além de "Todos os modelos" e "Meus modelos"), os modelos como blocos com imagens de visualização à direita, um campo de pesquisa no alto. Um clique duplo ou <strong>Novo documento</strong> abre um <strong>documento novo, sem título</strong> com o conteúdo do modelo; o próprio modelo permanece inalterado. <strong>Procurar …</strong> escolhe um modelo ou desenho de outra pasta. Um clique duplo em um arquivo .vte no Explorer também gera um novo documento.</li>
+<li><strong>Arquivo &gt; Novo a partir de modelo …</strong> (também na página inicial) abre o <a href="#dlg-templates">diálogo de modelos</a>. Ele cria a partir do modelo escolhido um <strong>documento novo, sem título</strong>; o próprio modelo permanece inalterado. Um clique duplo em um arquivo .vte no Explorer também gera um novo documento.</li>
 </ul>
+<h3 id="dlg-templates"><a name="dlg-templates"></a>O diálogo de modelos</h3>
+<p>O diálogo <strong>Novo a partir de modelo</strong> (título "Escolher um modelo"):</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Categorias à esquerda</td>
+<td><strong>Todos os modelos</strong>, as categorias (subpastas das pastas de modelos, por exemplo Folhetos, Convites, Cartões de visita) e <strong>Meus modelos</strong></td>
+</tr>
+<tr>
+<td><strong>Procurar …</strong> no canto superior direito</td>
+<td>filtra os modelos pelo texto de pesquisa</td>
+</tr>
+<tr>
+<td>Blocos</td>
+<td>os modelos com imagem de visualização; os modelos próprios estão marcados com "modelo próprio". Um clique duplo abre o modelo como novo documento</td>
+</tr>
+<tr>
+<td>Linha inferior</td>
+<td>de quais pastas vêm os modelos (para todos os usuários e próprios, como links) e onde as pastas são configuradas (<strong>Ferramentas &gt; Opções … &gt; Global &gt; Modelos</strong>)</td>
+</tr>
+<tr>
+<td><strong>Procurar …</strong></td>
+<td>escolhe um modelo (.vte) ou um desenho (.vek) de outra pasta</td>
+</tr>
+<tr>
+<td><strong>Novo documento</strong></td>
+<td>abre o modelo marcado como novo documento</td>
+</tr>
+</tbody>
+</table>
+<p>Se ainda não houver modelos, aparece uma dica de como criar os seus próprios com <strong>Arquivo &gt; Salvar como modelo …</strong>.</p>
+<h3 id="modelos-em-v-rios-idiomas"><a name="modelos-em-v-rios-idiomas"></a>Modelos em vários idiomas</h3>
+<p>Os modelos incluídos existem em alemão, inglês, francês e italiano; quais idiomas são instalados você escolhe na instalação (veja <a href="01-erste-schritte.html">Instalação</a>). Para isso, a pasta de modelos tem uma subpasta por idioma, com o código do idioma (<code>de</code>, <code>en</code>, <code>fr</code>, <code>it</code> e também <code>es</code>, <code>pt</code>, <code>zh</code>), e dentro dela as categorias. O diálogo de modelos mostra apenas os modelos no idioma da interface; se não houver, os em inglês; caso contrário, os em alemão. Subpastas com outro nome são categorias comuns; portanto, os seus próprios modelos sempre aparecem.</p>
+<p>Um documento criado a partir de um modelo memoriza o idioma dele: os campos de data escrevem meses e dias da semana nesse idioma, a hifenização o segue (em documentos sem <a href="11-seiten-ebenen.html#languages">versões de idioma</a> próprias), e a parte de pagamento da <a href="07-effekte.html#dlg-qrbill">fatura QR</a>, com o recibo, fica nesse idioma.</p>
 <h3 id="template-folders"><a name="template-folders"></a>Pastas de modelos</h3>
 <p>O TANGENTA lê modelos de duas pastas, ambas definidas em <strong>Ferramentas &gt; Opções … &gt; Global &gt; Modelos</strong>:</p>
 <table>
@@ -256,6 +376,9 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </ul>
 <p>Em <strong>Ferramentas &gt; Opções … &gt; Área de trabalho &gt; Geral</strong>, <strong>Ao iniciar o TANGENTA: Novo documento a partir de modelo</strong> começa imediatamente com a escolha de um modelo.</p>
 <h2 id="dlg-export"><a name="dlg-export"></a>Exportando</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-web">Exportar para a web e para redes sociais</a>.</p>
+</blockquote>
 <p><strong>Arquivo &gt; Exportar …</strong> (<code>Ctrl+E</code>) grava o documento ou a seleção em outro formato.</p>
 <ol>
 <li>No diálogo de arquivo, escolha o <strong>tipo de arquivo</strong> e o nome. Se você não digitar uma extensão, o TANGENTA acrescenta a do tipo selecionado. O TANGENTA memoriza a pasta e o formato.</li>
@@ -295,7 +418,39 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>TTF – fonte TrueType (seleção como glifo)</strong></td>
-<td>Os objetos selecionados se tornam um glifo de uma fonte. Você informa <strong>Nome da fonte:</strong>, <strong>Caractere:</strong>, <strong>Altura do objeto:</strong>, <strong>Borda inferior (linha de base = 0):</strong> e <strong>Espaçamento à esquerda e à direita:</strong> em unidades de fonte (um em = 1000 unidades). Uma fonte TANGENTA existente é ampliada.</td>
+<td>veja <a href="#dlg-export-glyph">Exportar como caractere de fonte</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-export-glyph"><a name="dlg-export-glyph"></a>Exportar como caractere de fonte</h3>
+<p>Com o tipo de arquivo <strong>TTF – fonte TrueType (seleção como glifo)</strong>, os objetos selecionados se tornam um caractere de uma fonte, por exemplo um logotipo ou um símbolo que você pode depois digitar em qualquer programa. Selecione primeiro os objetos que formam o caractere. No diálogo <strong>Exportar como caractere de fonte</strong>, informe:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome da fonte:</strong></td>
+<td>nome da fonte; uma fonte TANGENTA existente (o mesmo arquivo) recebe o caractere adicional</td>
+</tr>
+<tr>
+<td><strong>Caractere:</strong></td>
+<td>a tecla ou o caractere em que o objeto fica</td>
+</tr>
+<tr>
+<td><strong>Altura do objeto:</strong></td>
+<td>em unidades de fonte; um em tem 1000 unidades, as maiúsculas têm cerca de 700 de altura</td>
+</tr>
+<tr>
+<td><strong>Borda inferior (linha de base = 0):</strong></td>
+<td>a que distância acima (positivo) ou abaixo (negativo) da linha de base o objeto começa</td>
+</tr>
+<tr>
+<td><strong>Espaçamento à esquerda e à direita:</strong></td>
+<td>espaço livre ao lado do caractere</td>
 </tr>
 </tbody>
 </table>
@@ -334,6 +489,9 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <h3 id="html"><a name="html"></a>HTML</h3>
 <p><strong>HTML – todas as páginas</strong> como tipo de arquivo, ou <strong>Arquivo &gt; Publicar na web: HTML …</strong>, grava todas as páginas do documento como página web.</p>
 <h2 id="dlg-pdf"><a name="dlg-pdf"></a>PDF</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-print-pdf">PDF pronto para impressão na gráfica</a>.</p>
+</blockquote>
 <p>Você pode criar um PDF de duas maneiras:</p>
 <ul>
 <li><strong>Arquivo &gt; Compartilhar como PDF …</strong>: no diálogo de salvamento, escolha uma predefinição em <strong>Predefinição de PDF:</strong>; <strong>Configurações …</strong> abre todas as configurações.</li>
@@ -381,16 +539,66 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </table>
 <p>Algumas configurações exigem o Ghostscript: saída em CMYK e em tons de cinza, PDF/X, PDF/A-2b, proteção por senha, autor e palavras-chave, marcadores, miniaturas e exibição rápida na web. Se o Ghostscript estiver faltando, o TANGENTA grava o PDF mesmo assim e informa o que está faltando. A comprovação avisa você antes.</p>
 <h2 id="dlg-print"><a name="dlg-print"></a>Imprimindo</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-print">Imprimir na sua própria impressora</a>.</p>
+</blockquote>
 <ul>
 <li><strong>Arquivo &gt; Imprimir …</strong> (<code>Ctrl+P</code>) abre o diálogo de impressão do sistema. Você pode imprimir todas as páginas, a página atual ou um intervalo de páginas.</li>
-<li><strong>Arquivo &gt; Visualizar impressão …</strong> mostra as páginas antes da impressão.</li>
+<li><strong>Arquivo &gt; Visualizar impressão …</strong> mostra as páginas antes da impressão, veja abaixo.</li>
 </ul>
 <p>Em <strong>Ferramentas &gt; Opções &gt; Global &gt; Imprimir</strong>, você define se, por padrão, apenas a página atual é impressa. Em <strong>Compatibilidade de driver</strong>, <strong>A impressora pode ajustar os tamanhos de página do documento</strong> determina como a página é colocada no papel: sem essa opção, a folha é centralizada no papel e reduzida, se necessário. O texto é sempre impresso como curvas.</p>
 <p>Etiquetas e layouts como "Livro" das opções do documento são distribuídos pelas folhas na impressão.</p>
+<h3 id="dlg-print-preview"><a name="dlg-print-preview"></a>Visualizar impressão</h3>
+<p><strong>Arquivo &gt; Visualizar impressão …</strong> mostra as páginas como serão impressas (todas as páginas, ou só a atual se <strong>Imprimir somente a página atual por padrão</strong> estiver ativado em <strong>Ferramentas &gt; Opções … &gt; Global &gt; Imprimir</strong>). A barra no alto é a visualização de impressão do sistema: ajustar à página ou à largura, zoom, retrato e paisagem, navegação pelas páginas, configuração de página e impressão. Etiquetas e layouts como "Livro" aparecem nas suas folhas, como na impressão.</p>
+<p>Objetos 3D são calculados para impressão e exportação na resolução da saída e recortados com nitidez pelo seu contorno como caminho vetorial; veja <a href="07-effekte.html#print-3d">3D na impressão e na exportação</a>.</p>
+<h2 id="labels"><a name="labels"></a>Etiquetas</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-step-repeat">Cartões de visita e etiquetas em uma folha</a>.</p>
+</blockquote>
+<p>Para folhas de etiquetas (etiquetas de endereço, crachás, adesivos), mude para <strong>Etiquetas</strong> em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Etiqueta</strong> e escolha a folha na lista <strong>Tipos de etiqueta</strong>, pelo fabricante e pela designação. À direita, uma visualização mostra a folha com todas as etiquetas.</p>
+<ul>
+<li>Com <strong>OK</strong>, cada página do documento fica do tamanho de uma etiqueta. Crie uma página por etiqueta. A <a href="#dlg-print-merge">impressão em série</a> não distribui os seus registros pelas etiquetas; ela gera cada página em uma folha própria.</li>
+<li>Na impressão, cada página vai para a próxima etiqueta da folha; quando a folha está cheia, começa uma nova.</li>
+<li><strong>Personalizar etiqueta …</strong> permite informar as medidas, veja abaixo. A folha passa então a se chamar "Personalizado".</li>
+<li><strong>Papel normal</strong> volta ao modo anterior: cada página é novamente impressa como uma folha inteira.</li>
+</ul>
+<h3 id="dlg-label-custom"><a name="dlg-label-custom"></a>Personalizar etiqueta</h3>
+<p>Se a sua folha não estiver na lista ou se a impressora imprimir deslocado, informe as medidas em <strong>Ferramentas &gt; Opções … &gt; Documento &gt; Etiqueta</strong> com <strong>Personalizar etiqueta …</strong> (preenchidas com a folha escolhida):</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Largura da etiqueta (mm):</strong>, <strong>Altura da etiqueta (mm):</strong></td>
+<td>tamanho de uma etiqueta; cada página fica desse tamanho</td>
+</tr>
+<tr>
+<td><strong>Colunas:</strong>, <strong>Linhas:</strong></td>
+<td>quantas etiquetas lado a lado e uma embaixo da outra em uma folha</td>
+</tr>
+<tr>
+<td><strong>Margem esquerda (mm):</strong>, <strong>Margem superior (mm):</strong></td>
+<td>distância da primeira etiqueta até a borda esquerda ou superior da folha; com isso, você compensa uma impressora que imprime deslocado</td>
+</tr>
+<tr>
+<td><strong>Espaço entre colunas (mm):</strong>, <strong>Espaço entre linhas (mm):</strong></td>
+<td>espaço entre as etiquetas</td>
+</tr>
+</tbody>
+</table>
+<p>A visualização na página das opções mostra a folha com todas as etiquetas.</p>
+<p>Se o mesmo motivo tiver de sair várias vezes em papel normal ou cartão, sem criar uma página para cada peça, use na <a href="#dlg-imposition">Imposição</a> a disposição <strong>Repetir o layout (por ex., cartões de visita)</strong>.</p>
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Impressão em série</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-print-merge">Impressão em série</a>.</p>
+</blockquote>
 <p>A impressão em série imprime um documento várias vezes com dados variáveis, por exemplo crachás, convites ou vales.</p>
 <ol>
-<li>Escreva marcadores nos seus textos, por exemplo "Prezado(a) {Nome} {Sobrenome}". Os nomes de campo ficam entre chaves { }. Marcadores entre as aspas « » de documentos mais antigos continuam funcionando.</li>
+<li>Escreva marcadores nos seus textos, por exemplo "Prezado {Nome} {Sobrenome}". Os nomes de campo ficam entre chaves { }. Marcadores entre as aspas « » de documentos mais antigos continuam funcionando.</li>
 <li>Crie uma tabela de dados como arquivo CSV, por exemplo em uma planilha. A primeira linha contém os nomes dos campos (Nome, Sobrenome …), cada linha seguinte um registro. O TANGENTA reconhece o separador (ponto e vírgula, vírgula, tabulação) sozinho.</li>
 <li>Escolha <strong>Arquivo &gt; Impressão em série …</strong> e <strong>Abrir tabela de dados …</strong>.</li>
 <li>Com <strong>Pré-visualizar registro:</strong> ou um clique na tabela, a área de desenho mostra como fica um registro. <strong>Mostrar marcadores</strong> volta a mostrar os campos.</li>
@@ -399,11 +607,15 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </ol>
 <p>O diálogo mostra quais marcadores o documento contém e quais deles não têm coluna na tabela. Marcadores sem coluna permanecem inalterados.</p>
 <h2 id="collect-output"><a name="collect-output"></a>Reunir para saída</h2>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-collect">Reunir arquivos para envio</a>.</p>
+</blockquote>
 <p><strong>Arquivo &gt; Reunir para saída …</strong> coloca tudo o que uma gráfica ou outro computador precisa em uma nova pasta "‹Nome› – Saída" na pasta de destino escolhida:</p>
 <ul>
-<li>uma cópia do documento (.tng) e um PDF de todas as páginas,</li>
+<li>uma cópia do documento (.vek) e um PDF de todas as páginas,</li>
 <li>na pasta "Fontes", os arquivos de fonte de todas as fontes usadas no documento,</li>
 <li>na pasta "Imagens", as imagens em sua forma original,</li>
+<li>na pasta "Documentos vinculados", os documentos de onde vêm as <a href="#dlg-place-page">páginas colocadas</a>; a cópia do documento aponta para esses arquivos,</li>
 <li>o relatório "Info-saida.txt" com tamanhos de página, fontes, imagens e sua resolução efetiva.</li>
 </ul>
 <p>Fontes sem arquivo de fonte e imagens abaixo de 200 dpi são informadas no final e no relatório.</p>
@@ -411,6 +623,9 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <p><strong>Atenção:</strong> Verifique a licença de uma fonte antes de repassar arquivos de fonte.</p>
 </blockquote>
 <h2 id="dlg-imposition"><a name="dlg-imposition"></a>Imposição</h2>
+<blockquote>
+<p><strong>Procedimentos:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-imposition">Qual disposição para quê</a>, <a href="18-ablaeufe.html#workflow-booklet">Livreto com grampeamento a cavalo</a>, <a href="18-ablaeufe.html#workflow-signature">Caderno</a> e <a href="18-ablaeufe.html#workflow-step-repeat">Cartões de visita e etiquetas em uma folha</a>.</p>
+</blockquote>
 <p><strong>Arquivo &gt; Imposição …</strong> organiza as páginas em folhas maiores para impressão, por exemplo para um livreto ou para vários cartões de visita em uma folha. À direita, você vê uma visualização de cada folha com frente e verso.</p>
 <table>
 <thead>
@@ -467,8 +682,11 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tbody>
 </table>
 <p>Abaixo da visualização, o TANGENTA descreve o resultado e, para livretos e cadernos, como reunir, dobrar e grampear as folhas após a impressão.</p>
-<p><strong>Imprimir …</strong> imprime as folhas impostas; <strong>Salvar como PDF …</strong> as grava em um arquivo PDF.</p>
+<p><strong>Imprimir …</strong> imprime as folhas impostas; <strong>Salvar como PDF …</strong> as grava em um arquivo PDF. Como em <strong>Compartilhar como PDF</strong>, a janela de salvar oferece uma <strong>Predefinição de PDF:</strong>; <strong>Configurações …</strong> abre as configurações de PDF, por exemplo para CMYK, PDF/X ou <strong>Exportar todo o texto como curvas</strong> (guia <strong>Objetos</strong>). A imposição define o intervalo de exportação, a sangria e as marcas; por isso <strong>Intervalo de exportação</strong>, <strong>Tamanho da página</strong> e a guia <strong>Pré-impressão</strong> não aparecem.</p>
 <h3 id="print-ready"><a name="print-ready"></a>Preparar para impressão</h3>
+<blockquote>
+<p><strong>Procedimento:</strong> Passo a passo em <a href="18-ablaeufe.html#workflow-print-pdf">PDF pronto para impressão na gráfica</a>.</p>
+</blockquote>
 <p>As gráficas geralmente querem os dados como PDF no <strong>formato final mais sangria</strong>: para um calendário A3 com 2 mm de sangria, cada página do PDF tem 301 x 424 mm (297 + 2 x 2 mm, 420 + 2 x 2 mm). Após a impressão, ela é refilada no formato final.</p>
 <ol>
 <li>Abra <strong>Arquivo &gt; Imposição …</strong> e escolha <strong>Preparar para impressão (formato final + sangria)</strong> em <strong>Disposição</strong>.</li>

@@ -1,0 +1,534 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Plakat-Fondue-Raclette.vte",
+ "sourceHash": "220460c6a0ee5744",
+ "language": "fr",
+ "title": {
+  "source": "Plakat Fondue- und Raclette-Abend",
+  "translation": "Affiche – Soirée fondue et raclette"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Gasthaus",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 13 pt fett Sperrung 300 #f6edd8"
+   ],
+   "source": [
+    "BERGGASTHAUS LÄRCHENHOF"
+   ],
+   "translation": [
+    "AUBERGE DU MÉLÈZE"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Titel 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredericka the Great 82 pt #f6edd8"
+   ],
+   "source": [
+    "Fondue &"
+   ],
+   "translation": [
+    "Fondue &"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Titel 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredericka the Great 82 pt #f2c14e"
+   ],
+   "source": [
+    "Raclette"
+   ],
+   "translation": [
+    "Raclette"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 19 pt kursiv #f6edd8"
+   ],
+   "source": [
+    "Gemütliche Chalet-Abende im Stübli"
+   ],
+   "translation": [
+    "Soirées chalet au coin du feu"
+   ]
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Daten",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 21 pt fett #b5242f"
+   ],
+   "source": [
+    "Jeden Freitag und Samstag ab 18 Uhr"
+   ],
+   "translation": [
+    "Chaque vendredi et samedi dès 18 h"
+   ]
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 14 pt #2b1d14"
+   ],
+   "source": [
+    "vom 8. Januar bis 27. Februar"
+   ],
+   "translation": [
+    "du 8 janvier au 27 février"
+   ]
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredericka the Great 24 pt #4a2e1e"
+   ],
+   "source": [
+    "Fondue moitié-moitié"
+   ],
+   "translation": [
+    "Fondue moitié-moitié"
+   ]
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Beschreibung",
+   "info": "Mengentext 104×14 mm",
+   "runs": [
+    "Bitter 12 pt #2b1d14"
+   ],
+   "source": [
+    "Gruyère und Vacherin im Caquelon, mit Brotwürfeln, Kartoffeln und Birnen"
+   ],
+   "translation": [
+    "Gruyère et vacherin au caquelon, avec pain, pommes de terre et poires"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredericka the Great 25 pt #b5242f"
+   ],
+   "source": [
+    "CHF 34.–"
+   ],
+   "translation": [
+    "CHF 34.–"
+   ]
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Preiszusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 12 pt #2b1d14"
+   ],
+   "source": [
+    "pro Person"
+   ],
+   "translation": [
+    "par personne"
+   ]
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredericka the Great 24 pt #4a2e1e"
+   ],
+   "source": [
+    "Raclette à discrétion"
+   ],
+   "translation": [
+    "Raclette à discrétion"
+   ]
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Beschreibung",
+   "info": "Mengentext 104×14 mm",
+   "runs": [
+    "Bitter 12 pt #2b1d14"
+   ],
+   "source": [
+    "Frisch vom Laib geschabt, mit Gschwellti, Essiggurken und Silberzwiebeln"
+   ],
+   "translation": [
+    "Raclée minute, avec pommes en robe des champs, cornichons et petits oignons"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Fredericka the Great 25 pt #b5242f"
+   ],
+   "source": [
+    "CHF 38.–"
+   ],
+   "translation": [
+    "CHF 38.–"
+   ]
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Preiszusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 12 pt #2b1d14"
+   ],
+   "source": [
+    "pro Person"
+   ],
+   "translation": [
+    "par personne"
+   ]
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Dessert",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 12.5 pt kursiv #2b1d14"
+   ],
+   "source": [
+    "Zum Dessert: Meringues mit Doppelrahm und Beeren · CHF 9.50"
+   ],
+   "translation": [
+    "En dessert : meringues à la double crème et petits fruits · CHF 9.50"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Reservation",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 14 pt fett #f6edd8"
+   ],
+   "source": [
+    "Reservation erwünscht: 027 555 30 40 · laerchenhof-saas.ch"
+   ],
+   "translation": [
+    "Réservation conseillée : 027 555 30 40 · auberge-meleze.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Plakat",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakat",
+   "translation": "Affiche",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund creme",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund creme",
+   "translation": "Arrière-plan crème",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Fondue",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Fondue",
+   "translation": "Image fondue",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Verlauf oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf oben",
+   "translation": "Dégradé haut",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Formes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Karomuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Karomuster",
+   "translation": "Motif vichy",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karo weiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Karo weiss",
+   "translation": "Carreau blanc",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karo rot",
+   "kind": "name",
+   "page": 1,
+   "source": "Karo rot",
+   "translation": "Carreau rouge",
+   "info": "Rechteck (26×)"
+  },
+  {
+   "key": "name/Karo hell",
+   "kind": "name",
+   "page": 1,
+   "source": "Karo hell",
+   "translation": "Carreau clair",
+   "info": "Rechteck (51×)"
+  },
+  {
+   "key": "name/Angebotsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Angebotsfeld",
+   "translation": "Encadré offre",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Steppnaht",
+   "kind": "name",
+   "page": 1,
+   "source": "Steppnaht",
+   "translation": "Surpiqûre",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Reservationsband",
+   "kind": "name",
+   "page": 1,
+   "source": "Reservationsband",
+   "translation": "Bandeau réservation",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Gasthaus",
+   "kind": "name",
+   "page": 1,
+   "source": "Gasthaus",
+   "translation": "Auberge",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel 1",
+   "translation": "Titre 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel 2",
+   "translation": "Titre 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Daten",
+   "kind": "name",
+   "page": 1,
+   "source": "Daten",
+   "translation": "Dates",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Période",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angebot",
+   "kind": "name",
+   "page": 1,
+   "source": "Angebot",
+   "translation": "Offre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Beschreibung",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschreibung",
+   "translation": "Description",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis",
+   "translation": "Prix",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Preiszusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Preiszusatz",
+   "translation": "Mention prix",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Dessert",
+   "kind": "name",
+   "page": 1,
+   "source": "Dessert",
+   "translation": "Dessert",
+   "info": "Text"
+  },
+  {
+   "key": "name/Reservation",
+   "kind": "name",
+   "page": 1,
+   "source": "Reservation",
+   "translation": "Réservation",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Beschreibung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschreibung",
+   "translation": "Description"
+  }
+ ]
+}

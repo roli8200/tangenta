@@ -1,0 +1,418 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Designstudio.vte",
+  "sourceHash": "f497098cc42f73ef",
+  "language": "it",
+  "title": {
+    "source": "Visitenkarte modern (Designstudio)",
+    "translation": "Biglietto da visita moderno (studio di design)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 25 pt #FFFFFF"
+      ],
+      "source": [
+        "faltwerk"
+      ],
+      "translation": [
+        "piega"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Mono 5.2 pt Sperrung 60 #C9C2FF"
+      ],
+      "source": [
+        "STUDIO FÜR DIGITALE PRODUKTE"
+      ],
+      "translation": [
+        "STUDIO DI PRODOTTI DIGITALI"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 15 pt #17163A"
+      ],
+      "source": [
+        "Nora Studer"
+      ],
+      "translation": [
+        "Nora Fontana"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Mono 6.2 pt #7B5CFF"
+      ],
+      "source": [
+        "UX & Product Design · Partnerin"
+      ],
+      "translation": [
+        "Design UX e di prodotto · Socia"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 52×22 mm",
+      "runs": [
+        "Red Hat Mono 6.2 pt #6F6C8A",
+        "Red Hat Mono 6.6 pt #17163A"
+      ],
+      "source": [
+        "T  ",
+        "044 555 61 30"
+      ],
+      "translation": [
+        "T  ",
+        "091 555 61 30"
+      ]
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 52×22 mm",
+      "runs": [
+        "Red Hat Mono 6.2 pt #6F6C8A",
+        "Red Hat Mono 6.6 pt #17163A"
+      ],
+      "source": [
+        "M  ",
+        "079 555 18 42"
+      ],
+      "translation": [
+        "M  ",
+        "079 555 18 42"
+      ]
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 52×22 mm",
+      "runs": [
+        "Red Hat Mono 6.2 pt #6F6C8A",
+        "Red Hat Mono 6.6 pt #17163A"
+      ],
+      "source": [
+        "E  ",
+        "nora@faltwerk-studio.ch"
+      ],
+      "translation": [
+        "E  ",
+        "nora@piega-studio.ch"
+      ]
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 52×22 mm",
+      "runs": [
+        "Red Hat Mono 6.2 pt #6F6C8A",
+        "Red Hat Mono 6.6 pt #17163A"
+      ],
+      "source": [
+        "W  ",
+        "faltwerk-studio.ch"
+      ],
+      "translation": [
+        "W  ",
+        "piega-studio.ch"
+      ]
+    },
+    {
+      "key": "text/14/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 52×22 mm",
+      "runs": [
+        "Red Hat Mono 6.2 pt #6F6C8A",
+        "Red Hat Mono 6.6 pt #17163A"
+      ],
+      "source": [
+        "A  ",
+        "Kanalweg 9 · 8999 Talwil"
+      ],
+      "translation": [
+        "I  ",
+        "Via al Canale 9 · 6999 Brisino"
+      ]
+    },
+    {
+      "key": "qr/15/first",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): first",
+      "source": "Nora",
+      "translation": "Nora"
+    },
+    {
+      "key": "qr/15/last",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): last",
+      "source": "Studer",
+      "translation": "Fontana"
+    },
+    {
+      "key": "qr/15/org",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): org",
+      "source": "faltwerk Studio",
+      "translation": "piega studio"
+    },
+    {
+      "key": "qr/15/title",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): title",
+      "source": "UX & Product Design",
+      "translation": "Design UX e di prodotto"
+    },
+    {
+      "key": "qr/15/phone",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): phone",
+      "source": "+41445556130",
+      "translation": "+41915556130"
+    },
+    {
+      "key": "qr/15/mobile",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): mobile",
+      "source": "+41795551842",
+      "translation": "+41795551842"
+    },
+    {
+      "key": "qr/15/email",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): email",
+      "source": "nora@faltwerk-studio.ch",
+      "translation": "nora@piega-studio.ch"
+    },
+    {
+      "key": "qr/15/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): url",
+      "source": "https://faltwerk-studio.ch",
+      "translation": "https://piega-studio.ch"
+    },
+    {
+      "key": "qr/15/street",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): street",
+      "source": "Kanalweg 9",
+      "translation": "Via al Canale 9"
+    },
+    {
+      "key": "qr/15/zip",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): zip",
+      "source": "8999",
+      "translation": "6999"
+    },
+    {
+      "key": "qr/15/city",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "vCard-Code",
+      "info": "QR-Code (contact): city",
+      "source": "Talwil",
+      "translation": "Brisino"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Verlaufskreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlaufskreis",
+      "translation": "Cerchio sfumato",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring",
+      "translation": "Anello",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Punto",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotipo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Slogan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Verlaufsstreifen",
+      "kind": "name",
+      "page": 2,
+      "source": "Verlaufsstreifen",
+      "translation": "Fascia sfumata",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 2,
+      "source": "Funktion",
+      "translation": "Funzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/vCard-Code",
+      "kind": "name",
+      "page": 2,
+      "source": "vCard-Code",
+      "translation": "Codice vCard",
+      "info": "QR-Code"
+    }
+  ]
+}

@@ -6,9 +6,11 @@
 #include <QHash>
 #include <QImage>
 #include <QList>
+#include <QPainterPath>
 #include <QString>
 
 #include <optional>
+#include <vector>
 
 namespace vek::trace {
 
@@ -110,5 +112,10 @@ struct CenterlineSettings {
     friend bool operator==(const CenterlineSettings&, const CenterlineSettings&) = default;
 };
 Result centerline(const QImage& image, const CenterlineSettings& settings);
+
+// Umriss einer Maske (w x h, ungleich 0 = innen) als Pfad in Pixelkoordinaten (Ecke oben links = 0, 0): Pixelkanten
+// verfolgen und mit Potrace in Geraden und Bézierkurven umwandeln. Löcher laufen gegenläufig (Füllregel Winding).
+// alphamax und tolerance wie bei Potrace (Ecken bzw. Abweichung beim Zusammenfassen in Pixeln).
+QPainterPath maskOutline(const std::vector<char>& mask, int w, int h, double alphamax = 1.0, double tolerance = 0.2);
 
 } // namespace vek::trace

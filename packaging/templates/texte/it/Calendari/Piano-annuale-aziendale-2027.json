@@ -1,0 +1,4946 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Kalender/Firmenjahresplaner-2027.vte",
+  "sourceHash": "260db5e6ab2fc0a7",
+  "language": "it",
+  "title": {
+    "source": "Firmenjahresplaner 2027",
+    "translation": "Piano annuale aziendale 2027"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Big Shoulders 30 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "JAHRESPLANER"
+      ],
+      "translation": [
+        "PIANO ANNUALE"
+      ],
+      "tracking": 0
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Big Shoulders 30 pt fett Sperrung 40 #EF7D22"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 8.5 pt #AEB8C8"
+      ],
+      "source": [
+        "Termine · Ferien · Projekte – auf einen Blick"
+      ],
+      "translation": [
+        "Appuntamenti · Ferie · Progetti – a colpo d’occhio"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Big Shoulders 13 pt fett Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "ELEKTRO BACHTOBEL AG"
+      ],
+      "translation": [
+        "ELETTRO RIALE SA"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Firma Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #AEB8C8"
+      ],
+      "source": [
+        "Installationen · Gebäudeautomation · Photovoltaik"
+      ],
+      "translation": [
+        "Impianti elettrici · Domotica · Fotovoltaico"
+      ]
+    },
+    {
+      "key": "cell/13/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle A1",
+      "source": "JANUAR",
+      "translation": "GENNAIO"
+    },
+    {
+      "key": "cell/13/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B2",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/13/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C2",
+      "source": "Neujahr",
+      "translation": "Capodanno"
+    },
+    {
+      "key": "cell/13/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B3",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/13/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C3",
+      "source": "Berchtoldstag",
+      "translation": ""
+    },
+    {
+      "key": "cell/13/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B4",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/13/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B5",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/13/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C5",
+      "source": "KW 1",
+      "translation": "Sett. 1"
+    },
+    {
+      "key": "cell/13/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B6",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/13/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B7",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/13/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B8",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/13/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B9",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/13/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B10",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/13/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B11",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/13/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B12",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/13/11/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C12",
+      "source": "KW 2",
+      "translation": "Sett. 2"
+    },
+    {
+      "key": "cell/13/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B13",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/13/12/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C13",
+      "source": "Kick-off 2027",
+      "translation": "Kick-off 2027"
+    },
+    {
+      "key": "cell/13/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B14",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/13/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B15",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/13/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B16",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/13/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B17",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/13/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B18",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/13/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B19",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/13/18/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C19",
+      "source": "KW 3",
+      "translation": "Sett. 3"
+    },
+    {
+      "key": "cell/13/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B20",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/13/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B21",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/13/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B22",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/13/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B23",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/13/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B24",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/13/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B25",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/13/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B26",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/13/25/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle C26",
+      "source": "KW 4",
+      "translation": "Sett. 4"
+    },
+    {
+      "key": "cell/13/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B27",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/13/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B28",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/13/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B29",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/13/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B30",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/13/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B31",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/13/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Januar",
+      "info": "Tabellenzelle B32",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/14/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle A1",
+      "source": "FEBRUAR",
+      "translation": "FEBBRAIO"
+    },
+    {
+      "key": "cell/14/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B2",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/14/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle C2",
+      "source": "KW 5",
+      "translation": "Sett. 5"
+    },
+    {
+      "key": "cell/14/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B3",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/14/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B4",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/14/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B5",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/14/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B6",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/14/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B7",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/14/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B8",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/14/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B9",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/14/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle C9",
+      "source": "KW 6",
+      "translation": "Sett. 6"
+    },
+    {
+      "key": "cell/14/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B10",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/14/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B11",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/14/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B12",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/14/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B13",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/14/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B14",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/14/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B15",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/14/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B16",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/14/15/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle C16",
+      "source": "KW 7",
+      "translation": "Sett. 7"
+    },
+    {
+      "key": "cell/14/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B17",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/14/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B18",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/14/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B19",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/14/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B20",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/14/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B21",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/14/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B22",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/14/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B23",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/14/22/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle C23",
+      "source": "KW 8",
+      "translation": "Sett. 8"
+    },
+    {
+      "key": "cell/14/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B24",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/14/23/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle C24",
+      "source": "Fachmesse",
+      "translation": "Fiera di settore"
+    },
+    {
+      "key": "cell/14/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B25",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/14/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B26",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/14/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B27",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/14/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B28",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/14/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Februar",
+      "info": "Tabellenzelle B29",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/15/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle A1",
+      "source": "MÄRZ",
+      "translation": "MARZO"
+    },
+    {
+      "key": "cell/15/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B2",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/15/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C2",
+      "source": "KW 9",
+      "translation": "Sett. 9"
+    },
+    {
+      "key": "cell/15/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B3",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/15/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B4",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/15/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B5",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/15/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B6",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/15/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B7",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/15/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B8",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/15/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B9",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/15/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C9",
+      "source": "KW 10",
+      "translation": "Sett. 10"
+    },
+    {
+      "key": "cell/15/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B10",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/15/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B11",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/15/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B12",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/15/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B13",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/15/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B14",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/15/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B15",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/15/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B16",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/15/15/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C16",
+      "source": "KW 11",
+      "translation": "Sett. 11"
+    },
+    {
+      "key": "cell/15/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B17",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/15/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B18",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/15/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B19",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/15/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B20",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/15/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B21",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/15/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B22",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/15/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B23",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/15/22/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C23",
+      "source": "KW 12",
+      "translation": "Sett. 12"
+    },
+    {
+      "key": "cell/15/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B24",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/15/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B25",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/15/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B26",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/15/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B27",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/15/26/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C27",
+      "source": "Karfreitag",
+      "translation": "Venerdì santo"
+    },
+    {
+      "key": "cell/15/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B28",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/15/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B29",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/15/28/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C29",
+      "source": "Ostern",
+      "translation": "Pasqua"
+    },
+    {
+      "key": "cell/15/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B30",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/15/29/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle C30",
+      "source": "Ostermontag",
+      "translation": "Lunedì di Pasqua"
+    },
+    {
+      "key": "cell/15/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B31",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/15/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat März",
+      "info": "Tabellenzelle B32",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/16/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle A1",
+      "source": "APRIL",
+      "translation": "APRILE"
+    },
+    {
+      "key": "cell/16/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B2",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/16/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B3",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/16/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B4",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/16/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B5",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/16/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B6",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/16/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle C6",
+      "source": "KW 14",
+      "translation": "Sett. 14"
+    },
+    {
+      "key": "cell/16/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B7",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/16/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B8",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/16/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B9",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/16/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B10",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/16/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B11",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/16/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B12",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/16/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B13",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/16/12/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle C13",
+      "source": "KW 15",
+      "translation": "Sett. 15"
+    },
+    {
+      "key": "cell/16/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B14",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/16/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B15",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/16/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B16",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/16/15/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle C16",
+      "source": "Firmen-GV",
+      "translation": "Assemblea gen."
+    },
+    {
+      "key": "cell/16/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B17",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/16/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B18",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/16/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B19",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/16/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B20",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/16/19/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle C20",
+      "source": "KW 16",
+      "translation": "Sett. 16"
+    },
+    {
+      "key": "cell/16/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B21",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/16/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B22",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/16/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B23",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/16/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B24",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/16/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B25",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/16/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B26",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/16/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B27",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/16/26/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle C27",
+      "source": "KW 17",
+      "translation": "Sett. 17"
+    },
+    {
+      "key": "cell/16/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B28",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/16/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B29",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/16/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B30",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/16/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat April",
+      "info": "Tabellenzelle B31",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/17/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle A1",
+      "source": "MAI",
+      "translation": "MAGGIO"
+    },
+    {
+      "key": "cell/17/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B2",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/17/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B3",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/17/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B4",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/17/3/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C4",
+      "source": "KW 18",
+      "translation": "Sett. 18"
+    },
+    {
+      "key": "cell/17/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B5",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/17/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B6",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/17/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B7",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/17/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C7",
+      "source": "Auffahrt",
+      "translation": "Ascensione"
+    },
+    {
+      "key": "cell/17/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B8",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/17/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B9",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/17/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B10",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/17/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B11",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/17/10/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C11",
+      "source": "KW 19",
+      "translation": "Sett. 19"
+    },
+    {
+      "key": "cell/17/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B12",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/17/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B13",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/17/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B14",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/17/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B15",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/17/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B16",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/17/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B17",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/17/16/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C17",
+      "source": "Pfingsten",
+      "translation": "Pentecoste"
+    },
+    {
+      "key": "cell/17/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B18",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/17/17/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C18",
+      "source": "Pfingstmontag",
+      "translation": "Lun. di Pentecoste"
+    },
+    {
+      "key": "cell/17/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B19",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/17/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B20",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/17/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B21",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/17/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B22",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/17/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B23",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/17/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B24",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/17/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B25",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/17/24/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C25",
+      "source": "KW 21",
+      "translation": "Sett. 21"
+    },
+    {
+      "key": "cell/17/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B26",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/17/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B27",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/17/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B28",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/17/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B29",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/17/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B30",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/17/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B31",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/17/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle B32",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/17/31/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Mai",
+      "info": "Tabellenzelle C32",
+      "source": "KW 22",
+      "translation": "Sett. 22"
+    },
+    {
+      "key": "cell/18/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle A1",
+      "source": "JUNI",
+      "translation": "GIUGNO"
+    },
+    {
+      "key": "cell/18/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B2",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/18/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B3",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/18/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B4",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/18/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B5",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/18/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B6",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/18/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B7",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/18/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B8",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/18/7/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle C8",
+      "source": "KW 23",
+      "translation": "Sett. 23"
+    },
+    {
+      "key": "cell/18/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B9",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/18/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B10",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/18/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B11",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/18/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B12",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/18/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B13",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/18/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B14",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/18/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B15",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/18/14/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle C15",
+      "source": "KW 24",
+      "translation": "Sett. 24"
+    },
+    {
+      "key": "cell/18/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B16",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/18/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B17",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/18/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B18",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/18/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B19",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/18/18/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle C19",
+      "source": "Firmenausflug",
+      "translation": "Gita aziendale"
+    },
+    {
+      "key": "cell/18/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B20",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/18/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B21",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/18/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B22",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/18/21/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle C22",
+      "source": "KW 25",
+      "translation": "Sett. 25"
+    },
+    {
+      "key": "cell/18/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B23",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/18/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B24",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/18/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B25",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/18/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B26",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/18/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B27",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/18/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B28",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/18/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B29",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/18/28/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle C29",
+      "source": "KW 26",
+      "translation": "Sett. 26"
+    },
+    {
+      "key": "cell/18/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B30",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/18/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juni",
+      "info": "Tabellenzelle B31",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/19/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle A1",
+      "source": "JULI",
+      "translation": "LUGLIO"
+    },
+    {
+      "key": "cell/19/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B2",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/19/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B3",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/19/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B4",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/19/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B5",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/19/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B6",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/19/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle C6",
+      "source": "KW 27",
+      "translation": "Sett. 27"
+    },
+    {
+      "key": "cell/19/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B7",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/19/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B8",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/19/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B9",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/19/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B10",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/19/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B11",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/19/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B12",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/19/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B13",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/19/12/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle C13",
+      "source": "KW 28",
+      "translation": "Sett. 28"
+    },
+    {
+      "key": "cell/19/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B14",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/19/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B15",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/19/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B16",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/19/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B17",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/19/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B18",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/19/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B19",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/19/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B20",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/19/19/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle C20",
+      "source": "KW 29",
+      "translation": "Sett. 29"
+    },
+    {
+      "key": "cell/19/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B21",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/19/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B22",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/19/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B23",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/19/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B24",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/19/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B25",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/19/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B26",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/19/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B27",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/19/26/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle C27",
+      "source": "KW 30",
+      "translation": "Sett. 30"
+    },
+    {
+      "key": "cell/19/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B28",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/19/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B29",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/19/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B30",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/19/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B31",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/19/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Juli",
+      "info": "Tabellenzelle B32",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/20/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle A1",
+      "source": "AUGUST",
+      "translation": "AGOSTO"
+    },
+    {
+      "key": "cell/20/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B2",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/20/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle C2",
+      "source": "Bundesfeier",
+      "translation": "Festa nazionale"
+    },
+    {
+      "key": "cell/20/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B3",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/20/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle C3",
+      "source": "KW 31",
+      "translation": "Sett. 31"
+    },
+    {
+      "key": "cell/20/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B4",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/20/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B5",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/20/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B6",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/20/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B7",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/20/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B8",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/20/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B9",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/20/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B10",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/20/9/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle C10",
+      "source": "KW 32",
+      "translation": "Sett. 32"
+    },
+    {
+      "key": "cell/20/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B11",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/20/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B12",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/20/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B13",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/20/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B14",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/20/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B15",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/20/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B16",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/20/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B17",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/20/16/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle C17",
+      "source": "KW 33",
+      "translation": "Sett. 33"
+    },
+    {
+      "key": "cell/20/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B18",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/20/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B19",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/20/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B20",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/20/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B21",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/20/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B22",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/20/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B23",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/20/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B24",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/20/23/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle C24",
+      "source": "KW 34",
+      "translation": "Sett. 34"
+    },
+    {
+      "key": "cell/20/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B25",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/20/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B26",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/20/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B27",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/20/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B28",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/20/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B29",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/20/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B30",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/20/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B31",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/20/30/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle C31",
+      "source": "KW 35",
+      "translation": "Sett. 35"
+    },
+    {
+      "key": "cell/20/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat August",
+      "info": "Tabellenzelle B32",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/21/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle A1",
+      "source": "SEPTEMBER",
+      "translation": "SETTEMBRE"
+    },
+    {
+      "key": "cell/21/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B2",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/21/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B3",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/21/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B4",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/21/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B5",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/21/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B6",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/21/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B7",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/21/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle C7",
+      "source": "KW 36",
+      "translation": "Sett. 36"
+    },
+    {
+      "key": "cell/21/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B8",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/21/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B9",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/21/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle C9",
+      "source": "Lehrlingstag",
+      "translation": "Festa apprendisti"
+    },
+    {
+      "key": "cell/21/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B10",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/21/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B11",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/21/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B12",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/21/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B13",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/21/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B14",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/21/13/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle C14",
+      "source": "KW 37",
+      "translation": "Sett. 37"
+    },
+    {
+      "key": "cell/21/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B15",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/21/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B16",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/21/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B17",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/21/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B18",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/21/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B19",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/21/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B20",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/21/19/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle C20",
+      "source": "Bettag",
+      "translation": "Digiuno federale"
+    },
+    {
+      "key": "cell/21/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B21",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/21/20/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle C21",
+      "source": "KW 38",
+      "translation": "Sett. 38"
+    },
+    {
+      "key": "cell/21/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B22",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/21/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B23",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/21/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B24",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/21/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B25",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/21/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B26",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/21/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B27",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/21/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B28",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/21/27/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle C28",
+      "source": "KW 39",
+      "translation": "Sett. 39"
+    },
+    {
+      "key": "cell/21/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B29",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/21/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B30",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/21/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat September",
+      "info": "Tabellenzelle B31",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/22/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle A1",
+      "source": "OKTOBER",
+      "translation": "OTTOBRE"
+    },
+    {
+      "key": "cell/22/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B2",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/22/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B3",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/22/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B4",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/22/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B5",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/22/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle C5",
+      "source": "KW 40",
+      "translation": "Sett. 40"
+    },
+    {
+      "key": "cell/22/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B6",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/22/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B7",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/22/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B8",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/22/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B9",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/22/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B10",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/22/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B11",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/22/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B12",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/22/11/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle C12",
+      "source": "KW 41",
+      "translation": "Sett. 41"
+    },
+    {
+      "key": "cell/22/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B13",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/22/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B14",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/22/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B15",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/22/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B16",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/22/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B17",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/22/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B18",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/22/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B19",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/22/18/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle C19",
+      "source": "KW 42",
+      "translation": "Sett. 42"
+    },
+    {
+      "key": "cell/22/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B20",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/22/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B21",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/22/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B22",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/22/21/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle C22",
+      "source": "Kundenapéro",
+      "translation": "Aperitivo clienti"
+    },
+    {
+      "key": "cell/22/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B23",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/22/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B24",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/22/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B25",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/22/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B26",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/22/25/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle C26",
+      "source": "KW 43",
+      "translation": "Sett. 43"
+    },
+    {
+      "key": "cell/22/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B27",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/22/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B28",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/22/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B29",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/22/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B30",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/22/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B31",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/22/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Oktober",
+      "info": "Tabellenzelle B32",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/23/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle A1",
+      "source": "NOVEMBER",
+      "translation": "NOVEMBRE"
+    },
+    {
+      "key": "cell/23/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B2",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/23/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle C2",
+      "source": "KW 44",
+      "translation": "Sett. 44"
+    },
+    {
+      "key": "cell/23/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B3",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/23/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B4",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/23/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B5",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/23/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B6",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/23/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B7",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/23/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B8",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/23/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B9",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/23/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle C9",
+      "source": "KW 45",
+      "translation": "Sett. 45"
+    },
+    {
+      "key": "cell/23/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B10",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/23/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B11",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/23/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B12",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/23/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B13",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/23/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B14",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/23/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B15",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/23/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B16",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/23/15/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle C16",
+      "source": "KW 46",
+      "translation": "Sett. 46"
+    },
+    {
+      "key": "cell/23/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B17",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/23/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B18",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/23/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B19",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/23/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B20",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/23/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B21",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/23/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B22",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/23/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B23",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/23/22/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle C23",
+      "source": "KW 47",
+      "translation": "Sett. 47"
+    },
+    {
+      "key": "cell/23/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B24",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/23/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B25",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/23/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B26",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/23/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B27",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/23/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B28",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/23/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B29",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/23/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B30",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/23/29/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle C30",
+      "source": "KW 48",
+      "translation": "Sett. 48"
+    },
+    {
+      "key": "cell/23/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle B31",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/23/30/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat November",
+      "info": "Tabellenzelle C31",
+      "source": "Budget 2028",
+      "translation": "Budget 2028"
+    },
+    {
+      "key": "cell/24/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle A1",
+      "source": "DEZEMBER",
+      "translation": "DICEMBRE"
+    },
+    {
+      "key": "cell/24/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B2",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/24/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B3",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/24/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B4",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/24/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B5",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/24/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B6",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/24/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B7",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/24/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C7",
+      "source": "KW 49",
+      "translation": "Sett. 49"
+    },
+    {
+      "key": "cell/24/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B8",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/24/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B9",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/24/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B10",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/24/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B11",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/24/11/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B12",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/24/12/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B13",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/24/13/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B14",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/24/13/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C14",
+      "source": "KW 50",
+      "translation": "Sett. 50"
+    },
+    {
+      "key": "cell/24/14/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B15",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/24/15/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B16",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/24/16/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B17",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/24/17/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B18",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/24/17/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C18",
+      "source": "Jahresessen",
+      "translation": "Cena annuale"
+    },
+    {
+      "key": "cell/24/18/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B19",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/24/19/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B20",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/24/20/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B21",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/24/20/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C21",
+      "source": "KW 51",
+      "translation": "Sett. 51"
+    },
+    {
+      "key": "cell/24/21/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B22",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/24/22/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B23",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/24/23/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B24",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/24/24/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B25",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/24/24/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C25",
+      "source": "Heiligabend",
+      "translation": "Vigilia di Natale"
+    },
+    {
+      "key": "cell/24/25/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B26",
+      "source": "Sa",
+      "translation": "sa"
+    },
+    {
+      "key": "cell/24/25/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C26",
+      "source": "Weihnachten",
+      "translation": "Natale"
+    },
+    {
+      "key": "cell/24/26/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B27",
+      "source": "So",
+      "translation": "do"
+    },
+    {
+      "key": "cell/24/26/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C27",
+      "source": "Stephanstag",
+      "translation": "Santo Stefano"
+    },
+    {
+      "key": "cell/24/27/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B28",
+      "source": "Mo",
+      "translation": "lu"
+    },
+    {
+      "key": "cell/24/27/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C28",
+      "source": "KW 52",
+      "translation": "Sett. 52"
+    },
+    {
+      "key": "cell/24/28/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B29",
+      "source": "Di",
+      "translation": "ma"
+    },
+    {
+      "key": "cell/24/29/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B30",
+      "source": "Mi",
+      "translation": "me"
+    },
+    {
+      "key": "cell/24/30/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B31",
+      "source": "Do",
+      "translation": "gi"
+    },
+    {
+      "key": "cell/24/31/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle B32",
+      "source": "Fr",
+      "translation": "ve"
+    },
+    {
+      "key": "cell/24/31/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Monat Dezember",
+      "info": "Tabellenzelle C32",
+      "source": "Silvester",
+      "translation": "San Silvestro"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Legende Wochenende",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #1F2633"
+      ],
+      "source": [
+        "Wochenende"
+      ],
+      "translation": [
+        "Fine settimana"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Legende Feiertag (arbeitsfrei)",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #1F2633"
+      ],
+      "source": [
+        "Feiertag (arbeitsfrei)"
+      ],
+      "translation": [
+        "Giorno festivo (libero)"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Legende Firmentermin (fett)",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #1F2633"
+      ],
+      "source": [
+        "Firmentermin (fett)"
+      ],
+      "translation": [
+        "Evento aziendale (grassetto)"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Legende KW",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #7B8494"
+      ],
+      "source": [
+        "KW = Kalenderwoche nach ISO 8601 (montags)"
+      ],
+      "translation": [
+        "Sett. = settimana secondo ISO 8601 (il lunedì)"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Jahresplaner 2027",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Karla 7.5 pt #7B8494"
+      ],
+      "source": [
+        "Elektro Bachtobel AG · Industriestrasse 14 · 8570 Weinfelden · 071 622 48 90 · www.elektro-bachtobel.ch"
+      ],
+      "translation": [
+        "Elettro Riale SA · Via Industria 14 · 6934 Bioggio · 091 555 48 90 · www.elettro-riale.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Jahresplaner 2027",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahresplaner 2027",
+      "translation": "Piano annuale 2027",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Fascia di testata",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Akzentlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentlinie",
+      "translation": "Linea d’accento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Anno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firmenzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzeichen",
+      "translation": "Logo aziendale",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Zeichen Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Grund",
+      "translation": "Sfondo del logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeichen Blitz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Blitz",
+      "translation": "Fulmine del logo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Azienda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firma Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma Zusatz",
+      "translation": "Servizi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Januar",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Januar",
+      "translation": "Gennaio",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat Februar",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Februar",
+      "translation": "Febbraio",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat März",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat März",
+      "translation": "Marzo",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat April",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat April",
+      "translation": "Aprile",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat Mai",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Mai",
+      "translation": "Maggio",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat Juni",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Juni",
+      "translation": "Giugno",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat Juli",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Juli",
+      "translation": "Luglio",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat August",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat August",
+      "translation": "Agosto",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat September",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat September",
+      "translation": "Settembre",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat Oktober",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Oktober",
+      "translation": "Ottobre",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat November",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat November",
+      "translation": "Novembre",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monat Dezember",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Dezember",
+      "translation": "Dicembre",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Legende",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende",
+      "translation": "Legenda",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Legende Feld {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Legende Feld {}",
+      "translation": "Casella legenda {}",
+      "info": "Namensmuster für 3 Objekte (Legende Feld 1 … Legende Feld 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Legende Wochenende",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Wochenende",
+      "translation": "Legenda fine settimana",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Feiertag (arbeitsfrei)",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Feiertag (arbeitsfrei)",
+      "translation": "Legenda giorno festivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Firmentermin (fett)",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Firmentermin (fett)",
+      "translation": "Legenda evento aziendale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende KW",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende KW",
+      "translation": "Legenda settimana",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Text"
+    }
+  ]
+}

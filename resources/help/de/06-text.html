@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>Anordnen &gt; Kombination aufheben</strong> (<code>Strg+K</code>) teilt Grafiktext auf: mehrzeiliger Text in Zeilen, eine Zeile in Wörter, ein Wort in einzelne Zeichen. Die Teile bleiben Text und stehen an derselben Stelle.</li>
 <li><strong>Anordnen &gt; In Kurven konvertieren</strong> (<code>Strg+Q</code>) macht aus Text Kurven. Danach lässt sich der Text nicht mehr bearbeiten, aber jeder Buchstabe mit dem Formwerkzeug verformen.</li>
 </ul>
-<h3 id="text-suchen-und-ersetzen"><a name="text-suchen-und-ersetzen"></a>Text suchen und ersetzen</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>Text suchen und ersetzen</h3>
 <ul>
 <li><strong>Bearbeiten &gt; Alles auswählen &gt; Text</strong> wählt alle Textobjekte aus.</li>
-<li><strong>Bearbeiten &gt; Suchen und ersetzen &gt; Text ersetzen …</strong> ersetzt einen Text im ganzen Dokument.</li>
+<li><strong>Bearbeiten &gt; Suchen und ersetzen &gt; Text ersetzen …</strong> ersetzt einen Text im ganzen Dokument. Im Dialog geben Sie <strong>Suchen nach:</strong> und <strong>Ersetzen durch:</strong> ein; <strong>Gross-/Kleinschreibung beachten</strong> und <strong>Nur ganze Wörter</strong> grenzen die Suche ein. <strong>Alle ersetzen</strong> ersetzt jede Fundstelle, die Statusleiste meldet die Anzahl. Ein <code>Strg+Z</code> nimmt alles zurück.</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Video: Immobilien-Flyer komplett gestalten – Fotofelder, SuperClip und Typografie</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>Abstände, Einzüge und Spalten</h2>
-<p>Das Andockfenster <strong>Texteigenschaften</strong> (<strong>Fenster &gt; Andockfenster &gt; Texteigenschaften</strong>) stellt Abstände und Spalten ein. Beim Bearbeiten im Textwerkzeug wirkt es auf die markierten Zeichen bzw. die Absätze mit der Schreibmarke, sonst auf die ganzen gewählten Texte.</p>
+<h2 id="docker-text"><a name="docker-text"></a>Andockfenster Texteigenschaften: Abstände, Einzüge und Spalten</h2>
+<p>Das Andockfenster <strong>Texteigenschaften</strong> (<strong>Fenster &gt; Andockfenster &gt; Texteigenschaften</strong>) stellt Zeichenabstand, Absatz, Spalten und Textumfluss ein. Beim Bearbeiten im Textwerkzeug wirkt es auf die markierten Zeichen bzw. die Absätze mit der Schreibmarke, sonst auf die ganzen gewählten Texte.</p>
 <table>
 <thead>
 <tr>
@@ -170,6 +170,10 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Erste Zeile:</strong></td>
 <td>zusätzlicher Einzug der ersten Zeile; negative Werte ergeben einen hängenden Einzug</td>
+</tr>
+<tr>
+<td><strong>Grundlinienraster:</strong></td>
+<td>wie der Absatz dem <a href="#baseline-grid">Grundlinienraster</a> des Dokuments folgt: <strong>Alle Zeilen</strong>, <strong>Nur erste Zeile</strong> oder <strong>Nicht ausrichten</strong></td>
 </tr>
 <tr>
 <td><strong>Hurenkinder und Schusterjungen vermeiden</strong> / <strong>Mindestens:</strong></td>
@@ -200,19 +204,7 @@ a { color: #1f5fae; }
 <li><strong>Objektstile</strong>: Füllung und Kontur einer Form.</li>
 <li><strong>Farbstile</strong>: eine benannte Farbe für Füllung oder Kontur.</li>
 </ul>
-<p><strong>Absatz- und Zeichenstile</strong> legen Sie mit <strong>Neu …</strong> an und ändern sie mit <strong>Bearbeiten …</strong>. Ein Dialog zeigt alle
-Eigenschaften:</p>
-<ul>
-<li><strong>Name</strong>, <strong>Ausgehend von</strong> (übernimmt die Werte eines bestehenden Stils als Ausgangspunkt) und <strong>Stil für folgenden
-  Absatz</strong> (nach Enter am Ende eines solchen Absatzes geht es in diesem Stil weiter, z. B. nach «Überschrift 1» mit
-  «Fliesstext»).</li>
-<li><strong>Schrift</strong>: Schriftart, Grösse, fett, kursiv, unterstrichen, Schriftfarbe (oder <strong>Farbe des Objekts</strong>), Zeichenabstand.</li>
-<li><strong>Absatz</strong> (nur Absatzstile): Ausrichtung, Zeilenabstand, Abstand vor und nach, Einzüge, Aufzählungszeichen, Initiale,
-  <strong>Hurenkinder und Schusterjungen vermeiden</strong> und <strong>Letzter Tabulator rechtsbündig am Rand</strong> mit Füllzeichen.</li>
-<li>Eine <strong>Vorschau</strong> und eine Zeile mit allen Werten.</li>
-</ul>
-<p>Ist beim Anlegen ein Text ausgewählt oder in Bearbeitung, übernimmt der Dialog dessen Format und weist den neuen Stil
-gleich zu. Ändern Sie einen Stil mit <strong>Bearbeiten …</strong>, folgen alle Texte mit diesem Stil.</p>
+<p><strong>Absatz- und Zeichenstile</strong> legen Sie mit <strong>Neu …</strong> an und ändern sie mit <strong>Bearbeiten …</strong> im <a href="#dlg-style">Stil-Dialog</a>.</p>
 <p>So arbeiten Sie mit Objekt- und Farbstilen:</p>
 <ol>
 <li>Formatieren Sie ein Objekt so, wie der Stil aussehen soll, und wählen Sie es aus.</li>
@@ -221,6 +213,94 @@ gleich zu. Ändern Sie einen Stil mit <strong>Bearbeiten …</strong>, folgen al
 <li>Um einen Stil zu ändern, formatieren Sie ein Objekt mit diesem Stil um, wählen es aus und klicken auf <strong>Neu festlegen</strong>. Alle Objekte mit diesem Stil folgen.</li>
 </ol>
 <p>Bei Farbstilen legt <strong>Neu …</strong> die Farbe über den Farbdialog fest; <strong>Als Füllung</strong> und <strong>Als Kontur</strong> weisen sie zu, <strong>Farbe ändern …</strong> ändert sie für alle Objekte. <strong>Umbenennen …</strong> und <strong>Löschen</strong> gibt es für alle Arten; nach dem Löschen behalten die Objekte ihr Aussehen, sie hängen nur nicht mehr am Stil. Stile werden im Dokument gespeichert, und jede Änderung lässt sich rückgängig machen.</p>
+<h3 id="dlg-style"><a name="dlg-style"></a>Stil-Dialog</h3>
+<p><strong>Neu …</strong> bzw. <strong>Bearbeiten …</strong> im Andockfenster <strong>Stile</strong> öffnet den Dialog <strong>Neuer Absatzstil</strong> / <strong>Absatzstil ändern</strong> bzw. <strong>Neuer Zeichenstil</strong> / <strong>Zeichenstil ändern</strong>. Ist beim Anlegen ein Text ausgewählt oder in Bearbeitung, übernimmt der Dialog dessen Format und weist den neuen Stil gleich zu. Ändern Sie einen Stil, folgen alle Texte mit diesem Stil.</p>
+<p><strong>Eigenschaften</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>Name des Stils, z. B. «Überschrift 1» bzw. «Hervorhebung»</td>
+</tr>
+<tr>
+<td><strong>Ausgehend von:</strong></td>
+<td>übernimmt die Werte eines bestehenden Stils als Ausgangspunkt; <strong>(keiner – Werte unten)</strong></td>
+</tr>
+<tr>
+<td><strong>Stil für folgenden Absatz:</strong></td>
+<td>nur Absatzstile: nach Enter am Ende eines Absatzes mit diesem Stil geht es in diesem Stil weiter, z. B. nach «Überschrift 1» mit «Fliesstext»; <strong>(derselbe Stil)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formatierung</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schrift und <strong>Schriftgrösse</strong></td>
+<td>Schriftart (Liste mit Suche) und Grösse in Punkt</td>
+</tr>
+<tr>
+<td><strong>Fett</strong>, <strong>Kursiv</strong>, <strong>Unterstrichen</strong></td>
+<td>Schnitt und Unterstreichung</td>
+</tr>
+<tr>
+<td><strong>Schriftfarbe</strong></td>
+<td><strong>Farbe wählen …</strong> oder <strong>Farbe des Objekts</strong>: ohne eigene Farbe nimmt der Text die Füllung des Textobjekts</td>
+</tr>
+<tr>
+<td>Ausrichtung</td>
+<td>nur Absatzstile: <strong>Links</strong>, <strong>Zentriert</strong>, <strong>Rechts</strong>, <strong>Blocksatz</strong></td>
+</tr>
+<tr>
+<td>Zeilenabstand</td>
+<td>nur Absatzstile: <strong>Zeilenabstand einfach</strong>, <strong>Zeilenabstand 1,5</strong>, <strong>Zeilenabstand doppelt</strong></td>
+</tr>
+<tr>
+<td>Abstände und Einzüge</td>
+<td>nur Absatzstile: Knöpfe <strong>Abstand oben vergrössern (+6 pt)</strong> / <strong>verkleinern (−6 pt)</strong> und <strong>Einzug vergrössern (+5 mm)</strong> / <strong>verkleinern (−5 mm)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Darunter die Register (Absatzstile alle, Zeichenstile nur <strong>Zeichen</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Felder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Abstände und Einzüge</strong></td>
+<td><strong>Abstand oben:</strong> und <strong>Abstand unten:</strong> (Leerraum zum vorherigen bzw. nächsten Text oder Objekt, in Punkt), <strong>Zeilenabstand:</strong> (in % der normalen Zeilenhöhe), <strong>Links:</strong>, <strong>Rechts:</strong> und <strong>Erste Zeile:</strong> (Einzüge in mm; ein negativer Wert bei der ersten Zeile ergibt einen hängenden Einzug), <strong>Grundlinienraster:</strong> (<strong>Alle Zeilen</strong> für Fliesstext, <strong>Nur erste Zeile</strong> für Überschriften, <strong>Nicht ausrichten</strong> für Legenden, Fussnoten, Zitate) und <strong>Zeilenabstand = Raster</strong> (jede Zeile genau einen Rasterschritt hoch)</td>
+</tr>
+<tr>
+<td><strong>Textfluss</strong></td>
+<td><strong>Hurenkinder und Schusterjungen vermeiden</strong> mit <strong>Mindestens:</strong> … Zeilen; <strong>Letzter Tabulator rechtsbündig am Rand</strong> mit <strong>Füllzeichen:</strong> <strong>Keine</strong>, <strong>Punkte ……</strong>, <strong>Linie ____</strong> oder <strong>Striche – – –</strong></td>
+</tr>
+<tr>
+<td><strong>Aufzählung und Initiale</strong></td>
+<td><strong>Aufzählungszeichen</strong>; <strong>Initiale über:</strong> … Zeilen (<strong>keine</strong>)</td>
+</tr>
+<tr>
+<td><strong>Zeichen</strong></td>
+<td><strong>Zeichenabstand:</strong> in Tausendstel der Schriftgrösse</td>
+</tr>
+</tbody>
+</table>
+<p>Eine Vorschau zeigt den Stil zwischen einem vorhergehenden und einem folgenden Absatz, eine Zeile darunter alle Werte in Worten. Ist der Stil durch ein <a href="17-ci-projekte.html#ci-rules">CI</a> gesperrt, zeigt der Dialog oben einen Hinweis und lässt sich nur ansehen (<strong>Schliessen</strong>).</p>
 <h2 id="mengentextrahmen-verkn-pfen"><a name="mengentextrahmen-verkn-pfen"></a>Mengentextrahmen verknüpfen</h2>
 <p>Passt ein Text nicht in seinen Rahmen, lassen Sie ihn in weitere Rahmen fliessen. Verknüpfte Rahmen bilden eine Kette; der Text läuft von einem Rahmen in den nächsten.</p>
 <p><strong>Mit der Lasche am Rahmen:</strong></p>

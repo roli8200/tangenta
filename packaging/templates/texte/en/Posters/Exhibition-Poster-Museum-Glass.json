@@ -1,0 +1,719 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Ausstellungsplakat-Museum-Glas.vte",
+  "sourceHash": "6944f97b8f20c6cd",
+  "language": "en",
+  "title": {
+    "source": "Museums-Ausstellungsplakat",
+    "translation": "Museum exhibition poster"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Museum",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "MUSEUM TALHOF"
+      ],
+      "translation": [
+        "TALHOF MUSEUM"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 11 pt #D8D8D8"
+      ],
+      "source": [
+        "Lindwil"
+      ],
+      "translation": [
+        "Lindwil"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Art",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Sonderausstellung"
+      ],
+      "translation": [
+        "Special exhibition"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Bereich",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 11 pt #D8D8D8"
+      ],
+      "source": [
+        "Angewandte Kunst"
+      ],
+      "translation": [
+        "Applied arts"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum von",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 34 pt fett #FFFFFF"
+      ],
+      "source": [
+        "13.3.–"
+      ],
+      "translation": [
+        "13 March –"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum bis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 34 pt fett #FFFFFF"
+      ],
+      "source": [
+        "31.8."
+      ],
+      "translation": [
+        "31 August"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Vernissage",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #CCD5FF"
+      ],
+      "source": [
+        "Vernissage Fr 12. März, 18.30"
+      ],
+      "translation": [
+        "Opening Fri 12 March, 6.30 pm"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 326 pt fett Sperrung -20 #141414"
+      ],
+      "source": [
+        "GLAS"
+      ],
+      "translation": [
+        "GLASS"
+      ],
+      "scale": 0.86,
+      "tracking": -35
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 34 pt #2443C4"
+      ],
+      "source": [
+        "Licht in Form"
+      ],
+      "translation": [
+        "Light in form"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lead 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 11.5 pt #141414"
+      ],
+      "source": [
+        "80 Werke aus Glashütten und Ateliers –"
+      ],
+      "translation": [
+        "80 works from glassworks and studios –"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lead 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 11.5 pt #141414"
+      ],
+      "source": [
+        "vom Apothekerglas bis zur zeitgenössischen Skulptur"
+      ],
+      "translation": [
+        "from apothecary jars to contemporary sculpture"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Öffnungszeiten",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #141414"
+      ],
+      "source": [
+        "Öffnungszeiten"
+      ],
+      "translation": [
+        "Opening hours"
+      ],
+      "style": "Info Titel"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Öffnungszeiten",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Dienstag bis Sonntag 10–17 Uhr"
+      ],
+      "translation": [
+        "Tuesday to Sunday 10 am–5 pm"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Öffnungszeiten",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Donnerstag bis 20 Uhr"
+      ],
+      "translation": [
+        "Thursday until 8 pm"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Öffnungszeiten",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Montag geschlossen"
+      ],
+      "translation": [
+        "Closed on Mondays"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Führungen",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #141414"
+      ],
+      "source": [
+        "Führungen"
+      ],
+      "translation": [
+        "Guided tours"
+      ],
+      "style": "Info Titel"
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Führungen",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Jeden Sonntag 11 Uhr"
+      ],
+      "translation": [
+        "Every Sunday at 11 am"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/19/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Führungen",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Gruppen auf Anfrage"
+      ],
+      "translation": [
+        "Groups on request"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/19/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Führungen",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Kurator im Gespräch: Do 6. Mai, 18.30 Uhr"
+      ],
+      "translation": [
+        "Meet the curator: Thu 6 May, 6.30 pm"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Für Familien",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #141414"
+      ],
+      "source": [
+        "Für Familien"
+      ],
+      "translation": [
+        "For families"
+      ],
+      "style": "Info Titel"
+    },
+    {
+      "key": "text/20/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Für Familien",
+      "info": "Mengentext 60.75×44 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Glas-Werkstatt mit Kindern ab 7 Jahren, jeden ersten Mittwoch im Monat, 14 Uhr"
+      ],
+      "translation": [
+        "Glass workshop for children aged 7 and over, every first Wednesday of the month, 2 pm"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Museum Talhof",
+      "info": "Mengentext 60.75×26 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #141414"
+      ],
+      "source": [
+        "Museum Talhof"
+      ],
+      "translation": [
+        "Talhof Museum"
+      ],
+      "style": "Info Titel"
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Museum Talhof",
+      "info": "Mengentext 60.75×26 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "Talhofgasse 4, 5618 Lindwil"
+      ],
+      "translation": [
+        "Talhofgasse 4, 5618 Lindwil"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Museum Talhof",
+      "info": "Mengentext 60.75×26 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "056 555 31 40"
+      ],
+      "translation": [
+        "056 555 31 40"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "text/21/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Museum Talhof",
+      "info": "Mengentext 60.75×26 mm",
+      "runs": [
+        "DINish 10.5 pt #141414"
+      ],
+      "source": [
+        "museum-talhof.ch"
+      ],
+      "translation": [
+        "museum-talhof.ch"
+      ],
+      "style": "Info Text"
+    },
+    {
+      "key": "qr/22/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "QR Museum",
+      "info": "QR-Code (url): url",
+      "source": "https://museum-talhof.ch/glas",
+      "translation": "https://museum-talhof.ch/glass"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Dank",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #BDBDBD"
+      ],
+      "source": [
+        "Mit Unterstützung der Kulturstiftung Lindwil und der Glasfreunde Talhof"
+      ],
+      "translation": [
+        "With the support of the Lindwil Cultural Foundation and the Talhof Friends of Glass"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Glas",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Glas",
+      "translation": "Glass photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Museum",
+      "kind": "name",
+      "page": 1,
+      "source": "Museum",
+      "translation": "Museum",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Place",
+      "info": "Text"
+    },
+    {
+      "key": "name/Art",
+      "kind": "name",
+      "page": 1,
+      "source": "Art",
+      "translation": "Type",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bereich",
+      "kind": "name",
+      "page": 1,
+      "source": "Bereich",
+      "translation": "Field",
+      "info": "Text"
+    },
+    {
+      "key": "name/Block Laufzeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Block Laufzeit",
+      "translation": "Dates block",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum von",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum von",
+      "translation": "Date from",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum bis",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum bis",
+      "translation": "Date to",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vernissage",
+      "kind": "name",
+      "page": 1,
+      "source": "Vernissage",
+      "translation": "Opening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lead 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Lead 1",
+      "translation": "Lead 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lead 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Lead 2",
+      "translation": "Lead 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rasterlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Rasterlinie",
+      "translation": "Grid line",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Info Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Öffnungszeiten",
+      "translation": "Info opening hours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Führungen",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Führungen",
+      "translation": "Info guided tours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Für Familien",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Für Familien",
+      "translation": "Info for families",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Museum Talhof",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Museum Talhof",
+      "translation": "Info Talhof Museum",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Museum",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Museum",
+      "translation": "QR museum",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dank",
+      "kind": "name",
+      "page": 1,
+      "source": "Dank",
+      "translation": "Acknowledgements",
+      "info": "Text"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzent",
+      "translation": "Accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "style/paragraph/Info Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Info Titel",
+      "translation": "Info title"
+    },
+    {
+      "key": "style/paragraph/Info Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Info Text",
+      "translation": "Info text"
+    }
+  ]
+}

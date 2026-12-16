@@ -13,8 +13,8 @@ Table Tool, Connector Tool, Mesh Fill, Knife, Graph Paper, Spiral, Angular Dimen
 Customization[Command Bars, Commands, Color Palette, Application]),
 Document (General, Page Size, Layout, Label, Background, Guidelines[Horizontal, Vertical, Guidelines,
 Presets], Grid, Rulers, Save, HTML Export),
-Global (Print[Driver Compatibility], Bitmap Effects, Templates, Filters[Associate], Color, Image Search, AI,
-MCP, 3D, Web Search).
+Global (Print[Driver Compatibility], Bitmap Effects, Templates, QR Bill, Filters[Associate], Color, Image Search,
+AI, MCP, 3D, Web Search).
 
 ## Workspace
 - General: Startup: "On TANGENTA startup:" combo (Welcome Screen, Nothing, (•) New Document, New Document
@@ -23,7 +23,11 @@ MCP, 3D, Web Search).
   and Nothing start without a document, showing the start page (New, Open, recent files).
   Undo levels: Regular 150, Bitmap effects 2 (grayed out).
   User interface: Language: Same as system / Deutsch / English / Français / Italiano / Español / Português /
-  简体中文 (takes effect at the next start); [x] Center dialog boxes when displayed;
+  简体中文 (takes effect at the next start); Color scheme: Same as system / (•) Light / Dark (key
+  `ws/general/colorScheme`, index 0/1/2; applies immediately with OK; Light is the unchanged system look, Dark puts the
+  Fusion style under TangentaStyle with a dark palette, dark title bars, recoloured icons and a dark grey area around
+  the page; the page and the drawing keep their real colours; Same as system follows the OS setting and switches
+  along when it changes); [x] Center dialog boxes when displayed;
   grayed out: [x] Show titles on floating dockers, [ ] Auto-execute single-item pop-up menus, [x] Enable sounds.
 - Display: [ ] Proof colors by default (grayed out). Other controls: grayed out [x] Interruptible refresh,
   [ ] Manual refresh, [x] Use offscreen image, [x] Auto-panning; [x] Show tooltips; grayed out
@@ -192,6 +196,22 @@ MCP, 3D, Web Search).
   ch.tangenta.Tangenta; Linux: /etc/tangenta/tangenta.ini, [Templates] GlobalTemplateFolder=); if set by IT
   the field is grayed out with "Set by IT (group policy): path". My templates (local): Folder [path]
   Browse …; File › Save as template stores here, subfolders appear as categories in the template dialog.
+  CI packages for all users (global): Folder [path] Browse …; empty = default folder next to the global
+  template folder (`C:\ProgramData\Tangenta\CI`, `/usr/share/tangenta/ci`,
+  `/Library/Application Support/Tangenta/CI`); Layout › CI › Link CI and File › New Project offer the
+  packages (.vci) found there; set by IT like the template folder (see "Machine policies" below), then the
+  field is grayed out with "Set by IT: path".
+- QR Bill (keys `global/qrbill/*`, local per user): note (Swiss QR bill; bills with "Use payee from the options"
+  show and print these details, documents keep a copy). Group Payee: Account (IBAN or QR-IBAN) `account`, Name `name`,
+  Street and house number `street` + `building`, Postcode and town `postalCode` + `town`, Country `country` (CH).
+  Checked while typing with the rules of the Implementation Guidelines (qrbill::validateCreditor): red frame and
+  tooltip per field, list of reasons below ("✘ …") or "✔ Complete and valid"; a valid IBAN is reformatted in groups
+  of four when leaving the field; a QR-IBAN shows a note (needs a QR reference and CHF). Group Defaults for new QR
+  bills: Currency CHF / EUR (`currency`, index), Payment part language: Language of the page / German / French /
+  Italian / English / Romansh (`language`, index). New bills get "Use payee from the options" on as soon as account
+  or address are filled, plus currency, language and (QR-IBAN) the QR reference type. Every change of a
+  `global/qrbill/` key is passed on immediately (qrbill::setOptionsCreditor); the main window publishes the stored
+  payee at startup, tools without a window (`--template-refresh`) never do.
 - Filters: note (imports all Qt image formats incl. 16-bit TIFF, WebP and camera raw data NEF, CR2, CR3,
   ARW, DNG, RAF, ORF …); Reset (grayed out).
 - Filters > Associate: checkmark list [x] VEK (TANGENTA), [ ] SVG (Scalable Vector Graphics), [ ] NEF (Nikon
@@ -229,3 +249,22 @@ MCP, 3D, Web Search).
   ends).
 - Web Search: note. Search service: (•) SearXNG (own server) / ( ) Brave Search API; SearXNG address
   http://127.0.0.1:8888; SearXNG key (if required) (masked); Brave key (masked); Test + result line.
+
+## Machine policies (CI)
+
+Corporate design packages (.vci, see help chapter "CI und Projekte") use the same three places as the global
+template folder. Windows: `HKLM\Software\TANGENTA`; Linux: `/etc/tangenta/tangenta.ini`, section `[Ci]`
+(Flatpak reads `/run/host/etc/tangenta/tangenta.ini`); macOS: profile or plist `ch.tangenta.Tangenta`
+(keys at the top level). `VEK_SYSTEM_CONFIG` replaces the file (tests).
+
+| Key | Type | Meaning |
+|---|---|---|
+| `GlobalCiFolder` | text | global CI folder (e.g. a network share with the customer CIs) |
+| `GlobalCiFolderHasPriority` | DWORD / 1 | `1`: the folder always applies, the options field is locked (ini/plist: default 1 when the folder is set) |
+| `TrustedCiKeys` | text | public Ed25519 keys (Base64, 32 bytes) of Intake, separated by comma, semicolon or space; signed packages with these keys are "trusted" |
+| `RequireSignedCi` | DWORD / 1 | `1`: unsigned packages and packages signed with an unknown key are rejected |
+
+Rules: a signed package whose content was changed is always rejected. Keys listed in an accepted parent CI
+(CI editor, General, "Trusted keys for the levels below") are trusted for the packages below it. The user's
+own folder choice is stored in the options (`global/ci/folder`) and under `HKCU\Software\TANGENTA`
+`GlobalCiFolder`.

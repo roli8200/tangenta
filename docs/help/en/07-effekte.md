@@ -1,6 +1,6 @@
 # Effects
 
-Effects change the appearance of objects without destroying the objects themselves: blends, contour lines, shadows, extrusions, envelopes, transparency, lenses, and more. Most effects remain adjustable until you break them apart or convert them. This chapter describes all effects, SuperClip, symbols and clones, and QR codes.
+Effects change the appearance of objects without destroying the objects themselves: blends, contour lines, shadows, extrusions, envelopes, transparency, lenses, and more. Most effects remain adjustable until you break them apart or convert them. This chapter describes all effects, SuperClip, symbols and clones, as well as QR codes, barcodes and the Swiss QR-bill.
 
 ## Overview
 
@@ -13,6 +13,7 @@ You reach the effects through the **Effects** menu and through the flyout of the
 | Contour | **Effects > Contour** | `Ctrl+F9` |
 | Envelope | **Effects > Envelope** | `Ctrl+F7` |
 | Extrusion | **Effects > Extrude** | |
+| True 3D | **Effects > 3D > Convert to 3D** | `Ctrl+Alt+3` |
 | Distort | **Effects > Distort** | |
 | Bevel | **Effects > Bevel …** | |
 | Lens | **Effects > Lens …** | `Alt+F3` |
@@ -97,8 +98,8 @@ Choose the type in the property bar:
 The **Drop Shadow** tool (in the flyout of the interactive tools) places a soft shadow beneath the object or inside the object.
 
 1. Choose the tool and drag on the object.
-   - Drag from the center: a flat shadow, offset in the direction of the drag.
-   - Drag from the bottom or top edge: a perspective shadow that looks as if cast on the ground.
+    - Drag from the center: a flat shadow, offset in the direction of the drag.
+    - Drag from the bottom or top edge: a perspective shadow that looks as if cast on the ground.
 2. Drag the end handle to change the shadow. The small slider on the line sets the opacity.
 
 Settings in the property bar:
@@ -129,7 +130,7 @@ The **Block Shadow** tool creates a solid vector shadow without a soft edge, lik
 
 In the property bar: **Block shadow depth**, **Block shadow direction**, **Block shadow color**, **Expand block shadow**, **Simplify: omit the part under the object**, **Remove holes**, **Include the object's outline**, **Break Apart Block Shadow (Ctrl+K)**, and **Clear Block Shadow**.
 
-## Envelope
+## Envelope {#docker-envelope}
 
 An envelope places a deformable frame around the object; the object adapts to the shape of the frame. Text remains editable as text.
 
@@ -181,6 +182,251 @@ Under **Rotate Extrusion**, you find a sphere: drag it to rotate the extrusion f
 **Reset Rotation** sets all angles to 0.
 
 <!-- Image: extruded letter rotated in space, with the rotation sphere in the property bar -->
+
+## True 3D {#docker-3d}
+
+True 3D turns vector objects into bodies in space, which a ray tracer renders with light, material, shadows and reflections (on the graphics card, otherwise on the CPU).
+
+- **Effects > 3D > Convert to 3D** (`Ctrl+Alt+3`) turns the selection into a 3D object; each object (a group as a whole) becomes a body of the same scene. **Convert to 3D individually** makes a separate 3D object for each object, and **Undo 3D** restores the original objects.
+- **Insert primitive** (sphere, cube, cylinder, cone, torus, capsule), **Import 3D model (OBJ, STL)**, **Insert Flame** and **Flames from Body** are in the same menu.
+- With the **Rotate in 3D** tool, you rotate the scene and bodies with the mouse and drag the lights as suns across the circle.
+
+In the **3D** docker you set everything: **Shape** (depth, inflate, revolve, bevel, slices, position), **Material** (library, surface, pattern), **Light** and **Scene** (camera, environment, shadow on the page, quality, print and export). Every change is one undo step. All fields are described in the section [3D docker](#docker-3d-settings).
+
+### 3D docker {#docker-3d-settings}
+
+You open the docker via **Effects > 3D > 3D docker** or **Window > Dockers > 3D**; after **Effects > 3D > Convert to 3D** (`Ctrl+Alt+3`), **Insert primitive**, **Insert Flame** and **Import 3D model (OBJ, STL) …** it appears by itself. It shows the settings of the selected 3D object. Every change takes effect immediately and is a separate undo step. You can also calculate in the number fields, e.g. `120/4`.
+
+**At the top of the docker**
+
+- Title: the name of the 3D object (otherwise "3D object"). If no 3D object is selected, it says "No 3D object selected" with a hint, and the tabs are hidden.
+- **Convert to 3D**: the selection becomes a 3D object; each object (a group as a whole) becomes a body of the same scene. The button only appears if the selection contains objects that are not 3D yet.
+- **Individually**: each selected object becomes its own 3D object. Only appears if several objects are selected.
+- **Undo 3D**: back to the objects the 3D object was created from. If it has been moved, rotated or scaled since, this also applies to the original objects. Only appears for converted 3D objects; primitives, flames and models have no original objects.
+- **Body:** chooses which bodies the body-related fields apply to (the **Shape** tab without the **Entire Scene** group, and the **Material** tab):
+    - **All bodies** (with only one body, the entry is called **Entire object**)
+    - a single body, e.g. **Body 2** or **Body 2: Flame**; combined bodies carry the suffix "(welded)", "(trims)" or "(intersect)"
+
+    The fields show the values of the selected body or of the first one; a change applies to all selected bodies. Fields that do not suit the kind of body are hidden, and so are groups without a matching field.
+- Status line at the very bottom: "Rendering …", then "Rendering: … of … samples", at the end "Rendered with …: … samples, … s" with the rendering method (e.g. CPU or Vulkan) and any error message.
+
+> **Tip:** A flame on a 3D object (**Insert Flame** with a 3D object selected, **Flames from Body**) is a separate body of the scene. Select it under **Body:** so that the **Fire** group appears.
+
+**Shape tab**
+
+| Field | Effect | Range (default) |
+|---|---|---|
+| **"Shape" group** | Form of the body | |
+| **Type:** | How the outline becomes a body: **Extrude** pulls it straight into depth, **Inflate** bulges the surface forward, **Revolve** rotates the outline around a vertical axis. Only for bodies made from vector objects. | Extrude, Inflate, Revolve (Extrude) |
+| **Primitive:** | Form of the primitive. Only for primitives. | Sphere, Cube, Cylinder, Cone, Torus, Capsule (as inserted) |
+| **Depth:** | Extrude: depth of the body. Inflate: height of the bulge. Flames from a body: depth of the surface the flames rise from. | 0.1 to 2000 mm (when converting, 20% of the shorter side of the selection, 1 to 40 mm) |
+| **Bulge depth inward:** | Only for Inflate: how far the bulge reaches inward from the edge, in % of the shape. | 1 to 100% (100%) |
+| **Bulged front and back** | Only for Inflate: the back bulges as well. | on/off (off) |
+| **Rotation axis:** | Only for Revolve: position of the axis across the width of the outline, 0% = left edge, 100% = right edge. | 0 to 100% (0%) |
+| **Width:** | Only for primitives: width; for sphere, cylinder, cone and capsule the diameter, for the torus the outer diameter. | 0.1 to 5000 mm (40 mm) |
+| **Height:** | Primitives except sphere and torus: height. | 0.1 to 5000 mm (40 mm) |
+| **Depth:** | Only for cube and torus: for the cube the depth, for the torus the thickness of the tube. | 0.1 to 5000 mm (cube 40 mm, torus 12 mm) |
+| **Round edges:** | Only for cube and cylinder: radius of the rounded edges; takes effect up to at most half the smallest dimension. | 0 to 1000 mm (0 mm) |
+| **Top radius:** | Only for the cone: radius at the top in % of the base radius; 0% = pointed, 100% = as wide as at the bottom. | 0 to 100% (0%) |
+| **Scale:** | Only for 3D models (OBJ, STL): size of the model. | 1 to 10000% (100%) |
+| **"Fire" group** | Only for flames. Particles rise from the source, swirl, cool down and turn into smoke. | |
+| **Flame height:** | How high the flames rise. | 0.5 to 5000 mm (four times the source width, inserted on its own 24 mm; flames from a body: 70% of the height of the outline) |
+| **Source width:** | Diameter of the horizontal disc the flames rise from (like a wick). Only for inserted flames, not for flames from a body. | 0.1 to 5000 mm (inserted on its own 6 mm; on a 3D object 30% of the narrower dimension (width or depth) of the topmost body, 1 to 60 mm) |
+| **Turbulence:** | How strongly the flames swirl. | 0 to 100% (30%; flames from a body 45%) |
+| **Temperature:** | Temperature in the hottest part; the color comes from it. Hotter = brighter and whiter. Guide values: embers 1000 K, wood fire 1400 K, candle 1900 K, gas flame 2200 K. | 800 to 12000 K (1900 K; flames from a body 1500 K) |
+| **Brightness:** | Luminosity of the flames. | 0 to 1000% (100%) |
+| **Smoke:** | Smoke above the flames. | 0 to 100% (0%) |
+| **Random seed:** | A different value gives a different flame. | 1 to 99999 (1) |
+| **"Combination" group** | Only if a single body from the second one onward is selected under **Body:**, not for models and flames. **Arrange > Shaping** (Weld, Trim, Intersect) creates such combinations when you apply it to 3D objects. | |
+| **With preceding bodies:** | How the body acts on what the preceding bodies produce since the last separate body: **Separate** (stands on its own), **Welded** (merges with them), **Trims** (cuts its shape out of them), **Intersect** (only the common part remains). For Trims and Intersect, the body is a tool and itself invisible. | Separate, Welded, Trims, Intersect (Separate) |
+| **Smooth blend:** | Smooth transition between the combined bodies over this width; 0 = sharp edge. Not for **Separate**. | 0 to 1000 mm (0 mm) |
+| **"Cut into Slices" group** | Not for models and flames. | |
+| **Slices:** | Cuts the body into this many horizontal slices. | 1 to 64 (1 = **none**) |
+| **Gap:** | Distance between the slices. From 2 slices. | 0 to 1000 mm (2 mm) |
+| **Rotation per slice:** | Each slice is rotated this much further around the vertical axis. From 2 slices. | −180 to 180° (0°) |
+| **Colors:** | **All the same**, **Rainbow** (starting from the base color) or **Darker toward the bottom**. From 2 slices. | All the same, Rainbow, Darker toward the bottom (All the same) |
+| **"Bevel" group** | Only for the type **Extrude**. | |
+| **Bevel:** | Shape of the front edge. | None, Flat, Round, Cove (None) |
+| **Width:** | How far the bevel reaches into the surface. Not for **None**. | 0 to 500 mm (1 mm) |
+| **Depth:** | How far the bevel reaches into the depth. Not for **None**. | 0 to 500 mm (1 mm) |
+| **Same bevel on the back** | The back edge gets the same bevel as well. Not for **None**. | on/off (off) |
+| **"Body Position" group** | Applies to the bodies selected under **Body:**. | |
+| **Rotation x:** | Rotates the body around its own center; positive values tilt the top edge backward. | −360 to 360° (0°) |
+| **Rotation y:** | Positive values turn the right side backward. | −360 to 360° (0°) |
+| **Rotation z:** | Rotates in the plane; positive values clockwise. | −360 to 360° (0°) |
+| **Offset x:** | Moves the body; positive = to the right. | −10000 to 10000 mm (0 mm) |
+| **Offset y:** | Positive = downward, as on the page. | −10000 to 10000 mm (0 mm) |
+| **Offset z:** | Positive = toward the camera. | −10000 to 10000 mm (0 mm) |
+| **Casts shadows** | The body casts shadows. | on/off (on) |
+| **Receives shadows** | Shadows appear on the body. | on/off (on) |
+| **"Entire Scene" group** | Always applies to the whole 3D object. | |
+| **Rotation x:** | Rotates the whole scene around its center, directions as above. | −360 to 360° (0°; primitives except the sphere −20°) |
+| **Rotation y:** | as above | −360 to 360° (0°; primitives except the sphere 30°) |
+| **Rotation z:** | as above | −360 to 360° (0°) |
+| **Bodies cast shadows on each other** | The bodies shade each other. Only with several bodies. | on/off (on) |
+
+Below the tab there is the hint: with the **Rotate in 3D** tool (**Effects > 3D > Rotate in 3D**) you rotate the scene and bodies directly with the mouse.
+
+**Material tab**
+
+The fields apply to the parts of the bodies selected under **Body:** and **Part:**. A part has its own shape and its own material: in a group each object becomes a part, in text each color, in 3D models each material group.
+
+| Field | Effect | Range (default) |
+|---|---|---|
+| **Part:** | **All parts** or a single part (**Part 1**, **Part 2** … or its name). Can only be chosen if a single body with several parts is selected under **Body:**. | (All parts) |
+| **"Library" group** | Ready-made materials: procedural ones (sharp at any size, previewed as a rendered sphere) and photo materials. | |
+| Category (drop-down list) | Shows only one category, e.g. Wood, Stone, Wall, Floor, Metal, Fabric and Leather, Plastic and Paint, Nature, Other. | **All** and the available categories (All) |
+| Search field **Search** | Filters by name, ID and source; with several words, all of them must occur. | (empty) |
+| List | A click applies the material to the selected parts and replaces their entire material. The size of the pattern depends on the body: for photo materials 60% of its largest dimension (5 to 2000 mm), procedural patterns in proportion to that. Context menu: **Apply**, **Remove from Library** (downloaded ones only), source. The tooltip names source and license. | |
+| **More Materials …** | Opens the **Download Materials** dialog (ambientCG, Poly Haven). | |
+| Source note | Photo materials and HDRIs from ambientCG and Poly Haven, free to use (CC0); the links open the websites. | |
+| **"Surface" group** | | |
+| **Color:** | Base color; a click opens the color picker. If you give the 3D object a new fill color, all parts get this color. | color field (when converting, the fill color, without a fill the outline color; images white; primitives #c83c28, a red) |
+| **Separate color for sides and bevel** | Sides and bevel get their own color; when switched on, a somewhat darker version of the color. | on/off (off; converted images on) |
+| **Side color:** | Color of the sides and the bevel. Only if the field above is switched on. | color field (converted images #ebebeb, light gray) |
+| **Highlights:** | Strength of the specular highlights. | 0 to 100% (60% when converting and for primitives; images 30%) |
+| **Roughness:** | 0% = smooth, higher = more matte. In the library e.g. Chrome 2%, White Marble 6%, Concrete 85%. | 0 to 100% (20%) |
+| **Metallic:** | 100% = metal; the color is then the color of the reflection (chrome, gold, copper). | 0 to 100% (0%) |
+| **Reflection:** | Clear reflection on the surface; in the library e.g. Jade 5%, White Marble 8%. | 0 to 100% (0%) |
+| **Transparency (glass):** | Makes the part transparent like glass; Clear Glass 95%, Diamond 100%. | 0 to 100% (0%) |
+| **Refractive index:** | How strongly the transparent material refracts light: water 1.33, glass 1.5, crystal glass 1.6, diamond 2.42. Only with **Transparency** above 0. | 1.00 to 3.00 (1.50) |
+| **Translucency:** | Light enters and scatters inside, as with marble, wax, jade or skin; Candle Wax 85%, Jade 80%. | 0 to 100% (0%) |
+| **Light penetration:** | How far the light gets inside on average. Only with **Translucency** above 0. | 0.05 to 500 mm (3 mm) |
+| **Glow:** | The part glows by itself. | 0 to 100% (0%) |
+| **Brushed (directional sheen):** | Sheen in grooves as on brushed metal; the grooves run along the x direction of the body. | 0 to 100% (0%) |
+| **Dispersion (fire):** | Splits the light in the transparent material into colors, the "fire" of a diamond; 100% corresponds to a difference in refractive index from blue to red of 0.1. Diamond 44%, Crystal Glass 15%. Only with **Transparency** above 0. | 0 to 100% (0%) |
+| **"Pattern" group** | | |
+| **Pattern:** | Image or procedural pattern on the surface: None, Image, Checker, Stripes, Wood, Marble, Noise, Brushed, Granite, Concrete, Bricks, Tiles, Hexagons, Terrazzo, Cork, Leather, Fabric, Carbon, Hammertone, Rust, Metallic Flakes, Floorboards, Diamond Plate, Plaster, Camouflage, Dots, Waves, Clouds, Lava, Scales, Herringbone, Wickerwork, Perforated Metal, Malachite. | 34 entries (None; converted images: Image) |
+| **Projection:** | How the pattern is applied to the body: **Planar** (in the plane of the page; a converted image lies as before), **Cube**, **Cylinder**, **Sphere**, **UV (model)** (image coordinates of a 3D model). If you choose a procedural pattern, **UV (model)** changes to **Cube**. Not for **None**. | Planar, Cube, Cylinder, Sphere, UV (model) (Planar; from the library Cube) |
+| **Size:** | Size of one repetition of the pattern. Not for **None**. | 0.1 to 10000 mm (10 mm; from the library according to the size of the body) |
+| **Color 2:** | Second color of the procedural pattern. Only for procedural patterns (not **None** and **Image**). | color field (#3c3c3c) |
+| **Color 3:** | Third color of the procedural pattern; not every pattern uses it. Only for procedural patterns. | color field (#141414) |
+| **Bump:** | The pattern looks three-dimensional. Only for procedural patterns. | 0 to 100% (0%; Oak from the library 15%) |
+| **Texture depth:** | Strength of the surface texture. Only for photo materials with a normal map. | 0 to 400% (100%) |
+
+**Light tab**
+
+At the very top is the list of lights, each line with a color field and e.g. "Light 1: Sun, 135°, elevation 50°, 90%" (kind, direction, elevation, strength). The kind is **Sun**, **Point Light**, **Spotlight**, **Tube** or **Panel**. A click selects the light for the fields below. A new scene has two lights: a key light (sun, direction 135°, elevation 50°, strength 90%, casts shadows) and a fill light (direction −40°, elevation 25°, strength 35%, without shadows).
+
+| Field | Effect | Range (default) |
+|---|---|---|
+| **Add Light** | Adds a light and selects it: sun, direction 45°, elevation 35°, strength 50%. | |
+| **Remove** | Removes the selected light. | |
+| **"Selected Light" group** | Only if a light is selected. | |
+| **Light type:** | Preset for the selected light (see below); sets type, size, distance, color temperature and strength, the sun presets also the sky. Afterwards the list shows **Choose Preset …** again. | Choose Preset …, Studio Spotlight, Softbox, Neon Tube, Indirect LED Light, Light Bulb, Direct Sunlight, Overcast Sunlight, Sun Behind Fog, Morning Light, Evening Light |
+| **Direction:** | Where the light comes from: 0° = from the right, increasing counterclockwise. | −360 to 360° (135°) |
+| **Height:** | 0° = grazing, 90° = from the front. | 0 to 90° (50°) |
+| **Type:** | **Sun or point light**, **Tube** (neon tube) or **Panel** (softbox, indirect LED light). Tube and panel stand at the set distance from the center of the scene and face it. When switching to tube or panel, distance 0 becomes a distance of 500 mm; a tube whose diameter would be more than half its length gets 600 × 26 mm. | Sun or point light, Tube, Panel (Sun or point light) |
+| **Offset:** | Distance from the center of the scene. 0 = **infinite (sun)**. A point light with a distance is a glowing sphere (light bulb). The strength applies at the center of the scene: farther away = equally bright there, but more parallel light and harder shadows. Tube and panel at least 10 mm. | 0 to 1000000 mm (0 = infinite) |
+| **Diameter:** | Point light with a distance: diameter of the glowing sphere. | 1 to 100000 mm (60 mm) |
+| **Length:** | Only for the tube: length. | 1 to 100000 mm (see **Type:**, typically 600 mm) |
+| **Diameter:** | Only for the tube: diameter. | 1 to 10000 mm (see **Type:**, typically 26 mm) |
+| **Width:** | Only for the panel: width. | 1 to 100000 mm (60 mm) |
+| **Panel height:** | Only for the panel: height. | 1 to 100000 mm (60 mm) |
+| **Beam angle:** | Point light with a distance: opening angle; above 0 it becomes a spotlight. | 0 to 179° (0 = **all around**) |
+| **Soft cone edge:** | Over what % of the cone the light fades out. Only with **Beam angle** above 0. | 1 to 100% (30%) |
+| **Color:** | Color of the light. | color field (#ffffff, white) |
+| **Color temperature:** | Light color in kelvin, in addition to the color; 0 = **off (color only)**, values below 1000 K become 1000 K. Guide values: candlelight 1900 K, light bulb 2700 K, halogen 3200 K, neon 4000 K, midday sun 5500 K, overcast sky 6500 K. | 0 to 20000 K, step 100 K (off) |
+| **Strength:** | Brightness of the light at the center of the scene. | 0 to 400% (90%) |
+| **Casts shadows** | The light casts shadows. | on/off (on) |
+| **Sun size:** | Only for the sun (point light without distance): size of the sun disc; larger = softer shadows. | 0 to 100% (25%) |
+| **"Ambient Light" group** | | |
+| **Fill light:** | How strongly the light of the surroundings (photo studio or sky) brightens the scene. | 0 to 100% (18%) |
+
+The presets under **Light type:** set the color to white and **Casts shadows** on, plus:
+
+- Lamps:
+    - **Studio Spotlight**: point light, distance 700 mm, diameter 80 mm, beam angle 35°, edge 35%, 5600 K, strength 110%
+    - **Softbox**: panel 500 × 500 mm, distance 600 mm, 5600 K, strength 95%
+    - **Neon Tube**: tube 600 mm long, 26 mm diameter, distance 350 mm, 4300 K, strength 80%
+    - **Indirect LED Light**: panel 1000 × 160 mm, distance 450 mm, 3200 K, strength 70%
+    - **Light Bulb**: point light, distance 400 mm, diameter 60 mm, 2700 K, strength 85%
+- Suns (they also set the environment to **Sky (position of the sun)** and remove an HDRI):
+    - **Direct Sunlight**: sun size 2%, 5500 K, strength 120%; haze 2.5, cloud cover 0%
+    - **Overcast Sunlight**: size 100%, 6500 K, strength 35%; haze 6, cloud cover 85%
+    - **Sun Behind Fog**: size 40%, 5000 K, strength 60%; haze 9, cloud cover 45%
+    - **Morning Light**: low from the left (direction 165°, elevation 30°), size 4%, 3600 K, strength 100%; haze 3, cloud cover 0%
+    - **Evening Light**: low from the right (direction 15°, elevation 25°), size 5%, 2600 K, strength 90%; haze 4.5, cloud cover 5%
+
+Below the tab there is the hint: with the **Rotate in 3D** tool you drag the lights as suns across the circle; hold down `Shift` to change their distance (all the way out = infinitely far, like the sun).
+
+**Scene tab**
+
+| Field | Effect | Range (default) |
+|---|---|---|
+| **"Camera" group** | | |
+| **Offset:** | Distance of the camera from the target; closer = stronger perspective. Not with parallel projection. | 10 to 100000 mm (800 mm) |
+| **Pan:** | Camera sideways around the target; positive = camera to the right. | −180 to 180° (0°) |
+| **Tilt:** | Camera up and down; positive = camera upward. | −89 to 89° (0°) |
+| **Parallel projection (no vanishing point)** | Image without a vanishing point: parallel edges stay parallel. | on/off (off) |
+| **Aperture (depth of field):** | Aperture diameter; above 0 only the focal plane is sharp, in front of and behind it the image becomes blurred. Not with parallel projection. | 0 to 200 mm (0 = no depth of field) |
+| **Focal plane:** | Position of the sharp plane in front of (−) or behind (+) the target. Only with **Aperture** above 0. | −5000 to 5000 mm (0 mm) |
+| **Bloom:** | Bright spots glow into their surroundings. | 0 to 200% (20%) |
+| **Star filter:** | Star-shaped rays on highlights. | 0 to 200% (0%) |
+| **"Environment" group** | What is reflected in the scene and lights it from all around. | |
+| **Without HDRI (photo studio or sky)** | Button: removes the HDRI; instead of an environment photo, a computed photo studio with softboxes or a sky for the position of the sun. | |
+| Category, search field **Search**, list | HDRI environments (all-around photos); selection and search as in the **Material** tab, categories e.g. Studio, Outdoor, Indoor. A click sets the HDRI; it is reflected and lights the scene. | (no HDRI) |
+| **More HDRIs …** | Opens the **Download HDRI Environments** dialog (Poly Haven). | |
+| **Rotation:** | Rotates the HDRI around the axis perpendicular to the page. Only with an HDRI. | −360 to 360° (0°) |
+| **Strength:** | Brightness of the HDRI. Only with an HDRI. | 0 to 1000% (100%) |
+| **Without HDRI:** | **Photo Studio** or **Sky (position of the sun)**; the position of the sun comes from the first sun among the lights. Only without an HDRI. | Photo Studio, Sky (position of the sun) (Photo Studio) |
+| **Haze:** | Only for the sky: 2 = clear, 10 = hazy. | 2.0 to 10.0 (3.0) |
+| **Cloud cover:** | Only for the sky. | 0 to 100% (0%) |
+| **Walls:** | Only for the photo studio: color of the walls. | color field (#70747e, gray) |
+| **Floor:** | Only for the photo studio: color of the floor. | color field (#e2e5ec, light gray) |
+| **"Page" group** | The page lies like a floor below the lowest point of the bodies. | |
+| **Cast shadow onto the page** | The bodies cast a shadow onto the page. | on/off (on) |
+| **Opacity:** | Opacity of this shadow. Only if the field above is switched on. | 0 to 100% (55%) |
+| **Distance from page:** | The page lies this many mm below the lowest point. Only if **Cast shadow onto the page** is switched on. | 0 to 1000 mm (0 mm) |
+| **"Rendering" group** | | |
+| **Quality:** | **Draft**: 1 sample per pixel, 3 light bounces, without ambient occlusion. **Normal**: 16 samples, 6 light bounces. **High**: 64 samples, 10 light bounces. In the view, TANGENTA renders four times as many samples and refines the image step by step. | Draft, Normal, High (Normal) |
+| **"Print and export" group** | See also [3D in print and export](#print-3d). | |
+| **Output:** | **High-resolution raster**: the rendered image at output resolution. **Simplified vector**: flat areas shaded by the lights instead of an image, the shadow in steps; only for opaque, non-reflective scenes without glass, fire and depth of field, otherwise the image is output. | High-resolution raster, Simplified vector (High-resolution raster) |
+| **Maximum resolution:** | PDF, SVG and EPS render the 3D image at this resolution, printers and images with fewer dpi at their own. At 600 dpi no pixels are visible in print. Only for **High-resolution raster**. | 72 to 2400 dpi, step 100 (600 dpi) |
+| **Samples:** | Samples per pixel for print and export; more = smoother soft shadows and smoother glass, but slower. 0 = **as quality**. Only for **High-resolution raster**. | 0 to 4096, step 16 (as quality) |
+| **Edges as vector path (sharp at any magnification)** | In PDF, SVG and print, the bodies are clipped with their outline as a vector path; shadows on the page and glow stay soft. Only for **High-resolution raster**. | on/off (on) |
+
+Below the tab there is the hint: you choose the rendering method (graphics card or CPU) under **Tools > Options > Global > 3D**.
+
+More information: [3D in print and export](#print-3d), [Download materials and environments](#dlg-material-download), [True 3D](#docker-3d).
+
+### Download materials and environments {#dlg-material-download}
+
+In the material library of the **3D** docker, **More Materials …** or **More HDRIs …** (for the environments) fetch additional surfaces from the internet. The dialog is called **Download Materials** or **Download HDRI Environments**.
+
+| Field | Effect |
+|---|---|
+| **Source:** | **ambientCG** (materials only) or **Poly Haven**; all content may be used freely (CC0) |
+| Search field and **Search** | search term in English, e.g. wood, marble, metal or studio, sunset, forest |
+| List | the results with thumbnails; select one or more |
+| **Load More** | fetches more results |
+| **Resolution:** | **1K**, **2K** or **4K**: 1K is enough for most objects on the page, 4K for large areas in print |
+| **Download** | downloads the selected entries and adds them to the library |
+
+A bar shows the progress, and the result appears below it. In the library's context menu, **Remove from Library** removes a downloaded entry again; the source is shown in the tooltip.
+
+### 3D in print and export {#print-3d}
+
+On screen you see the 3D object at screen resolution. When printing and when exporting as PDF, SVG, EPS or image, TANGENTA renders it again, as finely as the output needs – no pixels are visible in print:
+
+- **PDF, SVG and EPS** get the image at the scene's **Maximum resolution** (default 600 dpi). **Printers** and **images** (PNG, JPEG, TIFF …) get their own resolution, at most that of the scene.
+- **Edges as vector path**: in PDF, SVG, EPS and in print, the bodies are clipped with their outline as a vector path. The edge against the page therefore stays sharp at any magnification. Shadows on the page, glow and flames are not part of the outline: they stay soft and are not cut off. With depth of field (aperture), the edges are intentionally blurred; then there is no clipping.
+- Large images are rendered in tiles and written to the PDF as several images; this keeps memory use low, even at 1200 dpi and more. Very large objects are limited to at most 400 megapixels.
+- While rendering, a window shows the progress; **Cancel** stops printing or exporting without writing half a file.
+- The result is remembered: a second export of the same scene at the same resolution does not render it again.
+
+You find the settings in the **3D** docker, **Scene** tab, **Print and export** group:
+
+| Field | Effect |
+|---|---|
+| **Output** | **High-resolution raster**: the rendered image as above. **Simplified vector**: vector areas only, see below |
+| **Maximum resolution** | resolution of the 3D image in PDF, SVG and EPS, upper limit for printers and images (72 to 2400 dpi) |
+| **Samples** | samples per pixel for print and export; **as quality** uses the quality level of the scene. More samples make soft shadows and glass smoother, but take longer. |
+| **Edges as vector path** | clip the bodies with their outline (off: the 3D image is output unchanged) |
+
+Tip: For posters and large prints, 600 dpi is usually enough; the sharp edge comes from the vector path, not from the resolution.
+
+**Simplified vector** outputs the 3D object without any image: the bodies are broken down into faces of the same orientation, each face is shaded in one color according to the lights of the scene, and neighboring faces of the same color are merged. Flat sides thus become one area each, curved parts become bands. The shadow on the page becomes three semi-transparent steps. This is suitable for cutting plotters, screen printing, logos and files that should stay small. Reflections, highlights, fine pattern details and shadows that bodies cast on each other are missing. Scenes with glass, reflection, fire or depth of field cannot be output as vectors; they are still output as an image. On screen, the rendered view remains.
 
 ## Perspective
 
@@ -245,7 +491,7 @@ More settings:
 
 <!-- Image: circle as a magnifying glass over a map, Lens docker -->
 
-## Bevel
+## Bevel {#dlg-bevel}
 
 **Effects > Bevel …** gives the selected area a three-dimensionally lit edge.
 
@@ -440,6 +686,124 @@ Below the preview, the dialog shows the version, number of modules, and amount o
 - Code 128 accepts letters, digits and punctuation (without umlauts); digit-only content of even length is encoded particularly compactly.
 - The bars use the fill colour of the object. Scaling changes the module width and height; for printing, the EAN module width should not be below 0.26 mm (default size 0.33 mm).
 
-## Photo mosaic and pointillizer
+## Swiss QR-bill {#dlg-qrbill}
 
-**Effects > Photo Mosaic …** rebuilds a selected image from the images in a folder, and **Effects > Pointillizer …** rebuilds it as a vector grid of circles, squares, or a second selected shape. The effects under **Effects > Adjust** and **Effects > Correction** work on images. The chapter [Bitmaps](08-bitmaps.md) describes both.
+**Edit > Swiss QR-bill …** places the payment part with receipt at the bottom edge of the page: 210 × 105 mm, receipt 62 mm, payment part 148 mm, Swiss QR Code 46 × 46 mm with Swiss cross, font sizes and headings exactly according to the SIX specifications (Implementation Guidelines 2.4, Style Guide 1.1). Everything is vector: the QR code stays sharp when printed, and the text in the PDF is real, searchable text. Double-clicking the QR-bill or **Edit QR-bill …** in the property bar opens the dialog again.
+
+| Tab | Contents |
+|---|---|
+| **Creditor** | switch **Creditor from the options** with the buttons **Enter in the options …**, **Copy from the options** and **Save in the options** (see below); group **Account and address**: **IBAN:** (IBAN or QR-IBAN from Switzerland or Liechtenstein), name, street and number, postal code and town, country – exactly as the account is held at the bank |
+| **Debtor** | group **Payable by**: address of the payer; leaving it empty gives a field to fill in by hand |
+| **Amount and reference** | group **Amount and currency**: **Currency:** CHF or EUR, **Amount:** (leave it empty if the payer fills it in); group **Reference**: **Reference type:** and **Reference:** |
+| **Message** | **Message:** (e.g. the invoice number), **Billing info:** (billing information for accounting, starts with `//`); group **Alternative schemes**: up to two (e.g. eBill) |
+| **Appearance** | **Language:**, **Font:** (Arial, Helvetica, Frutiger or Liberation Sans), **Separator lines:**, white background |
+
+On the right, the dialog shows the preview of the payment part and, below it, what is still missing or wrong. Each field is checked as you type: a wrong or missing field has a red frame and a red icon at its end whose tooltip gives the reason; a valid IBAN gets a green check mark. If the QR-bill is valid, the dialog names the version and size of the QR code.
+
+### Creditor from the options
+
+It is best to enter your company's account and address once under **Tools > Options > Global > QR-bill** (see [Options](13-anpassen.md#dlg-options-qrbill)). A QR-bill with **Creditor from the options** then shows and prints these details; in the dialog, the fields are blue and locked. If you change the options later (new address, different account), all these QR-bills follow immediately.
+
+- Newly inserted QR-bills have the switch turned on as soon as an account or address is entered in the options. The bundled invoice template also uses the details from the options.
+- If the options are empty, the QR-bill shows "Creditor missing – Tools › Options › Global › QR-bill" instead of the QR code. The status bar reports the same after the document is opened and as long as the QR-bill is selected. In the dialog, **Enter in the options …** opens the right page directly; afterwards the dialog shows the new details.
+- The preview images of the bundled templates are created without your details: there, a gray **Specimen** appears in place of the QR code.
+- **Copy from the options** inserts the details from the options as fixed details of this one QR-bill. The switch stays off, and later changes to the options do not apply to it.
+- **Save in the options** stores the account and address of this QR-bill in the options and turns the switch on. The button is grayed out while the switch is on, while the details are incomplete or invalid ("First enter valid details") and when exactly these details are already in the options ("The options already contain these details"); the button's tooltip gives the reason in each case. Likewise, **Copy from the options** is grayed out as long as the options contain nothing.
+- Turning the switch off: the QR-bill uses its own details again; if it had none, those from the options remain as its own. The switch is also available in the property bar.
+
+**Passing documents on:** When saving, TANGENTA writes the details used into the file as a copy; PDF and print contain them anyway, in the payment part as well as in the QR code. If someone opens the `.vek` file on another computer, the following applies:
+
+| On the other computer | The QR-bill shows |
+|---|---|
+| switch on, details are entered in the options there | the details from the options of **that** computer – they take priority |
+| switch on, the options are empty there | the copy saved with the document, i.e. the same bill as at the sender |
+| switch off | always the QR-bill's own details; the options do not count |
+
+If a bill is to stay exactly as it is at the recipient (for example for an accounting office that writes QR-bills itself), turn off **Creditor from the options** before passing it on.
+
+### Amount from a table {#dlg-qrbill-cell}
+
+Next to each field there is a table icon (**From table …**). It opens an overview of the tables in the document; click the cell whose value goes into the QR-bill. For the amount, the bottom number of the right-hand column is already selected – usually the total. The field then shows in blue which table and cell the value comes from.
+
+The **Value from Table** dialog shows the document's tables at the top under **Table:**, and below them the cells of the selected table. Click the cell; below the table you see its address and its value, for example "Cell D7: …". **OK** or a double-click takes it over. If the document contains no table, the dialog says so and **OK** stays grayed out.
+
+If you then change a quantity or a price in the table, the table recalculates the total, and the amount and QR code follow immediately. The icon next to a linked field removes the link again. If the table is deleted, the QR-bill shows a warning instead of the QR code.
+
+### Print merge and date fields
+
+All fields may contain print merge fields such as `{Name}` or `{Amount}`. **File > Print merge …** fills in the values for each record – this gives every invoice its own QR code with the right amount and payer. Without a record, the QR-bill shows which fields do not have a value yet. Date fields such as `[YY][MM][DD]` are filled in by TANGENTA when you open a template, in the QR-bill as well.
+
+### Rules that TANGENTA checks
+
+- The IBAN must start with CH or LI and have 21 characters and the correct check digit.
+- A **QR-IBAN** (institution 30000–31999) only works with the **QR reference** (QRR, 27 digits with check digit) and only in CHF. A regular IBAN works with the **Creditor Reference** (SCOR, starts with RF) or **without reference** (NON). **Add check digit** turns an invoice number into a valid reference.
+- Addresses are structured: name, postal code, town and country are mandatory (name at most 70, town at most 35 characters).
+- Message and billing information together have at most 140 characters; Latin letters with accents, digits and the usual punctuation marks are allowed, but not typographic quotation marks or dashes.
+- The amount is between 0.01 and 999 999 999.99; 0.00 only together with the message "DO NOT USE FOR PAYMENT".
+
+An invalid QR-bill shows a red frame with the reasons instead of the QR code, on screen as well as in print. **Share as PDF** reports it as a problem in the preflight, and a scaled QR-bill as well: it must be printed at its original size.
+
+### Appearance
+
+| Setting | Effect |
+|---|---|
+| **Language:** | **Language of the page** uses the language of the document or of the page's language version (otherwise that of the user interface); or a fixed language: German, French, Italian, English, Romansh |
+| **Separator lines:** | **No separator lines** for pre-perforated paper; **with scissors** or **with the note "Separate before paying in"** if the invoice is sent as a PDF |
+| **White background** | covers colors and images beneath the payment part |
+
+Language, currency, separator lines, font and background can also be changed directly in the property bar, and so can a fixed amount.
+
+> **Tip:** The bundled template **Invoice and quotation (Swiss QR bill)** (File > New from Template …, category Office) contains a QR-bill whose amount is linked to the total of the item table. The account and address come from the options; the payer is an example.
+
+### Step by step: invoice with a QR payment part {#qrbill-steps}
+
+1. **Fill in the options:** **Tools > Options …**, page **Global > QR-bill**. Enter the account (IBAN or QR-IBAN), name, street, building number, postal code, town and country – exactly as the account is held at the bank. TANGENTA checks each field immediately; "✔ Complete and valid" means everything is correct. Save with **OK**. You only need to do this once.
+2. **Choose the template:** **File > New from Template …**, category **Office**, template **Invoice and quotation (Swiss QR bill)**. The payment part at the bottom of the invoice already shows your account and address. The letterhead, sender line and footer are ordinary text: replace the example there with your details.
+3. **Payer and amount:** Double-click the payment part to open the dialog. On the **Debtor** tab, enter the customer's address, and under **Message** the invoice number. The amount is linked to the total of the item table: if you change quantities or prices in the table, the amount and QR code follow. With a QR-IBAN, choose the reference type **QR reference** under **Amount and reference** and turn the invoice number into a valid reference with **Add check digit**.
+4. **Check:** "The QR-bill is valid" must appear below the preview. Red fields and the red icon at the end of a field tell you what is still missing or wrong.
+5. **PDF or print:** **File > Share as PDF …** for sending by e-mail, **File > Print …** for paper. The preflight reports an invalid or scaled QR-bill.
+
+> **Caution:**
+>
+> - **Perforation:** For pre-perforated paper, choose "No separator lines" under **Appearance**. For PDFs and printouts on ordinary paper, the separator lines belong on the bill ("with scissors" or "with note"), so that the payer can detach the payment part cleanly.
+> - **Paper and printer:** Always print at original size (100%, not "Fit to page"), on white A4 paper; the payment part sits at the bottom edge of the page and must be neither moved nor scaled.
+> - **QR-IBAN only with QR reference:** A QR-IBAN (institution 30000–31999) only works with the QR reference and only in CHF; a regular IBAN with the Creditor Reference or without a reference.
+
+## Photo mosaic and pointillizer {#dlg-mosaic}
+
+**Effects > Photo Mosaic …** rebuilds a selected image from the images in a folder, and **Effects > Pointillizer …** rebuilds it as a vector grid of circles, squares, or a second selected shape. The effects under **Effects > Adjust** and **Effects > Correction** work on images; they are described in the chapter [Bitmaps](08-bitmaps.md#dlg-color-corrections).
+
+### Photo mosaic {#dlg-photo-mosaic}
+
+**Effects > Photo Mosaic …** (an image selected):
+
+| Field | Effect |
+|---|---|
+| **Image library:** | folder with the images for the tiles (**Browse …**); below it you see how many images were found |
+| **Columns:**, **Rows:** | number of tiles; **Auto** for the rows gives square cells based on the aspect ratio |
+| **Color matching:** | shifts the tiles toward the color of the source image |
+| **Repetitions:** | the maximum number of times the same image may appear (**Unlimited** = no limit) |
+| **No identical images side by side** | avoids identical tiles as neighbors |
+| **Output:** | **Group of images** (each tile a separate image) or **Single image** |
+| **Tile resolution:** | width of one tile in pixels |
+| **Replace original** | the source image is replaced by the mosaic |
+
+The preview shows the mosaic; it grows with the window. The more images the folder contains, and the more varied their colors, the more closely the mosaic matches the original.
+
+### Pointillizer {#dlg-pointillize}
+
+**Effects > Pointillizer …** (an image selected, for **Custom shape** also a second object):
+
+| Field | Effect |
+|---|---|
+| **Shape:** | **Circle**, **Square** or **Custom shape** (select a second object together with the image; its shape is used) |
+| **Method:** | **Color**, **Size by brightness** or **Color and size** |
+| **Grid spacing:** | spacing of the dots (density) |
+| **Scale:**, **Minimum size:** | size of the shapes in % of the grid spacing, or the smallest shape with size modulation |
+| **Grid angle:**, **Shape rotation:** | angle of the grid and of the individual shapes |
+| **Random offset:** | random offset of the dots in % of the grid spacing |
+| **Limit colors:** | number of colors (**All** = no limit) |
+| **Color:** | color of the shapes with the method **Size by brightness** |
+| **Large shapes in light areas** | reverses the size modulation (not with the method **Color**) |
+| **Result:** | **Individual objects**, **One group per color** or **One object per color** |
+| **Keep original** | the image stays beneath the grid |

@@ -3,6 +3,7 @@
 #include "AutoCorrect.h"
 
 #include "Page.h"
+#include "QrBill.h"
 
 #include <QColor>
 #include <QObject>
@@ -57,7 +58,17 @@ public:
     QString positionText(const QPointF& mm) const;
 
     // Hilfslinien einer Voreinstellung (Optionen > Hilfslinien > Voreinstellungen) für eine Seite
-    QList<Guide> presetGuides(const QSizeF& page) const;
+    // pending: Werte des Optionen-Dialogs, die noch nicht mit OK übernommen sind (haben Vorrang)
+    QList<Guide> presetGuides(const QSizeF& page, const QVariantMap& pending = {}) const;
+
+    // QR-Rechnung (Optionen > Global > QR-Rechnung): Zahlungsempfänger mit Konto, gespeichert unter global/qrbill/…
+    qrbill::Creditor qrBillCreditor() const;
+    static QVariantMap qrBillCreditorValues(const qrbill::Creditor& creditor);
+    void setQrBillCreditor(const qrbill::Creditor& creditor);
+    // Zahlungsempfänger an die QR-Rechnungen geben (qrbill::setOptionsCreditor): das Programm beim Start; danach
+    // geschieht es bei jeder Änderung von selbst. Werkzeuge ohne Fenster (--template-refresh) rufen es nicht auf und
+    // zeichnen so nie die Angaben des Benutzers in mitgelieferte Vorlagen.
+    void publishQrBillCreditor();
 
 signals:
     // Nach jeder Änderung, auch wenn das Dokument wechselt oder Undo Dokument-Werte ändert

@@ -13,18 +13,20 @@ class Document;
 //   [YYYY] Jahr 2026   [YY] 26        [MM] Monat 03   [M] 3          [MMM] Monat ausgeschrieben («März»)
 //   [DD]   Tag 07      [D]  7         [DDDD] Wochentag («Samstag»)
 //   [HH]   Stunde 09   [H]  9         [mm] Minute 05  [ss] Sekunde 04
-// Grossschreibung zählt ([MM] Monat, [mm] Minute). Monats- und Wochentagsnamen in der Sprache der Seite.
+// Grossschreibung zählt ([MM] Monat, [mm] Minute). Monats- und Wochentagsnamen in der Sprache der Seite, sonst der
+// Vorlage (Document::templateLanguage), sonst der Oberfläche.
 namespace templatefields {
 
 // Ersetzt die Felder in einem Text (locale für Monats- und Wochentagsnamen)
 QString fill(const QString& text, const QDateTime& now, const QLocale& locale);
 // Enthält der Text ein Feld?
 bool contains(const QString& text);
-// Alle Texte und Tabellenzellen des Dokuments (ohne Rückgängig-Schritt, das Dokument bleibt «unverändert»);
+// Alle Texte, Tabellenzellen und Felder von QR-Rechnungen des Dokuments (ohne Rückgängig-Schritt, das Dokument bleibt «unverändert»);
 // liefert die Zahl geänderter Objekte
 int fillDocument(Document& doc, const QDateTime& now);
 // Sprache für Seiten ohne eigene Sprache: die Oberflächensprache (Video 61: englische Oberfläche zeigte «Dezember»)
 void setFallbackLanguage(const QString& code);
+QString fallbackLanguage();
 
 } // namespace templatefields
 } // namespace vek

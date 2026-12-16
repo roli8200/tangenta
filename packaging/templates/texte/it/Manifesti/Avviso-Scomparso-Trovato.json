@@ -1,0 +1,1731 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Aushang-Vermisst-Gefunden.vte",
+  "sourceHash": "3a6fd41dd9f776a6",
+  "language": "it",
+  "title": {
+    "source": "Aushang «Vermisst» / «Gefunden» mit Abreisszetteln",
+    "translation": "Avviso «Scomparso» / «Trovato» con tagliandi a strappo"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Signalwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 84 pt Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "VERMISST"
+      ],
+      "translation": [
+        "SCOMPARSA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Unsere Katze Minou ist seit Dienstag, 11. Mai, nicht mehr heimgekommen"
+      ],
+      "translation": [
+        "La nostra gatta Minou non è più tornata a casa da martedì 11 maggio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "NAME"
+      ],
+      "translation": [
+        "NOME"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "Minou"
+      ],
+      "translation": [
+        "Minou"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/8/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "GESCHLECHT"
+      ],
+      "translation": [
+        "SESSO"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "weiblich, kastriert"
+      ],
+      "translation": [
+        "femmina, sterilizzata"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/8/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "ALTER"
+      ],
+      "translation": [
+        "ETÀ"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "4 Jahre"
+      ],
+      "translation": [
+        "4 anni"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/8/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "FELL"
+      ],
+      "translation": [
+        "MANTELLO"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "grau-braun getigert, weisse Brust und Pfoten"
+      ],
+      "translation": [
+        "tigrato grigio-bruno, petto e zampe bianchi"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/8/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "AUGEN"
+      ],
+      "translation": [
+        "OCCHI"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "grün"
+      ],
+      "translation": [
+        "verdi"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/8/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "MERKMALE"
+      ],
+      "translation": [
+        "SEGNI PARTICOLARI"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "gechippt, ohne Halsband, eher scheu"
+      ],
+      "translation": [
+        "con microchip, senza collare, timida"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/8/12",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #D3242C"
+      ],
+      "source": [
+        "ZULETZT GESEHEN"
+      ],
+      "translation": [
+        "VISTA L’ULTIMA VOLTA"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/8/13",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "Birkenweg / Waldrand, Talmatt"
+      ],
+      "translation": [
+        "Via delle Betulle / bordo del bosco"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Bitte",
+      "info": "Mengentext 166×18 mm",
+      "runs": [
+        "Roboto 11 pt #1E1E1E"
+      ],
+      "source": [
+        "Bitte Garagen, Keller, Schöpfe und Gartenhäuschen kontrollieren – Minou versteckt sich gerne. Jeder Hinweis hilft!"
+      ],
+      "translation": [
+        "Per favore controllate garage, cantine, ripostigli e casette da giardino – Minou ama nascondersi. Ogni indizio è utile!"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Telefon gross",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 44 pt Sperrung 30 #D3242C"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9 pt #5E5E5E"
+      ],
+      "source": [
+        "Familie Odermatt · Birkenweg 7 · 8907 Talmatt"
+      ],
+      "translation": [
+        "Famiglia Bernasconi · Via delle Betulle 7 · 6926 Montagnola"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Finderlohn 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 10 pt #1E1E1E"
+      ],
+      "source": [
+        "FINDER-"
+      ],
+      "translation": [
+        "RICOM-"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Finderlohn 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 10 pt #1E1E1E"
+      ],
+      "source": [
+        "LOHN"
+      ],
+      "translation": [
+        "PENSA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Abreiss Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 6.5 pt kursiv #5E5E5E"
+      ],
+      "source": [
+        "Nummer abreissen und mitnehmen"
+      ],
+      "translation": [
+        "Staccare un numero e portarlo con sé"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 1 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 2 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 3 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 4 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 4 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 5 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 5 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 6 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 6 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 7 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 7 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 8 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 8 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 9 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 9 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 10 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #D3242C"
+      ],
+      "source": [
+        "Minou vermisst"
+      ],
+      "translation": [
+        "Minou scomparsa"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vermisst",
+      "object": "Zettel 10 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "079 555 63 21"
+      ],
+      "translation": [
+        "079 555 63 21"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Signalwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 84 pt Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "GEFUNDEN"
+      ],
+      "translation": [
+        "TROVATO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Schlüsselbund mit rotem Strickbommel gefunden"
+      ],
+      "translation": [
+        "Trovato mazzo di chiavi con pompon rosso a maglia"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #22794A"
+      ],
+      "source": [
+        "WAS"
+      ],
+      "translation": [
+        "COSA"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/55/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "3 Schlüssel an einem Ring mit rotem Strickbommel"
+      ],
+      "translation": [
+        "3 chiavi su un anello con pompon rosso a maglia"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/55/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #22794A"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUANDO"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/55/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "Montag, 3. Mai, am Nachmittag"
+      ],
+      "translation": [
+        "lunedì 3 maggio, nel pomeriggio"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/55/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #22794A"
+      ],
+      "source": [
+        "WO"
+      ],
+      "translation": [
+        "DOVE"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/55/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "Sitzbank beim Spielplatz Lindenpark"
+      ],
+      "translation": [
+        "panchina vicino al parco giochi dei Tigli"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/55/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #22794A"
+      ],
+      "source": [
+        "ABHOLEN"
+      ],
+      "translation": [
+        "RITIRO"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/55/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "gegen Beschreibung der Schlüssel"
+      ],
+      "translation": [
+        "descrivendo le chiavi"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/55/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 7 pt fett Sperrung 120 #22794A"
+      ],
+      "source": [
+        "HINWEIS"
+      ],
+      "translation": [
+        "NOTA"
+      ],
+      "style": "Merkmal Titel"
+    },
+    {
+      "key": "text/55/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Merkmale",
+      "info": "Mengentext 68×100 mm",
+      "runs": [
+        "Roboto 10.5 pt #1E1E1E"
+      ],
+      "source": [
+        "Bis Ende Mai bei mir, danach beim Fundbüro der Gemeinde"
+      ],
+      "translation": [
+        "Da me fino a fine maggio, poi all’ufficio oggetti smarriti del Comune"
+      ],
+      "style": "Merkmal"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Bitte",
+      "info": "Mengentext 166×18 mm",
+      "runs": [
+        "Roboto 11 pt #1E1E1E"
+      ],
+      "source": [
+        "Gehört der Schlüssel Ihnen oder wissen Sie, wem er gehört? Bitte melden Sie sich:"
+      ],
+      "translation": [
+        "Sono Sue queste chiavi o sa a chi appartengono? Mi contatti pure:"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Telefon gross",
+      "info": "Grafiktext",
+      "runs": [
+        "Anton 44 pt Sperrung 30 #22794A"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9 pt #5E5E5E"
+      ],
+      "source": [
+        "Rahel Imhof · Lindenstrasse 23 · 8907 Talmatt"
+      ],
+      "translation": [
+        "Sara Pedrazzini · Via dei Tigli 23 · 6926 Montagnola"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Abreiss Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 6.5 pt kursiv #5E5E5E"
+      ],
+      "source": [
+        "Nummer abreissen und mitnehmen"
+      ],
+      "translation": [
+        "Staccare un numero e portarlo con sé"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 1 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 2 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 3 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 4 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 4 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 5 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 5 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 6 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 6 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 7 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 7 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 8 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 8 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 9 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 9 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 10 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.5 pt fett #22794A"
+      ],
+      "source": [
+        "Schlüssel gefunden"
+      ],
+      "translation": [
+        "Chiavi trovate"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gefunden",
+      "object": "Zettel 10 Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9.5 pt #1E1E1E"
+      ],
+      "source": [
+        "076 555 84 02"
+      ],
+      "translation": [
+        "076 555 84 02"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vermisst",
+      "kind": "name",
+      "page": 1,
+      "source": "Vermisst",
+      "translation": "Scomparso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Signalband",
+      "kind": "name",
+      "page": 1,
+      "source": "Signalband",
+      "translation": "Fascia segnale",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Signalwort",
+      "kind": "name",
+      "page": 1,
+      "source": "Signalwort",
+      "translation": "Parola segnale",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Unterzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterzeile",
+      "translation": "Sottotitolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Fotorahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotorahmen",
+      "translation": "Cornice foto",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Katze",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Katze",
+      "translation": "Foto gatto",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Merkmale",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmale",
+      "translation": "Caratteristiche",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Kontaktkasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontaktkasten",
+      "translation": "Riquadro contatto",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Bitte",
+      "translation": "Richiesta",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Telefon gross",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon gross",
+      "translation": "Telefono grande",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Finderlohn Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Finderlohn Kreis",
+      "translation": "Cerchio ricompensa",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Finderlohn 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Finderlohn 1",
+      "translation": "Ricompensa 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Finderlohn 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Finderlohn 2",
+      "translation": "Ricompensa 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abreisskante",
+      "kind": "name",
+      "page": 1,
+      "source": "Abreisskante",
+      "translation": "Bordo a strappo",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Abreiss Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Abreiss Hinweis",
+      "translation": "Indicazione strappo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 1 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 1 Titel",
+      "translation": "Tagliando 1 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 1 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 1 Telefon",
+      "translation": "Tagliando 1 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Linea di taglio",
+      "info": "Kurve (18×)"
+    },
+    {
+      "key": "name/Zettel 2 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 2 Titel",
+      "translation": "Tagliando 2 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 2 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 2 Telefon",
+      "translation": "Tagliando 2 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 3 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 3 Titel",
+      "translation": "Tagliando 3 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 3 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 3 Telefon",
+      "translation": "Tagliando 3 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 4 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 4 Titel",
+      "translation": "Tagliando 4 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 4 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 4 Telefon",
+      "translation": "Tagliando 4 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 5 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 5 Titel",
+      "translation": "Tagliando 5 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 5 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 5 Telefon",
+      "translation": "Tagliando 5 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 6 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 6 Titel",
+      "translation": "Tagliando 6 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 6 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 6 Telefon",
+      "translation": "Tagliando 6 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 7 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 7 Titel",
+      "translation": "Tagliando 7 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 7 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 7 Telefon",
+      "translation": "Tagliando 7 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 8 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 8 Titel",
+      "translation": "Tagliando 8 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 8 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 8 Telefon",
+      "translation": "Tagliando 8 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 9 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 9 Titel",
+      "translation": "Tagliando 9 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 9 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 9 Telefon",
+      "translation": "Tagliando 9 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 10 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 10 Titel",
+      "translation": "Tagliando 10 titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zettel 10 Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Zettel 10 Telefon",
+      "translation": "Tagliando 10 telefono",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Gefunden",
+      "kind": "name",
+      "page": 2,
+      "source": "Gefunden",
+      "translation": "Trovato",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto Schlüssel",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Schlüssel",
+      "translation": "Foto chiavi",
+      "info": "Bild"
+    },
+    {
+      "key": "style/paragraph/Merkmal Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Merkmal Titel",
+      "translation": "Etichetta caratteristica"
+    },
+    {
+      "key": "style/paragraph/Merkmal",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Merkmal",
+      "translation": "Caratteristica"
+    }
+  ]
+}

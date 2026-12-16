@@ -1,0 +1,670 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Highlight-Cover-Boutique.vte",
+  "sourceHash": "61d5610212db3395",
+  "language": "en",
+  "title": {
+    "source": "Instagram-Highlight-Cover – Boutique",
+    "translation": "Instagram highlight covers – Boutique"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Neu",
+      "object": "Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 112.5 pt kursiv #3e2c23"
+      ],
+      "source": [
+        "Neu"
+      ],
+      "translation": [
+        "New"
+      ],
+      "style": "Wort"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Neu",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt Sperrung 420 #3e2c23"
+      ],
+      "source": [
+        "ATELIER MOHN"
+      ],
+      "translation": [
+        "ATELIER POPPY"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Neu",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt #00a3ff"
+      ],
+      "source": [
+        "Ausschnitt Highlight-Kreis"
+      ],
+      "translation": [
+        "Highlight circle crop"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Lieblinge",
+      "object": "Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 112.5 pt kursiv #3e2c23"
+      ],
+      "source": [
+        "Lieblinge"
+      ],
+      "translation": [
+        "Favourites"
+      ],
+      "style": "Wort"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Lieblinge",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt Sperrung 420 #3e2c23"
+      ],
+      "source": [
+        "ATELIER MOHN"
+      ],
+      "translation": [
+        "ATELIER POPPY"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Lieblinge",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt #00a3ff"
+      ],
+      "source": [
+        "Ausschnitt Highlight-Kreis"
+      ],
+      "translation": [
+        "Highlight circle crop"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Versand",
+      "object": "Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 112.5 pt kursiv #3e2c23"
+      ],
+      "source": [
+        "Versand"
+      ],
+      "translation": [
+        "Shipping"
+      ],
+      "style": "Wort"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Versand",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt Sperrung 420 #3e2c23"
+      ],
+      "source": [
+        "ATELIER MOHN"
+      ],
+      "translation": [
+        "ATELIER POPPY"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Versand",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt #00a3ff"
+      ],
+      "source": [
+        "Ausschnitt Highlight-Kreis"
+      ],
+      "translation": [
+        "Highlight circle crop"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Fragen",
+      "object": "Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 112.5 pt kursiv #3e2c23"
+      ],
+      "source": [
+        "Fragen"
+      ],
+      "translation": [
+        "Questions"
+      ],
+      "style": "Wort"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Fragen",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt Sperrung 420 #3e2c23"
+      ],
+      "source": [
+        "ATELIER MOHN"
+      ],
+      "translation": [
+        "ATELIER POPPY"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Fragen",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt #00a3ff"
+      ],
+      "source": [
+        "Ausschnitt Highlight-Kreis"
+      ],
+      "translation": [
+        "Highlight circle crop"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Sale",
+      "object": "Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 112.5 pt kursiv #3e2c23"
+      ],
+      "source": [
+        "Sale"
+      ],
+      "translation": [
+        "Sale"
+      ],
+      "style": "Wort"
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Sale",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt Sperrung 420 #3e2c23"
+      ],
+      "source": [
+        "ATELIER MOHN"
+      ],
+      "translation": [
+        "ATELIER POPPY"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Sale",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt #00a3ff"
+      ],
+      "source": [
+        "Ausschnitt Highlight-Kreis"
+      ],
+      "translation": [
+        "Highlight circle crop"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Laden",
+      "object": "Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 112.5 pt kursiv #3e2c23"
+      ],
+      "source": [
+        "Laden"
+      ],
+      "translation": [
+        "Shop"
+      ],
+      "style": "Wort"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Laden",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt Sperrung 420 #3e2c23"
+      ],
+      "source": [
+        "ATELIER MOHN"
+      ],
+      "translation": [
+        "ATELIER POPPY"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Laden",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 22.5 pt #00a3ff"
+      ],
+      "source": [
+        "Ausschnitt Highlight-Kreis"
+      ],
+      "translation": [
+        "Highlight circle crop"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Neu",
+      "kind": "name",
+      "page": 1,
+      "source": "Neu",
+      "translation": "New",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Design",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Zierring",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierring",
+      "translation": "Decorative ring",
+      "info": "Ellipse (18×)"
+    },
+    {
+      "key": "name/Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis",
+      "translation": "Circle",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Kreis innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis innen",
+      "translation": "Inner circle",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Symbol Bügel",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Bügel",
+      "translation": "Hanger icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken",
+      "translation": "Hook",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bügel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bügel",
+      "translation": "Hanger",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wort",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort",
+      "translation": "Word",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Brand",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 1,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Guides (do not print)",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Highlight-Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Highlight-Kreis",
+      "translation": "Highlight circle",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Randzone oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone oben",
+      "translation": "Top margin zone",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Randzone unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone unten",
+      "translation": "Bottom margin zone",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Guides note",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Lieblinge",
+      "kind": "name",
+      "page": 2,
+      "source": "Lieblinge",
+      "translation": "Favourites",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Symbol Herz",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol Herz",
+      "translation": "Heart icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Herz",
+      "kind": "name",
+      "page": 2,
+      "source": "Herz",
+      "translation": "Heart",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Versand",
+      "kind": "name",
+      "page": 3,
+      "source": "Versand",
+      "translation": "Shipping",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Symbol Paket",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Paket",
+      "translation": "Parcel icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Paket",
+      "kind": "name",
+      "page": 3,
+      "source": "Paket",
+      "translation": "Parcel",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kanten",
+      "kind": "name",
+      "page": 3,
+      "source": "Kanten",
+      "translation": "Edges",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kante vorne",
+      "kind": "name",
+      "page": 3,
+      "source": "Kante vorne",
+      "translation": "Front edge",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Klebeband",
+      "kind": "name",
+      "page": 3,
+      "source": "Klebeband",
+      "translation": "Tape",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fragen",
+      "kind": "name",
+      "page": 4,
+      "source": "Fragen",
+      "translation": "Questions",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Symbol Fragezeichen",
+      "kind": "name",
+      "page": 4,
+      "source": "Symbol Fragezeichen",
+      "translation": "Question mark icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bogen",
+      "kind": "name",
+      "page": 4,
+      "source": "Bogen",
+      "translation": "Curve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 4,
+      "source": "Punkt",
+      "translation": "Dot",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Sale",
+      "kind": "name",
+      "page": 5,
+      "source": "Sale",
+      "translation": "Sale",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Symbol Stern",
+      "kind": "name",
+      "page": 5,
+      "source": "Symbol Stern",
+      "translation": "Star icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 5,
+      "source": "Stern",
+      "translation": "Star",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Laden",
+      "kind": "name",
+      "page": 6,
+      "source": "Laden",
+      "translation": "Shop",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Symbol Ortsnadel",
+      "kind": "name",
+      "page": 6,
+      "source": "Symbol Ortsnadel",
+      "translation": "Location pin icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Nadel",
+      "kind": "name",
+      "page": 6,
+      "source": "Nadel",
+      "translation": "Pin",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Nadelkopf",
+      "kind": "name",
+      "page": 6,
+      "source": "Nadelkopf",
+      "translation": "Pin head",
+      "info": "Ellipse"
+    },
+    {
+      "key": "style/paragraph/Wort",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Wort",
+      "translation": "Word"
+    },
+    {
+      "key": "style/paragraph/Absender",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Absender",
+      "translation": "Brand"
+    },
+    {
+      "key": "style/paragraph/Hinweis Hilfslinien",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Hinweis Hilfslinien",
+      "translation": "Guides note"
+    }
+  ]
+}

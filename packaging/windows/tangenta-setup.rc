@@ -1,0 +1,6 @@
+// Ressourcen der Setup-Oberfläche tangenta-setup.exe: Symbol und Versionsangaben (Herausgeber, Copyright;
+// ROKA 15.12.2026). tangenta-version-rc.h erzeugt CMakeLists.txt.
+IDI_ICON1 ICON "../../resources/brand/tangenta.ico"
+#define VEK_RC_FILE "tangenta-setup.exe"
+#define VEK_RC_DESCRIPTION "TANGENTA Setup"
+#include "setup-versioninfo.rc"

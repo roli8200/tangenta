@@ -173,6 +173,7 @@ const Entry kEntries[] = {
     {"&Andockfenster|Andockfenster", "Künstlerische Medien", "tool-media"},
     {"&Andockfenster|Andockfenster", "Seiten", "pages-list"},
     {"&Andockfenster|Andockfenster", "KI", "ai-assistant"},
+    {"&Andockfenster|Andockfenster", "Projekt/CI", "color-palettes"},
     {"&Fenster", "&Andockfenster|Andockfenster", "docker"},
 };
 

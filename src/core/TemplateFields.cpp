@@ -2,6 +2,7 @@
 
 #include "Document.h"
 #include "Page.h"
+#include "QrBillObject.h"
 #include "TableObject.h"
 #include "TextObject.h"
 #include "Transaction.h"
@@ -35,6 +36,11 @@ QLocale localeFor(const QString& code)
 void setFallbackLanguage(const QString& code)
 {
     g_fallback = code;
+}
+
+QString fallbackLanguage()
+{
+    return g_fallback;
 }
 
 bool contains(const QString& text)
@@ -96,7 +102,7 @@ int fillDocument(Document& doc, const QDateTime& now)
         NodeId id;
         QLocale locale;
     };
-    QList<Hit> texts, tables;
+    QList<Hit> texts, tables, bills;
     std::function<void(const Node&, const QLocale&)> walk = [&](const Node& n, const QLocale& locale) {
         if (const auto* t = node_cast<TextObject>(&n)) {
             for (const TextParagraph& p : t->paragraphs())
@@ -105,6 +111,13 @@ int fillDocument(Document& doc, const QDateTime& now)
                         texts << Hit{t->id(), locale};
                         return;
                     }
+        } else if (const auto* bill = node_cast<QrBillObject>(&n)) {
+            // QR-Rechnung: z. B. Rechnungsinformationen «//S1/10/2026-0147/11/[YY][MM][DD]»
+            for (const QString& value : bill->values())
+                if (contains(value)) {
+                    bills << Hit{bill->id(), locale};
+                    return;
+                }
         } else if (const auto* table = node_cast<TableObject>(&n)) {
             for (int r = 0; r < table->rows(); ++r)
                 for (int c = 0; c < table->columns(); ++c)
@@ -118,9 +131,12 @@ int fillDocument(Document& doc, const QDateTime& now)
     };
     const Node& root = doc.root();
     for (int i = 0; i < root.childCount(); ++i)
-        if (const auto* page = node_cast<Page>(root.child(i)))
-            walk(*page, localeFor(page->master() ? doc.originalLanguage() : doc.languageOf(*page)));
-    if (texts.isEmpty() && tables.isEmpty())
+        if (const auto* page = node_cast<Page>(root.child(i))) {
+            // Seite ohne eigene Sprache: Sprache der Vorlage (manifest.json, ROKA 07.12.), sonst die Oberflächensprache
+            const QString code = page->master() ? doc.originalLanguage() : doc.languageOf(*page);
+            walk(*page, localeFor(code.isEmpty() ? doc.templateLanguage() : code));
+        }
+    if (texts.isEmpty() && tables.isEmpty() && bills.isEmpty())
         return 0;
     Transaction tx(doc, QStringLiteral("Datumsfelder"));
     for (const Hit& h : std::as_const(texts))
@@ -139,8 +155,14 @@ int fillDocument(Document& doc, const QDateTime& now)
                     if (const QString text = table.cell(r, c).text; contains(text))
                         table.setCellText(r, c, fill(text, now, h.locale));
         });
+    for (const Hit& h : std::as_const(bills))
+        tx.modify<QrBillObject>(h.id, [&](QrBillObject& bill) {
+            const QMap<QString, QString> values = bill.values();
+            for (auto it = values.cbegin(); it != values.cend(); ++it)
+                bill.setValue(it.key(), fill(it.value(), now, h.locale));
+        });
     tx.commitWithoutUndo();
-    return int(texts.size() + tables.size());
+    return int(texts.size() + tables.size() + bills.size());
 }
 
 } // namespace vek::templatefields

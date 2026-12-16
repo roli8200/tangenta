@@ -1,0 +1,433 @@
+[
+ {
+  "plan_id": "O01",
+  "datei": "de/Präsentationen/Pitch-Deck-Startup.vte",
+  "titel_de": "Pitch-Deck – Start-up (8 Folien)",
+  "titel_en": "Pitch deck – start-up (8 slides)",
+  "titel_fr": "Pitch deck – start-up (8 diapositives)",
+  "titel_it": "Pitch deck – start-up (8 slide)",
+  "dateien": {
+   "en": "en/Presentations/Pitch-Deck-Start-up.vte",
+   "fr": "fr/Présentations/Pitch-deck-Start-up.vte",
+   "it": "it/Presentazioni/Pitch-deck-Start-up.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 8,
+  "schriften": [
+   "Unbounded",
+   "Inter"
+  ],
+  "bilder": [
+   {
+    "datei": "o01-glas.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Abstract 3D render of floating glossy glass and polished chrome shapes: a torus, a smooth sphere, a twisted ribbon and two rounded cubes, iridescent mint green and violet reflections and soft glow, on a deep midnight navy background, soft studio lighting, the shapes grouped on the right half of the image, calm dark empty space on the left half. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o01-team1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional headshot photograph of a woman about 35 years old with short dark hair, friendly confident smile, dark blazer over a light top, plain dark slate blue studio background, soft key light, head and shoulders centred. Fictional person, not a real person. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o01-team2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional headshot photograph of a man about 40 years old with a short beard and thin glasses, friendly smile, dark green crew-neck sweater, plain dark slate blue studio background, soft key light, head and shoulders centred. Fictional person, not a real person. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o01-team3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional headshot photograph of a woman about 29 years old with long auburn hair tied back, warm smile, light grey shirt, plain dark slate blue studio background, soft key light, head and shoulders centred. Fictional person, not a real person. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o01-team4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional headshot photograph of a man about 52 years old with short grey hair, calm friendly expression, navy shirt with open collar, plain dark slate blue studio background, soft key light, head and shoulders centred. Fictional person, not a real person. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Pitch Deck», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O02",
+  "datei": "de/Präsentationen/Schulvortrag-Wildbienen.vte",
+  "titel_de": "Schulvortrag – Wildbienen (6 Folien)",
+  "titel_en": "School presentation – wild bees (6 slides)",
+  "titel_fr": "Exposé scolaire – abeilles sauvages (6 diapositives)",
+  "titel_it": "Presentazione scolastica – api selvatiche (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/School-Presentation-Wild-Bees.vte",
+   "fr": "fr/Présentations/Expose-scolaire-Abeilles-sauvages.vte",
+   "it": "it/Presentazioni/Presentazione-scolastica-Api-selvatiche.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "Patrick Hand",
+   "Atkinson Hyperlegible"
+  ],
+  "bilder": [
+   {
+    "datei": "o02-biene.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, gentle sunny light. A fuzzy orange-brown wild mason bee landing on a purple knapweed flower, close-up, realistic proportions, a few small meadow flowers around, the bee and flower on the right half, plain soft cream paper background with calm empty space on the left half. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o02-wiese.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, gentle sunny light. A wide colourful summer wildflower meadow with poppies, cornflowers, daisies, clover and tall grasses, a few small bees and butterflies, low horizon with gentle green hills, pale clear sky filling the upper half with calm empty space. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o02-hotel.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Children's book illustration in soft gouache and coloured pencil texture, warm friendly colours, gentle sunny light. A wooden insect hotel for wild bees with a little roof, filled with bamboo tubes, drilled wood blocks, reeds and pine cones, mounted on a post in a garden, a few small bees flying around, wildflowers at the bottom, plain soft cream paper background around the motif. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Bildung», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O03",
+  "datei": "de/Präsentationen/Projektstatus-Bericht.vte",
+  "titel_de": "Projekt-Statusbericht (6 Folien)",
+  "titel_en": "Project status report (6 slides)",
+  "titel_fr": "Rapport d’avancement de projet (6 diapositives)",
+  "titel_it": "Rapporto sullo stato del progetto (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/Project-Status-Report.vte",
+   "fr": "fr/Présentations/Rapport-avancement-Projet.vte",
+   "it": "it/Presentazioni/Rapporto-stato-Progetto.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "DINish",
+   "DINish Condensed"
+  ],
+  "bilder": [
+   {
+    "datei": "o03-bau.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional architectural photograph of a modern four-storey office building under construction in a small Swiss town: concrete structure with a partly installed glass facade, scaffolding, a yellow tower crane against a clear morning sky, construction fence, tidy site, soft early light, wide shot, calm open sky on the left. No signs. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Business/Report», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O04",
+  "datei": "de/Präsentationen/Produktpraesentation-E-Bike.vte",
+  "titel_de": "Produktpräsentation – E-Bike (6 Folien)",
+  "titel_en": "Product presentation – e-bike (6 slides)",
+  "titel_fr": "Présentation produit – VTT électrique (6 diapositives)",
+  "titel_it": "Presentazione prodotto – e-bike (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/Product-Presentation-E-Bike.vte",
+   "fr": "fr/Présentations/Presentation-produit-VTT-electrique.vte",
+   "it": "it/Presentazioni/Presentazione-prodotto-E-bike.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "Anton",
+   "Archivo"
+  ],
+  "bilder": [
+   {
+    "datei": "o04-pass.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a modern matte black electric mountain bike with orange accents and no brand marks, standing on the side of a winding alpine pass road, dramatic alpine peaks with some snow, green meadows, late afternoon golden light, the bike on the right third, sharp, cinematic, wide, calm sky in the upper left. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o04-akku.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Close-up product photograph of a matte black electric bicycle frame with an integrated battery in the down tube and the handlebar with a small blank dark display (screen switched off, no content), thin orange accent line on the frame, dark grey studio background, dramatic rim light, no brand marks. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o04-fahrer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a cyclist seen from behind riding a black electric mountain bike up a gravel alpine road, dark jacket and helmet, mountains and a deep valley ahead, morning light, vertical composition, the rider small in the lower half, open sky above. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Verkauf/Produkt», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O05",
+  "datei": "de/Präsentationen/GV-Praesentation-Verein.vte",
+  "titel_de": "Präsentation – Generalversammlung Verein (7 Folien)",
+  "titel_en": "Presentation – club general meeting (7 slides)",
+  "titel_fr": "Présentation – assemblée générale d’association (7 diapositives)",
+  "titel_it": "Presentazione – assemblea generale dell’associazione (7 slide)",
+  "dateien": {
+   "en": "en/Presentations/Club-General-Meeting.vte",
+   "fr": "fr/Présentations/Assemblee-generale-Association.vte",
+   "it": "it/Presentazioni/Assemblea-generale-Associazione.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 7,
+  "schriften": [
+   "Bitter",
+   "Cabin"
+  ],
+  "bilder": [
+   {
+    "datei": "o05-huette.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a traditional wooden mountain club hut with red window shutters deep in snow, smoke rising from the chimney, a few pairs of skis leaning against the wall, sunny winter day, snowy fir trees, blue sky. No signs. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o05-skitour.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a small group of ski tourers seen from behind climbing in a line up a snowy alpine slope, bright sunny winter day, deep blue sky, a fresh track in the snow, colourful jackets, high mountains. No faces visible. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o05-rennen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Action photograph of a club ski race: a young skier in a dark race suit with helmet and goggles passing red and blue slalom gates on a groomed slope, snow spray, small blurred spectators in the background, sunny day, side view, face not recognisable, no bib numbers, no banners. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o05-sommer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a group of hikers seen from behind walking on a mountain trail in summer, alpine meadow with flowers, a turquoise lake far below, high mountains, sunny. No faces visible. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o05-apero.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a cosy apero on the sunny wooden terrace of a mountain hut in winter: a wooden board with cheese, dried meat and bread, glasses of white wine and cups of tea, people only partly visible (hands and backs, no faces), snowy mountains in the background, warm light. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen; Wix Gemeinschaft/Vereine, eigene Gestaltung"
+ },
+ {
+  "plan_id": "O06",
+  "datei": "de/Präsentationen/Portfolio-Architektur.vte",
+  "titel_de": "Portfolio – Architektur (6 Folien)",
+  "titel_en": "Portfolio – architecture (6 slides)",
+  "titel_fr": "Portfolio – architecture (6 diapositives)",
+  "titel_it": "Portfolio – architettura (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/Portfolio-Architecture.vte",
+   "fr": "fr/Présentations/Portfolio-Architecture.vte",
+   "it": "it/Presentazioni/Portfolio-Architettura.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "Manrope",
+   "Noto Serif"
+  ],
+  "bilder": [
+   {
+    "datei": "o06-wohnhaus.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional architectural photography, soft natural light, straight verticals, calm and minimal, no people, no signs. A contemporary single-family house of exposed concrete and vertical larch wood cladding with large windows, set in a meadow with a few trees, overcast sky. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o06-detail.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional architectural photography, soft natural light, straight verticals, calm and minimal, no people, no signs. Detail of a building corner where smooth exposed concrete meets vertical weathered timber slats, strong graphic composition, pale sky. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o06-treppe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional architectural photography, soft natural light, straight verticals, calm and minimal, no people, no signs. Interior of a bright minimalist house: a sculptural exposed concrete staircase with an oak handrail, daylight from a tall window, soft shadows, vertical composition. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o06-schulhaus.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Professional architectural photography, soft natural light, straight verticals, calm and minimal, no people, no signs. A modern school building with a timber facade and large glazing, a covered entrance and a paved schoolyard with a single tree, clear sky. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Portfolio»; Wix Design/Portfolio, eigene Gestaltung"
+ },
+ {
+  "plan_id": "O07",
+  "datei": "de/Präsentationen/Fotoschau-Geburtstag.vte",
+  "titel_de": "Fotoschau – 70. Geburtstag (6 Folien)",
+  "titel_en": "Photo show – 70th birthday (6 slides)",
+  "titel_fr": "Diaporama – 70e anniversaire (6 diapositives)",
+  "titel_it": "Presentazione foto – 70° compleanno (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/Photo-Show-70th-Birthday.vte",
+   "fr": "fr/Présentations/Diaporama-70e-anniversaire.vte",
+   "it": "it/Presentazioni/Presentazione-foto-70-compleanno.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "Homemade Apple",
+   "Crimson Pro"
+  ],
+  "bilder": [
+   {
+    "datei": "o07-kindheit1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1960s: a small child in a knitted sweater pulling a wooden toy cart on a garden path in front of an old Swiss farmhouse, seen from the side, summer, faded warm colours. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-familie1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1980s, on-camera flash: a young family decorating a Christmas tree in a cosy living room with wooden furniture, the mother holding a small child up to hang a straw star, warm colours. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-reisen2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. early 2000s digital snapshot: a woman in her early sixties with short grey hair and a sun hat on a mountain hiking trail above an alpine lake, smiling, walking poles, sunny. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-kindheit2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1960s: a family picnic on a checked blanket in a meadow by a lake, mother, father and two small children seen from a little distance, a vintage thermos and a wicker basket, faded colours. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-jugend1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1970s: a teenage girl with long hair riding a small moped on a country road between fields, seen from the side, summer, warm orange faded tones. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-jugend2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1970s: a group of teenage friends sitting on a wooden jetty at a lake, legs dangling above the water, seen from behind, summer evening, warm faded tones. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-familie2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1990s: two children and their mother in a garden with a paddling pool and a lawn sprinkler on a summer day, laughing, slightly faded colours. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o07-reisen1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic amateur snapshot photograph, film grain, slightly faded colours, natural candid moment, fictional people, not real persons. 1990s: a middle-aged couple seen from behind leaning on a railing and looking over a Mediterranean bay with white houses and blue sea, summer, slightly faded colours. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Foto/Slideshow», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O08",
+  "datei": "de/Präsentationen/Workshop-Schulung.vte",
+  "titel_de": "Schulungsunterlagen – Workshop (7 Folien)",
+  "titel_en": "Training slides – workshop (7 slides)",
+  "titel_fr": "Support de formation – atelier (7 diapositives)",
+  "titel_it": "Materiale di formazione – workshop (7 slide)",
+  "dateien": {
+   "en": "en/Presentations/Workshop-Training-Slides.vte",
+   "fr": "fr/Présentations/Atelier-Support-de-formation.vte",
+   "it": "it/Presentazioni/Workshop-Materiale-formazione.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 7,
+  "schriften": [
+   "Poppins",
+   "Noticia Text"
+  ],
+  "bilder": [
+   {
+    "datei": "o08-laptop.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of an open laptop and a tablet on a light oak table next to a cup of coffee, a closed notebook and a small green plant, both screens dark and blank, bright soft daylight, slightly elevated angle, calm and minimal, warm cream and coral tones, objects on the right half, empty table space on the left. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o08-schloss.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Conceptual still life photograph: a small brass padlock and a key resting on the closed lid of a silver laptop, soft daylight, minimalist, shallow depth of field, cream background with a subtle coral accent, the padlock on the right third. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Workshop/Training», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O09",
+  "datei": "de/Präsentationen/Nachhaltigkeitsbericht.vte",
+  "titel_de": "Nachhaltigkeitsbericht (6 Folien)",
+  "titel_en": "Sustainability report (6 slides)",
+  "titel_fr": "Rapport de durabilité (6 diapositives)",
+  "titel_it": "Rapporto di sostenibilità (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/Sustainability-Report.vte",
+   "fr": "fr/Présentations/Rapport-de-durabilite.vte",
+   "it": "it/Presentazioni/Rapporto-di-sostenibilita.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "Alegreya",
+   "Work Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "o09-solar.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a traditional Swiss farmhouse with a large wooden barn whose whole roof is covered with dark solar panels, a green meadow with fruit trees in front, rolling hills, summer, soft natural light, open sky. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o09-holzbau.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Architectural photograph of a modern multi-storey timber office building with a natural wood facade and green plants on the balconies, blue sky, sustainable architecture, no people, no signs, vertical composition. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o09-wiese.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Close-up photograph of a biodiverse wildflower meadow with daisies, meadow sage, knapweed and grasses in morning light, shallow depth of field, natural and calm, the upper half softly blurred. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Report»; Wix Nachhaltigkeitsgipfel, eigene Gestaltung"
+ },
+ {
+  "plan_id": "O10",
+  "datei": "de/Präsentationen/Bildschirm-Aushang-Cafe.vte",
+  "titel_de": "Bildschirm-Aushang – Café (3 Seiten)",
+  "titel_en": "Screen display – café (3 pages)",
+  "titel_fr": "Affichage écran – café (3 pages)",
+  "titel_it": "Schermo informativo – caffè (3 pagine)",
+  "dateien": {
+   "en": "en/Presentations/Screen-Display-Cafe.vte",
+   "fr": "fr/Présentations/Affichage-ecran-Cafe.vte",
+   "it": "it/Presentazioni/Schermo-informativo-Caffe.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "1920 × 1080 px (508 × 285,75 mm)",
+  "seiten": 3,
+  "schriften": [
+   "Dancing Script",
+   "Josefin Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "o10-gipfeli.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Food photography, warm natural window light, dark wooden cafe table, shallow depth of field, appetising, cosy. Two golden flaky croissants on a cream ceramic plate next to a cappuccino in a white cup with latte art, a small jar of apricot jam, the food on the right half. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o10-quiche.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Food photography, warm natural window light, dark wooden cafe table, shallow depth of field, appetising, cosy. A slice of leek and cheese quiche on a cream plate next to a fresh green salad with radishes, a glass of water, the food on the right half. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o10-torte.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Food photography, warm natural window light, dark wooden cafe table, shallow depth of field, appetising, cosy. A slice of Swiss carrot cake with white icing and a small marzipan carrot on top, on a vintage plate with a fork, a cup of coffee beside it, the cake on the right half. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: VistaCreate Menüersteller; Canva TV-Menüs, eigene Gestaltung"
+ },
+ {
+  "plan_id": "O11",
+  "datei": "de/Präsentationen/Quizabend.vte",
+  "titel_de": "Quizabend (8 Folien)",
+  "titel_en": "Quiz night (8 slides)",
+  "titel_fr": "Soirée quiz (8 diapositives)",
+  "titel_it": "Serata quiz (8 slide)",
+  "dateien": {
+   "en": "en/Presentations/Quiz-Night.vte",
+   "fr": "fr/Présentations/Soiree-quiz.vte",
+   "it": "it/Presentazioni/Serata-quiz.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 8,
+  "schriften": [
+   "Bungee Inline",
+   "Rubik"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Präsentationen «Spiel/Quiz», eigene Gestaltung"
+ },
+ {
+  "plan_id": "O12",
+  "datei": "de/Präsentationen/Keynote-Technologie.vte",
+  "titel_de": "Konferenz-Keynote – Technologie (6 Folien)",
+  "titel_en": "Conference keynote – technology (6 slides)",
+  "titel_fr": "Keynote de conférence – technologie (6 diapositives)",
+  "titel_it": "Keynote per conferenza – tecnologia (6 slide)",
+  "dateien": {
+   "en": "en/Presentations/Conference-Keynote-Technology.vte",
+   "fr": "fr/Présentations/Keynote-conference-Technologie.vte",
+   "it": "it/Presentazioni/Keynote-conferenza-Tecnologia.vte"
+  },
+  "kategorie": "Präsentationen",
+  "format": "16:9, 338,67 × 190,5 mm",
+  "seiten": 6,
+  "schriften": [
+   "Oxanium",
+   "Inter"
+  ],
+  "bilder": [
+   {
+    "datei": "o12-glasfaser.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Abstract macro photograph of glowing fibre optic light strands in electric blue and cyan flowing in elegant curves on a pure black background, soft bokeh, the strands on the right half, lots of black empty space on the left. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "o12-server.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Abstract photograph of a dark data centre aisle with server racks lit by thin electric blue and cyan LED light lines, strong central perspective, deep shadows, cinematic, no labels, no brand marks. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Präsentationen «Keynote»; Wix Technologie, eigene Gestaltung"
+ }
+]

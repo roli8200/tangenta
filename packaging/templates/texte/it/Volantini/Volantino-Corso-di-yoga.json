@@ -1,0 +1,507 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Yogakurs.vte",
+  "sourceHash": "afec4c16da59b419",
+  "language": "it",
+  "title": {
+    "source": "Flyer Kurs / Yoga",
+    "translation": "Volantino – Corso di yoga"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Knopf 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope ExtraBold 8 pt Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "NEU"
+      ],
+      "translation": [
+        "NOVITÀ"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Knopf 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 9 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "ab Januar"
+      ],
+      "translation": [
+        "da gennaio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces Light 30 pt #2E2A26"
+      ],
+      "source": [
+        "Yoga am Morgen"
+      ],
+      "translation": [
+        "Yoga del mattino"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 8.5 pt #77706A"
+      ],
+      "source": [
+        "Sanft in den Tag – Hatha-Yoga für alle Niveaus"
+      ],
+      "translation": [
+        "Un dolce inizio di giornata – hatha yoga per tutti i livelli"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Wann",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope ExtraBold 6.5 pt Sperrung 220 #5D6E52"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUANDO"
+      ],
+      "style": "Infotitel"
+    },
+    {
+      "key": "text/11/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Wann",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "Dienstag und Donnerstag"
+      ],
+      "translation": [
+        "Martedì e giovedì"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/11/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Wann",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "7.00 bis 8.00 Uhr"
+      ],
+      "translation": [
+        "dalle 7.00 alle 8.00"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Wo",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope ExtraBold 6.5 pt Sperrung 220 #5D6E52"
+      ],
+      "source": [
+        "WO"
+      ],
+      "translation": [
+        "DOVE"
+      ],
+      "style": "Infotitel"
+    },
+    {
+      "key": "text/12/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Wo",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "Studio Lichtraum"
+      ],
+      "translation": [
+        "Studio Spazio Luce"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/12/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Wo",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "Mühlegasse 12, 6999 Seewil"
+      ],
+      "translation": [
+        "Via al Mulino 12, 6612 Ascona"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Kosten",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope ExtraBold 6.5 pt Sperrung 220 #5D6E52"
+      ],
+      "source": [
+        "KOSTEN"
+      ],
+      "translation": [
+        "PREZZI"
+      ],
+      "style": "Infotitel"
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Kosten",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "10er-Abo CHF 220.–"
+      ],
+      "translation": [
+        "Carnet 10 lezioni CHF 220.–"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/13/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Kosten",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "Einzellektion CHF 25.–"
+      ],
+      "translation": [
+        "Lezione singola CHF 25.–"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Mitbringen",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope ExtraBold 6.5 pt Sperrung 220 #5D6E52"
+      ],
+      "source": [
+        "MITBRINGEN"
+      ],
+      "translation": [
+        "DA PORTARE"
+      ],
+      "style": "Infotitel"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Mitbringen",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "Bequeme Kleidung"
+      ],
+      "translation": [
+        "Abbigliamento comodo"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Info Mitbringen",
+      "info": "Mengentext 56×20 mm",
+      "runs": [
+        "Manrope 9 pt #2E2A26"
+      ],
+      "source": [
+        "Matten sind vorhanden"
+      ],
+      "translation": [
+        "Tappetini a disposizione"
+      ],
+      "style": "Infotext"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 11 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Probelektion gratis – jetzt anmelden"
+      ],
+      "translation": [
+        "Lezione di prova gratuita – iscrizioni aperte"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 8 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "076 419 28 07  ·  lichtraum-yoga.ch"
+      ],
+      "translation": [
+        "076 419 28 07  ·  spazioluce-yoga.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Flyer",
+      "kind": "name",
+      "page": 1,
+      "source": "Flyer",
+      "translation": "Volantino",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Yogaraum",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Yogaraum",
+      "translation": "Foto sala yoga",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen",
+      "translation": "Arco",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf",
+      "translation": "Bottone",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Knopf 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf 1",
+      "translation": "Bottone 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Knopf 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf 2",
+      "translation": "Bottone 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie",
+      "translation": "Linea decorativa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Info Wann",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Wann",
+      "translation": "Info quando",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Wo",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Wo",
+      "translation": "Info dove",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Kosten",
+      "translation": "Info prezzi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Mitbringen",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Mitbringen",
+      "translation": "Info da portare",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Band unten",
+      "translation": "Fascia in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf",
+      "translation": "Invito all’azione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Infotitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Infotitel",
+      "translation": "Titolo info"
+    },
+    {
+      "key": "style/paragraph/Infotext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Infotext",
+      "translation": "Testo info"
+    }
+  ]
+}

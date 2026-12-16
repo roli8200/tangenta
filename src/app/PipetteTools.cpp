@@ -47,7 +47,7 @@ public:
         for (QScreen* s : QGuiApplication::screens())
             all = all.united(s->geometry());
         setGeometry(all);
-        setCursor(QCursor(icon(QStringLiteral("tool-pipette")).pixmap(24), 2, 21));
+        setCursor(QCursor(originalIcon(QStringLiteral("tool-pipette")).pixmap(24), 2, 21));
     }
 
 protected:
@@ -98,7 +98,7 @@ void ColorPipetteTool::pickFromDesktop()
 
 void ColorPipetteTool::updateCursor()
 {
-    m_canvas.setCursor(QCursor(icon(m_color ? QStringLiteral("fill-bucket") : QStringLiteral("tool-pipette")).pixmap(24), 2, 21));
+    m_canvas.setCursor(QCursor(originalIcon(m_color ? QStringLiteral("fill-bucket") : QStringLiteral("tool-pipette")).pixmap(24), 2, 21));
     m_canvas.notifyToolState();
 }
 
@@ -191,7 +191,7 @@ void AttributePipetteTool::deactivate()
 
 void AttributePipetteTool::updateCursor()
 {
-    m_canvas.setCursor(QCursor(icon(m_source ? QStringLiteral("fill-bucket") : QStringLiteral("tool-attr-pipette")).pixmap(24), 2, 21));
+    m_canvas.setCursor(QCursor(originalIcon(m_source ? QStringLiteral("fill-bucket") : QStringLiteral("tool-attr-pipette")).pixmap(24), 2, 21));
     m_canvas.notifyToolState();
 }
 

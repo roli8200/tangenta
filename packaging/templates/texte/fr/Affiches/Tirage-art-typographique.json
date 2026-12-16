@@ -1,0 +1,477 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kunstdruck-Typografie.vte",
+ "sourceHash": "94b1f7f70864c2a2",
+ "language": "fr",
+ "title": {
+  "source": "Typografischer Kunstdruck",
+  "translation": "Tirage d’art typographique"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 32 pt fett #151515"
+   ],
+   "source": [
+    "N° 07"
+   ],
+   "translation": [
+    "N° 07"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Serie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "SERIE «WORTE»"
+   ],
+   "translation": [
+    "SÉRIE « MOTS »"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Gattung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Typografischer Kunstdruck"
+   ],
+   "translation": [
+    "Tirage d’art typographique"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Format",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "50 × 70 cm"
+   ],
+   "translation": [
+    "50 × 70 cm"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Papierangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Giclée auf Naturpapier"
+   ],
+   "translation": [
+    "Giclée sur papier naturel"
+   ],
+   "style": "Papierangabe"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wort",
+   "info": "Grafiktext",
+   "runs": [
+    "Staatliches 925.26 pt #151515"
+   ],
+   "source": [
+    "MUT"
+   ],
+   "translation": [
+    "COURAGE"
+   ]
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Untertitel",
+   "info": "Mengentext 263.333×92 mm",
+   "runs": [
+    "Space Mono 30 pt #151515"
+   ],
+   "source": [
+    "Mut heisst nicht, keine Angst zu haben."
+   ],
+   "translation": [
+    "Le courage n’efface pas la peur."
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/63/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Untertitel",
+   "info": "Mengentext 263.333×92 mm",
+   "runs": [
+    "Space Mono 30 pt #151515"
+   ],
+   "source": [
+    "Mut heisst, trotzdem loszugehen."
+   ],
+   "translation": [
+    "C’est partir malgré tout."
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 14 pt fett #151515"
+   ],
+   "source": [
+    "Mut, der"
+   ],
+   "translation": [
+    "courage, le"
+   ],
+   "style": "Eintrag Kopf"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 12.5 pt kursiv #5b554d"
+   ],
+   "source": [
+    "Substantiv, maskulin"
+   ],
+   "translation": [
+    "nom masculin"
+   ]
+  },
+  {
+   "key": "text/64/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 12.5 pt #151515"
+   ],
+   "source": [
+    "Die Kraft, etwas zu wagen, obwohl der Ausgang ungewiss ist. Wächst mit jedem Schritt, den man trotzdem macht."
+   ],
+   "translation": [
+    "La force d’oser quelque chose, même si l’issue est incertaine. Grandit à chaque pas que l’on fait malgré tout."
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Vier Sprachen",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "MUT · COURAGE · CORAGGIO · CURASCHI"
+   ],
+   "translation": [
+    "MUT · COURAGE · CORAGGIO · CURASCHI"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Atelier",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Atelier Weissacker · Bern"
+   ],
+   "translation": [
+    "Atelier Champ-Blanc · Lausanne"
+   ],
+   "style": "Papierangabe"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kunstdruck",
+   "kind": "name",
+   "page": 1,
+   "source": "Kunstdruck",
+   "translation": "Tirage d’art",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Raster",
+   "translation": "Grille",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rasterlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rasterlinie",
+   "translation": "Ligne de grille",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Passkreuz",
+   "kind": "name",
+   "page": 1,
+   "source": "Passkreuz",
+   "translation": "Repère de calage",
+   "info": "Gruppe (14×)"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Formes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Roter Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Roter Kreis",
+   "translation": "Cercle rouge",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Barre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Carré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Texte",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text"
+  },
+  {
+   "key": "name/Serie",
+   "kind": "name",
+   "page": 1,
+   "source": "Serie",
+   "translation": "Série",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gattung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gattung",
+   "translation": "Genre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Format",
+   "kind": "name",
+   "page": 1,
+   "source": "Format",
+   "translation": "Format",
+   "info": "Text"
+  },
+  {
+   "key": "name/Papierangabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Papierangabe",
+   "translation": "Indication papier",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filet de tête",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Wort",
+   "kind": "name",
+   "page": 1,
+   "source": "Wort",
+   "translation": "Mot",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wörterbuch-Eintrag",
+   "kind": "name",
+   "page": 1,
+   "source": "Wörterbuch-Eintrag",
+   "translation": "Entrée de dictionnaire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Vier Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Vier Sprachen",
+   "translation": "Quatre langues",
+   "info": "Text"
+  },
+  {
+   "key": "name/Atelier",
+   "kind": "name",
+   "page": 1,
+   "source": "Atelier",
+   "translation": "Atelier",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Untertitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Untertitel",
+   "translation": "Sous-titre"
+  },
+  {
+   "key": "style/paragraph/Eintrag Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag Kopf",
+   "translation": "Entrée titre"
+  },
+  {
+   "key": "style/paragraph/Eintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag",
+   "translation": "Entrée"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Ligne de repère"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Indication"
+  },
+  {
+   "key": "style/paragraph/Papierangabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Papierangabe",
+   "translation": "Indication papier"
+  }
+ ]
+}

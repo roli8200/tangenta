@@ -1,0 +1,2058 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-Baeckerei-Emblem.vte",
+ "sourceHash": "2acacc5b9f458ad4",
+ "language": "fr",
+ "title": {
+  "source": "Logo-Entwurf Bäckerei (Emblem)",
+  "translation": "Projet de logo – Boulangerie (emblème)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "PROJET DE LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 15 pt fett #3a2618"
+   ],
+   "source": [
+    "Bäckerei Lüthi · Langnau im Emmental"
+   ],
+   "translation": [
+    "Boulangerie Rey · Moudon"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "LOGO PRINCIPAL"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 9 pt #7d6a5a"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Projet 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "IDÉE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Cabin 9 pt #3a2618"
+   ],
+   "source": [
+    "Rundes Emblem im Stil alter Bäckereischilder: Brezel und Ähren stehen für Handwerk und Getreide aus der Region, das Gründungsjahr für vier Generationen Erfahrung."
+   ],
+   "translation": [
+    "Emblème rond dans le style des anciennes enseignes de boulangerie : le bretzel et les épis évoquent l’artisanat et les céréales de la région, l’année de fondation quatre générations d’expérience."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/69/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Cabin 9 pt #3a2618"
+   ],
+   "source": [
+    "Die Bogenschrift ist kräftig und gut lesbar, das Band in Schreibschrift gibt die persönliche Note."
+   ],
+   "translation": [
+    "Le texte en arc est robuste et bien lisible ; le ruban en écriture manuscrite apporte une touche personnelle."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "UTILISATION"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "Cabin 9 pt #3a2618"
+   ],
+   "source": [
+    "Ladenschild, Brottüten, Kaffeebecher, Website und Lieferwagen. Unter 16 mm nur das Signet ohne Schriftring einsetzen."
+   ],
+   "translation": [
+    "Enseigne, sachets à pain, gobelets, site web et camionnette. En dessous de 16 mm, utiliser le symbole seul, sans l’anneau de texte."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 32.6551 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 26.1241 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 23.92 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COULEURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Brotbraun"
+   ],
+   "translation": [
+    "Brun pain"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Brotbraun",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "HEX  #7A4A2A"
+   ],
+   "translation": [
+    "HEX  #7A4A2A"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/77/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Brotbraun",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "RGB  122  74  42"
+   ],
+   "translation": [
+    "RGB  122  74  42"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/77/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Brotbraun",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "CMYK  21  52  73  39"
+   ],
+   "translation": [
+    "CMYK  21  52  73  39"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Weizengold"
+   ],
+   "translation": [
+    "Or blé"
+   ]
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weizengold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "HEX  #D9A441"
+   ],
+   "translation": [
+    "HEX  #D9A441"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/81/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weizengold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "RGB  217  164  65"
+   ],
+   "translation": [
+    "RGB  217  164  65"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/81/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Weizengold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "CMYK  4  28  71  11"
+   ],
+   "translation": [
+    "CMYK  4  28  71  11"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Mehlweiss"
+   ],
+   "translation": [
+    "Blanc farine"
+   ]
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mehlweiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "HEX  #F4ECDD"
+   ],
+   "translation": [
+    "HEX  #F4ECDD"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/85/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mehlweiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "RGB  244  236  221"
+   ],
+   "translation": [
+    "RGB  244  236  221"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/85/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mehlweiss",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #3a2618"
+   ],
+   "source": [
+    "CMYK  1  4  10  3"
+   ],
+   "translation": [
+    "CMYK  1  4  10  3"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #7a4a2a"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "TYPOGRAPHIE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 28 pt fett #3a2618"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Zilla Slab Bold"
+   ],
+   "translation": [
+    "Zilla Slab Bold"
+   ]
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Bogenschrift, Titel und Preise"
+   ],
+   "translation": [
+    "Texte en arc, titres et prix"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 28 pt #3a2618"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Allura"
+   ],
+   "translation": [
+    "Allura"
+   ]
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Band im Logo, kurze Grüsse"
+   ],
+   "translation": [
+    "Ruban du logo, courts messages"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "PROJET DE LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 15 pt fett #3a2618"
+   ],
+   "source": [
+    "Bäckerei Lüthi · Langnau im Emmental"
+   ],
+   "translation": [
+    "Boulangerie Rey · Moudon"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #7a4a2a"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTES ET APPLICATIONS"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 9 pt #7d6a5a"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Projet 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Négatif"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Auf dunklem Grund: Ring und Band in Mehlweiss."
+   ],
+   "translation": [
+    "Sur fond foncé : anneau et ruban en blanc farine."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 13.8156 pt fett Sperrung 70 #7a4a2a"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.0525 pt fett Sperrung 90 #7a4a2a"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 10.12 pt #7a4a2a"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Monochrome"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/170/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Für Stempel, Folie und Gravur: nur Brotbraun."
+   ],
+   "translation": [
+    "Tampon, film adhésif et gravure : brun pain seul."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 13.8156 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.0525 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/229/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 10.12 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "text/233/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Symbole seul"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/234/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Brezel mit Ähren für Social Media und Etiketten."
+   ],
+   "translation": [
+    "Bretzel et épis pour réseaux sociaux et étiquettes."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/280/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Taille minimale 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/281/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Kleinste Grösse mit Schriftring im Druck."
+   ],
+   "translation": [
+    "Plus petite taille imprimée avec l’anneau de texte."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/288/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 5.02386 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/289/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 4.01909 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/340/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 3.68 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "text/345/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #7d6a5a"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/349/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Zone de protection"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/350/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, die Breite des Schriftrings."
+   ],
+   "translation": [
+    "Espace libre d’au moins x, la largeur de l’anneau."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/357/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.9317 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/358/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 9.54534 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/409/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 8.74 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "text/414/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/416/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/418/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/420/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #a0785a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/424/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Anwendung Brottüte"
+   ],
+   "translation": [
+    "Application : sachet à pain"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/425/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Einfarbiger Druck auf Kraftpapier."
+   ],
+   "translation": [
+    "Impression une couleur sur papier kraft."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/436/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 7.84979 pt fett Sperrung 70 #cfae82"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/437/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 6.27983 pt fett Sperrung 90 #cfae82"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/488/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 5.75 pt #cfae82"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "text/493/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #3a2618"
+   ],
+   "source": [
+    "Anwendung Aushängeschild"
+   ],
+   "translation": [
+    "Application : enseigne suspendue"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/494/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #7d6a5a"
+   ],
+   "source": [
+    "Doppelseitig, Metall lackiert, Durchmesser 60 cm."
+   ],
+   "translation": [
+    "Recto verso, métal laqué, diamètre 60 cm."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/507/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift oben",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 11.9317 pt fett Sperrung 70 #f4ecdd"
+   ],
+   "source": [
+    "BÄCKEREI LÜTHI"
+   ],
+   "translation": [
+    "BOULANGERIE REY"
+   ],
+   "scale": 0.9
+  },
+  {
+   "key": "text/508/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bogenschrift unten",
+   "info": "Grafiktext, an Pfad",
+   "runs": [
+    "Zilla Slab 9.54534 pt fett Sperrung 90 #f4ecdd"
+   ],
+   "source": [
+    "LANGNAU · SEIT 1927"
+   ],
+   "translation": [
+    "MOUDON · DEPUIS 1927"
+   ]
+  },
+  {
+   "key": "text/559/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Bandschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Allura 8.74 pt #f4ecdd"
+   ],
+   "source": [
+    "Holzofenbrot"
+   ],
+   "translation": [
+    "Pain au levain"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Logo principal",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Fond papier",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Mention de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Projet",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filet d’en-tête",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Rubrique idée",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Texte idée",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Rubrique utilisation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Texte utilisation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Anneau",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Ringlinie aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringlinie aussen",
+   "translation": "Filet extérieur",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Innenfläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Innenfläche",
+   "translation": "Surface intérieure",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Ringlinie innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ringlinie innen",
+   "translation": "Filet intérieur",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift oben",
+   "translation": "Tracé texte en arc haut",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Pfad Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfad Bogenschrift unten",
+   "translation": "Tracé texte en arc bas",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Bogenschrift oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift oben",
+   "translation": "Texte en arc haut",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Bogenschrift unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenschrift unten",
+   "translation": "Texte en arc bas",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Ähre links",
+   "kind": "name",
+   "page": 1,
+   "source": "Ähre links",
+   "translation": "Épi gauche",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Halm",
+   "kind": "name",
+   "page": 1,
+   "source": "Halm",
+   "translation": "Tige",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Korn",
+   "kind": "name",
+   "page": 1,
+   "source": "Korn",
+   "translation": "Grain",
+   "info": "Kurve (208×)"
+  },
+  {
+   "key": "name/Ähre rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Ähre rechts",
+   "translation": "Épi droit",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Brezel",
+   "kind": "name",
+   "page": 1,
+   "source": "Brezel",
+   "translation": "Bretzel",
+   "info": "Gruppe, Kurve (16×)"
+  },
+  {
+   "key": "name/Brezel Kontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Brezel Kontur",
+   "translation": "Contour bretzel",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Kreuzung Kontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreuzung Kontur",
+   "translation": "Contour croisement",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Kreuzung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreuzung",
+   "translation": "Croisement",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Salzkorn",
+   "kind": "name",
+   "page": 1,
+   "source": "Salzkorn",
+   "translation": "Grain de sel",
+   "info": "Kurve (64×)"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Ruban",
+   "info": "Gruppe, Rechteck (14×)"
+  },
+  {
+   "key": "name/Bandende",
+   "kind": "name",
+   "page": 1,
+   "source": "Bandende",
+   "translation": "Bout de ruban",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Falte",
+   "kind": "name",
+   "page": 1,
+   "source": "Falte",
+   "translation": "Pli",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Bandschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Bandschrift",
+   "translation": "Texte du ruban",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Filet de séparation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Rubrique couleurs",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Brotbraun",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Brotbraun",
+   "translation": "Couleur brun pain",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Brotbraun",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Brotbraun",
+   "translation": "Pastille brun pain",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Nom de couleur",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Brotbraun",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Brotbraun",
+   "translation": "Valeurs brun pain",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Weizengold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Weizengold",
+   "translation": "Couleur or blé",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Weizengold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Weizengold",
+   "translation": "Pastille or blé",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Weizengold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Weizengold",
+   "translation": "Valeurs or blé",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Mehlweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Mehlweiss",
+   "translation": "Couleur blanc farine",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Mehlweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Mehlweiss",
+   "translation": "Pastille blanc farine",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Mehlweiss",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Mehlweiss",
+   "translation": "Valeurs blanc farine",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Rubrique typographie",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Zilla Slab",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Zilla Slab",
+   "translation": "Police Zilla Slab",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Spécimen",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Nom de police",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Usage",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Allura",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Allura",
+   "translation": "Police Allura",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Variantes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variante négatif",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Vignette négatif",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Titre de vignette",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Description de vignette",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variante monochrome",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Vignette monochrome",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variante symbole",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Vignette symbole",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variante taille minimale",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Vignette taille minimale",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Cote",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Valeur de cote",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variante zone de protection",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Vignette zone de protection",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Zone de protection",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Cadre zone de protection",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Cadre du logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Cote x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante Brottüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Brottüte",
+   "translation": "Variante sachet à pain",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Brottüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Brottüte",
+   "translation": "Vignette sachet à pain",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Brottüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Brottüte",
+   "translation": "Sachet à pain",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tüte",
+   "kind": "name",
+   "page": 2,
+   "source": "Tüte",
+   "translation": "Sachet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Tütenboden",
+   "kind": "name",
+   "page": 2,
+   "source": "Tütenboden",
+   "translation": "Fond du sachet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Falz links",
+   "kind": "name",
+   "page": 2,
+   "source": "Falz links",
+   "translation": "Pliure gauche",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Falz rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Falz rechts",
+   "translation": "Pliure droite",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Variante Aushängeschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Aushängeschild",
+   "translation": "Variante enseigne suspendue",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Aushängeschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Aushängeschild",
+   "translation": "Vignette enseigne suspendue",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Aushängeschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Aushängeschild",
+   "translation": "Enseigne suspendue",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Wandplatte",
+   "kind": "name",
+   "page": 2,
+   "source": "Wandplatte",
+   "translation": "Platine murale",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Ausleger",
+   "kind": "name",
+   "page": 2,
+   "source": "Ausleger",
+   "translation": "Potence",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Strebe",
+   "kind": "name",
+   "page": 2,
+   "source": "Strebe",
+   "translation": "Jambe de force",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zierschnecke",
+   "kind": "name",
+   "page": 2,
+   "source": "Zierschnecke",
+   "translation": "Volute",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kette",
+   "kind": "name",
+   "page": 2,
+   "source": "Kette",
+   "translation": "Chaîne",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Mention d’en-tête"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Titre d’en-tête"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Texte courant"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Titre vignette"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Texte vignette"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Valeurs de couleur"
+  }
+ ]
+}

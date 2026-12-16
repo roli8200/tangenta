@@ -41,7 +41,7 @@ A group has no transformation of its own; transformations apply directly to its 
 A new object type needs: a subclass of `DrawObject`, `typeName()`, `localPath()`,
 `writeProperties()`/`readProperties()` and an entry in `Serialization.cpp`. Examples beyond the
 basic shapes: `table` (`TableObject`), `barcode` (`BarcodeObject`: EAN-13, EAN-8, UPC-A, Code 128,
-ITF, drawn with the object's fill), `qrcode`, `superclip`, `connector`, `object3d`.
+ITF, drawn with the object's fill), `qrcode`, `qrbill`, `superclip`, `connector`, `object3d`, `placedpage`.
 
 `DrawObject::path()` is the base shape mapped by the transformation, bent by envelopes and passed
 through the live path effects; drawing, hit-testing and export use it, the Shape tool edits the
@@ -81,9 +81,15 @@ versions are rejected instead of being read halfway. Saving goes through `QSaveF
 half-written document never ends up on disk. Loading reports progress through `busy::step`.
 
 Templates (`.vte`) use the same container; opening one gives a new, untitled document, and saving
-never writes into the template. `src/shell/ThumbnailProvider.cpp` builds `tangenta-thumbs.dll`, an
-Explorer `IThumbnailProvider` without Qt (WIC and miniz over the Explorer's `IStream`) that shows
-`thumbnail.png` for both types.
+never writes into the template. `src/shell` builds `tangenta-thumbs.dll` without Qt (WIC and miniz over
+the Explorer's `IStream`) for both types: an `IThumbnailProvider` (ThumbnailProvider.cpp) that returns
+`thumbnail.png` as the thumbnail, and an `IPreviewHandler` (PreviewHandler.cpp) for the preview pane
+(Alt+P) that shows it fitted and centered on the Explorer's colors (`IPreviewHandlerVisuals`), or a short
+note when a file has no embedded preview; it runs in prevhost.exe at low integrity and only reads the
+stream. ShellModule.cpp holds the class factories, the registration and both class IDs, each written once
+as text (the binary form comes from `CLSIDFromString`); the setup (`tools/package-windows.ps1`, HKLM) and
+`MainWindow::registerThumbnailHandler` (HKCU) use the same IDs, which `tst_tools::explorerHandlerIds`
+checks.
 
 ## Color
 
@@ -107,10 +113,13 @@ tiles, and levels and tiles are also cached on disk by content.
 
 ## License
 
-GPL-3.0-or-later. miniz is licensed under MIT and therefore compatible. Loaded at run time, not
-linked: ONNX Runtime (MIT), Intel Open Image Denoise (Apache 2.0), Ghostscript (AGPLv3, combinable
-under GPLv3 § 13). Models: BiRefNet and Informative Drawings (MIT), Depth Anything V2 Small
-(Apache 2.0), AdaIN weights (MIT).
+GPL-3.0-or-later. miniz is licensed under MIT and therefore compatible; TweetNaCl (Ed25519 signatures of CI
+packages, `third_party/tweetnacl`) is in the public domain. Loaded at run time, not
+linked: ONNX Runtime (MIT) with its WebGPU plugin (MIT), Intel Open Image Denoise (Apache 2.0),
+Ghostscript (AGPLv3, combinable under GPLv3 § 13). On Windows ONNX Runtime loads `DirectML.dll`
+(Microsoft DirectML licence, redistributable with Windows applications); TANGENTA does not call it
+itself, and it is a newer copy of a Windows system component (GPLv3 § 1, system libraries). Models: BiRefNet and Informative Drawings (MIT), Depth Anything V2 Small
+(Apache 2.0), AdaIN weights (MIT), Real-ESRGAN x4plus and General x4v3 (BSD-3-Clause).
 
 ## Property bar and object-specific editing
 
@@ -180,6 +189,47 @@ cached per cell, so typing only re-lays out changed cells.
 - A linked table keeps its source path and sheet; `MainWindow` watches links with a
   `QFileSystemWatcher` and re-imports after a short delay.
 
+## Placed pages
+
+`PlacedPageObject` (type `placedpage`, `PlacedPageObject.h`) shows a page of this or another `.vek`
+document as a linked object. Its local coordinates are those of the source page, so the transformation
+scales, rotates and skews it like any object; the frame is the page or the bounding box of the content.
+
+- **Resolving** (`placed::resolve`) takes the document the object lies in and its file: an empty path
+  means that document, otherwise the path relative to the document, then the absolute one. A path that
+  leads back to the open document means the open document, not the saved file. The page follows the
+  active language (`Document::variant`).
+- **Other files** are loaded by `placed::refresh` into a session cache per file (reloaded when the
+  modification time or size changes); painting and `placed::resolveAll` never touch the disk.
+  `MainWindow` watches the files with a `QFileSystemWatcher`. Each object keeps a snapshot of the source
+  (document tree with the master page and the page with its language versions, ids kept) that is saved
+  with it and whose images go into the container; a missing file shows the snapshot with a warning.
+- **`placed::resolveAll`** runs in `Document::updateTextFlow` after every change and updates size,
+  content frame, page number, snapshot and status (ok, missing, page missing, cycle) without an undo step,
+  like the snapshot of a clone.
+- **Cycles** (`placed::createsCycle`): a depth-first walk over the placed pages of the source pages,
+  across files, looks for the page that holds the object (the master page counts for every page that
+  includes it). Placing refuses a cycle; when painting, a stack of the pages in progress stops nested ones.
+- **Painting** (`Canvas::paintPlacedPage`) clips to the frame and sets the painter to
+  view⁻¹ · transform · view (as for rotated extrusions), so the source objects are painted by the usual
+  code: PDF, SVG and printing stay vector, text stays text.
+- **Unlink** copies the source objects (references outside the copy dropped for other files, text chains
+  restored) into a group, or a SuperClip when the content exceeds the frame.
+
+## Swiss QR-bill
+
+`QrBillObject` (type `qrbill`) is the payment part with receipt, 210 × 105 mm, laid out after the SIX Style Guide;
+`QrBill.h` holds the rules of the Implementation Guidelines 2.4 (IBAN/QR-IBAN, QRR mod 10 recursive, SCOR ISO 11649,
+structured addresses, character set, the payload with its fixed line order) and the labels in de/fr/it/en/rm. The QR
+code is encoded with error correction M in byte mode and drawn as traced module outlines with the Swiss cross; texts
+are text pieces with glyph runs, so PDF output keeps real text.
+
+Every field is text (with `{Field}` print-merge placeholders, resolved at paint time from
+`TextObject::mergeRecord()`) or a link to a table cell (`links`: `linkTable` id plus cell address; `linkTable` is a
+reference key, so copies follow the copied table). `Document::updateTextFlow` resolves the links and the page
+language after every change, so the amount and the code follow the invoice total. An invalid bill draws a red
+warning instead of the code, and the PDF preflight reports it.
+
 ## Long documents
 
 - **Fields and variables** are private-use characters in the text: page number and count
@@ -240,7 +290,47 @@ bleed.
   first-level subfolders as categories. A machine policy can set the global folder with priority
   and lock it (Windows `HKLM\Software\TANGENTA`, Linux `/etc/tangenta/tangenta.ini`, macOS
   managed preferences); otherwise the user's choice wins. Previews come from `thumbnail.png`, else
-  the first page is rendered and cached.
+  the first page is rendered and cached. A first-level subfolder named like a UI language (`de`,
+  `en`, `fr`, `it`, `es`, `pt`, `zh`) is a language folder with its own categories; only the one
+  for the UI language is shown (fallback `en`, then `de`). The title shown is `title` from
+  `manifest.json` (read without loading the document, `io::manifest()`), else the file name;
+  `Document::templateTitle()`/`templateLanguage()` carry `title` and `language` through load and
+  save, and date fields use the template language.
+- **Bundled templates** (`packaging/templates/<lang>/<Category>/`): German originals, translations
+  made with `tools/templates/texts.py` (extract, check, apply; guide in
+  `packaging/templates/_Uebersetzung.md`). `tangenta --template-refresh <file.vte> [--pages dir]
+  [--report file] [--compare reference.vte] [--fonts dir] [--no-save]` (`TemplateRefresh.h`, no
+  window) re-renders the embedded thumbnail and reports overflowing text and table cells, text
+  outside the page and bleed, missing fonts and the width/height ratio of each text against the
+  reference.
+
+## Corporate design (CI) and projects
+
+- **CI packages** (`.vci`, `CiPackage.h`): same ZIP container as `.vek` (`mimetype`
+  `application/x-tangenta-ci`, `manifest.json`, `ci.json`, `images/`, optional `signature.json`). A package has an
+  id (UUID), name, level (customer, project, publication), a version that every save increments, a reference to its
+  parent (id, path relative to the package, file name and id looked up in the global CI folder), the rules "foreign
+  colours/fonts allowed" and elements: colours, paragraph and character styles, fonts, logos (object JSON, images in
+  the container), text variables, page setup (size, margins, columns, baseline grid, grid), master page, templates.
+  Every element has a name (its role) and a lock.
+- **Cascade** (`CiCascade.h`): `ci::resolve` loads the chain upwards (cycles and missing parents end up in
+  `Resolved::error`), `ci::merge` folds it top-down: lower levels add or override same-named elements, a locked
+  element above always wins (`Resolved::conflicts`), a prohibition of foreign colours/fonts on any level applies to
+  all below. Every element keeps its origin.
+- **Signature** (`Ed25519.h` over TweetNaCl): Ed25519 over the canonical content, i.e. the sorted list of
+  `<entry> <SHA-256>` of all container entries except `mimetype` and `signature.json`. A signed package whose content
+  changed is always rejected; with `RequireSignedCi` unsigned packages and unknown keys are rejected. Trusted keys
+  come from the machine policy (`TrustedCiKeys`) and from accepted parent packages (`CiSupport.h`).
+- **Document link** (`ci::Link`, master page option `ci`): id, version, path, hash and chain of the linked package
+  plus the merged elements with their origin. The document stays usable without the package; locks and the CI check
+  (`ci::check`) work from the stored state, and on open `MainWindow::checkCiUpdate` compares it with the package
+  ("CI updated – apply?", `ci::diff`). `Editor::applyCi` writes styles, palette, page setup, guides, baseline grid,
+  master layers "CI: …" and the link in one undo step; `Editor::setStyles`, `renameStyle`, `deleteStyle`,
+  `setPaletteColors`, `setSelectionFill/Stroke` and `setPageSize` enforce locks and colour rules
+  (`Editor::ciRefused`). Text variables `ci:<name>` resolve through `Document::variableValue`.
+- **Projects** (`Project.h`): a folder with `project.json` (name, CI path, sub-folders for documents, images,
+  output) and a project-level CI whose parent is the customer CI. New documents (also from templates) get the
+  project CI. UI: `CiEditorDialog`, `ProjectDocker` (dock "Projekt/CI"), `CiDialogs.h`, `MainWindowCi.cpp`.
 
 ## Fonts
 
@@ -285,6 +375,20 @@ after it, in one undo step.
   Drawings models line art and sketches, Depth Anything V2 nearness, AdaIN style transfer. Models
   bundled with the program or the model packages take precedence over the user folder;
   `ModelDownload` fetches missing ones once with SHA-256 verification.
+- **AI on the graphics card** (`AiDevice.h`): ONNX Runtime reports the cards per execution provider
+  (`GetEpDevices`; on Windows with the DXGI adapter number, memory and whether the card is discrete).
+  `aidevice::plan` orders the attempts per model: the chosen card (Automatic: discrete with the most
+  memory) with its providers (Windows DirectML then WebGPU, Linux WebGPU then CUDA), the processor
+  last. `Model::needs` keeps models off cards where they do not pay: BiRefNet and the drawing models
+  need 4 GB (on 2 GB they run out of memory or are not faster), the quantised depth model always runs
+  on the processor, only the upscalers use integrated graphics. One `runModel` serves all models: if
+  loading or running fails on the card, the attempt is remembered per model, card and ONNX Runtime
+  version (QSettings `ai/gpuFailed`), the next one takes over, and `aidevice::notice` tells the status
+  bar once. On cards below 8 GB only one group of models stays loaded on the card at a time (AdaIN
+  encoder and decoder form one group); otherwise Windows pages graphics memory and a 2 GB card gets
+  five times slower. Upscaling picks its tile size by graphics memory (`upscale::automaticTiling`); with a
+  graphics card "Best quality" is the default, and the time estimate uses the speed measured per
+  device.
 - **Cut-out** (`Cutout.h`, `CutoutAssistant`, `SubjectFinder`): the subject mask comes from
   BiRefNet locally or from OpenAI (only its opacity is used); closed-form matting (Levin,
   Lischinski, Weiss) solves the edge band of the trimap on all cores, re-solving only changed
@@ -295,6 +399,16 @@ after it, in one undo step.
   content, which decide what is worked out and what only suggested. The drawing models supply the
   lines; pencil, charcoal and Monet take their texture by AdaIN style transfer. Without models,
   own computations take over.
+- **Increase resolution with AI** (`Upscale.h`, `UpscaleDialog`): Real-ESRGAN (x4plus for best
+  quality, General x4v3 for speed) computes four times the resolution in overlapping tiles whose
+  seams are blended by complementary weight ramps; finished rows stream through an area-averaging
+  resampler straight to the exact target size, so memory stays bounded. Above four times, a
+  second pass starts from a quarter of the target (at most eight times). Alpha is scaled
+  separately. Targets come from the effective resolution at the placed size
+  (`upscale::effectiveDpi`); `upscale::lowResolutionImages` finds every image below a threshold
+  (all pages, master page, language versions). The new pixels go into the image pool (JPEG
+  sources as JPEG 95, alpha as PNG) and `Editor::setImageKeys` swaps all keys in one undo step;
+  size, frame, transform and effects stay.
 
 ## Icons
 
@@ -313,6 +427,14 @@ every icon is valid.
 - **Remote documents** (`RemoteDocument`): `tangenta:ofe|u|https://…` links open a document from a
   WebDAV store (wiki, SharePoint): download to a cache, `LOCK` refreshed every 20 minutes, `PUT`
   with the lock token on save, unlock on close.
+- **Colour scheme** (`Theme.h`, option `ws/general/colorScheme`: same as system, light, dark): light is the
+  unchanged system style under `TangentaStyle`; dark puts `TangentaStyle` over Fusion with a dark palette (also for
+  the platform's class palettes, menus and tooltips), requests the dark scheme from the platform and sets the DWM
+  attribute for dark title bars on Windows. Switching is immediate and restores the previous palette and style
+  exactly. UI colours outside the palette come from tokens (`theme::color`, `theme::css` with `@name` and
+  `@{#light|#dark}` placeholders); widgets that cache colours or set style sheets refresh through `theme::bind`.
+  `SvgIconEngine` mirrors the lightness of the grey icons in dark mode (`originalIcon` keeps the colours for cursors);
+  the page, the drawing and document previews (property `documentPreview`) keep their real colours.
 - **Help**: `tools/build-help.py` turns `docs/help/<language>/*.md` into the Qt resource
   `:/help/<language>/` and the website pages. `HelpWindow` has contents and full-text search; F1
   goes to `MainWindow::helpTopic()` (dialogs by class, dockers by name, else the active tool),
@@ -402,6 +524,61 @@ dictionaries. `MaterialDownloader` (app) browses the ambientCG and Poly Haven AP
 further items into the user folder; Poly Haven requires the user agent `TANGENTA` and a visible
 "Poly Haven" credit in the UI that lists their items.
 
+### Print and export (stage 5)
+
+3D objects are printed and exported at the output resolution instead of the screen image, with
+the body edge as a vector path:
+
+- **Resolution.** `Canvas::outputJob3D` decides it per object: vector devices (PDF, SVG, EPS/DXF
+  through `VectorRecorder`) use the scene's `PrintOutput::dpi` (default 600, 72–2400), printers
+  and images their own resolution capped by it; at most 400 megapixels per object. The value is
+  rounded to 0.01 dpi so that preparation and painting compute the same cache key.
+  `PrintOutput::samples` overrides the quality's sample count. The settings live in the scene
+  (`output` in its JSON) and are left out of the screen key, so changing them never re-renders
+  the view.
+- **Tiles.** `d3::renderTiles` renders any pixel region of a large image in tiles (1024 px plus
+  a 32 px margin). Rays and random numbers use global pixel coordinates (the kernel already
+  dispatches tiles at their image position), so tiles match the whole image exactly; denoising
+  runs per tile with its margin, and bloom and the star filter come from a reduced image of the
+  whole (at most 2 megapixels, sampled bilinearly) instead of ending at tile borders. Memory is
+  one tile, never the whole image.
+- **Silhouette.** `d3::renderPrint` first renders a coverage mask of the bodies: the scene from
+  `d3::maskScene` (no page shadow, lights, occlusion, glass, bloom or depth of field) with
+  `RenderRequest::volumes = false` (no fire or smoke), one sample at each mask pixel centre, at
+  twice the output resolution (once or coarser above 64 megapixels), only inside the projected
+  hull of the bodies, and with `RenderRequest::geometryPixel` set to the output pixel so the
+  distance fields and hit threshold equal those of the image. `trace::maskOutline` (pixel-edge
+  loops and Potrace curve fitting, `Vectorizer.cpp`) turns it into a path in the scene plane; it
+  lies within about a quarter output pixel of the rendered alpha edge (`tst_render
+  printSilhouetteMatchesEdge`). Depth of field turns the silhouette off (soft edges are real).
+- **Body and rest.** Each rendered tile is split with the mask coverage: `body` (opaque RGB32,
+  one pixel overlap to the right and bottom so viewers show no seams) holds the bodies, and
+  pixels the edge passes through continue the pure body pixels around them; `rest` (premultiplied,
+  unclipped) holds what is not a body — the shadow catcher, bloom, flames, smoke — and continues
+  the pure page pixels under the edge. The output draws `rest`, then clips with the silhouette and
+  draws `body`, so the edge against the page is the vector path at any zoom while soft shadows
+  are never cut off. Image export skips the mask (the device resolution is the edge).
+- **Cache and progress.** `output3d` (app) keeps results by key (scene hash without output
+  settings, output settings, area, size, resolution, backdrop, clip): up to 128 MB per result in
+  memory, the rest as PNG tiles in a session folder, 384 MB / 4 GB overall, least recently used
+  first. Print, PDF, SVG and image export call `Canvas::prepare3DOutput` before opening the
+  device: it collects the 3D objects of the pages and renders the missing ones with
+  `Render3DQueue::post` in the worker thread (GPU back ends as usual) while a window-modal
+  progress dialog with «Abbrechen» and the status bar show progress; cancelling aborts the export
+  before the file is written. `Canvas::paint3D` then only draws the cached result (a miss, e.g.
+  inside an effect raster, renders synchronously without a dialog).
+- **Vector output (simplified).** With `PrintOutput::Mode::Vector` and a suitable scene
+  (`d3::vectorApplies`: opaque, no mirror, no fire, no depth of field) `d3::renderVector` emits
+  only paths: one sample per pixel at the pixel centre (at most 1.5 megapixels) with albedo and
+  normal AOVs (`RenderRequest::aovs`); each normal is rounded to a facet (latitude rings every
+  8°), shaded with the scene lights (Lambert plus ambient), albedo in 32 steps; equal colours
+  are one face, thin or tiny speckles join their neighbour, and each colour is traced with
+  `trace::maskOutline`, grown by one pixel and clipped by the silhouette so neighbours leave no
+  gaps. Visibility comes from the ray tracer's first hit, so faces never overlap and need no
+  depth sorting (a geometric tessellation with painter's sorting would need meshes of every body
+  kind, including blends and trims). The page shadow becomes three nested translucent black
+  steps. The result does not depend on the device or resolution.
+
 ### User interface
 
 - **Rendering on the canvas.** `Canvas::paint3D` draws an `Object3D` as an image of its scene
@@ -411,11 +588,9 @@ further items into the user folder; Poly Haven requires the user agent `TANGENTA
   (the object id; library thumbnails use the top bit); a new request for a slot replaces the
   waiting one or cancels the running one, and progressive passes are shown as they arrive. The
   image resolution is the zoom rounded up to a power of two, at most 4 megapixels; until the
-  first pass arrives the outline is filled in the part colour. Print and export call
-  `Render3DQueue::renderNow`, which runs before all other jobs, at the output resolution but at
-  most 300 dpi and 24 megapixels. 3D objects are always output as images; vector output (planned
-  as stage 5) does not exist yet. Glass and mirror scenes get what lies below the object on the
-  page as backdrop (`paintBackdrop`, cached until the next document change).
+  first pass arrives the outline is filled in the part colour. Glass and mirror scenes get what
+  lies below the object on the page as backdrop (`paintBackdrop`, cached until the next document
+  change). Print and export take the separate output path below.
 - **Commands** (`Editor3D.cpp`, menu Effects > 3D): convert the selection into one scene (each
   top-level object, a group as a whole, becomes a body) or one 3D object per object; revert to
   the stored source objects (following later moves); insert primitives and flames; import OBJ/STL

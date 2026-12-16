@@ -11,6 +11,7 @@
 #include "TextObject.h"
 #include "DimensionObject.h"
 #include "QrCodeObject.h"
+#include "QrBillObject.h"
 #include "BarcodeObject.h"
 #include "TableObject.h"
 #include "CloneObject.h"
@@ -18,6 +19,7 @@
 #include "BlendObject.h"
 #include "ConnectorObject.h"
 #include "Object3D.h"
+#include "PlacedPageObject.h"
 
 #include <QCoreApplication>
 #include <QHash>
@@ -53,6 +55,7 @@ QHash<QString, Factory>& registry()
         t.insert(QStringLiteral("text"), [] { return std::make_unique<TextObject>(); });
         t.insert(QStringLiteral("dimension"), [] { return std::make_unique<DimensionObject>(); });
         t.insert(QStringLiteral("qrcode"), [] { return std::make_unique<QrCodeObject>(); });
+        t.insert(QStringLiteral("qrbill"), [] { return std::make_unique<QrBillObject>(); });
         t.insert(QStringLiteral("barcode"), [] { return std::make_unique<BarcodeObject>(); });
         t.insert(QStringLiteral("table"), [] { return std::make_unique<TableObject>(); });
         t.insert(QStringLiteral("clone"), [] { return std::make_unique<CloneObject>(); });
@@ -63,6 +66,7 @@ QHash<QString, Factory>& registry()
         t.insert(QStringLiteral("connector"), [] { return std::make_unique<ConnectorObject>(); });
         t.insert(QStringLiteral("image"), [] { return std::make_unique<ImageObject>(); });
         t.insert(QStringLiteral("object3d"), [] { return std::make_unique<Object3D>(); });
+        t.insert(QStringLiteral("placedpage"), [] { return std::make_unique<PlacedPageObject>(); });
         return t;
     }();
     return types;
@@ -138,7 +142,7 @@ std::unique_ptr<Node> fromJson(const QJsonObject& json, Ids ids, QString* error)
 const QStringList& referenceKeys()
 {
     static const QStringList keys{QStringLiteral("next"), QStringLiteral("onPath"), QStringLiteral("master"),
-                                  QStringLiteral("effectSource"), QStringLiteral("target")};
+                                  QStringLiteral("effectSource"), QStringLiteral("target"), QStringLiteral("linkTable")};
     return keys;
 }
 

@@ -2,7 +2,7 @@
 
 Bienvenido a TANGENTA. Esta ayuda explica cómo dibujar, diseñar, editar imágenes e imprimir o compartir su trabajo con el programa.
 
-## ¿Qué es TANGENTA?
+## ¿Qué es TANGENTA? {#about}
 
 TANGENTA es un programa gratuito de gráficos vectoriales para Windows, macOS y Linux. Está pensado para todas las personas que trabajan con gráficos vectoriales clásicos: los menús, los atajos, las ventanas acoplables y las herramientas están donde usted espera encontrarlos. `F6` dibuja un rectángulo, `Ctrl+Q` convierte en curvas, `G` inicia el relleno interactivo.
 
@@ -15,11 +15,21 @@ TANGENTA es un programa gratuito de gráficos vectoriales para Windows, macOS y 
 
 TANGENTA es software libre bajo la Licencia Pública General de GNU, versión 3. Puede usarlo sin pagar licencias en tantos ordenadores como desee, también en el trabajo.
 
+### Acerca de TANGENTA {#dlg-about}
+
+**Ayuda > Acerca de TANGENTA …** muestra la imagen de inicio y, debajo:
+
+- la versión instalada de TANGENTA, la versión de Qt y el sistema operativo (estos datos se necesitan al informar de un error),
+- la licencia (GNU General Public License, versión 3) y el editor,
+- enlaces a **tangenta.ch** y al **Código fuente en GitHub**.
+
+**Cerrar** (o `Esc`) cierra la ventana. **Ayuda > Buscar nueva versión …** comprueba si hay una versión más reciente.
+
 ![Ventana principal de TANGENTA con un cartel en edición](img/main-window.png)
 
 ## Cómo está organizada esta ayuda
 
-Los capítulos se basan unos en otros. Si es nuevo en el programa, empiece por los dos primeros.
+Los capítulos se basan unos en otros. Si es nuevo en el programa, empiece por los dos primeros. Si quiere realizar una tarea concreta, como imprimir un cuadernillo o crear un PDF para la imprenta, encontrará en el capítulo [Paso a paso](18-ablaeufe.md) los procedimientos de principio a fin.
 
 Esta ayuda está disponible en alemán, inglés, francés, italiano, español, portugués y chino. El idioma sigue el idioma de la interfaz que haya ajustado en **Ver > Idioma**.
 
@@ -41,10 +51,15 @@ Esta ayuda está disponible en alemán, inglés, francés, italiano, español, p
 | [Scripts](14-skripte.md) | automatizar tareas con JavaScript |
 | [Atajos de teclado](15-tastenkuerzel.md) | todos los atajos por áreas |
 | [Preguntas frecuentes](16-fragen.md) | respuestas a preguntas habituales y ayuda ante problemas |
+| [CI y proyectos](17-ci-projekte.md) | imagen corporativa como paquete de CI, cascada Cliente → Proyecto → Publicación, bloqueos, firma, proyectos, comprobación de CI |
+| [Paso a paso](18-ablaeufe.md) | procedimientos de la A a la Z: imprimir, PDF listo para la imprenta, cuadernillo e imposición, documentos multilingües, combinación de correspondencia, plantillas, libros, recortes de fondo, vectorización, entrega de archivos, web |
+| [Efectos de mapa de bits en detalle](19-bitmap-effekte.md) | cada cuadro de diálogo de efecto y de corrección con todos sus campos |
+| [Opciones en detalle](20-optionen.md) | cada página del cuadro de diálogo Opciones con todos sus campos |
 
 ### Abrir la ayuda
 
-- Pulse `F1` o elija **Ayuda > Contenido de la ayuda** para abrir esta ayuda en el programa.
+- Pulse `F1` o elija **Ayuda > Contenido de la ayuda** para abrir esta ayuda en el programa. `F1` salta directamente al lugar adecuado: al cuadro de diálogo que está abierto, a la ventana acoplable en la que está trabajando o, si no, a la herramienta seleccionada.
+- Los cuadros de diálogo tienen arriba a la derecha, y las ventanas acoplables en la barra de título junto a Desacoplar y Cerrar, un pequeño botón **?** («Ayuda sobre este cuadro de diálogo» o «Ayuda sobre esta ventana acoplable»). Un clic abre la ayuda justo sobre esa ventana. Los mensajes, los indicadores de progreso y la selección de archivos no tienen este botón, como tampoco una ventana acoplable flotante en Windows y macOS (lleva entonces el marco de ventana del sistema); en esos casos sirve `F1`. Si hay un cuadro de diálogo abierto, la ventana de ayuda le pertenece y se cierra con él.
 - **Ayuda > TANGENTA en la Web (tangenta.ch)** abre el sitio web con funciones, descarga y tutoriales.
 - **Ayuda > Acerca de TANGENTA …** muestra la versión instalada.
 

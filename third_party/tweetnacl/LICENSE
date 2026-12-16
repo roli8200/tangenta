@@ -1,0 +1,8 @@
+TweetNaCl, version 20140427
+Daniel J. Bernstein, Bernard van Gastel, Wesley Janssen, Tanja Lange, Peter Schwabe, Sjaak Smetsers
+
+TweetNaCl is a self-contained public-domain cryptographic library.
+https://tweetnacl.cr.yp.to/
+
+The authors have placed TweetNaCl in the public domain. There are no license
+restrictions on its use, modification or distribution.

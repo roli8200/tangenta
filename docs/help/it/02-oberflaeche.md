@@ -26,7 +26,7 @@ Le barre visibili si scelgono in **Strumenti > Opzioni > Area di lavoro > Person
 | Menu | Contenuto |
 |---|---|
 | File | Nuovo, Apri, Chiudi, Salva, Importa, Ricerca immagini, Esporta, Condividi come PDF, Stampa, Anteprima di stampa, Imposizione, Esci |
-| Modifica | Annulla, Ripeti, Appunti, Simbolo, Inserisci codice QR, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto |
+| Modifica | Annulla, Ripeti, Appunti, Simbolo, Inserisci codice QR, codice a barre e QR-fattura svizzera, Duplica, Clona, Duplicazione multipla, Seleziona tutto, Trova e sostituisci, Proprietà oggetto |
 | Visualizza | modalità di visualizzazione, Vista multipagina, Anteprima a schermo intero, Zoom, Righelli, Linee guida, Griglia, Aggancia a, Dimensioni interfaccia, Lingua |
 | Layout | inserire, duplicare, rinominare, eliminare, spostare e scorrere le pagine, cambiare l'orientamento |
 | Disponi | Trasformazioni, Allinea e distribuisci, Ordine, Raggruppa, Converti in curve, Combina, Modellatura, Blocco, Specchia, Riempimento, Contorno |
@@ -110,21 +110,28 @@ Le finestre mobili sono finestre di lavoro che si ancorano a destra dell'area di
 
 Per mostrarle o nasconderle: **Finestra > Finestre mobili** e la voce desiderata. Un segno di spunta indica quali finestre sono aperte.
 
-| Finestra mobile | Scopo | Capitolo |
+| Finestra mobile | Scopo | Guida |
 |---|---|---|
-| Gestione oggetti | pagine, livelli e oggetti in forma di albero | [Pagine e livelli](11-seiten-ebenen.md) |
-| Modellatura | saldatura, ritaglio, intersezione con anteprima | [Modificare gli oggetti](04-objekte.md) |
-| Proprietà oggetto | tutte le proprietà della selezione (`Alt+Enter`) | [Modificare gli oggetti](04-objekte.md) |
-| Gestione simboli | simboli del documento (`Ctrl+F3`) | [Modificare gli oggetti](04-objekte.md) |
-| Trasformazioni | Posizione, Rotazione, Scala e specchio, Dimensioni, Inclinazione | [Modificare gli oggetti](04-objekte.md) |
-| Script | editor di script per JavaScript | [Script](14-skripte.md) |
-| Lente | effetti lente (`Alt+F3`) | [Effetti](07-effekte.md) |
-| Inviluppo | inviluppi con predefiniti (`Ctrl+F7`) | [Effetti](07-effekte.md) |
-| Angoli | raccordo, smerlatura o smusso degli angoli | [Modificare gli oggetti](04-objekte.md) |
-| Effetti | effetti bitmap di un oggetto come pila | [Bitmap](08-bitmaps.md) |
-| Supporto artistico | libreria di tratti per pennello e spruzzo | [Strumenti](03-werkzeuge.md) |
-| Pagine | miniature di tutte le pagine | [Pagine e livelli](11-seiten-ebenen.md) |
-| IA | Assistente IA (`Ctrl+Alt+K`) | [Assistente IA](09-ki.md) |
+| Gestione oggetti | pagine, livelli e oggetti in forma di albero | [Gestione oggetti](11-seiten-ebenen.md#docker-objects) |
+| Modellatura | saldatura, ritaglio, intersezione con anteprima | [Finestra mobile Modellatura](04-objekte.md#docker-shaping) |
+| Proprietà oggetto | tutte le proprietà della selezione (`Alt+Enter`) | [Proprietà oggetto](05-fuellung-kontur.md#docker-properties) |
+| Gestione simboli | simboli del documento (`Ctrl+F3`) | [Simboli e cloni](07-effekte.md#docker-symbols) |
+| Trasformazioni | Posizione, Rotazione, Scala e specchio, Dimensioni, Inclinazione | [Finestra mobile Trasformazioni](04-objekte.md#docker-transform) |
+| Script | editor di script per JavaScript | [Script](14-skripte.md#docker-script) |
+| Lente | effetti lente (`Alt+F3`) | [Lente](07-effekte.md#docker-lens) |
+| Inviluppo | inviluppi con predefiniti (`Ctrl+F7`) | [Inviluppo](07-effekte.md#docker-envelope) |
+| Angoli | raccordo, smerlatura o smusso degli angoli | [Finestra mobile Angoli](04-objekte.md#docker-corners) |
+| Proprietà testo | spaziature, rientri, colonne e avvolgimento testo | [Finestra mobile Proprietà testo](06-text.md#docker-text) |
+| Stili | stili di paragrafo, di carattere, oggetto e colore | [Stili](06-text.md#docker-styles) |
+| Effetti tracciato | effetti tracciato, disegno simmetrico e in prospettiva | [Effetti tracciato](07-effekte.md#docker-path-effects) |
+| 3D | forma, materiale, luce e scena di oggetti 3D reali | [Finestra mobile 3D](07-effekte.md#docker-3d-settings) |
+| Effetti | effetti bitmap di un oggetto come pila | [Effetti bitmap su oggetti vettoriali](07-effekte.md#docker-effects) |
+| Regolazioni | correzioni dell'immagine con cursori | [Regolazioni](07-effekte.md#docker-adjustments) |
+| Supporto artistico | libreria di tratti per pennello e spruzzo | [Finestra mobile Supporto artistico](03-werkzeuge.md#docker-artistic) |
+| Pagine | miniature di tutte le pagine | [Finestra mobile Pagine](11-seiten-ebenen.md#docker-pages) |
+| IA | Assistente IA (`Ctrl+Alt+K`) | [Assistente IA](09-ki.md#docker-ai) |
+
+Nella barra del titolo di ogni finestra mobile si trovano a destra tre piccoli pulsanti: **?** apre la guida su questa finestra mobile (come `F1` quando si lavora al suo interno), accanto ci sono i pulsanti per sganciare e chiudere.
 
 Spostare le finestre mobili:
 

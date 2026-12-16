@@ -1,0 +1,383 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Seelauf.vte",
+  "sourceHash": "dede7639852fe4d2",
+  "language": "it",
+  "title": {
+    "source": "Plakat Seelauf",
+    "translation": "Manifesto – Giro del lago"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Schriftzug",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 66 pt #1F4A57"
+      ],
+      "source": [
+        "SEELAUF"
+      ],
+      "translation": [
+        "GIRO DEL LAGO"
+      ],
+      "scale": 0.86
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 17 pt fett #E8573F"
+      ],
+      "source": [
+        "Herbstlauf rund um den Bergsee"
+      ],
+      "translation": [
+        "Corsa autunnale intorno al lago alpino"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 13 pt fett #1F4A57"
+      ],
+      "source": [
+        "Sonntag, 17. Oktober 2027"
+      ],
+      "translation": [
+        "Domenica 17 ottobre 2027"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 110×42 mm",
+      "runs": [
+        "Lato 10.5 pt #1F3A44"
+      ],
+      "source": [
+        "10.00 Uhr\tKinderlauf, 1 km"
+      ],
+      "translation": [
+        "ore 10.00\tCorsa dei bambini, 1 km"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/7/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 110×42 mm",
+      "runs": [
+        "Lato 10.5 pt #1F3A44"
+      ],
+      "source": [
+        "10.30 Uhr\tPlauschlauf, 5 km"
+      ],
+      "translation": [
+        "ore 10.30\tCorsa popolare, 5 km"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/7/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 110×42 mm",
+      "runs": [
+        "Lato 10.5 pt fett #1F3A44"
+      ],
+      "source": [
+        "11.30 Uhr\tHauptlauf, 10 km"
+      ],
+      "translation": [
+        "ore 11.30\tGara principale, 10 km"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/7/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Programm",
+      "info": "Mengentext 110×42 mm",
+      "runs": [
+        "Lato 9 pt #5E6B70"
+      ],
+      "source": [
+        "Start und Ziel beim Bootshaus · Festwirtschaft · Garderobe im Schulhaus"
+      ],
+      "translation": [
+        "Partenza e arrivo alla darsena · Ristoro · Spogliatoi nella scuola"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 200 #1F4A57"
+      ],
+      "source": [
+        "LV TALWIESE"
+      ],
+      "translation": [
+        "SA VALVERDE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "10 KM",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 46 pt #E8573F"
+      ],
+      "source": [
+        "10 KM"
+      ],
+      "translation": [
+        "10 KM"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Anmeldung",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 14 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Anmeldung bis 30. September"
+      ],
+      "translation": [
+        "Iscrizioni entro il 30 settembre"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Anmeldung Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt #CFE0E4"
+      ],
+      "source": [
+        "seelauf-talwiese.ch · Startgeld 25 Franken, Kinder gratis"
+      ],
+      "translation": [
+        "giro-lago-valverde.ch · Tassa d’iscrizione 25 franchi, bambini gratis"
+      ]
+    },
+    {
+      "key": "qr/19/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "QR-Code Anmeldung",
+      "info": "QR-Code (url): url",
+      "source": "https://seelauf-talwiese.ch/anmeldung",
+      "translation": "https://giro-lago-valverde.ch/iscrizione"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Bergsee",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Bergsee",
+      "translation": "Foto lago alpino",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schriftzug",
+      "kind": "name",
+      "page": 1,
+      "source": "Schriftzug",
+      "translation": "Logotipo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm",
+      "translation": "Programma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vereinszeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Vereinszeichen",
+      "translation": "Logo società",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kreis links",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis links",
+      "translation": "Cerchio sinistro",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis rechts",
+      "translation": "Cerchio destro",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Fuge",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuge",
+      "translation": "Giunzione",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Mittelstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Mittelstück",
+      "translation": "Parte centrale",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Società",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Fascia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/10 KM",
+      "kind": "name",
+      "page": 1,
+      "source": "10 KM",
+      "translation": "10 KM",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "Anmeldung",
+      "translation": "Iscrizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anmeldung Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Anmeldung Text",
+      "translation": "Testo iscrizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Anmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code Anmeldung",
+      "translation": "Codice QR iscrizione",
+      "info": "QR-Code"
+    }
+  ]
+}

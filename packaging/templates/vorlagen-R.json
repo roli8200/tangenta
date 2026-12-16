@@ -1,0 +1,523 @@
+[
+ {
+  "datei": "de/Kalender/Schreibtischunterlage-Wochenplaner.vte",
+  "titel_de": "Schreibtischunterlage Wochenplaner",
+  "titel_en": "Desk pad weekly planner",
+  "titel_fr": "Sous-main – planning de la semaine",
+  "titel_it": "Sottomano – planner settimanale",
+  "dateien": {
+   "en": "en/Calendars/Desk-Pad-Weekly-Planner.vte",
+   "fr": "fr/Calendriers/Sous-main-Planning-de-la-semaine.vte",
+   "it": "it/Calendari/Sottomano-Planner-settimanale.vte"
+  },
+  "kategorie": "Kalender",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Caveat",
+   "Work Sans"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Planer/Wochenplaner, Vista Terminplaner; eigene Gestaltung",
+  "plan_id": "R01"
+ },
+ {
+  "datei": "de/Kalender/Tagesplaner-A5.vte",
+  "titel_de": "Tagesplaner A5 (2 Seiten)",
+  "titel_en": "Daily planner A5 (2 pages)",
+  "titel_fr": "Agenda journalier A5 (2 pages)",
+  "titel_it": "Agenda giornaliera A5 (2 pagine)",
+  "dateien": {
+   "en": "en/Calendars/Daily-Planner-A5.vte",
+   "fr": "fr/Calendriers/Agenda-journalier-A5.vte",
+   "it": "it/Calendari/Agenda-giornaliera-A5.vte"
+  },
+  "kategorie": "Kalender",
+  "format": "A5 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Indie Flower",
+   "Quicksand"
+  ],
+  "bilder": [
+   {
+    "datei": "r02-teil-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose pastel watercolor elements isolated on a pure white background, well separated from each other with plenty of white space: three soft round watercolor blobs in peach, two soft watercolor blobs in lilac, and three delicate leafy sprigs painted in muted sage green with a touch of lilac, transparent washes with soft blooms and granulation, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r02-teil-8.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose pastel watercolor elements isolated on a pure white background, well separated from each other with plenty of white space: three soft round watercolor blobs in peach, two soft watercolor blobs in lilac, and three delicate leafy sprigs painted in muted sage green with a touch of lilac, transparent washes with soft blooms and granulation, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r02-teil-5.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose pastel watercolor elements isolated on a pure white background, well separated from each other with plenty of white space: three soft round watercolor blobs in peach, two soft watercolor blobs in lilac, and three delicate leafy sprigs painted in muted sage green with a touch of lilac, transparent washes with soft blooms and granulation, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r02-teil-4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose pastel watercolor elements isolated on a pure white background, well separated from each other with plenty of white space: three soft round watercolor blobs in peach, two soft watercolor blobs in lilac, and three delicate leafy sprigs painted in muted sage green with a touch of lilac, transparent washes with soft blooms and granulation, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r02-teil-7.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose pastel watercolor elements isolated on a pure white background, well separated from each other with plenty of white space: three soft round watercolor blobs in peach, two soft watercolor blobs in lilac, and three delicate leafy sprigs painted in muted sage green with a touch of lilac, transparent washes with soft blooms and granulation, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r02-teil-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose pastel watercolor elements isolated on a pure white background, well separated from each other with plenty of white space: three soft round watercolor blobs in peach, two soft watercolor blobs in lilac, and three delicate leafy sprigs painted in muted sage green with a touch of lilac, transparent washes with soft blooms and granulation, airy and calm. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Planer; eigene Gestaltung",
+  "plan_id": "R02"
+ },
+ {
+  "datei": "de/Kalender/Monatsplaner-undatiert.vte",
+  "titel_de": "Monatsplaner undatiert",
+  "titel_en": "Undated monthly planner",
+  "titel_fr": "Planning mensuel non daté",
+  "titel_it": "Planner mensile senza date",
+  "dateien": {
+   "en": "en/Calendars/Undated-Monthly-Planner.vte",
+   "fr": "fr/Calendriers/Planning-mensuel-non-date.vte",
+   "it": "it/Calendari/Planner-mensile-senza-date.vte"
+  },
+  "kategorie": "Kalender",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Karla",
+   "Oswald"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Planer; eigene Gestaltung",
+  "plan_id": "R03"
+ },
+ {
+  "datei": "de/Kalender/Tischkalender-2027.vte",
+  "titel_de": "Tischkalender 2027 (13 Blätter)",
+  "titel_en": "Desk calendar 2027 (13 sheets)",
+  "titel_fr": "Calendrier de bureau 2027 (13 feuillets)",
+  "titel_it": "Calendario da tavolo 2027 (13 fogli)",
+  "dateien": {
+   "en": "en/Calendars/Desk-Calendar-2027.vte",
+   "fr": "fr/Calendriers/Calendrier-de-bureau-2027.vte",
+   "it": "it/Calendari/Calendario-da-tavolo-2027.vte"
+  },
+  "kategorie": "Kalender",
+  "format": "A5 quer (210 × 148 mm)",
+  "seiten": 13,
+  "schriften": [
+   "Hind",
+   "Literata"
+  ],
+  "bilder": [
+   {
+    "datei": "r04-deckblatt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. A wide watercolor vignette of a peaceful Swiss pre-alpine landscape in early summer: a calm blue lake, green rolling hills with a few scattered wooden farmhouses and an orchard, snow-capped mountains in the distance, a soft sky, soft irregular edges fading into white paper, generous white margin around. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r04-m01.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (January): a snowy fir forest with a small wooden alpine hut under deep snow, cold blue winter light. Lower vignette (February): a close-up meadow of white snowdrop flowers pushing through melting snow, a few pale green leaves. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (obere Hälfte)"
+   },
+   {
+    "datei": "r04-m02.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (January): a snowy fir forest with a small wooden alpine hut under deep snow, cold blue winter light. Lower vignette (February): a close-up meadow of white snowdrop flowers pushing through melting snow, a few pale green leaves. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (untere Hälfte)"
+   },
+   {
+    "datei": "r04-m03.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (March): purple and white crocuses on a meadow with melting snow patches and distant mountains. Lower vignette (April): an orchard of blossoming cherry trees in soft pink on a green hillside under a pale blue sky. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (obere Hälfte)"
+   },
+   {
+    "datei": "r04-m04.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (March): purple and white crocuses on a meadow with melting snow patches and distant mountains. Lower vignette (April): an orchard of blossoming cherry trees in soft pink on a green hillside under a pale blue sky. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (untere Hälfte)"
+   },
+   {
+    "datei": "r04-m05.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (May): a bright yellow dandelion meadow with an old wooden barn and apple trees in bloom. Lower vignette (June): pink alpine roses around a small clear mountain lake with rocky peaks reflected in the water. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (obere Hälfte)"
+   },
+   {
+    "datei": "r04-m06.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (May): a bright yellow dandelion meadow with an old wooden barn and apple trees in bloom. Lower vignette (June): pink alpine roses around a small clear mountain lake with rocky peaks reflected in the water. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (untere Hälfte)"
+   },
+   {
+    "datei": "r04-m07.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (July): haymaking on a sunny hillside, rows of cut hay and small round haystacks, a wooden hay barn. Lower vignette (August): a summer lake with a small wooden jetty, two little sailing boats with plain white sails, warm afternoon light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (obere Hälfte)"
+   },
+   {
+    "datei": "r04-m08.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (July): haymaking on a sunny hillside, rows of cut hay and small round haystacks, a wooden hay barn. Lower vignette (August): a summer lake with a small wooden jetty, two little sailing boats with plain white sails, warm afternoon light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (untere Hälfte)"
+   },
+   {
+    "datei": "r04-m09.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (September): terraced vineyards with ripe grapes above a lake in golden late-summer light. Lower vignette (October): a golden autumn forest of larches and beeches with a winding path and fallen leaves. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (obere Hälfte)"
+   },
+   {
+    "datei": "r04-m10.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (September): terraced vineyards with ripe grapes above a lake in golden late-summer light. Lower vignette (October): a golden autumn forest of larches and beeches with a winding path and fallen leaves. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (untere Hälfte)"
+   },
+   {
+    "datei": "r04-m11.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (November): a misty morning over an orchard with bare apple trees, a sea of fog in the valley and hills rising above it, muted grey and violet tones. Lower vignette (December): a small snowy village at dusk with warmly lit windows, a little church without any sign, snow-covered roofs and fir trees. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (obere Hälfte)"
+   },
+   {
+    "datei": "r04-m12.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Loose delicate watercolor painting on white paper, soft transparent washes, fine brushwork without pencil lines, gentle Swiss landscape mood. The image is split into two separate horizontal watercolor vignettes: one vignette fills the upper half, the other fills the lower half, each a wide panoramic scene about three times wider than high with soft irregular edges fading into the pure white paper, and a clear band of plain white paper between them. Upper vignette (November): a misty morning over an orchard with bare apple trees, a sea of fog in the valley and hills rising above it, muted grey and violet tones. Lower vignette (December): a small snowy village at dusk with warmly lit windows, a little church without any sign, snow-covered roofs and fir trees. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (untere Hälfte)"
+   }
+  ],
+  "quelle": "Vorbild: Vista Kalender, Canva Kalender; eigene Gestaltung",
+  "plan_id": "R04"
+ },
+ {
+  "datei": "de/Haushalt/Gewohnheiten-Tracker.vte",
+  "titel_de": "Gewohnheiten-Tracker (Monat)",
+  "titel_en": "Monthly habit tracker",
+  "titel_fr": "Suivi des habitudes (mois)",
+  "titel_it": "Tracker delle abitudini (mese)",
+  "dateien": {
+   "en": "en/Household/Monthly-Habit-Tracker.vte",
+   "fr": "fr/Maison/Suivi-des-habitudes-mensuel.vte",
+   "it": "it/Casa/Tracker-abitudini-mensile.vte"
+  },
+  "kategorie": "Haushalt",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Karla",
+   "Martian Mono"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Planer/Checklisten; eigene Gestaltung",
+  "plan_id": "R05"
+ },
+ {
+  "datei": "de/Schule/Lernplaner-Pruefungen.vte",
+  "titel_de": "Lernplaner für Prüfungen",
+  "titel_en": "Exam study planner",
+  "titel_fr": "Planning de révision pour les examens",
+  "titel_it": "Piano di studio per gli esami",
+  "dateien": {
+   "en": "en/School/Exam-Study-Planner.vte",
+   "fr": "fr/École/Planning-de-revision-examens.vte",
+   "it": "it/Scuola/Piano-di-studio-esami.vte"
+  },
+  "kategorie": "Schule",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Kalam",
+   "Rubik"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Planer/Stundenpläne; eigene Gestaltung",
+  "plan_id": "R06"
+ },
+ {
+  "datei": "de/Haushalt/Hochzeitsplaner-Checkliste.vte",
+  "titel_de": "Hochzeitsplaner Checkliste (2 Seiten)",
+  "titel_en": "Wedding planner checklist (2 pages)",
+  "titel_fr": "Planning de mariage – check-list (2 pages)",
+  "titel_it": "Pianificatore di matrimonio – checklist (2 pagine)",
+  "dateien": {
+   "en": "en/Household/Wedding-Planner-Checklist.vte",
+   "fr": "fr/Maison/Planning-de-mariage-Check-list.vte",
+   "it": "it/Casa/Pianificatore-matrimonio-Checklist.vte"
+  },
+  "kategorie": "Haushalt",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Josefin Sans",
+   "Pinyon Script"
+  ],
+  "bilder": [
+   {
+    "datei": "r07-teil-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background with generous white space: in the upper half one long horizontal garland of silver dollar eucalyptus and seeded eucalyptus branches with two blush pink garden roses in the centre; in the lower half, well separated, two small single eucalyptus sprigs, one on the left and one on the right. Soft muted eucalyptus green and dusty rose, transparent washes. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r07-teil-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background with generous white space: in the upper half one long horizontal garland of silver dollar eucalyptus and seeded eucalyptus branches with two blush pink garden roses in the centre; in the lower half, well separated, two small single eucalyptus sprigs, one on the left and one on the right. Soft muted eucalyptus green and dusty rose, transparent washes. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r07-teil-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant loose watercolor botanical elements isolated on a pure white background with generous white space: in the upper half one long horizontal garland of silver dollar eucalyptus and seeded eucalyptus branches with two blush pink garden roses in the centre; in the lower half, well separated, two small single eucalyptus sprigs, one on the left and one on the right. Soft muted eucalyptus green and dusty rose, transparent washes. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Planer/Hochzeit; eigene Gestaltung",
+  "plan_id": "R07"
+ },
+ {
+  "datei": "de/Haushalt/Leseliste-Lesetagebuch.vte",
+  "titel_de": "Leseliste und Lesetagebuch (2 Seiten)",
+  "titel_en": "Reading list and reading journal (2 pages)",
+  "titel_fr": "Liste de lecture et journal de lecture (2 pages)",
+  "titel_it": "Lista di lettura e diario di lettura (2 pagine)",
+  "dateien": {
+   "en": "en/Household/Reading-List-Reading-Journal.vte",
+   "fr": "fr/Maison/Liste-de-lecture-Journal-de-lecture.vte",
+   "it": "it/Casa/Lista-di-lettura-Diario-di-lettura.vte"
+  },
+  "kategorie": "Haushalt",
+  "format": "A5 hoch",
+  "seiten": 2,
+  "schriften": [
+   "IM Fell English",
+   "PT Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "r08-stich.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Detailed antique copperplate engraving illustration in fine black ink hatching on pure white paper: a neat stack of five old hardcover books with plain blank spines and covers, a steaming porcelain teacup on a saucer on top, a pair of round reading glasses leaning against the stack, a small sprig of leaves beside it. Classic 19th century book illustration style, crisp lines, no shading background, isolated on white. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Planer/Tagebuch; eigene Gestaltung",
+  "plan_id": "R08"
+ },
+ {
+  "datei": "de/Haushalt/Gartenplaner-Aussaat.vte",
+  "titel_de": "Gartenplaner Beete und Aussaat",
+  "titel_en": "Garden planner: beds and sowing",
+  "titel_fr": "Planning de jardin – carrés et semis",
+  "titel_it": "Planner dell’orto – aiuole e semina",
+  "dateien": {
+   "en": "en/Household/Garden-Planner-Beds-Sowing.vte",
+   "fr": "fr/Maison/Planning-de-jardin-Carres-semis.vte",
+   "it": "it/Casa/Planner-orto-Aiuole-semina.vte"
+  },
+  "kategorie": "Haushalt",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Gochi Hand",
+   "Rokkitt"
+  ],
+  "bilder": [
+   {
+    "datei": "r09-teil-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-5.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-6.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-7.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-8.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-9.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-10.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-11.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r09-teil-12.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A neat botanical watercolor sheet on a pure white background showing twelve separate vegetables arranged in an exact grid of four columns and three rows, each vegetable centred in its own cell with plenty of white space around it and none touching: carrot with leaves, butterhead lettuce, red tomato on the vine, green courgette, green bean pods, pea pod opened with peas, bunch of radishes, leek, yellow onion, beetroot with leaves, small orange pumpkin, Swiss chard. Fresh natural colours, delicate transparent watercolor, light and airy. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Planer; eigene Gestaltung",
+  "plan_id": "R09"
+ },
+ {
+  "datei": "de/Büro/Dienstplan-Woche.vte",
+  "titel_de": "Dienstplan Woche",
+  "titel_en": "Weekly shift roster",
+  "titel_fr": "Planning des services – semaine",
+  "titel_it": "Piano dei turni settimanale",
+  "dateien": {
+   "en": "en/Office/Weekly-Shift-Roster.vte",
+   "fr": "fr/Bureau/Planning-des-services-semaine.vte",
+   "it": "it/Ufficio/Piano-dei-turni-settimanale.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Titillium Web"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Terminplaner; eigene Gestaltung",
+  "plan_id": "R10"
+ },
+ {
+  "datei": "de/Haushalt/Reiseplaner-Reiseroute.vte",
+  "titel_de": "Reiseplaner mit Reiseroute (2 Seiten)",
+  "titel_en": "Travel planner with itinerary (2 pages)",
+  "titel_fr": "Carnet de voyage avec itinéraire (2 pages)",
+  "titel_it": "Diario di viaggio con itinerario (2 pagine)",
+  "dateien": {
+   "en": "en/Household/Travel-Planner-Itinerary.vte",
+   "fr": "fr/Maison/Carnet-de-voyage-Itineraire.vte",
+   "it": "it/Casa/Diario-di-viaggio-Itinerario.vte"
+  },
+  "kategorie": "Haushalt",
+  "format": "A4 hoch",
+  "seiten": 2,
+  "schriften": [
+   "Bitter",
+   "Special Elite"
+  ],
+  "bilder": [
+   {
+    "datei": "r11-koffer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Vintage travel still life photographed from above on a warm worn wooden table: an old tan leather suitcase with brass clasps, a folded old paper map showing only blank coastlines, rivers and coloured areas without any names or writing, a vintage film camera without any brand marks, a brass compass, an old pair of sunglasses, warm faded retro colours in ochre and teal, soft daylight, film grain. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Planer/Reise; eigene Gestaltung",
+  "plan_id": "R11"
+ },
+ {
+  "datei": "de/Haushalt/Jahresziele-Vision-Board.vte",
+  "titel_de": "Jahresziele mit Vision Board",
+  "titel_en": "Yearly goals with vision board",
+  "titel_fr": "Objectifs de l’année avec tableau de vision",
+  "titel_it": "Obiettivi dell’anno con vision board",
+  "dateien": {
+   "en": "en/Household/Yearly-Goals-Vision-Board.vte",
+   "fr": "fr/Maison/Objectifs-annee-Tableau-de-vision.vte",
+   "it": "it/Casa/Obiettivi-anno-Vision-board.vte"
+  },
+  "kategorie": "Haushalt",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Archivo",
+   "Rock Salt"
+  ],
+  "bilder": [
+   {
+    "datei": "r12-reise.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. View along a winding mountain railway track through a green Swiss alpine valley with a turquoise lake below and snowy peaks, a small red train in the distance, summer travel mood. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-garten.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. A wicker basket with freshly harvested vegetables and herbs on the edge of a lush raised garden bed, sunflowers in the background, golden afternoon light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-sport.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. A pair of trail running shoes and a water bottle on a sunlit forest trail in the morning, shallow depth of field, energetic outdoor mood, earthy colours with soft pink morning light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-lernen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. A tidy desk by a window with an open notebook with blank pages, a fountain pen, a stack of books with plain blank covers, a cup of coffee and a small plant, calm focused study mood. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-kochen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. A colourful homemade healthy meal seen from above on a linen tablecloth: a bowl with grains, roasted vegetables, avocado and herbs, fresh lemons, a small bowl of berries, warm natural light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-ruhe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. A rolled-out yoga mat and a cup of tea on a wooden jetty at a calm lake at sunrise, soft mist on the water, peaceful pastel pink and mustard light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-familie.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. A long wooden table set outdoors in a garden for a family dinner under string lights at dusk, empty chairs, plates, glasses, bowls of salad and bread, flowers in small vases, warm and inviting. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r12-kreativ.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural editorial photograph, soft daylight, slightly faded film colours, no people in the foreground. An artist's table with watercolor paints, brushes in a glass jar, a sketchbook with abstract colourful brushstrokes, pressed flowers and washi tape rolls in pink and mustard, soft window light. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista Vision Boards; eigene Gestaltung",
+  "plan_id": "R12"
+ },
+ {
+  "datei": "de/Kalender/Familienplaner-2027.vte",
+  "titel_de": "Familienplaner 2027 (Wandkalender)",
+  "titel_en": "Family planner 2027 (wall calendar)",
+  "titel_fr": "Planning familial 2027 (calendrier mural)",
+  "titel_it": "Planner di famiglia 2027 (calendario murale)",
+  "dateien": {
+   "en": "en/Calendars/Family-Planner-2027.vte",
+   "fr": "fr/Calendriers/Planning-familial-2027.vte",
+   "it": "it/Calendari/Planner-di-famiglia-2027.vte"
+  },
+  "kategorie": "Kalender",
+  "format": "A3 hoch (297 × 420 mm)",
+  "seiten": 13,
+  "schriften": [
+   "Fredoka",
+   "Open Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "r13-deckblatt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. A happy family of five with a small dog walking away from the viewer along a winding path through a sunny green park towards a lake with mountains, seen from behind and small in the scene, trees in fresh green, a few birds, a wide open sky, cheerful spring and summer palette. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.»"
+   },
+   {
+    "datei": "r13-m01.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (January, winter blue palette): a family sledging down a snowy hill, small figures seen from the side, fir trees and soft snowflakes. Lower panel (February, winter blue palette): a family ice skating on a frozen pond surrounded by snowy trees, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (oberes Bild)"
+   },
+   {
+    "datei": "r13-m02.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (January, winter blue palette): a family sledging down a snowy hill, small figures seen from the side, fir trees and soft snowflakes. Lower panel (February, winter blue palette): a family ice skating on a frozen pond surrounded by snowy trees, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (unteres Bild)"
+   },
+   {
+    "datei": "r13-m03.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (March, fresh green palette): a family planting seedlings in raised garden beds behind a house, small figures seen from the side, watering can, first flowers. Lower panel (April, fresh green palette): a family riding bicycles along a path lined with blossoming fruit trees, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (oberes Bild)"
+   },
+   {
+    "datei": "r13-m04.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (March, fresh green palette): a family planting seedlings in raised garden beds behind a house, small figures seen from the side, watering can, first flowers. Lower panel (April, fresh green palette): a family riding bicycles along a path lined with blossoming fruit trees, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (unteres Bild)"
+   },
+   {
+    "datei": "r13-m05.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (May, fresh green palette): a family picnic on a blanket in a flowering meadow with a basket, small figures seen from behind and from the side. Lower panel (June, sunny yellow palette): a family playing at a lakeside beach with a small wooden jetty, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (oberes Bild)"
+   },
+   {
+    "datei": "r13-m06.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (May, fresh green palette): a family picnic on a blanket in a flowering meadow with a basket, small figures seen from behind and from the side. Lower panel (June, sunny yellow palette): a family playing at a lakeside beach with a small wooden jetty, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (unteres Bild)"
+   },
+   {
+    "datei": "r13-m07.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (July, sunny yellow palette): a family camping by a lake in the evening, a tent, a small campfire, small figures seen from behind looking at the sunset. Lower panel (August, sunny yellow palette): a family hiking on an alpine trail with mountains and a small lake, small figures seen from behind with backpacks. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (oberes Bild)"
+   },
+   {
+    "datei": "r13-m08.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (July, sunny yellow palette): a family camping by a lake in the evening, a tent, a small campfire, small figures seen from behind looking at the sunset. Lower panel (August, sunny yellow palette): a family hiking on an alpine trail with mountains and a small lake, small figures seen from behind with backpacks. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (unteres Bild)"
+   },
+   {
+    "datei": "r13-m09.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (September, warm orange palette): two small children with school backpacks walking along a village path to school, seen from behind, apple trees. Lower panel (October, warm orange palette): a family flying a kite on a windy autumn hill with colourful trees, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (oberes Bild)"
+   },
+   {
+    "datei": "r13-m10.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (September, warm orange palette): two small children with school backpacks walking along a village path to school, seen from behind, apple trees. Lower panel (October, warm orange palette): a family flying a kite on a windy autumn hill with colourful trees, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (unteres Bild)"
+   },
+   {
+    "datei": "r13-m11.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (November, warm orange palette): a cosy living room on a rainy day, a family seen from the side baking cookies at a kitchen table, rain on the window. Lower panel (December, winter blue palette): a family decorating a Christmas tree in a warm living room with a window showing falling snow, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (oberes Bild)"
+   },
+   {
+    "datei": "r13-m12.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Cheerful modern flat vector-style illustration with simple shapes, soft grain texture, friendly colours, tiny people seen from behind or from the side with no facial details. The image is split into two separate full-width horizontal panels of exactly equal height, one in the upper half and one in the lower half, separated by a thin straight pure white horizontal gap; each panel is a complete wide scene filling its panel edge to edge. Upper panel (November, warm orange palette): a cosy living room on a rainy day, a family seen from the side baking cookies at a kitchen table, rain on the window. Lower panel (December, winter blue palette): a family decorating a Christmas tree in a warm living room with a window showing falling snow, small figures seen from behind. No text, no letters, no numbers, no logos, no brand names, no watermarks, no signature.» (unteres Bild)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Familienkalender; eigene Gestaltung",
+  "plan_id": "R13"
+ }
+]

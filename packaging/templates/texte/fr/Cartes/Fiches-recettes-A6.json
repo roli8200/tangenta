@@ -1,0 +1,1205 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Rezeptkarten-A6.vte",
+  "sourceHash": "916330eb65010894",
+  "language": "fr",
+  "title": {
+    "source": "Rezeptkarten A6 (Vorder- und Rückseite)",
+    "translation": "Fiches recettes A6 (recto verso)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 6.5 pt fett Sperrung 260 #B4532A"
+      ],
+      "source": [
+        "HAUPTGANG"
+      ],
+      "translation": [
+        "PLAT PRINCIPAL"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 20 pt fett #2F2925"
+      ],
+      "source": [
+        "Älpler-"
+      ],
+      "translation": [
+        "Macaronis"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 20 pt fett #2F2925"
+      ],
+      "source": [
+        "magronen"
+      ],
+      "translation": [
+        "du chalet"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Eckdaten Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt #7E746B"
+      ],
+      "source": [
+        "Personen"
+      ],
+      "translation": [
+        "Personnes"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Eckdaten Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt #7E746B"
+      ],
+      "source": [
+        "Min. Vorbereiten"
+      ],
+      "translation": [
+        "Min. préparation"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Eckdaten Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt #7E746B"
+      ],
+      "source": [
+        "Min. Garen"
+      ],
+      "translation": [
+        "Min. cuisson"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 10.5 pt fett #B4532A"
+      ],
+      "source": [
+        "Zutaten"
+      ],
+      "translation": [
+        "Ingrédients"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "300 g  ",
+        "Magronen (Hörnli)"
+      ],
+      "translation": [
+        "300 g  ",
+        "macaronis (cornettes)"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "300 g  ",
+        "festkochende Kartoffeln"
+      ],
+      "translation": [
+        "300 g  ",
+        "pommes de terre fermes"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "3 dl  ",
+        "Rahm"
+      ],
+      "translation": [
+        "3 dl  ",
+        "crème"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "1 dl  ",
+        "Milch"
+      ],
+      "translation": [
+        "1 dl  ",
+        "lait"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "200 g  ",
+        "Bergkäse, gerieben"
+      ],
+      "translation": [
+        "200 g  ",
+        "fromage d’alpage, râpé"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "2  ",
+        "Zwiebeln"
+      ],
+      "translation": [
+        "2  ",
+        "oignons"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #B4532A",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "2 EL  ",
+        "Bratbutter"
+      ],
+      "translation": [
+        "2 c. à s.  ",
+        "beurre à rôtir"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "Salz, Pfeffer, Muskat"
+      ],
+      "translation": [
+        "Sel, poivre, muscade"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/16/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Älpler-magronen vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "Apfelmus zum Servieren"
+      ],
+      "translation": [
+        "Compote de pommes pour servir"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Zubereitung Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 15 pt fett #2F2925"
+      ],
+      "source": [
+        "Zubereitung"
+      ],
+      "translation": [
+        "Préparation"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Rezeptname",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9 pt kursiv #7E746B"
+      ],
+      "source": [
+        "Älplermagronen"
+      ],
+      "translation": [
+        "Macaronis du chalet"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Schritt 1",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Kartoffeln schälen und in 1,5 cm grosse Würfel schneiden."
+      ],
+      "translation": [
+        "Éplucher les pommes de terre et les couper en dés de 1,5 cm."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Schritt 2",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "In reichlich Salzwasser 5 Min. kochen, Magronen dazugeben und al dente garen. Abgiessen."
+      ],
+      "translation": [
+        "Cuire 5 min dans beaucoup d’eau salée, ajouter les macaronis et cuire al dente. Égoutter."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Schritt 3",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Rahm und Milch aufkochen, kräftig würzen und mit Teigwaren und Kartoffeln mischen."
+      ],
+      "translation": [
+        "Porter la crème et le lait à ébullition, bien assaisonner, mélanger aux pâtes et aux pommes de terre."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Schritt 4",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Lagenweise mit dem Käse in eine Gratinform füllen, bei 200 °C rund 10 Min. überbacken."
+      ],
+      "translation": [
+        "Disposer en couches avec le fromage dans un plat à gratin, gratiner env. 10 min à 200 °C."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Schritt 5",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Zwiebeln in Ringe schneiden, in Bratbutter goldbraun rösten und darüber verteilen."
+      ],
+      "translation": [
+        "Émincer les oignons en rondelles, les faire dorer au beurre à rôtir et les répartir dessus."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Tipp Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 6.5 pt fett Sperrung 260 #B4532A"
+      ],
+      "source": [
+        "TIPP"
+      ],
+      "translation": [
+        "ASTUCE"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Tipp Text",
+      "info": "Mengentext 50×15 mm",
+      "runs": [
+        "Cardo 8.2 pt kursiv #2F2925"
+      ],
+      "source": [
+        "Traditionell mit warmem Apfelmus servieren – und wer mag, brät ein paar Speckwürfeli mit."
+      ],
+      "translation": [
+        "Se sert traditionnellement avec une compote de pommes tiède – et on peut y ajouter quelques lardons."
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Älpler-magronen hinten",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9 pt kursiv #7E746B"
+      ],
+      "source": [
+        "Aus Grosis Alpküche"
+      ],
+      "translation": [
+        "De la cuisine d’alpage de grand-maman"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 6.5 pt fett Sperrung 260 #6E3B5C"
+      ],
+      "source": [
+        "GEBÄCK & DESSERT"
+      ],
+      "translation": [
+        "PÂTISSERIE & DESSERT"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 20 pt fett #2F2925"
+      ],
+      "source": [
+        "Zwetschgen-"
+      ],
+      "translation": [
+        "Gâteau aux"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 20 pt fett #2F2925"
+      ],
+      "source": [
+        "wähe"
+      ],
+      "translation": [
+        "pruneaux"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Eckdaten Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt #7E746B"
+      ],
+      "source": [
+        "Blech Ø 28 cm"
+      ],
+      "translation": [
+        "Plaque Ø 28 cm"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Eckdaten Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt #7E746B"
+      ],
+      "source": [
+        "Min. Vorbereiten"
+      ],
+      "translation": [
+        "Min. préparation"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Eckdaten Text",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt #7E746B"
+      ],
+      "source": [
+        "Min. Backen"
+      ],
+      "translation": [
+        "Min. cuisson"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 10.5 pt fett #6E3B5C"
+      ],
+      "source": [
+        "Zutaten"
+      ],
+      "translation": [
+        "Ingrédients"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "1  ",
+        "Kuchenteig, rund ausgewallt"
+      ],
+      "translation": [
+        "1  ",
+        "pâte brisée abaissée, ronde"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "2 EL  ",
+        "gemahlene Haselnüsse"
+      ],
+      "translation": [
+        "2 c. à s.  ",
+        "noisettes moulues"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "800 g  ",
+        "Zwetschgen"
+      ],
+      "translation": [
+        "800 g  ",
+        "pruneaux"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "2  ",
+        "Eier"
+      ],
+      "translation": [
+        "2  ",
+        "œufs"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "1,8 dl  ",
+        "Rahm"
+      ],
+      "translation": [
+        "1,8 dl  ",
+        "crème"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "2 EL  ",
+        "Zucker"
+      ],
+      "translation": [
+        "2 c. à s.  ",
+        "sucre"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/6",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt fett #6E3B5C",
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "1 TL  ",
+        "Vanillezucker"
+      ],
+      "translation": [
+        "1 c. à c.  ",
+        "sucre vanillé"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/59/7",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zwetschgen-wähe vorne",
+      "object": "Zutaten",
+      "info": "Mengentext 70×41.5 mm",
+      "runs": [
+        "PT Sans 7.8 pt #2F2925"
+      ],
+      "source": [
+        "Zimtzucker zum Bestreuen"
+      ],
+      "translation": [
+        "Sucre à la cannelle pour saupoudrer"
+      ],
+      "style": "Zutat"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Zubereitung Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 15 pt fett #2F2925"
+      ],
+      "source": [
+        "Zubereitung"
+      ],
+      "translation": [
+        "Préparation"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Rezeptname",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9 pt kursiv #7E746B"
+      ],
+      "source": [
+        "Zwetschgenwähe"
+      ],
+      "translation": [
+        "Gâteau aux pruneaux"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Schritt 1",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Ofen auf 220 °C vorheizen. Teig mit dem Papier ins Blech legen, Boden einstechen, Nüsse darüberstreuen."
+      ],
+      "translation": [
+        "Préchauffer le four à 220 °C. Placer la pâte et son papier dans la plaque, piquer le fond, parsemer de noisettes."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Schritt 2",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Zwetschgen halbieren, entsteinen und ziegelartig dicht auf den Boden legen."
+      ],
+      "translation": [
+        "Couper les pruneaux en deux, les dénoyauter et les disposer serrés en tuiles sur le fond."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Schritt 3",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "In der unteren Ofenhälfte 15 Min. vorbacken."
+      ],
+      "translation": [
+        "Précuire 15 min dans la moitié inférieure du four."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Schritt 4",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Eier, Rahm, Zucker und Vanillezucker verquirlen und über die Zwetschgen giessen."
+      ],
+      "translation": [
+        "Battre les œufs, la crème, le sucre et le sucre vanillé, puis verser sur les pruneaux."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Schritt 5",
+      "info": "Mengentext 53×18 mm",
+      "runs": [
+        "PT Sans 8.2 pt #2F2925"
+      ],
+      "source": [
+        "Weitere 20–25 Min. backen, bis der Guss fest ist. Lauwarm mit Zimtzucker bestreuen."
+      ],
+      "translation": [
+        "Cuire encore 20 à 25 min, jusqu’à ce que la crème soit prise. Saupoudrer de sucre à la cannelle tiède."
+      ],
+      "style": "Schritt"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Tipp Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 6.5 pt fett Sperrung 260 #6E3B5C"
+      ],
+      "source": [
+        "TIPP"
+      ],
+      "translation": [
+        "ASTUCE"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Tipp Text",
+      "info": "Mengentext 50×15 mm",
+      "runs": [
+        "Cardo 8.2 pt kursiv #2F2925"
+      ],
+      "source": [
+        "Statt Zwetschgen schmecken auch Aprikosen, Äpfel oder Rhabarber – der Guss bleibt gleich."
+      ],
+      "translation": [
+        "Abricots, pommes ou rhubarbe conviennent aussi très bien – la crème reste la même."
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Zwetschgen-wähe hinten",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "Cardo 9 pt kursiv #7E746B"
+      ],
+      "source": [
+        "Sonntagsrezept von Tante Margrit"
+      ],
+      "translation": [
+        "La recette du dimanche de tante Simone"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Älpler-magronen vorne",
+      "kind": "name",
+      "page": 1,
+      "source": "Älpler-magronen vorne",
+      "translation": "Macaronis du chalet recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Foto Älpler-",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Älpler-",
+      "translation": "Photo macaronis",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Trennstreifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennstreifen",
+      "translation": "Bande de séparation",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kategorie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie",
+      "translation": "Catégorie",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Eckdaten Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckdaten Zahl",
+      "translation": "Donnée chiffre",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Eckdaten Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckdaten Text",
+      "translation": "Donnée texte",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Zutaten Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zutaten Titel",
+      "translation": "Titre ingrédients",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zutaten",
+      "kind": "name",
+      "page": 1,
+      "source": "Zutaten",
+      "translation": "Ingrédients",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Älpler-magronen hinten",
+      "kind": "name",
+      "page": 2,
+      "source": "Älpler-magronen hinten",
+      "translation": "Macaronis du chalet verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfstreifen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfstreifen",
+      "translation": "Bande d’en-tête",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zubereitung Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Zubereitung Titel",
+      "translation": "Titre préparation",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Rezeptname",
+      "kind": "name",
+      "page": 2,
+      "source": "Rezeptname",
+      "translation": "Nom de la recette",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "names/Schritt Kreis {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt Kreis {}",
+      "translation": "Cercle étape {}",
+      "info": "Namensmuster für 10 Objekte (Schritt Kreis 1 … Schritt Kreis 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt Nr {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt Nr {}",
+      "translation": "N° étape {}",
+      "info": "Namensmuster für 10 Objekte (Schritt Nr 1 … Schritt Nr 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt {}",
+      "translation": "Étape {}",
+      "info": "Namensmuster für 10 Objekte (Schritt 1 … Schritt 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tipp Kasten",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipp Kasten",
+      "translation": "Encadré astuce",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Tipp Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipp Titel",
+      "translation": "Titre astuce",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Tipp Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipp Text",
+      "translation": "Texte astuce",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Ligne de pied",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Herkunft",
+      "kind": "name",
+      "page": 2,
+      "source": "Herkunft",
+      "translation": "Provenance",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zwetschgen-wähe vorne",
+      "kind": "name",
+      "page": 3,
+      "source": "Zwetschgen-wähe vorne",
+      "translation": "Gâteau aux pruneaux recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto Zwetschgen-",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Zwetschgen-",
+      "translation": "Photo gâteau aux pruneaux",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zwetschgen-wähe hinten",
+      "kind": "name",
+      "page": 4,
+      "source": "Zwetschgen-wähe hinten",
+      "translation": "Gâteau aux pruneaux verso",
+      "info": "Seite"
+    },
+    {
+      "key": "style/paragraph/Zutat",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zutat",
+      "translation": "Ingrédient"
+    },
+    {
+      "key": "style/paragraph/Schritt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Schritt",
+      "translation": "Étape"
+    }
+  ]
+}

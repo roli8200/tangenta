@@ -1,0 +1,641 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Wochenplan-Familie.vte",
+  "sourceHash": "dedb25efd39be766",
+  "language": "fr",
+  "title": {
+    "source": "Wochenplan Essen und Termine",
+    "translation": "Planning de la semaine – Repas et rendez-vous"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 44 pt fett #5E8A5A"
+      ],
+      "source": [
+        "Unser Wochenplan"
+      ],
+      "translation": [
+        "Notre semaine"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 9 pt #7E8680"
+      ],
+      "source": [
+        "Essen, Termine und Einkauf auf einen Blick"
+      ],
+      "translation": [
+        "Repas, rendez-vous et courses en un coup d’œil"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Label Woche",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 200 #7E8680"
+      ],
+      "source": [
+        "WOCHE VOM"
+      ],
+      "translation": [
+        "SEMAINE DU"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Montag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "MONTAG"
+      ],
+      "translation": [
+        "LUNDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Dienstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "DIENSTAG"
+      ],
+      "translation": [
+        "MARDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Mittwoch",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "MITTWOCH"
+      ],
+      "translation": [
+        "MERCREDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Donnerstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "DONNERSTAG"
+      ],
+      "translation": [
+        "JEUDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Freitag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "FREITAG"
+      ],
+      "translation": [
+        "VENDREDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Samstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SAMEDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tag Sonntag",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 7 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "SONNTAG"
+      ],
+      "translation": [
+        "DIMANCHE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Zeilentitel Zmorge",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 17 pt fett #33403A"
+      ],
+      "source": [
+        "Zmorge"
+      ],
+      "translation": [
+        "Déjeuner"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Zeilentitel Zmittag",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 17 pt fett #33403A"
+      ],
+      "source": [
+        "Zmittag"
+      ],
+      "translation": [
+        "Dîner"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Zeilentitel Znacht",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 17 pt fett #33403A"
+      ],
+      "source": [
+        "Znacht"
+      ],
+      "translation": [
+        "Souper"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Zeilentitel Termine",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 17 pt fett #33403A"
+      ],
+      "source": [
+        "Termine"
+      ],
+      "translation": [
+        "Agenda"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Titel Einkauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 22 pt fett #E07A4E"
+      ],
+      "source": [
+        "Einkaufsliste"
+      ],
+      "translation": [
+        "Liste de courses"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Wochenplan",
+      "object": "Tipp",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 7.5 pt kursiv #7E8680"
+      ],
+      "source": [
+        "Tipp: Plan einmal ausdrucken und jede Woche neu von Hand ausfüllen."
+      ],
+      "translation": [
+        "Astuce : imprimez le plan une fois et remplissez-le à la main chaque semaine."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Wochenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochenplan",
+      "translation": "Plan hebdomadaire",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gemüse",
+      "kind": "name",
+      "page": 1,
+      "source": "Gemüse",
+      "translation": "Légumes",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Woche",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Woche",
+      "translation": "Libellé semaine",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Woche",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Woche",
+      "translation": "Ligne semaine",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wochenraster",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochenraster",
+      "translation": "Grille de la semaine",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kopf Montag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Montag",
+      "translation": "En-tête lundi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Montag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Montag",
+      "translation": "Jour lundi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Dienstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Dienstag",
+      "translation": "En-tête mardi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Dienstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Dienstag",
+      "translation": "Jour mardi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Mittwoch",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Mittwoch",
+      "translation": "En-tête mercredi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Mittwoch",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Mittwoch",
+      "translation": "Jour mercredi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Donnerstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Donnerstag",
+      "translation": "En-tête jeudi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Donnerstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Donnerstag",
+      "translation": "Jour jeudi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Freitag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Freitag",
+      "translation": "En-tête vendredi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Freitag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Freitag",
+      "translation": "Jour vendredi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Samstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Samstag",
+      "translation": "En-tête samedi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Samstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Samstag",
+      "translation": "Jour samedi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Sonntag",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Sonntag",
+      "translation": "En-tête dimanche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag Sonntag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Sonntag",
+      "translation": "Jour dimanche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeile Zmorge",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Zmorge",
+      "translation": "Rangée déjeuner",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeilentitel Zmorge",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeilentitel Zmorge",
+      "translation": "Titre rangée déjeuner",
+      "info": "Text"
+    },
+    {
+      "key": "names/Feld Zmorge {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Feld Zmorge {}",
+      "translation": "Case déjeuner {}",
+      "info": "Namensmuster für 7 Objekte (Feld Zmorge 1 … Feld Zmorge 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zeile Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Zmittag",
+      "translation": "Rangée dîner",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeilentitel Zmittag",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeilentitel Zmittag",
+      "translation": "Titre rangée dîner",
+      "info": "Text"
+    },
+    {
+      "key": "names/Feld Zmittag {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Feld Zmittag {}",
+      "translation": "Case dîner {}",
+      "info": "Namensmuster für 7 Objekte (Feld Zmittag 1 … Feld Zmittag 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zeile Znacht",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Znacht",
+      "translation": "Rangée souper",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeilentitel Znacht",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeilentitel Znacht",
+      "translation": "Titre rangée souper",
+      "info": "Text"
+    },
+    {
+      "key": "names/Feld Znacht {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Feld Znacht {}",
+      "translation": "Case souper {}",
+      "info": "Namensmuster für 7 Objekte (Feld Znacht 1 … Feld Znacht 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zeile Termine",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Termine",
+      "translation": "Rangée agenda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeilentitel Termine",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeilentitel Termine",
+      "translation": "Titre rangée agenda",
+      "info": "Text"
+    },
+    {
+      "key": "names/Feld Termine {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Feld Termine {}",
+      "translation": "Case agenda {}",
+      "info": "Namensmuster für 7 Objekte (Feld Termine 1 … Feld Termine 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Einkaufsliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkaufsliste",
+      "translation": "Liste de courses",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Einkaufsliste Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkaufsliste Kasten",
+      "translation": "Cadre liste de courses",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Einkauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Einkauf",
+      "translation": "Titre courses",
+      "info": "Text"
+    },
+    {
+      "key": "names/Kästchen {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kästchen {}",
+      "translation": "Case {}",
+      "info": "Namensmuster für 14 Objekte (Kästchen 1 … Kästchen 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Linie {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Linie {}",
+      "translation": "Ligne {}",
+      "info": "Namensmuster für 14 Objekte (Linie 1 … Linie 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tipp",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp",
+      "translation": "Astuce",
+      "info": "Text"
+    }
+  ]
+}

@@ -15,8 +15,9 @@ a { color: #1f5fae; }
 </style></head>
 <body>
 <h1 id="_1"><a name="_1"></a>自定义</h1>
-<p>您可以让 TANGENTA 适应您的工作方式：选项对话框中的设置、自定义工具栏、自定义快捷键、界面语言以及图标和工具栏的大小。</p>
+<p>您可以让 TANGENTA 适应您的工作方式：选项对话框中的设置、自定义工具栏、自定义快捷键、界面语言、浅色或深色配色方案以及图标和工具栏的大小。</p>
 <h2 id="dlg-options"><a name="dlg-options"></a>选项对话框</h2>
+<p>对话框每一页及其所有字段请参见<a href="20-optionen.html">选项详解</a>一章；<code>F1</code> 和 <strong>?</strong> 会跳到那里。</p>
 <p>打开 <strong>工具 &gt; 选项…</strong>（<code>Ctrl+J</code>）。左侧是页面树；右侧是所选页面，带有蓝色标题。底部是“确定”、“取消”和“帮助”按钮。</p>
 <ul>
 <li><strong>确定</strong> 应用所有更改；<strong>取消</strong> 放弃更改。</li>
@@ -36,7 +37,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td>常规</td>
-<td>启动行为、“新建文档”对话框、撤销级别数、语言、对话框居中、启动时检查新版本</td>
+<td>启动行为、“新建文档”对话框、撤销级别数、语言、配色方案（浅色或深色）、对话框居中、启动时检查新版本</td>
 </tr>
 <tr>
 <td>显示</td>
@@ -119,7 +120,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td>标签</td>
-<td>普通纸张或标签纸</td>
+<td>普通纸张或标签纸（参见<a href="12-dateien.html#labels">标签</a>）</td>
 </tr>
 <tr>
 <td>背景</td>
@@ -167,6 +168,10 @@ a { color: #1f5fae; }
 <td>位图效果的预览方式、最近使用的值</td>
 </tr>
 <tr>
+<td>QR 账单</td>
+<td>瑞士 QR 账单的收款人（账户和地址），新 QR 账单的货币和语言（参见<a href="#dlg-options-qrbill">下文</a>）</td>
+</tr>
+<tr>
 <td>过滤器</td>
 <td>支持的图像格式；子页面关联（将文件类型与 TANGENTA 关联，在 Windows 上）</td>
 </tr>
@@ -188,6 +193,53 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h3 id="dlg-options-qrbill"><a name="dlg-options-qrbill"></a>QR 账单</h3>
+<p><strong>全局 &gt; QR 账单</strong> 页面包含瑞士 QR 账单所需的、有关您作为收款人的信息。这些信息适用于每个启用 <strong>使用选项中的收款人</strong> 的 QR 账单 – 既包括新插入的 QR 账单，也包括来自 <strong>Invoice and quotation (Swiss QR bill)</strong> 等模板的 QR 账单。QR 账单本身如何工作，请参见<a href="07-effekte.html#dlg-qrbill">瑞士 QR 账单</a>。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>账户（IBAN 或 QR-IBAN）：</strong></td>
+<td>瑞士或列支敦士登的 IBAN，21 个字符；输入时可带或不带空格，离开字段时按四个字符一组显示</td>
+</tr>
+<tr>
+<td><strong>名称：</strong></td>
+<td>账户持有人（公司或姓名），最多 70 个字符</td>
+</tr>
+<tr>
+<td><strong>街道和门牌号：</strong></td>
+<td>分开填写，这是自 2025 年 11 月起的规定（结构化地址）</td>
+</tr>
+<tr>
+<td><strong>邮编和城市：</strong></td>
+<td>邮政编码不带国家代码（8000，而不是 CH-8000），城市最多 35 个字符</td>
+</tr>
+<tr>
+<td><strong>国家：</strong></td>
+<td>两位字母代码，例如 CH、LI 或 DE（默认 CH）</td>
+</tr>
+<tr>
+<td><strong>货币：</strong></td>
+<td>新插入的 QR 账单使用 CHF 或 EUR</td>
+</tr>
+<tr>
+<td><strong>付款部分语言：</strong></td>
+<td><strong>页面语言</strong>，或固定为德语、法语、意大利语、英语、罗曼什语 – 用于新插入的 QR 账单</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA 在输入时按照与 QR 账单相同的规则进行检查：错误或缺少的字段会带有红色边框，原因显示在下方（例如“IBAN 校验位不正确”）。“✔ 完整且有效”表示一切正确。对于 <strong>QR-IBAN</strong>，会出现一条提示：使用它的账单需要 QR 参考号和货币 CHF；因此新的 QR 账单会直接将参考号类型设为 QR 参考号。</p>
+<ul>
+<li>单击 <strong>确定</strong> 后这些信息才生效。之后，所有启用 <strong>使用选项中的收款人</strong> 的 QR 账单都会立即随之更新，包括已打开文档中的 QR 账单。</li>
+<li>这些信息只保存在本机您的用户下。已保存的文档包含一份副本，因此没有自己信息的另一台计算机会显示相同的账单；如果那台计算机有自己的信息，则在那里使用它自己的信息。</li>
+<li>现有的 QR 账单保留其货币和语言；这两项默认设置只在插入时适用。</li>
+<li>QR 账单对话框中的 <strong>保存到选项</strong> 按钮也会填写此页面。</li>
+</ul>
 <h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>自定义工具栏</h2>
 <p>将常用命令放到您自己的工具栏上。每个菜单命令都可以放在那里，包括工具。</p>
 <p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">视频：TANGENTA 新手入门 – 一门课程掌握所有重要工具</a></p>
@@ -259,6 +311,38 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>提示：</strong> 拼写检查的语言与此无关。它在 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 文本 &gt; 快速更正</strong> 的“语言：”字段中设置。</p>
 </blockquote>
+<h2 id="color-scheme"><a name="color-scheme"></a>配色方案：浅色或深色</h2>
+<p>TANGENTA 可以以浅色（与以前相同）或深色显示界面。深色在光线较暗时更护眼，并让绘图更加突出。</p>
+<ol>
+<li>打开 <strong>工具 &gt; 选项 &gt; 工作区 &gt; 常规</strong>。</li>
+<li>在“配色方案：”字段中选择以下选项之一：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跟随系统</td>
+<td>跟随操作系统的设置（在 Windows 中：<strong>设置 &gt; 个性化 &gt; 颜色 &gt; 选择默认应用模式</strong>），并在您更改该设置时随之切换</td>
+</tr>
+<tr>
+<td>浅色</td>
+<td>浅色界面（默认）</td>
+</tr>
+<tr>
+<td>深色</td>
+<td>深色的菜单、工具栏、泊坞窗、对话框、帮助和标题栏；页面周围的区域变为深灰色</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>单击“确定”。配色方案会立即切换，无需重新启动。</li>
+</ol>
+<p>在深色方案中，页面以及您绘制的所有内容都保持其真实颜色：白色页面仍为白色，对话框中的预览图像显示的绘图与纸上相同。在深色方案中，图标以浅色绘制，以便在深色工具栏上清晰可见。在两种方案中，文字与其背景都有足够的对比度（至少 4.5:1）。</p>
 <h2 id="_10"><a name="_10"></a>界面大小</h2>
 <p>如果图标、工具栏和文本太小或太大，请在 <strong>视图 &gt; 界面大小</strong> 下设置大小：</p>
 <table>

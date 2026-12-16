@@ -158,6 +158,37 @@ a { color: #1f5fae; }
 <p>Resetting only the shortcuts is easier: <strong>Tools &gt; Options &gt; Workspace &gt; Customization &gt; Commands</strong>, Shortcut Keys tab, <strong>Reset All</strong>.</p>
 <h3 id="vek-files-do-not-open-when-double-clicked"><a name="vek-files-do-not-open-when-double-clicked"></a>.vek files do not open when double-clicked?</h3>
 <p>On Windows, you associate the file types under <strong>Tools &gt; Options &gt; Global &gt; Filters &gt; Associate</strong>. Checking "VEK (TANGENTA)" makes TANGENTA the default program for <code>.vek</code> files. SVG, NEF, and PNG appear in Explorer under "Open with" without replacing the existing default program. On macOS and Linux, the application bundle or the desktop file assigns the file types.</p>
+<h3 id="explorer-does-not-show-a-preview-of-vek-files"><a name="explorer-does-not-show-a-preview-of-vek-files"></a>Explorer does not show a preview of .vek files?</h3>
+<p>On Windows, the setup sets up thumbnails and the preview pane (<code>Alt+P</code> in Explorer) for <code>.vek</code> drawings and <code>.vte</code> templates. Both show the preview image that TANGENTA writes into the file when saving. Files without a preview image, such as those created by scripts, show "No preview saved" in the preview pane; open them once in TANGENTA and save them.</p>
+<h3 id="which-command-line-options-are-there"><a name="which-command-line-options-are-there"></a>Which command-line options are there?</h3>
+<p><code>tangenta --help</code> prints the options without opening a window:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tangenta file …</code></td>
+<td>opens the files (also <code>tangenta:</code> links)</td>
+</tr>
+<tr>
+<td><code>tangenta --mcp</code> or <code>--mcp=PORT</code></td>
+<td>turns on the <a href="09-ki.html#dlg-mcp">MCP interface</a></td>
+</tr>
+<tr>
+<td><code>tangenta --template-refresh …</code></td>
+<td>tool for templates: recalculate the preview image, write a report; without a window</td>
+</tr>
+<tr>
+<td><code>tangenta --install-fonts</code>, <code>--remove-fonts</code>, <code>--apply-fonts</code></td>
+<td>install or remove fonts (for the setup)</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA reports an unknown option and exits instead of treating it as a file name.</p>
 <h3 id="can-i-open-coreldraw-files"><a name="can-i-open-coreldraw-files"></a>Can I open CorelDRAW files?</h3>
 <p>Yes. <strong>File &gt; Open …</strong> reads CDR and CMX files as editable curves and text. See <a href="12-dateien.html#cdr">Files</a>.</p>
 <h2 id="more-help"><a name="more-help"></a>More help</h2>

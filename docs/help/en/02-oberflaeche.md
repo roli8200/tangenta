@@ -26,7 +26,7 @@ To choose which bars are visible, use **Tools > Options > Workspace > Customizat
 | Menu | Contents |
 |---|---|
 | File | New, Open, Close, Save, Import, Image Search, Export, Share as PDF, Print, Print Preview, Imposition, Exit |
-| Edit | Undo, Repeat, clipboard, Symbol, Insert QR code, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties |
+| Edit | Undo, Repeat, clipboard, Symbol, Insert QR code, barcode and Swiss QR-bill, Duplicate, Clone, Step and Repeat, Select All, Find and Replace, Object Properties |
 | View | view modes, Multi-Page View, Full-Screen Preview, Zoom, Rulers, Guidelines, Grid, Snap To, Interface Size, Language |
 | Layout | insert, duplicate, rename, delete, move, and browse pages, switch orientation |
 | Arrange | Transformations, Align and Distribute, Order, Group, Convert to Curves, Combine, Shaping, Lock, Mirror, Fill, Outline |
@@ -110,21 +110,28 @@ Dockers are working windows that dock to the right of the drawing area. Multiple
 
 To show or hide them: **Window > Dockers** and the desired item. A check mark shows which windows are open.
 
-| Docker | Purpose | Chapter |
+| Docker | Purpose | Help |
 |---|---|---|
-| Object Manager | pages, layers, and objects as a tree | [Pages and Layers](11-seiten-ebenen.md) |
-| Shaping | weld, trim, intersect with preview | [Editing Objects](04-objekte.md) |
-| Object Properties | all properties of the selection (`Alt+Enter`) | [Editing Objects](04-objekte.md) |
-| Symbol Manager | symbols of the document (`Ctrl+F3`) | [Editing Objects](04-objekte.md) |
-| Transformations | Position, Rotate, Scale and Mirror, Size, Skew | [Editing Objects](04-objekte.md) |
-| Scripts | script editor for JavaScript | [Scripts](14-skripte.md) |
-| Lens | lens effects (`Alt+F3`) | [Effects](07-effekte.md) |
-| Envelope | envelopes with presets (`Ctrl+F7`) | [Effects](07-effekte.md) |
-| Corners | fillet, scallop, or chamfer corners | [Editing Objects](04-objekte.md) |
-| Effects | bitmap effects of an object as a stack | [Bitmaps](08-bitmaps.md) |
-| Artistic Media | stroke library for brush and sprayer | [Tools](03-werkzeuge.md) |
-| Pages | thumbnails of all pages | [Pages and Layers](11-seiten-ebenen.md) |
-| AI | AI Assistant (`Ctrl+Alt+K`) | [AI Assistant](09-ki.md) |
+| Object Manager | pages, layers, and objects as a tree | [Object Manager](11-seiten-ebenen.md#docker-objects) |
+| Shaping | weld, trim, intersect with preview | [Shaping docker](04-objekte.md#docker-shaping) |
+| Object Properties | all properties of the selection (`Alt+Enter`) | [Object Properties](05-fuellung-kontur.md#docker-properties) |
+| Symbol Manager | symbols of the document (`Ctrl+F3`) | [Symbols and clones](07-effekte.md#docker-symbols) |
+| Transformations | Position, Rotate, Scale and Mirror, Size, Skew | [Transformations docker](04-objekte.md#docker-transform) |
+| Scripts | script editor for JavaScript | [Scripts](14-skripte.md#docker-script) |
+| Lens | lens effects (`Alt+F3`) | [Lens](07-effekte.md#docker-lens) |
+| Envelope | envelopes with presets (`Ctrl+F7`) | [Envelope](07-effekte.md#docker-envelope) |
+| Corners | fillet, scallop, or chamfer corners | [Corners docker](04-objekte.md#docker-corners) |
+| Text properties | spacing, indents, columns and text wrap | [Text properties docker](06-text.md#docker-text) |
+| Styles | paragraph, character, object and color styles | [Styles](06-text.md#docker-styles) |
+| Path effects | path effects, symmetry and perspective drawing | [Path effects](07-effekte.md#docker-path-effects) |
+| 3D | shape, material, light and scene of true 3D objects | [3D docker](07-effekte.md#docker-3d-settings) |
+| Effects | bitmap effects of an object as a stack | [Bitmap effects on vector objects](07-effekte.md#docker-effects) |
+| Adjustments | image corrections with sliders | [Adjustments](07-effekte.md#docker-adjustments) |
+| Artistic Media | stroke library for brush and sprayer | [Artistic Media docker](03-werkzeuge.md#docker-artistic) |
+| Pages | thumbnails of all pages | [Pages docker](11-seiten-ebenen.md#docker-pages) |
+| AI | AI Assistant (`Ctrl+Alt+K`) | [AI Assistant](09-ki.md#docker-ai) |
+
+The title bar of every docker has three small buttons on the right: **?** opens the help for this docker (like `F1` while you are working in it), next to it are the undock and close buttons.
 
 Moving dockers:
 

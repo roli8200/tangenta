@@ -1,0 +1,2194 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Plakate/Hochzeit-Willkommen-Sitzplan.vte",
+ "sourceHash": "3a19978b58d64d87",
+ "language": "it",
+ "title": {
+  "source": "Hochzeit: Willkommensschild und Sitzplan",
+  "translation": "Matrimonio: cartello di benvenuto e piano dei tavoli"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 16 pt Sperrung 300 #4d6a5c"
+   ],
+   "source": [
+    "WILLKOMMEN ZUR HOCHZEIT VON"
+   ],
+   "translation": [
+    "BENVENUTI AL MATRIMONIO DI"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 150 pt #3e4a44"
+   ],
+   "source": [
+    "Laura"
+   ],
+   "translation": [
+    "Giulia"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 150 pt #3e4a44"
+   ],
+   "source": [
+    "David"
+   ],
+   "translation": [
+    "Matteo"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 18 pt Sperrung 250 #4d6a5c"
+   ],
+   "source": [
+    "SAMSTAG, 18. SEPTEMBER 2027"
+   ],
+   "translation": [
+    "SABATO 18 SETTEMBRE 2027"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Willkommen",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 16 pt kursiv #3e4a44"
+   ],
+   "source": [
+    "Landgut Rebhalde, Seewil"
+   ],
+   "translation": [
+    "Tenuta La Vigna, Melano"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 80 pt #3e4a44"
+   ],
+   "source": [
+    "Bitte nehmt Platz"
+   ],
+   "translation": [
+    "Accomodatevi"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 15 pt Sperrung 400 #4d6a5c"
+   ],
+   "source": [
+    "SITZPLAN"
+   ],
+   "translation": [
+    "PIANO DEI TAVOLI"
+   ]
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 1"
+   ],
+   "translation": [
+    "TAVOLO 1"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Eukalyptus"
+   ],
+   "translation": [
+    "Eucalipto"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Anna Keller"
+   ],
+   "translation": [
+    "Giulia Bernasconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Lukas Baumann"
+   ],
+   "translation": [
+    "Luca Bianchi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Sophie Moser"
+   ],
+   "translation": [
+    "Sara Pellandini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Marco Bachmann"
+   ],
+   "translation": [
+    "Marco Pozzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Lea Schmid"
+   ],
+   "translation": [
+    "Chiara Moretti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Jonas Bühler"
+   ],
+   "translation": [
+    "Matteo Gianini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Nina Suter"
+   ],
+   "translation": [
+    "Elena Zanetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Simon Meier"
+   ],
+   "translation": [
+    "Davide Pedrazzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 2"
+   ],
+   "translation": [
+    "TAVOLO 2"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Olive"
+   ],
+   "translation": [
+    "Ulivo"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Laura Graf"
+   ],
+   "translation": [
+    "Francesca Fontana"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Reto Lüthi"
+   ],
+   "translation": [
+    "Simone Mombelli"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Sarah Fischer"
+   ],
+   "translation": [
+    "Martina Riva"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Thomas Gerber"
+   ],
+   "translation": [
+    "Andrea Galli"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Julia Steiner"
+   ],
+   "translation": [
+    "Alessia Beffa"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Andreas Egli"
+   ],
+   "translation": [
+    "Fabio Bassi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Mia Brunner"
+   ],
+   "translation": [
+    "Laura Ferrari"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Daniel Wyss"
+   ],
+   "translation": [
+    "Nicola Cattaneo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 3"
+   ],
+   "translation": [
+    "TAVOLO 3"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Lavendel"
+   ],
+   "translation": [
+    "Lavanda"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Elena Roth"
+   ],
+   "translation": [
+    "Valentina Bianchetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Patrick Kälin"
+   ],
+   "translation": [
+    "Paolo Sala"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Selina Frei"
+   ],
+   "translation": [
+    "Federica Rossi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Fabian Kunz"
+   ],
+   "translation": [
+    "Stefano Lepori"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Martina Arnold"
+   ],
+   "translation": [
+    "Monica Guidi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Stefan Huber"
+   ],
+   "translation": [
+    "Claudio Rusconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Claudia Zbinden"
+   ],
+   "translation": [
+    "Silvia Colombo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Beat Hofer"
+   ],
+   "translation": [
+    "Renato Righetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 4"
+   ],
+   "translation": [
+    "TAVOLO 4"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Rosmarin"
+   ],
+   "translation": [
+    "Rosmarino"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Corinne Meier"
+   ],
+   "translation": [
+    "Cinzia Pedrazzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Michael Graf"
+   ],
+   "translation": [
+    "Michele Fontana"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Nadine Lüthi"
+   ],
+   "translation": [
+    "Nadia Mombelli"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Urs Fischer"
+   ],
+   "translation": [
+    "Ugo Riva"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Petra Gerber"
+   ],
+   "translation": [
+    "Paola Galli"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Adrian Steiner"
+   ],
+   "translation": [
+    "Alberto Beffa"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Carla Egli"
+   ],
+   "translation": [
+    "Carla Bassi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Felix Brunner"
+   ],
+   "translation": [
+    "Felice Ferrari"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 5"
+   ],
+   "translation": [
+    "TAVOLO 5"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Salbei"
+   ],
+   "translation": [
+    "Salvia"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Ruth Wyss"
+   ],
+   "translation": [
+    "Rita Cattaneo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Kurt Roth"
+   ],
+   "translation": [
+    "Mario Bianchetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Heidi Kälin"
+   ],
+   "translation": [
+    "Anna Sala"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Roman Frei"
+   ],
+   "translation": [
+    "Roberto Rossi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Lisa Kunz"
+   ],
+   "translation": [
+    "Lisa Lepori"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Tim Arnold"
+   ],
+   "translation": [
+    "Tiziano Guidi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Vera Huber"
+   ],
+   "translation": [
+    "Vera Rusconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Noah Zbinden"
+   ],
+   "translation": [
+    "Noè Colombo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 6"
+   ],
+   "translation": [
+    "TAVOLO 6"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Thymian"
+   ],
+   "translation": [
+    "Timo"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Anna Hofer"
+   ],
+   "translation": [
+    "Giulia Righetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Lukas Keller"
+   ],
+   "translation": [
+    "Luca Bernasconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Sophie Baumann"
+   ],
+   "translation": [
+    "Sara Bianchi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Marco Moser"
+   ],
+   "translation": [
+    "Marco Pellandini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Lea Bachmann"
+   ],
+   "translation": [
+    "Chiara Pozzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Jonas Schmid"
+   ],
+   "translation": [
+    "Matteo Moretti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Nina Bühler"
+   ],
+   "translation": [
+    "Elena Gianini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Simon Suter"
+   ],
+   "translation": [
+    "Davide Zanetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 7"
+   ],
+   "translation": [
+    "TAVOLO 7"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Minze"
+   ],
+   "translation": [
+    "Menta"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Laura Brunner"
+   ],
+   "translation": [
+    "Francesca Ferrari"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Reto Wyss"
+   ],
+   "translation": [
+    "Simone Cattaneo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Sarah Roth"
+   ],
+   "translation": [
+    "Martina Bianchetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Thomas Kälin"
+   ],
+   "translation": [
+    "Andrea Sala"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Julia Frei"
+   ],
+   "translation": [
+    "Alessia Rossi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Andreas Kunz"
+   ],
+   "translation": [
+    "Fabio Lepori"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Mia Arnold"
+   ],
+   "translation": [
+    "Laura Guidi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Daniel Huber"
+   ],
+   "translation": [
+    "Nicola Rusconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 8"
+   ],
+   "translation": [
+    "TAVOLO 8"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Jasmin"
+   ],
+   "translation": [
+    "Gelsomino"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Elena Zbinden"
+   ],
+   "translation": [
+    "Valentina Colombo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Patrick Hofer"
+   ],
+   "translation": [
+    "Paolo Righetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Selina Keller"
+   ],
+   "translation": [
+    "Federica Bernasconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Fabian Baumann"
+   ],
+   "translation": [
+    "Stefano Bianchi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Martina Moser"
+   ],
+   "translation": [
+    "Monica Pellandini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Stefan Bachmann"
+   ],
+   "translation": [
+    "Claudio Pozzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Claudia Schmid"
+   ],
+   "translation": [
+    "Silvia Moretti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Beat Bühler"
+   ],
+   "translation": [
+    "Renato Gianini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 9"
+   ],
+   "translation": [
+    "TAVOLO 9"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Magnolie"
+   ],
+   "translation": [
+    "Magnolia"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Corinne Suter"
+   ],
+   "translation": [
+    "Cinzia Zanetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Michael Meier"
+   ],
+   "translation": [
+    "Michele Pedrazzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Nadine Graf"
+   ],
+   "translation": [
+    "Nadia Fontana"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Urs Lüthi"
+   ],
+   "translation": [
+    "Ugo Mombelli"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Petra Fischer"
+   ],
+   "translation": [
+    "Paola Riva"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Adrian Gerber"
+   ],
+   "translation": [
+    "Alberto Galli"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/133/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Carla Steiner"
+   ],
+   "translation": [
+    "Carla Beffa"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Felix Egli"
+   ],
+   "translation": [
+    "Felice Bassi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 10.5 pt Sperrung 300 #b8975a"
+   ],
+   "source": [
+    "TISCH 10"
+   ],
+   "translation": [
+    "TAVOLO 10"
+   ],
+   "style": "Tischnummer"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Tischname",
+   "info": "Grafiktext",
+   "runs": [
+    "Great Vibes 44 pt #4d6a5c"
+   ],
+   "source": [
+    "Pfingstrose"
+   ],
+   "translation": [
+    "Peonia"
+   ],
+   "style": "Tischname"
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Ruth Huber"
+   ],
+   "translation": [
+    "Rita Rusconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Kurt Zbinden"
+   ],
+   "translation": [
+    "Mario Colombo"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Heidi Hofer"
+   ],
+   "translation": [
+    "Anna Righetti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Roman Keller"
+   ],
+   "translation": [
+    "Roberto Bernasconi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Lisa Baumann"
+   ],
+   "translation": [
+    "Lisa Bianchi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Tim Moser"
+   ],
+   "translation": [
+    "Tiziano Pellandini"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Vera Bachmann"
+   ],
+   "translation": [
+    "Vera Pozzi"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Gast",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt #3e4a44"
+   ],
+   "source": [
+    "Noah Schmid"
+   ],
+   "translation": [
+    "Noè Moretti"
+   ],
+   "style": "Gast"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Sitzplan",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 14 pt kursiv #4d6a5c"
+   ],
+   "source": [
+    "Sucht euren Namen – und dann geniesst den Abend mit uns!"
+   ],
+   "translation": [
+    "Trovate il vostro nome – e godetevi la serata con noi!"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Willkommen",
+   "kind": "name",
+   "page": 1,
+   "source": "Willkommen",
+   "translation": "Benvenuti",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Torbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Torbogen",
+   "translation": "Arco",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Torbogen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Torbogen innen",
+   "translation": "Arco interno",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Eukalyptus oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Eukalyptus oben",
+   "translation": "Eucalipto in alto",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Eukalyptus unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Eukalyptus unten",
+   "translation": "Eucalipto in basso",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Und",
+   "kind": "name",
+   "page": 1,
+   "source": "Und",
+   "translation": "E commerciale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Linea decorativa",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Linea",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Rombo",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Data",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ort",
+   "kind": "name",
+   "page": 1,
+   "source": "Ort",
+   "translation": "Luogo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sitzplan",
+   "kind": "name",
+   "page": 2,
+   "source": "Sitzplan",
+   "translation": "Piano dei tavoli",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Eukalyptus links",
+   "kind": "name",
+   "page": 2,
+   "source": "Eukalyptus links",
+   "translation": "Eucalipto a sinistra",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Eukalyptus rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Eukalyptus rechts",
+   "translation": "Eucalipto a destra",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "names/Tisch {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Tisch {}",
+   "translation": "Tavolo {}",
+   "info": "Namensmuster für 10 Objekte (Tisch 1 … Tisch 10); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Tischnummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Tischnummer",
+   "translation": "Numero del tavolo",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Tischname",
+   "kind": "name",
+   "page": 2,
+   "source": "Tischname",
+   "translation": "Nome del tavolo",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Linie Tisch",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Tisch",
+   "translation": "Linea del tavolo",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Gast",
+   "kind": "name",
+   "page": 2,
+   "source": "Gast",
+   "translation": "Ospite",
+   "info": "Text (80×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Indicazione",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Tischnummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tischnummer",
+   "translation": "Numero del tavolo"
+  },
+  {
+   "key": "style/paragraph/Tischname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tischname",
+   "translation": "Nome del tavolo"
+  },
+  {
+   "key": "style/paragraph/Gast",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gast",
+   "translation": "Ospite"
+  }
+ ]
+}

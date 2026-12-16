@@ -23,6 +23,8 @@
 #include "RectangleObject.h"
 #include "TableObject.h"
 #include "TangentaStyle.h"
+#include "Theme.h"
+#include "Options.h"
 #include "TextObject.h"
 
 #include <QAbstractButton>
@@ -58,7 +60,17 @@
 #include <QImage>
 #include <QKeyEvent>
 #include <QRadioButton>
+#include <QScopeGuard>
+#include <QAbstractItemView>
+#include <QComboBox>
+#include <QGroupBox>
+#include <QLineEdit>
+#include <QStatusBar>
+#include <QToolButton>
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <functional>
 #include <optional>
 
@@ -315,8 +327,13 @@ private:
         if (!dir.isEmpty()) {
             QString name = m_current;
             name.replace(QRegularExpression(QStringLiteral("[^A-Za-z0-9äöüÄÖÜ]+")), QStringLiteral("_"));
+            if (theme::isDark())
+                name.prepend(QStringLiteral("dunkel_"));
             w->grab().save(QDir(dir).filePath(name + QStringLiteral(".png")));
         }
+        // Kontrast im dunklen Schema immer; im hellen auf Wunsch (VEK_CHECK_CONTRAST=1)
+        if (theme::isDark() || qEnvironmentVariableIsSet("VEK_CHECK_CONTRAST"))
+            checkScheme(w);
         if (w->windowTitle().trimmed().isEmpty() && !qobject_cast<QMessageBox*>(w))
             problem(QStringLiteral("Fenster ohne Titel"));
         if (w->windowTitle().contains(QStringLiteral("Corel"), Qt::CaseInsensitive))
@@ -967,7 +984,7 @@ private slots:
                 slowest = std::max(slowest, t.elapsed());
             }
             QApplication::processEvents();
-            if (slowest > 120)
+            if (slowest > 120 && !qEnvironmentVariableIsSet("VEK_NO_TIMING")) // Paketbau auf ausgelasteten Maschinen: keine Zeitgrenzen
                 problem(QStringLiteral("Griff ziehen zu träge: %1 ms je Mausbewegung").arg(slowest));
             if (qEnvironmentVariableIsSet("VEK_DEBUG_HANDLES"))
                 qInfo("%s: langsamste Mausbewegung %lld ms", qPrintable(m_current), slowest);
@@ -1121,6 +1138,350 @@ private slots:
         for (const MenuAction& m : allActions())
             qInfo("%s | %s | %s", qPrintable(m.path), qPrintable(m.action->objectName()),
                   m.action->isCheckable() ? "umschaltbar" : "");
+    }
+
+    // --- Dunkles Farbschema ---------------------------------------------------------------------------------------------
+
+private:
+    // Vorschauen der Zeichnung (Seite, Bild, Text wie auf dem Papier) behalten ihre echten Farben
+    static bool isDocumentPreview(QWidget* x)
+    {
+        for (; x; x = x->parentWidget()) {
+            if (x->property("documentPreview").toBool() || qobject_cast<Canvas*>(x)
+                || x->objectName().contains(QLatin1String("preview"), Qt::CaseInsensitive))
+                return true;
+            if (auto* l = qobject_cast<QLabel*>(x); l && !l->pixmap().isNull())
+                return true;
+            if (auto* view = qobject_cast<QAbstractItemView*>(x); view && view->iconSize().height() >= 40)
+                return true; // Seiten- und Vorlagenvorschauen als Kacheln
+        }
+        return false;
+    }
+
+    // Häufigste Farbe einer Fläche im Bildschirmfoto (= Hintergrund)
+    static QColor backgroundIn(const QImage& shot, const QRect& r)
+    {
+        QHash<QRgb, int> counts;
+        for (int y = r.top(); y <= r.bottom(); y += 2)
+            for (int x = r.left(); x <= r.right(); x += 2)
+                ++counts[shot.pixel(x, y) | 0xff000000u];
+        QRgb best = 0;
+        int most = -1;
+        for (auto it = counts.cbegin(); it != counts.cend(); ++it)
+            if (it.value() > most) {
+                most = it.value();
+                best = it.key();
+            }
+        return QColor::fromRgb(best);
+    }
+
+    // Schrift gegen ihre Fläche mindestens 4.5:1 (aus Palette und gezeichneten Pixeln); im dunklen Schema keine grosse
+    // weisse Fläche ausser Vorschauen der Zeichnung
+    void checkScheme(QWidget* w)
+    {
+        const QImage shot = w->grab().toImage().convertToFormat(QImage::Format_RGB32);
+        const qreal dpr = shot.width() / std::max(1.0, double(w->width()));
+        // nur der sichtbare Teil (in Rollbereichen verdeckte Felder liegen sonst scheinbar über fremden Flächen)
+        auto onShot = [&](QWidget* c) {
+            const QRect visible = c->visibleRegion().boundingRect();
+            if (visible.isEmpty())
+                return QRect();
+            const QRect r(c->mapTo(w, visible.topLeft()) * dpr, visible.size() * dpr);
+            return r & shot.rect();
+        };
+        for (QWidget* c : w->findChildren<QWidget*>()) {
+            if (!c->isVisibleTo(w) || !c->isEnabled() || c->width() < 6 || c->height() < 6 || isDocumentPreview(c))
+                continue;
+            QString text;
+            QPalette::ColorRole role = c->foregroundRole();
+            bool rich = false;
+            if (auto* l = qobject_cast<QLabel*>(c)) {
+                text = l->text();
+                rich = l->textFormat() == Qt::RichText || (l->textFormat() == Qt::AutoText && Qt::mightBeRichText(text));
+            } else if (auto* b = qobject_cast<QAbstractButton*>(c)) {
+                text = b->text();
+                if (auto* t = qobject_cast<QToolButton*>(c); t && t->toolButtonStyle() == Qt::ToolButtonIconOnly)
+                    text.clear();
+            } else if (auto* e = qobject_cast<QLineEdit*>(c)) {
+                text = e->text().isEmpty() ? e->placeholderText() : e->text();
+                role = e->text().isEmpty() ? QPalette::PlaceholderText : QPalette::Text;
+            } else if (auto* combo = qobject_cast<QComboBox*>(c)) {
+                text = combo->currentText();
+                role = combo->isEditable() ? QPalette::Text : QPalette::ButtonText;
+            } else if (auto* g = qobject_cast<QGroupBox*>(c)) {
+                text = g->title();
+                role = QPalette::WindowText;
+            } else if (auto* v = qobject_cast<QAbstractItemView*>(c)) {
+                if (v->model() && v->model()->rowCount(v->rootIndex()) > 0)
+                    text = QStringLiteral("x");
+                role = QPalette::Text;
+                c = v->viewport();
+            }
+            if (text.remove(QLatin1Char('&')).trimmed().isEmpty())
+                continue;
+            const QRect r = onShot(c);
+            if (r.width() < 6 || r.height() < 6)
+                continue;
+            const QColor bg = backgroundIn(shot, qobject_cast<QGroupBox*>(c) ? r.adjusted(0, 0, 0, -(r.height() - int(20 * dpr))) & r : r);
+            // Markierter Text füllt das Feld: die Fläche ist die Markierung (aktives oder inaktives Fenster), die Schrift
+            // dann HighlightedText
+            QPalette::ColorGroup group = QPalette::Active;
+            if (role == QPalette::Text)
+                for (const QPalette::ColorGroup g : {QPalette::Active, QPalette::Inactive})
+                    if (bg == c->palette().color(g, QPalette::Highlight)) {
+                        role = QPalette::HighlightedText;
+                        group = g;
+                        break;
+                    }
+            const QColor fg = c->palette().color(group, role);
+            const double fromPalette = theme::contrast(fg, bg);
+            // gezeichnete Schrift: der hellste bzw. dunkelste Pixel gegen den Hintergrund
+            double ink = 1.0;
+            if (qobject_cast<QLabel*>(c)) {
+                static const std::array<double, 256> linear = [] {
+                    std::array<double, 256> t{};
+                    for (int i = 0; i < 256; ++i) {
+                        const double v = i / 255.0;
+                        t[std::size_t(i)] = v <= 0.04045 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4);
+                    }
+                    return t;
+                }();
+                auto lum = [](QRgb p) {
+                    return 0.2126 * linear[std::size_t(qRed(p))] + 0.7152 * linear[std::size_t(qGreen(p))] + 0.0722 * linear[std::size_t(qBlue(p))];
+                };
+                double lo = 1.0, hi = 0.0;
+                for (int y = r.top(); y <= r.bottom(); ++y) {
+                    const auto* line = reinterpret_cast<const QRgb*>(shot.constScanLine(y));
+                    for (int x = r.left(); x <= r.right(); ++x) {
+                        const double l = lum(line[x]);
+                        lo = std::min(lo, l);
+                        hi = std::max(hi, l);
+                    }
+                }
+                const double b = lum(bg.rgb());
+                ink = std::max((std::max(hi, b) + 0.05) / (std::min(hi, b) + 0.05), (std::max(lo, b) + 0.05) / (std::min(lo, b) + 0.05));
+            }
+            const QString what = QStringLiteral("%1 «%2»").arg(QString::fromLatin1(c->metaObject()->className()), text.left(40));
+            if ((!rich && fromPalette < 4.5) || (qobject_cast<QLabel*>(c) && ink < 4.5))
+                problem(QStringLiteral("%1: zu wenig Kontrast %2: Schrift %3 auf %4 (%5:1, gezeichnet %6:1)")
+                            .arg(theme::isDark() ? QStringLiteral("dunkel") : QStringLiteral("hell"))
+                            .arg(what, fg.name(), bg.name())
+                            .arg(fromPalette, 0, 'f', 2)
+                            .arg(ink, 0, 'f', 2));
+        }
+        // Grosse weisse Flächen (nur im dunklen Schema): Raster aus 8-px-Zellen, zusammenhängende weisse Zellen ab etwa
+        // 90 x 90 px
+        if (!theme::isDark())
+            return;
+        const int cell = 8, cols = shot.width() / cell, rows = shot.height() / cell;
+        std::vector<char> white(std::size_t(cols) * rows, 0), seen(white.size(), 0);
+        for (int cy = 0; cy < rows; ++cy)
+            for (int cx = 0; cx < cols; ++cx) {
+                bool all = true;
+                for (int y = cy * cell; y < (cy + 1) * cell && all; y += 2)
+                    for (int x = cx * cell; x < (cx + 1) * cell && all; x += 2) {
+                        const QRgb p = shot.pixel(x, y);
+                        all = qRed(p) >= 245 && qGreen(p) >= 245 && qBlue(p) >= 245;
+                    }
+                white[std::size_t(cy) * cols + cx] = all;
+            }
+        for (int start = 0; start < int(white.size()); ++start) {
+            if (!white[std::size_t(start)] || seen[std::size_t(start)])
+                continue;
+            std::vector<int> stack{start}, members;
+            seen[std::size_t(start)] = 1;
+            while (!stack.empty()) {
+                const int i = stack.back();
+                stack.pop_back();
+                members.push_back(i);
+                const int x = i % cols, y = i / cols;
+                const int nb[4][2] = {{x - 1, y}, {x + 1, y}, {x, y - 1}, {x, y + 1}};
+                for (const auto& n : nb)
+                    if (n[0] >= 0 && n[1] >= 0 && n[0] < cols && n[1] < rows) {
+                        const std::size_t j = std::size_t(n[1]) * cols + n[0];
+                        if (white[j] && !seen[j]) {
+                            seen[j] = 1;
+                            stack.push_back(int(j));
+                        }
+                    }
+            }
+            if (members.size() < 120)
+                continue;
+            // Widget an der Mitte der Fläche (nächste weisse Zelle zum Schwerpunkt)
+            double mx = 0, my = 0;
+            for (int i : members) {
+                mx += i % cols;
+                my += i / cols;
+            }
+            mx /= double(members.size());
+            my /= double(members.size());
+            int best = members.front();
+            double bestDist = 1e18;
+            for (int i : members) {
+                const double d = std::pow(i % cols - mx, 2) + std::pow(i / cols - my, 2);
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = i;
+                }
+            }
+            const QPoint at(int(((best % cols) * cell + cell / 2) / dpr), int(((best / cols) * cell + cell / 2) / dpr));
+            QWidget* hit = w->childAt(at);
+            if (hit && isDocumentPreview(hit))
+                continue;
+            problem(QStringLiteral("dunkel: weisse Fläche (%1 Zellen) bei %2,%3 in %4 «%5»")
+                        .arg(members.size())
+                        .arg(at.x())
+                        .arg(at.y())
+                        .arg(hit ? QString::fromLatin1(hit->metaObject()->className()) : QStringLiteral("Fenster"),
+                             hit ? hit->objectName() : QString()));
+        }
+    }
+
+private slots:
+    // Dunkles Farbschema über Optionen: Hauptfenster mit Dokument, Andockfenster, Startseite und jeder Dialog aus den
+    // Menüs mit genug Kontrast und ohne grosse weisse Flächen (ausser Vorschauen der Zeichnung); zurück auf Hell stellt
+    // Palette und Leisten genau wieder her. VEK_SCREENSHOT_DIR: Bildschirmfotos «dunkel-…».
+    void darkSchemeEveryDialog()
+    {
+        if (!m_rect)
+            prepareDocument();
+        const QString key = QString::fromLatin1(theme::SettingKey);
+        const QPalette before = QApplication::palette();
+        const QString sheetBefore = m_window->styleSheet();
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        const auto restore = qScopeGuard([key] { Options::instance().set(key, 1); });
+        m_problems.clear();
+        Options::instance().set(key, 2);
+        QVERIFY(theme::isDark());
+        m_window->resize(1366, 768);
+        editor().setSelection({m_rect});
+        QTest::qWait(150);
+        m_current = QStringLiteral("Hauptfenster");
+        if (!shots.isEmpty())
+            m_window->grab().save(shots + QStringLiteral("/dunkel-hauptfenster.png"));
+        checkScheme(m_window.get());
+        // Viele Andockfenster: drei aus der Reitergruppe gelöst und untereinander, daneben die übrigen als Reiter
+        {
+            QList<QDockWidget*> chosen;
+            for (const QString& title : {QStringLiteral("Objekt-Manager"), QStringLiteral("Objekteigenschaften"), QStringLiteral("Seiten")})
+                for (QDockWidget* dock : m_window->findChildren<QDockWidget*>())
+                    if (clean(dock->windowTitle()).startsWith(title) && !chosen.contains(dock)) {
+                        chosen << dock;
+                        break;
+                    }
+            for (QDockWidget* dock : std::as_const(chosen))
+                m_window->removeDockWidget(dock);
+            for (QDockWidget* dock : std::as_const(chosen)) {
+                m_window->addDockWidget(Qt::RightDockWidgetArea, dock, Qt::Vertical);
+                dock->show();
+            }
+            QTest::qWait(150);
+            m_current = QStringLiteral("Andockfenster");
+            if (!shots.isEmpty())
+                m_window->grab().save(shots + QStringLiteral("/dunkel-andockfenster.png"));
+            checkScheme(m_window.get());
+            for (QDockWidget* dock : std::as_const(chosen))
+                dock->hide();
+        }
+        // Startseite (ohne Dokument)
+        m_window->setDocumentless(true);
+        QTest::qWait(100);
+        m_current = QStringLiteral("Startseite");
+        if (!shots.isEmpty())
+            m_window->grab().save(shots + QStringLiteral("/dunkel-startseite.png"));
+        checkScheme(m_window.get());
+        m_window->setDocumentless(false);
+        QTest::qWait(50);
+        // Jeder Dialog aus den Menüs (inspect prüft im dunklen Schema Kontrast und weisse Flächen)
+        everyMenuCommand();
+        if (QTest::currentTestFailed())
+            return;
+        // Zurück auf Hell: alles wie vorher
+        Options::instance().set(key, 1);
+        QVERIFY(!theme::isDark());
+        QVERIFY(QApplication::palette() == before);
+        QCOMPARE(m_window->styleSheet(), sheetBefore);
+    }
+
+    // Vorlagen in vier Sprachen in allen Paketen (ROKA 07.12.2026), Quelltext der Paketskripte: Windows installiert per
+    // TEMPLATELANG bzw. Anzeigesprache nur ausgewählte Sprachen, Linux hat ein Paket je Sprache, Flatpak und macOS alle.
+    void packagesTemplateLanguages()
+    {
+        const auto read = [](const char* path) {
+            QFile file(QStringLiteral(VEK_SOURCE_DIR "/") + QLatin1String(path));
+            return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+        };
+        const QStringList languages{QStringLiteral("de"), QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it")};
+
+        // Windows: Eigenschaft, Custom Action in beiden Abläufen vor CostFinalize, Bedingung je Sprachkomponente,
+        // Weitergabe aus dem Setup, Ziel <Vorlagen>\<sprache>
+        const QString win = read("tools/package-windows.ps1");
+        QVERIFY(!win.isEmpty());
+        QVERIFY(win.contains(QLatin1String("$tplLanguages = 'de', 'en', 'fr', 'it'")));
+        QVERIFY(win.contains(QLatin1String("Join-Path $tplSource $lang")));
+        QVERIFY(win.contains(QLatin1String("<Property Id=\"TEMPLATELANG\" Secure=\"yes\" />")));
+        QVERIFY(win.contains(QLatin1String("TEMPLATELANG ~= `\"All`\" OR TEMPLATELANG ~>< `\"$lang`\"")));
+        QVERIFY(win.contains(QLatin1String("<Component Id=`\"$cid`\" Condition=`\"$condition`\" DiskId=")));
+        QVERIFY(win.contains(QLatin1String("DllEntry=\"DetectTemplateLanguage\" Execute=\"immediate\"")));
+        QCOMPARE(win.count(QLatin1String("<Custom Action=\"DetectTemplateLanguage\" Before=\"CostFinalize\" Condition=\"NOT TEMPLATELANG\" />")), 2);
+        const int ui = win.indexOf(QLatin1String("<InstallUISequence>"));
+        QVERIFY(ui > 0 && win.indexOf(QLatin1String("DetectTemplateLanguage"), ui) < win.indexOf(QLatin1String("</InstallUISequence>"), ui));
+        QVERIFY(win.contains(QLatin1String("Name=\"TemplateLanguages\" Type=\"string\" Value=\"[TEMPLATELANG]\"")));
+        QVERIFY(win.contains(QLatin1String("<Variable Name=\"TemplateLang\" bal:Overridable=\"yes\" Persisted=\"yes\" />")));
+        QVERIFY(win.contains(QLatin1String("<MsiProperty Name=\"TEMPLATELANG\" Value=\"[TemplateLang]\" Condition=\"TemplateLang\" />")));
+        const QString action = read("packaging/windows/template-language.cpp");
+        QVERIFY(action.contains(QLatin1String("GetUserDefaultUILanguage()")));
+        QVERIFY(action.contains(QLatin1String("MsiSetPropertyW(install, L\"TEMPLATELANG\", language)")));
+        for (const char* pair : {"LANG_GERMAN: return L\"de\"", "LANG_FRENCH: return L\"fr\"", "LANG_ITALIAN: return L\"it\"",
+                                 "default: return L\"en\""})
+            QVERIFY2(action.contains(QLatin1String(pair)), pair);
+
+        // Linux: vier Sprachpakete, Übergang von tangenta-templates 0.94, Empfehlung und Probeinstallation je Sprache
+        const QString info = read("packaging/linux/templates.sh");
+        QVERIFY(info.contains(QLatin1String("TEMPLATE_LANGUAGES=\"de en fr it\"")));
+        QVERIFY(info.contains(QLatin1String("\"$stage/usr/share/tangenta/vorlagen/$lang/{}\"")));
+        const QString deb = read("packaging/linux/build-deb.sh");
+        QVERIFY(deb.contains(QLatin1String("all_deb \"tangenta-templates-$lang\"")));
+        QVERIFY(deb.contains(QLatin1String("\"Breaks: tangenta-templates (<< $TEMPLATES_SPLIT)\"")));
+        QVERIFY(deb.contains(QLatin1String("all_deb tangenta-templates \"$S\"")));
+        QVERIFY(deb.contains(QLatin1String("\"tangenta-templates-de | tangenta-templates-en | tangenta-templates-fr | tangenta-templates-it\"")));
+        QVERIFY(deb.contains(QLatin1String("Recommends: libgs10 | libgs9, tangenta-templates-en | tangenta-templates-de | "
+                                           "tangenta-templates-fr | tangenta-templates-it | tangenta-templates, tangenta-fonts, tangenta-models")));
+        const QString rpm = read("packaging/linux/build-rpm.sh");
+        QVERIFY(rpm.contains(QLatin1String("noarch_rpm \"tangenta-templates-$lang\"")));
+        QVERIFY(rpm.contains(QLatin1String("Supplements: (tangenta and langpacks-$lang)")));
+        QVERIFY(rpm.contains(QLatin1String("Provides: locale(tangenta:$lang)")));
+        QVERIFY(rpm.contains(QLatin1String("[ \"$lang\" = de ] && tags=\"$tags\nObsoletes: tangenta-templates < $TEMPLATES_SPLIT\n"
+                                           "Provides: tangenta-templates = %{version}-%{release}\"")));
+        // ohne de/fr/it-Langpack en (ROKA 08.12.2026); keine Empfehlung mit Alternativen (libsolv nähme de)
+        QVERIFY(rpm.contains(QLatin1String("[ \"$lang\" = en ] && tags=\"$tags\n"
+                                           "Supplements: (tangenta unless (langpacks-de or langpacks-fr or langpacks-it))\"")));
+        QVERIFY(!rpm.contains(QLatin1String("Recommends: (tangenta-templates-")));
+        QVERIFY(!rpm.contains(QLatin1String("Recommends: tangenta-templates,")));
+        const QString common = read("packaging/linux/common.sh");
+        QVERIFY(common.contains(QLatin1String("printf 'tangenta-templates-%s ' \"$l\"")));
+        for (const char* script : {"packaging/linux/package-linux.sh", "packaging/linux/package-rpm.sh"}) {
+            const QString text = read(script);
+            QVERIFY2(text.contains(QLatin1String("TPLCHECK=$(template_check)")) && text.contains(QLatin1String("        $TPLCHECK\n")), script);
+            QVERIFY2(text.contains(QLatin1String("for p in $EXTRA_PACKAGES")), script);
+        }
+        QVERIFY(read("packaging/linux/package-all.sh").contains(QStringLiteral("grep -q 'Vorlagen: alle Sprachen vollständig'")));
+
+        // Flatpak und macOS: alle vier Sprachordner mit ihrer Sprachebene
+        QVERIFY(read("packaging/flatpak/ch.tangenta.Tangenta.yml")
+                    .contains(QLatin1String("find de en fr it -name '*.vte' -exec install -Dm644 {} /app/share/tangenta/vorlagen/{} \\;")));
+        const QString mac = read("packaging/macos/package-macos.sh");
+        QVERIFY(mac.contains(QLatin1String("find de en fr it -name '*.vte' | while read -r f; do mkdir -p \"$S/$(dirname \"$f\")\"")));
+        QVERIFY(mac.contains(QLatin1String("pkgutil --files ch.tangenta.vorlagen")));
+
+        // Quelle: jede Sprache hat Vorlagen in Kategorie-Ordnern, die Pakete brechen sonst ab
+        for (const QString& lang : languages) {
+            const QDir dir(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/") + lang);
+            int count = 0;
+            for (const QString& category : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot))
+                count += QDir(dir.filePath(category)).entryList({QStringLiteral("*.vte")}, QDir::Files).size();
+            QVERIFY2(count > 0, qPrintable(lang));
+        }
     }
 };
 

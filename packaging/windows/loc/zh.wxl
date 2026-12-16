@@ -10,6 +10,7 @@
   <String Id="ModelsLabel" Value="同时安装 AI 模型（从互联网下载）：" />
   <String Id="DrawingModelsCheckbox" Value="用于素描本、炭笔画和水彩的绘图模型（34 MB）(&amp;D)" />
   <String Id="MattingModelCheckbox" Value="用于“用 AI 抠图”的抠图模型（224 MB）(&amp;M)" />
+  <String Id="UpscaleModelsCheckbox" Value="用于“用 AI 提高分辨率”的放大模型（36 MB）(&amp;U)" />
   <String Id="DesktopCheckbox" Value="桌面快捷方式(&amp;S)" />
   <String Id="InstallButton" Value="安装(&amp;I)" />
   <String Id="CancelButton" Value="取消" />
@@ -52,5 +53,5 @@
   <String Id="FilesInUseRetryButton" Value="重试(&amp;R)" />
   <String Id="FilesInUseIgnoreButton" Value="忽略(&amp;I)" />
   <String Id="FilesInUseExitButton" Value="退出(&amp;X)" />
-  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;文件夹&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log 日志.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;文件夹&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;文件夹&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log 日志.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;文件夹&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0&#xA;InstallUpscaleModels=0" />
 </WixLocalization>

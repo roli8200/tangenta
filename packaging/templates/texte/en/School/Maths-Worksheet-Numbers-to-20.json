@@ -1,0 +1,766 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Rechenblatt-Zahlenraum-20.vte",
+ "sourceHash": "c5558f4dd5388ee6",
+ "language": "en",
+ "title": {
+  "source": "Rechenblatt – Zahlenraum 20 mit Lösungen",
+  "translation": "Maths worksheet numbers to 20 with answers"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #2f6db5"
+   ],
+   "source": [
+    "Mathematik · Zahlenraum bis 20 · 1. Klasse"
+   ],
+   "translation": [
+    "Maths · Numbers to 20 · Grade 1"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Feld Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #2f6db5"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Name"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Feld Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #2f6db5"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 30 pt fett #ee7a22"
+   ],
+   "source": [
+    "Rechnen bis 20"
+   ],
+   "translation": [
+    "Sums up to 20"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 10.5 pt #2f6db5"
+   ],
+   "source": [
+    "Plus und Minus · Rechenmauern · Zahlenhäuser"
+   ],
+   "translation": [
+    "Plus and minus · Number walls · Number houses"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Rechne."
+   ],
+   "translation": [
+    "Work it out."
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Rechenmauern"
+   ],
+   "translation": [
+    "Number walls"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Zahlenhäuser"
+   ],
+   "translation": [
+    "Number houses"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/166/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Wie geht es weiter?"
+   ],
+   "translation": [
+    "What comes next?"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/195/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Tipp",
+   "info": "Mengentext 48×30 mm",
+   "runs": [
+    "Sniglet 13 pt fett #2f6db5"
+   ],
+   "source": [
+    "Tipp"
+   ],
+   "translation": [
+    "Tip"
+   ],
+   "style": "Tipp Titel"
+  },
+  {
+   "key": "text/195/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Tipp",
+   "info": "Mengentext 48×30 mm",
+   "runs": [
+    "Lexend 10 pt #253047"
+   ],
+   "source": [
+    "Schau genau: Um wie viel wird die Zahl jedes Mal grösser oder kleiner?"
+   ],
+   "translation": [
+    "Look closely: how much bigger or smaller does the number get each time?"
+   ],
+   "style": "Tipp"
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Selbsteinschätzung",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 10 pt #6b7385"
+   ],
+   "source": [
+    "So ist es mir gegangen:"
+   ],
+   "translation": [
+    "How did it go?"
+   ]
+  },
+  {
+   "key": "text/213/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Rechenblatt",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #6b7385"
+   ],
+   "source": [
+    "Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Rebhalde School"
+   ]
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #2f6db5"
+   ],
+   "source": [
+    "Mathematik · Zahlenraum bis 20 · 1. Klasse"
+   ],
+   "translation": [
+    "Maths · Numbers to 20 · Grade 1"
+   ]
+  },
+  {
+   "key": "text/221/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Hinweis Lösungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #2f6db5"
+   ],
+   "source": [
+    "Lösungen für die Lehrperson"
+   ],
+   "translation": [
+    "Answers for the teacher"
+   ]
+  },
+  {
+   "key": "text/222/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 30 pt fett #ee7a22"
+   ],
+   "source": [
+    "Lösungen"
+   ],
+   "translation": [
+    "Answers"
+   ]
+  },
+  {
+   "key": "text/223/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 10.5 pt #2f6db5"
+   ],
+   "source": [
+    "Plus und Minus · Rechenmauern · Zahlenhäuser"
+   ],
+   "translation": [
+    "Plus and minus · Number walls · Number houses"
+   ]
+  },
+  {
+   "key": "text/227/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Rechne."
+   ],
+   "translation": [
+    "Work it out."
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/338/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Rechenmauern"
+   ],
+   "translation": [
+    "Number walls"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/365/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Zahlenhäuser"
+   ],
+   "translation": [
+    "Number houses"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/412/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 12.5 pt fett #253047"
+   ],
+   "source": [
+    "Wie geht es weiter?"
+   ],
+   "translation": [
+    "What comes next?"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/450/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Tipp",
+   "info": "Mengentext 48×30 mm",
+   "runs": [
+    "Sniglet 13 pt fett #2f6db5"
+   ],
+   "source": [
+    "Tipp"
+   ],
+   "translation": [
+    "Tip"
+   ],
+   "style": "Tipp Titel"
+  },
+  {
+   "key": "text/450/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Tipp",
+   "info": "Mengentext 48×30 mm",
+   "runs": [
+    "Lexend 10 pt #253047"
+   ],
+   "source": [
+    "Schau genau: Um wie viel wird die Zahl jedes Mal grösser oder kleiner?"
+   ],
+   "translation": [
+    "Look closely: how much bigger or smaller does the number get each time?"
+   ],
+   "style": "Tipp"
+  },
+  {
+   "key": "text/452/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Lösungen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Lexend 9 pt #6b7385"
+   ],
+   "source": [
+    "Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Rebhalde School"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rechenblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Rechenblatt",
+   "translation": "Worksheet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Eichhörnchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Eichhörnchen",
+   "translation": "Squirrel",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Content",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfband",
+   "translation": "Header band",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Header",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feld Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Name",
+   "translation": "Name field",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Writing line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Feld Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Datum",
+   "translation": "Date field",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Nummer Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer Kreis",
+   "translation": "Number circle",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Number",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufgabe",
+   "translation": "Task",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rechnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Rechnung",
+   "translation": "Sum",
+   "info": "Text (72×)"
+  },
+  {
+   "key": "name/Rechenzeichen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rechenzeichen",
+   "translation": "Operator",
+   "info": "Text (72×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Box",
+   "info": "Rechteck (54×)"
+  },
+  {
+   "key": "name/Stein",
+   "kind": "name",
+   "page": 1,
+   "source": "Stein",
+   "translation": "Brick",
+   "info": "Rechteck (24×)"
+  },
+  {
+   "key": "name/Zahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Zahl",
+   "translation": "Number",
+   "info": "Text (52×)"
+  },
+  {
+   "key": "name/Dach",
+   "kind": "name",
+   "page": 1,
+   "source": "Dach",
+   "translation": "Roof",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Dachzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Dachzahl",
+   "translation": "Roof number",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zimmer",
+   "kind": "name",
+   "page": 1,
+   "source": "Zimmer",
+   "translation": "Room",
+   "info": "Rechteck (40×)"
+  },
+  {
+   "key": "name/Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld",
+   "translation": "Field",
+   "info": "Rechteck (18×)"
+  },
+  {
+   "key": "name/Tipp Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Tipp Feld",
+   "translation": "Tip box",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Tipp",
+   "kind": "name",
+   "page": 1,
+   "source": "Tipp",
+   "translation": "Tip",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Selbsteinschätzung",
+   "kind": "name",
+   "page": 1,
+   "source": "Selbsteinschätzung",
+   "translation": "Self-assessment",
+   "info": "Text"
+  },
+  {
+   "key": "name/Smiley",
+   "kind": "name",
+   "page": 1,
+   "source": "Smiley",
+   "translation": "Smiley",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Gesicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Gesicht",
+   "translation": "Face",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Auge",
+   "kind": "name",
+   "page": 1,
+   "source": "Auge",
+   "translation": "Eye",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Mund",
+   "kind": "name",
+   "page": 1,
+   "source": "Mund",
+   "translation": "Mouth",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Lösungen",
+   "kind": "name",
+   "page": 2,
+   "source": "Lösungen",
+   "translation": "Answers",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hinweis Lösungen",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis Lösungen",
+   "translation": "Answers note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lösung",
+   "kind": "name",
+   "page": 2,
+   "source": "Lösung",
+   "translation": "Answer",
+   "info": "Text (42×)"
+  },
+  {
+   "key": "style/paragraph/Aufgabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufgabe",
+   "translation": "Task"
+  },
+  {
+   "key": "style/paragraph/Tipp Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tipp Titel",
+   "translation": "Tip title"
+  },
+  {
+   "key": "style/paragraph/Tipp",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tipp",
+   "translation": "Tip"
+  }
+ ]
+}

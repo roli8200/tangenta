@@ -173,7 +173,7 @@ QStringList errorCorrectionLabels()
     return {QObject::tr("L – 7 %"), QObject::tr("M – 15 %"), QObject::tr("Q – 25 %"), QObject::tr("H – 30 %")};
 }
 
-Matrix encode(const QString& text, int errorCorrection, QString* error)
+Matrix encode(const QString& text, int errorCorrection, QString* error, bool boost)
 {
     static const qrcodegen::QrCode::Ecc levels[] = {qrcodegen::QrCode::Ecc::LOW, qrcodegen::QrCode::Ecc::MEDIUM,
                                                     qrcodegen::QrCode::Ecc::QUARTILE, qrcodegen::QrCode::Ecc::HIGH};
@@ -185,9 +185,13 @@ Matrix encode(const QString& text, int errorCorrection, QString* error)
     }
     try {
         const QByteArray utf8 = text.toUtf8();
-        const qrcodegen::QrCode code = qrcodegen::QrCode::encodeText(utf8.constData(), levels[std::clamp(errorCorrection, 0, 3)]);
+        const qrcodegen::QrCode::Ecc level = levels[std::clamp(errorCorrection, 0, 3)];
+        const qrcodegen::QrCode code = boost ? qrcodegen::QrCode::encodeText(utf8.constData(), level)
+                                             : qrcodegen::QrCode::encodeSegments({qrcodegen::QrSegment::makeBytes(std::vector<std::uint8_t>(utf8.begin(), utf8.end()))},
+                                                                                 level, 1, 40, -1, false);
         m.size = code.getSize();
         m.version = code.getVersion();
+        m.errorCorrection = static_cast<int>(code.getErrorCorrectionLevel());
         m.dark.resize(std::size_t(m.size * m.size));
         for (int y = 0; y < m.size; ++y)
             for (int x = 0; x < m.size; ++x)
@@ -200,28 +204,10 @@ Matrix encode(const QString& text, int errorCorrection, QString* error)
     return m;
 }
 
-} // namespace qr
-
-namespace {
-
-const QString kData = QStringLiteral("qrData");
-const QString kEcc = QStringLiteral("qrEcc");
-const QString kShape = QStringLiteral("qrShape");
-const QString kQuiet = QStringLiteral("qrQuiet");
-const QString kBackground = QStringLiteral("qrBackground");
-const QString kEdit = QStringLiteral("qrEdit");
-
-const char* const kKindNames[] = {"url", "text", "email", "phone", "sms", "wifi", "contact"};
-
-bool inFinder(int x, int y, int n)
-{
-    return (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
-}
-
 // Umriss aller dunklen Module als geschlossene Polygone (Kanten zwischen dunkel und hell,
 // im Uhrzeigersinn um jedes dunkle Feld). Löcher laufen dadurch gegenläufig: mit WindingFill
 // entstehen saubere Flächen ohne Haarlinien zwischen Nachbarmodulen.
-QPainterPath traceModules(const qr::Matrix& m, const std::function<bool(int, int)>& include,
+QPainterPath traceModules(const Matrix& m, const std::function<bool(int, int)>& include,
                           const std::function<QPointF(int, int)>& corner)
 {
     using Pt = std::pair<int, int>;
@@ -278,6 +264,24 @@ QPainterPath traceModules(const qr::Matrix& m, const std::function<bool(int, int
     return path;
 }
 
+} // namespace qr
+
+namespace {
+
+const QString kData = QStringLiteral("qrData");
+const QString kEcc = QStringLiteral("qrEcc");
+const QString kShape = QStringLiteral("qrShape");
+const QString kQuiet = QStringLiteral("qrQuiet");
+const QString kBackground = QStringLiteral("qrBackground");
+const QString kEdit = QStringLiteral("qrEdit");
+
+const char* const kKindNames[] = {"url", "text", "email", "phone", "sms", "wifi", "contact"};
+
+bool inFinder(int x, int y, int n)
+{
+    return (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+}
+
 } // namespace
 
 QrCodeObject::QrCodeObject()
@@ -326,7 +330,7 @@ QPainterPath QrCodeObject::localPath() const
     const double mh = m_size.height() / (n + 2 * m_quiet);
     auto corner = [&](int x, int y) { return QPointF((x + m_quiet) * mw, (y + m_quiet) * mh); };
     if (m_shape == Shape::Squares)
-        return traceModules(m, [](int, int) { return true; }, corner);
+        return qr::traceModules(m, [](int, int) { return true; }, corner);
 
     // Punkte: Datenmodule als Kreise, die drei Suchmuster als abgerundete Quadrate
     // Gerade-ungerade: Ring = äusseres minus inneres Quadrat, der Kern darin wieder gefüllt

@@ -1,0 +1,689 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Reel-Titelbilder-Rezepte.vte",
+  "sourceHash": "95158d9b1bec8c65",
+  "language": "fr",
+  "title": {
+    "source": "Instagram-Reel-Titelbilder – Rezepte",
+    "translation": "Couvertures de Reels Instagram – Recettes"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 24 pt fett Sperrung 140 #fff6e8"
+      ],
+      "source": [
+        "REZEPT 1"
+      ],
+      "translation": [
+        "RECETTE 1"
+      ],
+      "style": "Etikett Text"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster 33 pt #fff6e8"
+      ],
+      "source": [
+        "Küche am Bach"
+      ],
+      "translation": [
+        "Cuisine du Val"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 21 pt fett Sperrung 160 #3f7d20"
+      ],
+      "source": [
+        "VEGETARISCH  ·  FRÜHLING"
+      ],
+      "translation": [
+        "VÉGÉTARIEN  ·  PRINTEMPS"
+      ],
+      "style": "Dachzeile"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster 84 pt #e4572e"
+      ],
+      "source": [
+        "Frühlings-Risotto"
+      ],
+      "translation": [
+        "Risotto printanier"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 28.5 pt fett #26331a"
+      ],
+      "source": [
+        "35 Min."
+      ],
+      "translation": [
+        "35 min"
+      ],
+      "style": "Zeit"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 28.5 pt fett #26331a"
+      ],
+      "source": [
+        "4 Portionen"
+      ],
+      "translation": [
+        "4 portions"
+      ],
+      "style": "Zeit"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Rezept 1",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 22.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Sicherer Bereich 1080 × 1350 px (Profilraster)"
+      ],
+      "translation": [
+        "Zone sûre 1080 × 1350 px (grille du profil)"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 24 pt fett Sperrung 140 #fff6e8"
+      ],
+      "source": [
+        "REZEPT 2"
+      ],
+      "translation": [
+        "RECETTE 2"
+      ],
+      "style": "Etikett Text"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster 33 pt #fff6e8"
+      ],
+      "source": [
+        "Küche am Bach"
+      ],
+      "translation": [
+        "Cuisine du Val"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 21 pt fett Sperrung 160 #3f7d20"
+      ],
+      "source": [
+        "BACKEN  ·  SPÄTSOMMER"
+      ],
+      "translation": [
+        "PÂTISSERIE  ·  FIN D’ÉTÉ"
+      ],
+      "style": "Dachzeile"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster 84 pt #e4572e"
+      ],
+      "source": [
+        "Zwetschgenwähe"
+      ],
+      "translation": [
+        "Tarte aux pruneaux"
+      ],
+      "style": "Titel",
+      "scale": 0.86
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 28.5 pt fett #26331a"
+      ],
+      "source": [
+        "60 Min."
+      ],
+      "translation": [
+        "60 min"
+      ],
+      "style": "Zeit"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 28.5 pt fett #26331a"
+      ],
+      "source": [
+        "8 Stücke"
+      ],
+      "translation": [
+        "8 parts"
+      ],
+      "style": "Zeit"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rezept 2",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 22.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Sicherer Bereich 1080 × 1350 px (Profilraster)"
+      ],
+      "translation": [
+        "Zone sûre 1080 × 1350 px (grille du profil)"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 24 pt fett Sperrung 140 #fff6e8"
+      ],
+      "source": [
+        "REZEPT 3"
+      ],
+      "translation": [
+        "RECETTE 3"
+      ],
+      "style": "Etikett Text"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster 33 pt #fff6e8"
+      ],
+      "source": [
+        "Küche am Bach"
+      ],
+      "translation": [
+        "Cuisine du Val"
+      ],
+      "style": "Absender"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 21 pt fett Sperrung 160 #3f7d20"
+      ],
+      "source": [
+        "FRÜHSTÜCK  ·  OHNE KOCHEN"
+      ],
+      "translation": [
+        "PETIT-DÉJEUNER  ·  SANS CUISSON"
+      ],
+      "style": "Dachzeile"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lobster 84 pt #e4572e"
+      ],
+      "source": [
+        "Bircher-Müesli"
+      ],
+      "translation": [
+        "Birchermüesli"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 28.5 pt fett #26331a"
+      ],
+      "source": [
+        "10 Min."
+      ],
+      "translation": [
+        "10 min"
+      ],
+      "style": "Zeit"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 28.5 pt fett #26331a"
+      ],
+      "source": [
+        "2 Portionen"
+      ],
+      "translation": [
+        "2 portions"
+      ],
+      "style": "Zeit"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Rezept 3",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 22.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Sicherer Bereich 1080 × 1350 px (Profilraster)"
+      ],
+      "translation": [
+        "Zone sûre 1080 × 1350 px (grille du profil)"
+      ],
+      "style": "Hinweis Hilfslinien"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "names/Rezept {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Rezept {}",
+      "translation": "Recette {}",
+      "info": "Namensmuster für 3 Objekte (Rezept 1 … Rezept 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Mise en page",
+      "info": "Ebene (3×)"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "Bild (3×)"
+    },
+    {
+      "key": "name/Abdunklung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung oben",
+      "translation": "Assombrissement haut",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Etikett Serie",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Serie",
+      "translation": "Étiquette série",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Texte étiquette",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Etikett Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Absender",
+      "translation": "Étiquette marque",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Marque",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Titelkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelkarte",
+      "translation": "Carte titre",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachzeile",
+      "translation": "Surtitre",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Symbol Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Zeit",
+      "translation": "Icône durée",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Zifferblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Zifferblatt",
+      "translation": "Cadran",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Zeiger",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiger",
+      "translation": "Aiguille",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Durée",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Symbol Portionen",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Portionen",
+      "translation": "Icône portions",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Teller",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller",
+      "translation": "Assiette",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Tellermitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Tellermitte",
+      "translation": "Centre de l’assiette",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Portionen",
+      "kind": "name",
+      "page": 1,
+      "source": "Portionen",
+      "translation": "Portions",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Nummer Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Kreis",
+      "translation": "Cercle numéro",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Nummer Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Ring",
+      "translation": "Anneau numéro",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Numéro",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 1,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Repères (ne pas imprimer)",
+      "info": "Ebene (3×)"
+    },
+    {
+      "key": "name/Sichere Zone",
+      "kind": "name",
+      "page": 1,
+      "source": "Sichere Zone",
+      "translation": "Zone sûre",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Randzone oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone oben",
+      "translation": "Zone marge haut",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Randzone unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone unten",
+      "translation": "Zone marge bas",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Remarque repères",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "style/paragraph/Etikett Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Etikett Text",
+      "translation": "Texte étiquette"
+    },
+    {
+      "key": "style/paragraph/Absender",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Absender",
+      "translation": "Marque"
+    },
+    {
+      "key": "style/paragraph/Dachzeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Dachzeile",
+      "translation": "Surtitre"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Titre"
+    },
+    {
+      "key": "style/paragraph/Zeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zeit",
+      "translation": "Durée"
+    },
+    {
+      "key": "style/paragraph/Nummer",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Nummer",
+      "translation": "Numéro"
+    },
+    {
+      "key": "style/paragraph/Hinweis Hilfslinien",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Hinweis Hilfslinien",
+      "translation": "Remarque repères"
+    }
+  ]
+}

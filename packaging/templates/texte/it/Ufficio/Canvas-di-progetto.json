@@ -1,0 +1,1037 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Projekt-Canvas.vte",
+ "sourceHash": "ea219946b401e077",
+ "language": "it",
+ "title": {
+  "source": "Projekt-Canvas",
+  "translation": "Canvas di progetto"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 9 pt fett Sperrung 240 #7b8089"
+   ],
+   "source": [
+    "PROJEKT-CANVAS"
+   ],
+   "translation": [
+    "CANVAS DI PROGETTO"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Projekttitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Reenie Beanie 46 pt #353a42"
+   ],
+   "source": [
+    "Repair-Café Talacker"
+   ],
+   "translation": [
+    "Repair Café Ai Pioppi"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Stand",
+   "info": "Grafiktext",
+   "runs": [
+    "Reenie Beanie 22 pt #353a42"
+   ],
+   "source": [
+    "Stand: 3. März [YYYY]"
+   ],
+   "translation": [
+    "Stato: 3 marzo [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Beteiligte",
+   "info": "Grafiktext",
+   "runs": [
+    "Reenie Beanie 22 pt #353a42"
+   ],
+   "source": [
+    "Mirjam, Jonas, Elif und Paul"
+   ],
+   "translation": [
+    "Miriam, Jonas, Elif e Paolo"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "ZIEL"
+   ],
+   "translation": [
+    "OBIETTIVO"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Was wollen wir erreichen?"
+   ],
+   "translation": [
+    "Che cosa vogliamo ottenere?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "ZIELGRUPPE"
+   ],
+   "translation": [
+    "DESTINATARI"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Für wen machen wir das?"
+   ],
+   "translation": [
+    "Per chi lo facciamo?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "NUTZEN"
+   ],
+   "translation": [
+    "BENEFICI"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Was haben die anderen davon?"
+   ],
+   "translation": [
+    "Che cosa ci guadagnano gli altri?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "ERGEBNIS"
+   ],
+   "translation": [
+    "RISULTATO"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Was liefern wir am Schluss ab?"
+   ],
+   "translation": [
+    "Che cosa consegniamo alla fine?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "TEAM"
+   ],
+   "translation": [
+    "TEAM"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Wer macht mit, wer entscheidet?"
+   ],
+   "translation": [
+    "Chi partecipa, chi decide?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "RESSOURCEN"
+   ],
+   "translation": [
+    "RISORSE"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Was brauchen wir?"
+   ],
+   "translation": [
+    "Di che cosa abbiamo bisogno?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "MEILENSTEINE"
+   ],
+   "translation": [
+    "TAPPE"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Wann ist was fertig?"
+   ],
+   "translation": [
+    "Che cosa sarà pronto, e quando?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "RISIKEN"
+   ],
+   "translation": [
+    "RISCHI"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Was kann schiefgehen – und was tun wir dann?"
+   ],
+   "translation": [
+    "Che cosa può andare storto – e cosa facciamo allora?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Feldtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 10 pt fett Sperrung 140 #353a42"
+   ],
+   "source": [
+    "KOSTEN"
+   ],
+   "translation": [
+    "COSTI"
+   ],
+   "style": "Feldtitel"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Leitfrage",
+   "info": "Grafiktext",
+   "runs": [
+    "Noto Sans 8.5 pt kursiv #7b8089"
+   ],
+   "source": [
+    "Mit welchem Budget rechnen wir?"
+   ],
+   "translation": [
+    "Con quale budget contiamo?"
+   ],
+   "style": "Leitfrage"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Ab September monatlich ein Repair-Café"
+   ],
+   "translation": [
+    "Da settembre un Repair Café al mese"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Flicken statt wegwerfen"
+   ],
+   "translation": [
+    "Riparare invece di buttare"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Familien im Quartier"
+   ],
+   "translation": [
+    "Famiglie del quartiere"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Ältere Menschen"
+   ],
+   "translation": [
+    "Persone anziane"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Weniger Abfall"
+   ],
+   "translation": [
+    "Meno rifiuti"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Nachbarn lernen sich kennen"
+   ],
+   "translation": [
+    "I vicini si conoscono"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "10 Anlässe pro Jahr"
+   ],
+   "translation": [
+    "10 incontri all’anno"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Ablauf und Checkliste"
+   ],
+   "translation": [
+    "Svolgimento e lista di controllo"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Leitung: Mirjam Huber"
+   ],
+   "translation": [
+    "Guida: Miriam Guidi"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "6 Freiwillige mit Handwerk"
+   ],
+   "translation": [
+    "6 volontari con manualità"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Raum mit Strom und Licht"
+   ],
+   "translation": [
+    "Sala con corrente e luce"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Werkzeug aus Spenden"
+   ],
+   "translation": [
+    "Attrezzi donati"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Mai: Team komplett"
+   ],
+   "translation": [
+    "Maggio: team completo"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Juni: Raum und Termine fix"
+   ],
+   "translation": [
+    "Giugno: sala e date fissate"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "August: Werbung im Quartier"
+   ],
+   "translation": [
+    "Agosto: pubblicità nel quartiere"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "September: erster Anlass"
+   ],
+   "translation": [
+    "Settembre: primo incontro"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Zu wenig Freiwillige? Betriebe anfragen"
+   ],
+   "translation": [
+    "Pochi volontari? Chiedere agli artigiani"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Haftung klären, Merkblatt aufhängen"
+   ],
+   "translation": [
+    "Chiarire chi risponde dei danni"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Budget: CHF 1800 pro Jahr"
+   ],
+   "translation": [
+    "Budget: CHF 1800 all’anno"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Projekt-Canvas",
+   "object": "Haftnotiz Text",
+   "info": "Mengentext 29.6×29 mm",
+   "runs": [
+    "Reenie Beanie 19 pt #353a42"
+   ],
+   "source": [
+    "Werkzeug CHF 600, Werbung CHF 300"
+   ],
+   "translation": [
+    "Attrezzi CHF 600, pubblicità CHF 300"
+   ],
+   "style": "Haftnotiz"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Projekt-Canvas",
+   "kind": "name",
+   "page": 1,
+   "source": "Projekt-Canvas",
+   "translation": "Canvas di progetto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Whiteboard",
+   "kind": "name",
+   "page": 1,
+   "source": "Whiteboard",
+   "translation": "Lavagna bianca",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Raster",
+   "translation": "Griglia",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Markerlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Markerlinie",
+   "translation": "Linea a pennarello",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Cornice",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Beschriftung",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftung",
+   "translation": "Scritte",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Projekttitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Projekttitel",
+   "translation": "Titolo progetto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stand",
+   "kind": "name",
+   "page": 1,
+   "source": "Stand",
+   "translation": "Stato",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beteiligte",
+   "kind": "name",
+   "page": 1,
+   "source": "Beteiligte",
+   "translation": "Partecipanti",
+   "info": "Text"
+  },
+  {
+   "key": "name/Nummer Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer Kreis",
+   "translation": "Cerchio numero",
+   "info": "Ellipse (9×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numero",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Feldtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldtitel",
+   "translation": "Titolo campo",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Leitfrage",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitfrage",
+   "translation": "Domanda guida",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "name/Haftnotizen",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotizen",
+   "translation": "Foglietti adesivi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Notiz Ziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Ziel",
+   "translation": "Nota obiettivo",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Haftnotiz",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz",
+   "translation": "Foglietto adesivo",
+   "info": "Rechteck (20×)"
+  },
+  {
+   "key": "name/Haftnotiz Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Haftnotiz Text",
+   "translation": "Testo foglietto",
+   "info": "Text (20×)"
+  },
+  {
+   "key": "name/Platz für Haftnotiz",
+   "kind": "name",
+   "page": 1,
+   "source": "Platz für Haftnotiz",
+   "translation": "Spazio per un foglietto",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Plus",
+   "kind": "name",
+   "page": 1,
+   "source": "Plus",
+   "translation": "Più",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Notiz Zielgruppe",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Zielgruppe",
+   "translation": "Nota destinatari",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Notiz Nutzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Nutzen",
+   "translation": "Nota benefici",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Notiz Ergebnis",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Ergebnis",
+   "translation": "Nota risultato",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Notiz Team",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Team",
+   "translation": "Nota team",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Notiz Ressourcen",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Ressourcen",
+   "translation": "Nota risorse",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Notiz Meilensteine",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Meilensteine",
+   "translation": "Nota tappe",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Notiz Risiken",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Risiken",
+   "translation": "Nota rischi",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Notiz Kosten",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Kosten",
+   "translation": "Nota costi",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "style/paragraph/Feldtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldtitel",
+   "translation": "Titolo campo"
+  },
+  {
+   "key": "style/paragraph/Leitfrage",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leitfrage",
+   "translation": "Domanda guida"
+  },
+  {
+   "key": "style/paragraph/Haftnotiz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Haftnotiz",
+   "translation": "Foglietto adesivo"
+  }
+ ]
+}

@@ -1,0 +1,629 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Flohmarkt.vte",
+  "sourceHash": "9bfe57959632e2be",
+  "language": "it",
+  "title": {
+    "source": "Plakat Quartier-Flohmarkt",
+    "translation": "Manifesto – Mercatino delle pulci di quartiere"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 15 pt fett Sperrung 300 #F6EEDC"
+      ],
+      "source": [
+        "QUARTIERVEREIN ROSENGARTEN LÄDT EIN"
+      ],
+      "translation": [
+        "IL QUARTIERE DEL ROSETO VI INVITA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 15 pt fett Sperrung 200 #2A211C"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SABATO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Ultra 40 pt #A8322D"
+      ],
+      "source": [
+        "8. Mai"
+      ],
+      "translation": [
+        "8 maggio"
+      ],
+      "align": "center",
+      "scale": 0.75
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Special Elite 15 pt #2A211C"
+      ],
+      "source": [
+        "9 bis 16 Uhr"
+      ],
+      "translation": [
+        "dalle 9 alle 16"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Ultra 91 pt #A8322D"
+      ],
+      "source": [
+        "FLOHMARKT"
+      ],
+      "translation": [
+        "MERCATINO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Special Elite 22 pt #2A211C"
+      ],
+      "source": [
+        "Stöbern · Feilschen · Finden"
+      ],
+      "translation": [
+        "Cercare · Trattare · Trovare"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Titel WO",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 14 pt fett Sperrung 250 #1F5C5A"
+      ],
+      "source": [
+        "WO"
+      ],
+      "translation": [
+        "DOVE"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info WO",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Schulhausplatz"
+      ],
+      "translation": [
+        "Piazzale delle scuole"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info WO",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Rosengarten"
+      ],
+      "translation": [
+        "Roseto"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/19/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info WO",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Rosenweg 12, 8907 Talmatt"
+      ],
+      "translation": [
+        "Via Roseto 12, 6600 Locarno"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Titel MITMACHEN",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 14 pt fett Sperrung 250 #1F5C5A"
+      ],
+      "source": [
+        "MITMACHEN"
+      ],
+      "translation": [
+        "PARTECIPARE"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info MITMACHEN",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Standplatz gratis für alle"
+      ],
+      "translation": [
+        "Bancarella gratuita per"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info MITMACHEN",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "aus dem Quartier,"
+      ],
+      "translation": [
+        "chi abita nel quartiere,"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info MITMACHEN",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Anmeldung bis 29. April"
+      ],
+      "translation": [
+        "iscrizione entro il 29 aprile"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info Titel DAZU",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 14 pt fett Sperrung 250 #1F5C5A"
+      ],
+      "source": [
+        "DAZU"
+      ],
+      "translation": [
+        "INOLTRE"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info DAZU",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Kaffee und Kuchen,"
+      ],
+      "translation": [
+        "Caffè e torte,"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/24/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info DAZU",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "Kinderecke – bei Regen"
+      ],
+      "translation": [
+        "angolo bimbi – se piove"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/24/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Info DAZU",
+      "info": "Mengentext 78.3333×40 mm",
+      "runs": [
+        "Rokkitt 17 pt #2A211C"
+      ],
+      "source": [
+        "in der Turnhalle"
+      ],
+      "translation": [
+        "in palestra"
+      ],
+      "style": "Info"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kontakt",
+      "info": "Mengentext 210×16 mm",
+      "runs": [
+        "Rokkitt 14 pt fett #E3A82B",
+        "Rokkitt 14 pt #F6EEDC"
+      ],
+      "source": [
+        "Anmeldung und Fragen: ",
+        "Quartierverein Rosengarten · 044 555 19 70"
+      ],
+      "translation": [
+        "Iscrizioni e domande: ",
+        "Quartiere del Roseto · 091 555 19 70"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kontakt",
+      "info": "Mengentext 210×16 mm",
+      "runs": [
+        "Rokkitt 14 pt #F6EEDC"
+      ],
+      "source": [
+        "flohmarkt@qv-rosengarten.ch · qv-rosengarten.ch"
+      ],
+      "translation": [
+        "mercatino@quartiere-roseto.ch · quartiere-roseto.ch"
+      ]
+    },
+    {
+      "key": "qr/29/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "QR-Code Anmeldung",
+      "info": "QR-Code (url): url",
+      "source": "https://qv-rosengarten.ch/flohmarkt",
+      "translation": "https://quartiere-roseto.ch/mercatino"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Manifesto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Flohmarkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Flohmarkt",
+      "translation": "Foto mercatino",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Sfumatura in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Markisenkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Markisenkante",
+      "translation": "Bordo tendone",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Riga di testa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schatten",
+      "kind": "name",
+      "page": 1,
+      "source": "Schatten",
+      "translation": "Ombra",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Datumsschild",
+      "kind": "name",
+      "page": 1,
+      "source": "Datumsschild",
+      "translation": "Bollino data",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schild Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Ring",
+      "translation": "Anello bollino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag",
+      "translation": "Giorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Orario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern",
+      "translation": "Stella",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Linie oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie oben",
+      "translation": "Linea in alto",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Info Titel WO",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Titel WO",
+      "translation": "Titolo info DOVE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info WO",
+      "kind": "name",
+      "page": 1,
+      "source": "Info WO",
+      "translation": "Info DOVE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Titel MITMACHEN",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Titel MITMACHEN",
+      "translation": "Titolo info PARTECIPARE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info MITMACHEN",
+      "kind": "name",
+      "page": 1,
+      "source": "Info MITMACHEN",
+      "translation": "Info PARTECIPARE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Separatore",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Info Titel DAZU",
+      "kind": "name",
+      "page": 1,
+      "source": "Info Titel DAZU",
+      "translation": "Titolo info INOLTRE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info DAZU",
+      "kind": "name",
+      "page": 1,
+      "source": "Info DAZU",
+      "translation": "Info INOLTRE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Fascia in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Anmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code Anmeldung",
+      "translation": "Codice QR iscrizione",
+      "info": "QR-Code"
+    },
+    {
+      "key": "style/paragraph/Info",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Info",
+      "translation": "Info"
+    }
+  ]
+}

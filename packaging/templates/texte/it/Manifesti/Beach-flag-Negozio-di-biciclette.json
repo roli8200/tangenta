@@ -1,0 +1,349 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Beachflag-Velohaendler.vte",
+ "sourceHash": "a743f066992843cd",
+ "language": "it",
+ "title": {
+  "source": "Beachflag – Velohändler Testtage",
+  "translation": "Beach flag – Giornate di prova di un negozio di bici"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Marke 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 300 pt #e6ff00"
+   ],
+   "source": [
+    "VELO"
+   ],
+   "translation": [
+    "CICLI"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Marke 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 300 pt #ffffff"
+   ],
+   "source": [
+    "GISLER"
+   ],
+   "translation": [
+    "GIANOLA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Schlagwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 700 pt #e6ff00"
+   ],
+   "source": [
+    "TESTTAGE"
+   ],
+   "translation": [
+    "TEST BICI"
+   ],
+   "style": "Schlagwort"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 270 pt #ffffff"
+   ],
+   "source": [
+    "Sa/So 10./11. April 2027"
+   ],
+   "translation": [
+    "Sa/do 10/11 aprile 2027"
+   ],
+   "style": "Datum"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Angebot",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 170 pt #e6ff00"
+   ],
+   "source": [
+    "E-Bikes · Gravel · Mountainbikes"
+   ],
+   "translation": [
+    "E-bike · Gravel · Mountain bike"
+   ],
+   "style": "Angebot"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Web",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 130 pt #ffffff"
+   ],
+   "source": [
+    "Gratis Probe fahren · velo-gisler.ch"
+   ],
+   "translation": [
+    "Prove gratuite · cicli-gianola.ch"
+   ],
+   "style": "Web"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Beachflag",
+   "object": "Hinweis Tunnel",
+   "info": "Grafiktext",
+   "runs": [
+    "Russo One 60 pt #e0007a"
+   ],
+   "source": [
+    "Stangentunnel 70 mm – hier keine Inhalte"
+   ],
+   "translation": [
+    "Tasca per asta 70 mm – nessun contenuto qui"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Beachflag",
+   "kind": "name",
+   "page": 1,
+   "source": "Beachflag",
+   "translation": "Beach flag",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Fahne",
+   "kind": "name",
+   "page": 1,
+   "source": "Fahne",
+   "translation": "Bandiera",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Fahnenfläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Fahnenfläche",
+   "translation": "Superficie bandiera",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Segel mit Rad",
+   "kind": "name",
+   "page": 1,
+   "source": "Segel mit Rad",
+   "translation": "Vela con ruota",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Segelform",
+   "kind": "name",
+   "page": 1,
+   "source": "Segelform",
+   "translation": "Forma a vela",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Mountainbike-Rad",
+   "kind": "name",
+   "page": 1,
+   "source": "Mountainbike-Rad",
+   "translation": "Ruota di mountain bike",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Testo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Logostrich",
+   "kind": "name",
+   "page": 1,
+   "source": "Logostrich",
+   "translation": "Barra del logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Marke 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke 1",
+   "translation": "Marchio 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Marke 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke 2",
+   "translation": "Marchio 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagwort",
+   "translation": "Slogan",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Data",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angebot",
+   "kind": "name",
+   "page": 1,
+   "source": "Angebot",
+   "translation": "Offerta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Web",
+   "kind": "name",
+   "page": 1,
+   "source": "Web",
+   "translation": "Web",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Linee guida (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittkontur",
+   "translation": "Contorno di taglio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Stangentunnel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stangentunnel",
+   "translation": "Tasca per asta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tunnelnaht",
+   "kind": "name",
+   "page": 1,
+   "source": "Tunnelnaht",
+   "translation": "Cucitura della tasca",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Sichere Zone",
+   "kind": "name",
+   "page": 1,
+   "source": "Sichere Zone",
+   "translation": "Area sicura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hinweis Tunnel",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Tunnel",
+   "translation": "Nota tasca per asta",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Schlagwort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagwort",
+   "translation": "Slogan"
+  },
+  {
+   "key": "style/paragraph/Datum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Datum",
+   "translation": "Data"
+  },
+  {
+   "key": "style/paragraph/Angebot",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angebot",
+   "translation": "Offerta"
+  },
+  {
+   "key": "style/paragraph/Web",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Web",
+   "translation": "Web"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marchio"
+  }
+ ]
+}

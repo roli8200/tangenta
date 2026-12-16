@@ -1,0 +1,2557 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Etiketten/Etiketten-Gefrierdosen.vte",
+  "sourceHash": "470061ff20430ce3",
+  "language": "fr",
+  "title": {
+    "source": "Gefrierdosen-Etiketten",
+    "translation": "Étiquettes pour boîtes de congélation"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #C2413B"
+      ],
+      "source": [
+        "FLEISCH"
+      ],
+      "translation": [
+        "VIANDE"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Rindsvoressen"
+      ],
+      "translation": [
+        "Ragoût de bœuf"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #C2413B"
+      ],
+      "source": [
+        "FLEISCH"
+      ],
+      "translation": [
+        "VIANDE"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #C2413B"
+      ],
+      "source": [
+        "FLEISCH"
+      ],
+      "translation": [
+        "VIANDE"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #E07B26"
+      ],
+      "source": [
+        "GEFLÜGEL"
+      ],
+      "translation": [
+        "VOLAILLE"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Pouletbrüstli, mariniert"
+      ],
+      "translation": [
+        "Blancs de poulet marinés"
+      ]
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #E07B26"
+      ],
+      "source": [
+        "GEFLÜGEL"
+      ],
+      "translation": [
+        "VOLAILLE"
+      ]
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #E07B26"
+      ],
+      "source": [
+        "GEFLÜGEL"
+      ],
+      "translation": [
+        "VOLAILLE"
+      ]
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/211/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/213/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/241/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #2F6FA8"
+      ],
+      "source": [
+        "FISCH"
+      ],
+      "translation": [
+        "POISSON"
+      ]
+    },
+    {
+      "key": "text/242/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/244/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/246/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/248/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/253/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Lachsfilets"
+      ],
+      "translation": [
+        "Filets de saumon"
+      ]
+    },
+    {
+      "key": "text/255/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/279/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #2F6FA8"
+      ],
+      "source": [
+        "FISCH"
+      ],
+      "translation": [
+        "POISSON"
+      ]
+    },
+    {
+      "key": "text/280/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/282/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/284/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/286/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/314/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #2F6FA8"
+      ],
+      "source": [
+        "FISCH"
+      ],
+      "translation": [
+        "POISSON"
+      ]
+    },
+    {
+      "key": "text/315/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/317/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/319/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/321/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/349/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #4E8A3A"
+      ],
+      "source": [
+        "GEMÜSE"
+      ],
+      "translation": [
+        "LÉGUMES"
+      ]
+    },
+    {
+      "key": "text/350/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/352/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/354/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/356/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/361/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Erbsli und Rüebli"
+      ],
+      "translation": [
+        "Petits pois et carottes"
+      ]
+    },
+    {
+      "key": "text/363/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/387/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #4E8A3A"
+      ],
+      "source": [
+        "GEMÜSE"
+      ],
+      "translation": [
+        "LÉGUMES"
+      ]
+    },
+    {
+      "key": "text/388/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/390/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/392/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/394/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/422/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #4E8A3A"
+      ],
+      "source": [
+        "GEMÜSE"
+      ],
+      "translation": [
+        "LÉGUMES"
+      ]
+    },
+    {
+      "key": "text/423/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/425/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/427/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/429/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/457/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #C59A1E"
+      ],
+      "source": [
+        "SUPPEN & SAUCEN"
+      ],
+      "translation": [
+        "SOUPES & SAUCES"
+      ]
+    },
+    {
+      "key": "text/458/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/460/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/462/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/464/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/469/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Bolognese-Sauce"
+      ],
+      "translation": [
+        "Sauce bolognaise"
+      ]
+    },
+    {
+      "key": "text/471/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/495/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #C59A1E"
+      ],
+      "source": [
+        "SUPPEN & SAUCEN"
+      ],
+      "translation": [
+        "SOUPES & SAUCES"
+      ]
+    },
+    {
+      "key": "text/496/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/498/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/500/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/502/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/530/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #C59A1E"
+      ],
+      "source": [
+        "SUPPEN & SAUCEN"
+      ],
+      "translation": [
+        "SOUPES & SAUCES"
+      ]
+    },
+    {
+      "key": "text/531/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/533/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/535/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/537/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/565/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #8E3B7A"
+      ],
+      "source": [
+        "OBST & BEEREN"
+      ],
+      "translation": [
+        "FRUITS & BAIES"
+      ]
+    },
+    {
+      "key": "text/566/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/568/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/570/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/572/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/577/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Himbeeren aus dem Garten"
+      ],
+      "translation": [
+        "Framboises du jardin"
+      ]
+    },
+    {
+      "key": "text/579/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/603/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #8E3B7A"
+      ],
+      "source": [
+        "OBST & BEEREN"
+      ],
+      "translation": [
+        "FRUITS & BAIES"
+      ]
+    },
+    {
+      "key": "text/604/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/606/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/608/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/610/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/638/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #8E3B7A"
+      ],
+      "source": [
+        "OBST & BEEREN"
+      ],
+      "translation": [
+        "FRUITS & BAIES"
+      ]
+    },
+    {
+      "key": "text/639/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/641/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/643/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/645/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/673/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #8A5A35"
+      ],
+      "source": [
+        "BROT & GEBÄCK"
+      ],
+      "translation": [
+        "PAIN & PÂTISSERIE"
+      ]
+    },
+    {
+      "key": "text/674/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/676/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/678/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/680/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/685/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Zopf, halbiert"
+      ],
+      "translation": [
+        "Tresse, coupée en deux"
+      ]
+    },
+    {
+      "key": "text/687/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/711/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #8A5A35"
+      ],
+      "source": [
+        "BROT & GEBÄCK"
+      ],
+      "translation": [
+        "PAIN & PÂTISSERIE"
+      ]
+    },
+    {
+      "key": "text/712/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/714/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/716/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/718/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/746/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #8A5A35"
+      ],
+      "source": [
+        "BROT & GEBÄCK"
+      ],
+      "translation": [
+        "PAIN & PÂTISSERIE"
+      ]
+    },
+    {
+      "key": "text/747/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/749/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/751/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/753/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/781/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #3E7F7C"
+      ],
+      "source": [
+        "RESTE & GEKOCHTES"
+      ],
+      "translation": [
+        "PLATS & RESTES"
+      ]
+    },
+    {
+      "key": "text/782/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/784/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/786/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/788/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/793/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 11 pt #263238"
+      ],
+      "source": [
+        "Kürbis-Risotto"
+      ],
+      "translation": [
+        "Risotto à la courge"
+      ]
+    },
+    {
+      "key": "text/795/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Beispiel haltbar",
+      "info": "Grafiktext",
+      "runs": [
+        "Gochi Hand 10 pt #263238"
+      ],
+      "source": [
+        "in 6 Monaten"
+      ],
+      "translation": [
+        "d’ici 6 mois"
+      ]
+    },
+    {
+      "key": "text/819/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #3E7F7C"
+      ],
+      "source": [
+        "RESTE & GEKOCHTES"
+      ],
+      "translation": [
+        "PLATS & RESTES"
+      ]
+    },
+    {
+      "key": "text/820/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/822/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/824/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/826/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "text/854/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Gruppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sniglet 8.5 pt fett Sperrung 60 #3E7F7C"
+      ],
+      "source": [
+        "RESTE & GEKOCHTES"
+      ],
+      "translation": [
+        "PLATS & RESTES"
+      ]
+    },
+    {
+      "key": "text/855/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Inhalt",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contenu"
+      ]
+    },
+    {
+      "key": "text/857/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Eingefroren",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Eingefroren"
+      ],
+      "translation": [
+        "Congelé le"
+      ]
+    },
+    {
+      "key": "text/859/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Haltbar bis",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Haltbar bis"
+      ],
+      "translation": [
+        "À consommer"
+      ]
+    },
+    {
+      "key": "text/861/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Etikettenbogen",
+      "object": "Portionen",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans SemiBold 6.2 pt #78858C"
+      ],
+      "source": [
+        "Port."
+      ],
+      "translation": [
+        "Port."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Etikettenbogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikettenbogen",
+      "translation": "Planche d'étiquettes",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen",
+      "translation": "Planche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Fleisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Fleisch",
+      "translation": "Étiquette Viande",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen",
+      "translation": "Cadre",
+      "info": "Rechteck (24×)"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Bandeau d'en-tête",
+      "info": "Rechteck (24×)"
+    },
+    {
+      "key": "name/Farbbalken",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbbalken",
+      "translation": "Barre de couleur",
+      "info": "Rechteck (24×)"
+    },
+    {
+      "key": "name/Schneeflocke",
+      "kind": "name",
+      "page": 1,
+      "source": "Schneeflocke",
+      "translation": "Flocon",
+      "info": "Gruppe (24×)"
+    },
+    {
+      "key": "name/Arm",
+      "kind": "name",
+      "page": 1,
+      "source": "Arm",
+      "translation": "Branche",
+      "info": "Kurve (144×)"
+    },
+    {
+      "key": "name/Zweig",
+      "kind": "name",
+      "page": 1,
+      "source": "Zweig",
+      "translation": "Ramification",
+      "info": "Kurve (288×)"
+    },
+    {
+      "key": "name/Gruppe",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruppe",
+      "translation": "Catégorie",
+      "info": "Text (24×)"
+    },
+    {
+      "key": "name/Inhalt",
+      "kind": "name",
+      "page": 1,
+      "source": "Inhalt",
+      "translation": "Contenu",
+      "info": "Text (24×)"
+    },
+    {
+      "key": "name/Schreiblinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schreiblinie",
+      "translation": "Ligne d'écriture",
+      "info": "Kurve (72×)"
+    },
+    {
+      "key": "name/Eingefroren",
+      "kind": "name",
+      "page": 1,
+      "source": "Eingefroren",
+      "translation": "Congelé le",
+      "info": "Text (24×)"
+    },
+    {
+      "key": "name/Haltbar bis",
+      "kind": "name",
+      "page": 1,
+      "source": "Haltbar bis",
+      "translation": "À consommer",
+      "info": "Text (24×)"
+    },
+    {
+      "key": "name/Portionen",
+      "kind": "name",
+      "page": 1,
+      "source": "Portionen",
+      "translation": "Portions",
+      "info": "Text (24×)"
+    },
+    {
+      "key": "name/Portion",
+      "kind": "name",
+      "page": 1,
+      "source": "Portion",
+      "translation": "Portion",
+      "info": "Ellipse (96×)"
+    },
+    {
+      "key": "name/Beispiel Inhalt",
+      "kind": "name",
+      "page": 1,
+      "source": "Beispiel Inhalt",
+      "translation": "Exemple contenu",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Beispiel Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Beispiel Datum",
+      "translation": "Exemple date",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Beispiel haltbar",
+      "kind": "name",
+      "page": 1,
+      "source": "Beispiel haltbar",
+      "translation": "Exemple à consommer",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Etikett Geflügel",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Geflügel",
+      "translation": "Étiquette Volaille",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Etikett Fisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Fisch",
+      "translation": "Étiquette Poisson",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Etikett Gemüse",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Gemüse",
+      "translation": "Étiquette Légumes",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Etikett Suppen & Saucen",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Suppen & Saucen",
+      "translation": "Étiquette Soupes & sauces",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Etikett Obst & Beeren",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Obst & Beeren",
+      "translation": "Étiquette Fruits & baies",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Etikett Brot & Gebäck",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Brot & Gebäck",
+      "translation": "Étiquette Pain & pâtisserie",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Etikett Reste & Gekochtes",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Reste & Gekochtes",
+      "translation": "Étiquette Plats & restes",
+      "info": "Gruppe (3×)"
+    }
+  ]
+}

@@ -264,6 +264,20 @@ struct Environment {
 
 enum class Quality { Draft, Normal, High };
 
+// Ausgabe in Druck und Export (Stufe 5): das Bild in Ausgabeauflösung, die Kante der Körper als Vektorpfad; für
+// deckende, nicht spiegelnde Szenen auch ganz als Vektorflächen (vereinfacht schattiert)
+struct PrintOutput {
+    enum class Mode { Raster, Vector };
+    Mode mode = Mode::Raster;
+    double dpi = 600.0;      // höchste Auflösung des Bildes (Drucker und Bilder mit weniger: deren Auflösung)
+    int samples = 0;         // Abtastwerte je Bildpunkt, 0 = nach der Qualitätsstufe
+    bool sharpEdges = true;  // Körper mit ihrer Silhouette (Vektorpfad) beschneiden
+
+    QJsonObject toJson() const;
+    static PrintOutput fromJson(const QJsonObject& json);
+    friend bool operator==(const PrintOutput&, const PrintOutput&) = default;
+};
+
 struct Scene {
     QList<Body> bodies;
     Vec3 rotation;  // Grad, ganze Szene um ihre Mitte
@@ -273,6 +287,7 @@ struct Scene {
     Environment environment;
     Quality quality = Quality::Normal;
     bool mutualShadows = true; // Körper beschatten sich gegenseitig
+    PrintOutput output;        // Druck und Export
 
     static QList<Light> defaultLights();
     QJsonObject toJson() const;

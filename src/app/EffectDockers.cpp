@@ -1,4 +1,5 @@
 #include "EffectDockers.h"
+#include "Theme.h"
 
 #include "Canvas.h"
 #include "ExpressionSpinBox.h"
@@ -372,7 +373,7 @@ QIcon eyeIcon(bool open)
     pm.fill(Qt::transparent);
     QPainter p(&pm);
     p.setRenderHint(QPainter::Antialiasing);
-    const QColor c = open ? QColor(0x30, 0x30, 0x30) : QColor(0xa0, 0xa0, 0xa0);
+    const QColor c = open ? theme::pick(QColor(0x30, 0x30, 0x30), QColor(0xdc, 0xdf, 0xe4)) : theme::pick(QColor(0xa0, 0xa0, 0xa0), QColor(0x6c, 0x71, 0x79));
     p.setPen(QPen(c, 1.4));
     QPainterPath lid;
     lid.moveTo(2, 8);

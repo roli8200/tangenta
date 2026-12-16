@@ -1,0 +1,477 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kunstdruck-Typografie.vte",
+ "sourceHash": "94b1f7f70864c2a2",
+ "language": "en",
+ "title": {
+  "source": "Typografischer Kunstdruck",
+  "translation": "Typographic art print"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 32 pt fett #151515"
+   ],
+   "source": [
+    "N° 07"
+   ],
+   "translation": [
+    "No. 07"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Serie",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "SERIE «WORTE»"
+   ],
+   "translation": [
+    "SERIES “WORDS”"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Gattung",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Typografischer Kunstdruck"
+   ],
+   "translation": [
+    "Typographic art print"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Format",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "50 × 70 cm"
+   ],
+   "translation": [
+    "50 × 70 cm"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Papierangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Giclée auf Naturpapier"
+   ],
+   "translation": [
+    "Giclée on natural paper"
+   ],
+   "style": "Papierangabe"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wort",
+   "info": "Grafiktext",
+   "runs": [
+    "Staatliches 925.26 pt #151515"
+   ],
+   "source": [
+    "MUT"
+   ],
+   "translation": [
+    "COURAGE"
+   ]
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Untertitel",
+   "info": "Mengentext 263.333×92 mm",
+   "runs": [
+    "Space Mono 30 pt #151515"
+   ],
+   "source": [
+    "Mut heisst nicht, keine Angst zu haben."
+   ],
+   "translation": [
+    "Courage doesn’t mean having no fear."
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/63/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Untertitel",
+   "info": "Mengentext 263.333×92 mm",
+   "runs": [
+    "Space Mono 30 pt #151515"
+   ],
+   "source": [
+    "Mut heisst, trotzdem loszugehen."
+   ],
+   "translation": [
+    "Courage means setting off anyway."
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 14 pt fett #151515"
+   ],
+   "source": [
+    "Mut, der"
+   ],
+   "translation": [
+    "courage"
+   ],
+   "style": "Eintrag Kopf"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 12.5 pt kursiv #5b554d"
+   ],
+   "source": [
+    "Substantiv, maskulin"
+   ],
+   "translation": [
+    "noun"
+   ]
+  },
+  {
+   "key": "text/64/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Wörterbuch-Eintrag",
+   "info": "Mengentext 146.667×96 mm",
+   "runs": [
+    "Space Mono 12.5 pt #151515"
+   ],
+   "source": [
+    "Die Kraft, etwas zu wagen, obwohl der Ausgang ungewiss ist. Wächst mit jedem Schritt, den man trotzdem macht."
+   ],
+   "translation": [
+    "The strength to dare something even though the outcome is uncertain. Grows with every step you take anyway."
+   ],
+   "style": "Eintrag"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Vier Sprachen",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt Sperrung 80 #151515"
+   ],
+   "source": [
+    "MUT · COURAGE · CORAGGIO · CURASCHI"
+   ],
+   "translation": [
+    "MUT · COURAGE · CORAGGIO · CURASCHI"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kunstdruck",
+   "object": "Atelier",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 12 pt #5b554d"
+   ],
+   "source": [
+    "Atelier Weissacker · Bern"
+   ],
+   "translation": [
+    "Atelier Weissacker · Bern"
+   ],
+   "style": "Papierangabe"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kunstdruck",
+   "kind": "name",
+   "page": 1,
+   "source": "Kunstdruck",
+   "translation": "Art print",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Raster",
+   "translation": "Grid",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rasterlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rasterlinie",
+   "translation": "Grid line",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Passkreuz",
+   "kind": "name",
+   "page": 1,
+   "source": "Passkreuz",
+   "translation": "Registration mark",
+   "info": "Gruppe (14×)"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Shapes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Roter Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Roter Kreis",
+   "translation": "Red circle",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Bar",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Square",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Text",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Number",
+   "info": "Text"
+  },
+  {
+   "key": "name/Serie",
+   "kind": "name",
+   "page": 1,
+   "source": "Serie",
+   "translation": "Series",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gattung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gattung",
+   "translation": "Genre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Format",
+   "kind": "name",
+   "page": 1,
+   "source": "Format",
+   "translation": "Format",
+   "info": "Text"
+  },
+  {
+   "key": "name/Papierangabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Papierangabe",
+   "translation": "Paper detail",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Header rule",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Wort",
+   "kind": "name",
+   "page": 1,
+   "source": "Wort",
+   "translation": "Word",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Wörterbuch-Eintrag",
+   "kind": "name",
+   "page": 1,
+   "source": "Wörterbuch-Eintrag",
+   "translation": "Dictionary entry",
+   "info": "Text"
+  },
+  {
+   "key": "name/Vier Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Vier Sprachen",
+   "translation": "Four languages",
+   "info": "Text"
+  },
+  {
+   "key": "name/Atelier",
+   "kind": "name",
+   "page": 1,
+   "source": "Atelier",
+   "translation": "Studio",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Untertitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Untertitel",
+   "translation": "Subtitle"
+  },
+  {
+   "key": "style/paragraph/Eintrag Kopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag Kopf",
+   "translation": "Entry head"
+  },
+  {
+   "key": "style/paragraph/Eintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag",
+   "translation": "Entry"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Label line"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Detail"
+  },
+  {
+   "key": "style/paragraph/Papierangabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Papierangabe",
+   "translation": "Paper detail"
+  }
+ ]
+}

@@ -1,0 +1,1635 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Kalender/Kulturkalender-Monat.vte",
+  "sourceHash": "eb1cf77b7266c2a3",
+  "language": "fr",
+  "title": {
+    "source": "Kulturkalender (Monatsübersicht)",
+    "translation": "Agenda culturel (aperçu du mois)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.5 pt fett Sperrung 220 #FFFFFF"
+      ],
+      "source": [
+        "KULTURKOMMISSION TALWIL"
+      ],
+      "translation": [
+        "COMMISSION CULTURELLE DE VALCOURT"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 62 pt fett #FFFFFF"
+      ],
+      "source": [
+        "KULTUR IM MÄRZ"
+      ],
+      "translation": [
+        "CULTURE EN MARS"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 8.8 pt #E7E2EA"
+      ],
+      "source": [
+        "Konzerte, Theater, Kino, Ausstellungen und mehr – alle Anlässe im Dorf auf einen Blick"
+      ],
+      "translation": [
+        "Concerts, théâtre, cinéma, expositions et plus – toute la vie culturelle du village en un coup d’œil"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Leiste Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 13 pt fett #1C1B22"
+      ],
+      "source": [
+        "MÄRZ"
+      ],
+      "translation": [
+        "MARS"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Legende Text Musik",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.4 pt #1C1B22"
+      ],
+      "source": [
+        "Musik"
+      ],
+      "translation": [
+        "Musique"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Legende Text Theater",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.4 pt #1C1B22"
+      ],
+      "source": [
+        "Theater"
+      ],
+      "translation": [
+        "Théâtre"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Legende Text Kino",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.4 pt #1C1B22"
+      ],
+      "source": [
+        "Kino"
+      ],
+      "translation": [
+        "Cinéma"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Legende Text Ausstellung",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.4 pt #1C1B22"
+      ],
+      "source": [
+        "Ausstellung"
+      ],
+      "translation": [
+        "Exposition"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Legende Text Kinder",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.4 pt #1C1B22"
+      ],
+      "source": [
+        "Kinder"
+      ],
+      "translation": [
+        "Enfants"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Legende Text Vortrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.4 pt #1C1B22"
+      ],
+      "source": [
+        "Vortrag"
+      ],
+      "translation": [
+        "Conférence"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "MA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #C8343C"
+      ],
+      "source": [
+        "VORTRAG"
+      ],
+      "translation": [
+        "CONFÉRENCE"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 1",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Bienen im Dorf – was hilft wirklich?"
+      ],
+      "translation": [
+        "Abeilles au village : ce qui aide vraiment"
+      ]
+    },
+    {
+      "key": "text/72/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 1",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Bibliothek, 19.30 Uhr · CHF 10.–"
+      ],
+      "translation": [
+        "Bibliothèque, 19 h 30 · CHF 10.–"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "VE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #4C5563"
+      ],
+      "source": [
+        "KINO"
+      ],
+      "translation": [
+        "CINÉMA"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 2",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Filmclub: «Nebelsee»"
+      ],
+      "translation": [
+        "Ciné-club : « Le lac de brume »"
+      ]
+    },
+    {
+      "key": "text/78/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 2",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Kino Lichtspiel, 20.15 Uhr · CHF 16.–"
+      ],
+      "translation": [
+        "Cinéma Lumière, 20 h 15 · CHF 16.–"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #2C6FB7"
+      ],
+      "source": [
+        "KINDER"
+      ],
+      "translation": [
+        "ENFANTS"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 3",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Kasperlitheater «Der verlorene Schlüssel»"
+      ],
+      "translation": [
+        "Guignol : « La clé perdue »"
+      ]
+    },
+    {
+      "key": "text/84/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 3",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Saal Sonnmatt, 14.30 Uhr · ab 4 Jahren"
+      ],
+      "translation": [
+        "Salle Beausoleil, 14 h 30 · dès 4 ans"
+      ]
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "DI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #2E9A6A"
+      ],
+      "source": [
+        "AUSSTELLUNG"
+      ],
+      "translation": [
+        "EXPOSITION"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 4",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Vernissage «Holz und Hand»"
+      ],
+      "translation": [
+        "Vernissage « Le bois et la main »"
+      ]
+    },
+    {
+      "key": "text/90/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 4",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Galerie im Waschhaus, 17.00 Uhr"
+      ],
+      "translation": [
+        "Galerie du Lavoir, 17 h"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "JE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #D98A1E"
+      ],
+      "source": [
+        "THEATER"
+      ],
+      "translation": [
+        "THÉÂTRE"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 5",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Dorfbühne: «Der Besuch im Bad»"
+      ],
+      "translation": [
+        "Théâtre du village : « Visite aux bains »"
+      ]
+    },
+    {
+      "key": "text/96/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 5",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Theatersaal, 20.00 Uhr · auch 12./13. März"
+      ],
+      "translation": [
+        "Salle de spectacle, 20 h · aussi les 12 et 13 mars"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #7A3FA0"
+      ],
+      "source": [
+        "MUSIK"
+      ],
+      "translation": [
+        "MUSIQUE"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 6",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Jazz im Keller: Trio Föhn"
+      ],
+      "translation": [
+        "Jazz à la cave : Trio Bise"
+      ]
+    },
+    {
+      "key": "text/102/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 6",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Kulturkeller Hirschen, 20.30 Uhr · CHF 25.–"
+      ],
+      "translation": [
+        "Caveau du Cerf, 20 h 30 · CHF 25.–"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "DI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 7",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #C8343C"
+      ],
+      "source": [
+        "MUSIK"
+      ],
+      "translation": [
+        "MUSIQUE"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 7",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "style": "Anlass Titel",
+      "source": [
+        "Matinée: Streichquartett Alpenglühn"
+      ],
+      "translation": [
+        "Matinée : Quatuor à cordes Aurore"
+      ]
+    },
+    {
+      "key": "text/108/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 7",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "style": "Anlass Info",
+      "source": [
+        "Kirchgemeindehaus, 11.00 Uhr · Kollekte"
+      ],
+      "translation": [
+        "Maison de paroisse, 11 h · Collecte"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 8",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "ME"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 8",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #2E9A6A"
+      ],
+      "source": [
+        "KINDER"
+      ],
+      "translation": [
+        "ENFANTS"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 8",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Bilderbuchkino"
+      ],
+      "translation": [
+        "Histoires sur grand écran"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/114/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 8",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Bibliothek, 15.00 Uhr · Eintritt frei"
+      ],
+      "translation": [
+        "Bibliothèque, 15 h · Entrée libre"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 9",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "VE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 9",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #4C5563"
+      ],
+      "source": [
+        "VORTRAG"
+      ],
+      "translation": [
+        "CONFÉRENCE"
+      ]
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 9",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Reisebericht: Mit dem Velo nach Lissabon"
+      ],
+      "translation": [
+        "Récit de voyage : à vélo jusqu’à Lisbonne"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/120/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 9",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Aula Sonnmatt, 19.30 Uhr · Kollekte"
+      ],
+      "translation": [
+        "Aula Beausoleil, 19 h 30 · Collecte"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 10",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 10",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #C8343C"
+      ],
+      "source": [
+        "MUSIK"
+      ],
+      "translation": [
+        "MUSIQUE"
+      ]
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 10",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Frühlingskonzert der Musikgesellschaft"
+      ],
+      "translation": [
+        "Concert de printemps de la fanfare"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/126/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 10",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Mehrzweckhalle, 20.00 Uhr · Barbetrieb"
+      ],
+      "translation": [
+        "Salle polyvalente, 20 h · Buvette"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 11",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "DI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/131/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 11",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #D98A1E"
+      ],
+      "source": [
+        "AUSSTELLUNG"
+      ],
+      "translation": [
+        "EXPOSITION"
+      ]
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 11",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Führung durch «Holz und Hand»"
+      ],
+      "translation": [
+        "Visite guidée « Le bois et la main »"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/132/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 11",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Galerie im Waschhaus, 11.00 Uhr"
+      ],
+      "translation": [
+        "Galerie du Lavoir, 11 h"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 12",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "JE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 12",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #2C6FB7"
+      ],
+      "source": [
+        "KINO"
+      ],
+      "translation": [
+        "CINÉMA"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 12",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Kurzfilmnacht"
+      ],
+      "translation": [
+        "Nuit du court métrage"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/138/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 12",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Kino Lichtspiel, 19.00 Uhr · CHF 20.–"
+      ],
+      "translation": [
+        "Cinéma Lumière, 19 h · CHF 20.–"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 13",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 13",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #7A3FA0"
+      ],
+      "source": [
+        "THEATER"
+      ],
+      "translation": [
+        "THÉÂTRE"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 13",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Poetry Slam «Wortwechsel»"
+      ],
+      "translation": [
+        "Slam de poésie « Mots croisés »"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/144/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 13",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Kulturkeller Hirschen, 20.00 Uhr"
+      ],
+      "translation": [
+        "Caveau du Cerf, 20 h"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Wochentag 14",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.4 pt fett Sperrung 120 #67646E"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "DI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Sparte 14",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.8 pt fett Sperrung 160 #2E9A6A"
+      ],
+      "source": [
+        "KINDER"
+      ],
+      "translation": [
+        "ENFANTS"
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 14",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C1B22"
+      ],
+      "source": [
+        "Familienkonzert: Peter und der Wolf"
+      ],
+      "translation": [
+        "Concert en famille : Pierre et le loup"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/150/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Anlass 14",
+      "info": "Mengentext 67×13 mm",
+      "runs": [
+        "Noto Sans 7.4 pt #67646E"
+      ],
+      "source": [
+        "Mehrzweckhalle, 15.00 Uhr · Kinder gratis"
+      ],
+      "translation": [
+        "Salle polyvalente, 15 h · Gratuit pour les enfants"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Fuss Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 15 pt fett #FFFFFF"
+      ],
+      "source": [
+        "VORVERKAUF UND INFOS"
+      ],
+      "translation": [
+        "PRÉLOCATION ET INFOS"
+      ]
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "Fuss Text",
+      "info": "Mengentext 130×16 mm",
+      "runs": [
+        "Noto Sans 7.8 pt #D2CED8"
+      ],
+      "source": [
+        "Gemeindekanzlei Talwil (Mo–Fr 8–11.30 Uhr), Telefon 052 555 10 20, oder online auf kultur-talwil.ch. Veranstalter melden ihre Anlässe bis zum 10. des Vormonats."
+      ],
+      "translation": [
+        "Greffe municipal de Valcourt (lu–ve 8 h–11 h 30), tél. 021 555 10 20 ou sur culture-valcourt.ch. Les organisateurs annoncent leurs événements jusqu’au 10 du mois précédent."
+      ]
+    },
+    {
+      "key": "qr/155/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Kulturkalender",
+      "object": "QR Kalender",
+      "info": "QR-Code (url): url",
+      "source": "https://kultur-talwil.ch/kalender",
+      "translation": "https://culture-valcourt.ch/agenda"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Kulturkalender",
+      "kind": "name",
+      "page": 1,
+      "source": "Kulturkalender",
+      "translation": "Agenda culturel",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Bühne",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Bühne",
+      "translation": "Photo de scène",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Dégradé",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leiste Monat",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste Monat",
+      "translation": "Barre du mois",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag 2 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 2 markiert",
+      "translation": "Jour 2 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Tag {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tag {}",
+      "translation": "Jour {}",
+      "info": "Namensmuster für 45 Objekte (Tag 1 … Tag 31); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tag 5 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 5 markiert",
+      "translation": "Jour 5 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 6 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 6 markiert",
+      "translation": "Jour 6 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 7 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 7 markiert",
+      "translation": "Jour 7 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 11 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 11 markiert",
+      "translation": "Jour 11 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 13 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 13 markiert",
+      "translation": "Jour 13 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 14 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 14 markiert",
+      "translation": "Jour 14 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 17 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 17 markiert",
+      "translation": "Jour 17 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 19 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 19 markiert",
+      "translation": "Jour 19 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 20 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 20 markiert",
+      "translation": "Jour 20 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 21 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 21 markiert",
+      "translation": "Jour 21 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 25 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 25 markiert",
+      "translation": "Jour 25 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 27 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 27 markiert",
+      "translation": "Jour 27 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 28 markiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag 28 markiert",
+      "translation": "Jour 28 marqué",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Musik",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Musik",
+      "translation": "Légende musique",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Musik",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Musik",
+      "translation": "Texte légende musique",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Theater",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Theater",
+      "translation": "Légende théâtre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Theater",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Theater",
+      "translation": "Texte légende théâtre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Kino",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Kino",
+      "translation": "Légende cinéma",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Kino",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Kino",
+      "translation": "Texte légende cinéma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Ausstellung",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Ausstellung",
+      "translation": "Légende exposition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Ausstellung",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Ausstellung",
+      "translation": "Texte légende exposition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Kinder",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Kinder",
+      "translation": "Légende enfants",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Kinder",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Kinder",
+      "translation": "Texte légende enfants",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Vortrag",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Vortrag",
+      "translation": "Légende conférence",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Vortrag",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Vortrag",
+      "translation": "Texte légende conférence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Datum Grund {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Datum Grund {}",
+      "translation": "Fond de date {}",
+      "info": "Namensmuster für 14 Objekte (Datum Grund 1 … Datum Grund 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Spartenfarbe {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Spartenfarbe {}",
+      "translation": "Couleur de catégorie {}",
+      "info": "Namensmuster für 14 Objekte (Spartenfarbe 1 … Spartenfarbe 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Wochentag {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Wochentag {}",
+      "translation": "Jour de semaine {}",
+      "info": "Namensmuster für 14 Objekte (Wochentag 1 … Wochentag 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Sparte {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Sparte {}",
+      "translation": "Catégorie {}",
+      "info": "Namensmuster für 14 Objekte (Sparte 1 … Sparte 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Anlass {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Anlass {}",
+      "translation": "Événement {}",
+      "info": "Namensmuster für 14 Objekte (Anlass 1 … Anlass 14); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fuss Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Titel",
+      "translation": "Titre du pied",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Text",
+      "translation": "Texte du pied",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Kalender",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Kalender",
+      "translation": "QR agenda",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzent",
+      "translation": "Accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "style/paragraph/Anlass Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Anlass Titel",
+      "translation": "Titre d’événement"
+    },
+    {
+      "key": "style/paragraph/Anlass Info",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Anlass Info",
+      "translation": "Infos d’événement"
+    }
+  ]
+}

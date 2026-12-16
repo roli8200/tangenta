@@ -1,0 +1,1087 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Stadtfuehrung.vte",
+  "sourceHash": "cce7687218e7e83b",
+  "language": "fr",
+  "title": {
+    "source": "Stadtführung-Flyer",
+    "translation": "Flyer – Visite guidée de la ville"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Siegel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 5 pt fett Sperrung 200 #F4EBDD"
+      ],
+      "source": [
+        "SEIT"
+      ],
+      "translation": [
+        "DEPUIS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Siegel Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "1287"
+      ],
+      "translation": [
+        "1287"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.5 pt fett Sperrung 160 #F1B48F"
+      ],
+      "source": [
+        "ÖFFENTLICHE STADTFÜHRUNGEN"
+      ],
+      "translation": [
+        "VISITES GUIDÉES PUBLIQUES"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 30 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Altstadt"
+      ],
+      "translation": [
+        "Vieille ville"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 30 pt fett #F1B48F"
+      ],
+      "source": [
+        "Rheinegg"
+      ],
+      "translation": [
+        "Montrhône"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.4 pt kursiv #F4EBDD"
+      ],
+      "source": [
+        "entdecken – Gassen, Geschichten, Geheimnisse"
+      ],
+      "translation": [
+        "à découvrir – ruelles, récits, recoins secrets"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fakt Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 5.8 pt fett Sperrung 140 #C8B9A6"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUAND"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fakt 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #FFFFFF"
+      ],
+      "source": [
+        "April bis Oktober, jeden Samstag 14.00 Uhr"
+      ],
+      "translation": [
+        "D’avril à octobre, chaque samedi à 14 h"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fakt Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 5.8 pt fett Sperrung 140 #C8B9A6"
+      ],
+      "source": [
+        "TREFFPUNKT"
+      ],
+      "translation": [
+        "RENDEZ-VOUS"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fakt 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Gerechtigkeitsbrunnen, Marktplatz"
+      ],
+      "translation": [
+        "Fontaine de la Justice, place du Marché"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fakt Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 5.8 pt fett Sperrung 140 #C8B9A6"
+      ],
+      "source": [
+        "DAUER"
+      ],
+      "translation": [
+        "DURÉE"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fakt 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.6 pt #FFFFFF"
+      ],
+      "source": [
+        "rund 90 Minuten, ohne Anmeldung"
+      ],
+      "translation": [
+        "environ 90 minutes, sans inscription"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Rheinegg Tourismus · rheinegg.ch/fuehrungen"
+      ],
+      "translation": [
+        "Montrhône Tourisme · montrhone.ch/visites"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Plan Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 17 pt fett #AE4F27"
+      ],
+      "source": [
+        "Der Rundgang"
+      ],
+      "translation": [
+        "Le parcours"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Fluss Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 7 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Rhein"
+      ],
+      "translation": [
+        "Rhône"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Plan Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 4.5 pt kursiv #6B625B"
+      ],
+      "source": [
+        "Plan nicht massstäblich"
+      ],
+      "translation": [
+        "Plan non à l’échelle"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "1",
+        "   Marktplatz mit Gerechtigkeitsbrunnen"
+      ],
+      "translation": [
+        "1",
+        "   Place du Marché et fontaine de la Justice"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "2",
+        "   Rathaus und Laubengang"
+      ],
+      "translation": [
+        "2",
+        "   Hôtel de ville et arcades"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "3",
+        "   Zunfthaus zur Schmiede"
+      ],
+      "translation": [
+        "3",
+        "   Maison de la corporation des forgerons"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "4",
+        "   Stadtkirche St. Verena"
+      ],
+      "translation": [
+        "4",
+        "   Église Sainte-Vérène"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "5",
+        "   Rheintor und Brückenzoll"
+      ],
+      "translation": [
+        "5",
+        "   Porte du Rhône et péage du pont"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "6",
+        "   Fischergasse"
+      ],
+      "translation": [
+        "6",
+        "   Rue des Pêcheurs"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "7",
+        "   Pulverturm"
+      ],
+      "translation": [
+        "7",
+        "   Tour de la Poudrière"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/65/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stationen",
+      "info": "Mengentext 81×38 mm",
+      "runs": [
+        "Rokkitt 8 pt fett #AE4F27",
+        "Archivo 7.4 pt #2A2521"
+      ],
+      "source": [
+        "8",
+        "   Kornhaus am Hafen"
+      ],
+      "translation": [
+        "8",
+        "   Grenette du port"
+      ],
+      "style": "Station"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 11 pt fett #AE4F27"
+      ],
+      "source": [
+        "Themenführungen"
+      ],
+      "translation": [
+        "Visites thématiques"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen",
+      "info": "Mengentext 73×25 mm",
+      "runs": [
+        "Archivo 7.4 pt fett #2A2521"
+      ],
+      "source": [
+        "Mit dem Nachtwächter"
+      ],
+      "translation": [
+        "Avec le veilleur de nuit"
+      ]
+    },
+    {
+      "key": "text/68/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen",
+      "info": "Mengentext 73×25 mm",
+      "runs": [
+        "Archivo 7 pt #6B625B"
+      ],
+      "source": [
+        "Fr 21.00 Uhr, Juni–September, mit Laterne"
+      ],
+      "translation": [
+        "ve 21 h, juin–septembre, à la lanterne"
+      ]
+    },
+    {
+      "key": "text/68/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen",
+      "info": "Mengentext 73×25 mm",
+      "runs": [
+        "Archivo 7.4 pt fett #2A2521"
+      ],
+      "source": [
+        "Rheinegg kulinarisch"
+      ],
+      "translation": [
+        "Montrhône gourmand"
+      ]
+    },
+    {
+      "key": "text/68/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen",
+      "info": "Mengentext 73×25 mm",
+      "runs": [
+        "Archivo 7 pt #6B625B"
+      ],
+      "source": [
+        "Sa 11.00 Uhr, mit vier Degustationen"
+      ],
+      "translation": [
+        "sa 11 h, avec quatre dégustations"
+      ]
+    },
+    {
+      "key": "text/68/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen",
+      "info": "Mengentext 73×25 mm",
+      "runs": [
+        "Archivo 7.4 pt fett #2A2521"
+      ],
+      "source": [
+        "Für Familien"
+      ],
+      "translation": [
+        "Pour les familles"
+      ]
+    },
+    {
+      "key": "text/68/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Themen",
+      "info": "Mengentext 73×25 mm",
+      "runs": [
+        "Archivo 7 pt #6B625B"
+      ],
+      "source": [
+        "So 14.00 Uhr, Schatzsuche durch die Gassen"
+      ],
+      "translation": [
+        "di 14 h, chasse au trésor dans les ruelles"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preise Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Rokkitt 11 pt fett #AE4F27"
+      ],
+      "source": [
+        "Preise"
+      ],
+      "translation": [
+        "Tarifs"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt #2A2521"
+      ],
+      "source": [
+        "Erwachsene"
+      ],
+      "translation": [
+        "Adultes"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt fett #2A2521"
+      ],
+      "source": [
+        "CHF 18.–"
+      ],
+      "translation": [
+        "CHF 18.–"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt #2A2521"
+      ],
+      "source": [
+        "Kinder 6–16 Jahre"
+      ],
+      "translation": [
+        "Enfants 6–16 ans"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt fett #2A2521"
+      ],
+      "source": [
+        "CHF 8.–"
+      ],
+      "translation": [
+        "CHF 8.–"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt #2A2521"
+      ],
+      "source": [
+        "Gruppenführung (bis 25 Pers.)"
+      ],
+      "translation": [
+        "Visite de groupe (max. 25 pers.)"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.2 pt fett #2A2521"
+      ],
+      "source": [
+        "CHF 220.–"
+      ],
+      "translation": [
+        "CHF 220.–"
+      ]
+    },
+    {
+      "key": "qr/76/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Führungen",
+      "info": "QR-Code (url): url",
+      "source": "https://rheinegg.ch/fuehrungen",
+      "translation": "https://montrhone.ch/visites"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 81×12 mm",
+      "runs": [
+        "Archivo 6.8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Rheinegg Tourismus, Marktgasse 3, 8259 Rheinegg"
+      ],
+      "translation": [
+        "Montrhône Tourisme, rue du Marché 3, 1958 Montrhône"
+      ]
+    },
+    {
+      "key": "text/78/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 81×12 mm",
+      "runs": [
+        "Archivo 6.8 pt #CFC3B5"
+      ],
+      "source": [
+        "052 555 88 40 · info@rheinegg.ch · Mo–Sa 9–17 Uhr"
+      ],
+      "translation": [
+        "027 555 88 40 · info@montrhone.ch · lu–sa 9 h–17 h"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Altstadtgasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Altstadtgasse",
+      "translation": "Photo ruelle",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Dégradé",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Siegel",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel",
+      "translation": "Sceau",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Siegel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Ring",
+      "translation": "Anneau sceau",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Siegel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel 1",
+      "translation": "Sceau 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Siegel Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Siegel Jahr",
+      "translation": "Sceau année",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "names/Marke {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Marke {}",
+      "translation": "Repère {}",
+      "info": "Namensmuster für 3 Objekte (Marke 1 … Marke 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Fakt Titel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Fakt Titel {}",
+      "translation": "Titre info {}",
+      "info": "Namensmuster für 3 Objekte (Fakt Titel 1 … Fakt Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Fakt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Fakt {}",
+      "translation": "Info {}",
+      "info": "Namensmuster für 3 Objekte (Fakt 1 … Fakt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau pied",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss",
+      "translation": "Pied de page",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Plan Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Plan Titel",
+      "translation": "Titre plan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Altstadtplan",
+      "kind": "name",
+      "page": 2,
+      "source": "Altstadtplan",
+      "translation": "Plan vieille ville",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Plan Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Plan Grund",
+      "translation": "Fond plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fluss",
+      "kind": "name",
+      "page": 2,
+      "source": "Fluss",
+      "translation": "Fleuve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fluss Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Fluss Name",
+      "translation": "Nom fleuve",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stadtmauer",
+      "kind": "name",
+      "page": 2,
+      "source": "Stadtmauer",
+      "translation": "Remparts",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Gasse {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Gasse {}",
+      "translation": "Ruelle {}",
+      "info": "Namensmuster für 5 Objekte (Gasse 1 … Gasse 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Häuser {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Häuser {}",
+      "translation": "Maisons {}",
+      "info": "Namensmuster für 9 Objekte (Häuser 1 … Häuser 9); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Route",
+      "kind": "name",
+      "page": 2,
+      "source": "Route",
+      "translation": "Itinéraire",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Station {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Station {}",
+      "translation": "Étape {}",
+      "info": "Namensmuster für 8 Objekte (Station 1 … Station 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nr {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nr {}",
+      "translation": "N° {}",
+      "info": "Namensmuster für 8 Objekte (Nr 1 … Nr 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Plan Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Plan Hinweis",
+      "translation": "Note plan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stationen",
+      "kind": "name",
+      "page": 2,
+      "source": "Stationen",
+      "translation": "Étapes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Themen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Themen",
+      "translation": "Encadré thèmes",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Themen Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Themen Titel",
+      "translation": "Titre thèmes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Themen",
+      "kind": "name",
+      "page": 2,
+      "source": "Themen",
+      "translation": "Thèmes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preise Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Preise Titel",
+      "translation": "Titre tarifs",
+      "info": "Text"
+    },
+    {
+      "key": "names/Preis Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Preis Text {}",
+      "translation": "Texte tarif {}",
+      "info": "Namensmuster für 3 Objekte (Preis Text 1 … Preis Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Preis {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Preis {}",
+      "translation": "Tarif {}",
+      "info": "Namensmuster für 3 Objekte (Preis 1 … Preis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/QR Führungen",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Führungen",
+      "translation": "QR visites",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Station",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Station",
+      "translation": "Étape"
+    },
+    {
+      "key": "style/paragraph/Kleintext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kleintext",
+      "translation": "Petit texte"
+    }
+  ]
+}

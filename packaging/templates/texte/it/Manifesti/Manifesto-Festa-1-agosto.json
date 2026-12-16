@@ -1,0 +1,598 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-1-August-Feier.vte",
+  "sourceHash": "85a2ab3b2016a574",
+  "language": "it",
+  "title": {
+    "source": "Plakat 1.-August-Feier (Gemeinde)",
+    "translation": "Manifesto della festa del 1° agosto (Comune)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Gemeinde",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 15 pt Sperrung 400 #FFFFFF"
+      ],
+      "source": [
+        "GEMEINDE TALWIL"
+      ],
+      "translation": [
+        "COMUNE DI ROVANELLO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 96 pt #FFFFFF"
+      ],
+      "source": [
+        "1. August"
+      ],
+      "translation": [
+        "1° Agosto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 20 pt kursiv #F3C35A"
+      ],
+      "source": [
+        "Bundesfeier auf dem Festplatz Rüti"
+      ],
+      "translation": [
+        "Festa nazionale sul piazzale del Lido"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 22 pt Sperrung 80 #F3C35A"
+      ],
+      "source": [
+        "SONNTAG, 1. AUGUST · AB 17.30 UHR"
+      ],
+      "translation": [
+        "DOMENICA 1° AGOSTO · DALLE 17.30"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 17.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt #F3C35A"
+      ],
+      "source": [
+        "17.30"
+      ],
+      "translation": [
+        "17.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Apéro, offeriert von der Gemei",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Apéro, offeriert von der Gemeinde"
+      ],
+      "translation": [
+        "Aperitivo offerto dal Comune"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 18.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt #F3C35A"
+      ],
+      "source": [
+        "18.30"
+      ],
+      "translation": [
+        "18.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Festwirtschaft mit Bratwurst u",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Festwirtschaft mit Bratwurst und Raclette"
+      ],
+      "translation": [
+        "Buvette con salsicce e raclette"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 20.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt #F3C35A"
+      ],
+      "source": [
+        "20.00"
+      ],
+      "translation": [
+        "20.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Festansprache von Gemeinderäti",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Festansprache von Gemeinderätin Anna Keller"
+      ],
+      "translation": [
+        "Discorso della municipale Anna Rossi"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 20.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt #F3C35A"
+      ],
+      "source": [
+        "20.30"
+      ],
+      "translation": [
+        "20.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Musikgesellschaft Talwil und L",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Musikgesellschaft Talwil und Landeshymne"
+      ],
+      "translation": [
+        "Filarmonica di Rovanello e inno nazionale"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 21.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt #F3C35A"
+      ],
+      "source": [
+        "21.30"
+      ],
+      "translation": [
+        "21.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lampionumzug für Kinder ab Sch",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Lampionumzug für Kinder ab Schulhaus"
+      ],
+      "translation": [
+        "Corteo dei lampioncini dalla scuola"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 22.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt #F3C35A"
+      ],
+      "source": [
+        "22.00"
+      ],
+      "translation": [
+        "22.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Höhenfeuer auf dem Chapf",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Höhenfeuer auf dem Chapf"
+      ],
+      "translation": [
+        "Falò sulla collina di Porta"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hinweis",
+      "info": "Mengentext 150×14 mm",
+      "runs": [
+        "Source Serif 4 9 pt kursiv #C9D3E3"
+      ],
+      "source": [
+        "Die Feier findet bei jeder Witterung statt, bei Regen in der Mehrzweckhalle. Feuerwerk bitte nur auf dem bezeichneten Platz abbrennen."
+      ],
+      "translation": [
+        "La festa si svolge con qualsiasi tempo, in caso di pioggia nella sala multiuso. Per favore accendete i fuochi d’artificio solo nell’area indicata."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "Gemeinde Talwil · Kulturkommission"
+      ],
+      "translation": [
+        "Comune di Rovanello · Commissione cultura"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 13 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "talwil.ch"
+      ],
+      "translation": [
+        "rovanello.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Manifesto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Fondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Höhenfeuer",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Höhenfeuer",
+      "translation": "Foto falò",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf nach unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf nach unten",
+      "translation": "Sfumatura verso il basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Sfumatura in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schweizerkreuz",
+      "kind": "name",
+      "page": 1,
+      "source": "Schweizerkreuz",
+      "translation": "Croce svizzera",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld",
+      "translation": "Campo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken senkrecht",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken senkrecht",
+      "translation": "Barra verticale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken waagrecht",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken waagrecht",
+      "translation": "Barra orizzontale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gemeinde",
+      "kind": "name",
+      "page": 1,
+      "source": "Gemeinde",
+      "translation": "Comune",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm",
+      "translation": "Programma",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zeit {}",
+      "translation": "Ora {}",
+      "info": "Namensmuster für 6 Objekte (Zeit 17.30 … Zeit 22.00); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Apéro, offeriert von der Gemei",
+      "kind": "name",
+      "page": 1,
+      "source": "Apéro, offeriert von der Gemei",
+      "translation": "Aperitivo offerto dal Comune",
+      "info": "Text"
+    },
+    {
+      "key": "name/Festwirtschaft mit Bratwurst u",
+      "kind": "name",
+      "page": 1,
+      "source": "Festwirtschaft mit Bratwurst u",
+      "translation": "Buvette con salsicce e raclette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Festansprache von Gemeinderäti",
+      "kind": "name",
+      "page": 1,
+      "source": "Festansprache von Gemeinderäti",
+      "translation": "Discorso della municipale Anna Rossi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Musikgesellschaft Talwil und L",
+      "kind": "name",
+      "page": 1,
+      "source": "Musikgesellschaft Talwil und L",
+      "translation": "Filarmonica di Rovanello e inno nazionale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lampionumzug für Kinder ab Sch",
+      "kind": "name",
+      "page": 1,
+      "source": "Lampionumzug für Kinder ab Sch",
+      "translation": "Corteo dei lampioncini dalla scuola",
+      "info": "Text"
+    },
+    {
+      "key": "name/Höhenfeuer auf dem Chapf",
+      "kind": "name",
+      "page": 1,
+      "source": "Höhenfeuer auf dem Chapf",
+      "translation": "Falò sulla collina di Porta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Fascia in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Programm Zeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Zeit",
+      "translation": "Ora programma"
+    },
+    {
+      "key": "style/paragraph/Programm Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Text",
+      "translation": "Testo programma"
+    }
+  ]
+}

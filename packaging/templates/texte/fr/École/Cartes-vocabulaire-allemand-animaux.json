@@ -1,0 +1,1469 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Vokabelkarten-Englisch-Tiere.vte",
+  "sourceHash": "b6faa0fef06e3c77",
+  "language": "fr",
+  "title": {
+    "source": "Vokabelkarten Englisch (Tiere)",
+    "translation": "Cartes de vocabulaire allemand (animaux)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "dog"
+      ],
+      "translation": [
+        "chien"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "cat"
+      ],
+      "translation": [
+        "chat"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "fish"
+      ],
+      "translation": [
+        "poisson"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "bird"
+      ],
+      "translation": [
+        "oiseau"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "rabbit"
+      ],
+      "translation": [
+        "lapin"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "horse"
+      ],
+      "translation": [
+        "cheval"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "cow"
+      ],
+      "translation": [
+        "vache"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "duck"
+      ],
+      "translation": [
+        "canard"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6 pt Sperrung 120 #6C7783"
+      ],
+      "source": [
+        "ENGLISH · ANIMALS"
+      ],
+      "translation": [
+        "ALLEMAND · ANIMAUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Wort englisch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 22 pt fett #25303B"
+      ],
+      "source": [
+        "mouse"
+      ],
+      "translation": [
+        "souris"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Hinweis Druck",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #6C7783"
+      ],
+      "source": [
+        "Seite 1: Vorderseiten (Bild + englisches Wort)"
+      ],
+      "translation": [
+        "Page 1 : recto (image + mot français)"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseiten",
+      "object": "Legende Artikel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #6C7783",
+        "Lexend 7 pt fett #2F6FD0",
+        "Lexend 7 pt #6C7783",
+        "Lexend 7 pt fett #E0485A",
+        "Lexend 7 pt #6C7783",
+        "Lexend 7 pt fett #2E9C57"
+      ],
+      "source": [
+        "Artikelfarben:  ",
+        "der",
+        "  ·  ",
+        "die",
+        "  ·  ",
+        "das"
+      ],
+      "translation": [
+        "Couleurs des articles :  ",
+        "der",
+        "  ·  ",
+        "die",
+        "  ·  ",
+        "das"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #2F6FD0",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "der ",
+        "Hund"
+      ],
+      "translation": [
+        "der ",
+        "Hund"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Hunde"
+      ],
+      "translation": [
+        "die Hunde"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The dog is barking."
+      ],
+      "translation": [
+        "Der Hund bellt."
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #E0485A",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "die ",
+        "Katze"
+      ],
+      "translation": [
+        "die ",
+        "Katze"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Katzen"
+      ],
+      "translation": [
+        "die Katzen"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The cat is sleeping."
+      ],
+      "translation": [
+        "Die Katze schläft."
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #2F6FD0",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "der ",
+        "Fisch"
+      ],
+      "translation": [
+        "der ",
+        "Fisch"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Fische"
+      ],
+      "translation": [
+        "die Fische"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The fish can swim."
+      ],
+      "translation": [
+        "Der Fisch kann schwimmen."
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #2F6FD0",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "der ",
+        "Vogel"
+      ],
+      "translation": [
+        "der ",
+        "Vogel"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Vögel"
+      ],
+      "translation": [
+        "die Vögel"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The bird is singing."
+      ],
+      "translation": [
+        "Der Vogel singt."
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 16.5 pt #2E9C57",
+        "Lexend 16.5 pt fett #25303B"
+      ],
+      "source": [
+        "das ",
+        "Kaninchen"
+      ],
+      "translation": [
+        "das ",
+        "Kaninchen"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Kaninchen"
+      ],
+      "translation": [
+        "die Kaninchen"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The rabbit eats a carrot."
+      ],
+      "translation": [
+        "Das Kaninchen hoppelt."
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #2E9C57",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "das ",
+        "Pferd"
+      ],
+      "translation": [
+        "das ",
+        "Pferd"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Pferde"
+      ],
+      "translation": [
+        "die Pferde"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The horse is fast."
+      ],
+      "translation": [
+        "Das Pferd ist schnell."
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #E0485A",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "die ",
+        "Kuh"
+      ],
+      "translation": [
+        "die ",
+        "Kuh"
+      ]
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Kühe"
+      ],
+      "translation": [
+        "die Kühe"
+      ]
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The cow gives milk."
+      ],
+      "translation": [
+        "Die Kuh gibt Milch."
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #E0485A",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "die ",
+        "Ente"
+      ],
+      "translation": [
+        "die ",
+        "Ente"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Enten"
+      ],
+      "translation": [
+        "die Enten"
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The duck is in the pond."
+      ],
+      "translation": [
+        "Die Ente ist im Teich."
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Sprache",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 6.5 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "DEUTSCH"
+      ],
+      "translation": [
+        "ALLEMAND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/151/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Wort deutsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 20 pt #E0485A",
+        "Lexend 20 pt fett #25303B"
+      ],
+      "source": [
+        "die ",
+        "Maus"
+      ],
+      "translation": [
+        "die ",
+        "Maus"
+      ]
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Mehrzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt #6C7783"
+      ],
+      "source": [
+        "die Mäuse"
+      ],
+      "translation": [
+        "die Mäuse"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Beispielsatz",
+      "info": "Mengentext 47×14 mm",
+      "runs": [
+        "Lexend 8.6 pt #25303B"
+      ],
+      "source": [
+        "The mouse is small."
+      ],
+      "translation": [
+        "Die Maus ist klein."
+      ]
+    },
+    {
+      "key": "text/193/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Hinweis Druck",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #6C7783"
+      ],
+      "source": [
+        "Seite 2: Rückseiten – beidseitig drucken, an der langen Kante wenden"
+      ],
+      "translation": [
+        "Page 2 : verso – imprimer recto verso, retourner sur le bord long"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/194/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseiten",
+      "object": "Legende Artikel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7 pt #6C7783",
+        "Lexend 7 pt fett #2F6FD0",
+        "Lexend 7 pt #6C7783",
+        "Lexend 7 pt fett #E0485A",
+        "Lexend 7 pt #6C7783",
+        "Lexend 7 pt fett #2E9C57"
+      ],
+      "source": [
+        "Artikelfarben:  ",
+        "der",
+        "  ·  ",
+        "die",
+        "  ·  ",
+        "das"
+      ],
+      "translation": [
+        "Couleurs des articles :  ",
+        "der",
+        "  ·  ",
+        "die",
+        "  ·  ",
+        "das"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseiten",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Vorderseite dog",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite dog",
+      "translation": "Recto chien",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Fond",
+      "info": "Rechteck (18×)"
+    },
+    {
+      "key": "name/Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte",
+      "translation": "Carte",
+      "info": "Rechteck (18×)"
+    },
+    {
+      "key": "name/Kategorie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie",
+      "translation": "Catégorie",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Bild dog",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild dog",
+      "translation": "Image chien",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Wort englisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort englisch",
+      "translation": "Mot français",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Kartennummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Kartennummer",
+      "translation": "Numéro de carte",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Vorderseite cat",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite cat",
+      "translation": "Recto chat",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild cat",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild cat",
+      "translation": "Image chat",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite fish",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite fish",
+      "translation": "Recto poisson",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild fish",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild fish",
+      "translation": "Image poisson",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite bird",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite bird",
+      "translation": "Recto oiseau",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild bird",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild bird",
+      "translation": "Image oiseau",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite rabbit",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite rabbit",
+      "translation": "Recto lapin",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild rabbit",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild rabbit",
+      "translation": "Image lapin",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite horse",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite horse",
+      "translation": "Recto cheval",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild horse",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild horse",
+      "translation": "Image cheval",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite cow",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite cow",
+      "translation": "Recto vache",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild cow",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild cow",
+      "translation": "Image vache",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite duck",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite duck",
+      "translation": "Recto canard",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild duck",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild duck",
+      "translation": "Image canard",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Vorderseite mouse",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite mouse",
+      "translation": "Recto souris",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Bild mouse",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild mouse",
+      "translation": "Image souris",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schnittmarken",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittmarken",
+      "translation": "Traits de coupe",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Hinweis Druck",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Druck",
+      "translation": "Indication d’impression",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Legende Artikel",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Artikel",
+      "translation": "Légende articles",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Rückseiten",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseiten",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Rückseite dog",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite dog",
+      "translation": "Verso chien",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Artikelband",
+      "kind": "name",
+      "page": 2,
+      "source": "Artikelband",
+      "translation": "Bandeau article",
+      "info": "Rechteck (9×)"
+    },
+    {
+      "key": "name/Sprache",
+      "kind": "name",
+      "page": 2,
+      "source": "Sprache",
+      "translation": "Langue",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Wort deutsch",
+      "kind": "name",
+      "page": 2,
+      "source": "Wort deutsch",
+      "translation": "Mot allemand",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Mehrzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Mehrzahl",
+      "translation": "Pluriel",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Ligne de séparation",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/Beispielsatz",
+      "kind": "name",
+      "page": 2,
+      "source": "Beispielsatz",
+      "translation": "Phrase d’exemple",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Artikelpunkt",
+      "kind": "name",
+      "page": 2,
+      "source": "Artikelpunkt",
+      "translation": "Point article",
+      "info": "Ellipse (9×)"
+    },
+    {
+      "key": "name/Rückseite cat",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite cat",
+      "translation": "Verso chat",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite fish",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite fish",
+      "translation": "Verso poisson",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite bird",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite bird",
+      "translation": "Verso oiseau",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite rabbit",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite rabbit",
+      "translation": "Verso lapin",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite horse",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite horse",
+      "translation": "Verso cheval",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite cow",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite cow",
+      "translation": "Verso vache",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite duck",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite duck",
+      "translation": "Verso canard",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückseite mouse",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite mouse",
+      "translation": "Verso souris",
+      "info": "Gruppe"
+    }
+  ]
+}

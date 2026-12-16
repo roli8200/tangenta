@@ -1,0 +1,2707 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Kursplan-Fitnessstudio.vte",
+  "sourceHash": "8ea023422371b8c6",
+  "language": "fr",
+  "title": {
+    "source": "Kursplan Fitnessstudio",
+    "translation": "Horaire des cours – Fitness"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Studioname",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 10 pt fett Sperrung 300 #FFFFFF"
+      ],
+      "source": [
+        "FITNESSPARK RHEINAU"
+      ],
+      "translation": [
+        "FITNESS PARC YVERDON"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 150 pt fett #FFFFFF"
+      ],
+      "source": [
+        "KURS"
+      ],
+      "translation": [
+        "NOS"
+      ],
+      "scale": 0.85,
+      "tracking": -25
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 150 pt fett #F28C28"
+      ],
+      "source": [
+        "PLAN"
+      ],
+      "translation": [
+        "COURS"
+      ],
+      "scale": 0.85,
+      "tracking": -25
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Gültigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Winter [YYYY]/[YYYY+1] · gültig ab 6. Januar"
+      ],
+      "translation": [
+        "Hiver [YYYY]/[YYYY+1] · valable dès le 6 janvier"
+      ],
+      "placeholders": [
+        "[YYYY]",
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Hinweis Abo",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #A4A9AE"
+      ],
+      "source": [
+        "Alle Kurse im Abo inbegriffen"
+      ],
+      "translation": [
+        "Tous les cours compris dans l’abonnement"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Plan Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 15 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Gruppenkurse – Woche im Überblick"
+      ],
+      "translation": [
+        "Cours collectifs – la semaine en un coup d’œil"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Reservation",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #A4A9AE"
+      ],
+      "source": [
+        "Reservation über die App oder an der Theke"
+      ],
+      "translation": [
+        "Réservation via l’app ou à la réception"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Montag",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "MONTAG"
+      ],
+      "translation": [
+        "LUNDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "07.00"
+      ],
+      "translation": [
+        "07.00"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Indoor Cycling"
+      ],
+      "translation": [
+        "Indoor Cycling"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Marco · Cycling"
+      ],
+      "translation": [
+        "Marco · Cycling"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #A8CC52"
+      ],
+      "source": [
+        "09.00"
+      ],
+      "translation": [
+        "09.00"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Rücken fit"
+      ],
+      "translation": [
+        "Dos en forme"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Nora · Saal 2"
+      ],
+      "translation": [
+        "Nora · Salle 2"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "12.15"
+      ],
+      "translation": [
+        "12.15"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "HIIT Express"
+      ],
+      "translation": [
+        "HIIT Express"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Jonas · Saal 1"
+      ],
+      "translation": [
+        "Jonas · Salle 1"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "18.00"
+      ],
+      "translation": [
+        "18.00"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Langhantel-Workout"
+      ],
+      "translation": [
+        "Workout haltères"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Lena · Saal 1"
+      ],
+      "translation": [
+        "Lena · Salle 1"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "19.15"
+      ],
+      "translation": [
+        "19.15"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Yoga Flow"
+      ],
+      "translation": [
+        "Yoga Flow"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Aylin · Saal 2"
+      ],
+      "translation": [
+        "Aylin · Salle 2"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Dienstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "DIENSTAG"
+      ],
+      "translation": [
+        "MARDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "06.45"
+      ],
+      "translation": [
+        "06.45"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Functional Training"
+      ],
+      "translation": [
+        "Training fonctionnel"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Reto · Saal 1"
+      ],
+      "translation": [
+        "Rémi · Salle 1"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "09.30"
+      ],
+      "translation": [
+        "09.30"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Pilates"
+      ],
+      "translation": [
+        "Pilates"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Sabrina · Saal 2"
+      ],
+      "translation": [
+        "Sabrina · Salle 2"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "17.30"
+      ],
+      "translation": [
+        "17.30"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Indoor Cycling"
+      ],
+      "translation": [
+        "Indoor Cycling"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Marco · Cycling"
+      ],
+      "translation": [
+        "Marco · Cycling"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "18.30"
+      ],
+      "translation": [
+        "18.30"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Boxfit"
+      ],
+      "translation": [
+        "Boxfit"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Jonas · Saal 1"
+      ],
+      "translation": [
+        "Jonas · Salle 1"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #A8CC52"
+      ],
+      "source": [
+        "19.30"
+      ],
+      "translation": [
+        "19.30"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mobility"
+      ],
+      "translation": [
+        "Mobilité"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Nora · Saal 2"
+      ],
+      "translation": [
+        "Nora · Salle 2"
+      ]
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Mittwoch",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "MITTWOCH"
+      ],
+      "translation": [
+        "MERCREDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "07.00"
+      ],
+      "translation": [
+        "07.00"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kettlebell"
+      ],
+      "translation": [
+        "Kettlebell"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Reto · Saal 1"
+      ],
+      "translation": [
+        "Rémi · Salle 1"
+      ]
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "12.15"
+      ],
+      "translation": [
+        "12.15"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Yoga Express"
+      ],
+      "translation": [
+        "Yoga Express"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Aylin · Saal 2"
+      ],
+      "translation": [
+        "Aylin · Salle 2"
+      ]
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "18.00"
+      ],
+      "translation": [
+        "18.00"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Zirkeltraining"
+      ],
+      "translation": [
+        "Circuit training"
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Lena · Saal 1"
+      ],
+      "translation": [
+        "Lena · Salle 1"
+      ]
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "19.00"
+      ],
+      "translation": [
+        "19.00"
+      ]
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Indoor Cycling"
+      ],
+      "translation": [
+        "Indoor Cycling"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Marco · Cycling"
+      ],
+      "translation": [
+        "Marco · Cycling"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #A8CC52"
+      ],
+      "source": [
+        "20.00"
+      ],
+      "translation": [
+        "20.00"
+      ]
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Stretching"
+      ],
+      "translation": [
+        "Stretching"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Nora · Saal 2"
+      ],
+      "translation": [
+        "Nora · Salle 2"
+      ]
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Donnerstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "DONNERSTAG"
+      ],
+      "translation": [
+        "JEUDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "06.45"
+      ],
+      "translation": [
+        "06.45"
+      ]
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "HIIT"
+      ],
+      "translation": [
+        "HIIT"
+      ]
+    },
+    {
+      "key": "text/177/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Jonas · Saal 1"
+      ],
+      "translation": [
+        "Jonas · Salle 1"
+      ]
+    },
+    {
+      "key": "text/184/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "09.00"
+      ],
+      "translation": [
+        "09.00"
+      ]
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Bauch-Beine-Po"
+      ],
+      "translation": [
+        "Abdos-fessiers"
+      ]
+    },
+    {
+      "key": "text/187/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Sabrina · Saal 1"
+      ],
+      "translation": [
+        "Sabrina · Salle 1"
+      ]
+    },
+    {
+      "key": "text/194/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #A8CC52"
+      ],
+      "source": [
+        "12.15"
+      ],
+      "translation": [
+        "12.15"
+      ]
+    },
+    {
+      "key": "text/196/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Rücken fit"
+      ],
+      "translation": [
+        "Dos en forme"
+      ]
+    },
+    {
+      "key": "text/197/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Nora · Saal 2"
+      ],
+      "translation": [
+        "Nora · Salle 2"
+      ]
+    },
+    {
+      "key": "text/204/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "18.15"
+      ],
+      "translation": [
+        "18.15"
+      ]
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Pilates"
+      ],
+      "translation": [
+        "Pilates"
+      ]
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Sabrina · Saal 2"
+      ],
+      "translation": [
+        "Sabrina · Salle 2"
+      ]
+    },
+    {
+      "key": "text/214/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "19.15"
+      ],
+      "translation": [
+        "19.15"
+      ]
+    },
+    {
+      "key": "text/216/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Langhantel-Workout"
+      ],
+      "translation": [
+        "Workout haltères"
+      ]
+    },
+    {
+      "key": "text/217/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Lena · Saal 1"
+      ],
+      "translation": [
+        "Lena · Salle 1"
+      ]
+    },
+    {
+      "key": "text/223/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Freitag",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "FREITAG"
+      ],
+      "translation": [
+        "VENDREDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/226/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "07.00"
+      ],
+      "translation": [
+        "07.00"
+      ]
+    },
+    {
+      "key": "text/228/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Indoor Cycling"
+      ],
+      "translation": [
+        "Indoor Cycling"
+      ]
+    },
+    {
+      "key": "text/229/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Marco · Cycling"
+      ],
+      "translation": [
+        "Marco · Cycling"
+      ]
+    },
+    {
+      "key": "text/236/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #A8CC52"
+      ],
+      "source": [
+        "09.30"
+      ],
+      "translation": [
+        "09.30"
+      ]
+    },
+    {
+      "key": "text/238/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mobility 60+"
+      ],
+      "translation": [
+        "Mobilité 60+"
+      ]
+    },
+    {
+      "key": "text/239/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Nora · Saal 2"
+      ],
+      "translation": [
+        "Nora · Salle 2"
+      ]
+    },
+    {
+      "key": "text/246/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "12.15"
+      ],
+      "translation": [
+        "12.15"
+      ]
+    },
+    {
+      "key": "text/248/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Functional Training"
+      ],
+      "translation": [
+        "Training fonctionnel"
+      ]
+    },
+    {
+      "key": "text/249/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Reto · Saal 1"
+      ],
+      "translation": [
+        "Rémi · Salle 1"
+      ]
+    },
+    {
+      "key": "text/256/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "17.30"
+      ],
+      "translation": [
+        "17.30"
+      ]
+    },
+    {
+      "key": "text/258/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Boxfit"
+      ],
+      "translation": [
+        "Boxfit"
+      ]
+    },
+    {
+      "key": "text/259/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Jonas · Saal 1"
+      ],
+      "translation": [
+        "Jonas · Salle 1"
+      ]
+    },
+    {
+      "key": "text/266/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "18.30"
+      ],
+      "translation": [
+        "18.30"
+      ]
+    },
+    {
+      "key": "text/268/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Yoga Flow"
+      ],
+      "translation": [
+        "Yoga Flow"
+      ]
+    },
+    {
+      "key": "text/269/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Aylin · Saal 2"
+      ],
+      "translation": [
+        "Aylin · Salle 2"
+      ]
+    },
+    {
+      "key": "text/275/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Samstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SAMEDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/278/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #EE5A6F"
+      ],
+      "source": [
+        "09.00"
+      ],
+      "translation": [
+        "09.00"
+      ]
+    },
+    {
+      "key": "text/280/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Indoor Cycling"
+      ],
+      "translation": [
+        "Indoor Cycling"
+      ]
+    },
+    {
+      "key": "text/281/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Marco · Cycling"
+      ],
+      "translation": [
+        "Marco · Cycling"
+      ]
+    },
+    {
+      "key": "text/288/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #F28C28"
+      ],
+      "source": [
+        "10.15"
+      ],
+      "translation": [
+        "10.15"
+      ]
+    },
+    {
+      "key": "text/290/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Langhantel-Workout"
+      ],
+      "translation": [
+        "Workout haltères"
+      ]
+    },
+    {
+      "key": "text/291/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Lena · Saal 1"
+      ],
+      "translation": [
+        "Lena · Salle 1"
+      ]
+    },
+    {
+      "key": "text/298/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "11.30"
+      ],
+      "translation": [
+        "11.30"
+      ]
+    },
+    {
+      "key": "text/300/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Yoga Flow"
+      ],
+      "translation": [
+        "Yoga Flow"
+      ]
+    },
+    {
+      "key": "text/301/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Aylin · Saal 2"
+      ],
+      "translation": [
+        "Aylin · Salle 2"
+      ]
+    },
+    {
+      "key": "text/307/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Sonntag",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 17 pt fett #FFFFFF"
+      ],
+      "source": [
+        "SONNTAG"
+      ],
+      "translation": [
+        "DIMANCHE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/310/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #3FB8AF"
+      ],
+      "source": [
+        "10.00"
+      ],
+      "translation": [
+        "10.00"
+      ]
+    },
+    {
+      "key": "text/312/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Yoga Flow"
+      ],
+      "translation": [
+        "Yoga Flow"
+      ]
+    },
+    {
+      "key": "text/313/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Aylin · Saal 2"
+      ],
+      "translation": [
+        "Aylin · Salle 2"
+      ]
+    },
+    {
+      "key": "text/320/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 19 pt fett #A8CC52"
+      ],
+      "source": [
+        "11.15"
+      ],
+      "translation": [
+        "11.15"
+      ]
+    },
+    {
+      "key": "text/322/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kursname",
+      "info": "Mengentext 27.4857×13 mm",
+      "runs": [
+        "Titillium Web 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Rücken fit"
+      ],
+      "translation": [
+        "Dos en forme"
+      ]
+    },
+    {
+      "key": "text/323/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Leitung Raum",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 7.4 pt #A4A9AE"
+      ],
+      "source": [
+        "Nora · Saal 2"
+      ],
+      "translation": [
+        "Nora · Salle 2"
+      ]
+    },
+    {
+      "key": "text/329/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Probetraining Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9 pt fett Sperrung 250 #121314"
+      ],
+      "source": [
+        "NEU HIER?"
+      ],
+      "translation": [
+        "PREMIÈRE FOIS ?"
+      ]
+    },
+    {
+      "key": "text/330/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Probetraining Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 34 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Probetraining"
+      ],
+      "translation": [
+        "Cours d’essai"
+      ]
+    },
+    {
+      "key": "text/331/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Probetraining Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Teko 34 pt fett #121314"
+      ],
+      "source": [
+        "kostenlos"
+      ],
+      "translation": [
+        "gratuit"
+      ]
+    },
+    {
+      "key": "text/332/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Probetraining Text",
+      "info": "Mengentext 38.5714×22 mm",
+      "runs": [
+        "Titillium Web 8.6 pt #121314"
+      ],
+      "source": [
+        "Ein Kurs nach Wahl und eine Einführung an den Geräten. Termin an der Theke oder per Telefon."
+      ],
+      "translation": [
+        "Un cours au choix et une initiation aux appareils. Rendez-vous à la réception ou par téléphone."
+      ]
+    },
+    {
+      "key": "qr/334/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://fitnesspark-rheinau.ch/probetraining",
+      "translation": "https://fitnessparc-yverdon.ch/essai"
+    },
+    {
+      "key": "text/337/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Legende Text Kraft",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Kraft"
+      ],
+      "translation": [
+        "Force"
+      ]
+    },
+    {
+      "key": "text/339/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Legende Text Ausdauer",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Ausdauer"
+      ],
+      "translation": [
+        "Cardio"
+      ]
+    },
+    {
+      "key": "text/341/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Legende Text Körper & Geist",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Körper & Geist"
+      ],
+      "translation": [
+        "Corps & esprit"
+      ]
+    },
+    {
+      "key": "text/343/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Legende Text Rücken & Mobilität",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Rücken & Mobilität"
+      ],
+      "translation": [
+        "Dos & mobilité"
+      ]
+    },
+    {
+      "key": "text/344/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Intensität Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #A4A9AE"
+      ],
+      "source": [
+        "Intensität"
+      ],
+      "translation": [
+        "Intensité"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/348/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Intensität sanft",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #A4A9AE"
+      ],
+      "source": [
+        "sanft"
+      ],
+      "translation": [
+        "douce"
+      ]
+    },
+    {
+      "key": "text/352/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Intensität intensiv",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9.5 pt #A4A9AE"
+      ],
+      "source": [
+        "intensiv"
+      ],
+      "translation": [
+        "intense"
+      ]
+    },
+    {
+      "key": "text/353/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Hinweise",
+      "info": "Mengentext 200×16 mm",
+      "runs": [
+        "Titillium Web 9 pt fett #FFFFFF",
+        "Titillium Web 9 pt #A4A9AE"
+      ],
+      "source": [
+        "Gut zu wissen: ",
+        "Bitte 5 Minuten vor Kursbeginn da sein und ein Handtuch mitbringen. Kurse mit weniger als vier Anmeldungen können ausfallen. Planänderungen und Ferienzeiten in der App."
+      ],
+      "translation": [
+        "Bon à savoir : ",
+        "Merci d’arriver 5 minutes avant le début du cours et d’apporter un linge. Les cours avec moins de quatre inscriptions peuvent être annulés. Changements d’horaire et vacances dans l’app."
+      ]
+    },
+    {
+      "key": "text/354/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9 pt #A4A9AE"
+      ],
+      "source": [
+        "Industriestrasse 18 · 8999 Rheinau"
+      ],
+      "translation": [
+        "Rue de l’Industrie 18 · 1400 Yverdon-les-Bains"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/355/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kursplan",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "052 555 71 40 · fitnesspark-rheinau.ch"
+      ],
+      "translation": [
+        "024 555 71 40 · fitnessparc-yverdon.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Kursplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Kursplan",
+      "translation": "Horaire des cours",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Studiobild",
+      "kind": "name",
+      "page": 1,
+      "source": "Studiobild",
+      "translation": "Photo du studio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung",
+      "translation": "Assombrissement",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Studioname",
+      "kind": "name",
+      "page": 1,
+      "source": "Studioname",
+      "translation": "Nom du studio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Akzentlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentlinie",
+      "translation": "Ligne d’accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gültigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Gültigkeit",
+      "translation": "Validité",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Abo",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Abo",
+      "translation": "Remarque abonnement",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plan Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Plan Titel",
+      "translation": "Titre horaire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reservation",
+      "kind": "name",
+      "page": 1,
+      "source": "Reservation",
+      "translation": "Réservation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Kopf",
+      "translation": "En-tête jour",
+      "info": "Rechteck (7×)"
+    },
+    {
+      "key": "name/Montag",
+      "kind": "name",
+      "page": 1,
+      "source": "Montag",
+      "translation": "Lundi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 07.00 Indoor Cycling",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 07.00 Indoor Cycling",
+      "translation": "Cours 07.00 Indoor Cycling",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte",
+      "translation": "Carte",
+      "info": "Rechteck (30×)"
+    },
+    {
+      "key": "name/Farbstreifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbstreifen",
+      "translation": "Bande de couleur",
+      "info": "Rechteck (30×)"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Heure",
+      "info": "Text (30×)"
+    },
+    {
+      "key": "name/Dauer",
+      "kind": "name",
+      "page": 1,
+      "source": "Dauer",
+      "translation": "Durée",
+      "info": "Text (30×)"
+    },
+    {
+      "key": "name/Kursname",
+      "kind": "name",
+      "page": 1,
+      "source": "Kursname",
+      "translation": "Nom du cours",
+      "info": "Text (30×)"
+    },
+    {
+      "key": "name/Leitung Raum",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitung Raum",
+      "translation": "Moniteur et salle",
+      "info": "Text (30×)"
+    },
+    {
+      "key": "names/Intensität {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Intensität {}",
+      "translation": "Intensité {}",
+      "info": "Namensmuster für 96 Objekte (Intensität 1 … Intensität 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kurs 09.00 Rücken fit",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 09.00 Rücken fit",
+      "translation": "Cours 09.00 Dos en forme",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 12.15 HIIT Express",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 12.15 HIIT Express",
+      "translation": "Cours 12.15 HIIT Express",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 18.00 Langhantel-Workout",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 18.00 Langhantel-Workout",
+      "translation": "Cours 18.00 Workout haltères",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 19.15 Yoga Flow",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 19.15 Yoga Flow",
+      "translation": "Cours 19.15 Yoga Flow",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Dienstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Dienstag",
+      "translation": "Mardi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 06.45 Functional Training",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 06.45 Functional Training",
+      "translation": "Cours 06.45 Training fonctionnel",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 09.30 Pilates",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 09.30 Pilates",
+      "translation": "Cours 09.30 Pilates",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 17.30 Indoor Cycling",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 17.30 Indoor Cycling",
+      "translation": "Cours 17.30 Indoor Cycling",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 18.30 Boxfit",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 18.30 Boxfit",
+      "translation": "Cours 18.30 Boxfit",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 19.30 Mobility",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 19.30 Mobility",
+      "translation": "Cours 19.30 Mobilité",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Mittwoch",
+      "kind": "name",
+      "page": 1,
+      "source": "Mittwoch",
+      "translation": "Mercredi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 07.00 Kettlebell",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 07.00 Kettlebell",
+      "translation": "Cours 07.00 Kettlebell",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 12.15 Yoga Express",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 12.15 Yoga Express",
+      "translation": "Cours 12.15 Yoga Express",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 18.00 Zirkeltraining",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 18.00 Zirkeltraining",
+      "translation": "Cours 18.00 Circuit training",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 19.00 Indoor Cycling",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 19.00 Indoor Cycling",
+      "translation": "Cours 19.00 Indoor Cycling",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 20.00 Stretching",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 20.00 Stretching",
+      "translation": "Cours 20.00 Stretching",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Donnerstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Donnerstag",
+      "translation": "Jeudi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 06.45 HIIT",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 06.45 HIIT",
+      "translation": "Cours 06.45 HIIT",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 09.00 Bauch-Beine-Po",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 09.00 Bauch-Beine-Po",
+      "translation": "Cours 09.00 Abdos-fessiers",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 12.15 Rücken fit",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 12.15 Rücken fit",
+      "translation": "Cours 12.15 Dos en forme",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 18.15 Pilates",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 18.15 Pilates",
+      "translation": "Cours 18.15 Pilates",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 19.15 Langhantel-Workout",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 19.15 Langhantel-Workout",
+      "translation": "Cours 19.15 Workout haltères",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Freitag",
+      "kind": "name",
+      "page": 1,
+      "source": "Freitag",
+      "translation": "Vendredi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 09.30 Mobility 60+",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 09.30 Mobility 60+",
+      "translation": "Cours 09.30 Mobilité 60+",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 12.15 Functional Training",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 12.15 Functional Training",
+      "translation": "Cours 12.15 Training fonctionnel",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 17.30 Boxfit",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 17.30 Boxfit",
+      "translation": "Cours 17.30 Boxfit",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 18.30 Yoga Flow",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 18.30 Yoga Flow",
+      "translation": "Cours 18.30 Yoga Flow",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Samstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Samstag",
+      "translation": "Samedi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 09.00 Indoor Cycling",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 09.00 Indoor Cycling",
+      "translation": "Cours 09.00 Indoor Cycling",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 10.15 Langhantel-Workout",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 10.15 Langhantel-Workout",
+      "translation": "Cours 10.15 Workout haltères",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 11.30 Yoga Flow",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 11.30 Yoga Flow",
+      "translation": "Cours 11.30 Yoga Flow",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Sonntag",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonntag",
+      "translation": "Dimanche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurs 10.00 Yoga Flow",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 10.00 Yoga Flow",
+      "translation": "Cours 10.00 Yoga Flow",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kurs 11.15 Rücken fit",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurs 11.15 Rücken fit",
+      "translation": "Cours 11.15 Dos en forme",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Probetraining Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Probetraining Feld",
+      "translation": "Encadré essai",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Probetraining Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Probetraining Rubrik",
+      "translation": "Rubrique essai",
+      "info": "Text"
+    },
+    {
+      "key": "name/Probetraining Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Probetraining Titel",
+      "translation": "Titre essai",
+      "info": "Text"
+    },
+    {
+      "key": "name/Probetraining Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Probetraining Titel 2",
+      "translation": "Titre essai 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Probetraining Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Probetraining Text",
+      "translation": "Texte essai",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Hintergrund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code",
+      "translation": "Code QR",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Ligne de séparation",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Legende Kraft",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Kraft",
+      "translation": "Légende force",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Kraft",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Kraft",
+      "translation": "Texte légende force",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Ausdauer",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Ausdauer",
+      "translation": "Légende cardio",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Ausdauer",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Ausdauer",
+      "translation": "Texte légende cardio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Körper & Geist",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Körper & Geist",
+      "translation": "Légende corps & esprit",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Körper & Geist",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Körper & Geist",
+      "translation": "Texte légende corps & esprit",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Rücken & Mobilität",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Rücken & Mobilität",
+      "translation": "Légende dos & mobilité",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Rücken & Mobilität",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Rücken & Mobilität",
+      "translation": "Texte légende dos & mobilité",
+      "info": "Text"
+    },
+    {
+      "key": "name/Intensität Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Intensität Label",
+      "translation": "Libellé intensité",
+      "info": "Text"
+    },
+    {
+      "key": "name/Intensität sanft",
+      "kind": "name",
+      "page": 1,
+      "source": "Intensität sanft",
+      "translation": "Intensité douce",
+      "info": "Text"
+    },
+    {
+      "key": "name/Intensität intensiv",
+      "kind": "name",
+      "page": 1,
+      "source": "Intensität intensiv",
+      "translation": "Intensité intense",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweise",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweise",
+      "translation": "Remarques",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    }
+  ]
+}

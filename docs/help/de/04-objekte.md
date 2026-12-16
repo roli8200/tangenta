@@ -19,6 +19,19 @@ Unter **Bearbeiten > Alles auswählen** gibt es ausserdem **Text** (alle Textobj
 
 Die Statusleiste zeigt, was ausgewählt ist. Gesperrte Objekte zeigen statt der Griffe kleine Schlösser.
 
+### Objekte suchen {#dlg-find-objects}
+
+**Bearbeiten > Suchen und ersetzen > Objekte suchen …** wählt alle Objekte der Seite aus, die zu den Angaben passen:
+
+| Feld | Wirkung |
+|---|---|
+| **Art:** | **Alle Arten**, **Rechtecke**, **Ellipsen**, **Polygone und Sterne**, **Kurven**, **Text**, **Bilder**, **Gruppen**, **Tabellen** oder **Klone und Symbole** |
+| **Name enthält:** | nur Objekte, deren Name (Objekt-Manager) diesen Text enthält; Gross- und Kleinschreibung zählt nicht |
+| **Gleiche Füllung wie das ausgewählte Objekt** | nur Objekte mit genau derselben Füllung wie das zuerst ausgewählte Objekt |
+| **Gleiche Kontur wie das ausgewählte Objekt** | dasselbe für Konturfarbe und -breite |
+
+**Auswählen** ersetzt die Auswahl durch die Treffer; die Statusleiste meldet, wie viele Objekte gefunden wurden. Für die beiden «Gleiche …»-Bedingungen wählen Sie vorher ein Musterobjekt aus.
+
 ## Transformieren
 
 <!-- Bild: Auswahl im Skaliermodus und im Dreh-/Neigemodus -->
@@ -70,7 +83,7 @@ Ein weiterer Klick schaltet zurück zum Skalieren. Den Winkel tippen Sie auch di
 | `Leertaste` während des Ziehens | stempelt sofort eine Kopie in der aktuellen Lage, Sie ziehen weiter |
 | Mit der rechten Maustaste ziehen | beim Loslassen fragt ein Menü: **Hierher verschieben**, **Hierher kopieren**, **Füllung hierher kopieren**, **Kontur hierher kopieren**, **Alle Eigenschaften hierher kopieren**, **SuperClip innen** |
 
-### Duplizieren
+### Duplizieren {#dlg-duplicate}
 
 | Befehl | Taste | Wirkung |
 |---|---|---|
@@ -80,6 +93,8 @@ Ein weiterer Klick schaltet zurück zum Skalieren. Den Winkel tippen Sie auch di
 | **Bearbeiten > Wiederholen** | `Strg+R` | wiederholt den letzten Befehl an der aktuellen Auswahl |
 
 Den Duplikatabstand stellen Sie in der Eigenschaftsleiste ein, wenn nichts ausgewählt ist (**Duplikatabstand waagrecht**, **Duplikatabstand senkrecht**).
+
+Im Dialog **Vielfach duplizieren** geben Sie **Anzahl Kopien:** sowie **Versatz waagrecht:** und **Versatz senkrecht:** ein; jede Kopie liegt um diesen Versatz weiter als die vorige. Für Raster aus vielen Kopien (Fliesen, Muster) eignen sich auch [Kachel-Klone](07-effekte.md#dlg-tiled-clones), für Visitenkarten auf einem Druckbogen das [Ausschiessen](12-dateien.md#dlg-imposition).
 
 [Video: Das Auswahlwerkzeug – skalieren, spiegeln, drehen, neigen, duplizieren](https://www.youtube.com/watch?v=NiArYGaMrtI)
 
@@ -135,13 +150,13 @@ Für die häufigsten Fälle gibt es Befehle unter **Anordnen > Ausrichten und ve
 
 Bezug ist das **zuletzt ausgewählte Objekt** (nach der Reihenfolge, in der Sie geklickt haben). Haben Sie mit einem Auswahlrahmen gewählt, ist es das Objekt oben links. Ein einzelnes Objekt richtet sich an der Seite aus.
 
-### Dialog Ausrichten und verteilen
+### Dialog Ausrichten und verteilen {#dlg-align}
 
 **Anordnen > Ausrichten und verteilen > Ausrichten und verteilen …** (`Strg+Umschalt+A`, auch als Knopf in der Eigenschaftsleiste, wenn mehrere Objekte ausgewählt sind) öffnet ein Fenster mit zwei Reitern. Es bleibt offen; **Zuweisen** wirkt jeweils auf die aktuelle Auswahl.
 
 ![Dialog Ausrichten und verteilen, Reiter Ausrichten](img/dlg-align.png)
 
-- Reiter **Ausrichten:** **Links**, **Zentriert** oder **Rechts** und **Oben**, **Mitte** oder **Unten**. Unter **Objekte ausrichten an:** wählen Sie den Bezug: **Aktive Objekte**, **Seitenrand**, **Seitenmitte**, **Gitter** oder **Angegebener Punkt** (mit x und y in mm). Text wird an seinem Begrenzungsrahmen ausgerichtet.
+- Reiter **Ausrichten:** **Links**, **Zentriert** oder **Rechts** und **Oben**, **Mitte** oder **Unten**. Unter **Objekte ausrichten an:** wählen Sie den Bezug: **Aktive Objekte**, **Seitenrand**, **Seitenmitte**, **Gitter** oder **Angegebener Punkt** (mit x und y in mm). **Für Text:** steht auf **Begrenzungsrahmen**: Text wird an seinem Begrenzungsrahmen ausgerichtet.
 - Reiter **Verteilen:** waagrecht **Links**, **Zentriert**, **Abstand**, **Rechts**, senkrecht **Oben**, **Mitte**, **Abstand**, **Unten**. **Abstand** sorgt für gleiche Lücken zwischen den Objekten. Unter **Verteilen auf** wählen Sie **Auswahlumfang** (zwischen den äussersten Objekten) oder **Seitenumfang** (über die ganze Seite).
 
 ## Gruppieren und kombinieren

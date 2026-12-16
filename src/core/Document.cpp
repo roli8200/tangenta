@@ -11,13 +11,17 @@
 #include <QJsonDocument>
 
 #include "BaselineGrid.h"
+#include "CiCascade.h"
 
 #include "CloneObject.h"
+#include "PlacedPageObject.h"
 
 #include "Serialization.h"
 #include "StyleSheet.h"
 #include "TextObject.h"
 #include "ConnectorObject.h"
+#include "QrBillObject.h"
+#include "TemplateFields.h"
 
 namespace vek {
 
@@ -138,6 +142,8 @@ void Document::setActiveLanguage(const QString& code)
         return;
     m_language = wanted;
     m_listDirty = true;
+    // Platzierte Seiten zeigen die Fassung der neuen Sprache (Rahmen, Nummer)
+    placed::resolveAll(*this);
     emit languageChanged();
     emit changed();
 }
@@ -394,6 +400,13 @@ void Document::redo()
     emitChanged(wasModified);
 }
 
+void Document::refreshDerived()
+{
+    if (m_inTransaction)
+        return;
+    emitChanged(isModified());
+}
+
 void Document::setClean()
 {
     const bool wasModified = isModified();
@@ -429,12 +442,21 @@ QList<const DrawObject*> Document::allObjects() const
     return out;
 }
 
+void Document::setTemplateLanguage(const QString& code)
+{
+    if (code == m_templateLanguage)
+        return;
+    m_templateLanguage = code;
+    updateTextFlow(); // QR-Zahlteil beschriftet in der Sprache der Vorlage
+}
+
 void Document::updateTextFlow()
 {
     ++m_flowRevision;
     std::vector<const TextObject*> texts;
     std::vector<const ConnectorObject*> connectors;
     std::vector<const CloneObject*> clones;
+    std::vector<const QrBillObject*> bills;
     for (const auto& [id, node] : m_nodes) {
         if (const auto* t = node_cast<TextObject>(node))
             texts.push_back(t);
@@ -442,6 +464,16 @@ void Document::updateTextFlow()
             connectors.push_back(c);
         else if (const auto* k = node_cast<CloneObject>(node))
             clones.push_back(k);
+        else if (const auto* b = node_cast<QrBillObject>(node))
+            bills.push_back(b);
+    }
+    // QR-Rechnungen: Werte verknüpfter Tabellenzellen (z. B. das Total) und die Sprache ihrer Seite
+    for (const QrBillObject* b : bills) {
+        const Page* page = pageOf(b->id());
+        QString language = page && !page->master() ? languageOf(*page) : originalLanguage();
+        if (language.isEmpty()) // einsprachig: Sprache der Vorlage, sonst die Oberflächensprache
+            language = m_templateLanguage.isEmpty() ? templatefields::fallbackLanguage() : m_templateLanguage;
+        b->resolve([this](NodeId id) { return findAs<DrawObject>(id); }, language);
     }
     // Klone und Symbolinstanzen folgen ihrem Original (Klon eines Klons: mehrere Durchgänge)
     for (int pass = 0; pass < 4; ++pass) {
@@ -451,11 +483,15 @@ void Document::updateTextFlow()
         if (!changed)
             break;
     }
-    // Silbentrennung in der Sprache der Seite (mehrsprachige Dokumente); einsprachig wie bisher
+    // Platzierte Seiten: Rahmen, Seitennummer, Schnappschuss und Zustand nachführen (ohne Dateizugriff)
+    placed::resolveAll(*this);
+    // Silbentrennung in der Sprache der Seite (mehrsprachige Dokumente), sonst in der Sprache der Vorlage (mitgelieferte
+    // Vorlagen en/fr/it und daraus erstellte Dokumente; vorher trennte TANGENTA dort mit deutschen Mustern: «pie-ce»);
+    // ohne Angabe Deutsch wie bisher
     const bool multilingual = isMultilingual();
     for (const TextObject* t : texts) {
         const Page* page = multilingual ? pageOf(t->id()) : nullptr;
-        t->setHyphenationLanguage(page ? languageOf(*page) : QString());
+        t->setHyphenationLanguage(page ? languageOf(*page) : m_templateLanguage);
     }
     // Text an Pfad: Umriss des Pfadobjekts übernehmen
     // Nur ein Pfad auf derselben Seite (oder der Masterseite) zählt (Fehlerbericht 05.12.: Text folgte nach doppelten
@@ -657,6 +693,12 @@ QString Document::variableValue(int page, const QString& spec) const
     }
     if (kind == QLatin1String("file"))
         return QFileInfo(m_fileName).completeBaseName();
+    if (kind == QLatin1String("ci")) {
+        // Textvariable aus dem CI (ROKA 07.12.2026), z.B. «Impressum»; folgt dem übernommenen Stand
+        const ci::Link link = ci::linkOf(*this);
+        const ci::ResolvedElement* e = link.find(ci::Kind::Variable, spec.section(QLatin1Char(':'), 1));
+        return e ? e->element.text() : QString();
+    }
     if (kind == QLatin1String("fnbase")) {
         // Fussnoten vor diesem Text (Lesereihenfolge der Texte); gezählt werden die fn-Variablen
         const NodeId head = spec.section(QLatin1Char(':'), 1, 1).toULongLong();

@@ -1,0 +1,255 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/YouTube-Vorschaubild-Wandern.vte",
+  "sourceHash": "79dedefe6620c941",
+  "language": "en",
+  "title": {
+    "source": "YouTube-Vorschaubild Wanderkanal",
+    "translation": "YouTube thumbnail for a hiking channel"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorschaubild",
+      "object": "Kanal Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Black 18 pt Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "BERGWÄRTS · FOLGE 12"
+      ],
+      "translation": [
+        "UPHILL · EPISODE 12"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorschaubild",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 187.5 pt #FFFFFF"
+      ],
+      "source": [
+        "5 GIPFEL"
+      ],
+      "translation": [
+        "5 PEAKS"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorschaubild",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 84 pt #0E1B2B"
+      ],
+      "source": [
+        "FÜR EINSTEIGER"
+      ],
+      "translation": [
+        "FOR BEGINNERS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorschaubild",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display ExtraBold 30 pt #FFFFFF"
+      ],
+      "source": [
+        "ohne Kletterei · unter 3 Stunden"
+      ],
+      "translation": [
+        "no scrambling · under 3 hours"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorschaubild",
+      "object": "Schwierigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 67.5 pt #0E1B2B"
+      ],
+      "source": [
+        "T2"
+      ],
+      "translation": [
+        "T2"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorschaubild",
+      "object": "Schwierigkeit Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Black 11.25 pt #0E1B2B"
+      ],
+      "source": [
+        "BERGWANDERWEG"
+      ],
+      "translation": [
+        "MOUNTAIN TRAIL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorschaubild",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorschaubild",
+      "translation": "Thumbnail",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Foto Wanderung",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Wanderung",
+      "translation": "Hiking photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunklung links",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung links",
+      "translation": "Left shade",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kanal Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Kanal Marke",
+      "translation": "Channel badge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kanal Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kanal Text",
+      "translation": "Channel text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Markierung",
+      "kind": "name",
+      "page": 1,
+      "source": "Markierung",
+      "translation": "Highlight",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Extra line",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pfeil Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeil Bogen",
+      "translation": "Arrow curve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Pfeil Spitze",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeil Spitze",
+      "translation": "Arrow head",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kreis Schwierigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Schwierigkeit",
+      "translation": "Difficulty circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schwierigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Schwierigkeit",
+      "translation": "Difficulty",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schwierigkeit Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Schwierigkeit Text",
+      "translation": "Difficulty text",
+      "info": "Text"
+    }
+  ]
+}

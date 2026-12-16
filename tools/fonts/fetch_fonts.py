@@ -6,8 +6,12 @@ TTF-Schnitte, die übrigen aus ihren Quellen auf GitHub/GitLab/CTAN), legt je Fa
 Umlaute, ß, €, «» und schreibt build/fonts-cache/fonts-index.json (Datei, Familie, voller Name, Schnitt) für das
 Setup (tools/package-windows.ps1 registriert damit nur Schriften, die auf dem Zielrechner fehlen).
 
-    python tools/fonts/fetch_fonts.py            # alles laden (bereits Geladenes bleibt)
+    python tools/fonts/fetch_fonts.py            # alles laden (bereits Geladenes bleibt, leere Lizenzen neu)
     python tools/fonts/fetch_fonts.py --check    # nur prüfen und Index neu schreiben
+
+Jede Familie braucht eine nicht leere Lizenzdatei (OFL.txt, LICENSE …): fehlt sie oder ist sie leer, lädt das Skript sie
+neu; gelingt das nicht, endet es mit Exitcode 1. (Bis 14.12.2026 blieben leere Lizenzdateien eines frühen Laufs vom
+03.12. liegen, weil nur geprüft wurde, ob es die Datei gibt: 131 Familien, auch in den Paketen 0.94.)
 """
 import io
 import json
@@ -60,6 +64,27 @@ def safe(name):
     return re.sub(r'[^A-Za-z0-9]+', '', name)
 
 
+def write_file(path, data):
+    """Datei vollständig schreiben (Zwischendatei, dann umbenennen); leere Daten sind ein Fehler."""
+    if isinstance(data, str):
+        data = data.encode('utf-8')
+    if not data:
+        raise RuntimeError(f'{os.path.basename(path)}: leere Antwort')
+    part = path + '.part'
+    with open(part, 'wb') as f:
+        f.write(data)
+    os.replace(part, path)
+
+
+LICENSE_NAME = r'(OFL|LICEN[CS]E|UFL|GUST)'
+
+
+def license_files(target, nonempty=True):
+    """Lizenzdateien einer Familie; nonempty: nur solche mit Inhalt"""
+    return [n for n in os.listdir(target) if re.search(LICENSE_NAME, n, re.I) and not n.endswith('.part')
+            and (not nonempty or os.path.getsize(os.path.join(target, n)) > 0)]
+
+
 # ---------------------------------------------------------------- Google Fonts
 _meta = None
 
@@ -76,9 +101,11 @@ def google_license(family):
     slug = re.sub(r'[^a-z0-9]', '', family.lower())
     for folder, name in (('ofl', 'OFL.txt'), ('apache', 'LICENSE.txt'), ('ufl', 'UFL.txt')):
         try:
-            return name, http(f'https://raw.githubusercontent.com/google/fonts/main/{folder}/{slug}/{name}', binary=False)
+            text = http(f'https://raw.githubusercontent.com/google/fonts/main/{folder}/{slug}/{name}', binary=False)
         except Exception:
             continue
+        if text.strip():
+            return name, text
     return None, None
 
 
@@ -102,11 +129,11 @@ def fetch_google(family, target):
         name = f'{safe(family)}-{weight}{"Italic" if style == "italic" else ""}.ttf'
         path = os.path.join(target, name)
         if not os.path.exists(path):
-            open(path, 'wb').write(http(url))
+            write_file(path, http(url))
         files.append(path)
     lic_name, lic = google_license(family)
     if lic:
-        open(os.path.join(target, lic_name), 'w', encoding='utf-8').write(lic)
+        write_file(os.path.join(target, lic_name), lic)
     return files
 
 
@@ -153,14 +180,14 @@ def from_archive(url, pattern, target):
             for m in t.getmembers():
                 if m.isfile() and re.search(pattern, m.name):
                     path = os.path.join(target, os.path.basename(m.name))
-                    open(path, 'wb').write(t.extractfile(m).read())
+                    write_file(path, t.extractfile(m).read())
                     files.append(path)
     else:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             for n in z.namelist():
                 if not n.endswith('/') and re.search(pattern, n):
                     path = os.path.join(target, os.path.basename(n))
-                    open(path, 'wb').write(z.read(n))
+                    write_file(path, z.read(n))
                     files.append(path)
     return files
 
@@ -169,9 +196,8 @@ def from_urls(urls, target):
     files = []
     for url in urls:
         path = os.path.join(target, urllib.parse.unquote(url.rsplit('/', 1)[1]))
-        if not os.path.exists(path):
-            data = http(url)  # erst laden, dann schreiben: kein leerer Rest bei Fehlern
-            open(path, 'wb').write(data)
+        if not os.path.exists(path) or os.path.getsize(path) == 0:
+            write_file(path, http(url))  # erst laden, dann schreiben: kein leerer Rest bei Fehlern
         files.append(path)
     return files
 
@@ -208,6 +234,44 @@ OTHER = {
     'DINish': lambda t: from_urls(github_tree('playbeing/dinish', r'fonts/ttf/DINish/.*\.ttf$|^OFL\.txt$'), t),
     'DINish Condensed': lambda t: from_urls(github_tree('playbeing/dinish', r'fonts/ttf/DINishCondensed/.*\.ttf$|^OFL\.txt$'), t),
     'DINish Expanded': lambda t: from_urls(github_tree('playbeing/dinish', r'fonts/ttf/DINishExpanded/.*\.ttf$|^OFL\.txt$'), t),
+}
+
+
+def font_notice(target):
+    """Copyright- bzw. Lizenzhinweis aus der ersten Schriftdatei (name ID 0)"""
+    for n in sorted(os.listdir(target)):
+        if n.lower().endswith(('.ttf', '.otf')):
+            names = TTFont(os.path.join(target, n), lazy=True)['name']
+            text = names.getDebugName(0)
+            if text:
+                return text.strip()
+    return ''
+
+
+def ofl_from_notice(family, source):
+    """OFL-Familie ohne Lizenzdatei im Quellprojekt (Velvetyne Avara): Hinweis aus der Schrift + OFL 1.1 (Repo)"""
+    def make(target):
+        ofl = open(os.path.join(ROOT, 'packaging', 'fonts', 'OFL-1.1.txt'), encoding='utf-8').read()
+        notice = font_notice(target) or f'Copyright the {family} Project Authors'
+        write_file(os.path.join(target, 'OFL.txt'), f'{notice}\n{source}\n\n{ofl}')
+    return make
+
+
+def gpl_font_exception(source):
+    """osifont: Hinweis mit GPL-Schriftausnahme aus der Schrift, dazu LGPL 3 und GPL 3 von gnu.org"""
+    def make(target):
+        notice = font_notice(target)
+        lgpl = http('https://www.gnu.org/licenses/lgpl-3.0.txt', binary=False)
+        gpl = http('https://www.gnu.org/licenses/gpl-3.0.txt', binary=False)
+        write_file(os.path.join(target, 'LICENSE.txt'),
+                   f'{notice}\n\n{source}\n\n{"=" * 72}\n\n{lgpl}\n\n{"=" * 72}\n\n{gpl}')
+    return make
+
+
+# Lizenztext, wenn das Quellprojekt keine Lizenzdatei hat
+LICENSE_FALLBACK = {
+    'Avara': ofl_from_notice('Avara', 'https://gitlab.com/velvetyne/avara (Velvetyne Type Foundry)'),
+    'osifont': gpl_font_exception('https://github.com/hikikomori82/osifont'),
 }
 
 
@@ -251,7 +315,7 @@ def main():
     check_only = '--check' in sys.argv
     approved = json.load(open(APPROVED, encoding='utf-8'))
     os.makedirs(CACHE, exist_ok=True)
-    index, problems = [], []
+    index, problems, license_problems = [], [], []
     for entry in approved:
         family = entry['family']
         target = os.path.join(CACHE, safe(family))
@@ -267,17 +331,30 @@ def main():
         except Exception as e:  # weiter mit den übrigen, am Ende melden
             problems.append(f'{family}: {e}')
         fonts = sorted(n for n in os.listdir(target) if n.lower().endswith(('.ttf', '.otf')))
-        if fonts and not check_only and family in google_meta() and not any(
-                re.search(r'(OFL|LICEN[CS]E|UFL)', n, re.I) for n in os.listdir(target)):
-            lic_name, text = google_license(family)
-            if text:
-                open(os.path.join(target, lic_name), 'w', encoding='utf-8').write(text)
-        lic = [n for n in os.listdir(target) if re.search(r'(OFL|LICEN[CS]E|UFL|GUST)', n, re.I)]
+        # Lizenz fehlt oder ist leer: leere entfernen und neu laden (Google aus google/fonts, sonst von der Quelle)
+        if fonts and not check_only and not license_files(target):
+            for n in license_files(target, nonempty=False):
+                os.remove(os.path.join(target, n))
+            try:
+                if family in google_meta():
+                    lic_name, text = google_license(family)
+                    if text:
+                        write_file(os.path.join(target, lic_name), text)
+                elif family in OTHER:
+                    OTHER[family](target)
+                if not license_files(target) and family in LICENSE_FALLBACK:
+                    LICENSE_FALLBACK[family](target)
+            except Exception as e:
+                problems.append(f'{family}: Lizenz nicht geladen ({e})')
+        lic = license_files(target)
         if not fonts:
             problems.append(f'{family}: keine Schriftdatei')
             continue
+        empty = [n for n in license_files(target, nonempty=False) if n not in lic]
+        if empty:
+            license_problems.append(f'{family}: Lizenzdatei leer ({", ".join(empty)})')
         if not lic:
-            problems.append(f'{family}: Lizenzdatei fehlt')
+            license_problems.append(f'{family}: Lizenzdatei fehlt')
         seen = set()  # derselbe Schnitt als TTF und OTF (Velvetyne): nur einmal, TTF bevorzugt
         for n in sorted(fonts, key=lambda n: (not n.lower().endswith('.ttf'), n)):
             try:
@@ -296,10 +373,12 @@ def main():
     json.dump(index, open(os.path.join(CACHE, 'fonts-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     size = sum(os.path.getsize(os.path.join(CACHE, i['file'])) for i in index)
     print(f'\n{len(index)} Schriftdateien, {size / 1e6:.0f} MB')
-    if problems:
+    if problems or license_problems:
         print('\nProbleme:')
-        for p in problems:
+        for p in problems + license_problems:
             print('  -', p)
+    if license_problems:  # ohne Lizenztext dürfen die Schriften nicht ins Paket (OFL 1.1, Bedingung 2)
+        sys.exit(1)
 
 
 if __name__ == '__main__':

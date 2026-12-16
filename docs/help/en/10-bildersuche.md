@@ -22,7 +22,18 @@ After a search across several archives, you can narrow the display to individual
 ### Viewing results
 
 - Clicking a tile shows the title, archive, **Author**, **License**, size, and the license terms below it, as well as a **Page at provider** link.
-- Double-clicking opens a larger view. Use **◀** and **▶** to browse, **Open in Browser** shows the page at the provider, **Insert** inserts the image, and `Esc` or **Close** closes the view.
+- Double-clicking opens a larger view, see below.
+
+### Large view {#dlg-image-viewer}
+
+Double-clicking a tile opens the image in a window of its own; the image adapts to the window size. Below it is the same information as under the tiles (title, archive, author, license).
+
+| Button | Effect |
+|---|---|
+| **◀**, **▶** | previous or next result (also with the left and right arrow keys) |
+| **Open in Browser** | shows the image's page at the provider |
+| **Insert** | inserts the image into the document, like **Insert** in the image search |
+| **Close** | closes the view (also `Esc`) |
 
 ### Inserting and resolution
 

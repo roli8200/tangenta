@@ -1,0 +1,403 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Plakat-Projektwoche-Zirkus.vte",
+ "sourceHash": "07cc5b10429ed569",
+ "language": "en",
+ "title": {
+  "source": "Plakat – Projektwoche Zirkus",
+  "translation": "Circus project week poster"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Überzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 15 pt fett Sperrung 220 #f6e7c8"
+   ],
+   "source": [
+    "PROJEKTWOCHE · PRIMARSCHULE SEEWIL"
+   ],
+   "translation": [
+    "PROJECT WEEK · SEEWIL PRIMARY SCHOOL"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee Shade 132 pt #ffc93c"
+   ],
+   "source": [
+    "ZIRKUS"
+   ],
+   "translation": [
+    "CIRCUS"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 22 pt fett #ffffff"
+   ],
+   "source": [
+    "Manege frei für unsere Klassen 1 bis 6!"
+   ],
+   "translation": [
+    "The ring is open for our classes 1 to 6!"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Infotitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 13 pt fett Sperrung 120 #f6e7c8"
+   ],
+   "source": [
+    "Abschlussvorstellungen"
+   ],
+   "translation": [
+    "Final shows"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Vorstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 21 pt fett #ffc93c"
+   ],
+   "source": [
+    "Fr 25. Juni 2027 · 19.00 Uhr"
+   ],
+   "translation": [
+    "Fri 25 June 2027 · 7 pm"
+   ],
+   "style": "Vorstellung"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Vorstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 21 pt fett #ffc93c"
+   ],
+   "source": [
+    "Sa 26. Juni 2027 · 14.00 Uhr"
+   ],
+   "translation": [
+    "Sat 26 June 2027 · 2 pm"
+   ],
+   "style": "Vorstellung"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Ort",
+   "info": "Mengentext 130×26 mm",
+   "runs": [
+    "Barlow 14 pt #ffffff"
+   ],
+   "source": [
+    "Turnhalle Schulhaus Seewil, Bachstrasse 12"
+   ],
+   "translation": [
+    "Seewil School gym, Bachstrasse 12"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Ort",
+   "info": "Mengentext 130×26 mm",
+   "runs": [
+    "Barlow 14 pt #ffffff"
+   ],
+   "source": [
+    "Türöffnung 30 Minuten vor Beginn"
+   ],
+   "translation": [
+    "Doors open 30 minutes before the show"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Infotitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 13 pt fett Sperrung 120 #f6e7c8"
+   ],
+   "source": [
+    "Programm"
+   ],
+   "translation": [
+    "Programme"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Programm",
+   "info": "Mengentext 96.5×30 mm",
+   "runs": [
+    "Barlow 14 pt #ffffff"
+   ],
+   "source": [
+    "Akrobatik, Clowns, Jonglage, Zauberei und Seiltanz – einstudiert von allen Klassen"
+   ],
+   "translation": [
+    "Acrobatics, clowns, juggling, magic and tightrope walking – rehearsed by every class"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Kollekte",
+   "info": "Mengentext 96.5×24 mm",
+   "runs": [
+    "Barlow 15 pt fett #ffc93c"
+   ],
+   "source": [
+    "Eintritt frei – Kollekte für die Klassenkasse"
+   ],
+   "translation": [
+    "Free entry – collection for the class fund"
+   ],
+   "style": "Kollekte"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Plakat",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakat",
+   "translation": "Poster",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zirkuszelt",
+   "kind": "name",
+   "page": 1,
+   "source": "Zirkuszelt",
+   "translation": "Circus tent",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Design",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeltstreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltstreifen",
+   "translation": "Tent stripes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Stripe",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Scallop",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Goldkante",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldkante",
+   "translation": "Gold edge",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Überzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Überzeile",
+   "translation": "Kicker",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Star",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Infofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Infofeld",
+   "translation": "Info box",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Infofeld Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Infofeld Rahmen",
+   "translation": "Info box frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Infotitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Infotitel",
+   "translation": "Info heading",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Vorstellung",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorstellung",
+   "translation": "Show",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Ort",
+   "kind": "name",
+   "page": 1,
+   "source": "Ort",
+   "translation": "Venue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Programm",
+   "kind": "name",
+   "page": 1,
+   "source": "Programm",
+   "translation": "Programme",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kollekte",
+   "kind": "name",
+   "page": 1,
+   "source": "Kollekte",
+   "translation": "Collection",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Vorstellung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Vorstellung",
+   "translation": "Show"
+  },
+  {
+   "key": "style/paragraph/Info",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info",
+   "translation": "Info"
+  },
+  {
+   "key": "style/paragraph/Kollekte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kollekte",
+   "translation": "Collection"
+  }
+ ]
+}

@@ -218,7 +218,21 @@ Choisissez le type dans la barre de propriétés :
 
 Tous les types disposent du **Lissage à main levée** et de la **Largeur du trait** (pour le pulvérisateur, **Taille des objets**).
 
-Ouvrez la bibliothèque avec miniatures sous **Fenêtre > Menus fixes > Média artistique** : un clic applique un trait à la sélection ; avec « Enregistrer », vous enregistrez les objets sélectionnés comme coup de pinceau personnel ou comme liste de pulvérisation. `Ctrl+K` (**Séparer**) divise un trait de pinceau ou de pulvérisation en ses parties colorées et son trajet.
+`Ctrl+K` (**Séparer**) divise un trait de pinceau ou de pulvérisation en ses parties colorées et son trajet.
+
+### Menu fixe Média artistique {#docker-artistic}
+
+**Fenêtre > Menus fixes > Média artistique** affiche la bibliothèque de traits avec miniatures.
+
+| Élément | Effet |
+|---|---|
+| Liste déroulante en haut | **Utilisés récemment**, **Préréglages**, **Pinceaux**, **Listes de pulvérisation** ou **Traits personnalisés** |
+| Liste | un clic applique le trait aux objets sélectionnés ; la barre d'état l'indique |
+| **Appliquer** | comme un clic sur le trait sélectionné |
+| **Supprimer** | supprime un trait personnalisé de la bibliothèque |
+| **Enregistrer les objets sélectionnés comme :** | **Coup de pinceau** (les objets sont étirés le long du trajet) ou **Liste de pulvérisation** (les objets sont pulvérisés le long du trajet), avec **Nom** et **Enregistrer** ; les objets doivent pour cela avoir un remplissage ou un contour |
+
+Les traits personnalisés apparaissent ensuite sous **Traits personnalisés** et dans la barre de propriétés de l'outil.
 
 ## Rectangle {#tool-rectangle}
 
@@ -279,7 +293,8 @@ L'outil **Texte** (`F8`) :
 ## Tableau {#tool-table}
 
 - Tracez un tableau avec l'outil **Tableau**. Les lignes et les colonnes proviennent de **Outils > Options …**, page **Outil Tableau**.
-- Un clic dans une cellule commence la modification ; saisissez le texte.
+- Un clic dans une cellule commence la modification ; saisissez le texte. Avec l'outil Sélecteur, un double-clic dans la cellule suffit. Le curseur se place à la fin du contenu ; ce que vous tapez s'y ajoute.
+- `Ctrl+A` sélectionne tout le contenu de la cellule ; la saisie suivante le remplace, `Backspace` ou `Del` vide la cellule, une touche fléchée annule la sélection.
 - Selon l'option, `Tab` passe à la cellule suivante ou insère une tabulation ; `Shift+Tab` revient en arrière. Les touches fléchées changent de cellule si la cellule est vide.
 - `Shift`+clic ou un glissement sur plusieurs cellules sélectionne une plage.
 - Une couleur de la palette (clic gauche) colore le fond de la cellule active.
@@ -293,6 +308,44 @@ Copiez des cellules dans Excel ou LibreOffice Calc et collez-les dans TANGENTA a
 - **Un tableau est sélectionné :** seules les valeurs sont remplacées, à partir de la première cellule. La police, les couleurs, les bordures et les largeurs de colonne sont conservées ; les lignes ou colonnes manquantes sont ajoutées au format de la dernière. Vous mettez ainsi à jour un tableau soigneusement mis en forme avec de nouveaux chiffres.
 - **Tableau en cours de modification :** les valeurs commencent à la cellule active ; ensuite, la plage collée est sélectionnée.
 - Une cellule isolée sans tableau sélectionné devient du texte. **Édition > Collage spécial …** propose aussi **Tableau (Excel, Calc)** ou **Image** au choix.
+
+### Créer un nouveau tableau {#dlg-new-table}
+
+**Tableau > Créer un nouveau tableau …** crée un tableau au milieu de la page active, sans avoir à le tracer.
+
+| Champ | Effet | Par défaut |
+|---|---|---|
+| **Lignes :** | nombre de lignes (1 à 200) | comme sous **Outils > Options … > Espace de travail > Boîte à outils > Outil Tableau** |
+| **Colonnes :** | nombre de colonnes (1 à 200) | idem |
+| **Hauteur :** | hauteur de l'ensemble du tableau en mm ; les lignes se la partagent à parts égales | 60 mm |
+| **Largeur :** | largeur de l'ensemble du tableau en mm ; les colonnes se la partagent à parts égales | 120 mm |
+
+Les champs acceptent des calculs (`297/2`). **OK** crée le tableau, en une seule étape d'annulation.
+
+### Importer un tableau {#dlg-table-import}
+
+La boîte de dialogue **Importer un tableau** apparaît lorsque vous collez des cellules depuis Excel ou Calc (`Ctrl+V`, rien de sélectionné), lorsque vous choisissez un fichier de tableur avec **Tableau > Importer un tableau (CSV, Excel, Calc) …** ou lorsque vous l'ouvrez avec **Fichier > Importer …**. En haut figure ce qui est inséré (« Insérer … comme tableau. »).
+
+| Champ | Effet |
+|---|---|
+| **Feuille :** | uniquement pour les fichiers à plusieurs feuilles : quelle feuille |
+| **Importer : une copie des données, indépendante du fichier** | (par défaut) les valeurs sont reprises une seule fois dans le document |
+| **Lier : si le fichier change, TANGENTA reprend les modifications automatiquement** | le tableau reste lié au fichier. Ce choix n'existe que pour l'importation d'un fichier, pas depuis le presse-papiers |
+| **Zone visible** | quelle partie du tableau est visible sur la page, voir [Définir l'extrait visible](#dlg-table-window) |
+
+**Insérer** crée le tableau.
+
+### Définir l'extrait visible {#dlg-table-window}
+
+Un grand tableau n'a pas besoin de figurer entièrement sur la page : l'extrait détermine quelles lignes et colonnes sont visibles. Vous le définissez lors de l'importation (partie **Zone visible**) ou plus tard pour un tableau sélectionné avec **Tableau > Extrait > Définir l’extrait visible …** (également dans le menu contextuel du tableau). Les deux affichent la même chose :
+
+- **Aperçu** comme dans un tableur, avec les lettres de colonne et les numéros de ligne. Sélectionnez avec la souris la zone qui doit être visible. La zone est un cadre avec des poignées : faire glisser les coins et les bords le modifie, faire glisser l'intérieur le déplace, faire glisser à l'extérieur crée une nouvelle sélection. Un clic sur les lettres de colonne ou les numéros de ligne sélectionne des colonnes ou des lignes entières.
+- **Visible de** … **à** … : la même zone sous forme d'adresses de cellules, par exemple `A1` à `P34`.
+- **Tout afficher** : le tableau entier.
+- **Lignes d’en-tête fixes :** et **Colonnes fixes à gauche :** restent en place lors du défilement (sur fond bleu dans l'aperçu), par exemple la ligne de titre.
+- En dessous, un résumé, par exemple « Visible : Lignes 1–20 sur 300, plus la ligne d’en-tête 1 ; les 6 colonnes. ». Si tout n'est pas visible, faites défiler le tableau sur la page avec la molette, `Shift`+molette ou les barres de défilement du tableau.
+
+**Appliquer** (ou **Insérer** lors de l'importation) définit l'extrait.
 
 Dans le menu **Tableau**, vous trouvez **Créer un nouveau tableau …**, **Convertir le texte en tableau …**, l'insertion, la sélection et la suppression de lignes et de colonnes, **Répartir les lignes uniformément**, **Répartir les colonnes uniformément** et **Fusionner les cellules** (`Ctrl+M`).
 

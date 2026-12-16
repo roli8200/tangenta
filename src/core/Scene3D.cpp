@@ -707,7 +707,22 @@ QJsonObject Scene::toJson() const
         ls.append(l.toJson());
     return {{"bodies", bs},        {"rotation", vecJson(rotation)}, {"position", vecJson(position)}, {"camera", camera.toJson()},
             {"lights", ls},        {"environment", environment.toJson()}, {"quality", int(quality)},
-            {"mutualShadows", mutualShadows}};
+            {"mutualShadows", mutualShadows}, {"output", output.toJson()}};
+}
+
+QJsonObject PrintOutput::toJson() const
+{
+    return {{"mode", int(mode)}, {"dpi", dpi}, {"samples", samples}, {"sharpEdges", sharpEdges}};
+}
+
+PrintOutput PrintOutput::fromJson(const QJsonObject& j)
+{
+    PrintOutput o;
+    o.mode = enumFrom(j["mode"], 2, PrintOutput::Mode::Raster);
+    o.dpi = std::clamp(j["dpi"].toDouble(o.dpi), 72.0, 2400.0);
+    o.samples = std::clamp(j["samples"].toInt(o.samples), 0, 4096);
+    o.sharpEdges = j["sharpEdges"].toBool(o.sharpEdges);
+    return o;
 }
 
 Scene Scene::fromJson(const QJsonObject& j)
@@ -726,6 +741,7 @@ Scene Scene::fromJson(const QJsonObject& j)
     s.environment = Environment::fromJson(j["environment"].toObject());
     s.quality = enumFrom(j["quality"], 3, Quality::Normal);
     s.mutualShadows = j["mutualShadows"].toBool(true);
+    s.output = PrintOutput::fromJson(j["output"].toObject());
     return s;
 }
 

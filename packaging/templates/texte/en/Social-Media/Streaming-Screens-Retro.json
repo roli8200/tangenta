@@ -1,0 +1,872 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Streaming-Bildschirme-Retro.vte",
+  "sourceHash": "67c21eecb54fc40b",
+  "language": "en",
+  "title": {
+    "source": "Streaming-Bildschirme – Start, Pause, Ende",
+    "translation": "Streaming screens – Starting, break, ending"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Kanalname",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 22.5 pt #2de2e6"
+      ],
+      "source": [
+        "PIXELPILOT"
+      ],
+      "translation": [
+        "PIXELPILOT"
+      ],
+      "style": "Kanalname"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Leben",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 33 pt #f4f1ff"
+      ],
+      "source": [
+        "LEBEN"
+      ],
+      "translation": [
+        "LIVES"
+      ],
+      "style": "Leben"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 45 pt #ff3db7"
+      ],
+      "source": [
+        "GLEICH GEHT’S"
+      ],
+      "translation": [
+        "STARTING"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 45 pt #ff3db7"
+      ],
+      "source": [
+        "LOS!"
+      ],
+      "translation": [
+        "SOON!"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 40.5 pt #f4f1ff"
+      ],
+      "source": [
+        "Der Stream startet in wenigen Minuten."
+      ],
+      "translation": [
+        "The stream starts in a few minutes."
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Ladestand",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 33 pt #2de2e6"
+      ],
+      "source": [
+        "LADEN 67 %"
+      ],
+      "translation": [
+        "LOADING 67%"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Programm Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 28.5 pt #ff3db7"
+      ],
+      "source": [
+        "HEUTE IM STREAM"
+      ],
+      "translation": [
+        "TODAY ON STREAM"
+      ],
+      "style": "Programm Titel"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Programm",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 33 pt #f4f1ff"
+      ],
+      "source": [
+        "Retro-Rennspiele bis Mitternacht"
+      ],
+      "translation": [
+        "Retro racing games until midnight"
+      ],
+      "style": "Leben"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Start",
+      "object": "Kamera Text",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 36 pt #2de2e6"
+      ],
+      "source": [
+        "KAMERA"
+      ],
+      "translation": [
+        "CAMERA"
+      ],
+      "style": "Kamera Text"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Kanalname",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 22.5 pt #2de2e6"
+      ],
+      "source": [
+        "PIXELPILOT"
+      ],
+      "translation": [
+        "PIXELPILOT"
+      ],
+      "style": "Kanalname"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Leben",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 33 pt #f4f1ff"
+      ],
+      "source": [
+        "LEBEN"
+      ],
+      "translation": [
+        "LIVES"
+      ],
+      "style": "Leben"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 45 pt #ff3db7"
+      ],
+      "source": [
+        "KURZE"
+      ],
+      "translation": [
+        "SHORT"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 45 pt #ff3db7"
+      ],
+      "source": [
+        "PAUSE"
+      ],
+      "translation": [
+        "BREAK"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 40.5 pt #f4f1ff"
+      ],
+      "source": [
+        "Gleich geht es weiter."
+      ],
+      "translation": [
+        "Back in a moment."
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 40.5 pt #2de2e6"
+      ],
+      "source": [
+        "Bin gleich zurück."
+      ],
+      "translation": [
+        "Be right back."
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Hinweis Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 40.5 pt #f4f1ff"
+      ],
+      "source": [
+        "Hol dir etwas zu trinken!"
+      ],
+      "translation": [
+        "Grab yourself a drink!"
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Pause",
+      "object": "Kamera Text",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 36 pt #2de2e6"
+      ],
+      "source": [
+        "KAMERA"
+      ],
+      "translation": [
+        "CAMERA"
+      ],
+      "style": "Kamera Text"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Kanalname",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 22.5 pt #2de2e6"
+      ],
+      "source": [
+        "PIXELPILOT"
+      ],
+      "translation": [
+        "PIXELPILOT"
+      ],
+      "style": "Kanalname"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Leben",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 33 pt #f4f1ff"
+      ],
+      "source": [
+        "LEBEN"
+      ],
+      "translation": [
+        "LIVES"
+      ],
+      "style": "Leben"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 45 pt #ff3db7"
+      ],
+      "source": [
+        "DANKE FÜRS"
+      ],
+      "translation": [
+        "THANKS FOR"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 45 pt #ff3db7"
+      ],
+      "source": [
+        "ZUSCHAUEN"
+      ],
+      "translation": [
+        "WATCHING"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 40.5 pt #f4f1ff"
+      ],
+      "source": [
+        "Das war der Stream für heute."
+      ],
+      "translation": [
+        "That’s it for today’s stream."
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Spielende",
+      "info": "Grafiktext",
+      "runs": [
+        "Press Start 2P 25.5 pt #2de2e6"
+      ],
+      "source": [
+        "GAME OVER"
+      ],
+      "translation": [
+        "GAME OVER"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Termin Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 28.5 pt #ff3db7"
+      ],
+      "source": [
+        "NÄCHSTER STREAM"
+      ],
+      "translation": [
+        "NEXT STREAM"
+      ],
+      "style": "Programm Titel"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Termin",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 45 pt #f4f1ff"
+      ],
+      "source": [
+        "Freitag, 20 Uhr"
+      ],
+      "translation": [
+        "Friday, 8 pm"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Kanalhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 28.5 pt #2de2e6"
+      ],
+      "source": [
+        "Folgen nicht vergessen: @pixelpilot"
+      ],
+      "translation": [
+        "Don’t forget to follow: @pixelpilot"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Ende",
+      "object": "Kamera Text",
+      "info": "Grafiktext",
+      "runs": [
+        "VT323 36 pt #2de2e6"
+      ],
+      "source": [
+        "KAMERA"
+      ],
+      "translation": [
+        "CAMERA"
+      ],
+      "style": "Kamera Text"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Start",
+      "kind": "name",
+      "page": 1,
+      "source": "Start",
+      "translation": "Start",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (3×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Gitter",
+      "kind": "name",
+      "page": 1,
+      "source": "Gitter",
+      "translation": "Grid",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Sterne",
+      "kind": "name",
+      "page": 1,
+      "source": "Sterne",
+      "translation": "Stars",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Pixelrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Pixelrahmen",
+      "translation": "Pixel frame",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Gamepad",
+      "kind": "name",
+      "page": 1,
+      "source": "Gamepad",
+      "translation": "Gamepad",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Gamepad Kontur",
+      "kind": "name",
+      "page": 1,
+      "source": "Gamepad Kontur",
+      "translation": "Gamepad outline",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Kanalname",
+      "kind": "name",
+      "page": 1,
+      "source": "Kanalname",
+      "translation": "Channel name",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Herz",
+      "kind": "name",
+      "page": 1,
+      "source": "Herz",
+      "translation": "Heart",
+      "info": "Gruppe (9×)"
+    },
+    {
+      "key": "name/Herz Kontur",
+      "kind": "name",
+      "page": 1,
+      "source": "Herz Kontur",
+      "translation": "Heart outline",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/Leben",
+      "kind": "name",
+      "page": 1,
+      "source": "Leben",
+      "translation": "Lives",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 2",
+      "translation": "Title line 2",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Ladebalken voll",
+      "kind": "name",
+      "page": 1,
+      "source": "Ladebalken voll",
+      "translation": "Progress bar filled",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ladebalken leer",
+      "kind": "name",
+      "page": 1,
+      "source": "Ladebalken leer",
+      "translation": "Progress bar empty",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ladestand",
+      "kind": "name",
+      "page": 1,
+      "source": "Ladestand",
+      "translation": "Loading status",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Programm",
+      "translation": "Programme box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Programm Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm Titel",
+      "translation": "Programme title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm",
+      "translation": "Programme",
+      "info": "Text"
+    },
+    {
+      "key": "name/Platz für Kamerabild",
+      "kind": "name",
+      "page": 1,
+      "source": "Platz für Kamerabild",
+      "translation": "Camera placeholder",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Kamera Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Kamera Fläche",
+      "translation": "Camera area",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Kamera Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kamera Rahmen",
+      "translation": "Camera frame",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Kamera Ecken",
+      "kind": "name",
+      "page": 1,
+      "source": "Kamera Ecken",
+      "translation": "Camera corners",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Kamera Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kamera Text",
+      "translation": "Camera text",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Rasterlinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Rasterlinien",
+      "translation": "Scan lines",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Pause",
+      "kind": "name",
+      "page": 2,
+      "source": "Pause",
+      "translation": "Break",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Tasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Tasse",
+      "translation": "Cup",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Tasse Kontur",
+      "kind": "name",
+      "page": 2,
+      "source": "Tasse Kontur",
+      "translation": "Cup outline",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tasse Fläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Tasse Fläche",
+      "translation": "Cup fill",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tasse Dampf",
+      "kind": "name",
+      "page": 2,
+      "source": "Tasse Dampf",
+      "translation": "Cup steam",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Zeile 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Zeile 2",
+      "translation": "Note line 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ende",
+      "kind": "name",
+      "page": 3,
+      "source": "Ende",
+      "translation": "End",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Spielende",
+      "kind": "name",
+      "page": 3,
+      "source": "Spielende",
+      "translation": "Game over",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Termin",
+      "kind": "name",
+      "page": 3,
+      "source": "Feld Termin",
+      "translation": "Date box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Termin Titel",
+      "kind": "name",
+      "page": 3,
+      "source": "Termin Titel",
+      "translation": "Date title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin",
+      "kind": "name",
+      "page": 3,
+      "source": "Termin",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kanalhinweis",
+      "kind": "name",
+      "page": 3,
+      "source": "Kanalhinweis",
+      "translation": "Channel note",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kanalname",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kanalname",
+      "translation": "Channel name"
+    },
+    {
+      "key": "style/paragraph/Leben",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leben",
+      "translation": "Lives"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Title"
+    },
+    {
+      "key": "style/paragraph/Untertitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Untertitel",
+      "translation": "Subtitle"
+    },
+    {
+      "key": "style/paragraph/Programm Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Titel",
+      "translation": "Programme title"
+    },
+    {
+      "key": "style/paragraph/Kamera Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kamera Text",
+      "translation": "Camera text"
+    }
+  ]
+}

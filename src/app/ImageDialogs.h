@@ -256,6 +256,9 @@ private:
 // der Referenzauflösung fx::kReferenceDpi). nullptr bei Effekten ohne Dialog.
 std::unique_ptr<ImagePreviewDialog> createBitmapEffectDialog(const fx::Definition& def, const QImage& image, double referenceWidth,
                                                              QWidget* parent);
+// Kennung der Hilfe zu einem Effekt-Dialog (F1, «?»): «fx-<gruppe>-<name>» im Kapitel «Bitmap-Effekte im Einzelnen»;
+// Bildanpassungseditor und die Abschnitte des Andockfensters Anpassungen springen zu ihrem eigenen Abschnitt
+QString effectHelpTopic(const fx::Definition& def);
 void setBitmapEffectValues(ImagePreviewDialog& dialog, const BitmapEffect& effect);
 // Rechnet job in einem anderen Faden; das Fenster bleibt bedienbar, nach kurzer Zeit erscheint ein
 // Fortschrittsfenster mit «Abbrechen». Abgebrochen: leeres Bild.

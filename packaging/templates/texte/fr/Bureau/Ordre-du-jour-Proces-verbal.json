@@ -1,0 +1,1474 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Büro/Sitzungsprotokoll-Traktanden.vte",
+ "sourceHash": "3d8eba5c188753cf",
+ "language": "fr",
+ "title": {
+  "source": "Sitzungsprotokoll mit Traktandenliste",
+  "translation": "Ordre du jour et procès-verbal de séance"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Organisation",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 8 pt fett Sperrung 160 #bfd3cb"
+   ],
+   "source": [
+    "WOHNBAUGENOSSENSCHAFT SONNHALDE · SEEBERG"
+   ],
+   "translation": [
+    "COOPÉRATIVE D’HABITATION LES ADRETS · MOUDON"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 10 pt #ffffff"
+   ],
+   "source": [
+    "Einladung"
+   ],
+   "translation": [
+    "Convocation"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 19 pt fett #ffffff"
+   ],
+   "source": [
+    "Vorstandssitzung März 2027"
+   ],
+   "translation": [
+    "Séance du comité, mars 2027"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/8/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "Dienstag, 9. März 2027"
+   ],
+   "translation": [
+    "Mardi 9 mars 2027"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "ZEIT"
+   ],
+   "translation": [
+    "HEURE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/9/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "19.00 bis 21.00 Uhr"
+   ],
+   "translation": [
+    "19 h à 21 h"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "ORT"
+   ],
+   "translation": [
+    "LIEU"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/10/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "Gemeinschaftsraum Haus A"
+   ],
+   "translation": [
+    "Salle commune, bâtiment A"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "LEITUNG"
+   ],
+   "translation": [
+    "PRÉSIDENCE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/11/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "Ursula Kämpf, Präsidentin"
+   ],
+   "translation": [
+    "Ursula Kämpf, présidente"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "PROTOKOLL"
+   ],
+   "translation": [
+    "PROCÈS-VERBAL"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/12/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "Reto Gasser, Aktuar"
+   ],
+   "translation": [
+    "Reto Gasser, secrétaire"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "EINGELADEN"
+   ],
+   "translation": [
+    "CONVOQUÉS"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/13/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Angabe",
+   "info": "Mengentext 48.6667×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "Vorstand und Verwaltung"
+   ],
+   "translation": [
+    "Comité et gérance"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Titel Traktandenliste",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 14 pt fett #23493f"
+   ],
+   "source": [
+    "Traktandenliste"
+   ],
+   "translation": [
+    "Ordre du jour"
+   ]
+  },
+  {
+   "key": "cell/16/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle A1",
+   "source": "Nr.",
+   "translation": "N°"
+  },
+  {
+   "key": "cell/16/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B1",
+   "source": "Traktandum",
+   "translation": "Objet"
+  },
+  {
+   "key": "cell/16/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C1",
+   "source": "Zuständig",
+   "translation": "Responsable"
+  },
+  {
+   "key": "cell/16/0/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle D1",
+   "source": "Zeit",
+   "translation": "Heure"
+  },
+  {
+   "key": "cell/16/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B2",
+   "source": "Begrüssung, Genehmigung der Traktandenliste",
+   "translation": "Accueil, approbation de l’ordre du jour"
+  },
+  {
+   "key": "cell/16/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C2",
+   "source": "Präsidentin",
+   "translation": "Présidente"
+  },
+  {
+   "key": "cell/16/2/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B3",
+   "source": "Protokoll der Sitzung vom 9. Februar 2027",
+   "translation": "Procès-verbal de la séance du 9 février 2027"
+  },
+  {
+   "key": "cell/16/2/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C3",
+   "source": "Aktuar",
+   "translation": "Secrétaire"
+  },
+  {
+   "key": "cell/16/3/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B4",
+   "source": "Jahresrechnung 2026 und Bericht der Revision",
+   "translation": "Comptes annuels 2026 et rapport de révision"
+  },
+  {
+   "key": "cell/16/3/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C4",
+   "source": "Kassierin",
+   "translation": "Caissière"
+  },
+  {
+   "key": "cell/16/4/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B5",
+   "source": "Sanierung Dach Haus B: Offerten und Entscheid",
+   "translation": "Toit du bâtiment B : offres et décision"
+  },
+  {
+   "key": "cell/16/4/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C5",
+   "source": "Baukommission",
+   "translation": "Commission bâtiment"
+  },
+  {
+   "key": "cell/16/5/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B6",
+   "source": "Vermietung der frei werdenden 3½-Zimmer-Wohnung",
+   "translation": "Location de l’appartement de 3½ pièces libéré"
+  },
+  {
+   "key": "cell/16/5/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C6",
+   "source": "Verwaltung",
+   "translation": "Gérance"
+  },
+  {
+   "key": "cell/16/6/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B7",
+   "source": "Sommerfest am 19. Juni 2027",
+   "translation": "Fête d’été du 19 juin 2027"
+  },
+  {
+   "key": "cell/16/6/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C7",
+   "source": "Ressort Gemeinschaft",
+   "translation": "Animation"
+  },
+  {
+   "key": "cell/16/7/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle B8",
+   "source": "Mitteilungen und Verschiedenes",
+   "translation": "Communications et divers"
+  },
+  {
+   "key": "cell/16/7/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Tabelle Traktanden",
+   "info": "Tabellenzelle C8",
+   "source": "alle",
+   "translation": "tous"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Hinweise",
+   "info": "Mengentext 170×36 mm",
+   "runs": [
+    "Literata 9.8 pt #222826"
+   ],
+   "source": [
+    "Die Unterlagen zu den Traktanden 3 und 4 liegen dieser Einladung bei. Bitte lesen Sie sie vor der Sitzung, damit wir die Zeit für die Diskussion nutzen können."
+   ],
+   "translation": [
+    "Les documents relatifs aux points 3 et 4 sont joints à cette convocation. Merci de les lire avant la séance afin de consacrer notre temps à la discussion."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/17/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Hinweise",
+   "info": "Mengentext 170×36 mm",
+   "runs": [
+    "Literata 9.8 pt #222826"
+   ],
+   "source": [
+    "Wer verhindert ist, meldet sich bitte bis Freitag, 5. März 2027, beim Aktuar ab: 044 512 38 70 oder aktuar@sonnhalde.ch."
+   ],
+   "translation": [
+    "En cas d’empêchement, merci de vous excuser auprès du secrétaire d’ici au vendredi 5 mars 2027 : 021 512 38 70 ou secretariat@lesadrets.ch."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Gruss",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9.8 pt #222826"
+   ],
+   "source": [
+    "Freundliche Grüsse"
+   ],
+   "translation": [
+    "Avec nos meilleures salutations"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 10.5 pt fett #222826"
+   ],
+   "source": [
+    "Ursula Kämpf"
+   ],
+   "translation": [
+    "Ursula Kämpf"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 9.4 pt #66706c"
+   ],
+   "source": [
+    "Präsidentin"
+   ],
+   "translation": [
+    "Présidente"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7.8 pt #66706c"
+   ],
+   "source": [
+    "Vorstand WBG Sonnhalde · vertraulich"
+   ],
+   "translation": [
+    "Comité, Coopérative Les Adrets · confidentiel"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Einladung",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7.8 pt #66706c"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ sur ⟦pages⟧"
+   ],
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Organisation",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 8 pt fett Sperrung 160 #bfd3cb"
+   ],
+   "source": [
+    "WOHNBAUGENOSSENSCHAFT SONNHALDE · SEEBERG"
+   ],
+   "translation": [
+    "COOPÉRATIVE D’HABITATION LES ADRETS · MOUDON"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 10 pt #ffffff"
+   ],
+   "source": [
+    "Protokoll"
+   ],
+   "translation": [
+    "Procès-verbal"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 19 pt fett #ffffff"
+   ],
+   "source": [
+    "Vorstandssitzung vom 9. März 2027"
+   ],
+   "translation": [
+    "Séance du comité du 9 mars 2027"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "ANWESEND"
+   ],
+   "translation": [
+    "PRÉSENTS"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/32/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "U. Kämpf, R. Gasser, M. Huber, S. Odermatt"
+   ],
+   "translation": [
+    "U. Kämpf, R. Gasser, M. Huber, S. Odermatt"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "ENTSCHULDIGT"
+   ],
+   "translation": [
+    "EXCUSÉS"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/33/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "B. Arnold, P. Lüthi"
+   ],
+   "translation": [
+    "B. Arnold, P. Lüthi"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/34/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "19.00 bis 20.55 Uhr"
+   ],
+   "translation": [
+    "19 h à 20 h 55"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 8 pt fett Sperrung 80 #66706c"
+   ],
+   "source": [
+    "PROTOKOLL"
+   ],
+   "translation": [
+    "PROCÈS-VERBAL"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/35/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Angabe",
+   "info": "Mengentext 75×14.5 mm",
+   "runs": [
+    "Hind 10 pt #222826"
+   ],
+   "source": [
+    "Reto Gasser"
+   ],
+   "translation": [
+    "Reto Gasser"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Titel Beschlüsse",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 14 pt fett #23493f"
+   ],
+   "source": [
+    "Beschlüsse"
+   ],
+   "translation": [
+    "Décisions"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Hind 10.5 pt fett #23493f"
+   ],
+   "source": [
+    "Jahresrechnung 2026"
+   ],
+   "translation": [
+    "Comptes annuels 2026"
+   ],
+   "style": "Traktandum"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Literata 9.6 pt #222826"
+   ],
+   "source": [
+    "Die Jahresrechnung wird einstimmig zuhanden der Generalversammlung verabschiedet. Der Gewinn von CHF 18 400 geht in den Erneuerungsfonds."
+   ],
+   "translation": [
+    "Les comptes annuels sont approuvés à l’unanimité à l’intention de l’assemblée générale. Le bénéfice de CHF 18 400 est versé au fonds de rénovation."
+   ],
+   "style": "Beschluss"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Hind 10.5 pt fett #23493f"
+   ],
+   "source": [
+    "Sanierung Dach Haus B"
+   ],
+   "translation": [
+    "Rénovation du toit, bâtiment B"
+   ],
+   "style": "Traktandum"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Literata 9.6 pt #222826"
+   ],
+   "source": [
+    "Der Vorstand wählt die Offerte der Holzbau Zehnder AG über CHF 212 000. Die Arbeiten beginnen im Mai, die Mieterschaft wird schriftlich informiert."
+   ],
+   "translation": [
+    "Le comité retient l’offre de Zehnder Construction bois SA pour CHF 212 000. Les travaux débutent en mai, les locataires sont informés par écrit."
+   ],
+   "style": "Beschluss"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Hind 10.5 pt fett #23493f"
+   ],
+   "source": [
+    "Vermietung 3½-Zimmer-Wohnung"
+   ],
+   "translation": [
+    "Location de l’appartement de 3½ pièces"
+   ],
+   "style": "Traktandum"
+  },
+  {
+   "key": "text/46/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Literata 9.6 pt #222826"
+   ],
+   "source": [
+    "Die Wohnung geht an die Familie Rossi, die seit zwei Jahren auf der Warteliste steht. Mietbeginn ist der 1. Mai 2027."
+   ],
+   "translation": [
+    "L’appartement est attribué à la famille Rossi, inscrite sur la liste d’attente depuis deux ans. Le bail débute le 1er mai 2027."
+   ],
+   "style": "Beschluss"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Hind 10.5 pt fett #23493f"
+   ],
+   "source": [
+    "Sommerfest"
+   ],
+   "translation": [
+    "Fête d’été"
+   ],
+   "style": "Traktandum"
+  },
+  {
+   "key": "text/49/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Beschluss",
+   "info": "Mengentext 157×20 mm",
+   "runs": [
+    "Literata 9.6 pt #222826"
+   ],
+   "source": [
+    "Das Fest findet am Samstag, 19. Juni 2027, statt. Budget CHF 2500; S. Odermatt bildet ein Team mit Freiwilligen."
+   ],
+   "translation": [
+    "La fête aura lieu le samedi 19 juin 2027. Budget CHF 2500 ; S. Odermatt forme une équipe de bénévoles."
+   ],
+   "style": "Beschluss"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Titel Pendenzen",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 14 pt fett #23493f"
+   ],
+   "source": [
+    "Pendenzen"
+   ],
+   "translation": [
+    "Suivi des tâches"
+   ]
+  },
+  {
+   "key": "cell/51/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle A1",
+   "source": "Was",
+   "translation": "Quoi"
+  },
+  {
+   "key": "cell/51/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle B1",
+   "source": "Wer",
+   "translation": "Qui"
+  },
+  {
+   "key": "cell/51/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle C1",
+   "source": "Bis",
+   "translation": "Délai"
+  },
+  {
+   "key": "cell/51/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle A2",
+   "source": "Mieterschaft Haus B über Dachsanierung informieren",
+   "translation": "Informer les locataires du bâtiment B des travaux"
+  },
+  {
+   "key": "cell/51/1/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle B2",
+   "source": "Verwaltung",
+   "translation": "Gérance"
+  },
+  {
+   "key": "cell/51/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle A3",
+   "source": "Vertrag mit der Holzbau Zehnder AG unterzeichnen",
+   "translation": "Signer le contrat avec Zehnder Construction bois SA"
+  },
+  {
+   "key": "cell/51/2/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle B3",
+   "source": "Präsidentin",
+   "translation": "Présidente"
+  },
+  {
+   "key": "cell/51/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle A4",
+   "source": "Mietvertrag Familie Rossi vorbereiten",
+   "translation": "Préparer le bail de la famille Rossi"
+  },
+  {
+   "key": "cell/51/3/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle B4",
+   "source": "Verwaltung",
+   "translation": "Gérance"
+  },
+  {
+   "key": "cell/51/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle A5",
+   "source": "Team und Programm für das Sommerfest",
+   "translation": "Équipe et programme de la fête d’été"
+  },
+  {
+   "key": "cell/51/4/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Tabelle Pendenzen",
+   "info": "Tabellenzelle B5",
+   "source": "S. Odermatt",
+   "translation": "S. Odermatt"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Unterschrift Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 8.6 pt #66706c"
+   ],
+   "source": [
+    "Für das Protokoll"
+   ],
+   "translation": [
+    "Pour le procès-verbal"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Unterschrift Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 10 pt fett #222826"
+   ],
+   "source": [
+    "Reto Gasser"
+   ],
+   "translation": [
+    "Reto Gasser"
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Unterschrift Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 8.6 pt #66706c"
+   ],
+   "source": [
+    "Die Präsidentin"
+   ],
+   "translation": [
+    "La présidente"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Unterschrift Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 10 pt fett #222826"
+   ],
+   "source": [
+    "Ursula Kämpf"
+   ],
+   "translation": [
+    "Ursula Kämpf"
+   ]
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7.8 pt #66706c"
+   ],
+   "source": [
+    "Vorstand WBG Sonnhalde · vertraulich"
+   ],
+   "translation": [
+    "Comité, Coopérative Les Adrets · confidentiel"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Protokoll",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7.8 pt #66706c"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ sur ⟦pages⟧"
+   ],
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Einladung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladung",
+   "translation": "Convocation",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Fläche Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kopf",
+   "translation": "Fond en-tête",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Organisation",
+   "kind": "name",
+   "page": 1,
+   "source": "Organisation",
+   "translation": "Organisation",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Type de document",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Fläche Angaben",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Angaben",
+   "translation": "Fond informations",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Angaben",
+   "kind": "name",
+   "page": 1,
+   "source": "Angaben",
+   "translation": "Informations",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Angabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Angabe",
+   "translation": "Information",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Titel Traktandenliste",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Traktandenliste",
+   "translation": "Titre ordre du jour",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabelle Traktanden",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Traktanden",
+   "translation": "Tableau ordre du jour",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Hinweise",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweise",
+   "translation": "Remarques",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 1,
+   "source": "Gruss",
+   "translation": "Salutation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text"
+  },
+  {
+   "key": "name/Funktion",
+   "kind": "name",
+   "page": 1,
+   "source": "Funktion",
+   "translation": "Fonction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Fusszeile",
+   "translation": "Ligne pied de page",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numéro de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Protokoll",
+   "kind": "name",
+   "page": 2,
+   "source": "Protokoll",
+   "translation": "Procès-verbal",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Titel Beschlüsse",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Beschlüsse",
+   "translation": "Titre décisions",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kreis Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreis Nummer",
+   "translation": "Cercle numéro",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Beschluss",
+   "kind": "name",
+   "page": 2,
+   "source": "Beschluss",
+   "translation": "Décision",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Titel Pendenzen",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Pendenzen",
+   "translation": "Titre suivi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabelle Pendenzen",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle Pendenzen",
+   "translation": "Tableau de suivi",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Linie Unterschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Unterschrift",
+   "translation": "Ligne signature",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Unterschrift Funktion",
+   "kind": "name",
+   "page": 2,
+   "source": "Unterschrift Funktion",
+   "translation": "Fonction signataire",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Unterschrift Name",
+   "kind": "name",
+   "page": 2,
+   "source": "Unterschrift Name",
+   "translation": "Nom signataire",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Texte courant"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Libellé"
+  },
+  {
+   "key": "style/paragraph/Feldwert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldwert",
+   "translation": "Valeur"
+  },
+  {
+   "key": "style/paragraph/Traktandum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Traktandum",
+   "translation": "Objet"
+  },
+  {
+   "key": "style/paragraph/Beschluss",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschluss",
+   "translation": "Décision"
+  }
+ ]
+}

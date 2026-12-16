@@ -19,6 +19,19 @@ In **Modifica > Seleziona tutto** ci sono anche **Testo** (tutti gli oggetti di 
 
 La barra di stato mostra che cosa è selezionato. Gli oggetti bloccati mostrano piccoli lucchetti invece delle maniglie.
 
+### Trovare oggetti {#dlg-find-objects}
+
+**Modifica > Trova e sostituisci > Trova oggetti …** seleziona tutti gli oggetti della pagina che corrispondono ai criteri indicati:
+
+| Campo | Effetto |
+|---|---|
+| **Tipo:** | **Tutti i tipi**, **Rettangoli**, **Ellissi**, **Poligoni e stelle**, **Curve**, **Testo**, **Immagini**, **Gruppi**, **Tabelle** oppure **Cloni e simboli** |
+| **Il nome contiene:** | solo oggetti il cui nome (Gestione oggetti) contiene questo testo; maiuscole e minuscole non contano |
+| **Stesso riempimento dell'oggetto selezionato** | solo oggetti con esattamente lo stesso riempimento del primo oggetto selezionato |
+| **Stesso contorno dell'oggetto selezionato** | lo stesso per colore e spessore del contorno |
+
+**Seleziona** sostituisce la selezione con gli oggetti trovati; la barra di stato indica quanti oggetti sono stati trovati. Per le due condizioni «Stesso …» selezionare prima un oggetto di esempio.
+
 ## Trasformare
 
 <!-- Immagine: selezione in modalità ridimensionamento e in modalità rotazione/inclinazione -->
@@ -70,7 +83,7 @@ Un altro clic torna al ridimensionamento. L'angolo si può anche digitare dirett
 | `Space` durante il trascinamento | timbra subito una copia nella posizione corrente e si continua a trascinare |
 | trascinare con il pulsante destro del mouse | al rilascio un menu chiede: **Sposta qui**, **Copia qui**, **Copia riempimento qui**, **Copia contorno qui**, **Copia tutte le proprietà qui**, **SuperClip all'interno** |
 
-### Duplicare
+### Duplicare {#dlg-duplicate}
 
 | Comando | Tasto | Effetto |
 |---|---|---|
@@ -80,6 +93,8 @@ Un altro clic torna al ridimensionamento. L'angolo si può anche digitare dirett
 | **Modifica > Ripeti** | `Ctrl+R` | ripete l'ultimo comando sulla selezione corrente |
 
 La distanza di duplicazione si imposta nella barra delle proprietà quando nulla è selezionato (**Distanza di duplicazione orizzontale**, **Distanza di duplicazione verticale**).
+
+Nella finestra di dialogo **Duplicazione multipla** si indicano **Numero di copie:** e anche **Offset orizzontale:** e **Offset verticale:**; ogni copia si trova spostata di questo offset rispetto alla precedente. Per griglie di molte copie (piastrelle, motivi) sono adatti anche i [Cloni affiancati](07-effekte.md#dlg-tiled-clones), per biglietti da visita su un foglio di stampa l'[Imposizione](12-dateien.md#dlg-imposition).
 
 [Video: Lo strumento Puntatore – scalare, specchiare, ruotare, inclinare, duplicare](https://www.youtube.com/watch?v=NiArYGaMrtI)
 
@@ -135,13 +150,13 @@ Per i casi più comuni, in **Disponi > Allinea e distribuisci** ci sono comandi 
 
 Il riferimento è l'**ultimo oggetto selezionato** (nell'ordine in cui si è fatto clic). Se si è selezionato con un riquadro, è l'oggetto in alto a sinistra. Un singolo oggetto si allinea alla pagina.
 
-### Finestra di dialogo Allinea e distribuisci
+### Finestra di dialogo Allinea e distribuisci {#dlg-align}
 
 **Disponi > Allinea e distribuisci > Allinea e distribuisci …** (`Ctrl+Shift+A`, anche come pulsante nella barra delle proprietà quando sono selezionati più oggetti) apre una finestra con due schede. Resta aperta; **Applica** agisce sempre sulla selezione corrente.
 
 ![Finestra di dialogo Allinea e distribuisci, scheda Allinea](img/dlg-align.png)
 
-- Scheda **Allinea**: **Sinistra**, **Centro** o **Destra** e **Alto**, **Metà** o **Basso**. In **Allinea oggetti a:** si sceglie il riferimento: **Oggetti attivi**, **Bordo pagina**, **Centro pagina**, **Griglia** o **Punto specificato** (con x e y in mm). Il testo viene allineato in base al suo riquadro di delimitazione.
+- Scheda **Allinea**: **Sinistra**, **Centro** o **Destra** e **Alto**, **Metà** o **Basso**. In **Allinea oggetti a:** si sceglie il riferimento: **Oggetti attivi**, **Bordo pagina**, **Centro pagina**, **Griglia** o **Punto specificato** (con x e y in mm). **Per il testo:** è impostato su **Riquadro di delimitazione**: il testo viene allineato in base al suo riquadro di delimitazione.
 - Scheda **Distribuisci**: in orizzontale **Sinistra**, **Centro**, **Spaziatura**, **Destra**, in verticale **Alto**, **Metà**, **Spaziatura**, **Basso**. **Spaziatura** crea spazi uguali tra gli oggetti. In **Distribuisci su** si sceglie **Estensione selezione** (tra gli oggetti più esterni) o **Estensione pagina** (sull'intera pagina).
 
 ## Raggruppare e combinare

@@ -1,0 +1,320 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Neujahrsapero.vte",
+  "sourceHash": "bb65d9b7235897db",
+  "language": "it",
+  "title": {
+    "source": "Einladung Neujahrsapéro",
+    "translation": "Invito – Aperitivo di inizio anno"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 450 #D9B46C"
+      ],
+      "source": [
+        "EINLADUNG ZUM"
+      ],
+      "translation": [
+        "INVITO"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Limelight 30 pt #F6EEDC"
+      ],
+      "source": [
+        "Neujahrs-"
+      ],
+      "translation": [
+        "Aperitivo di"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Limelight 30 pt #F6EEDC"
+      ],
+      "source": [
+        "apéro"
+      ],
+      "translation": [
+        "inizio anno"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Poiret One 20 pt #D9B46C"
+      ],
+      "source": [
+        "Prosit [YYYY+1]"
+      ],
+      "translation": [
+        "Buon anno [YYYY+1]"
+      ],
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10.5 pt fett #F6EEDC"
+      ],
+      "source": [
+        "Sonntag, 3. Januar · 11 Uhr"
+      ],
+      "translation": [
+        "Domenica 3 gennaio · ore 11"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #F6EEDC"
+      ],
+      "source": [
+        "Gemeindesaal Talwil, Dorfstrasse 8"
+      ],
+      "translation": [
+        "Sala comunale di Gordola, Via Centrale 8"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text",
+      "info": "Mengentext 74×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #AFB8C8"
+      ],
+      "source": [
+        "Der Gemeinderat freut sich, mit Ihnen auf das neue Jahr anzustossen. Musik: Bläserquintett Talwil."
+      ],
+      "translation": [
+        "Il Municipio è lieto di brindare con voi al nuovo anno. Musica: Quintetto di fiati di Gordola."
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Anmeldung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett #D9B46C"
+      ],
+      "source": [
+        "Anmeldung bis 20. Dezember · 052 555 70 00"
+      ],
+      "translation": [
+        "Iscrizione entro il 20 dicembre · 091 555 70 00"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einladung",
+      "translation": "Invito",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Sektgläser",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Sektgläser",
+      "translation": "Foto calici",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf links",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf links",
+      "translation": "Sfumatura sinistra",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen aussen",
+      "translation": "Cornice esterna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen innen",
+      "translation": "Cornice interna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Eckraute",
+      "kind": "name",
+      "page": 1,
+      "source": "Eckraute",
+      "translation": "Rombo d'angolo",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titolo 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titolo 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Anno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Raute",
+      "kind": "name",
+      "page": 1,
+      "source": "Raute",
+      "translation": "Rombo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Text",
+      "translation": "Testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "Anmeldung",
+      "translation": "Iscrizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funkeln",
+      "kind": "name",
+      "page": 1,
+      "source": "Funkeln",
+      "translation": "Scintillio",
+      "info": "Kurve (3×)"
+    }
+  ]
+}

@@ -1,0 +1,1128 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Sternen-Pass-Belohnungskarte.vte",
+  "sourceHash": "e7577ab29b2a3771",
+  "language": "fr",
+  "title": {
+    "source": "Sternen-Pass (Belohnungs- und Stickerkarte)",
+    "translation": "Carte à étoiles (récompenses et autocollants)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Name Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #C9D1F0"
+      ],
+      "source": [
+        "Das bin ich:"
+      ],
+      "translation": [
+        "C’est moi :"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Titan One 25 pt #F6C34A"
+      ],
+      "source": [
+        "Mein Sternen-Pass"
+      ],
+      "translation": [
+        "Ma carte à étoiles"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Für jede geschaffte Aufgabe gibt es einen Sticker!"
+      ],
+      "translation": [
+        "Un autocollant pour chaque tâche réussie !"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Ziel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 10 pt fett #F6C34A"
+      ],
+      "source": [
+        "Mein Ziel:"
+      ],
+      "translation": [
+        "Mon but :"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Belohnung Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 10 pt fett #F6C34A"
+      ],
+      "source": [
+        "Meine Belohnung:"
+      ],
+      "translation": [
+        "Ma récompense :"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Titel Wochenplan",
+      "info": "Grafiktext",
+      "runs": [
+        "Titan One 21 pt #1E2A5A"
+      ],
+      "source": [
+        "Mein Wochen-Sternenplan"
+      ],
+      "translation": [
+        "Mes étoiles de la semaine"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Wochenplan Anleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.5 pt #24304F"
+      ],
+      "source": [
+        "Woche vom ____________   Male einen Stern aus oder klebe einen Sticker."
+      ],
+      "translation": [
+        "Semaine du ____________   Colorie une étoile ou colle un autocollant."
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "Lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "Ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "Me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "Je"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "Ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "Sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Tagname So",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "Di"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Aufgabe Zähne putzen am Morgen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.2 pt fett #24304F"
+      ],
+      "source": [
+        "Zähne putzen am Morgen"
+      ],
+      "translation": [
+        "Dents brossées le matin"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Aufgabe Zähne putzen am Abend",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.2 pt fett #24304F"
+      ],
+      "source": [
+        "Zähne putzen am Abend"
+      ],
+      "translation": [
+        "Dents brossées le soir"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Aufgabe Zimmer aufräumen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.2 pt fett #24304F"
+      ],
+      "source": [
+        "Zimmer aufräumen"
+      ],
+      "translation": [
+        "Ranger ma chambre"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Aufgabe Tisch decken helfen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.2 pt fett #24304F"
+      ],
+      "source": [
+        "Tisch decken helfen"
+      ],
+      "translation": [
+        "Aider à mettre la table"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Aufgabe 10 Minuten lesen",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 9.2 pt fett #24304F"
+      ],
+      "source": [
+        "10 Minuten lesen"
+      ],
+      "translation": [
+        "Lire 10 minutes"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Sternen-Pass",
+      "object": "Ziel Wochenplan",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 10 pt fett #1E2A5A"
+      ],
+      "source": [
+        "Alle Sterne geschafft? Dann gibt es:"
+      ],
+      "translation": [
+        "Toutes tes étoiles ? Tu gagnes :"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Sternen-Pass",
+      "kind": "name",
+      "page": 1,
+      "source": "Sternen-Pass",
+      "translation": "Carte à étoiles",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Karte 1 Sternen-Pass",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte 1 Sternen-Pass",
+      "translation": "Carte 1 étoiles",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte 1 Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte 1 Hintergrund",
+      "translation": "Carte 1 arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Funkelstern",
+      "kind": "name",
+      "page": 1,
+      "source": "Funkelstern",
+      "translation": "Étoile scintillante",
+      "info": "Kurve (15×)"
+    },
+    {
+      "key": "name/Mondhof",
+      "kind": "name",
+      "page": 1,
+      "source": "Mondhof",
+      "translation": "Halo lunaire",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Bär",
+      "kind": "name",
+      "page": 1,
+      "source": "Bär",
+      "translation": "Ourson",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Bär Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bär Rahmen",
+      "translation": "Cadre ourson",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Name Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Text",
+      "translation": "Texte nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Linie",
+      "translation": "Ligne nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Text",
+      "translation": "Texte but",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Linie",
+      "translation": "Ligne but",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stickerfelder",
+      "kind": "name",
+      "page": 1,
+      "source": "Stickerfelder",
+      "translation": "Cases autocollants",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Stickerfeld {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Stickerfeld {}",
+      "translation": "Case autocollant {}",
+      "info": "Namensmuster für 16 Objekte (Stickerfeld 1 … Stickerfeld 19); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nr {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Nr {}",
+      "translation": "N° {}",
+      "info": "Namensmuster für 20 Objekte (Nr 1 … Nr 20); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Belohnungsstern {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Belohnungsstern {}",
+      "translation": "Étoile récompense {}",
+      "info": "Namensmuster für 4 Objekte (Belohnungsstern 5 … Belohnungsstern 20); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Belohnung Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Belohnung Text",
+      "translation": "Texte récompense",
+      "info": "Text"
+    },
+    {
+      "key": "name/Belohnung Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Belohnung Linie",
+      "translation": "Ligne récompense",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Karte 2 Wochen-Sternenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte 2 Wochen-Sternenplan",
+      "translation": "Carte 2 étoiles de la semaine",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte 2 Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte 2 Hintergrund",
+      "translation": "Carte 2 arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bär klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Bär klein",
+      "translation": "Petit ourson",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Bär klein Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bär klein Rahmen",
+      "translation": "Cadre petit ourson",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel Wochenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Wochenplan",
+      "translation": "Titre semaine",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wochenplan Anleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochenplan Anleitung",
+      "translation": "Consigne semaine",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wochenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochenplan",
+      "translation": "Tableau semaine",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Tag Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Mo",
+      "translation": "Jour Lu",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname Mo",
+      "translation": "Nom du jour Lu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Di",
+      "translation": "Jour Ma",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname Di",
+      "translation": "Nom du jour Ma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Mi",
+      "translation": "Jour Me",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname Mi",
+      "translation": "Nom du jour Me",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Do",
+      "translation": "Jour Je",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname Do",
+      "translation": "Nom du jour Je",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Fr",
+      "translation": "Jour Ve",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname Fr",
+      "translation": "Nom du jour Ve",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Sa",
+      "translation": "Jour Sa",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname Sa",
+      "translation": "Nom du jour Sa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag So",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag So",
+      "translation": "Jour Di",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tagname So",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagname So",
+      "translation": "Nom du jour Di",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeile Zähne putzen am Morgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Zähne putzen am Morgen",
+      "translation": "Ligne Dents brossées le matin",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbpunkt Zähne putzen am Morgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbpunkt Zähne putzen am Morgen",
+      "translation": "Pastille Dents brossées le matin",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe Zähne putzen am Morgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe Zähne putzen am Morgen",
+      "translation": "Tâche Dents brossées le matin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen Mo",
+      "translation": "Étoile Dents brossées le matin Lu",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen Di",
+      "translation": "Étoile Dents brossées le matin Ma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen Mi",
+      "translation": "Étoile Dents brossées le matin Me",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen Do",
+      "translation": "Étoile Dents brossées le matin Je",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen Fr",
+      "translation": "Étoile Dents brossées le matin Ve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen Sa",
+      "translation": "Étoile Dents brossées le matin Sa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Morgen So",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Morgen So",
+      "translation": "Étoile Dents brossées le matin Di",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeile Zähne putzen am Abend",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Zähne putzen am Abend",
+      "translation": "Ligne Dents brossées le soir",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbpunkt Zähne putzen am Abend",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbpunkt Zähne putzen am Abend",
+      "translation": "Pastille Dents brossées le soir",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe Zähne putzen am Abend",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe Zähne putzen am Abend",
+      "translation": "Tâche Dents brossées le soir",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend Mo",
+      "translation": "Étoile Dents brossées le soir Lu",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend Di",
+      "translation": "Étoile Dents brossées le soir Ma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend Mi",
+      "translation": "Étoile Dents brossées le soir Me",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend Do",
+      "translation": "Étoile Dents brossées le soir Je",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend Fr",
+      "translation": "Étoile Dents brossées le soir Ve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend Sa",
+      "translation": "Étoile Dents brossées le soir Sa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zähne putzen am Abend So",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zähne putzen am Abend So",
+      "translation": "Étoile Dents brossées le soir Di",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeile Zimmer aufräumen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Zimmer aufräumen",
+      "translation": "Ligne Ranger ma chambre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbpunkt Zimmer aufräumen",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbpunkt Zimmer aufräumen",
+      "translation": "Pastille Ranger ma chambre",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe Zimmer aufräumen",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe Zimmer aufräumen",
+      "translation": "Tâche Ranger ma chambre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen Mo",
+      "translation": "Étoile Ranger ma chambre Lu",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen Di",
+      "translation": "Étoile Ranger ma chambre Ma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen Mi",
+      "translation": "Étoile Ranger ma chambre Me",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen Do",
+      "translation": "Étoile Ranger ma chambre Je",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen Fr",
+      "translation": "Étoile Ranger ma chambre Ve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen Sa",
+      "translation": "Étoile Ranger ma chambre Sa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Zimmer aufräumen So",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Zimmer aufräumen So",
+      "translation": "Étoile Ranger ma chambre Di",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeile Tisch decken helfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile Tisch decken helfen",
+      "translation": "Ligne Aider à mettre la table",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbpunkt Tisch decken helfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbpunkt Tisch decken helfen",
+      "translation": "Pastille Aider à mettre la table",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe Tisch decken helfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe Tisch decken helfen",
+      "translation": "Tâche Aider à mettre la table",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen Mo",
+      "translation": "Étoile Aider à mettre la table Lu",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen Di",
+      "translation": "Étoile Aider à mettre la table Ma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen Mi",
+      "translation": "Étoile Aider à mettre la table Me",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen Do",
+      "translation": "Étoile Aider à mettre la table Je",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen Fr",
+      "translation": "Étoile Aider à mettre la table Ve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen Sa",
+      "translation": "Étoile Aider à mettre la table Sa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern Tisch decken helfen So",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern Tisch decken helfen So",
+      "translation": "Étoile Aider à mettre la table Di",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeile 10 Minuten lesen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile 10 Minuten lesen",
+      "translation": "Ligne Lire 10 minutes",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbpunkt 10 Minuten lesen",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbpunkt 10 Minuten lesen",
+      "translation": "Pastille Lire 10 minutes",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 10 Minuten lesen",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 10 Minuten lesen",
+      "translation": "Tâche Lire 10 minutes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen Mo",
+      "translation": "Étoile Lire 10 minutes Lu",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen Di",
+      "translation": "Étoile Lire 10 minutes Ma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen Mi",
+      "translation": "Étoile Lire 10 minutes Me",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen Do",
+      "translation": "Étoile Lire 10 minutes Je",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen Fr",
+      "translation": "Étoile Lire 10 minutes Ve",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen Sa",
+      "translation": "Étoile Lire 10 minutes Sa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern 10 Minuten lesen So",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern 10 Minuten lesen So",
+      "translation": "Étoile Lire 10 minutes Di",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ziel Wochenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Wochenplan",
+      "translation": "But semaine",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Wochenplan Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Wochenplan Linie",
+      "translation": "Ligne but semaine",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Ligne de coupe",
+      "info": "Kurve"
+    }
+  ]
+}

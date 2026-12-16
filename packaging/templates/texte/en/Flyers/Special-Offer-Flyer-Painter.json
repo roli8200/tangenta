@@ -1,0 +1,1040 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Angebotsflyer-Malergeschaeft.vte",
+  "sourceHash": "1cf5fbe9bb0f5892",
+  "language": "en",
+  "title": {
+    "source": "Angebotsflyer Handwerk (Malergeschäft)",
+    "translation": "Special offer flyer for a craft business (painter)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 12 pt fett #3D5340"
+      ],
+      "source": [
+        "Malerei Keller"
+      ],
+      "translation": [
+        "Keller Painting"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 5.5 pt Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "SEIT 1972 · FRAUENFELD"
+      ],
+      "translation": [
+        "SINCE 1972 · FRAUENFELD"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "AKTION"
+      ],
+      "translation": [
+        "OFFER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Rabatt",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 22 pt fett #FFFFFF"
+      ],
+      "source": [
+        "–15 %"
+      ],
+      "translation": [
+        "–15%"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Störer Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 6.5 pt #FFFFFF"
+      ],
+      "source": [
+        "bis 31. Mai"
+      ],
+      "translation": [
+        "until 31 May"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 30 pt fett #3D5340"
+      ],
+      "source": [
+        "Frische Farbe"
+      ],
+      "translation": [
+        "Fresh colours"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 30 pt fett #C8553D"
+      ],
+      "source": [
+        "fürs Frühjahr."
+      ],
+      "translation": [
+        "for spring."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Angebot Text",
+      "info": "Mengentext 124×18 mm",
+      "runs": [
+        "Fira Sans 10 pt #263028"
+      ],
+      "source": [
+        "15 % Rabatt auf alle Innenmalerarbeiten, die Sie bis Ende Mai [YYYY] bei uns bestellen."
+      ],
+      "translation": [
+        "15% off all interior painting work you order from us by the end of May [YYYY]."
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #263028"
+      ],
+      "source": [
+        "Kostenlose Farbberatung bei Ihnen zu Hause"
+      ],
+      "translation": [
+        "Free colour consultation in your home"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #263028"
+      ],
+      "source": [
+        "Möbel abdecken, schützen und wieder einräumen"
+      ],
+      "translation": [
+        "Furniture covered, protected and put back"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #263028"
+      ],
+      "source": [
+        "Lösemittelarme Farben – sofort wieder bewohnbar"
+      ],
+      "translation": [
+        "Low-solvent paints – move straight back in"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 14 pt fett #FFFFFF"
+      ],
+      "source": [
+        "071 722 18 40"
+      ],
+      "translation": [
+        "071 722 18 40"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #DCE6D9"
+      ],
+      "source": [
+        "www.malerei-keller.ch"
+      ],
+      "translation": [
+        "www.keller-painting.ch"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 20 pt fett #3D5340"
+      ],
+      "source": [
+        "So einfach geht's"
+      ],
+      "translation": [
+        "It’s that simple"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #263028"
+      ],
+      "source": [
+        "Anrufen"
+      ],
+      "translation": [
+        "Call"
+      ]
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Fira Sans 8 pt #6A716B"
+      ],
+      "source": [
+        "Termin für die kostenlose Besichtigung vereinbaren."
+      ],
+      "translation": [
+        "Book an appointment for a free on-site visit."
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #263028"
+      ],
+      "source": [
+        "Offerte"
+      ],
+      "translation": [
+        "Quote"
+      ]
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Fira Sans 8 pt #6A716B"
+      ],
+      "source": [
+        "Innert 48 Stunden mit Fixpreis – ohne Überraschungen."
+      ],
+      "translation": [
+        "Within 48 hours at a fixed price – no surprises."
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #263028"
+      ],
+      "source": [
+        "Fertig"
+      ],
+      "translation": [
+        "Done"
+      ]
+    },
+    {
+      "key": "text/41/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3",
+      "info": "Mengentext 38.6667×24 mm",
+      "runs": [
+        "Fira Sans 8 pt #6A716B"
+      ],
+      "source": [
+        "Wir malen, räumen auf und Sie geniessen Ihr neues Zuhause."
+      ],
+      "translation": [
+        "We paint, tidy up, and you enjoy your new home."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Preise",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 14 pt fett #3D5340"
+      ],
+      "source": [
+        "Preisbeispiele"
+      ],
+      "translation": [
+        "Sample prices"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Zimmer bis 15 m²\tab 690.–"
+      ],
+      "translation": [
+        "Room up to 15 m²\tfrom 690.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Wohnung 3½ Zimmer\tab 3 450.–"
+      ],
+      "translation": [
+        "3½-room apartment\tfrom 3,450.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Treppenhaus EFH\tab 1 280.–"
+      ],
+      "translation": [
+        "Stairwell, detached house\tfrom 1,280.–"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preisliste",
+      "info": "Mengentext 70×32 mm",
+      "runs": [
+        "Fira Sans 8.8 pt #263028"
+      ],
+      "source": [
+        "Fensterrahmen innen\tab 85.–/Stk."
+      ],
+      "translation": [
+        "Window frame, inside\tfrom 85.–/pc"
+      ],
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 6.5 pt #6A716B"
+      ],
+      "source": [
+        "Preise in CHF inkl. MWST, Material und Abdeckarbeiten."
+      ],
+      "translation": [
+        "Prices in CHF incl. VAT, materials and protective covering."
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Rabatt Hinweis",
+      "info": "Mengentext 70×8 mm",
+      "runs": [
+        "Fira Sans 6.5 pt kursiv #C8553D"
+      ],
+      "source": [
+        "Aktionsrabatt wird von diesen Preisen abgezogen."
+      ],
+      "translation": [
+        "The promotional discount is deducted from these prices."
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gutschein Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7.5 pt fett Sperrung 300 #C8553D"
+      ],
+      "source": [
+        "GUTSCHEIN"
+      ],
+      "translation": [
+        "VOUCHER"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gutschein Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 13 pt fett #3D5340"
+      ],
+      "source": [
+        "15 % auf Ihren Malerauftrag"
+      ],
+      "translation": [
+        "15% off your painting job"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gutschein Bedingungen",
+      "info": "Mengentext 80×10 mm",
+      "runs": [
+        "Fira Sans 6.8 pt #6A716B"
+      ],
+      "source": [
+        "Bei Auftragserteilung abgeben. Gültig bis 31. Mai [YYYY], nicht kumulierbar."
+      ],
+      "translation": [
+        "Hand in with your order. Valid until 31 May [YYYY]. Cannot be combined."
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "qr/54/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://www.malerei-keller.ch/aktion",
+      "translation": "https://www.keller-painting.ch/offer"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 6 pt #6A716B"
+      ],
+      "source": [
+        "Online anfragen"
+      ],
+      "translation": [
+        "Enquire online"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 12 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Malerei Keller"
+      ],
+      "translation": [
+        "Keller Painting"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 5.5 pt Sperrung 120 #F2C9BE"
+      ],
+      "source": [
+        "SEIT 1972 · FRAUENFELD"
+      ],
+      "translation": [
+        "SINCE 1972 · FRAUENFELD"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 52×16 mm",
+      "runs": [
+        "Fira Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Malerei Keller GmbH"
+      ],
+      "translation": [
+        "Keller Painting Ltd"
+      ]
+    },
+    {
+      "key": "text/62/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 52×16 mm",
+      "runs": [
+        "Fira Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Zürcherstrasse 112 · 8500 Frauenfeld"
+      ],
+      "translation": [
+        "Zürcherstrasse 112 · 8500 Frauenfeld"
+      ]
+    },
+    {
+      "key": "text/62/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 52×16 mm",
+      "runs": [
+        "Fira Sans 7.2 pt #FFFFFF"
+      ],
+      "source": [
+        "071 722 18 40 · info@malerei-keller.ch"
+      ],
+      "translation": [
+        "071 722 18 40 · info@keller-painting.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Wohnraum",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Wohnraum",
+      "translation": "Living room photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Logo Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Grund",
+      "translation": "Logo background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Malerei Keller",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Malerei Keller",
+      "translation": "Logo Keller Painting",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Pinsel Borsten",
+      "kind": "name",
+      "page": 1,
+      "source": "Pinsel Borsten",
+      "translation": "Brush bristles",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Pinsel Stiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Pinsel Stiel",
+      "translation": "Brush handle",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Logo name",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Logo tagline",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Störer",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer",
+      "translation": "Badge",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Störer Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Kicker",
+      "translation": "Badge kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Rabatt",
+      "translation": "Badge discount",
+      "info": "Text"
+    },
+    {
+      "key": "name/Störer Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Störer Datum",
+      "translation": "Badge date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot Text",
+      "translation": "Offer text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Dot",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken",
+      "translation": "Tick",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Vorteil",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil",
+      "translation": "Benefit",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ablauf",
+      "translation": "Steps title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Kreis",
+      "translation": "Step 1 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 1 Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Nr",
+      "translation": "Step 1 no.",
+      "info": "Text"
+    },
+    {
+      "key": "names/Schritt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt {}",
+      "translation": "Step {}",
+      "info": "Namensmuster für 3 Objekte (Schritt 1 … Schritt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Schritt 2 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Kreis",
+      "translation": "Step 2 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 2 Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Nr",
+      "translation": "Step 2 no.",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Kreis",
+      "translation": "Step 3 circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 3 Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Nr",
+      "translation": "Step 3 no.",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Pinsel",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Pinsel",
+      "translation": "Brush photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel Preise",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Preise",
+      "translation": "Prices title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preisliste",
+      "kind": "name",
+      "page": 2,
+      "source": "Preisliste",
+      "translation": "Price list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Preis Hinweis",
+      "translation": "Price note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rabatt Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Rabatt Hinweis",
+      "translation": "Discount note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Schnittlinie",
+      "translation": "Cut line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Schere",
+      "kind": "name",
+      "page": 2,
+      "source": "Schere",
+      "translation": "Scissors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Grund",
+      "translation": "Voucher background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gutschein Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Kicker",
+      "translation": "Voucher kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Titel",
+      "translation": "Voucher title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gutschein Bedingungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Gutschein Bedingungen",
+      "translation": "Voucher terms",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code",
+      "translation": "QR code",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Text",
+      "translation": "QR text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    }
+  ]
+}

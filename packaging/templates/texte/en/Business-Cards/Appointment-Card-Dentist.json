@@ -1,0 +1,633 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Visitenkarten/Terminkarte-Zahnarzt.vte",
+  "sourceHash": "7899173d6e4d50ef",
+  "language": "en",
+  "title": {
+    "source": "Terminkarte Zahnarzt",
+    "translation": "Dental appointment reminder card"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 5.6 pt fett Sperrung 220 #4BA3D9"
+      ],
+      "source": [
+        "ZAHNARZTPRAXIS"
+      ],
+      "translation": [
+        "DENTAL PRACTICE"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Praxisname",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 13.5 pt fett #16365C"
+      ],
+      "source": [
+        "Sonnmatt"
+      ],
+      "translation": [
+        "Sunfield"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zahnärztin",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.6 pt fett #1B2A3A"
+      ],
+      "source": [
+        "Dr. med. dent. Claudia Weber"
+      ],
+      "translation": [
+        "Dr. med. dent. Claudia Weber"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fachgebiet",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.2 pt #6A7B8C"
+      ],
+      "source": [
+        "Zahnmedizin · Dentalhygiene"
+      ],
+      "translation": [
+        "Dentistry · Dental hygiene"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.4 pt fett #4BA3D9",
+        "Mulish 6.6 pt fett #16365C"
+      ],
+      "source": [
+        "T ",
+        "031 555 48 20"
+      ],
+      "translation": [
+        "T ",
+        "+41 31 555 48 20"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt #6A7B8C"
+      ],
+      "source": [
+        "Sonnmattweg 12 · 3999 Lindau"
+      ],
+      "translation": [
+        "Sonnmattweg 12 · 3999 Lindau"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6 pt #6A7B8C"
+      ],
+      "source": [
+        "praxis-sonnmatt.ch"
+      ],
+      "translation": [
+        "sunfield-dental.ch"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 10.5 pt fett #16365C"
+      ],
+      "source": [
+        "Ihr nächster Termin"
+      ],
+      "translation": [
+        "Your next appointment"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.2 pt #6A7B8C"
+      ],
+      "source": [
+        "Wir freuen uns auf Ihren Besuch."
+      ],
+      "translation": [
+        "We look forward to seeing you."
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Feld WOCHENTAG",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.2 pt fett Sperrung 80 #6A7B8C"
+      ],
+      "source": [
+        "WOCHENTAG"
+      ],
+      "translation": [
+        "DAY"
+      ],
+      "style": "Feldname"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Feld DATUM",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.2 pt fett Sperrung 80 #6A7B8C"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ],
+      "style": "Feldname"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Feld UHRZEIT",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.2 pt fett Sperrung 80 #6A7B8C"
+      ],
+      "source": [
+        "UHRZEIT"
+      ],
+      "translation": [
+        "TIME"
+      ],
+      "style": "Feldname"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Feld BEI",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.2 pt fett Sperrung 80 #6A7B8C"
+      ],
+      "source": [
+        "BEI"
+      ],
+      "translation": [
+        "WITH"
+      ],
+      "style": "Feldname"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Auswahl Kontrolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.3 pt #1B2A3A"
+      ],
+      "source": [
+        "Kontrolle"
+      ],
+      "translation": [
+        "Check-up"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Auswahl Dentalhygiene",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.3 pt #1B2A3A"
+      ],
+      "source": [
+        "Dentalhygiene"
+      ],
+      "translation": [
+        "Dental hygiene"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Auswahl Behandlung",
+      "info": "Grafiktext",
+      "runs": [
+        "Mulish 6.3 pt #1B2A3A"
+      ],
+      "source": [
+        "Behandlung"
+      ],
+      "translation": [
+        "Treatment"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Absagehinweis",
+      "info": "Mengentext 72×6 mm",
+      "runs": [
+        "Mulish 6 pt fett #7DD3C0",
+        "Mulish 6 pt #FFFFFF",
+        "Mulish 6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Verhindert? ",
+        "Bitte bis 24 Stunden vorher absagen: ",
+        "031 555 48 20"
+      ],
+      "translation": [
+        "Can't make it? ",
+        "Please cancel 24 hours ahead: ",
+        "+41 31 555 48 20"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kreis gross",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis gross",
+      "translation": "Large circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis klein",
+      "translation": "Small circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zahn",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahn",
+      "translation": "Tooth",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Glanz gross",
+      "kind": "name",
+      "page": 1,
+      "source": "Glanz gross",
+      "translation": "Large highlight",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Glanz klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Glanz klein",
+      "translation": "Small highlight",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik",
+      "translation": "Heading",
+      "info": "Text"
+    },
+    {
+      "key": "name/Praxisname",
+      "kind": "name",
+      "page": 1,
+      "source": "Praxisname",
+      "translation": "Practice name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahnärztin",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahnärztin",
+      "translation": "Dentist",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fachgebiet",
+      "kind": "name",
+      "page": 1,
+      "source": "Fachgebiet",
+      "translation": "Specialty",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Randstreifen",
+      "kind": "name",
+      "page": 2,
+      "source": "Randstreifen",
+      "translation": "Edge strip",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zahn Kontur",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahn Kontur",
+      "translation": "Tooth outline",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld WOCHENTAG",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld WOCHENTAG",
+      "translation": "Field DAY",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schreiblinie WOCHENTAG",
+      "kind": "name",
+      "page": 2,
+      "source": "Schreiblinie WOCHENTAG",
+      "translation": "Writing line DAY",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld DATUM",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld DATUM",
+      "translation": "Field DATE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schreiblinie DATUM",
+      "kind": "name",
+      "page": 2,
+      "source": "Schreiblinie DATUM",
+      "translation": "Writing line DATE",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld UHRZEIT",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld UHRZEIT",
+      "translation": "Field TIME",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schreiblinie UHRZEIT",
+      "kind": "name",
+      "page": 2,
+      "source": "Schreiblinie UHRZEIT",
+      "translation": "Writing line TIME",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld BEI",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld BEI",
+      "translation": "Field WITH",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schreiblinie BEI",
+      "kind": "name",
+      "page": 2,
+      "source": "Schreiblinie BEI",
+      "translation": "Writing line WITH",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kästchen Kontrolle",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen Kontrolle",
+      "translation": "Box check-up",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Auswahl Kontrolle",
+      "kind": "name",
+      "page": 2,
+      "source": "Auswahl Kontrolle",
+      "translation": "Option check-up",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Dentalhygiene",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen Dentalhygiene",
+      "translation": "Box dental hygiene",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Auswahl Dentalhygiene",
+      "kind": "name",
+      "page": 2,
+      "source": "Auswahl Dentalhygiene",
+      "translation": "Option dental hygiene",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Behandlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen Behandlung",
+      "translation": "Box treatment",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Auswahl Behandlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Auswahl Behandlung",
+      "translation": "Option treatment",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 2,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absagehinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Absagehinweis",
+      "translation": "Cancellation note",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Feldname",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Feldname",
+      "translation": "Field label"
+    }
+  ]
+}

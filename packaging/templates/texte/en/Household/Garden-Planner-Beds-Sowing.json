@@ -1,0 +1,1459 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Haushalt/Gartenplaner-Aussaat.vte",
+ "sourceHash": "242e8c051acda84f",
+ "language": "en",
+ "title": {
+  "source": "Gartenplaner Beete und Aussaat",
+  "translation": "Garden planner: beds and sowing"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 9 pt fett Sperrung 300 #6a9a3a"
+   ],
+   "source": [
+    "GARTENJAHR"
+   ],
+   "translation": [
+    "GARDEN YEAR"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 34 pt fett #6b4f3a"
+   ],
+   "source": [
+    "Mein Gartenplaner"
+   ],
+   "translation": [
+    "My garden planner"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Motto",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 17 pt #6a9a3a"
+   ],
+   "source": [
+    "Säen, pflegen, ernten – Beet für Beet."
+   ],
+   "translation": [
+    "Sow, tend, harvest – bed by bed."
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 15 pt fett #6b4f3a"
+   ],
+   "source": [
+    "Beetplan"
+   ],
+   "translation": [
+    "Bed plan"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Beschriftung Beet",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #6a9a3a"
+   ],
+   "source": [
+    "Beet 1 · Tomaten und Basilikum"
+   ],
+   "translation": [
+    "Bed 1 · Tomatoes and basil"
+   ],
+   "style": "Notiz von Hand"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Beschriftung Beet",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #6a9a3a"
+   ],
+   "source": [
+    "Beet 2 · Karotten und Zwiebeln"
+   ],
+   "translation": [
+    "Bed 2 · Carrots and onions"
+   ],
+   "style": "Notiz von Hand"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Beschriftung Beet",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #6a9a3a"
+   ],
+   "source": [
+    "Beet 3 · Salat und Radieschen"
+   ],
+   "translation": [
+    "Bed 3 · Lettuce and radishes"
+   ],
+   "style": "Notiz von Hand"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Beschriftung Beet",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #6a9a3a"
+   ],
+   "source": [
+    "Beet 4 · Bohnen und Erbsen"
+   ],
+   "translation": [
+    "Bed 4 · Beans and peas"
+   ],
+   "style": "Notiz von Hand"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Beschriftung Kompost",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #6b4f3a"
+   ],
+   "source": [
+    "Kompost"
+   ],
+   "translation": [
+    "Compost"
+   ]
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Beschriftung Weg",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #6b4f3a"
+   ],
+   "source": [
+    "Weg"
+   ],
+   "translation": [
+    "Path"
+   ]
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Norden",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #6b4f3a"
+   ],
+   "source": [
+    "N"
+   ],
+   "translation": [
+    "N"
+   ]
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Massstab",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 8.6 pt #85786a"
+   ],
+   "source": [
+    "1 Kästchen = 50 cm"
+   ],
+   "translation": [
+    "1 square = 50 cm"
+   ]
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 15 pt fett #6b4f3a"
+   ],
+   "source": [
+    "Notizen"
+   ],
+   "translation": [
+    "Notes"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 15 pt fett #6b4f3a"
+   ],
+   "source": [
+    "Aussaat- und Erntekalender"
+   ],
+   "translation": [
+    "Sowing and harvest calendar"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Jan"
+   ],
+   "translation": [
+    "Jan"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Feb"
+   ],
+   "translation": [
+    "Feb"
+   ]
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Mär"
+   ],
+   "translation": [
+    "Mar"
+   ]
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Apr"
+   ],
+   "translation": [
+    "Apr"
+   ]
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Mai"
+   ],
+   "translation": [
+    "May"
+   ]
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Jun"
+   ],
+   "translation": [
+    "Jun"
+   ]
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Jul"
+   ],
+   "translation": [
+    "Jul"
+   ]
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Aug"
+   ],
+   "translation": [
+    "Aug"
+   ]
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Sep"
+   ],
+   "translation": [
+    "Sep"
+   ]
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Okt"
+   ],
+   "translation": [
+    "Oct"
+   ]
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Nov"
+   ],
+   "translation": [
+    "Nov"
+   ]
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 7.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Dez"
+   ],
+   "translation": [
+    "Dec"
+   ]
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Karotten"
+   ],
+   "translation": [
+    "Carrots"
+   ]
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Salat"
+   ],
+   "translation": [
+    "Lettuce"
+   ]
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Tomaten"
+   ],
+   "translation": [
+    "Tomatoes"
+   ]
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Zucchetti"
+   ],
+   "translation": [
+    "Courgettes"
+   ]
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Bohnen"
+   ],
+   "translation": [
+    "Beans"
+   ]
+  },
+  {
+   "key": "text/156/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Erbsen"
+   ],
+   "translation": [
+    "Peas"
+   ]
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Radieschen"
+   ],
+   "translation": [
+    "Radishes"
+   ]
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Lauch"
+   ],
+   "translation": [
+    "Leeks"
+   ]
+  },
+  {
+   "key": "text/173/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Zwiebeln"
+   ],
+   "translation": [
+    "Onions"
+   ]
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Randen"
+   ],
+   "translation": [
+    "Beetroot"
+   ]
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Kürbis"
+   ],
+   "translation": [
+    "Pumpkin"
+   ]
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Gemüse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 10 pt fett #33291f"
+   ],
+   "source": [
+    "Mangold"
+   ],
+   "translation": [
+    "Chard"
+   ]
+  },
+  {
+   "key": "text/208/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 9 pt #33291f"
+   ],
+   "source": [
+    "Aussaat und Pflanzung"
+   ],
+   "translation": [
+    "Sowing and planting"
+   ]
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 9 pt #33291f"
+   ],
+   "source": [
+    "Ernte"
+   ],
+   "translation": [
+    "Harvest"
+   ]
+  },
+  {
+   "key": "text/211/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Gochi Hand 11 pt #85786a"
+   ],
+   "source": [
+    "Richtwerte für das Mittelland"
+   ],
+   "translation": [
+    "Guide values for the Swiss Plateau"
+   ]
+  },
+  {
+   "key": "text/212/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rokkitt 15 pt fett #6b4f3a"
+   ],
+   "source": [
+    "Fruchtfolge"
+   ],
+   "translation": [
+    "Crop rotation"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/214/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 11.5 pt fett #33291f"
+   ],
+   "source": [
+    "Jahr 1: Starkzehrer"
+   ],
+   "translation": [
+    "Year 1: heavy feeders"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/214/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 9.6 pt #85786a"
+   ],
+   "source": [
+    "Tomaten, Kürbis, Lauch"
+   ],
+   "translation": [
+    "Tomatoes, pumpkin, leeks"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 11.5 pt fett #33291f"
+   ],
+   "source": [
+    "Jahr 2: Mittelzehrer"
+   ],
+   "translation": [
+    "Year 2: medium feeders"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/220/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 9.6 pt #85786a"
+   ],
+   "source": [
+    "Karotten, Zwiebeln, Randen"
+   ],
+   "translation": [
+    "Carrots, onions, beetroot"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/226/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 11.5 pt fett #33291f"
+   ],
+   "source": [
+    "Jahr 3: Schwachzehrer"
+   ],
+   "translation": [
+    "Year 3: light feeders"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/226/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 9.6 pt #85786a"
+   ],
+   "source": [
+    "Bohnen, Erbsen, Kräuter"
+   ],
+   "translation": [
+    "Beans, peas, herbs"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/232/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 11.5 pt fett #33291f"
+   ],
+   "source": [
+    "Jahr 4: Gründüngung"
+   ],
+   "translation": [
+    "Year 4: green manure"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/232/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Gartenplaner",
+   "object": "Text Fruchtfolge",
+   "info": "Mengentext 35.75×22 mm",
+   "runs": [
+    "Rokkitt 9.6 pt #85786a"
+   ],
+   "source": [
+    "Klee oder Phacelia"
+   ],
+   "translation": [
+    "Clover or phacelia"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Gartenplaner",
+   "kind": "name",
+   "page": 1,
+   "source": "Gartenplaner",
+   "translation": "Garden planner",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Motto",
+   "kind": "name",
+   "page": 1,
+   "source": "Motto",
+   "translation": "Motto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Kopf",
+   "translation": "Header line",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Section heading",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Karoraster",
+   "kind": "name",
+   "page": 1,
+   "source": "Karoraster",
+   "translation": "Square grid",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Raster",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Raster",
+   "translation": "Grid area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rasterlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rasterlinie",
+   "translation": "Grid line",
+   "info": "Kurve (69×)"
+  },
+  {
+   "key": "name/Beete",
+   "kind": "name",
+   "page": 1,
+   "source": "Beete",
+   "translation": "Beds",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Beet",
+   "kind": "name",
+   "page": 1,
+   "source": "Beet",
+   "translation": "Bed",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Beschriftung Beet",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftung Beet",
+   "translation": "Bed label",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kompost",
+   "kind": "name",
+   "page": 1,
+   "source": "Kompost",
+   "translation": "Compost",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Beschriftung Kompost",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftung Kompost",
+   "translation": "Compost label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Weg",
+   "kind": "name",
+   "page": 1,
+   "source": "Weg",
+   "translation": "Path",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Beschriftung Weg",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftung Weg",
+   "translation": "Path label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Nordpfeil",
+   "kind": "name",
+   "page": 1,
+   "source": "Nordpfeil",
+   "translation": "North arrow",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Norden",
+   "kind": "name",
+   "page": 1,
+   "source": "Norden",
+   "translation": "North",
+   "info": "Text"
+  },
+  {
+   "key": "name/Massstab",
+   "kind": "name",
+   "page": 1,
+   "source": "Massstab",
+   "translation": "Scale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Notizlinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Notizlinien",
+   "translation": "Note lines",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Line",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Monate",
+   "kind": "name",
+   "page": 1,
+   "source": "Monate",
+   "translation": "Months",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Monat",
+   "translation": "Month area",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Monat",
+   "translation": "Month",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Karotten",
+   "kind": "name",
+   "page": 1,
+   "source": "Karotten",
+   "translation": "Carrots",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Zeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Zeile",
+   "translation": "Row area",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Aquarell Karotten",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Karotten",
+   "translation": "Watercolour carrots",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Gemüse",
+   "kind": "name",
+   "page": 1,
+   "source": "Gemüse",
+   "translation": "Vegetable",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Balken Aussaat",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken Aussaat",
+   "translation": "Sowing bar",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Balken Ernte",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken Ernte",
+   "translation": "Harvest bar",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Salat",
+   "kind": "name",
+   "page": 1,
+   "source": "Salat",
+   "translation": "Lettuce",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Salat",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Salat",
+   "translation": "Watercolour lettuce",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Tomaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Tomaten",
+   "translation": "Tomatoes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Tomaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Tomaten",
+   "translation": "Watercolour tomatoes",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Zucchetti",
+   "kind": "name",
+   "page": 1,
+   "source": "Zucchetti",
+   "translation": "Courgettes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Zucchetti",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Zucchetti",
+   "translation": "Watercolour courgettes",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bohnen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bohnen",
+   "translation": "Beans",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Bohnen",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Bohnen",
+   "translation": "Watercolour beans",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Erbsen",
+   "kind": "name",
+   "page": 1,
+   "source": "Erbsen",
+   "translation": "Peas",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Erbsen",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Erbsen",
+   "translation": "Watercolour peas",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Radieschen",
+   "kind": "name",
+   "page": 1,
+   "source": "Radieschen",
+   "translation": "Radishes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Radieschen",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Radieschen",
+   "translation": "Watercolour radishes",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Lauch",
+   "kind": "name",
+   "page": 1,
+   "source": "Lauch",
+   "translation": "Leeks",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Lauch",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Lauch",
+   "translation": "Watercolour leeks",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Zwiebeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Zwiebeln",
+   "translation": "Onions",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Zwiebeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Zwiebeln",
+   "translation": "Watercolour onions",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Randen",
+   "kind": "name",
+   "page": 1,
+   "source": "Randen",
+   "translation": "Beetroot",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Randen",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Randen",
+   "translation": "Watercolour beetroot",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kürbis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kürbis",
+   "translation": "Pumpkin",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Kürbis",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Kürbis",
+   "translation": "Watercolour pumpkin",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Mangold",
+   "kind": "name",
+   "page": 1,
+   "source": "Mangold",
+   "translation": "Chard",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aquarell Mangold",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Mangold",
+   "translation": "Watercolour chard",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Monatslinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Monatslinien",
+   "translation": "Month lines",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Monatslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Monatslinie",
+   "translation": "Month line",
+   "info": "Kurve (13×)"
+  },
+  {
+   "key": "name/Legende Aussaat",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Aussaat",
+   "translation": "Key sowing",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Legende",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende",
+   "translation": "Key",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Legende Ernte",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Ernte",
+   "translation": "Key harvest",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Hint",
+   "info": "Text"
+  },
+  {
+   "key": "names/Fruchtfolge {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Fruchtfolge {}",
+   "translation": "Rotation {}",
+   "info": "Namensmuster für 4 Objekte (Fruchtfolge 1 … Fruchtfolge 4); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte",
+   "translation": "Card",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Text Fruchtfolge",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Fruchtfolge",
+   "translation": "Rotation text",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Aquarell",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell",
+   "translation": "Watercolour",
+   "info": "Bild (6×)"
+  },
+  {
+   "key": "name/Pfeil",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil",
+   "translation": "Arrow",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Kleeblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kleeblatt",
+   "translation": "Clover leaf",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Stem",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Notiz von Hand",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Notiz von Hand",
+   "translation": "Handwritten note"
+  },
+  {
+   "key": "style/paragraph/Karte Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Karte Titel",
+   "translation": "Card title"
+  },
+  {
+   "key": "style/paragraph/Karte Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Karte Text",
+   "translation": "Card text"
+  }
+ ]
+}

@@ -31,7 +31,7 @@
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>GPL 3</string>
+    <string>© 2026 Roland Käser (InterSoft Networks) · GPLv3</string>
     <key>UTExportedTypeDeclarations</key>
     <array>
         <dict>

@@ -1,0 +1,1412 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Haushalt/Hochzeitsplaner-Checkliste.vte",
+ "sourceHash": "2f73e536014c67d4",
+ "language": "it",
+ "title": {
+  "source": "Hochzeitsplaner Checkliste (2 Seiten)",
+  "translation": "Pianificatore di matrimonio – checklist (2 pagine)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Pinyon Script 38 pt #4b4543"
+   ],
+   "source": [
+    "Unsere Hochzeit"
+   ],
+   "translation": [
+    "Il nostro matrimonio"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 8.5 pt fett Sperrung 320 #b8975a"
+   ],
+   "source": [
+    "CHECKLISTE"
+   ],
+   "translation": [
+    "LISTA DI CONTROLLO"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt fett Sperrung 200 #8d8481"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7 pt fett Sperrung 200 #8d8481"
+   ],
+   "source": [
+    "ORT"
+   ],
+   "translation": [
+    "LUOGO"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "12 MONATE VORHER"
+   ],
+   "translation": [
+    "12 MESI PRIMA"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Budget festlegen"
+   ],
+   "translation": [
+    "Definire il budget"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Gästeliste entwerfen"
+   ],
+   "translation": [
+    "Preparare la lista degli invitati"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Datum und Ort wählen"
+   ],
+   "translation": [
+    "Scegliere data e luogo"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Trauzeugen fragen"
+   ],
+   "translation": [
+    "Chiedere ai testimoni"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "9 MONATE VORHER"
+   ],
+   "translation": [
+    "9 MESI PRIMA"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Fotografie buchen"
+   ],
+   "translation": [
+    "Prenotare il fotografo"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Catering auswählen"
+   ],
+   "translation": [
+    "Scegliere il catering"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Save-the-Date versenden"
+   ],
+   "translation": [
+    "Inviare i save-the-date"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Musik buchen"
+   ],
+   "translation": [
+    "Prenotare la musica"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "6 MONATE VORHER"
+   ],
+   "translation": [
+    "6 MESI PRIMA"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Hochzeitskleidung aussuchen"
+   ],
+   "translation": [
+    "Scegliere gli abiti da sposi"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Einladungen gestalten"
+   ],
+   "translation": [
+    "Creare le partecipazioni"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Blumenschmuck planen"
+   ],
+   "translation": [
+    "Pianificare i fiori"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Hochzeitsreise buchen"
+   ],
+   "translation": [
+    "Prenotare il viaggio di nozze"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "3 MONATE VORHER"
+   ],
+   "translation": [
+    "3 MESI PRIMA"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Einladungen versenden"
+   ],
+   "translation": [
+    "Spedire le partecipazioni"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Ringe aussuchen"
+   ],
+   "translation": [
+    "Scegliere le fedi"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Menü degustieren"
+   ],
+   "translation": [
+    "Degustare il menù"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Trauung besprechen"
+   ],
+   "translation": [
+    "Preparare la cerimonia"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "1 MONAT VORHER"
+   ],
+   "translation": [
+    "1 MESE PRIMA"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Termin beim Zivilstandsamt bestätigen"
+   ],
+   "translation": [
+    "Confermare la data allo stato civile"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Sitzordnung festlegen"
+   ],
+   "translation": [
+    "Definire i posti a tavola"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Kleidung anprobieren"
+   ],
+   "translation": [
+    "Provare gli abiti"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Ablauf mit Trauzeugen klären"
+   ],
+   "translation": [
+    "Rivedere il programma con i testimoni"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "1 WOCHE VORHER"
+   ],
+   "translation": [
+    "1 SETTIMANA PRIMA"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Gästezahl ans Catering melden"
+   ],
+   "translation": [
+    "Comunicare il numero di ospiti al catering"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Notfalltasche packen"
+   ],
+   "translation": [
+    "Preparare un kit d’emergenza"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Dekoration übergeben"
+   ],
+   "translation": [
+    "Consegnare le decorazioni"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Zeitpunkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9 pt fett Sperrung 160 #5e7a6c"
+   ],
+   "source": [
+    "AM TAG"
+   ],
+   "translation": [
+    "IL GIORNO STESSO"
+   ],
+   "style": "Zeitpunkt"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Ringe einpacken"
+   ],
+   "translation": [
+    "Portare le fedi"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Tief durchatmen"
+   ],
+   "translation": [
+    "Respirare a fondo"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Aufgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 9.4 pt #4b4543"
+   ],
+   "source": [
+    "Geniessen!"
+   ],
+   "translation": [
+    "Godersela!"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitplan",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Pinyon Script 17 pt #d8a7a0"
+   ],
+   "source": [
+    "Mit Liebe geplant, mit Freude gefeiert."
+   ],
+   "translation": [
+    "Preparato con amore, festeggiato con gioia."
+   ]
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Pinyon Script 38 pt #4b4543"
+   ],
+   "source": [
+    "Budget & Kontakte"
+   ],
+   "translation": [
+    "Budget & contatti"
+   ]
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 8.5 pt fett Sperrung 320 #b8975a"
+   ],
+   "source": [
+    "ÜBERSICHT"
+   ],
+   "translation": [
+    "PANORAMICA"
+   ]
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Pinyon Script 24 pt #d8a7a0"
+   ],
+   "source": [
+    "Budget"
+   ],
+   "translation": [
+    "Budget"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "cell/99/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A1",
+   "source": "Posten",
+   "translation": "Voce"
+  },
+  {
+   "key": "cell/99/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle B1",
+   "source": "Budget CHF",
+   "translation": "Budget CHF"
+  },
+  {
+   "key": "cell/99/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle C1",
+   "source": "Effektiv CHF",
+   "translation": "Effettivo CHF"
+  },
+  {
+   "key": "cell/99/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle D1",
+   "source": "Differenz CHF",
+   "translation": "Differenza CHF"
+  },
+  {
+   "key": "cell/99/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A2",
+   "source": "Ort und Miete",
+   "translation": "Luogo e affitto"
+  },
+  {
+   "key": "cell/99/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A3",
+   "source": "Catering und Getränke",
+   "translation": "Catering e bevande"
+  },
+  {
+   "key": "cell/99/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A4",
+   "source": "Kleidung und Styling",
+   "translation": "Abiti e styling"
+  },
+  {
+   "key": "cell/99/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A5",
+   "source": "Fotografie und Video",
+   "translation": "Foto e video"
+  },
+  {
+   "key": "cell/99/5/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A6",
+   "source": "Musik",
+   "translation": "Musica"
+  },
+  {
+   "key": "cell/99/6/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A7",
+   "source": "Blumen und Dekoration",
+   "translation": "Fiori e decorazioni"
+  },
+  {
+   "key": "cell/99/7/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A8",
+   "source": "Einladungen und Papeterie",
+   "translation": "Partecipazioni e cartoleria"
+  },
+  {
+   "key": "cell/99/8/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A9",
+   "source": "Ringe",
+   "translation": "Fedi"
+  },
+  {
+   "key": "cell/99/9/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A10",
+   "source": "Hochzeitstorte",
+   "translation": "Torta nuziale"
+  },
+  {
+   "key": "cell/99/10/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A11",
+   "source": "Hochzeitsreise",
+   "translation": "Viaggio di nozze"
+  },
+  {
+   "key": "cell/99/11/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A12",
+   "source": "Verschiedenes",
+   "translation": "Varie"
+  },
+  {
+   "key": "cell/99/12/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Budget",
+   "info": "Tabellenzelle A13",
+   "source": "Total",
+   "translation": "Totale"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Pinyon Script 24 pt #d8a7a0"
+   ],
+   "source": [
+    "Kontakte"
+   ],
+   "translation": [
+    "Contatti"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "cell/101/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A1",
+   "source": "Bereich",
+   "translation": "Settore"
+  },
+  {
+   "key": "cell/101/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B1",
+   "source": "Firma",
+   "translation": "Ditta"
+  },
+  {
+   "key": "cell/101/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C1",
+   "source": "Ansprechperson",
+   "translation": "Referente"
+  },
+  {
+   "key": "cell/101/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D1",
+   "source": "Telefon",
+   "translation": "Telefono"
+  },
+  {
+   "key": "cell/101/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A2",
+   "source": "Ort",
+   "translation": "Luogo"
+  },
+  {
+   "key": "cell/101/1/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B2",
+   "source": "Landgasthof Sonnenberg",
+   "translation": "Locanda Monte Sole"
+  },
+  {
+   "key": "cell/101/1/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C2",
+   "source": "Frau Käser",
+   "translation": "Sig.ra Pedrini"
+  },
+  {
+   "key": "cell/101/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A3",
+   "source": "Catering",
+   "translation": "Catering"
+  },
+  {
+   "key": "cell/101/2/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B3",
+   "source": "Tafelrunde Catering AG",
+   "translation": "Tavola Rotonda Catering SA"
+  },
+  {
+   "key": "cell/101/2/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C3",
+   "source": "Herr Moser",
+   "translation": "Sig. Ferrari"
+  },
+  {
+   "key": "cell/101/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A4",
+   "source": "Fotografie",
+   "translation": "Fotografia"
+  },
+  {
+   "key": "cell/101/3/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B4",
+   "source": "Lichtblick Fotostudio",
+   "translation": "Studio fotografico Schiarita"
+  },
+  {
+   "key": "cell/101/3/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C4",
+   "source": "Lea Wüthrich",
+   "translation": "Lea Moretti"
+  },
+  {
+   "key": "cell/101/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A5",
+   "source": "Musik",
+   "translation": "Musica"
+  },
+  {
+   "key": "cell/101/4/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B5",
+   "source": "Duo Abendrot",
+   "translation": "Duo Tramonto"
+  },
+  {
+   "key": "cell/101/4/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C5",
+   "source": "Simon Gerber",
+   "translation": "Simone Galli"
+  },
+  {
+   "key": "cell/101/5/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A6",
+   "source": "Blumen",
+   "translation": "Fiori"
+  },
+  {
+   "key": "cell/101/5/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B6",
+   "source": "Blumenwerkstatt Lindenhof",
+   "translation": "Atelier floreale Il Tiglio"
+  },
+  {
+   "key": "cell/101/5/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C6",
+   "source": "Frau Stucki",
+   "translation": "Sig.ra Rusconi"
+  },
+  {
+   "key": "cell/101/6/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A7",
+   "source": "Konditorei",
+   "translation": "Pasticceria"
+  },
+  {
+   "key": "cell/101/6/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B7",
+   "source": "Confiserie Aebi",
+   "translation": "Pasticceria Bernasconi"
+  },
+  {
+   "key": "cell/101/6/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C7",
+   "source": "Herr Aebi",
+   "translation": "Sig. Bernasconi"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Budget und Kontakte",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Josefin Sans 7.8 pt #8d8481"
+   ],
+   "source": [
+    "Formeln rechnen Differenz und Total von selbst."
+   ],
+   "translation": [
+    "Le formule calcolano differenza e totale."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeitplan",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitplan",
+   "translation": "Programma",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Eukalyptus-Girlande",
+   "kind": "name",
+   "page": 1,
+   "source": "Eukalyptus-Girlande",
+   "translation": "Ghirlanda di eucalipto",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nome campo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Linea campo",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/12 Monate vorher",
+   "kind": "name",
+   "page": 1,
+   "source": "12 Monate vorher",
+   "translation": "12 mesi prima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Punkt Zeitpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt Zeitpunkt",
+   "translation": "Punto scadenza",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Zeitpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitpunkt",
+   "translation": "Scadenza",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Linie Zeitpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Zeitpunkt",
+   "translation": "Linea scadenza",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (26×)"
+  },
+  {
+   "key": "name/Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufgabe",
+   "translation": "Attività",
+   "info": "Text (26×)"
+  },
+  {
+   "key": "name/9 Monate vorher",
+   "kind": "name",
+   "page": 1,
+   "source": "9 Monate vorher",
+   "translation": "9 mesi prima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/6 Monate vorher",
+   "kind": "name",
+   "page": 1,
+   "source": "6 Monate vorher",
+   "translation": "6 mesi prima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Eukalyptus-Zweig",
+   "kind": "name",
+   "page": 1,
+   "source": "Eukalyptus-Zweig",
+   "translation": "Rametto di eucalipto",
+   "info": "Bild (3×)"
+  },
+  {
+   "key": "name/3 Monate vorher",
+   "kind": "name",
+   "page": 1,
+   "source": "3 Monate vorher",
+   "translation": "3 mesi prima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/1 Monat vorher",
+   "kind": "name",
+   "page": 1,
+   "source": "1 Monat vorher",
+   "translation": "1 mese prima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/1 Woche vorher",
+   "kind": "name",
+   "page": 1,
+   "source": "1 Woche vorher",
+   "translation": "1 settimana prima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Am Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Am Tag",
+   "translation": "Il giorno stesso",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Motto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Budget und Kontakte",
+   "kind": "name",
+   "page": 2,
+   "source": "Budget und Kontakte",
+   "translation": "Budget e contatti",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Tabelle Budget",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle Budget",
+   "translation": "Tabella budget",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Tabelle Kontakte",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle Kontakte",
+   "translation": "Tabella contatti",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Indicazione",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Zeitpunkt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeitpunkt",
+   "translation": "Scadenza"
+  },
+  {
+   "key": "style/paragraph/Aufgabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufgabe",
+   "translation": "Attività"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  }
+ ]
+}

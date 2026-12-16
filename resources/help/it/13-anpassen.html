@@ -15,8 +15,9 @@ a { color: #1f5fae; }
 </style></head>
 <body>
 <h1 id="personalizzare"><a name="personalizzare"></a>Personalizzare</h1>
-<p>TANGENTA si può adattare al proprio modo di lavorare: impostazioni nella finestra di dialogo Opzioni, barre degli strumenti personalizzate, scorciatoie personalizzate, la lingua dell'interfaccia e la dimensione di icone e barre.</p>
+<p>TANGENTA si può adattare al proprio modo di lavorare: impostazioni nella finestra di dialogo Opzioni, barre degli strumenti personalizzate, scorciatoie personalizzate, la lingua dell'interfaccia, uno schema colori chiaro o scuro e la dimensione di icone e barre.</p>
 <h2 id="dlg-options"><a name="dlg-options"></a>La finestra di dialogo Opzioni</h2>
+<p>Ogni pagina della finestra di dialogo con tutti i campi è descritta nel capitolo <a href="20-optionen.html">Opzioni nel dettaglio</a>; <code>F1</code> e <strong>?</strong> portano lì.</p>
 <p>Aprire <strong>Strumenti &gt; Opzioni …</strong> (<code>Ctrl+J</code>). A sinistra si trova un albero di pagine, a destra la pagina selezionata con un titolo blu. In basso ci sono i pulsanti OK, Annulla e Guida.</p>
 <ul>
 <li><strong>OK</strong> applica tutte le modifiche; <strong>Annulla</strong> le scarta.</li>
@@ -36,7 +37,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td>Generale</td>
-<td>comportamento all'avvio, finestra di dialogo 'Nuovo documento', numero di livelli di annullamento, Lingua, centratura delle finestre di dialogo, ricerca di nuove versioni all'avvio</td>
+<td>comportamento all'avvio, finestra di dialogo 'Nuovo documento', numero di livelli di annullamento, Lingua, Schema colori (chiaro o scuro), centratura delle finestre di dialogo, ricerca di nuove versioni all'avvio</td>
 </tr>
 <tr>
 <td>Visualizzazione</td>
@@ -119,7 +120,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td>Etichetta</td>
-<td>carta normale o foglio di etichette</td>
+<td>carta normale o foglio di etichette (vedere <a href="12-dateien.html#labels">Etichette</a>)</td>
 </tr>
 <tr>
 <td>Sfondo</td>
@@ -167,6 +168,10 @@ a { color: #1f5fae; }
 <td>metodo di anteprima per gli effetti bitmap, ultimi valori usati</td>
 </tr>
 <tr>
+<td>QR-fattura</td>
+<td>creditore (conto e indirizzo) per la QR-fattura svizzera, valuta e lingua delle nuove QR-fatture (vedere <a href="#dlg-options-qrbill">sotto</a>)</td>
+</tr>
+<tr>
 <td>Filtri</td>
 <td>formati di immagine supportati; sottopagina Associa (associare tipi di file a TANGENTA, su Windows)</td>
 </tr>
@@ -188,6 +193,53 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h3 id="dlg-options-qrbill"><a name="dlg-options-qrbill"></a>QR-fattura</h3>
+<p>La pagina <strong>Globale &gt; QR-fattura</strong> contiene i dati di cui una QR-fattura svizzera ha bisogno su di sé in qualità di creditore. Valgono per ogni QR-fattura con <strong>Creditore dalle opzioni</strong> – quelle appena inserite e quelle da modelli come <strong>Fattura e offerta (con sezione di pagamento QR)</strong>. Come funziona la QR-fattura stessa è descritto in <a href="07-effekte.html#dlg-qrbill">QR-fattura svizzera</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conto (IBAN o QR-IBAN):</strong></td>
+<td>IBAN della Svizzera o del Liechtenstein, 21 caratteri; si digita con o senza spazi, all'uscita dal campo viene mostrato in blocchi di quattro</td>
+</tr>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>titolare del conto (ditta o nome), al massimo 70 caratteri</td>
+</tr>
+<tr>
+<td><strong>Via e numero civico:</strong></td>
+<td>separati, come prescritto da novembre 2025 (indirizzo strutturato)</td>
+</tr>
+<tr>
+<td><strong>NPA e località:</strong></td>
+<td>numero postale d'avviamento senza codice del paese (8000, non CH-8000), località al massimo 35 caratteri</td>
+</tr>
+<tr>
+<td><strong>Paese:</strong></td>
+<td>codice di due lettere, ad es. CH, LI o DE (predefinito CH)</td>
+</tr>
+<tr>
+<td><strong>Valuta:</strong></td>
+<td>CHF o EUR per le QR-fatture appena inserite</td>
+</tr>
+<tr>
+<td><strong>Lingua della sezione pagamento:</strong></td>
+<td><strong>Lingua della pagina</strong> oppure fissa tedesco, francese, italiano, inglese, romancio – per le QR-fatture appena inserite</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA verifica durante la digitazione con le stesse regole della QR-fattura: un campo errato o mancante riceve una cornice rossa e i motivi sono indicati sotto (ad esempio «La cifra di controllo dell’IBAN non è corretta»). «✔ Completo e valido» significa che tutto è a posto. Con un <strong>QR-IBAN</strong> compare un'indicazione: le fatture con questo conto richiedono un riferimento QR e la valuta CHF; per questo le nuove QR-fatture impostano subito il tipo di riferimento su riferimento QR.</p>
+<ul>
+<li>I dati valgono solo dopo <strong>OK</strong>. Da quel momento tutte le QR-fatture con <strong>Creditore dalle opzioni</strong> si adeguano subito, anche nei documenti aperti.</li>
+<li>Restano locali per il proprio utente. I documenti salvati ne contengono una copia, così un altro computer senza dati propri mostra la stessa fattura; se ne ha di propri, lì valgono questi.</li>
+<li>Le QR-fatture esistenti mantengono valuta e lingua; queste due impostazioni predefinite valgono solo all'inserimento.</li>
+<li>Anche il pulsante <strong>Salva nelle opzioni</strong> nella finestra di dialogo della QR-fattura compila questa pagina.</li>
+</ul>
 <h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>Barre degli strumenti personalizzate</h2>
 <p>Mettere i comandi usati spesso su barre degli strumenti proprie. Ogni comando di menu può esservi collocato, compresi gli strumenti.</p>
 <p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: Nozioni di base di TANGENTA per principianti – tutti gli strumenti importanti in un corso</a></p>
@@ -259,6 +311,38 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Suggerimento:</strong> La lingua del controllo ortografico ne è indipendente. Si imposta sotto <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Testo &gt; Correzione rapida</strong> nel campo "Lingua:".</p>
 </blockquote>
+<h2 id="color-scheme"><a name="color-scheme"></a>Schema colori: chiaro o scuro</h2>
+<p>TANGENTA può mostrare la sua interfaccia chiara (come finora) o scura. Lo schema scuro riposa gli occhi in condizioni di poca luce e fa risaltare maggiormente il disegno.</p>
+<ol>
+<li>Aprire <strong>Strumenti &gt; Opzioni &gt; Area di lavoro &gt; Generale</strong>.</li>
+<li>Nel campo "Schema colori:" scegliere una delle possibilità:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Voce</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Come il sistema</td>
+<td>segue l'impostazione del sistema operativo (in Windows: <strong>Impostazioni &gt; Personalizzazione &gt; Colori &gt; Scegli la modalità app predefinita</strong>) e cambia di conseguenza quando la si modifica</td>
+</tr>
+<tr>
+<td>Chiaro</td>
+<td>interfaccia chiara (predefinita)</td>
+</tr>
+<tr>
+<td>Scuro</td>
+<td>menu, barre, finestre mobili, finestre di dialogo, guida e barre del titolo scuri; l'area intorno alla pagina diventa grigio scuro</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Fare clic su OK. Lo schema colori cambia subito, senza riavvio.</li>
+</ol>
+<p>Nello schema scuro la pagina e tutto ciò che si disegna mantengono i loro colori reali: una pagina bianca resta bianca, le anteprime nelle finestre di dialogo mostrano il disegno come sulla carta. Nello schema scuro le icone vengono disegnate chiare, così da restare ben visibili sulle barre scure. In entrambi gli schemi il testo ha un contrasto sufficiente con il proprio sfondo (almeno 4.5:1).</p>
 <h2 id="dimensioni-dell-interfaccia"><a name="dimensioni-dell-interfaccia"></a>Dimensioni dell'interfaccia</h2>
 <p>Se icone, barre e testo sono troppo piccoli o troppo grandi, impostare la dimensione sotto <strong>Visualizza &gt; Dimensioni interfaccia</strong>:</p>
 <table>

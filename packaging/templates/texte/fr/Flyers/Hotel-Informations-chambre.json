@@ -1,0 +1,1347 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Hotel-Zimmerinfo.vte",
+  "sourceHash": "116b17e3fdfebef1",
+  "language": "fr",
+  "title": {
+    "source": "Hotel-Zimmerinfo",
+    "translation": "Hôtel – Informations chambre"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Hotelname",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 13 pt Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "HOTEL ZUM GOLDENEN STEG"
+      ],
+      "translation": [
+        "HÔTEL DU PONTON D’OR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Hotel Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 8 pt Sperrung 120 #E8DFC9"
+      ],
+      "source": [
+        "Laubegg am See · seit 1897"
+      ],
+      "translation": [
+        "Cully, au bord du lac · depuis 1897"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Willkommen",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 19 pt #FFFFFF"
+      ],
+      "source": [
+        "Herzlich willkommen"
+      ],
+      "translation": [
+        "Soyez les bienvenus"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Willkommen mehrsprachig",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 8.5 pt kursiv Sperrung 40 #C9D6D1"
+      ],
+      "source": [
+        "Welcome · Bienvenue · Benvenuti"
+      ],
+      "translation": [
+        "Welcome · Willkommen · Benvenuti"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Zimmer Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 6.5 pt fett Sperrung 160 #B08D4F"
+      ],
+      "source": [
+        "ZIMMER · ROOM"
+      ],
+      "translation": [
+        "CHAMBRE · ROOM"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel Frühstück",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #1F3B34"
+      ],
+      "source": [
+        "Frühstück"
+      ],
+      "translation": [
+        "Petit-déjeuner"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel EN Frühstück",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7 pt kursiv Sperrung 40 #B08D4F"
+      ],
+      "source": [
+        "BREAKFAST"
+      ],
+      "translation": [
+        "BREAKFAST"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Frühstück",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Mo–Fr  ",
+        "7.00–10.30 Uhr"
+      ],
+      "translation": [
+        "lu–ve  ",
+        "7 h–10 h 30"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Frühstück",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Sa/So  ",
+        "7.30–11.00 Uhr"
+      ],
+      "translation": [
+        "sa/di  ",
+        "7 h 30–11 h"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/28/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Frühstück",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Im Wintergarten (EG). Aufs Zimmer: CHF 12.–"
+      ],
+      "translation": [
+        "Jardin d’hiver (rez). En chambre : CHF 12.–"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel WLAN",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #1F3B34"
+      ],
+      "source": [
+        "WLAN"
+      ],
+      "translation": [
+        "Wi-Fi"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel EN WLAN",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7 pt kursiv Sperrung 40 #B08D4F"
+      ],
+      "source": [
+        "WI-FI"
+      ],
+      "translation": [
+        "INTERNET"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text WLAN",
+      "info": "Mengentext 49×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Netz  ",
+        "Goldener-Steg"
+      ],
+      "translation": [
+        "Réseau  ",
+        "Ponton-d-Or"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text WLAN",
+      "info": "Mengentext 49×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Passwort  ",
+        "Seeblick1897"
+      ],
+      "translation": [
+        "Mot de passe  ",
+        "VueLac1897"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/38/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text WLAN",
+      "info": "Mengentext 49×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Kostenlos im ganzen Haus."
+      ],
+      "translation": [
+        "Gratuit dans tout l’hôtel."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "qr/39/ssid",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "QR WLAN",
+      "info": "QR-Code (wifi): ssid",
+      "source": "Goldener-Steg",
+      "translation": "Ponton-d-Or"
+    },
+    {
+      "key": "qr/39/password",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "QR WLAN",
+      "info": "QR-Code (wifi): password",
+      "source": "Seeblick1897",
+      "translation": "VueLac1897"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "QR Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 5.2 pt #5F6866"
+      ],
+      "source": [
+        "scannen & verbinden"
+      ],
+      "translation": [
+        "scanner & connecter"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel Check-out",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #1F3B34"
+      ],
+      "source": [
+        "Check-out"
+      ],
+      "translation": [
+        "Départ"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel EN Check-out",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7 pt kursiv Sperrung 40 #B08D4F"
+      ],
+      "source": [
+        "CHECK-OUT"
+      ],
+      "translation": [
+        "CHECK-OUT"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Check-out",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "bis 11.00 Uhr. ",
+        "Später Check-out nach Verfügbarkeit, bis 14.00 Uhr CHF 30.–"
+      ],
+      "translation": [
+        "jusqu’à 11 h. ",
+        "Départ tardif selon disponibilité, jusqu’à 14 h CHF 30.–"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/48/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Check-out",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Gepäck bewahren wir gerne an der Rezeption auf."
+      ],
+      "translation": [
+        "Bagages : consigne gratuite à la réception."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel Rezeption",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #1F3B34"
+      ],
+      "source": [
+        "Rezeption"
+      ],
+      "translation": [
+        "Réception"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel EN Rezeption",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7 pt kursiv Sperrung 40 #B08D4F"
+      ],
+      "source": [
+        "RECEPTION"
+      ],
+      "translation": [
+        "RECEPTION"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Rezeption",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Intern  ",
+        "9 wählen"
+      ],
+      "translation": [
+        "Interne  ",
+        "composer le 9"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/58/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Rezeption",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Extern  ",
+        "041 555 76 20"
+      ],
+      "translation": [
+        "Externe  ",
+        "021 555 76 20"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/58/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Rezeption",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Täglich 6.30–23.00 Uhr, nachts Klingel am Eingang."
+      ],
+      "translation": [
+        "Ouvert 6 h 30–23 h ; la nuit, sonnez."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel Notfall",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #1F3B34"
+      ],
+      "source": [
+        "Notfall"
+      ],
+      "translation": [
+        "Urgence"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel EN Notfall",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7 pt kursiv Sperrung 40 #B08D4F"
+      ],
+      "source": [
+        "EMERGENCY"
+      ],
+      "translation": [
+        "EMERGENCY"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Notfall",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt fett #22282A",
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Sanität 144 · Feuerwehr 118 · Polizei 117",
+        ""
+      ],
+      "translation": [
+        "Ambulance 144 · Pompiers 118 · Police 117",
+        ""
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/66/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Notfall",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Fluchtweg: rechts zum Treppenhaus, nicht den Lift benützen. Plan an der Zimmertür."
+      ],
+      "translation": [
+        "Sortie de secours : escalier à droite, pas d’ascenseur. Plan sur la porte."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel Gut zu wissen",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #1F3B34"
+      ],
+      "source": [
+        "Gut zu wissen"
+      ],
+      "translation": [
+        "Bon à savoir"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Titel EN Gut zu wissen",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7 pt kursiv Sperrung 40 #B08D4F"
+      ],
+      "source": [
+        "GOOD TO KNOW"
+      ],
+      "translation": [
+        "GOOD TO KNOW"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Gut zu wissen",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Nachtruhe 22.00–7.00 Uhr. Rauchfreies Haus."
+      ],
+      "translation": [
+        "Silence de 22 h à 7 h. Hôtel non-fumeurs."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/76/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Gut zu wissen",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Schlüsselkarte bei der Abreise abgeben."
+      ],
+      "translation": [
+        "Merci de rendre la carte-clé au départ."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/76/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Text Gut zu wissen",
+      "info": "Mengentext 70×20 mm",
+      "runs": [
+        "Noto Sans 8.4 pt #5F6866"
+      ],
+      "source": [
+        "Hunde willkommen, CHF 20.– pro Nacht."
+      ],
+      "translation": [
+        "Chiens bienvenus, CHF 20.– par nuit."
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Tipps Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Unsere Tipps für Ihren Aufenthalt"
+      ],
+      "translation": [
+        "Nos conseils pour votre séjour"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Tipps Text",
+      "info": "Mengentext 122×14 mm",
+      "runs": [
+        "Noto Sans 8 pt fett #F0E3C4",
+        "Noto Sans 8 pt #D3DDD9",
+        "Noto Sans 8 pt fett #F0E3C4",
+        "Noto Sans 8 pt #D3DDD9",
+        "Noto Sans 8 pt fett #F0E3C4",
+        "Noto Sans 8 pt #D3DDD9",
+        "Noto Sans 8 pt fett #F0E3C4",
+        "Noto Sans 8 pt #D3DDD9"
+      ],
+      "source": [
+        "Seepromenade ",
+        "2 Gehminuten · ",
+        "Kursschiff ",
+        "ab Steg Laubegg stündlich · ",
+        "Velos ",
+        "gratis an der Rezeption · ",
+        "Abendessen ",
+        "im Restaurant Steg ab 18.00 Uhr."
+      ],
+      "translation": [
+        "Promenade du lac ",
+        "à 2 minutes à pied · ",
+        "Bateaux ",
+        "chaque heure au débarcadère · ",
+        "Vélos ",
+        "gratuits à la réception · ",
+        "Souper ",
+        "au restaurant Le Ponton dès 18 h."
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zimmerinfo",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.5 pt Sperrung 80 #B08D4F"
+      ],
+      "source": [
+        "hotel-goldenersteg.ch"
+      ],
+      "translation": [
+        "hotel-pontondor.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zimmerinfo",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmerinfo",
+      "translation": "Infos chambre",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Zimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Zimmer",
+      "translation": "Photo chambre",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf Foto",
+      "translation": "Dégradé photo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet",
+      "translation": "Emblème",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Signet Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Ring",
+      "translation": "Anneau emblème",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Signet Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Bogen",
+      "translation": "Arc emblème",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Signet Steg",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Steg",
+      "translation": "Ponton emblème",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hotelname",
+      "kind": "name",
+      "page": 1,
+      "source": "Hotelname",
+      "translation": "Nom de l’hôtel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hotel Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Hotel Zusatz",
+      "translation": "Complément hôtel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band Willkommen",
+      "kind": "name",
+      "page": 1,
+      "source": "Band Willkommen",
+      "translation": "Bandeau bienvenue",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Willkommen",
+      "kind": "name",
+      "page": 1,
+      "source": "Willkommen",
+      "translation": "Bienvenue",
+      "info": "Text"
+    },
+    {
+      "key": "name/Willkommen mehrsprachig",
+      "kind": "name",
+      "page": 1,
+      "source": "Willkommen mehrsprachig",
+      "translation": "Bienvenue multilingue",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Zimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Zimmer",
+      "translation": "Encadré chambre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zimmer Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmer Kicker",
+      "translation": "Surtitre chambre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zimmernummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Zimmernummer",
+      "translation": "Numéro de chambre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Frühstück",
+      "translation": "Carte petit-déjeuner",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbolgrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbolgrund",
+      "translation": "Fond icône",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Symbol Tasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Tasse",
+      "translation": "Icône tasse",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Tasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Tasse",
+      "translation": "Tasse",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Henkel",
+      "kind": "name",
+      "page": 1,
+      "source": "Henkel",
+      "translation": "Anse",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Untertasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertasse",
+      "translation": "Soucoupe",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Dampf {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Dampf {}",
+      "translation": "Vapeur {}",
+      "info": "Namensmuster für 3 Objekte (Dampf 1 … Dampf 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Titel Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Frühstück",
+      "translation": "Titre petit-déjeuner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel EN Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel EN Frühstück",
+      "translation": "Titre EN petit-déjeuner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Frühstück",
+      "translation": "Texte petit-déjeuner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte WLAN",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte WLAN",
+      "translation": "Carte Wi-Fi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol WLAN",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol WLAN",
+      "translation": "Icône Wi-Fi",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/WLAN Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "WLAN Bogen",
+      "translation": "Arc Wi-Fi",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/WLAN Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "WLAN Punkt",
+      "translation": "Point Wi-Fi",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel WLAN",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel WLAN",
+      "translation": "Titre Wi-Fi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel EN WLAN",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel EN WLAN",
+      "translation": "Titre EN Wi-Fi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text WLAN",
+      "kind": "name",
+      "page": 1,
+      "source": "Text WLAN",
+      "translation": "Texte Wi-Fi",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR WLAN",
+      "kind": "name",
+      "page": 1,
+      "source": "QR WLAN",
+      "translation": "QR Wi-Fi",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Hinweis",
+      "translation": "Note QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Check-out",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Check-out",
+      "translation": "Carte départ",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Uhr",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Uhr",
+      "translation": "Icône horloge",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Uhr Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Uhr Ring",
+      "translation": "Cadran",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeiger",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiger",
+      "translation": "Aiguilles",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel Check-out",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Check-out",
+      "translation": "Titre départ",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel EN Check-out",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel EN Check-out",
+      "translation": "Titre EN départ",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Check-out",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Check-out",
+      "translation": "Texte départ",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Rezeption",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Rezeption",
+      "translation": "Carte réception",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Glocke",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Glocke",
+      "translation": "Icône cloche",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Glocke",
+      "kind": "name",
+      "page": 1,
+      "source": "Glocke",
+      "translation": "Cloche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sockel",
+      "kind": "name",
+      "page": 1,
+      "source": "Sockel",
+      "translation": "Socle",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Knopf Stiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf Stiel",
+      "translation": "Tige bouton",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf",
+      "translation": "Bouton",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel Rezeption",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Rezeption",
+      "translation": "Titre réception",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel EN Rezeption",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel EN Rezeption",
+      "translation": "Titre EN réception",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Rezeption",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Rezeption",
+      "translation": "Texte réception",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Notfall",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Notfall",
+      "translation": "Carte urgence",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Notfall",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Notfall",
+      "translation": "Icône urgence",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kreuz senkrecht",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreuz senkrecht",
+      "translation": "Croix verticale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreuz waagrecht",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreuz waagrecht",
+      "translation": "Croix horizontale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Notfall",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Notfall",
+      "translation": "Titre urgence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel EN Notfall",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel EN Notfall",
+      "translation": "Titre EN urgence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Notfall",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Notfall",
+      "translation": "Texte urgence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Gut zu wissen",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Gut zu wissen",
+      "translation": "Carte bon à savoir",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Schlüssel",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Schlüssel",
+      "translation": "Icône clé",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schlüssel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Schlüssel Ring",
+      "translation": "Anneau clé",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schlüssel Bart",
+      "kind": "name",
+      "page": 1,
+      "source": "Schlüssel Bart",
+      "translation": "Panneton",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zahn 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahn 1",
+      "translation": "Dent 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zahn 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahn 2",
+      "translation": "Dent 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel Gut zu wissen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Gut zu wissen",
+      "translation": "Titre bon à savoir",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel EN Gut zu wissen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel EN Gut zu wissen",
+      "translation": "Titre EN bon à savoir",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Gut zu wissen",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Gut zu wissen",
+      "translation": "Texte bon à savoir",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Frühstück",
+      "translation": "Photo petit-déjeuner",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tipps Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipps Titel",
+      "translation": "Titre conseils",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tipps Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipps Text",
+      "translation": "Texte conseils",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Site web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titre carte"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Texte carte"
+    }
+  ]
+}

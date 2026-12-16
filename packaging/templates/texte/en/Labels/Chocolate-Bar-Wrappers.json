@@ -1,0 +1,1068 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Schokoladen-Banderole.vte",
+ "sourceHash": "da495c3f04edce04",
+ "language": "en",
+ "title": {
+  "source": "Schokoladen-Banderolen",
+  "translation": "Chocolate bar wrappers"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel Decorative 15 pt fett Sperrung 120 #c9a55c"
+   ],
+   "source": [
+    "ALBA"
+   ],
+   "translation": [
+    "ALBA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 4.6 pt Sperrung 300 #e3cb8f"
+   ],
+   "source": [
+    "SCHOKOLADENMANUFAKTUR"
+   ],
+   "translation": [
+    "CHOCOLATE MAKERS"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel Decorative 13.5 pt fett #c9a55c"
+   ],
+   "source": [
+    "Alpenkräuter"
+   ],
+   "translation": [
+    "Alpine Herbs"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 56×7.6 mm",
+   "runs": [
+    "Open Sans 6.2 pt kursiv #f4ead5"
+   ],
+   "source": [
+    "Dunkle Schokolade mit Melisse, Thymian und Minze"
+   ],
+   "translation": [
+    "Dark chocolate with lemon balm, thyme and mint"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Kakaoanteil",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 9.5 pt fett #1c2541"
+   ],
+   "source": [
+    "70 %"
+   ],
+   "translation": [
+    "70 %"
+   ],
+   "style": "Kakaoanteil"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Kakao",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 4.4 pt fett Sperrung 150 #1c2541"
+   ],
+   "source": [
+    "KAKAO"
+   ],
+   "translation": [
+    "COCOA"
+   ],
+   "style": "Kakao"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 10 pt fett #f4ead5"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Netto",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 5.6 pt #e3cb8f"
+   ],
+   "source": [
+    "netto"
+   ],
+   "translation": [
+    "net"
+   ],
+   "style": "Netto"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 6.4 pt fett Sperrung 250 #c9a55c"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 45×33 mm",
+   "runs": [
+    "Open Sans 5.6 pt #f4ead5"
+   ],
+   "source": [
+    "Kakaomasse, Rohrzucker, Kakaobutter, getrocknete Alpenkräuter 2 % (Zitronenmelisse, Thymian, Pfefferminze), Emulgator: Sonnenblumenlecithin. Kakao: mindestens 70 %."
+   ],
+   "translation": [
+    "Cocoa mass, cane sugar, cocoa butter, dried alpine herbs 2 % (lemon balm, thyme, peppermint), emulsifier: sunflower lecithin. Cocoa solids: 70 % minimum."
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/61/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 45×33 mm",
+   "runs": [
+    "Open Sans 5.6 pt kursiv #f4ead5"
+   ],
+   "source": [
+    "Kann Spuren von Haselnüssen und Milch enthalten."
+   ],
+   "translation": [
+    "May contain traces of hazelnuts and milk."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/61/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 45×33 mm",
+   "runs": [
+    "Open Sans 5.6 pt kursiv #f4ead5"
+   ],
+   "source": [
+    "Kühl und trocken lagern (16–18 °C)."
+   ],
+   "translation": [
+    "Store in a cool, dry place (16–18 °C)."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.6 pt fett #e3cb8f"
+   ],
+   "source": [
+    "ALBA Schokoladenmanufaktur"
+   ],
+   "translation": [
+    "ALBA Chocolate Makers"
+   ],
+   "style": "Absender fett"
+  },
+  {
+   "key": "text/63/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.4 pt #f4ead5"
+   ],
+   "source": [
+    "Sternengasse 5 · 9000 St. Gallen"
+   ],
+   "translation": [
+    "Sternengasse 5 · 9000 St. Gallen"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/63/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.4 pt #f4ead5"
+   ],
+   "source": [
+    "alba-schokolade.ch"
+   ],
+   "translation": [
+    "alba-chocolate.ch"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/63/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.4 pt #f4ead5"
+   ],
+   "source": [
+    "Mindestens haltbar bis: siehe Rückseite der Tafel"
+   ],
+   "translation": [
+    "Best before: see back of the bar"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel Decorative 15 pt fett Sperrung 120 #c9a55c"
+   ],
+   "source": [
+    "ALBA"
+   ],
+   "translation": [
+    "ALBA"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Markenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 4.6 pt Sperrung 300 #e3cb8f"
+   ],
+   "source": [
+    "SCHOKOLADENMANUFAKTUR"
+   ],
+   "translation": [
+    "CHOCOLATE MAKERS"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel Decorative 13.5 pt fett #c9a55c"
+   ],
+   "source": [
+    "Haselnuss"
+   ],
+   "translation": [
+    "Hazelnut"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 56×7.6 mm",
+   "runs": [
+    "Open Sans 6.2 pt kursiv #f4ead5"
+   ],
+   "source": [
+    "Dunkle Schokolade mit gerösteten Haselnüssen"
+   ],
+   "translation": [
+    "Dark chocolate with roasted hazelnuts"
+   ],
+   "style": "Untertitel"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Kakaoanteil",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 9.5 pt fett #6b4430"
+   ],
+   "source": [
+    "70 %"
+   ],
+   "translation": [
+    "70 %"
+   ],
+   "style": "Kakaoanteil"
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Kakao",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 4.4 pt fett Sperrung 150 #6b4430"
+   ],
+   "source": [
+    "KAKAO"
+   ],
+   "translation": [
+    "COCOA"
+   ],
+   "style": "Kakao"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Gewicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 10 pt fett #f4ead5"
+   ],
+   "source": [
+    "100 g"
+   ],
+   "translation": [
+    "100 g"
+   ],
+   "style": "Gewicht"
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Netto",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 5.6 pt #e3cb8f"
+   ],
+   "source": [
+    "netto"
+   ],
+   "translation": [
+    "net"
+   ],
+   "style": "Netto"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Rubrik Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 6.4 pt fett Sperrung 250 #c9a55c"
+   ],
+   "source": [
+    "ZUTATEN"
+   ],
+   "translation": [
+    "INGREDIENTS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 45×33 mm",
+   "runs": [
+    "Open Sans 5.6 pt #f4ead5"
+   ],
+   "source": [
+    "Kakaomasse, Rohrzucker, geröstete Haselnüsse 18 %, Kakaobutter, Emulgator: Sonnenblumenlecithin, Bourbon-Vanille. Kakao: mindestens 70 %."
+   ],
+   "translation": [
+    "Cocoa mass, cane sugar, roasted hazelnuts 18 %, cocoa butter, emulsifier: sunflower lecithin, bourbon vanilla. Cocoa solids: 70 % minimum."
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/141/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 45×33 mm",
+   "runs": [
+    "Open Sans 5.6 pt kursiv #f4ead5"
+   ],
+   "source": [
+    "Kann Spuren von Mandeln und Milch enthalten."
+   ],
+   "translation": [
+    "May contain traces of almonds and milk."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/141/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Zutaten",
+   "info": "Mengentext 45×33 mm",
+   "runs": [
+    "Open Sans 5.6 pt kursiv #f4ead5"
+   ],
+   "source": [
+    "Kühl und trocken lagern (16–18 °C)."
+   ],
+   "translation": [
+    "Store in a cool, dry place (16–18 °C)."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.6 pt fett #e3cb8f"
+   ],
+   "source": [
+    "ALBA Schokoladenmanufaktur"
+   ],
+   "translation": [
+    "ALBA Chocolate Makers"
+   ],
+   "style": "Absender fett"
+  },
+  {
+   "key": "text/143/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.4 pt #f4ead5"
+   ],
+   "source": [
+    "Sternengasse 5 · 9000 St. Gallen"
+   ],
+   "translation": [
+    "Sternengasse 5 · 9000 St. Gallen"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/143/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.4 pt #f4ead5"
+   ],
+   "source": [
+    "alba-schokolade.ch"
+   ],
+   "translation": [
+    "alba-chocolate.ch"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/143/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Absender",
+   "info": "Mengentext 45×22 mm",
+   "runs": [
+    "Open Sans 5.4 pt #f4ead5"
+   ],
+   "source": [
+    "Mindestens haltbar bis: siehe Rückseite der Tafel"
+   ],
+   "translation": [
+    "Best before: see back of the bar"
+   ],
+   "style": "Absender"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebefläche",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 6 pt #e5007e"
+   ],
+   "source": [
+    "Klebefläche"
+   ],
+   "translation": [
+    "Glue area"
+   ],
+   "style": "Hinweis Hilfslinie"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Klebefläche",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 6 pt #e5007e"
+   ],
+   "source": [
+    "Klebefläche"
+   ],
+   "translation": [
+    "Glue area"
+   ],
+   "style": "Hinweis Hilfslinie"
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Banderolenbogen",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Open Sans 6.4 pt #8c877f"
+   ],
+   "source": [
+    "Schokoladen-Banderolen ALBA · 2 Banderolen 210 × 80 mm für Tafeln 160 × 80 mm · Schnitt- und Falzlinien drucken nicht"
+   ],
+   "translation": [
+    "Chocolate bar wrappers ALBA · 2 wrappers 210 × 80 mm for bars 160 × 80 mm · cut and fold lines do not print"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Banderolenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderolenbogen",
+   "translation": "Wrapper sheet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Banderolen",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderolen",
+   "translation": "Wrappers",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Banderole Alpenkräuter",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Alpenkräuter",
+   "translation": "Wrapper alpine herbs",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Banderolengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderolengrund",
+   "translation": "Wrapper background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Sternenstaub",
+   "kind": "name",
+   "page": 1,
+   "source": "Sternenstaub",
+   "translation": "Stardust",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Sternpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Sternpunkt",
+   "translation": "Star dot",
+   "info": "Ellipse (34×)"
+  },
+  {
+   "key": "name/Funkeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkeln",
+   "translation": "Sparkle",
+   "info": "Kurve (20×)"
+  },
+  {
+   "key": "name/Seitenstreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenstreifen",
+   "translation": "Side stripe",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Ornamentrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ornamentrahmen",
+   "translation": "Ornamental frame",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rahmen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen aussen",
+   "translation": "Outer frame",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Rahmen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen innen",
+   "translation": "Inner frame",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Eckraute",
+   "kind": "name",
+   "page": 1,
+   "source": "Eckraute",
+   "translation": "Corner diamond",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Rahmenstern",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmenstern",
+   "translation": "Frame star",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Brand",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Markenzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Markenzusatz",
+   "translation": "Brand descriptor",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Bildoval",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildoval",
+   "translation": "Image oval",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Stich Alpenkräuter",
+   "kind": "name",
+   "page": 1,
+   "source": "Stich Alpenkräuter",
+   "translation": "Engraving alpine herbs",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Sorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte",
+   "translation": "Variety",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Medaillon",
+   "kind": "name",
+   "page": 1,
+   "source": "Medaillon",
+   "translation": "Medallion",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Medaillonring",
+   "kind": "name",
+   "page": 1,
+   "source": "Medaillonring",
+   "translation": "Medallion ring",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Kakaoanteil",
+   "kind": "name",
+   "page": 1,
+   "source": "Kakaoanteil",
+   "translation": "Cocoa content",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kakao",
+   "kind": "name",
+   "page": 1,
+   "source": "Kakao",
+   "translation": "Cocoa",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Signet",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet",
+   "translation": "Emblem",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Gewicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Gewicht",
+   "translation": "Weight",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Netto",
+   "kind": "name",
+   "page": 1,
+   "source": "Netto",
+   "translation": "Net",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rubrik Zutaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Zutaten",
+   "translation": "Heading ingredients",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Zutaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Zutaten",
+   "translation": "Ingredients",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Sender",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Banderole Haselnuss",
+   "kind": "name",
+   "page": 1,
+   "source": "Banderole Haselnuss",
+   "translation": "Wrapper hazelnut",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stich Haselnuss",
+   "kind": "name",
+   "page": 1,
+   "source": "Stich Haselnuss",
+   "translation": "Engraving hazelnut",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Falzmarken",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzmarken",
+   "translation": "Fold marks",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Die line",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Cut line",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Fold line",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Klebefläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebefläche",
+   "translation": "Glue area",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Hinweis Klebefläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Klebefläche",
+   "translation": "Glue area note",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Sheet note",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Brand"
+  },
+  {
+   "key": "style/paragraph/Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung",
+   "translation": "Label"
+  },
+  {
+   "key": "style/paragraph/Sorte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte",
+   "translation": "Variety"
+  },
+  {
+   "key": "style/paragraph/Untertitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Untertitel",
+   "translation": "Subtitle"
+  },
+  {
+   "key": "style/paragraph/Kakaoanteil",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kakaoanteil",
+   "translation": "Cocoa content"
+  },
+  {
+   "key": "style/paragraph/Kakao",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kakao",
+   "translation": "Cocoa"
+  },
+  {
+   "key": "style/paragraph/Gewicht",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gewicht",
+   "translation": "Weight"
+  },
+  {
+   "key": "style/paragraph/Netto",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Netto",
+   "translation": "Net"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Heading"
+  },
+  {
+   "key": "style/paragraph/Zutaten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zutaten",
+   "translation": "Ingredients"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Note"
+  },
+  {
+   "key": "style/paragraph/Absender fett",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Absender fett",
+   "translation": "Sender bold"
+  },
+  {
+   "key": "style/paragraph/Absender",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Absender",
+   "translation": "Sender"
+  },
+  {
+   "key": "style/paragraph/Hinweis Hilfslinie",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis Hilfslinie",
+   "translation": "Guide note"
+  }
+ ]
+}

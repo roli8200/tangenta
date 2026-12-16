@@ -1,0 +1,434 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Kinoplakat-Nebelsee.vte",
+  "sourceHash": "b1f06c05d1ffb8d1",
+  "language": "en",
+  "title": {
+    "source": "Kino-/Filmplakat",
+    "translation": "Film poster"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Darsteller 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 13 pt Sperrung 260 #FFFFFF"
+      ],
+      "source": [
+        "LEA BRUNNER"
+      ],
+      "translation": [
+        "LEA BRUNNER"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Darsteller 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 13 pt Sperrung 260 #FFFFFF"
+      ],
+      "source": [
+        "MARCO GISI"
+      ],
+      "translation": [
+        "MARCO GISI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Darsteller 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 13 pt Sperrung 260 #FFFFFF"
+      ],
+      "source": [
+        "ELENA ROTH"
+      ],
+      "translation": [
+        "ELENA ROTH"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Festival 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 6.5 pt Sperrung 120 #E8B26A"
+      ],
+      "source": [
+        "OFFIZIELLE AUSWAHL"
+      ],
+      "translation": [
+        "OFFICIAL SELECTION"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Festival 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 13 pt kursiv #E8B26A"
+      ],
+      "source": [
+        "Filmtage Seetal"
+      ],
+      "translation": [
+        "Seetal Film Days"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Filmtitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 84 pt Sperrung 300 #D9E2E2"
+      ],
+      "source": [
+        "NEBELSEE"
+      ],
+      "translation": [
+        "MISTMERE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tagline",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 17 pt kursiv #E8B26A"
+      ],
+      "source": [
+        "Manche Geheimnisse sinken nie."
+      ],
+      "translation": [
+        "Some secrets never sink."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Billing-Block",
+      "info": "Mengentext 241×26 mm",
+      "runs": [
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2",
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2",
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2"
+      ],
+      "source": [
+        "EINE PRODUKTION VON ",
+        "SEELICHT FILM ",
+        "IN KOPRODUKTION MIT ",
+        "STUDIO TALWIL ",
+        "MIT ",
+        "LEA BRUNNER  MARCO GISI  ELENA ROTH  PETER AMMANN"
+      ],
+      "translation": [
+        "A PRODUCTION OF ",
+        "LAKELIGHT FILMS ",
+        "IN CO-PRODUCTION WITH ",
+        "STUDIO TALWIL ",
+        "STARRING ",
+        "LEA BRUNNER  MARCO GISI  ELENA ROTH  PETER AMMANN"
+      ]
+    },
+    {
+      "key": "text/49/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Billing-Block",
+      "info": "Mengentext 241×26 mm",
+      "runs": [
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2",
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2",
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2",
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2",
+        "Six Caps 18 pt #9AA9AB",
+        "Six Caps 26 pt #D9E2E2"
+      ],
+      "source": [
+        "MUSIK ",
+        "NORA KESSLER  ",
+        "KAMERA ",
+        "JAN WIRTH  ",
+        "SCHNITT ",
+        "SELINA FREI  ",
+        "PRODUZENT ",
+        "THOMAS BRAND  ",
+        "DREHBUCH UND REGIE ",
+        "ANNA MEIER"
+      ],
+      "translation": [
+        "MUSIC ",
+        "NORA KESSLER  ",
+        "CINEMATOGRAPHY ",
+        "JAN WIRTH  ",
+        "EDITING ",
+        "SELINA FREI  ",
+        "PRODUCER ",
+        "THOMAS BRAND  ",
+        "WRITTEN AND DIRECTED BY ",
+        "ANNA MEIER"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kinostart",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 24 pt fett Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "AB 15. OKTOBER IM KINO"
+      ],
+      "translation": [
+        "IN CINEMAS 15 OCTOBER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kino",
+      "info": "Grafiktext",
+      "runs": [
+        "Spectral 10 pt #9AA9AB"
+      ],
+      "source": [
+        "Kino Lichtspiel Talwil · Vorpremiere mit dem Filmteam am 13. Oktober · lichtspiel-talwil.ch"
+      ],
+      "translation": [
+        "Lichtspiel Cinema Talwil · Preview with the film team on 13 October · lichtspiel-talwil.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Filmstill",
+      "kind": "name",
+      "page": 1,
+      "source": "Filmstill",
+      "translation": "Film still",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf unten",
+      "translation": "Gradient bottom",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Gradient top",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Darsteller {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Darsteller {}",
+      "translation": "Cast {}",
+      "info": "Namensmuster für 3 Objekte (Darsteller 1 … Darsteller 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lorbeer links",
+      "kind": "name",
+      "page": 1,
+      "source": "Lorbeer links",
+      "translation": "Laurel left",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Stiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stiel",
+      "translation": "Stem",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt",
+      "translation": "Leaf",
+      "info": "Ellipse (32×)"
+    },
+    {
+      "key": "name/Lorbeer rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Lorbeer rechts",
+      "translation": "Laurel right",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Festival 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Festival 1",
+      "translation": "Festival 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Festival 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Festival 2",
+      "translation": "Festival 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Filmtitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Filmtitel",
+      "translation": "Film title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tagline",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagline",
+      "translation": "Tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Billing-Block",
+      "kind": "name",
+      "page": 1,
+      "source": "Billing-Block",
+      "translation": "Billing block",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kinostart",
+      "kind": "name",
+      "page": 1,
+      "source": "Kinostart",
+      "translation": "Release date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kino",
+      "kind": "name",
+      "page": 1,
+      "source": "Kino",
+      "translation": "Cinema",
+      "info": "Text"
+    },
+    {
+      "key": "name/Altersrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Altersrahmen",
+      "translation": "Age rating frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Altersfreigabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Altersfreigabe",
+      "translation": "Age rating",
+      "info": "Text"
+    }
+  ]
+}

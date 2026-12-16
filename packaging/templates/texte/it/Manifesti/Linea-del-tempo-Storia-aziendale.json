@@ -1,0 +1,858 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Zeitstrahl-Firmengeschichte.vte",
+ "sourceHash": "5db168fc0e3d255d",
+ "language": "it",
+ "title": {
+  "source": "Zeitstrahl Firmengeschichte",
+  "translation": "Linea del tempo – Storia aziendale"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Kopfzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9 pt fett Sperrung 250 #8a5a3b"
+   ],
+   "source": [
+    "SCHREINEREI TANNER AG · RÜTTIWIL"
+   ],
+   "translation": [
+    "FALEGNAMERIA PEDRAZZI SA · SESSA"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 40 pt #3a2a1f"
+   ],
+   "source": [
+    "Hundert Jahre Handwerk"
+   ],
+   "translation": [
+    "Cento anni di mestiere"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 28 pt kursiv #8a5a3b"
+   ],
+   "source": [
+    "1927 – 2027"
+   ],
+   "translation": [
+    "1927 – 2027"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "1927"
+   ],
+   "translation": [
+    "1927"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "GRÜNDUNG"
+   ],
+   "translation": [
+    "FONDAZIONE"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Josef Tanner eröffnet in der Scheune seines Elternhauses eine Werkstatt mit Hobelbank und Handwerkzeug."
+   ],
+   "translation": [
+    "Giuseppe Pedrazzi apre un laboratorio nel fienile della casa di famiglia, con banco da lavoro e attrezzi a mano."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "1946"
+   ],
+   "translation": [
+    "1946"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "ERSTE MASCHINEN"
+   ],
+   "translation": [
+    "PRIME MACCHINE"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Bandsäge und Hobelmaschine ersetzen viel Handarbeit. Bauernhäuser der Region erhalten neue Türen."
+   ],
+   "translation": [
+    "Sega a nastro e piallatrice sostituiscono molto lavoro manuale. Le case rurali della regione ricevono nuove porte."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "1958"
+   ],
+   "translation": [
+    "1958"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "ZWEITE GENERATION"
+   ],
+   "translation": [
+    "SECONDA GENERAZIONE"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Hans Tanner übernimmt die Werkstatt. Die ersten Lehrlinge bauen Kommoden und Schränke aus Massivholz."
+   ],
+   "translation": [
+    "Giovanni Pedrazzi rileva il laboratorio. I primi apprendisti costruiscono cassettoni e armadi in legno massiccio."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "1968"
+   ],
+   "translation": [
+    "1968"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "NEUE WERKHALLE"
+   ],
+   "translation": [
+    "NUOVO CAPANNONE"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Am Dorfrand entsteht die Werkhalle mit Holzlager. Erstmals arbeiten zwölf Personen im Betrieb."
+   ],
+   "translation": [
+    "Ai margini del paese nasce il capannone con deposito del legname. Per la prima volta vi lavorano dodici persone."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "1979"
+   ],
+   "translation": [
+    "1979"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "KÜCHEN NACH MASS"
+   ],
+   "translation": [
+    "CUCINE SU MISURA"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Einbauküchen werden zum Schwerpunkt: Über 600 Küchen entstehen in zwanzig Jahren."
+   ],
+   "translation": [
+    "Le cucine su misura diventano la specialità: oltre 600 cucine in vent’anni."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "1994"
+   ],
+   "translation": [
+    "1994"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "ERSTE CNC-FRÄSE"
+   ],
+   "translation": [
+    "PRIMA FRESA CNC"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Planung am Computer und die erste CNC-Fräse machen auch kleine Serien wirtschaftlich."
+   ],
+   "translation": [
+    "La progettazione al computer e la prima fresa CNC rendono convenienti anche le piccole serie."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "2008"
+   ],
+   "translation": [
+    "2008"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "FENSTER UND FASSADEN"
+   ],
+   "translation": [
+    "FINESTRE E FACCIATE"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "Dritte Generation: Holzfenster und Fassaden für Neubauten und Sanierungen kommen dazu."
+   ],
+   "translation": [
+    "Terza generazione: si aggiungono finestre in legno e facciate per nuove costruzioni e ristrutturazioni."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 26 pt fett #8a5a3b"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ],
+   "style": "Jahr"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 9.5 pt fett Sperrung 70 #3a2a1f"
+   ],
+   "source": [
+    "100 JAHRE"
+   ],
+   "translation": [
+    "100 ANNI"
+   ],
+   "style": "Stationstitel"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Stationstext",
+   "info": "Mengentext 42.6×40 mm",
+   "runs": [
+    "Barlow 9.5 pt #5b4637"
+   ],
+   "source": [
+    "28 Fachleute und sechs Lehrlinge fertigen Möbel und Innenausbau aus Holz der Region."
+   ],
+   "translation": [
+    "28 professionisti e sei apprendisti realizzano mobili e arredamenti in legno della regione."
+   ],
+   "style": "Stationstext"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Einladung",
+   "info": "Grafiktext",
+   "runs": [
+    "Libre Baskerville 22 pt kursiv #f4ede1"
+   ],
+   "source": [
+    "Feiern Sie mit uns"
+   ],
+   "translation": [
+    "Festeggiate con noi"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Anlass",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 11.5 pt #f4ede1"
+   ],
+   "source": [
+    "Tag der offenen Werkstatt · Samstag, 11. September 2027 · 10 bis 17 Uhr"
+   ],
+   "translation": [
+    "Giornata delle porte aperte · sabato 11 settembre 2027 · dalle 10 alle 17"
+   ]
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 11 pt fett #f4ede1"
+   ],
+   "source": [
+    "Schreinerei Tanner AG"
+   ],
+   "translation": [
+    "Falegnameria Pedrazzi SA"
+   ]
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #f4ede1"
+   ],
+   "source": [
+    "Mühlegasse 8 · 8479 Rüttiwil"
+   ],
+   "translation": [
+    "Via al Mulino 8 · 6997 Sessa"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeitstrahl",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 10 pt #f4ede1"
+   ],
+   "source": [
+    "052 555 19 27 · tanner-holz.ch"
+   ],
+   "translation": [
+    "091 555 19 27 · pedrazzi-legno.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeitstrahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitstrahl",
+   "translation": "Linea del tempo",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fotos",
+   "kind": "name",
+   "page": 1,
+   "source": "Fotos",
+   "translation": "Foto",
+   "info": "Ebene"
+  },
+  {
+   "key": "names/Foto {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Foto {}",
+   "translation": "Foto {}",
+   "info": "Namensmuster für 16 Objekte (Foto 1927 … Foto 2027); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Foto 1927 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 1927 Rahmen",
+   "translation": "Foto 1927 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 1946 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 1946 Rahmen",
+   "translation": "Foto 1946 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 1958 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 1958 Rahmen",
+   "translation": "Foto 1958 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 1968 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 1968 Rahmen",
+   "translation": "Foto 1968 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 1979 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 1979 Rahmen",
+   "translation": "Foto 1979 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 1994 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 1994 Rahmen",
+   "translation": "Foto 1994 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 2008 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 2008 Rahmen",
+   "translation": "Foto 2008 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Foto 2027 Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto 2027 Rahmen",
+   "translation": "Foto 2027 cornice",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Zeitachse",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitachse",
+   "translation": "Asse del tempo",
+   "info": "Ebene, Kurve (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filetto intestazione",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Verbindung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verbindung",
+   "translation": "Collegamento",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Intestazione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Periodo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Jahr",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahr",
+   "translation": "Anno",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Stationstitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stationstitel",
+   "translation": "Titolo tappa",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Stationstext",
+   "kind": "name",
+   "page": 1,
+   "source": "Stationstext",
+   "translation": "Testo tappa",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussband",
+   "translation": "Fascia piè di pagina",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Einladung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einladung",
+   "translation": "Invito",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anlass",
+   "kind": "name",
+   "page": 1,
+   "source": "Anlass",
+   "translation": "Evento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Ditta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Jahr",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Jahr",
+   "translation": "Anno"
+  },
+  {
+   "key": "style/paragraph/Stationstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Stationstitel",
+   "translation": "Titolo tappa"
+  },
+  {
+   "key": "style/paragraph/Stationstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Stationstext",
+   "translation": "Testo tappa"
+  }
+ ]
+}

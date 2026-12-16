@@ -1,0 +1,336 @@
+[
+ {
+  "plan_id": "T01",
+  "datei": "de/Etiketten/Kerzenetiketten-rund.vte",
+  "titel_de": "Kerzenetiketten rund",
+  "titel_en": "Round candle labels",
+  "titel_fr": "Étiquettes rondes – Bougies",
+  "titel_it": "Etichette rotonde – Candele",
+  "dateien": {
+   "en": "en/Labels/Round-Candle-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-rondes-Bougies.vte",
+   "it": "it/Etichette/Etichette-rotonde-Candele.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 12 Etiketten Ø 63,5 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Josefin Sans",
+   "Sacramento"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Etiketten/Sticker rund, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T02",
+  "datei": "de/Etiketten/Seifenbanderolen.vte",
+  "titel_de": "Seifenbanderolen",
+  "titel_en": "Soap wrap bands",
+  "titel_fr": "Bandes pour savons",
+  "titel_it": "Fascette per saponi",
+  "dateien": {
+   "en": "en/Labels/Soap-Wrap-Bands.vte",
+   "fr": "fr/Étiquettes/Bandes-pour-savons.vte",
+   "it": "it/Etichette/Fascette-per-saponi.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 5 Banderolen 190 × 50 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Amatic SC",
+   "Cardo"
+  ],
+  "bilder": [
+   {
+    "datei": "t02_lavendel.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A single sprig of lavender with several slender flower spikes and narrow grey-green leaves, lavender purple and sage green wash. botanical illustration, fine black ink line drawing with delicate hatching and a soft transparent watercolor wash, vintage herbarium plate style, the whole plant centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "t02_rosmarin.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A single sprig of rosemary with needle-like dark green leaves and a few tiny pale blue flowers, sage green wash. botanical illustration, fine black ink line drawing with delicate hatching and a soft transparent watercolor wash, vintage herbarium plate style, the whole plant centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "t02_ringelblume.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A calendula marigold stem with one open orange flower head, one bud and a few soft green leaves, warm orange and olive green wash. botanical illustration, fine black ink line drawing with delicate hatching and a soft transparent watercolor wash, vintage herbarium plate style, the whole plant centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "t02_salbei.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A stem of common sage with soft oval grey-green leaves and a short spike of small violet flowers, sage green and soft violet wash. botanical illustration, fine black ink line drawing with delicate hatching and a soft transparent watercolor wash, vintage herbarium plate style, the whole plant centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "t02_kamille.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A small bunch of chamomile with five daisy-like flowers with white petals and yellow centres on thin stems and feathery leaves, pale yellow and olive green wash. botanical illustration, fine black ink line drawing with delicate hatching and a soft transparent watercolor wash, vintage herbarium plate style, the whole plant centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Etiketten, Vista Label, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T03",
+  "datei": "de/Etiketten/Ordnerruecken-Etiketten.vte",
+  "titel_de": "Ordnerrücken-Etiketten",
+  "titel_en": "Binder spine labels",
+  "titel_fr": "Étiquettes de dos de classeur",
+  "titel_it": "Etichette per dorso di raccoglitore",
+  "dateien": {
+   "en": "en/Labels/Binder-Spine-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-dos-de-classeur.vte",
+   "it": "it/Etichette/Etichette-dorso-raccoglitore.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch, 2 Seiten (3 breite Rückenschilder 61 × 285 mm, 5 schmale 38 × 285 mm)",
+  "seiten": 2,
+  "schriften": [
+   "DINish",
+   "DINish Expanded"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Etiketten Organisation, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T04",
+  "datei": "de/Etiketten/Kaffeeetikett-Beutel.vte",
+  "titel_de": "Kaffeebeutel-Etiketten",
+  "titel_en": "Coffee bag labels",
+  "titel_fr": "Étiquettes pour sachets de café",
+  "titel_it": "Etichette per sacchetti di caffè",
+  "dateien": {
+   "en": "en/Labels/Coffee-Bag-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-sachets-de-cafe.vte",
+   "it": "it/Etichette/Etichette-sacchetti-caffe.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 2 Front 90 × 130 mm, 2 Rücken 90 × 60 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Alfa Slab One",
+   "Courier Prime"
+  ],
+  "bilder": [
+   {
+    "datei": "t04_kaffeekirschen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A coffee plant branch with clusters of ripe coffee cherries and a few glossy pointed leaves, bold confident black ink linework with fine hatching, no color, modern screen-print illustration style, centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Etiketten Produkt, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T05",
+  "datei": "de/Etiketten/Schokoladen-Banderole.vte",
+  "titel_de": "Schokoladen-Banderolen",
+  "titel_en": "Chocolate bar wrappers",
+  "titel_fr": "Bandes pour tablettes de chocolat",
+  "titel_it": "Fascette per tavolette di cioccolato",
+  "dateien": {
+   "en": "en/Labels/Chocolate-Bar-Wrappers.vte",
+   "fr": "fr/Étiquettes/Bandes-pour-tablettes-de-chocolat.vte",
+   "it": "it/Etichette/Fascette-per-tavolette-di-cioccolato.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 quer (Bogen: 2 Banderolen 210 × 80 mm für Tafel 160 × 80 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Cinzel Decorative",
+   "Open Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "t05_alpenkraeuter.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A small hand-tied bouquet of alpine herbs and flowers: edelweiss, trumpet gentian, wild thyme, lemon balm and arnica. antique copper engraving style, fine cross-hatched black ink lines like an old botanical plate, no color, centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "t05_haselnuss.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A hazelnut branch with three broad serrated leaves and a cluster of hazelnuts in their leafy husks, plus one loose nut and one cracked nut below. antique copper engraving style, fine cross-hatched black ink lines like an old botanical plate, no color, centered and fully visible, isolated on a pure white background with generous white space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Etiketten/Verpackung, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T06",
+  "datei": "de/Etiketten/Faltschachtel-Geschenkbox.vte",
+  "titel_de": "Faltschachtel Geschenkbox",
+  "titel_en": "Folding gift box",
+  "titel_fr": "Boîte cadeau à plier",
+  "titel_it": "Scatola regalo pieghevole",
+  "dateien": {
+   "en": "en/Labels/Folding-Gift-Box.vte",
+   "fr": "fr/Étiquettes/Boite-cadeau-a-plier.vte",
+   "it": "it/Etichette/Scatola-regalo-pieghevole.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch, 2 Seiten (Abwicklung Würfelschachtel 55 × 55 × 55 mm mit 3 mm Anschnitt, Faltanleitung)",
+  "seiten": 2,
+  "schriften": [
+   "Unbounded"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Verpackung, Vista Print, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T07",
+  "datei": "de/Etiketten/Hang-Tags-Mode.vte",
+  "titel_de": "Hang-Tags für Mode",
+  "titel_en": "Fashion hang tags",
+  "titel_fr": "Étiquettes volantes – Mode",
+  "titel_it": "Cartellini per abbigliamento",
+  "dateien": {
+   "en": "en/Labels/Fashion-Hang-Tags.vte",
+   "fr": "fr/Étiquettes/Etiquettes-volantes-Mode.vte",
+   "it": "it/Etichette/Cartellini-Moda.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 8 Anhänger 50 × 90 mm), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Bodoni Moda",
+   "Manrope"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Tag-Ersteller, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T08",
+  "datei": "de/Etiketten/Versandetiketten-Onlineshop.vte",
+  "titel_de": "Versandetiketten Onlineshop",
+  "titel_en": "Online shop shipping labels",
+  "titel_fr": "Étiquettes d’expédition – Boutique en ligne",
+  "titel_it": "Etichette di spedizione – Negozio online",
+  "dateien": {
+   "en": "en/Labels/Online-Shop-Shipping-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-d-expedition-Boutique-en-ligne.vte",
+   "it": "it/Etichette/Etichette-di-spedizione-Negozio-online.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 4 Etiketten 105 × 148 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Bungee",
+   "Roboto"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Versandetiketten/Rücksende-Adressetiketten, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T09",
+  "datei": "de/Karten/Paketbeilage-Dankeskarte.vte",
+  "titel_de": "Paketbeilage Dankeskarte",
+  "titel_en": "Thank-you card for parcels",
+  "titel_fr": "Carte de remerciement pour colis",
+  "titel_it": "Biglietto di ringraziamento per pacchi",
+  "dateien": {
+   "en": "en/Cards/Thank-You-Card-for-Parcels.vte",
+   "fr": "fr/Cartes/Carte-de-remerciement-pour-colis.vte",
+   "it": "it/Biglietti/Biglietto-di-ringraziamento-per-pacchi.vte"
+  },
+  "kategorie": "Karten",
+  "format": "A6 quer (148 × 105 mm), Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Karla",
+   "Shadows Into Light"
+  ],
+  "bilder": [
+   {
+    "datei": "t09_kerze.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm atmospheric product photograph of a hand-poured soy candle burning in a plain clear amber glass jar without any label, standing on a light linen cloth on a pale wooden table, soft warm glow of the flame, a few dried pampas grass stems and a small eucalyptus sprig softly blurred beside it, cozy evening mood, muted sand, beige and dusty rose tones, the jar placed in the left third, calm soft bokeh space on the right. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Karten, Vista Postkarten, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T10",
+  "datei": "de/Etiketten/Aufkleberbogen-rund.vte",
+  "titel_de": "Aufkleberbogen rund",
+  "titel_en": "Sheet of round stickers",
+  "titel_fr": "Planche d’autocollants ronds",
+  "titel_it": "Foglio di adesivi rotondi",
+  "dateien": {
+   "en": "en/Labels/Round-Sticker-Sheet.vte",
+   "fr": "fr/Étiquettes/Planche-d-autocollants-ronds.vte",
+   "it": "it/Etichette/Foglio-di-adesivi-rotondi.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 24 Aufkleber Ø 40 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Righteous"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Sticker rund, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T11",
+  "datei": "de/Etiketten/Weinetikett-Weingut.vte",
+  "titel_de": "Weinetiketten Weingut",
+  "titel_en": "Winery wine labels",
+  "titel_fr": "Étiquettes de vin – Domaine viticole",
+  "titel_it": "Etichette per vino – Tenuta",
+  "dateien": {
+   "en": "en/Labels/Winery-Wine-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-de-vin-Domaine.vte",
+   "it": "it/Etichette/Etichette-vino-Tenuta.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 2 Front 90 × 120 mm, 2 Rücken 90 × 100 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Italianno",
+   "TeX Gyre Pagella"
+  ],
+  "bilder": [
+   {
+    "datei": "t11_rebberg.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Antique copper engraving style landscape: steep terraced vineyards with stone walls on a hillside above a calm lake, a small wine village with a church tower by the shore, distant mountains and a few clouds, fine cross-hatched black ink lines like a 19th century engraved print, no color, wide panorama, the edges fading softly into a pure white background. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Etiketten Wein, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T12",
+  "datei": "de/Etiketten/Naturkosmetik-Etiketten.vte",
+  "titel_de": "Naturkosmetik-Etiketten",
+  "titel_en": "Natural cosmetics labels",
+  "titel_fr": "Étiquettes – Cosmétique naturelle",
+  "titel_it": "Etichette – Cosmesi naturale",
+  "dateien": {
+   "en": "en/Labels/Natural-Cosmetics-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-cosmetique-naturelle.vte",
+   "it": "it/Etichette/Etichette-cosmesi-naturale.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 6 Tiegel Ø 50 mm, 4 Flaschen 40 × 90 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Alex Brush",
+   "Comfortaa"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Etiketten Kosmetik, Vista Beauty, eigene Gestaltung"
+ },
+ {
+  "plan_id": "T13",
+  "datei": "de/Etiketten/Kaeseetikett-rund.vte",
+  "titel_de": "Käse-Etiketten Alpkäserei",
+  "titel_en": "Cheese labels for an alpine dairy",
+  "titel_fr": "Étiquettes de fromage d’alpage",
+  "titel_it": "Etichette per formaggio d’alpe",
+  "dateien": {
+   "en": "en/Labels/Alpine-Dairy-Cheese-Labels.vte",
+   "fr": "fr/Étiquettes/Etiquettes-fromage-d-alpage.vte",
+   "it": "it/Etichette/Etichette-formaggio-d-alpe.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch (Bogen: 2 Laibetiketten Ø 100 mm, 6 Stücketiketten Ø 55 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Bitter",
+   "Grenze Gotisch"
+  ],
+  "bilder": [
+   {
+    "datei": "t13_kuh.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Bold black and white woodcut print of a dairy cow with a large bell on a leather strap standing in an alpine meadow, in front of a small wooden alpine hut with a shingle roof, mountains and a fir tree behind, strong carved lines, high contrast, traditional relief print style, no grey tones, a round composition, centered and fully visible, isolated on a pure white background. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Etiketten Produkt, eigene Gestaltung"
+ }
+]

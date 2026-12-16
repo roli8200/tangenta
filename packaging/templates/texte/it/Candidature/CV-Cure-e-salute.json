@@ -1,0 +1,1289 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Lebenslauf-Pflege.vte",
+ "sourceHash": "4119ed46cf17d3bc",
+ "language": "it",
+ "title": {
+  "source": "Lebenslauf Pflege und Gesundheit",
+  "translation": "Curriculum vitae – Cure e salute"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 8.6 pt fett Sperrung 280 #8fb39a"
+   ],
+   "source": [
+    "LEBENSLAUF"
+   ],
+   "translation": [
+    "CURRICULUM VITAE"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 29 pt fett #24453a"
+   ],
+   "source": [
+    "Marco Albisser"
+   ],
+   "translation": [
+    "Marco Albertini"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Beruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 13.5 pt kursiv #8fb39a"
+   ],
+   "source": [
+    "Dipl. Pflegefachmann HF"
+   ],
+   "translation": [
+    "Infermiere diplomato SSS"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 112×18 mm",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Kirchweg 12, 6312 Talbrunn"
+   ],
+   "translation": [
+    "Via della Chiesa 12, 6600 Locarno"
+   ]
+  },
+  {
+   "key": "text/10/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 112×18 mm",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "078 641 29 05 · marco.albisser@beispielpost.ch"
+   ],
+   "translation": [
+    "078 641 29 05 · marco.albertini@esempio-posta.ch"
+   ]
+  },
+  {
+   "key": "text/10/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 112×18 mm",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Jahrgang 1989 · Schweizer · Führerausweis B"
+   ],
+   "translation": [
+    "Nato nel 1989 · svizzero · licenza di condurre B"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 14 pt fett #24453a"
+   ],
+   "source": [
+    "Profil"
+   ],
+   "translation": [
+    "Profilo"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Profiltext",
+   "info": "Mengentext 174×13.6859 mm",
+   "runs": [
+    "Mulish 9.2 pt #2c3833"
+   ],
+   "source": [
+    "Pflegefachmann mit zehn Jahren Erfahrung in Chirurgie, Notfall und Langzeitpflege. Ich arbeite ruhig und genau, nehme mir Zeit für Kranke und ihre Angehörigen und gebe mein Wissen gerne an Lernende weiter."
+   ],
+   "translation": [
+    "Infermiere con dieci anni di esperienza in chirurgia, pronto soccorso e lungodegenza. Lavoro con calma e precisione, dedico tempo ai malati e ai familiari e trasmetto volentieri il mio sapere agli apprendisti."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 14 pt fett #24453a"
+   ],
+   "source": [
+    "Diplome und Zertifikate"
+   ],
+   "translation": [
+    "Diplomi e certificati"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 8.8 pt fett #24453a"
+   ],
+   "source": [
+    "Dipl. Pflegefachmann HF"
+   ],
+   "translation": [
+    "Infermiere diplomato SSS"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/22/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 7.8 pt #66736d"
+   ],
+   "source": [
+    "Höhere Fachschule, 2014"
+   ],
+   "translation": [
+    "Scuola specializzata superiore, 2014"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 8.8 pt fett #24453a"
+   ],
+   "source": [
+    "Fachmann Gesundheit EFZ"
+   ],
+   "translation": [
+    "Operatore sociosanitario AFC"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/28/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 7.8 pt #66736d"
+   ],
+   "source": [
+    "Berufsschule Seeberg, 2009"
+   ],
+   "translation": [
+    "Scuola professionale, 2009"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 8.8 pt fett #24453a"
+   ],
+   "source": [
+    "Wundexperte"
+   ],
+   "translation": [
+    "Esperto in cura delle ferite"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/34/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 7.8 pt #66736d"
+   ],
+   "source": [
+    "Fachweiterbildung, 2023"
+   ],
+   "translation": [
+    "Formazione specialistica, 2023"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 8.8 pt fett #24453a"
+   ],
+   "source": [
+    "BLS-AED, Wiederbelebung"
+   ],
+   "translation": [
+    "BLS-AED, rianimazione"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 7.8 pt #66736d"
+   ],
+   "source": [
+    "Kurs mit Prüfung, 2025"
+   ],
+   "translation": [
+    "Corso con esame, 2025"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 8.8 pt fett #24453a"
+   ],
+   "source": [
+    "Berufsbildner"
+   ],
+   "translation": [
+    "Formatore professionale"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/46/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 7.8 pt #66736d"
+   ],
+   "source": [
+    "Lernende betreuen, 2021"
+   ],
+   "translation": [
+    "Seguire apprendisti, 2021"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 8.8 pt fett #24453a"
+   ],
+   "source": [
+    "Palliative Care"
+   ],
+   "translation": [
+    "Cure palliative"
+   ],
+   "style": "Karte Titel"
+  },
+  {
+   "key": "text/52/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kärtchen",
+   "info": "Mengentext 39.1667×12.6 mm",
+   "runs": [
+    "Mulish 7.8 pt #66736d"
+   ],
+   "source": [
+    "Grundkurs Stufe A2, 2020"
+   ],
+   "translation": [
+    "Corso base A2, 2020"
+   ],
+   "style": "Karte Text"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 12.5 pt fett #24453a"
+   ],
+   "source": [
+    "Einsatzbereiche"
+   ],
+   "translation": [
+    "Ambiti di lavoro"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Einsatzbereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Chirurgie und Orthopädie"
+   ],
+   "translation": [
+    "Chirurgia e ortopedia"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Einsatzbereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Notfallstation"
+   ],
+   "translation": [
+    "Pronto soccorso"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Einsatzbereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Langzeitpflege"
+   ],
+   "translation": [
+    "Lungodegenza"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Einsatzbereich",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Ambulante Pflege zu Hause"
+   ],
+   "translation": [
+    "Cure a domicilio"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 12.5 pt fett #24453a"
+   ],
+   "source": [
+    "Sprachen"
+   ],
+   "translation": [
+    "Lingue"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt fett #2c3833"
+   ],
+   "source": [
+    "Deutsch"
+   ],
+   "translation": [
+    "Italiano"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Niveau",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #66736d"
+   ],
+   "source": [
+    "Muttersprache"
+   ],
+   "translation": [
+    "madrelingua"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt fett #2c3833"
+   ],
+   "source": [
+    "Italienisch"
+   ],
+   "translation": [
+    "Tedesco"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Niveau",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #66736d"
+   ],
+   "source": [
+    "sehr gut"
+   ],
+   "translation": [
+    "ottimo"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt fett #2c3833"
+   ],
+   "source": [
+    "Englisch"
+   ],
+   "translation": [
+    "Francese"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Niveau",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #66736d"
+   ],
+   "source": [
+    "gut"
+   ],
+   "translation": [
+    "buono"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprache",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt fett #2c3833"
+   ],
+   "source": [
+    "Französisch"
+   ],
+   "translation": [
+    "Inglese"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Niveau",
+   "info": "Grafiktext",
+   "runs": [
+    "Mulish 9 pt #66736d"
+   ],
+   "source": [
+    "Grundkenntnisse"
+   ],
+   "translation": [
+    "nozioni di base"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 12.5 pt fett #24453a"
+   ],
+   "source": [
+    "Persönlich"
+   ],
+   "translation": [
+    "Tempo libero"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Persönlich Text",
+   "info": "Mengentext 56×24 mm",
+   "runs": [
+    "Mulish 9 pt #2c3833"
+   ],
+   "source": [
+    "Bergwandern, Kochen und Freiwilligenarbeit bei der Samariterhilfe Talbrunn"
+   ],
+   "translation": [
+    "Escursioni in montagna, cucina e volontariato con i samaritani"
+   ]
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lora 14 pt fett #24453a"
+   ],
+   "source": [
+    "Berufserfahrung"
+   ],
+   "translation": [
+    "Esperienza professionale"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.4 pt fett Sperrung 40 #66736d"
+   ],
+   "source": [
+    "SEIT 2021"
+   ],
+   "translation": [
+    "DAL 2021"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/81/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Lora 11 pt fett #24453a"
+   ],
+   "source": [
+    "Pflegefachmann HF, Stellvertretung Stationsleitung"
+   ],
+   "translation": [
+    "Infermiere SSS, vice capo reparto"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/81/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #66736d"
+   ],
+   "source": [
+    "Spital Talbrunn, Chirurgie"
+   ],
+   "translation": [
+    "Ospedale della Valle, chirurgia"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/81/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #2c3833"
+   ],
+   "source": [
+    "Pflege von zwölf Patienten pro Schicht, Einsatzplanung, Betreuung der Lernenden."
+   ],
+   "translation": [
+    "Cura di dodici pazienti per turno, pianificazione, accompagnamento degli apprendisti."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.4 pt fett Sperrung 40 #66736d"
+   ],
+   "source": [
+    "2017 – 2021"
+   ],
+   "translation": [
+    "2017 – 2021"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/82/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Lora 11 pt fett #24453a"
+   ],
+   "source": [
+    "Pflegefachmann HF"
+   ],
+   "translation": [
+    "Infermiere SSS"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/82/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #66736d"
+   ],
+   "source": [
+    "Regionalspital Seeberg, Notfallstation"
+   ],
+   "translation": [
+    "Ospedale regionale del Lago, pronto soccorso"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/82/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #2c3833"
+   ],
+   "source": [
+    "Ersteinschätzung, Wundversorgung, enge Zusammenarbeit mit Rettungsdienst und Ärzteteam."
+   ],
+   "translation": [
+    "Triage, cura delle ferite, stretta collaborazione con soccorritori e medici."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.4 pt fett Sperrung 40 #66736d"
+   ],
+   "source": [
+    "2014 – 2017"
+   ],
+   "translation": [
+    "2014 – 2017"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/83/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Lora 11 pt fett #24453a"
+   ],
+   "source": [
+    "Pflegefachmann HF"
+   ],
+   "translation": [
+    "Infermiere SSS"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/83/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #66736d"
+   ],
+   "source": [
+    "Alterszentrum Sonnmatt, Langzeitpflege"
+   ],
+   "translation": [
+    "Casa anziani Prato Sole, lungodegenza"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/83/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #2c3833"
+   ],
+   "source": [
+    "Bezugspflege für zwanzig Bewohner, Zusammenarbeit mit Hausärzten und Familien."
+   ],
+   "translation": [
+    "Cure di riferimento per venti ospiti, collaborazione con medici di famiglia e parenti."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.4 pt fett Sperrung 40 #66736d"
+   ],
+   "source": [
+    "2009 – 2011"
+   ],
+   "translation": [
+    "2009 – 2011"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/84/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Lora 11 pt fett #24453a"
+   ],
+   "source": [
+    "Fachmann Gesundheit EFZ"
+   ],
+   "translation": [
+    "Operatore sociosanitario AFC"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/84/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #66736d"
+   ],
+   "source": [
+    "Spital Talbrunn, Medizin"
+   ],
+   "translation": [
+    "Ospedale della Valle, medicina"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/84/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Mengentext 102×25.3024 mm",
+   "runs": [
+    "Mulish 8.8 pt #2c3833"
+   ],
+   "source": [
+    "Grundpflege, Mobilisation und Vorbereitung der Patienten für Untersuchungen."
+   ],
+   "translation": [
+    "Cure di base, mobilizzazione e preparazione dei pazienti agli esami."
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lebenslauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebenslauf",
+   "translation": "CV",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Intestazione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bogen hinten",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen hinten",
+   "translation": "Arco dietro",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto",
+   "translation": "Foto",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Arco",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Porträt",
+   "kind": "name",
+   "page": 1,
+   "source": "Porträt",
+   "translation": "Ritratto",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Tipo di documento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Beruf",
+   "translation": "Professione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marcatore",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Profiltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Profiltext",
+   "translation": "Testo profilo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kärtchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kärtchen",
+   "translation": "Schede",
+   "info": "Gruppe, Text (7×)"
+  },
+  {
+   "key": "name/Fläche Kärtchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kärtchen",
+   "translation": "Fondo scheda",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Symbol Kreuz",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Kreuz",
+   "translation": "Icona croce",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cerchio",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Balken",
+   "kind": "name",
+   "page": 1,
+   "source": "Balken",
+   "translation": "Barra",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Linke Spalte",
+   "kind": "name",
+   "page": 1,
+   "source": "Linke Spalte",
+   "translation": "Colonna sinistra",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche links",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche links",
+   "translation": "Fondo sinistro",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Einsatzbereich",
+   "kind": "name",
+   "page": 1,
+   "source": "Einsatzbereich",
+   "translation": "Ambito di lavoro",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Sprache",
+   "kind": "name",
+   "page": 1,
+   "source": "Sprache",
+   "translation": "Lingua",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Niveau",
+   "kind": "name",
+   "page": 1,
+   "source": "Niveau",
+   "translation": "Livello",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Persönlich Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Persönlich Text",
+   "translation": "Testo tempo libero",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rechte Spalte",
+   "kind": "name",
+   "page": 1,
+   "source": "Rechte Spalte",
+   "translation": "Colonna destra",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Station",
+   "kind": "name",
+   "page": 1,
+   "source": "Station",
+   "translation": "Posizione",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "style/paragraph/Abschnittstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnittstitel",
+   "translation": "Titolo sezione"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Zeitraum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeitraum",
+   "translation": "Periodo"
+  },
+  {
+   "key": "style/paragraph/Station",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Station",
+   "translation": "Posizione"
+  },
+  {
+   "key": "style/paragraph/Firma",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Firma",
+   "translation": "Azienda"
+  },
+  {
+   "key": "style/paragraph/Beschreibung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschreibung",
+   "translation": "Descrizione"
+  },
+  {
+   "key": "style/paragraph/Karte Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Karte Titel",
+   "translation": "Titolo scheda"
+  },
+  {
+   "key": "style/paragraph/Karte Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Karte Text",
+   "translation": "Testo scheda"
+  },
+  {
+   "key": "style/paragraph/Listeneintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Listeneintrag",
+   "translation": "Voce di elenco"
+  }
+ ]
+}

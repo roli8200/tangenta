@@ -218,7 +218,21 @@ Escolha o tipo na barra de propriedades:
 
 Todos os tipos têm **Suavização à mão livre** e **Largura do traço** (no pulverizador, **Tamanho dos objetos**).
 
-Abra a biblioteca com miniaturas em **Janela > Janelas de encaixe > Mídia artística**: um clique aplica um traço à seleção; com "Salvar", você guarda os objetos selecionados como pincelada própria ou como lista de pulverização. `Ctrl+K` (**Separar**) divide um traço de pincel ou de pulverizador nas partes coloridas e no caminho.
+`Ctrl+K` (**Separar**) divide um traço de pincel ou de pulverizador nas partes coloridas e no caminho.
+
+### Janela de encaixe Mídia artística {#docker-artistic}
+
+**Janela > Janelas de encaixe > Mídia artística** mostra a biblioteca de traços com miniaturas.
+
+| Parte | Efeito |
+|---|---|
+| Seleção na parte superior | **Usados recentemente**, **Predefinições**, **Pincéis**, **Listas de pulverização** ou **Traços personalizados** |
+| Lista | um clique aplica o traço aos objetos selecionados; a barra de status indica o nome dele |
+| **Aplicar** | o mesmo que um clique no traço marcado |
+| **Excluir** | exclui um traço personalizado da biblioteca |
+| **Salvar os objetos selecionados como:** | **Pincelada** (os objetos são esticados ao longo do caminho) ou **Lista de pulverização** (os objetos são pulverizados ao longo do caminho), com **Nome** e **Salvar**; para isso, os objetos precisam ter preenchimento ou contorno |
+
+Os traços personalizados aparecem depois em **Traços personalizados** e na barra de propriedades da ferramenta.
 
 ## Retângulo {#tool-rectangle}
 
@@ -279,7 +293,8 @@ A ferramenta **Texto** (`F8`):
 ## Tabela {#tool-table}
 
 - Arraste uma tabela com **Tabela**. As linhas e colunas vêm de **Ferramentas > Opções …**, página **Ferramenta Tabela**.
-- Um clique em uma célula inicia a edição; digite o texto.
+- Um clique em uma célula inicia a edição; digite o texto. Com a ferramenta Seleção, basta um clique duplo na célula. O cursor fica no fim do conteúdo, e o que você digitar é acrescentado.
+- `Ctrl+A` seleciona todo o conteúdo da célula; a próxima digitação o substitui, `Backspace` ou `Del` esvazia a célula, uma tecla de seta desfaz a seleção.
 - Dependendo da opção, `Tab` salta para a próxima célula ou insere um caractere de tabulação; `Shift+Tab` volta. As teclas de seta trocam de célula se a célula estiver vazia.
 - `Shift`+clique ou arrastar sobre as células seleciona um intervalo.
 - Uma cor da paleta (clique esquerdo) colore o fundo da célula atual.
@@ -293,6 +308,44 @@ Copie células no Excel ou no LibreOffice Calc e cole-as no TANGENTA com `Ctrl+V
 - **Uma tabela selecionada:** apenas os valores são substituídos, a partir da primeira célula. Fonte, cores, bordas e larguras das colunas permanecem; as linhas ou colunas que faltarem são adicionadas no formato da última. Assim você atualiza uma tabela bem formatada com números novos.
 - **Tabela em edição:** os valores começam na célula atual; depois, o intervalo colado fica selecionado.
 - Uma única célula sem tabela selecionada vira texto. **Editar > Colar especial …** também oferece **Tabela (Excel, Calc)** ou **Imagem** para escolher.
+
+### Criar nova tabela {#dlg-new-table}
+
+**Tabela > Criar nova tabela …** cria uma tabela no centro da página atual, sem que você precise arrastá-la.
+
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Linhas:** | número de linhas (1 a 200) | como em **Ferramentas > Opções … > Área de trabalho > Caixa de ferramentas > Ferramenta Tabela** |
+| **Colunas:** | número de colunas (1 a 200) | idem |
+| **Altura:** | altura da tabela inteira em mm; as linhas a dividem igualmente | 60 mm |
+| **Largura:** | largura da tabela inteira em mm; as colunas a dividem igualmente | 120 mm |
+
+Os campos aceitam cálculos (`297/2`). **OK** cria a tabela em um único passo de desfazer.
+
+### Importar tabela {#dlg-table-import}
+
+A caixa de diálogo **Importar tabela** aparece quando você cola células do Excel ou do Calc (`Ctrl+V`, nada selecionado), escolhe um arquivo de planilha com **Tabela > Importar tabela (CSV, Excel, Calc) …** ou o abre com **Arquivo > Importar …**. Na parte superior, ela indica o que será inserido ("Inserir … como tabela.").
+
+| Campo | Efeito |
+|---|---|
+| **Planilha:** | só em arquivos com várias planilhas: qual planilha |
+| **Importar: uma cópia dos dados, independente do arquivo** | (padrão) os valores entram uma única vez no documento |
+| **Vincular: se o arquivo mudar, o TANGENTA aplica as alterações automaticamente** | a tabela permanece ligada ao arquivo. Esta opção só existe ao importar um arquivo, não a partir da área de transferência |
+| **Área visível** | qual parte da tabela fica visível na página, veja [Definir a seção visível](#dlg-table-window) |
+
+**Inserir** cria a tabela.
+
+### Definir a seção visível {#dlg-table-window}
+
+Uma tabela grande não precisa caber inteira na página: a seção visível determina quais linhas e colunas aparecem. Você a define na importação (área **Área visível**) ou depois, para uma tabela selecionada, com **Tabela > Seção > Definir a seção visível …** (também no menu de contexto da tabela). Os dois mostram o mesmo:
+
+- **Visualização** como em uma planilha, com letras de coluna e números de linha. Marque com o mouse a área que deve ficar visível. A área é um quadro com alças: arrastar os cantos e as bordas a altera, arrastar por dentro a move, arrastar por fora marca uma nova área. Um clique nas letras de coluna ou nos números de linha seleciona colunas ou linhas inteiras.
+- **Visível de** … **até** …: a mesma área como endereços de célula, por exemplo `A1` até `P34`.
+- **Mostrar tudo**: a tabela inteira.
+- **Linhas de cabeçalho fixas:** e **Colunas fixas à esquerda:** permanecem no lugar ao rolar (na visualização, com fundo azul), por exemplo a linha de títulos.
+- Abaixo, um resumo, como "Visível: Linhas 1–20 de 300, mais a linha de cabeçalho 1; todas as 6 colunas." Se nem tudo estiver visível, role na página com a roda do mouse, `Shift`+roda do mouse ou as barras de rolagem da tabela.
+
+**Aplicar** (ou **Inserir** na importação) define a seção visível.
 
 No menu **Tabela**, você encontra **Criar nova tabela …**, **Converter texto em tabela …**, inserir, selecionar e excluir linhas e colunas, **Distribuir linhas uniformemente**, **Distribuir colunas uniformemente** e **Mesclar células** (`Ctrl+M`).
 

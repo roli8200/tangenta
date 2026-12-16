@@ -17,6 +17,7 @@ T = {
     'help': {'title': 'Benutzerhilfe', 'contents': 'Inhalt', 'note': 'Die Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch und Chinesisch.'},
     'footer': {'claim': 'Freie Vektorgrafik für Windows, macOS und Linux.', 'program': 'Programm', 'project': 'Projekt',
                'build': 'Selbst bauen', 'issues': 'Fehler melden', 'publisher': 'Herausgeber', 'license': 'Lizenz GPLv3',
+               'developer': 'Entwickelt von Roland Käser',
                'fine': 'TANGENTA ist freie Software unter der GPLv3. Fotos in der Bildersuche: Wikimedia Commons, Lizenzen auf den Kacheln.'},
     'final': {'h2': 'Zeichnen Sie los.', 'p': 'Kostenlos, für Windows, macOS und Linux, mit KI.', 'gh': 'Auf GitHub ansehen'},
     'providers_short': ['Claude über Ihr Abo', 'Claude API', 'OpenAI', 'Gemini', 'DeepSeek', 'Ollama', 'LiteLLM'],

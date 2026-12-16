@@ -93,10 +93,10 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="ffnen-und-importieren"><a name="ffnen-und-importieren"></a>Öffnen und Importieren</h3>
+<h3 id="import"><a name="import"></a>Öffnen und Importieren</h3>
 <ul>
 <li><strong>Datei &gt; Öffnen …</strong> (<code>Strg+O</code>) öffnet eine Datei als eigenes Dokument. Vektordateien (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) erhalten ein neues Dokument in ihrer Seitengrösse; jede Seite der Datei wird eine Seite des Dokuments. Bilder öffnen sich in einem neuen A4-Dokument.</li>
-<li><strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) setzt eine oder mehrere Dateien in das aktuelle Dokument. Eine Vektordatei kommt dabei als Gruppe auf die aktuelle Seite.</li>
+<li><strong>Datei &gt; Importieren …</strong> (<code>Strg+I</code>) setzt eine oder mehrere Dateien in das aktuelle Dokument. Eine Vektordatei kommt dabei als Gruppe auf die aktuelle Seite. Hat sie mehrere Seiten (zum Beispiel ein PDF), fragt der Dialog <strong>Seiten importieren</strong>, welche: <strong>Alle Seiten</strong>, <strong>Nur Seite:</strong> oder <strong>Seiten von:</strong> … <strong>bis</strong> …. Eine einzelne Seite kommt auf die aktuelle Seite, mehrere als neue Seiten dahinter; Bestehendes bleibt unverändert (siehe <a href="#dlg-import-pages">Seiten importieren</a>).</li>
 </ul>
 <p>Enthält eine TANGENTA-Datei dieselbe Objektnummer mehrmals (etwa aus einem Skript, das Dateien erzeugt), macht TANGENTA die Nummern beim Öffnen eindeutig. Verweise wie Text am Pfad, Klone und Verbinder zeigen danach auf das Objekt derselben Seite. Eine Meldung nennt, wie viele Nummern und Verweise angepasst wurden; prüfen Sie das Dokument und speichern Sie es. Text am Pfad folgt nur einem Pfad auf derselben Seite oder der Masterseite.</p>
 <p>Vektordateien werden als bearbeitbare Kurven und Texte eingelesen. Fehlen Schriften, die in der Datei verwendet werden, fragt TANGENTA, ob sie ersetzt oder als Kurven übernommen werden sollen (siehe <a href="06-text.html#dlg-font-match">Schriftersetzung beim Öffnen</a>).</p>
@@ -130,9 +130,86 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h3 id="dlg-import-pages"><a name="dlg-import-pages"></a>Seiten importieren</h3>
+<p>Importieren Sie mit <strong>Datei &gt; Importieren …</strong> eine Datei mit mehreren Seiten (PDF, AI, CDR …), fragt der Dialog <strong>Seiten importieren</strong>: «‹Datei› hat n Seiten. Welche sollen importiert werden?»</p>
+<table>
+<thead>
+<tr>
+<th>Wahl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alle Seiten</strong></td>
+<td>jede Seite der Datei wird eine neue Seite hinter der aktuellen</td>
+</tr>
+<tr>
+<td><strong>Nur Seite:</strong></td>
+<td>eine Seite; sie kommt als Gruppe auf die aktuelle Seite</td>
+</tr>
+<tr>
+<td><strong>Seiten von:</strong> … <strong>bis</strong> …</td>
+<td>ein Bereich; mehrere Seiten kommen als neue Seiten dahinter</td>
+</tr>
+</tbody>
+</table>
+<p>Soll die Datei ein eigenes Dokument werden, öffnen Sie sie mit <strong>Datei &gt; Öffnen …</strong> statt zu importieren.</p>
 <h3 id="cdr"><a name="cdr"></a>CorelDRAW-Dateien (CDR, CMX)</h3>
 <p>TANGENTA öffnet CDR- und CMX-Dateien direkt, ohne Zusatzprogramm. Übernommen werden Kurven, Füllungen (auch Farbverläufe und Maschenfüllungen), Konturen, Transparenz, PowerClip-Inhalte (in TANGENTA als SuperClip), Texte, Ebenen und alle Seiten.</p>
 <p>Beim Export wählen Sie im Dateityp zwischen <strong>CDR – Vektorzeichnung (Version 16, X6)</strong> und <strong>CDR – Vektorzeichnung (Version 13, X3)</strong>. Geschrieben werden Kurven, Füllungen, Konturen, Ebenen und Seiten.</p>
+<h2 id="dlg-place-page"><a name="dlg-place-page"></a>Seite platzieren</h2>
+<p>Mit <strong>Datei &gt; Seite platzieren …</strong> (auch unter <strong>Bearbeiten</strong>) setzen Sie eine Seite dieses oder eines anderen TANGENTA-Dokuments als <strong>verknüpftes Objekt</strong> auf die aktuelle Seite, ähnlich wie eine platzierte Datei in einem Satzprogramm. Das Objekt zeigt die Seite mit allen Objekten als Vektoren und folgt ihr von selbst: Ändern Sie die Quellseite, ändert sich das Objekt mit.</p>
+<ol>
+<li>Wählen Sie <strong>Dieses Dokument</strong> oder <strong>Andere Datei:</strong> und mit <strong>Durchsuchen …</strong> ein Dokument (.vek).</li>
+<li>Wählen Sie die Seite in der Liste mit den Vorschaubildern. Seiten, die sich selbst zeigen würden (zum Beispiel die aktuelle Seite), sind gesperrt.</li>
+<li><strong>Platzieren</strong> setzt die Seite in Originalgrösse in die Mitte der aktuellen Seite.</li>
+</ol>
+<p>Das Objekt lässt sich wie jedes andere verschieben, skalieren, drehen und neigen; der Inhalt wird dabei mitverzerrt. Im <a href="11-seiten-ebenen.html#docker-objects">Objekt-Manager</a> heisst es zum Beispiel «Seite 3 aus flyer.vek».</p>
+<p><strong>Eigenschaftsleiste</strong> (Objekt ausgewählt):</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quelle</td>
+<td>Dateiname bzw. «Dieses Dokument»; rot, wenn die Quelle fehlt (der Tooltip nennt den vollen Pfad)</td>
+</tr>
+<tr>
+<td>Seitenliste</td>
+<td>zeigt eine andere Seite derselben Quelle (ein Schritt Rückgängig)</td>
+</tr>
+<tr>
+<td>Auf die Seite beschneiden</td>
+<td>ein: der Rahmen ist die Quellseite; aus: der Rahmen ist das Begrenzungsrechteck des Inhalts</td>
+</tr>
+<tr>
+<td>Masterseite einbeziehen</td>
+<td>zeigt auch die Objekte der Masterseite der Quelle (Vorgabe: ein)</td>
+</tr>
+<tr>
+<td><strong>Quelle bearbeiten</strong></td>
+<td>dieses Dokument: springt zur Quellseite; andere Datei: öffnet sie in TANGENTA. Ein Doppelklick auf das Objekt wirkt gleich</td>
+</tr>
+<tr>
+<td><strong>Aktualisieren</strong></td>
+<td>lädt die Quelldatei neu</td>
+</tr>
+<tr>
+<td><strong>Verknüpfung lösen</strong></td>
+<td>ersetzt das Objekt durch eine Gruppe aus bearbeitbaren Kopien der Quellobjekte, an derselben Stelle und in derselben Grösse; ragt der Inhalt über den Rahmen, beschneidet ein SuperClip wie vorher. Ein Schritt Rückgängig</td>
+</tr>
+</tbody>
+</table>
+<p>Füllung und Kontur des Objekts wirken als Hintergrund und Rahmenlinie der platzierten Seite; neu hat es keine.</p>
+<p><strong>Andere Dateien:</strong> Gespeichert wird der Pfad relativ zum Dokument (zusätzlich der absolute als Ersatz); verschieben Sie beide Dateien gemeinsam, bleibt die Verknüpfung erhalten. TANGENTA beobachtet die Datei: Speichern Sie sie (auch aus TANGENTA heraus), lädt TANGENTA die platzierte Seite neu; liegt das Dokument gerade nicht vorne, spätestens wenn Sie wieder zu ihm wechseln. Das Dokument merkt sich den zuletzt gesehenen Stand der Quelle. <strong>Fehlt die Datei</strong>, zeigt das Objekt diesen Stand mit einem orangen Warnzeichen «Datei fehlt»; die Statusleiste meldet es beim Öffnen, die Vorabkontrolle unter <strong>Als PDF freigeben</strong> ebenfalls. Fehlt die Seite in der Quelle, erscheint ein rotes Kreuz.</p>
+<p><strong>Selbstbezug:</strong> Eine Seite kann sich weder direkt noch über andere Seiten oder Dateien selbst zeigen (A zeigt B, B zeigt A). TANGENTA lehnt das beim Platzieren ab; steht so ein Kreis schon in einer Datei, bleibt das Objekt leer und trägt das Warnzeichen «Seite zeigt sich selbst».</p>
+<p><strong>Sprachen:</strong> Hat die Quellseite Sprachfassungen (siehe <a href="11-seiten-ebenen.html#languages">Mehrsprachige Dokumente</a>), zeigt das Objekt die Fassung in der Sprache, die das Dokument gerade zeigt bzw. ausgibt; fehlt sie, das Original. Seitenzahlen und Textvariablen auf der Quellseite zeigen die Werte ihres eigenen Dokuments.</p>
+<p><strong>Ausgabe:</strong> PDF, SVG, Drucken und die übrigen Exporte geben die platzierte Seite als Vektoren aus, Text bleibt Text (wie beim übrigen Dokument). <strong>Für Ausgabe sammeln</strong> kopiert verknüpfte Dokumente mit.</p>
 <h2 id="speichern"><a name="speichern"></a>Speichern</h2>
 <ul>
 <li><strong>Datei &gt; Speichern</strong> (<code>Strg+S</code>) speichert im TANGENTA-Format <code>.vek</code>.</li>
@@ -141,11 +218,54 @@ a { color: #1f5fae; }
 <p>TANGENTA-Dateien (<code>.vek</code>) sind ZIP-Archive; eingefügte Bilder werden darin unverändert abgelegt. Unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Speichern</strong> schalten Sie <strong>Sicherungskopie beim Speichern erstellen</strong> ein.</p>
 <p>Unter Windows lässt sich unter <strong>Extras &gt; Optionen &gt; Global &gt; Filter &gt; Verknüpfen</strong> festlegen, dass sich <code>.vek</code>-Dateien per Doppelklick in TANGENTA öffnen.</p>
 <h2 id="templates"><a name="templates"></a>Vorlagen</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-template">Vorlage erstellen und weitergeben</a>.</p>
+</blockquote>
 <p>Eine Vorlage (Endung <strong>.vte</strong>) ist ein Dokument, aus dem Sie immer wieder neue Dokumente machen: Briefpapier, ein Kalender, ein Flyer mit festem Aufbau. Sie verhält sich wie eine Word-Vorlage:</p>
 <ul>
 <li><strong>Datei &gt; Als Vorlage speichern …</strong> legt eine Kopie des Dokuments als Vorlage in Ihren <strong>eigenen Vorlagenordner</strong> ab (Vorgabe «TANGENTA-Vorlagen» unter Dokumente), mit einem Vorschaubild der ersten Seite. Ein Unterordner wird im Vorlagen-Dialog zur Kategorie. Das offene Dokument behält seinen Namen.</li>
-<li><strong>Datei &gt; Neu aus Vorlage …</strong> (auch auf der Startseite) öffnet den <strong>Vorlagen-Dialog</strong>: links die Kategorien (Flyer, Einladungen, Visitenkarten …, dazu «Alle Vorlagen» und «Eigene Vorlagen»), rechts die Vorlagen als Kacheln mit Vorschaubild, oben eine Suche. Ein Doppelklick oder <strong>Neues Dokument</strong> öffnet ein <strong>neues, unbenanntes Dokument</strong> mit dem Inhalt der Vorlage; die Vorlage selbst bleibt unverändert. <strong>Durchsuchen …</strong> wählt eine Vorlage oder Zeichnung aus einem anderen Ordner. Auch ein Doppelklick auf eine .vte-Datei im Explorer gibt ein neues Dokument.</li>
+<li><strong>Datei &gt; Neu aus Vorlage …</strong> (auch auf der Startseite) öffnet den <a href="#dlg-templates">Vorlagen-Dialog</a>. Er macht aus der gewählten Vorlage ein <strong>neues, unbenanntes Dokument</strong>; die Vorlage selbst bleibt unverändert. Auch ein Doppelklick auf eine .vte-Datei im Explorer gibt ein neues Dokument.</li>
 </ul>
+<h3 id="dlg-templates"><a name="dlg-templates"></a>Der Vorlagen-Dialog</h3>
+<p>Der Dialog <strong>Neu aus Vorlage</strong> (Überschrift «Vorlage wählen»):</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kategorien links</td>
+<td><strong>Alle Vorlagen</strong>, die Kategorien (Unterordner der Vorlagenordner, z. B. Flyer, Einladungen, Visitenkarten) und <strong>Eigene Vorlagen</strong></td>
+</tr>
+<tr>
+<td><strong>Suchen …</strong> oben rechts</td>
+<td>filtert die Vorlagen nach dem Suchtext</td>
+</tr>
+<tr>
+<td>Kacheln</td>
+<td>die Vorlagen mit Vorschaubild; eigene Vorlagen sind mit «eigene Vorlage» gekennzeichnet. Ein Doppelklick öffnet die Vorlage als neues Dokument</td>
+</tr>
+<tr>
+<td>Zeile unten</td>
+<td>aus welchen Ordnern die Vorlagen kommen (für alle Benutzer und eigene, als Links) und wo man die Ordner einstellt (<strong>Extras &gt; Optionen … &gt; Global &gt; Vorlagen</strong>)</td>
+</tr>
+<tr>
+<td><strong>Durchsuchen …</strong></td>
+<td>wählt eine Vorlage (.vte) oder Zeichnung (.vek) aus einem anderen Ordner</td>
+</tr>
+<tr>
+<td><strong>Neues Dokument</strong></td>
+<td>öffnet die markierte Vorlage als neues Dokument</td>
+</tr>
+</tbody>
+</table>
+<p>Gibt es noch keine Vorlagen, steht ein Hinweis da, wie Sie mit <strong>Datei &gt; Als Vorlage speichern …</strong> eigene anlegen.</p>
+<h3 id="vorlagen-in-mehreren-sprachen"><a name="vorlagen-in-mehreren-sprachen"></a>Vorlagen in mehreren Sprachen</h3>
+<p>Die mitgelieferten Vorlagen gibt es auf Deutsch, Englisch, Französisch und Italienisch; welche Sprachen installiert sind, wählen Sie bei der Installation (siehe <a href="01-erste-schritte.html">Installation</a>). Im Vorlagenordner liegt dafür je Sprache ein Unterordner mit dem Sprachkürzel (<code>de</code>, <code>en</code>, <code>fr</code>, <code>it</code>, ebenso <code>es</code>, <code>pt</code>, <code>zh</code>), darin die Kategorien. Der Vorlagen-Dialog zeigt nur die Vorlagen in der Sprache der Oberfläche; gibt es sie nicht, die englischen, sonst die deutschen. Unterordner mit anderem Namen sind gewöhnliche Kategorien, Ihre eigenen Vorlagen erscheinen also immer.</p>
+<p>Ein Dokument aus einer Vorlage merkt sich deren Sprache: Datumsfelder schreiben Monate und Wochentage in dieser Sprache, die Silbentrennung folgt ihr (in Dokumenten ohne eigene <a href="11-seiten-ebenen.html#languages">Sprachfassungen</a>), und der Zahlteil der <a href="07-effekte.html#dlg-qrbill">QR-Rechnung</a> mit Empfangsschein steht in ihr.</p>
 <h3 id="template-folders"><a name="template-folders"></a>Vorlagenordner</h3>
 <p>TANGENTA liest Vorlagen aus zwei Ordnern, beide unter <strong>Extras &gt; Optionen … &gt; Global &gt; Vorlagen</strong> einstellbar:</p>
 <table>
@@ -256,6 +376,9 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </ul>
 <p>Unter <strong>Extras &gt; Optionen … &gt; Arbeitsbereich &gt; Allgemein</strong> startet <strong>Beim Starten von TANGENTA: Neues Dokument aus Vorlage</strong> gleich mit der Wahl einer Vorlage.</p>
 <h2 id="dlg-export"><a name="dlg-export"></a>Exportieren</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-web">Export fürs Web und für soziale Medien</a>.</p>
+</blockquote>
 <p><strong>Datei &gt; Exportieren …</strong> (<code>Strg+E</code>) schreibt das Dokument oder die Auswahl in ein anderes Format.</p>
 <ol>
 <li>Wählen Sie im Dateidialog den <strong>Dateityp</strong> und den Namen. Tippen Sie keine Endung ein, setzt TANGENTA die des gewählten Typs. TANGENTA merkt sich Ordner und Format.</li>
@@ -295,7 +418,39 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tr>
 <tr>
 <td><strong>TTF – TrueType-Schrift (Auswahl als Zeichen)</strong></td>
-<td>Die ausgewählten Objekte werden ein Zeichen einer Schrift. Sie geben <strong>Schriftname</strong>, <strong>Zeichen</strong>, <strong>Höhe des Objekts</strong>, <strong>Unterkante (Grundlinie = 0)</strong> und <strong>Abstand links und rechts</strong> in Schrifteinheiten an (ein Geviert = 1000 Einheiten). Eine bestehende TANGENTA-Schrift wird ergänzt.</td>
+<td>siehe <a href="#dlg-export-glyph">Als Schriftzeichen exportieren</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-export-glyph"><a name="dlg-export-glyph"></a>Als Schriftzeichen exportieren</h3>
+<p>Mit dem Dateityp <strong>TTF – TrueType-Schrift (Auswahl als Zeichen)</strong> werden die ausgewählten Objekte ein Zeichen einer Schrift, etwa ein Logo oder ein Symbol, das Sie danach in jedem Programm tippen können. Markieren Sie zuerst die Objekte, die das Zeichen bilden. Im Dialog <strong>Als Schriftzeichen exportieren</strong> geben Sie an:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schriftname:</strong></td>
+<td>Name der Schrift; eine bestehende TANGENTA-Schrift (dieselbe Datei) wird um das Zeichen ergänzt</td>
+</tr>
+<tr>
+<td><strong>Zeichen:</strong></td>
+<td>die Taste bzw. das Zeichen, unter dem das Objekt liegt</td>
+</tr>
+<tr>
+<td><strong>Höhe des Objekts:</strong></td>
+<td>in Schrifteinheiten; ein Geviert hat 1000 Einheiten, Versalien sind etwa 700 hoch</td>
+</tr>
+<tr>
+<td><strong>Unterkante (Grundlinie = 0):</strong></td>
+<td>wie weit das Objekt über (positiv) oder unter (negativ) der Grundlinie beginnt</td>
+</tr>
+<tr>
+<td><strong>Abstand links und rechts:</strong></td>
+<td>Leerraum neben dem Zeichen</td>
 </tr>
 </tbody>
 </table>
@@ -334,6 +489,9 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <h3 id="html"><a name="html"></a>HTML</h3>
 <p><strong>HTML – alle Seiten</strong> als Dateityp oder <strong>Datei &gt; Im Web veröffentlichen: HTML …</strong> schreibt alle Seiten des Dokuments als Webseite.</p>
 <h2 id="dlg-pdf"><a name="dlg-pdf"></a>PDF</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-print-pdf">Druckfertiges PDF für die Druckerei</a>.</p>
+</blockquote>
 <p>Ein PDF erzeugen Sie auf zwei Wegen:</p>
 <ul>
 <li><strong>Datei &gt; Als PDF freigeben …</strong>: Im Speicherdialog wählen Sie unter <strong>PDF-Voreinst.</strong> eine Voreinstellung; <strong>Einstellungen …</strong> öffnet alle Einstellungen.</li>
@@ -381,13 +539,63 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </table>
 <p>Einige Einstellungen brauchen Ghostscript: CMYK- und Graustufen-Ausgabe, PDF/X, PDF/A-2b, Kennwortschutz, Autor und Stichwörter, Lesezeichen, Skizzen und schnelle Webanzeige. Fehlt Ghostscript, schreibt TANGENTA das PDF trotzdem und meldet, was fehlt. Die Vorabkontrolle warnt bereits vorher.</p>
 <h2 id="dlg-print"><a name="dlg-print"></a>Drucken</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-print">Auf dem eigenen Drucker drucken</a>.</p>
+</blockquote>
 <ul>
 <li><strong>Datei &gt; Drucken …</strong> (<code>Strg+P</code>) öffnet den Druckdialog des Systems. Sie drucken alle Seiten, die aktuelle Seite oder einen Seitenbereich.</li>
-<li><strong>Datei &gt; Druckvorschau …</strong> zeigt die Seiten vor dem Druck.</li>
+<li><strong>Datei &gt; Druckvorschau …</strong> zeigt die Seiten vor dem Druck, siehe unten.</li>
 </ul>
 <p>Unter <strong>Extras &gt; Optionen &gt; Global &gt; Drucken</strong> legen Sie fest, ob standardmässig nur die aktuelle Seite gedruckt wird. Unter <strong>Treiberkompatibilität</strong> bestimmt <strong>Drucker kann Dokumentseitengrössen anpassen</strong>, wie die Seite aufs Papier kommt: Ohne diese Option wird der Bogen mittig auf das Papier gesetzt und wenn nötig verkleinert. Text wird immer als Kurven gedruckt.</p>
 <p>Etiketten und Layouts wie «Buch» aus den Dokumentoptionen werden beim Drucken auf die Bogen verteilt.</p>
+<h3 id="dlg-print-preview"><a name="dlg-print-preview"></a>Druckvorschau</h3>
+<p><strong>Datei &gt; Druckvorschau …</strong> zeigt die Seiten so, wie sie gedruckt werden (alle Seiten, oder nur die aktuelle, wenn unter <strong>Extras &gt; Optionen … &gt; Global &gt; Drucken</strong> <strong>Standardmässig nur aktuelle Seite drucken</strong> eingeschaltet ist). Die Leiste oben ist die Druckvorschau des Systems: Seite einpassen bzw. Breite einpassen, Zoom, Hoch- und Querformat, Blättern durch die Seiten, Seiteneinrichtung und Drucken. Etiketten und Layouts wie «Buch» erscheinen auf ihren Bogen wie beim Drucken.</p>
+<p>3D-Objekte werden für Druck und Export in der Auflösung der Ausgabe gerechnet und mit ihrem Umriss als Vektorpfad scharf beschnitten; siehe <a href="07-effekte.html#print-3d">3D in Druck und Export</a>.</p>
+<h2 id="labels"><a name="labels"></a>Etiketten</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-step-repeat">Visitenkarten und Etiketten auf einem Bogen</a>.</p>
+</blockquote>
+<p>Für Etikettenbogen (Adressetiketten, Namensschilder, Aufkleber) stellen Sie unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Etikett</strong> auf <strong>Etiketten</strong> um und wählen in der Liste <strong>Etikettenarten</strong> den Bogen nach Hersteller und Bezeichnung. Rechts zeigt eine Vorschau den Bogen mit allen Etiketten.</p>
+<ul>
+<li>Mit <strong>OK</strong> wird jede Seite des Dokuments so gross wie ein Etikett. Gestalten Sie je Etikett eine Seite. Der <a href="#dlg-print-merge">Seriendruck</a> verteilt seine Datensätze nicht auf Etiketten; er gibt jede Seite auf einem eigenen Blatt aus.</li>
+<li>Beim Drucken kommt jede Seite auf das nächste Etikett des Bogens; ist der Bogen voll, beginnt ein neuer.</li>
+<li><strong>Etikett anpassen …</strong> gibt die Masse selbst ein, siehe unten. Der Bogen heisst dann «Benutzerdefiniert».</li>
+<li><strong>Normales Papier</strong> schaltet zurück: Jede Seite wird wieder als ganzes Blatt gedruckt.</li>
+</ul>
+<h3 id="dlg-label-custom"><a name="dlg-label-custom"></a>Etikett anpassen</h3>
+<p>Fehlt Ihr Bogen in der Liste oder druckt der Drucker versetzt, geben Sie unter <strong>Extras &gt; Optionen … &gt; Dokument &gt; Etikett</strong> mit <strong>Etikett anpassen …</strong> die Masse selbst ein (vorbelegt mit dem gewählten Bogen):</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Etikettbreite (mm):</strong>, <strong>Etiketthöhe (mm):</strong></td>
+<td>Grösse eines Etiketts; so gross wird jede Seite</td>
+</tr>
+<tr>
+<td><strong>Spalten:</strong>, <strong>Zeilen:</strong></td>
+<td>wie viele Etiketten nebeneinander und untereinander auf einem Bogen</td>
+</tr>
+<tr>
+<td><strong>Rand links (mm):</strong>, <strong>Rand oben (mm):</strong></td>
+<td>Abstand des ersten Etiketts von der linken bzw. oberen Blattkante; damit gleichen Sie einen versetzt druckenden Drucker aus</td>
+</tr>
+<tr>
+<td><strong>Spaltenabstand (mm):</strong>, <strong>Zeilenabstand (mm):</strong></td>
+<td>Lücke zwischen den Etiketten</td>
+</tr>
+</tbody>
+</table>
+<p>Die Vorschau auf der Optionen-Seite zeigt den Bogen mit allen Etiketten.</p>
+<p>Soll dasselbe Motiv mehrfach auf normales Papier oder Karton, ohne für jedes Stück eine Seite anzulegen, nehmen Sie beim <a href="#dlg-imposition">Ausschiessen</a> die Anordnung <strong>Nutzen wiederholen (z.B. Visitenkarten)</strong>.</p>
 <h2 id="dlg-print-merge"><a name="dlg-print-merge"></a>Seriendruck</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-print-merge">Seriendruck</a>.</p>
+</blockquote>
 <p>Mit dem Seriendruck drucken Sie ein Dokument mehrmals mit wechselnden Angaben, etwa Namensschilder, Einladungen oder Gutscheine.</p>
 <ol>
 <li>Schreiben Sie Platzhalter in Ihre Texte, z. B. «Liebe {Vorname} {Name}». Die Feldnamen stehen in geschweiften Klammern { } (Tastatur Schweiz: Alt Gr + à bzw. Alt Gr + $, Deutschland: Alt Gr + 7 bzw. Alt Gr + 0). Platzhalter in Anführungszeichen « » aus älteren Dokumenten gelten weiter.</li>
@@ -399,11 +607,15 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </ol>
 <p>Der Dialog zeigt, welche Platzhalter im Dokument stehen und für welche es keine Spalte in der Tabelle gibt. Platzhalter ohne Spalte bleiben unverändert stehen.</p>
 <h2 id="collect-output"><a name="collect-output"></a>Für Ausgabe sammeln</h2>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-collect">Dateien für die Weitergabe sammeln</a>.</p>
+</blockquote>
 <p><strong>Datei &gt; Für Ausgabe sammeln …</strong> legt alles, was eine Druckerei oder ein anderer Rechner braucht, in einen neuen Ordner «‹Name› – Ausgabe» im gewählten Zielordner:</p>
 <ul>
-<li>eine Kopie des Dokuments (.tng) und ein PDF aller Seiten,</li>
+<li>eine Kopie des Dokuments (.vek) und ein PDF aller Seiten,</li>
 <li>im Ordner «Schriften» die Schriftdateien aller im Dokument benutzten Schriften,</li>
 <li>im Ordner «Bilder» die Bilder in ihrer ursprünglichen Form,</li>
+<li>im Ordner «Verknüpfte Dokumente» die Dokumente, aus denen <a href="#dlg-place-page">platzierte Seiten</a> stammen; die Kopie des Dokuments zeigt auf diese Dateien,</li>
 <li>den Bericht «Ausgabe-Info.txt» mit Seitengrössen, Schriften, Bildern und deren wirksamer Auflösung.</li>
 </ul>
 <p>Schriften ohne auffindbare Datei und Bilder unter 200 dpi meldet TANGENTA am Schluss und im Bericht.</p>
@@ -411,6 +623,9 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 <p><strong>Achtung:</strong> Prüfen Sie die Lizenz einer Schrift, bevor Sie Schriftdateien weitergeben.</p>
 </blockquote>
 <h2 id="dlg-imposition"><a name="dlg-imposition"></a>Ausschiessen</h2>
+<blockquote>
+<p><strong>Abläufe:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-imposition">Welche Anordnung wofür</a>, <a href="18-ablaeufe.html#workflow-booklet">Heft mit Rückendrahtheftung</a>, <a href="18-ablaeufe.html#workflow-signature">Falzbogen</a> und <a href="18-ablaeufe.html#workflow-step-repeat">Visitenkarten und Etiketten auf einem Bogen</a>.</p>
+</blockquote>
 <p><strong>Datei &gt; Ausschiessen …</strong> ordnet die Seiten für den Druck auf grössere Bogen an, etwa für ein Heft oder für mehrere Visitenkarten auf einem Blatt. Rechts sehen Sie eine Vorschau jedes Bogens mit Vorder- und Rückseite.</p>
 <table>
 <thead>
@@ -467,8 +682,11 @@ sudo defaults write /Library/Preferences/ch.tangenta.Tangenta GlobalTemplateFold
 </tbody>
 </table>
 <p>Unter der Vorschau beschreibt TANGENTA das Ergebnis und, beim Heft und Falzbogen, wie Sie die Bogen nach dem Druck zusammenlegen, falzen und heften.</p>
-<p><strong>Drucken …</strong> druckt die ausgeschossenen Bogen, <strong>Als PDF speichern …</strong> schreibt sie in eine PDF-Datei.</p>
+<p><strong>Drucken …</strong> druckt die ausgeschossenen Bogen, <strong>Als PDF speichern …</strong> schreibt sie in eine PDF-Datei. Im Speichern-Fenster wählen Sie wie bei <strong>Als PDF freigeben</strong> eine <strong>PDF-Voreinst.:</strong>; <strong>Einstellungen …</strong> öffnet die PDF-Einstellungen, etwa für CMYK, PDF/X oder <strong>Allen Text als Kurven exportieren</strong> (Register <strong>Objekte</strong>). Exportbereich, Anschnitt und Marken legt das Ausschiessen fest, darum fehlen dort <strong>Exportbereich</strong>, <strong>Seitengrösse</strong> und das Register <strong>Druckvorstufe</strong>.</p>
 <h3 id="print-ready"><a name="print-ready"></a>Für den Druck vorbereiten</h3>
+<blockquote>
+<p><strong>Ablauf:</strong> Schritt für Schritt unter <a href="18-ablaeufe.html#workflow-print-pdf">Druckfertiges PDF für die Druckerei</a>.</p>
+</blockquote>
 <p>Druckereien verlangen die Daten meist als PDF im <strong>Endformat plus Anschnitt</strong>: Für einen Kalender in A3 mit 2 mm Anschnitt ist jede PDF-Seite 301 x 424 mm gross (297 + 2 x 2 mm, 420 + 2 x 2 mm). Nach dem Druck wird auf das Endformat geschnitten.</p>
 <ol>
 <li><strong>Datei &gt; Ausschiessen …</strong> öffnen und bei <strong>Anordnung</strong> <strong>Für den Druck vorbereiten (Endformat + Anschnitt)</strong> wählen.</li>

@@ -1,4 +1,6 @@
 #include "Options.h"
+
+#include "CiSupport.h"
 #include "TemplateLibrary.h"
 
 #include "Editor.h"
@@ -28,6 +30,8 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("ws/general/dockerTitles"), true},
         {QStringLiteral("ws/general/autoPopup"), false},
         {QStringLiteral("ws/general/sounds"), true},
+        // Farbschema: 0 Wie System, 1 Hell, 2 Dunkel (theme::Scheme)
+        {QStringLiteral("ws/general/colorScheme"), 1},
         // --- Anzeige
         {QStringLiteral("ws/display/proof"), false},
         {QStringLiteral("ws/display/interruptRedraw"), true},
@@ -366,6 +370,8 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/ai/accounts"), QStringLiteral("[]")},
         {QStringLiteral("global/ai/account"), QString()},
         {QStringLiteral("global/ai/mayWrite"), true},
+        // Grafikkarte für die lokalen KI-Modelle: «auto», «cpu» oder Kennung der Karte (aidevice::Adapter::key)
+        {QStringLiteral("global/ai/gpu"), QStringLiteral("auto")},
         {QStringLiteral("global/mcp/enabled"), false},
         {QStringLiteral("global/3d/backend"), 0},
         {QStringLiteral("global/mcp/port"), 47811},
@@ -393,9 +399,21 @@ const QHash<QString, QVariant>& defaults()
         {QStringLiteral("global/filters/associate"), QStringLiteral("vek")},
         {QStringLiteral("global/templates/global"), QString()},
         {QStringLiteral("global/templates/local"), QString()},
+        {QStringLiteral("global/ci/folder"), QString()}, // globaler CI-Ordner (CiSupport.h), leer = Vorgabe
         {QStringLiteral("global/color/spotPalette"), 0},
         {QStringLiteral("global/color/pantone"), 0},
         {QStringLiteral("global/color/paletteDialog"), true},
+        // QR-Rechnung (Optionen > Global > QR-Rechnung): Zahlungsempfänger für alle QR-Rechnungen mit «Zahlungsempfänger
+        // aus den Optionen»; Währung (0 CHF, 1 EUR) und Sprache (0 Sprache der Seite, 1–5 de fr it en rm) neuer QR-Rechnungen
+        {QStringLiteral("global/qrbill/account"), QString()},
+        {QStringLiteral("global/qrbill/name"), QString()},
+        {QStringLiteral("global/qrbill/street"), QString()},
+        {QStringLiteral("global/qrbill/building"), QString()},
+        {QStringLiteral("global/qrbill/postalCode"), QString()},
+        {QStringLiteral("global/qrbill/town"), QString()},
+        {QStringLiteral("global/qrbill/country"), QStringLiteral("CH")},
+        {QStringLiteral("global/qrbill/currency"), 0},
+        {QStringLiteral("global/qrbill/language"), 0},
     };
     return table;
 }
@@ -470,6 +488,8 @@ void Options::apply(const QVariantMap& values, const QString& label)
     // Globaler Vorlagenordner: Wahl des Benutzers auch unter HKCU\Software\TANGENTA (Gruppenrichtlinien, ROKA 03.12.)
     if (values.contains(QStringLiteral("global/templates/global")))
         templates::storeUserGlobalFolder(values.value(QStringLiteral("global/templates/global")).toString());
+    if (values.contains(QStringLiteral("global/ci/folder")))
+        cisupport::storeUserGlobalFolder(values.value(QStringLiteral("global/ci/folder")).toString());
     if (values.contains(QStringLiteral("global/templates/local")))
         templates::storeUserLocalFolder(values.value(QStringLiteral("global/templates/local")).toString());
     bool any = false;
@@ -503,6 +523,12 @@ void Options::apply(const QVariantMap& values, const QString& label)
             any = true;
         }
     }
+    // QR-Rechnung: Zahlungsempfänger sofort an die QR-Rechnungen weitergeben (vor changed(): Zeichenfläche neu)
+    for (auto it = values.cbegin(); it != values.cend(); ++it)
+        if (it.key().startsWith(QLatin1String("global/qrbill/"))) {
+            qrbill::setOptionsCreditor(qrBillCreditor());
+            break;
+        }
     if (docChanged) {
         // Löst über documentChanged auch changed() aus
         Transaction tx(m_editor->document(), label.isEmpty() ? tr("Optionen") : label);
@@ -575,20 +601,21 @@ autocorrect::Settings Options::autocorrectSettings() const
     return s;
 }
 
-QList<Guide> Options::presetGuides(const QSizeF& page) const
+QList<Guide> Options::presetGuides(const QSizeF& page, const QVariantMap& pending) const
 {
+    auto val = [&](const QString& key) { return pending.contains(key) ? pending.value(key) : value(key); };
     QList<Guide> g;
     auto box = [&](double inset) {
         g << Guide::vertical(inset, 0, true) << Guide::vertical(page.width() - inset, 0, true)
           << Guide::horizontal(inset, 0, true) << Guide::horizontal(page.height() - inset, 0, true);
     };
-    if (integer(QStringLiteral("doc/guides/presetMode")) == 1) {
+    if (val(QStringLiteral("doc/guides/presetMode")).toInt() == 1) {
         // Benutzerdefiniert: Ränder, Spalten mit Abstand, Hilfslinienraster
-        const double margin = number(QStringLiteral("doc/guides/custom/margin"));
+        const double margin = val(QStringLiteral("doc/guides/custom/margin")).toDouble();
         if (margin > 0)
             box(margin);
-        const int columns = integer(QStringLiteral("doc/guides/custom/columns"));
-        const double gutter = number(QStringLiteral("doc/guides/custom/gutter"));
+        const int columns = val(QStringLiteral("doc/guides/custom/columns")).toInt();
+        const double gutter = val(QStringLiteral("doc/guides/custom/gutter")).toDouble();
         if (columns > 1) {
             const double inner = page.width() - 2 * margin;
             const double col = (inner - (columns - 1) * gutter) / columns;
@@ -597,9 +624,9 @@ QList<Guide> Options::presetGuides(const QSizeF& page) const
                 g << Guide::vertical(x, 0, true) << Guide::vertical(x + gutter, 0, true);
             }
         }
-        const double gh = number(QStringLiteral("doc/guides/custom/gridH"));
-        const double gv = number(QStringLiteral("doc/guides/custom/gridV"));
-        if (gh > 0 && gv > 0 && text(QStringLiteral("doc/guides/presets")).contains(QLatin1String("grid"))) {
+        const double gh = val(QStringLiteral("doc/guides/custom/gridH")).toDouble();
+        const double gv = val(QStringLiteral("doc/guides/custom/gridV")).toDouble();
+        if (gh > 0 && gv > 0 && val(QStringLiteral("doc/guides/presets")).toString().contains(QLatin1String("grid"))) {
             for (double x = gh; x < page.width(); x += gh)
                 g << Guide::vertical(x, 0, true);
             for (double y = gv; y < page.height(); y += gv)
@@ -607,11 +634,11 @@ QList<Guide> Options::presetGuides(const QSizeF& page) const
         }
         return g;
     }
-    const QStringList on = text(QStringLiteral("doc/guides/presets")).split(QLatin1Char(','), Qt::SkipEmptyParts);
+    const QStringList on = val(QStringLiteral("doc/guides/presets")).toString().split(QLatin1Char(','), Qt::SkipEmptyParts);
     if (on.contains(QLatin1String("cm")))
         box(10.0);
     if (on.contains(QLatin1String("bleed"))) {
-        const double bleed = number(QStringLiteral("doc/page/bleed"));
+        const double bleed = val(QStringLiteral("doc/page/bleed")).toDouble();
         box(-(bleed > 0 ? bleed : 3.175));
     }
     if (on.contains(QLatin1String("page")))
@@ -642,7 +669,43 @@ QList<Guide> Options::presetGuides(const QSizeF& page) const
 void Options::resetWorkspace()
 {
     QSettings().remove(QStringLiteral("options"));
+    qrbill::setOptionsCreditor(qrBillCreditor());
     emit changed();
+}
+
+qrbill::Creditor Options::qrBillCreditor() const
+{
+    qrbill::Creditor c;
+    c.account = text(QStringLiteral("global/qrbill/account")).trimmed();
+    c.address.name = text(QStringLiteral("global/qrbill/name")).trimmed();
+    c.address.street = text(QStringLiteral("global/qrbill/street")).trimmed();
+    c.address.building = text(QStringLiteral("global/qrbill/building")).trimmed();
+    c.address.postalCode = text(QStringLiteral("global/qrbill/postalCode")).trimmed();
+    c.address.town = text(QStringLiteral("global/qrbill/town")).trimmed();
+    c.address.country = text(QStringLiteral("global/qrbill/country")).trimmed().toUpper();
+    return c;
+}
+
+QVariantMap Options::qrBillCreditorValues(const qrbill::Creditor& c)
+{
+    return {{QStringLiteral("global/qrbill/account"), c.account.trimmed()},
+            {QStringLiteral("global/qrbill/name"), c.address.name.trimmed()},
+            {QStringLiteral("global/qrbill/street"), c.address.street.trimmed()},
+            {QStringLiteral("global/qrbill/building"), c.address.building.trimmed()},
+            {QStringLiteral("global/qrbill/postalCode"), c.address.postalCode.trimmed()},
+            {QStringLiteral("global/qrbill/town"), c.address.town.trimmed()},
+            {QStringLiteral("global/qrbill/country"), c.address.country.trimmed().isEmpty() ? QStringLiteral("CH") : c.address.country.trimmed().toUpper()}};
+}
+
+void Options::setQrBillCreditor(const qrbill::Creditor& creditor)
+{
+    apply(qrBillCreditorValues(creditor));
+}
+
+void Options::publishQrBillCreditor()
+{
+    qrbill::setOptionsCreditor(qrBillCreditor());
+    qrbill::setOptionsAvailable(true);
 }
 
 } // namespace vek

@@ -1,0 +1,762 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Gutschein-Velowerkstatt.vte",
+  "sourceHash": "ce3cbd40df09f84c",
+  "language": "it",
+  "title": {
+    "source": "Gutschein Velowerkstatt",
+    "translation": "Buono regalo – Officina bici"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 17 pt fett Sperrung 60 #E8742A"
+      ],
+      "source": [
+        "RUNDLAUF"
+      ],
+      "translation": [
+        "RUOTA LIBERA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt fett Sperrung 250 #1C3157"
+      ],
+      "source": [
+        "VELOWERKSTATT"
+      ],
+      "translation": [
+        "OFFICINA BICI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 32 pt fett Sperrung 30 #1C3157"
+      ],
+      "source": [
+        "GUTSCHEIN"
+      ],
+      "translation": [
+        "BUONO REGALO"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10 pt #22304A"
+      ],
+      "source": [
+        "für einen Frühlings-Service an Ihrem Velo"
+      ],
+      "translation": [
+        "per una revisione primaverile della sua bici"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 15 pt fett #E8742A"
+      ],
+      "source": [
+        "im Wert von CHF 80.–"
+      ],
+      "translation": [
+        "del valore di CHF 80.–"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Für",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #6A6F78"
+      ],
+      "source": [
+        "Für:"
+      ],
+      "translation": [
+        "Per:"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Von",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #6A6F78"
+      ],
+      "source": [
+        "Von:"
+      ],
+      "translation": [
+        "Da:"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Velowerkstatt Rundlauf · Mühlegasse 7 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Officina bici Ruota Libera · Via al Mulino 7 · 6616 Losone"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Nummer und Gültigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #C9D3E6"
+      ],
+      "source": [
+        "Nr. 0427 · gültig bis 31.12.[YYYY]"
+      ],
+      "translation": [
+        "N. 0427 · valido fino al 31.12.[YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel Rückseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 15 pt fett #1C3157"
+      ],
+      "source": [
+        "So lösen Sie Ihren Gutschein ein"
+      ],
+      "translation": [
+        "Come utilizzare il suo buono"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt fett #1C3157"
+      ],
+      "source": [
+        "Termin vereinbaren"
+      ],
+      "translation": [
+        "Fissare un appuntamento"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 1 Text",
+      "info": "Mengentext 45×18 mm",
+      "runs": [
+        "Lato 7.8 pt #22304A"
+      ],
+      "source": [
+        "Rufen Sie uns an oder kommen Sie vorbei: 052 555 47 11."
+      ],
+      "translation": [
+        "Ci chiami o passi in officina: 091 555 47 11."
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt fett #1C3157"
+      ],
+      "source": [
+        "Velo bringen"
+      ],
+      "translation": [
+        "Portare la bici"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 2 Text",
+      "info": "Mengentext 45×18 mm",
+      "runs": [
+        "Lato 7.8 pt #22304A"
+      ],
+      "source": [
+        "Wir prüfen Bremsen, Schaltung, Licht und Reifen und stellen alles ein."
+      ],
+      "translation": [
+        "Controlliamo freni, cambio, luci e pneumatici e regoliamo tutto."
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt fett #1C3157"
+      ],
+      "source": [
+        "Gutschein abgeben"
+      ],
+      "translation": [
+        "Consegnare il buono"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Schritt 3 Text",
+      "info": "Mengentext 45×18 mm",
+      "runs": [
+        "Lato 7.8 pt #22304A"
+      ],
+      "source": [
+        "Der Betrag wird an der Rechnung abgezogen. Restbetrag bar oder mit Karte."
+      ],
+      "translation": [
+        "L’importo viene dedotto dalla fattura. Saldo in contanti o con carta."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Bedingungen",
+      "info": "Mengentext 112×18 mm",
+      "runs": [
+        "Lato 8 pt fett #1C3157"
+      ],
+      "source": [
+        "Bedingungen"
+      ],
+      "translation": [
+        "Condizioni"
+      ]
+    },
+    {
+      "key": "text/43/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Bedingungen",
+      "info": "Mengentext 112×18 mm",
+      "runs": [
+        "Lato 7.2 pt #6A6F78"
+      ],
+      "source": [
+        "Der Gutschein ist bis zum aufgedruckten Datum gültig, nicht übertragbar auf Ersatzteile über CHF 80.– und nicht in bar auszahlbar. Pro Service ein Gutschein."
+      ],
+      "translation": [
+        "Il buono è valido fino alla data indicata, non vale per pezzi di ricambio oltre CHF 80.– e non è convertibile in contanti. Un buono per servizio."
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Stempel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.5 pt #6A6F78"
+      ],
+      "source": [
+        "Stempel und Datum"
+      ],
+      "translation": [
+        "Timbro e data"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Caveat 20 pt #E8742A"
+      ],
+      "source": [
+        "Gute Fahrt!"
+      ],
+      "translation": [
+        "Buona pedalata!"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt #1C3157"
+      ],
+      "source": [
+        "Mo–Fr 8–12 und 13.30–18.30 Uhr · Sa 9–16 Uhr · rundlauf-velo.ch"
+      ],
+      "translation": [
+        "Lun–ven 8–12 e 13.30–18.30 · sab 9–16 · ruotalibera-bici.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Zeichen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Kreis",
+      "translation": "Cerchio logo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rad hinten",
+      "kind": "name",
+      "page": 1,
+      "source": "Rad hinten",
+      "translation": "Ruota posteriore",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rad vorne",
+      "kind": "name",
+      "page": 1,
+      "source": "Rad vorne",
+      "translation": "Ruota anteriore",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen",
+      "translation": "Telaio",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gabel",
+      "kind": "name",
+      "page": 1,
+      "source": "Gabel",
+      "translation": "Forcella",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sattel",
+      "kind": "name",
+      "page": 1,
+      "source": "Sattel",
+      "translation": "Sella",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Lenker",
+      "kind": "name",
+      "page": 1,
+      "source": "Lenker",
+      "translation": "Manubrio",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotipo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Dicitura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung",
+      "translation": "Prestazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert",
+      "translation": "Valore",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Skizze",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Skizze",
+      "translation": "Riquadro schizzo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Velo-Skizze",
+      "kind": "name",
+      "page": 1,
+      "source": "Velo-Skizze",
+      "translation": "Schizzo bici",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Für",
+      "kind": "name",
+      "page": 1,
+      "source": "Für",
+      "translation": "Per",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Für",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Für",
+      "translation": "Linea per",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Von",
+      "kind": "name",
+      "page": 1,
+      "source": "Von",
+      "translation": "Da",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Von",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Von",
+      "translation": "Linea da",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Fascia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer und Gültigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer und Gültigkeit",
+      "translation": "Numero e validità",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Rückseite",
+      "translation": "Titolo retro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Kreis",
+      "translation": "Passo 1 cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 1 Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Zahl",
+      "translation": "Passo 1 numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Titel",
+      "translation": "Passo 1 titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 1 Text",
+      "translation": "Passo 1 testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Kreis",
+      "translation": "Passo 2 cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 2 Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Zahl",
+      "translation": "Passo 2 numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Titel",
+      "translation": "Passo 2 titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 2 Text",
+      "translation": "Passo 2 testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Kreis",
+      "translation": "Passo 3 cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 3 Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Zahl",
+      "translation": "Passo 3 numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Titel",
+      "translation": "Passo 3 titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt 3 Text",
+      "translation": "Passo 3 testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Bedingungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Bedingungen",
+      "translation": "Riquadro condizioni",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bedingungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Bedingungen",
+      "translation": "Condizioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Stempel",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Stempel",
+      "translation": "Casella timbro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stempel Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Stempel Text",
+      "translation": "Testo timbro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Saluto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 2,
+      "source": "Öffnungszeiten",
+      "translation": "Orari",
+      "info": "Text"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 #include "Mesh3D.h"
 #include "Object3D.h"
 #include "Page.h"
+#include "PlacedPageObject.h"
 #include "ImagePool.h"
 #include "Serialization.h"
 #include "TextObject.h"
@@ -60,6 +61,10 @@ void collectHdris(const Node& node, QStringList& keys)
 {
     if (const auto* o = node_cast<Object3D>(&node); o && !o->scene().environment.hdri.isEmpty() && !keys.contains(o->scene().environment.hdri))
         keys << o->scene().environment.hdri;
+    // Schnappschuss einer platzierten Seite (fremde Datei): was die Quelle braucht, kommt mit
+    if (const auto* p = node_cast<PlacedPageObject>(&node))
+        if (const std::shared_ptr<const Document> snap = p->snapshotDocument())
+            collectHdris(snap->root(), keys);
     for (int i = 0; i < node.childCount(); ++i)
         collectHdris(*node.child(i), keys);
 }
@@ -71,6 +76,9 @@ void collectMeshes(const Node& node, QStringList& keys)
         for (const d3::Body& b : o->scene().bodies)
             if (b.geometry.shape == d3::Shape::Mesh && !b.geometry.mesh.isEmpty() && !keys.contains(b.geometry.mesh))
                 keys << b.geometry.mesh;
+    if (const auto* p = node_cast<PlacedPageObject>(&node))
+        if (const std::shared_ptr<const Document> snap = p->snapshotDocument())
+            collectMeshes(snap->root(), keys);
     for (int i = 0; i < node.childCount(); ++i)
         collectMeshes(*node.child(i), keys);
 }
@@ -99,6 +107,10 @@ void collectImages(const Node& node, QStringList& keys)
             }
         collectJsonImages(o3->sources(), keys);
     }
+    // Bilder im Schnappschuss einer platzierten Seite (damit das Dokument ohne die Quelldatei richtig aussieht)
+    if (const auto* p = node_cast<PlacedPageObject>(&node))
+        if (const std::shared_ptr<const Document> snap = p->snapshotDocument())
+            collectImages(snap->root(), keys);
     // Eingebettetes Hintergrundbild (Optionen > Dokument > Hintergrund)
     if (const auto* page = node_cast<Page>(&node)) {
         const QString bg = page->options().value(QStringLiteral("doc/background/bitmap")).toString();
@@ -162,6 +174,53 @@ private:
     bool m_ok = false;
 };
 
+// Liest einzelne Einträge direkt aus der Datei: nur das Inhaltsverzeichnis am Ende und der gewünschte Eintrag werden
+// gelesen (Vorlagen-Dialog mit vielen Dateien, auch auf Netzlaufwerken)
+class FileZipReader {
+public:
+    explicit FileZipReader(const QString& path)
+        : m_file(path)
+    {
+        mz_zip_zero_struct(&m_zip);
+        if (!m_file.open(QIODevice::ReadOnly))
+            return;
+        m_zip.m_pRead = [](void* opaque, mz_uint64 offset, void* buffer, size_t n) -> size_t {
+            auto* file = static_cast<QFile*>(opaque);
+            if (!file->seek(qint64(offset)))
+                return 0;
+            const qint64 got = file->read(static_cast<char*>(buffer), qint64(n));
+            return got < 0 ? 0 : size_t(got);
+        };
+        m_zip.m_pIO_opaque = &m_file;
+        m_ok = mz_zip_reader_init(&m_zip, mz_uint64(m_file.size()), 0);
+    }
+    ~FileZipReader()
+    {
+        if (m_ok)
+            mz_zip_reader_end(&m_zip);
+    }
+    FileZipReader(const FileZipReader&) = delete;
+    FileZipReader& operator=(const FileZipReader&) = delete;
+    bool ok() const { return m_ok; }
+    bool read(const char* name, QByteArray& out)
+    {
+        if (!m_ok)
+            return false;
+        size_t size = 0;
+        void* p = mz_zip_reader_extract_file_to_heap(&m_zip, name, &size, 0);
+        if (!p)
+            return false;
+        out = QByteArray(static_cast<const char*>(p), static_cast<qsizetype>(size));
+        mz_free(p);
+        return true;
+    }
+
+private:
+    QFile m_file;
+    mz_zip_archive m_zip;
+    bool m_ok = false;
+};
+
 } // namespace
 
 QByteArray saveToBytes(const Document& doc, QString* error, const QByteArray& thumbnailPng)
@@ -171,6 +230,11 @@ QByteArray saveToBytes(const Document& doc, QString* error, const QByteArray& th
     manifest[QStringLiteral("version")] = FormatVersion;
     manifest[QStringLiteral("generator")] =
         QStringLiteral("TANGENTA %1").arg(QCoreApplication::applicationVersion());
+    // Vorlagen: Anzeigename und Sprache (nur wenn das Dokument sie hat, sonst bleibt das Manifest wie bisher)
+    if (!doc.templateTitle().isEmpty())
+        manifest[QStringLiteral("title")] = doc.templateTitle();
+    if (!doc.templateLanguage().isEmpty())
+        manifest[QStringLiteral("language")] = doc.templateLanguage();
 
     QJsonObject body;
     body[QStringLiteral("unit")] = QStringLiteral("mm");
@@ -293,24 +357,36 @@ std::unique_ptr<Document> loadFromBytes(const QByteArray& data, QString* error, 
     // Doppelte Ids (z.B. von fremden Generatoren) eindeutig machen, Verweise auf die eigene Seite (Fehlerbericht 05.12.)
     QJsonObject rootJson = body.value(QStringLiteral("root")).toObject();
     const serial::IdRepair repaired = serial::repairDuplicateIds(rootJson);
+    // Mitgelieferte, aber nicht installierte Schriften des Dokuments für TANGENTA laden (ROKA 06.12.2026), und zwar vor
+    // dem Aufbau: sonst setzt der erste Satz mit einer Ersatzschrift und merkt sich «Familie Schnitt» als unbekannt
+    {
+        QSet<QString> families;
+        const std::function<void(const QJsonValue&)> collect = [&](const QJsonValue& v) {
+            if (v.isArray()) {
+                for (const QJsonValue& c : v.toArray())
+                    collect(c);
+            } else if (v.isObject()) {
+                const QJsonObject o = v.toObject();
+                for (auto it = o.begin(); it != o.end(); ++it) {
+                    if (it.key() == QLatin1String("font") && it.value().isString())
+                        families.insert(it.value().toString()); // Läufe, Tabellen, Stile, QR-Rechnung
+                    else if (it.value().isArray() || it.value().isObject())
+                        collect(it.value());
+                }
+            }
+        };
+        collect(rootJson);
+        families.remove(QString());
+        bundledfonts::loadForDocument(families);
+    }
     std::unique_ptr<Node> root = serial::fromJson(rootJson, serial::Ids::Keep, &treeError);
     if (!root)
         return fail<Result>(error, treeError);
     busy::step(970, 1000);
     std::unique_ptr<Document> doc = Document::fromTree(std::move(root), error);
-    // Mitgelieferte, aber nicht installierte Schriften des Dokuments für TANGENTA laden (ROKA 06.12.2026)
     if (doc) {
-        QSet<QString> families;
-        const std::function<void(const Node&)> collect = [&](const Node& node) {
-            if (const auto* text = dynamic_cast<const TextObject*>(&node))
-                for (const TextParagraph& p : text->paragraphs())
-                    for (const TextRun& r : p.runs)
-                        families.insert(r.format.family);
-            for (int i = 0; i < node.childCount(); ++i)
-                collect(*node.child(i));
-        };
-        collect(doc->root());
-        bundledfonts::loadForDocument(families);
+        doc->setTemplateTitle(manifest.value(QStringLiteral("title")).toString().trimmed());
+        doc->setTemplateLanguage(manifest.value(QStringLiteral("language")).toString().trimmed());
     }
     if (doc && repaired.renumbered > 0) {
         doc->setLoadNotice(QCoreApplication::translate("vek::io", "Die Datei enthielt %n doppelte Objektnummer(n). TANGENTA hat sie "
@@ -345,15 +421,20 @@ bool save(const Document& doc, const QString& path, QString* error, const QByteA
 
 QImage thumbnail(const QString& path)
 {
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly))
-        return {};
-    const QByteArray data = file.readAll();
-    ZipReader zip(data);
+    FileZipReader zip(path);
     QByteArray png;
-    if (!zip.ok() || !zip.read(kThumbnailEntry, png))
+    if (!zip.read(kThumbnailEntry, png))
         return {};
     return QImage::fromData(png, "PNG");
+}
+
+QJsonObject manifest(const QString& path)
+{
+    FileZipReader zip(path);
+    QByteArray bytes;
+    if (!zip.read(kManifestEntry, bytes))
+        return {};
+    return QJsonDocument::fromJson(bytes).object();
 }
 
 std::unique_ptr<Document> load(const QString& path, QString* error)

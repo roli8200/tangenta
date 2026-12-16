@@ -1,0 +1,315 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Weihnachtsmarkt.vte",
+  "sourceHash": "6cb7673f8bc7170e",
+  "language": "fr",
+  "title": {
+    "source": "Plakat Weihnachtsmarkt",
+    "translation": "Affiche – Marché de Noël"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 14 pt fett Sperrung 400 #D8B36A"
+      ],
+      "source": [
+        "ADVENTSZAUBER IN DER ALTSTADT"
+      ],
+      "translation": [
+        "MAGIE DE L’AVENT EN VIEILLE VILLE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 71 pt fett #F7EFDF"
+      ],
+      "source": [
+        "Weihnachtsmarkt"
+      ],
+      "translation": [
+        "Marché de Noël"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Cinzel 26 pt Sperrung 600 #D8B36A"
+      ],
+      "source": [
+        "TALWIL"
+      ],
+      "translation": [
+        "MONTVAL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 19 pt fett Sperrung 120 #F7EFDF"
+      ],
+      "source": [
+        "FREITAG 3. BIS SONNTAG 12. DEZEMBER"
+      ],
+      "translation": [
+        "DU VENDREDI 3 AU DIMANCHE 12 DÉCEMBRE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 13 pt #D8B36A"
+      ],
+      "source": [
+        "Montag bis Freitag 16 – 21 Uhr  ·  Samstag und Sonntag 11 – 21 Uhr"
+      ],
+      "translation": [
+        "Lundi à vendredi 16 h – 21 h  ·  samedi et dimanche 11 h – 21 h"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Höhepunkte",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 11.5 pt #A9BFB4"
+      ],
+      "source": [
+        "60 Stände · Kerzenziehen · Samichlaus am 5. Dezember · Krippenspiel · Glühwein und Marroni"
+      ],
+      "translation": [
+        "60 stands · Atelier bougies · Saint-Nicolas le 5 décembre · Crèche vivante · Vin chaud et marrons"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Raleway 11.5 pt fett Sperrung 80 #D8B36A"
+      ],
+      "source": [
+        "weihnachtsmarkt-talwil.ch"
+      ],
+      "translation": [
+        "marche-noel-montval.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Affiche",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sternenhimmel",
+      "kind": "name",
+      "page": 1,
+      "source": "Sternenhimmel",
+      "translation": "Ciel étoilé",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Funkeln",
+      "kind": "name",
+      "page": 1,
+      "source": "Funkeln",
+      "translation": "Scintillement",
+      "info": "Kurve (26×)"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Ligne d’en-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Lieu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bogen Schatten",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen Schatten",
+      "translation": "Ombre de l’arche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bogenfenster",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenfenster",
+      "translation": "Fenêtre en arche",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Fensterform",
+      "kind": "name",
+      "page": 1,
+      "source": "Fensterform",
+      "translation": "Forme de fenêtre",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto Weihnachtsmarkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Weihnachtsmarkt",
+      "translation": "Photo marché de Noël",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Goldrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldrahmen",
+      "translation": "Cadre doré",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern oben",
+      "translation": "Étoile haut",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fussflaeche",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussflaeche",
+      "translation": "Zone de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Heures d’ouverture",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Höhepunkte",
+      "kind": "name",
+      "page": 1,
+      "source": "Höhepunkte",
+      "translation": "Temps forts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    }
+  ]
+}

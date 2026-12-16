@@ -1,0 +1,1252 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Autogarage-Service.vte",
+  "sourceHash": "e3637bae90eb1032",
+  "language": "en",
+  "title": {
+    "source": "Flyer Autogarage (Winter-Check, Preise)",
+    "translation": "Car garage service flyer (winter check, prices)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Signet B",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 13 pt #FFFFFF"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 9.5 pt #FFFFFF"
+      ],
+      "source": [
+        "GARAGE BÜHLER"
+      ],
+      "translation": [
+        "GARAGE BÜHLER"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 5.6 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "SERVICE · REIFEN · CARROSSERIE"
+      ],
+      "translation": [
+        "SERVICE · TYRES · BODYWORK"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Preis 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed SemiBold 7.5 pt Sperrung 150 #FFFFFF"
+      ],
+      "source": [
+        "NUR"
+      ],
+      "translation": [
+        "ONLY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 19 pt #FFFFFF"
+      ],
+      "source": [
+        "89.–"
+      ],
+      "translation": [
+        "89.–"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Preis 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6.6 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF statt 129.–"
+      ],
+      "translation": [
+        "CHF instead of 129.–"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9 pt fett Sperrung 260 #D7263D"
+      ],
+      "source": [
+        "WINTER-CHECK"
+      ],
+      "translation": [
+        "WINTER CHECK"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 22 pt #FFFFFF"
+      ],
+      "source": [
+        "Fit für Schnee"
+      ],
+      "translation": [
+        "Ready for snow"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 22 pt #FFFFFF"
+      ],
+      "source": [
+        "und Eis."
+      ],
+      "translation": [
+        "and ice."
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Einleitung",
+      "info": "Mengentext 124×12 mm",
+      "runs": [
+        "Barlow Semi Condensed 9 pt #C9CDD2"
+      ],
+      "source": [
+        "Radwechsel und 15-Punkte-Sicherheitscheck in einem Termin – Sie warten bei einem Kaffee oder nehmen unser Ersatzauto."
+      ],
+      "translation": [
+        "Wheel change and 15-point safety check in one appointment – enjoy a coffee while you wait or take our courtesy car."
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Prüfpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed SemiBold 9 pt #FFFFFF"
+      ],
+      "source": [
+        "Radwechsel & Auswuchten"
+      ],
+      "translation": [
+        "Wheel change & balancing"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Prüfpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed SemiBold 9 pt #FFFFFF"
+      ],
+      "source": [
+        "Bremsen & Stossdämpfer"
+      ],
+      "translation": [
+        "Brakes & shock absorbers"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Prüfpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed SemiBold 9 pt #FFFFFF"
+      ],
+      "source": [
+        "Batterie & Beleuchtung"
+      ],
+      "translation": [
+        "Battery & lights"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Prüfpunkt",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed SemiBold 9 pt #FFFFFF"
+      ],
+      "source": [
+        "Frostschutz & Wischer"
+      ],
+      "translation": [
+        "Antifreeze & wipers"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 13 pt #FFFFFF"
+      ],
+      "source": [
+        "052 555 18 50"
+      ],
+      "translation": [
+        "052 555 18 50"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Online 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed SemiBold 7.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Termin online buchen"
+      ],
+      "translation": [
+        "Book online"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Online 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 7.6 pt #FFFFFF"
+      ],
+      "source": [
+        "garage-buehler.ch"
+      ],
+      "translation": [
+        "garage-buehler.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Signet B",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 13 pt #FFFFFF"
+      ],
+      "source": [
+        "B"
+      ],
+      "translation": [
+        "B"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 9.5 pt #1A1D21"
+      ],
+      "source": [
+        "GARAGE BÜHLER"
+      ],
+      "translation": [
+        "GARAGE BÜHLER"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 5.6 pt Sperrung 120 #1A1D21"
+      ],
+      "source": [
+        "SERVICE · REIFEN · CARROSSERIE"
+      ],
+      "translation": [
+        "SERVICE · TYRES · BODYWORK"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 16 pt #1A1D21"
+      ],
+      "source": [
+        "Unsere Preise"
+      ],
+      "translation": [
+        "Our prices"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 8 pt #62686F"
+      ],
+      "source": [
+        "Alle Preise in CHF inkl. MWST, für Personenwagen bis 2,5 t."
+      ],
+      "translation": [
+        "All prices in CHF incl. VAT, for passenger cars up to 2.5 t."
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Radwechsel inkl. Auswuchten"
+      ],
+      "translation": [
+        "Wheel change incl. balancing"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "69.–"
+      ],
+      "translation": [
+        "69.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Reifenhotel pro Saison (4 Räder)"
+      ],
+      "translation": [
+        "Tyre storage per season (4 wheels)"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "60.–"
+      ],
+      "translation": [
+        "60.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Winter-Check mit Radwechsel"
+      ],
+      "translation": [
+        "Winter check with wheel change"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #D7263D"
+      ],
+      "source": [
+        "89.–"
+      ],
+      "translation": [
+        "89.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Ölwechsel inkl. Filter"
+      ],
+      "translation": [
+        "Oil change incl. filter"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "ab 129.–"
+      ],
+      "translation": [
+        "from 129.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Klimaanlagen-Service"
+      ],
+      "translation": [
+        "Air-conditioning service"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "149.–"
+      ],
+      "translation": [
+        "149.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Bremsflüssigkeit ersetzen"
+      ],
+      "translation": [
+        "Brake fluid replacement"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "95.–"
+      ],
+      "translation": [
+        "95.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "MFK-Vorbereitung und Vorführung"
+      ],
+      "translation": [
+        "Preparation and presentation for inspection"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "ab 180.–"
+      ],
+      "translation": [
+        "from 180.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed Medium 9.6 pt #1A1D21"
+      ],
+      "source": [
+        "Scheibenreparatur (Steinschlag)"
+      ],
+      "translation": [
+        "Windscreen repair (stone chip)"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 9.6 pt fett #1A1D21"
+      ],
+      "source": [
+        "ab 90.–"
+      ],
+      "translation": [
+        "from 90.–"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Info Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Russo One 10.5 pt #1A1D21"
+      ],
+      "source": [
+        "Gut zu wissen"
+      ],
+      "translation": [
+        "Good to know"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Info",
+      "info": "Mengentext 53×9 mm",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #1A1D21"
+      ],
+      "source": [
+        "Gratis Ersatzwagen bei Service ab CHF 300.–"
+      ],
+      "translation": [
+        "Free loan car for services from CHF 300.–"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Info",
+      "info": "Mengentext 53×9 mm",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #1A1D21"
+      ],
+      "source": [
+        "Reifen aller Marken zu fairen Preisen"
+      ],
+      "translation": [
+        "Tyres of all brands at fair prices"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Info",
+      "info": "Mengentext 53×9 mm",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #1A1D21"
+      ],
+      "source": [
+        "Hol- und Bringdienst in der Region"
+      ],
+      "translation": [
+        "Pick-up and delivery service in the region"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Info",
+      "info": "Mengentext 53×9 mm",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #1A1D21"
+      ],
+      "source": [
+        "Alle Marken – auch Elektro und Hybrid"
+      ],
+      "translation": [
+        "All makes – including electric and hybrid"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zeiten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6.8 pt fett Sperrung 160 #9AA1A8"
+      ],
+      "source": [
+        "ÖFFNUNGSZEITEN"
+      ],
+      "translation": [
+        "OPENING HOURS"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zeiten 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Mo–Fr 7.30–12.00 · 13.15–18.00"
+      ],
+      "translation": [
+        "Mon–Fri 7:30–12:00 · 13:15–18:00"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zeiten 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Sa 8.00–12.00 (Reifensaison)"
+      ],
+      "translation": [
+        "Sat 8:00–12:00 (tyre season)"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 6.8 pt fett Sperrung 160 #9AA1A8"
+      ],
+      "source": [
+        "GARAGE BÜHLER AG"
+      ],
+      "translation": [
+        "GARAGE BÜHLER LTD"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Industriestrasse 22"
+      ],
+      "translation": [
+        "Industriestrasse 22"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "8998 Lindenegg"
+      ],
+      "translation": [
+        "8998 Lindenegg"
+      ]
+    },
+    {
+      "key": "qr/82/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Termin",
+      "info": "QR-Code (url): url",
+      "source": "https://www.garage-buehler.ch/termin",
+      "translation": "https://www.garage-buehler.ch/appointment"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/garage-werkstatt",
+      "kind": "name",
+      "page": 1,
+      "source": "garage-werkstatt",
+      "translation": "garage-workshop",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung",
+      "translation": "Darkening",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet",
+      "translation": "Emblem",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Signet B",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet B",
+      "translation": "Emblem B",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Logo name",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Tagline",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Schräge",
+      "kind": "name",
+      "page": 1,
+      "source": "Schräge",
+      "translation": "Diagonal",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Schräge Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schräge Linie",
+      "translation": "Diagonal line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Preis Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis Kreis",
+      "translation": "Price circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Preis 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis 1",
+      "translation": "Price 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Price",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Preis 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis 2",
+      "translation": "Price 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Intro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken",
+      "translation": "Tick",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Prüfpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Prüfpunkt",
+      "translation": "Check item",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Phone",
+      "info": "Kurve, Text (2×)"
+    },
+    {
+      "key": "name/Online 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Online 1",
+      "translation": "Online 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Online 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Online 2",
+      "translation": "Online 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopf",
+      "translation": "Header",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeilenhintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeilenhintergrund",
+      "translation": "Row background",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 2,
+      "source": "Leistung",
+      "translation": "Service",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Winterreifen",
+      "kind": "name",
+      "page": 2,
+      "source": "Winterreifen",
+      "translation": "Winter tyres",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Info Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Titel",
+      "translation": "Info title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 2,
+      "source": "Punkt",
+      "translation": "Dot",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Info",
+      "kind": "name",
+      "page": 2,
+      "source": "Info",
+      "translation": "Info",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 2,
+      "source": "Fuss",
+      "translation": "Footer",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeiten Label",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiten Label",
+      "translation": "Hours label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiten 1",
+      "translation": "Hours 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiten 2",
+      "translation": "Hours 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse Label",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse Label",
+      "translation": "Address label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse 1",
+      "translation": "Address 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse 2",
+      "translation": "Address 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Feld",
+      "translation": "QR box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Termin",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Termin",
+      "translation": "QR appointment",
+      "info": "QR-Code"
+    },
+    {
+      "key": "style/paragraph/Preiszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Preiszeile",
+      "translation": "Price row"
+    }
+  ]
+}

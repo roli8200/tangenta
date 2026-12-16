@@ -1,0 +1,1031 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Portfolio-Gestaltung.vte",
+ "sourceHash": "65aceaa2329be1da",
+ "language": "it",
+ "title": {
+  "source": "Bewerbungsportfolio Gestaltung (4 Seiten)",
+  "translation": "Portfolio di candidatura – Grafica (4 pagine)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titel",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Inter 8.4 pt fett Sperrung 240 #e03a1e"
+   ],
+   "source": [
+    "BEWERBUNGSPORTFOLIO [YYYY]"
+   ],
+   "translation": [
+    "PORTFOLIO DI CANDIDATURA [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titel",
+   "object": "Vorname",
+   "info": "Grafiktext",
+   "runs": [
+    "Big Shoulders 118 pt fett #151515"
+   ],
+   "source": [
+    "LINA"
+   ],
+   "translation": [
+    "LINA"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titel",
+   "object": "Nachname",
+   "info": "Grafiktext",
+   "runs": [
+    "Big Shoulders 118 pt fett #151515"
+   ],
+   "source": [
+    "GRAF"
+   ],
+   "translation": [
+    "RIVA"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titel",
+   "object": "Fachrichtung",
+   "info": "Mengentext 118×20 mm",
+   "runs": [
+    "Inter 13 pt #151515"
+   ],
+   "source": [
+    "Grafikdesign für Verpackung, Plakat und Buch"
+   ],
+   "translation": [
+    "Grafica per imballaggi, manifesti e libri"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Kontakt",
+   "info": "Mengentext 82×30 mm",
+   "runs": [
+    "Inter 8 pt fett Sperrung 200 #e03a1e"
+   ],
+   "source": [
+    "KONTAKT"
+   ],
+   "translation": [
+    "CONTATTO"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/15/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Kontakt",
+   "info": "Mengentext 82×30 mm",
+   "runs": [
+    "Inter 9.4 pt #151515"
+   ],
+   "source": [
+    "079 284 61 30"
+   ],
+   "translation": [
+    "079 284 61 30"
+   ]
+  },
+  {
+   "key": "text/15/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Kontakt",
+   "info": "Mengentext 82×30 mm",
+   "runs": [
+    "Inter 9.4 pt #151515"
+   ],
+   "source": [
+    "lina.graf@beispielpost.ch"
+   ],
+   "translation": [
+    "lina.riva@esempio-posta.ch"
+   ]
+  },
+  {
+   "key": "text/15/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Kontakt",
+   "info": "Mengentext 82×30 mm",
+   "runs": [
+    "Inter 9.4 pt #151515"
+   ],
+   "source": [
+    "linagraf.ch"
+   ],
+   "translation": [
+    "linariva.ch"
+   ]
+  },
+  {
+   "key": "qr/16/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "QR-Code Portfolio",
+   "info": "QR-Code (url): url",
+   "source": "https://linagraf.ch",
+   "translation": "https://linariva.ch"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Big Shoulders 46 pt fett #151515"
+   ],
+   "source": [
+    "ÜBER MICH"
+   ],
+   "translation": [
+    "CHI SONO"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Einleitung",
+   "info": "Mengentext 82×70 mm",
+   "runs": [
+    "Inter 9.6 pt #151515"
+   ],
+   "source": [
+    "Ich bin Grafikerin mit einer Vorliebe für klare Formen, starke Farben und gutes Material. Am liebsten arbeite ich dort, wo ein Gegenstand entsteht: auf dem Plakat an der Wand, auf der Schachtel im Regal, auf dem Buch in der Hand."
+   ],
+   "translation": [
+    "Sono una grafica che ama le forme chiare, i colori decisi e i buoni materiali. Lavoro volentieri dove un oggetto prende forma: il manifesto sul muro, la scatola sullo scaffale, il libro in mano."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/18/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Einleitung",
+   "info": "Mengentext 82×70 mm",
+   "runs": [
+    "Inter 9.6 pt #151515"
+   ],
+   "source": [
+    "Nach der Lehre als Grafikerin und dem Studium in Visueller Kommunikation habe ich drei Jahre in einem Gestaltungsbüro gearbeitet. Heute suche ich eine Stelle in einem Team, das Marken mit Sorgfalt und Mut entwickelt."
+   ],
+   "translation": [
+    "Dopo il tirocinio come grafica e gli studi in comunicazione visiva ho lavorato tre anni in uno studio di design. Oggi cerco un team che sviluppi marchi con cura e coraggio."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Titel Werdegang",
+   "info": "Grafiktext",
+   "runs": [
+    "Inter 8 pt fett Sperrung 200 #e03a1e"
+   ],
+   "source": [
+    "WERDEGANG"
+   ],
+   "translation": [
+    "PERCORSO"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 8.6 pt fett #e03a1e"
+   ],
+   "source": [
+    "seit 2023"
+   ],
+   "translation": [
+    "dal 2023"
+   ],
+   "style": "Werdegang Jahr"
+  },
+  {
+   "key": "text/20/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Grafikerin, Atelier Nordlicht, Seewil"
+   ],
+   "translation": [
+    "Grafica, Atelier Aurora, Mendrisio"
+   ],
+   "style": "Werdegang Text"
+  },
+  {
+   "key": "text/20/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 8.6 pt fett #e03a1e"
+   ],
+   "source": [
+    "2020 – 2023"
+   ],
+   "translation": [
+    "2020 – 2023"
+   ],
+   "style": "Werdegang Jahr"
+  },
+  {
+   "key": "text/20/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Bachelor Visuelle Kommunikation, Hochschule der Künste Aarbrugg"
+   ],
+   "translation": [
+    "Bachelor in comunicazione visiva, Scuola d’arte del Ceresio"
+   ],
+   "style": "Werdegang Text"
+  },
+  {
+   "key": "text/20/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 8.6 pt fett #e03a1e"
+   ],
+   "source": [
+    "2016 – 2020"
+   ],
+   "translation": [
+    "2016 – 2020"
+   ],
+   "style": "Werdegang Jahr"
+  },
+  {
+   "key": "text/20/5",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Lehre als Grafikerin EFZ, Druckerei Lindenhof, Bergmatt"
+   ],
+   "translation": [
+    "Tirocinio di grafica AFC, Tipografia Al Tiglio, Locarno"
+   ],
+   "style": "Werdegang Text"
+  },
+  {
+   "key": "text/20/6",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 8.6 pt fett #e03a1e"
+   ],
+   "source": [
+    "2024"
+   ],
+   "translation": [
+    "2024"
+   ],
+   "style": "Werdegang Jahr"
+  },
+  {
+   "key": "text/20/7",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Werdegang",
+   "info": "Mengentext 66×80 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Auszeichnung Nachwuchspreis Plakat, Stadt Seewil"
+   ],
+   "translation": [
+    "Premio giovani talenti manifesto, Città di Mendrisio"
+   ],
+   "style": "Werdegang Text"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Titel Stärken",
+   "info": "Grafiktext",
+   "runs": [
+    "Inter 8 pt fett Sperrung 200 #e03a1e"
+   ],
+   "source": [
+    "STÄRKEN"
+   ],
+   "translation": [
+    "PUNTI DI FORZA"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Über mich",
+   "object": "Stärken",
+   "info": "Mengentext 66×30 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Typografie, Verpackung, Siebdruck, Bildsprache, Druckvorstufe"
+   ],
+   "translation": [
+    "Tipografia, imballaggio, serigrafia, linguaggio visivo, prestampa"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Projektnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Inter 8 pt fett Sperrung 200 #e03a1e"
+   ],
+   "source": [
+    "PROJEKT 03"
+   ],
+   "translation": [
+    "PROGETTO 03"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Projekttitel",
+   "info": "Mengentext 92×36 mm",
+   "runs": [
+    "Big Shoulders 42 pt fett #151515"
+   ],
+   "source": [
+    "KLANG IM PARK"
+   ],
+   "translation": [
+    "SUONI AL PARCO"
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Projektangaben",
+   "info": "Mengentext 92×10 mm",
+   "runs": [
+    "Inter 9.4 pt #5c5a57"
+   ],
+   "source": [
+    "Plakatserie für ein Sommerfestival · Siebdruck · 2025"
+   ],
+   "translation": [
+    "Serie di manifesti per un festival estivo · serigrafia · 2025"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Aufgabe",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Big Shoulders 17 pt fett #e03a1e"
+   ],
+   "source": [
+    "Aufgabe"
+   ],
+   "translation": [
+    "Compito"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/35/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Aufgabe",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Ein kleines Musikfestival im Stadtpark sucht einen Auftritt, der auch ohne grosses Werbebudget auffällt – an Bauzäunen, in Cafés und im Netz."
+   ],
+   "translation": [
+    "Un piccolo festival musicale nel parco cittadino vuole farsi notare senza un grande budget: sulle recinzioni, nei caffè e online."
+   ],
+   "style": "Spaltentext"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Lösung",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Big Shoulders 17 pt fett #e03a1e"
+   ],
+   "source": [
+    "Lösung"
+   ],
+   "translation": [
+    "Soluzione"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/36/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Lösung",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Drei Grundformen stehen für drei Bühnen. Rot, Schwarz und Papierweiss tragen die ganze Serie; jedes Plakat wird von Hand im Siebdruck gedruckt."
+   ],
+   "translation": [
+    "Tre forme di base per tre palchi. Rosso, nero e bianco carta reggono l’intera serie; ogni manifesto è stampato a mano in serigrafia."
+   ],
+   "style": "Spaltentext"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Ergebnis",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Big Shoulders 17 pt fett #e03a1e"
+   ],
+   "source": [
+    "Ergebnis"
+   ],
+   "translation": [
+    "Risultato"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/37/1",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Projekt Plakat",
+   "object": "Ergebnis",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Zwölf Motive in 400 Exemplaren, alle Plakate verkauft, Festival ausverkauft und Nachwuchspreis Plakat der Stadt Seewil."
+   ],
+   "translation": [
+    "Dodici soggetti in 400 copie, tutti i manifesti venduti, festival esaurito e premio giovani talenti della Città di Mendrisio."
+   ],
+   "style": "Spaltentext"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Projektnummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Inter 8 pt fett Sperrung 200 #e03a1e"
+   ],
+   "source": [
+    "PROJEKT 04"
+   ],
+   "translation": [
+    "PROGETTO 04"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Projekttitel",
+   "info": "Mengentext 92×36 mm",
+   "runs": [
+    "Big Shoulders 42 pt fett #151515"
+   ],
+   "source": [
+    "FELDKRAUT"
+   ],
+   "translation": [
+    "ERBA DI CAMPO"
+   ]
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Projektangaben",
+   "info": "Mengentext 92×10 mm",
+   "runs": [
+    "Inter 9.4 pt #5c5a57"
+   ],
+   "source": [
+    "Verpackungsreihe für Kräutertee · 2024"
+   ],
+   "translation": [
+    "Linea di confezioni per tisane · 2024"
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Aufgabe",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Big Shoulders 17 pt fett #e03a1e"
+   ],
+   "source": [
+    "Aufgabe"
+   ],
+   "translation": [
+    "Compito"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/50/1",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Aufgabe",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Eine junge Teemanufaktur möchte ihre sechs Mischungen im Fachhandel zeigen, mit wenig Material und ohne Kunststoff."
+   ],
+   "translation": [
+    "Una giovane manifattura di tè vuole presentare le sue sei miscele nei negozi specializzati, con poco materiale e senza plastica."
+   ],
+   "style": "Spaltentext"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Lösung",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Big Shoulders 17 pt fett #e03a1e"
+   ],
+   "source": [
+    "Lösung"
+   ],
+   "translation": [
+    "Soluzione"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/51/1",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Lösung",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Faltschachteln aus Graskarton mit Prägung, ein Muster je Sorte und eine Farbe für alle. Die Gläser für den Laden nehmen die Formen auf."
+   ],
+   "translation": [
+    "Scatole pieghevoli in cartone d’erba goffrato, un motivo per miscela e un colore per tutte. I vasetti per il negozio riprendono le forme."
+   ],
+   "style": "Spaltentext"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Ergebnis",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Big Shoulders 17 pt fett #e03a1e"
+   ],
+   "source": [
+    "Ergebnis"
+   ],
+   "translation": [
+    "Risultato"
+   ],
+   "style": "Spaltentitel"
+  },
+  {
+   "key": "text/52/1",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Projekt Verpackung",
+   "object": "Ergebnis",
+   "info": "Mengentext 92×32 mm",
+   "runs": [
+    "Inter 9.2 pt #151515"
+   ],
+   "source": [
+    "Verkauf im ersten Jahr verdoppelt, zwanzig neue Läden und eine Serie, die sich einfach um weitere Sorten erweitern lässt."
+   ],
+   "translation": [
+    "Vendite raddoppiate nel primo anno, venti nuovi negozi e una serie facile da ampliare con nuove miscele."
+   ],
+   "style": "Spaltentext"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Seite, Text (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Bild Buchumschläge",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Buchumschläge",
+   "translation": "Immagine copertine",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Tipo di documento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Vorname",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorname",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Nachname",
+   "kind": "name",
+   "page": 1,
+   "source": "Nachname",
+   "translation": "Cognome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Tratto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fachrichtung",
+   "kind": "name",
+   "page": 1,
+   "source": "Fachrichtung",
+   "translation": "Specializzazione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numero di pagina",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Über mich",
+   "kind": "name",
+   "page": 2,
+   "source": "Über mich",
+   "translation": "Chi sono",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Porträt",
+   "kind": "name",
+   "page": 2,
+   "source": "Porträt",
+   "translation": "Ritratto",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie",
+   "translation": "Linea",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Portfolio",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Portfolio",
+   "translation": "Codice QR portfolio",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Einleitung",
+   "translation": "Introduzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel Werdegang",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Werdegang",
+   "translation": "Titolo percorso",
+   "info": "Text"
+  },
+  {
+   "key": "name/Werdegang",
+   "kind": "name",
+   "page": 2,
+   "source": "Werdegang",
+   "translation": "Percorso",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel Stärken",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Stärken",
+   "translation": "Titolo punti di forza",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stärken",
+   "kind": "name",
+   "page": 2,
+   "source": "Stärken",
+   "translation": "Punti di forza",
+   "info": "Text"
+  },
+  {
+   "key": "name/Projekt Plakat",
+   "kind": "name",
+   "page": 3,
+   "source": "Projekt Plakat",
+   "translation": "Progetto manifesto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild gross",
+   "kind": "name",
+   "page": 3,
+   "source": "Bild gross",
+   "translation": "Immagine grande",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "names/Bild klein {}",
+   "kind": "names",
+   "page": 3,
+   "source": "Bild klein {}",
+   "translation": "Immagine piccola {}",
+   "info": "Namensmuster für 6 Objekte (Bild klein 1 … Bild klein 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Projektnummer",
+   "kind": "name",
+   "page": 3,
+   "source": "Projektnummer",
+   "translation": "Numero progetto",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Projekttitel",
+   "kind": "name",
+   "page": 3,
+   "source": "Projekttitel",
+   "translation": "Titolo progetto",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Projektangaben",
+   "kind": "name",
+   "page": 3,
+   "source": "Projektangaben",
+   "translation": "Dettagli progetto",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Aufgabe",
+   "kind": "name",
+   "page": 3,
+   "source": "Aufgabe",
+   "translation": "Compito",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Lösung",
+   "kind": "name",
+   "page": 3,
+   "source": "Lösung",
+   "translation": "Soluzione",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Ergebnis",
+   "kind": "name",
+   "page": 3,
+   "source": "Ergebnis",
+   "translation": "Risultato",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Projekt Verpackung",
+   "kind": "name",
+   "page": 4,
+   "source": "Projekt Verpackung",
+   "translation": "Progetto imballaggio",
+   "info": "Seite"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Kleintitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kleintitel",
+   "translation": "Titoletto"
+  },
+  {
+   "key": "style/paragraph/Spaltentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spaltentitel",
+   "translation": "Titolo colonna"
+  },
+  {
+   "key": "style/paragraph/Spaltentext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spaltentext",
+   "translation": "Testo colonna"
+  },
+  {
+   "key": "style/paragraph/Werdegang Jahr",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Werdegang Jahr",
+   "translation": "Anno percorso"
+  },
+  {
+   "key": "style/paragraph/Werdegang Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Werdegang Text",
+   "translation": "Testo percorso"
+  }
+ ]
+}

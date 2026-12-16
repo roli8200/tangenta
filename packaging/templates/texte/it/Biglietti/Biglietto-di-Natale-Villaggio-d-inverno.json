@@ -1,0 +1,317 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Weihnachtskarte-Winterdorf.vte",
+  "sourceHash": "558580eff36f5c9c",
+  "language": "it",
+  "title": {
+    "source": "Weihnachtskarte Winterdorf",
+    "translation": "Biglietto di Natale – Villaggio d’inverno"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Frohe",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 30 pt #FFFFFF"
+      ],
+      "source": [
+        "Frohe"
+      ],
+      "translation": [
+        "Buon"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Weihnachten",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 30 pt #FFFFFF"
+      ],
+      "source": [
+        "Weihnachten"
+      ],
+      "translation": [
+        "Natale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Neues Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 6 pt fett Sperrung 240 #D9B26A"
+      ],
+      "source": [
+        "UND EIN GUTES NEUES JAHR"
+      ],
+      "translation": [
+        "E FELICE ANNO NUOVO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 18 pt #7B1E2B"
+      ],
+      "source": [
+        "Von Herzen frohe Festtage"
+      ],
+      "translation": [
+        "Buone feste di cuore"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Mengentext 102×30 mm",
+      "runs": [
+        "Figtree 8 pt #3A2A2C"
+      ],
+      "source": [
+        "Wir wünschen euch eine besinnliche Adventszeit, ruhige Weihnachtstage im Kreise eurer Liebsten und für das neue Jahr viel Gesundheit, Glück und Zuversicht."
+      ],
+      "translation": [
+        "Vi auguriamo un Avvento sereno, giorni di Natale tranquilli insieme ai vostri cari e per il nuovo anno tanta salute, felicità e fiducia."
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "DM Serif Display 14 pt kursiv #7B1E2B"
+      ],
+      "source": [
+        "Familie Brändli"
+      ],
+      "translation": [
+        "Famiglia Pedrazzini"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 5.8 pt fett Sperrung 260 #8A7B78"
+      ],
+      "source": [
+        "WEIHNACHTEN [YYYY]"
+      ],
+      "translation": [
+        "NATALE [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Goldbogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldbogen",
+      "translation": "Arco dorato",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bild im Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild im Bogen",
+      "translation": "Immagine nell’arco",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bogenfenster",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenfenster",
+      "translation": "Finestra ad arco",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Winterdorf",
+      "kind": "name",
+      "page": 1,
+      "source": "Winterdorf",
+      "translation": "Villaggio d’inverno",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stern gross",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern gross",
+      "translation": "Stella grande",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern",
+      "translation": "Stella",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Frohe",
+      "kind": "name",
+      "page": 1,
+      "source": "Frohe",
+      "translation": "Buon",
+      "info": "Text"
+    },
+    {
+      "key": "name/Weihnachten",
+      "kind": "name",
+      "page": 1,
+      "source": "Weihnachten",
+      "translation": "Natale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Neues Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Neues Jahr",
+      "translation": "Anno nuovo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 2,
+      "source": "Papier",
+      "translation": "Carta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rand links",
+      "kind": "name",
+      "page": 2,
+      "source": "Rand links",
+      "translation": "Bordo sinistro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Messaggio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 2,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahr",
+      "translation": "Anno",
+      "info": "Text"
+    }
+  ]
+}

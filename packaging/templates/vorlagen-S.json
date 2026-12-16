@@ -1,0 +1,355 @@
+[
+ {
+  "plan_id": "S01",
+  "datei": "de/Büro/Mindmap-Quartierfest.vte",
+  "titel_de": "Mindmap Quartierfest",
+  "titel_en": "Mind map: neighbourhood party",
+  "titel_fr": "Carte mentale – Fête de quartier",
+  "titel_it": "Mappa mentale – Festa di quartiere",
+  "dateien": {
+   "en": "en/Office/Mind-Map-Neighbourhood-Party.vte",
+   "fr": "fr/Bureau/Carte-mentale-Fete-de-quartier.vte",
+   "it": "it/Ufficio/Mappa-mentale-Festa-di-quartiere.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Gloria Hallelujah",
+   "Nunito"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Mindmap/Konzept-Karten, Canva Whiteboards, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S02",
+  "datei": "de/Plakate/Zeitstrahl-Firmengeschichte.vte",
+  "titel_de": "Zeitstrahl Firmengeschichte",
+  "titel_en": "Company history timeline",
+  "titel_fr": "Frise chronologique – Histoire d’entreprise",
+  "titel_it": "Linea del tempo – Storia aziendale",
+  "dateien": {
+   "en": "en/Posters/Timeline-Company-History.vte",
+   "fr": "fr/Affiches/Frise-chronologique-Histoire-entreprise.vte",
+   "it": "it/Manifesti/Linea-del-tempo-Storia-aziendale.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Barlow",
+   "Libre Baskerville"
+  ],
+  "bilder": [
+   {
+    "datei": "s02-1927.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic vintage photograph, sepia toned, fine film grain, soft focus edges, slightly faded. 1920s. Interior of a tiny village carpentry workshop in Switzerland: a carpenter in a leather apron and flat cap, seen from the side, planing a long board on a heavy wooden workbench, hand saws and planes hanging on the plank wall, wood shavings on the floor, light falling through a small window. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-1946.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic vintage photograph, sepia toned, fine film grain, soft focus edges, slightly faded. 1940s black and white with warm sepia tint. Two carpenters seen from behind and side carrying a large freshly made wooden farmhouse door into a timber workshop, an early belt-driven band saw in the background, sawdust in the air, daylight from the open barn door. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-1958.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic vintage photograph, sepia toned, fine film grain, soft focus edges, slightly faded. 1950s. A young apprentice carpenter seen from the side carefully fitting a drawer into a solid wood chest of drawers on a workbench, an older master carpenter watching from behind, clamps and wood glue pots, warm workshop light. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-1968.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic late 1960s colour photograph with faded warm Kodachrome colours and soft grain. Exterior of a newly built simple timber workshop hall with large wooden sliding doors and stacked sawn boards drying under a roof overhang, green meadow and wooded hills behind, a small 1960s delivery van without any lettering parked in front, summer light. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-1979.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Authentic late 1970s colour photograph with warm faded tones and soft grain. A newly installed fitted kitchen with solid oak cabinet fronts, orange-brown tiles, a carpenter seen from behind adjusting a cabinet door hinge with a screwdriver, typical 1970s Swiss home interior, daylight. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-1994.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: 1990s colour photograph, slightly soft with mild grain and natural colours. A carpenter seen from behind operating a large industrial CNC wood router machine cutting a panel in a bright workshop hall, safety glasses, sawdust extraction pipes, stacked plywood boards. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-2008.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Crisp digital photograph from the 2000s, natural colours. Two carpenters seen from behind mounting a large wooden window frame with triple glazing into a new timber frame house facade on a building site, scaffolding, blue sky, warm sunlight. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s02-2027.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Modern bright editorial photograph. A contemporary sustainable carpentry workshop with large windows, light oak and walnut furniture pieces in progress, a young woman carpenter seen from the side sanding a curved walnut chair, a colleague in the background at a modern workbench, warm daylight, clean and inviting. Fictional people only, nobody resembles a real or famous person, faces not recognisable. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Timelines, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S03",
+  "datei": "de/Büro/Organigramm-Firma.vte",
+  "titel_de": "Organigramm",
+  "titel_en": "Organisation chart",
+  "titel_fr": "Organigramme – Entreprise",
+  "titel_it": "Organigramma – Azienda",
+  "dateien": {
+   "en": "en/Office/Organisation-Chart-Company.vte",
+   "fr": "fr/Bureau/Organigramme-Entreprise.vte",
+   "it": "it/Ufficio/Organigramma-Azienda.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Public Sans"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Whiteboards/Diagramme, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S04",
+  "datei": "de/Büro/Storyboard-Video.vte",
+  "titel_de": "Storyboard Video (2 Seiten)",
+  "titel_en": "Video storyboard (2 pages)",
+  "titel_fr": "Storyboard vidéo (2 pages)",
+  "titel_it": "Storyboard video (2 pagine)",
+  "dateien": {
+   "en": "en/Office/Storyboard-Video.vte",
+   "fr": "fr/Bureau/Storyboard-Video.vte",
+   "it": "it/Ufficio/Storyboard-Video.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Handlee",
+   "Source Code Pro"
+  ],
+  "bilder": [
+   {
+    "datei": "s04-1.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rough storyboard sketch in graphite pencil on plain white paper, loose confident lines and hatching, light grey shading, cinematic framing, simple and readable, white margins, no frame lines. Establishing wide shot: a winding gravel trail through a tall mixed forest in early morning, sun rays falling through the trees, a lone cyclist small in the distance riding towards the viewer. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s04-2.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rough storyboard sketch in graphite pencil on plain white paper, loose confident lines and hatching, light grey shading, cinematic framing, simple and readable, white margins, no frame lines. Close-up: two hands tightening the strap of a cycling helmet under the chin, the rider's face out of frame, forest blurred in the background. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s04-3.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rough storyboard sketch in graphite pencil on plain white paper, loose confident lines and hatching, light grey shading, cinematic framing, simple and readable, white margins, no frame lines. Medium shot from behind: a cyclist on a trekking bicycle riding along a forest trail between ferns and tree trunks, motion lines suggesting speed. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s04-4.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rough storyboard sketch in graphite pencil on plain white paper, loose confident lines and hatching, light grey shading, cinematic framing, simple and readable, white margins, no frame lines. Low angle close-up: the front wheel of a bicycle rolling through a shallow forest stream, water splashing to both sides, small stones in the foreground. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s04-5.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rough storyboard sketch in graphite pencil on plain white paper, loose confident lines and hatching, light grey shading, cinematic framing, simple and readable, white margins, no frame lines. Wide shot: a cyclist seen from behind standing next to the bicycle on a hilltop clearing at the edge of the forest, looking out over a wide valley with a lake and distant mountains. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s04-6.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Rough storyboard sketch in graphite pencil on plain white paper, loose confident lines and hatching, light grey shading, cinematic framing, simple and readable, white margins, no frame lines. Final shot: a bicycle leaning against a large tree trunk next to a simple wooden bench in a sunny forest clearing, calm composition with empty space in the upper right for a title. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Storyboards, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S05",
+  "datei": "de/Büro/SWOT-Analyse.vte",
+  "titel_de": "SWOT-Analyse",
+  "titel_en": "SWOT analysis",
+  "titel_fr": "Analyse SWOT",
+  "titel_it": "Analisi SWOT",
+  "dateien": {
+   "en": "en/Office/SWOT-Analysis.vte",
+   "fr": "fr/Bureau/Analyse-SWOT.vte",
+   "it": "it/Ufficio/Analisi-SWOT.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 quer",
+  "seiten": 1,
+  "schriften": [
+   "Exo 2"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Whiteboards/Dokumente, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S06",
+  "datei": "de/Büro/Projekt-Canvas.vte",
+  "titel_de": "Projekt-Canvas",
+  "titel_en": "Project canvas",
+  "titel_fr": "Canevas de projet",
+  "titel_it": "Canvas di progetto",
+  "dateien": {
+   "en": "en/Office/Project-Canvas.vte",
+   "fr": "fr/Bureau/Canevas-de-projet.vte",
+   "it": "it/Ufficio/Canvas-di-progetto.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Noto Sans",
+   "Reenie Beanie"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Whiteboards, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S07",
+  "datei": "de/Flyer/Prozess-Infografik-Badumbau.vte",
+  "titel_de": "Ablauf in fünf Schritten (Prozess-Infografik)",
+  "titel_en": "Five-step process infographic",
+  "titel_fr": "Infographie – Rénovation de salle de bains en cinq étapes",
+  "titel_it": "Infografica – Ristrutturazione del bagno in cinque fasi",
+  "dateien": {
+   "en": "en/Flyers/Process-Infographic-Bathroom-Renovation.vte",
+   "fr": "fr/Flyers/Infographie-Renovation-salle-de-bains.vte",
+   "it": "it/Volantini/Infografica-Ristrutturazione-bagno.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Red Hat Display"
+  ],
+  "bilder": [
+   {
+    "datei": "s07-bad.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Bright modern bathroom interior photograph, wide view: walk-in shower with clear glass and large light grey stone tiles, floating light oak vanity with a white basin, round mirror, a soft turquoise towel and a green plant as accents, warm natural daylight from a window, calm Scandinavian style, clean and inviting, a little empty floor space in the foreground. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Infografiken, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S08",
+  "datei": "de/Flyer/Vergleichstabelle-Gemueseabo.vte",
+  "titel_de": "Vergleichstabelle Gemüseabo",
+  "titel_en": "Comparison table: vegetable box subscription",
+  "titel_fr": "Tableau comparatif – Panier de légumes",
+  "titel_it": "Tabella comparativa – Cassetta di verdura",
+  "dateien": {
+   "en": "en/Flyers/Comparison-Table-Veg-Box.vte",
+   "fr": "fr/Flyers/Tableau-comparatif-Panier-de-legumes.vte",
+   "it": "it/Volantini/Tabella-comparativa-Cassetta-di-verdura.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Lilita One",
+   "Mulish"
+  ],
+  "bilder": [
+   {
+    "datei": "s08-korb.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Overhead flat lay photograph of a shallow wooden crate full of fresh seasonal vegetables on a light whitewashed wooden table: carrots with green tops, leeks, red beetroot, curly kale, small potatoes, radishes, a green zucchini, cherry tomatoes on the vine and fresh herbs, bright natural daylight, fresh and crisp colours, some empty table space around the crate. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Preisliste/Infografiken, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S09",
+  "datei": "de/Büro/Projekt-Roadmap.vte",
+  "titel_de": "Projekt-Roadmap",
+  "titel_en": "Project roadmap",
+  "titel_fr": "Feuille de route – Projet",
+  "titel_it": "Roadmap di progetto",
+  "dateien": {
+   "en": "en/Office/Project-Roadmap.vte",
+   "fr": "fr/Bureau/Feuille-de-route-Projet.vte",
+   "it": "it/Ufficio/Roadmap-di-progetto.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Fira Sans",
+   "Rajdhani"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Timelines, Canva Whiteboards, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S10",
+  "datei": "de/Plakate/Entscheidungsbaum-Velo.vte",
+  "titel_de": "Entscheidungsbaum «Welches Velo passt zu dir?»",
+  "titel_en": "Decision tree: which bike suits you?",
+  "titel_fr": "Arbre de décision – Quel vélo est fait pour toi ?",
+  "titel_it": "Albero decisionale – Quale bici fa per te?",
+  "dateien": {
+   "en": "en/Posters/Decision-Tree-Which-Bike.vte",
+   "fr": "fr/Affiches/Arbre-de-decision-Quel-velo.vte",
+   "it": "it/Manifesti/Albero-decisionale-Quale-bici.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Bangers",
+   "Rubik"
+  ],
+  "bilder": [
+   {
+    "datei": "s10-cargo.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector illustration in a playful comic poster style, side view of a single bicycle, bold clean shapes with a dark navy outline, limited palette of warm orange, strong blue, cream and dark navy, isolated on a pure white background, no ground line, no shadow, centred with generous white space around. A long two-wheeled cargo bicycle with a large wooden cargo box in front of the rider between the handlebar and the small front wheel. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s10-ebike.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector illustration in a playful comic poster style, side view of a single bicycle, bold clean shapes with a dark navy outline, limited palette of warm orange, strong blue, cream and dark navy, isolated on a pure white background, no ground line, no shadow, centred with generous white space around. A modern electric trekking bicycle with a battery integrated in the down tube, a hub motor, mudguards, rear rack and lights. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s10-city.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector illustration in a playful comic poster style, side view of a single bicycle, bold clean shapes with a dark navy outline, limited palette of warm orange, strong blue, cream and dark navy, isolated on a pure white background, no ground line, no shadow, centred with generous white space around. A classic Dutch-style city bicycle with an upright handlebar, step-through frame, mudguards, a front basket and a rear rack. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s10-mtb.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector illustration in a playful comic poster style, side view of a single bicycle, bold clean shapes with a dark navy outline, limited palette of warm orange, strong blue, cream and dark navy, isolated on a pure white background, no ground line, no shadow, centred with generous white space around. A full-suspension mountain bike with wide knobby tyres, front suspension fork and flat handlebar. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s10-gravel.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector illustration in a playful comic poster style, side view of a single bicycle, bold clean shapes with a dark navy outline, limited palette of warm orange, strong blue, cream and dark navy, isolated on a pure white background, no ground line, no shadow, centred with generous white space around. A gravel adventure bicycle with dropped flared handlebar, medium-wide tyres and small frame bags. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   },
+   {
+    "datei": "s10-renn.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Flat vector illustration in a playful comic poster style, side view of a single bicycle, bold clean shapes with a dark navy outline, limited palette of warm orange, strong blue, cream and dark navy, isolated on a pure white background, no ground line, no shadow, centred with generous white space around. A lightweight road racing bicycle with dropped handlebar and thin tyres. No text, no letters, no numbers, no logos, no brand names, no signs, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Konzept-Karten/Infografiken, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S11",
+  "datei": "de/Büro/Regieplan-Anlass.vte",
+  "titel_de": "Regieplan für einen Anlass",
+  "titel_en": "Event run sheet",
+  "titel_fr": "Plan de régie – Manifestation",
+  "titel_it": "Piano di regia – Evento",
+  "dateien": {
+   "en": "en/Office/Event-Run-Sheet.vte",
+   "fr": "fr/Bureau/Plan-de-regie-Manifestation.vte",
+   "it": "it/Ufficio/Piano-di-regia-Evento.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Ubuntu",
+   "Ubuntu Mono"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Terminplaner, eigene Gestaltung"
+ },
+ {
+  "plan_id": "S12",
+  "datei": "de/Büro/Kanban-Tafel.vte",
+  "titel_de": "Kanban-Tafel zum Ausdrucken (2 Seiten)",
+  "titel_en": "Printable kanban board (2 pages)",
+  "titel_fr": "Tableau kanban à imprimer (2 pages)",
+  "titel_it": "Lavagna kanban da stampare (2 pagine)",
+  "dateien": {
+   "en": "en/Office/Kanban-Board.vte",
+   "fr": "fr/Bureau/Tableau-kanban.vte",
+   "it": "it/Ufficio/Lavagna-kanban.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A3 quer",
+  "seiten": 2,
+  "schriften": [
+   "Space Grotesk"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Whiteboards, eigene Gestaltung"
+ }
+]

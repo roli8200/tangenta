@@ -6,6 +6,8 @@
 #include "Options.h"
 #include "Splash.h"
 #include "TangentaStyle.h"
+#include "TemplateRefresh.h"
+#include "Theme.h"
 #include "UiScale.h"
 
 #include <QUrl>
@@ -14,6 +16,7 @@
 #include <QElapsedTimer>
 
 #include <algorithm>
+#include <cstdio>
 #include <QFileInfo>
 #include <QFileOpenEvent>
 #include <QIcon>
@@ -24,9 +27,35 @@ int main(int argc, char* argv[])
     // Schriften still installieren/entfernen (Setup, Deinstallation, erhöhter Hilfsprozess des Dialogs): ohne Oberfläche
     for (int i = 1; i < argc; ++i) {
         const QByteArray a(argv[i]);
+        // Hilfe und unbekannte Optionen: Text ausgeben, nie ein Fenster (früher galt «--help» als Dateiname und das
+        // Hauptfenster ging auf)
+        static const QList<QByteArray> known = {"--install-fonts", "--remove-fonts", "--apply-fonts", "--template-refresh",
+                                                "--fonts-dialog", "--mcp"};
+        if (a == "--help" || a == "-h" || a == "/?" || a == "--version") {
+            std::fputs("TANGENTA " VEK_VERSION "\n"
+                       "  tangenta [Datei …]                 Dateien oder tangenta:-Links öffnen\n"
+                       "  tangenta --mcp[=PORT]              MCP-Schnittstelle einschalten\n"
+                       "  tangenta --template-refresh …      Vorlagen-Werkzeug (Vorschaubild, Bericht; ohne Fenster)\n"
+                       "  tangenta --install-fonts|--remove-fonts|--apply-fonts …   Schriften (Setup)\n",
+                       stdout);
+            return 0;
+        }
+        if (a.startsWith("--") && !known.contains(a) && !a.startsWith("--mcp=")) {
+            std::fprintf(stderr, "TANGENTA: unbekannte Option %s (--help zeigt die Möglichkeiten)\n", a.constData());
+            return 2;
+        }
         if (a == "--install-fonts" || a == "--remove-fonts" || a == "--apply-fonts") {
             QCoreApplication core(argc, argv);
             return vek::bundledfonts::runCommandLine(QCoreApplication::arguments());
+        }
+        // Vorlagen-Werkzeug (ROKA 07.12.2026, TemplateRefresh.h): Vorschaubild neu, Seitenbilder, Bericht; nie ein Fenster
+        if (a == "--template-refresh") {
+            vek::templaterefresh::prepareEnvironment();
+            QApplication::setOrganizationName(QStringLiteral("Tangenta"));
+            QApplication::setApplicationName(QStringLiteral("Tangenta"));
+            QApplication tool(argc, argv);
+            QApplication::setApplicationVersion(QStringLiteral(VEK_VERSION));
+            return vek::templaterefresh::run(QApplication::arguments());
         }
     }
     QApplication::setOrganizationName(QStringLiteral("Tangenta"));
@@ -34,6 +63,8 @@ int main(int argc, char* argv[])
     vek::applyInterfaceScale();
     QApplication app(argc, argv);
     QApplication::setStyle(new vek::TangentaStyle);
+    // Farbschema (Optionen > Arbeitsbereich > Allgemein) vor dem ersten Fenster; Hell lässt Stil und Palette unberührt
+    vek::theme::applySetting();
     QApplication::setApplicationDisplayName(QStringLiteral("TANGENTA"));
     QApplication::setDesktopFileName(QStringLiteral("tangenta"));
     QApplication::setApplicationVersion(QStringLiteral(VEK_VERSION));

@@ -245,8 +245,21 @@ ICONS = {
                     f'<path d="M18.2 18.2l3.6 3.6" stroke="#5b4636" stroke-width="2.6" stroke-linecap="round"/>'
                     f'<path d="M12.8 13.7a2.4 2.4 0 0 1 2-1.7" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>',
     'qr-code': '<rect x="3" y="3" width="18" height="18" fill="#fff" stroke="#555" stroke-width="0.8"/><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5z" fill="none" stroke="#1f2a44" stroke-width="1.4"/><path d="M7 7h1v1H7zM16 7h1v1h-1zM7 16h1v1H7zM13 13h2v2h-2zM16 14h3v2h-3zM14 17h2v2h-2zM17 17h2v2h-2z" fill="#1f2a44"/>',
+    'qr-bill': '<rect x="1.5" y="6.5" width="21" height="11" fill="#fff" stroke="#555" stroke-width="0.8"/><path d="M7.5 6.5v11" stroke="#555" stroke-width="0.8" stroke-dasharray="1.2 0.8"/>'
+               '<path d="M3 9h3M3 11h2.5M3 13h3" stroke="#1f5fae" stroke-width="0.9"/><path d="M9.5 8.5h6v6h-6z" fill="none" stroke="#1f2a44" stroke-width="1"/>'
+               '<path d="M11.2 10.2h2.6v2.6h-2.6z" fill="#1f2a44"/><path d="M12.5 10.8v1.4M11.8 11.5h1.4" stroke="#fff" stroke-width="0.5"/>'
+               '<path d="M17 9h4M17 11h3M17 13h4M9.5 16h3" stroke="#1f5fae" stroke-width="0.9"/>',
     'qr-background': '<rect x="3" y="3" width="18" height="18" fill="#fff" stroke="#1f5fae" stroke-width="1.6"/><path d="M7 7h4v4H7zM13 13h4v4h-4zM13 7h2v2h-2zM7 13h2v2H7z" fill="#1f2a44"/>',
     'symbol': '<circle cx="12" cy="12" r="8" fill="#9cc3ef" stroke="#1f5fae" stroke-width="1"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>',
+    # QR-Rechnung: Registerkarten des Dialogs (Zahlungsempfänger, Zahlungspflichtiger, Betrag, Mitteilung)
+    'qr-creditor': f'<path d="M2.8 9.2L12 3.6l9.2 5.6z" fill="url(#steel)" {S}/><rect x="5.2" y="10.2" width="2.6" height="7.6" fill="url(#blue)" {S}/>'
+                   f'<rect x="10.7" y="10.2" width="2.6" height="7.6" fill="url(#blue)" {S}/><rect x="16.2" y="10.2" width="2.6" height="7.6" fill="url(#blue)" {S}/>'
+                   f'<rect x="3.5" y="18.5" width="17" height="2.2" fill="url(#steel)" {S}/>',
+    'qr-debtor': f'<circle cx="12" cy="7.8" r="3.6" fill="url(#steel)" {S}/><path d="M4.5 20.5c0-4.4 3.3-7.2 7.5-7.2s7.5 2.8 7.5 7.2z" fill="url(#blue)" {S}/>',
+    'qr-amount': f'<rect x="2.5" y="5.5" width="16" height="10" rx="1" fill="url(#paper)" {S}/><circle cx="10.5" cy="10.5" r="2.4" fill="none" {S}/>'
+                 f'<path d="M5 8h1.6M14.4 13h1.6" stroke="{INK}" stroke-width="1"/><circle cx="17.5" cy="16.5" r="4" fill="url(#gold)" {S}/>'
+                 f'<path d="M17.5 14.6v3.8" stroke="{INK}" stroke-width="1"/>',
+    'qr-message': f'<path d="M3.5 4.5h17v11h-9.2l-4.8 4.2v-4.2h-3z" fill="url(#paper)" {S}/><path d="M7 8.5h10M7 11.5h7" stroke="{INK}" stroke-width="1"/>',
     'object-properties': '<rect x="4" y="3" width="16" height="18" rx="1" fill="#fff" stroke="#555"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#1f5fae" stroke-width="1.4"/>',
     'tool-pipette': '<path d="M15 4l5 5-2 2-1-1-8 8H6v-3l8-8-1-1z" fill="#cfe0f5" stroke="#1f5fae" stroke-width="1.1"/><path d="M4 20l2-2" stroke="#1f5fae" stroke-width="1.6"/><circle cx="4" cy="20" r="1.2" fill="#d22"/>',
     'tool-attr-pipette': '<path d="M15 4l5 5-2 2-1-1-8 8H6v-3l8-8-1-1z" fill="#cfe0f5" stroke="#1f5fae" stroke-width="1.1"/><rect x="2" y="16" width="6" height="6" fill="#e2740c" stroke="#7a3d00" stroke-width="0.8"/>',
@@ -533,11 +546,28 @@ ICONS = {
                      f'<path d="M8 15.2l2.4-3 1.7 2 1.3-1.3 2.6 2.3z" fill="#1f5fae"/><circle cx="10" cy="10.3" r="0.9" fill="#e2740c"/>'
                      f'<path d="M5.3 12H3.3M4.3 11l-1 1 1 1M18.7 12h2M19.7 11l1 1-1 1" fill="none" stroke="{INK}" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>'
                      f'<path d="M19.5 1.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#e2740c"/>',
+    'bitmap-upscale': f'<rect x="2.5" y="3.5" width="19" height="17" fill="none" stroke="#1f5fae" stroke-width="1" stroke-dasharray="1.6 1.1"/>'
+                      f'<rect x="3.5" y="11.5" width="9" height="8" fill="#ffffff" {S}/>'
+                      f'<path d="M4.5 18.5l2.2-2.8 1.6 1.9 1.2-1.2 2 2.1z" fill="#1f5fae"/><circle cx="6.3" cy="13.6" r="0.9" fill="#e2740c"/>'
+                      f'<path d="M14 10l5-5M15.5 5h3.5v3.5" fill="none" stroke="{INK}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+                      f'<path d="M6 3.9l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="#e2740c"/>',
     'baseline-grid': f'<path d="M2.5 8.5h19M2.5 14h19M2.5 19.5h19" fill="none" stroke="#1f5fae" stroke-width="1" stroke-dasharray="1.5 1"/>'
                      f'<path d="M4 5.5h13M4 11h16M4 16.5h10" fill="none" stroke="{INK}" stroke-width="2.6"/>',
     'doc-import': f'<path d="M5 3.5h9l4.5 4.5v12.5H5z" fill="url(#paper)" {S}/>'
                   f'<path d="M7.5 17l3-4 2 2.5 1.5-1.5 2.5 3z" fill="#1f5fae"/><circle cx="9.5" cy="10" r="1.3" fill="#e2740c"/>'
                   f'<path d="M15 12.5l5.5 0M18 10l2.5 2.5-2.5 2.5" fill="none" stroke="#1f5fae" stroke-width="1.6"/>',
+    # Platzierte Seite (Datei > Seite platzieren): Seite mit eingesetzter, verknüpfter Seite
+    'page-place': f'<path d="M3.5 2.5h9l3 3v11h-12z" fill="url(#paper)" {S}/>'
+                  f'<path d="M5.5 6h6M5.5 8.5h7M5.5 11h5" stroke="#9fb3c8" stroke-width="0.9"/>'
+                  f'<rect x="10.5" y="10.5" width="10" height="11" fill="#ffffff" stroke="#1f5fae" stroke-width="1.3"/>'
+                  f'<path d="M12.5 14h6M12.5 16.5h6M12.5 19h4" stroke="#1f5fae" stroke-width="0.9"/>',
+    'placed-refresh': '<path d="M18.5 9.5a7 7 0 0 0-12.6-1.8" fill="none" stroke="#1f5fae" stroke-width="1.8" stroke-linecap="round"/>'
+                      '<path d="M5.2 3.8v4.6h4.6" fill="none" stroke="#1f5fae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+                      '<path d="M5.5 14.5a7 7 0 0 0 12.6 1.8" fill="none" stroke="#1f5fae" stroke-width="1.8" stroke-linecap="round"/>'
+                      '<path d="M18.8 20.2v-4.6h-4.6" fill="none" stroke="#1f5fae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    'placed-edit': f'<path d="M4.5 2.5h9l3 3v15h-12z" fill="url(#paper)" {S}/>'
+                   f'<path d="M6.5 7h6M6.5 9.5h5" stroke="#9fb3c8" stroke-width="0.9"/>'
+                   f'<path d="M10 20l1-4 8-8 3 3-8 8z" fill="#ffd967" stroke="{INK}" stroke-width="1" stroke-linejoin="round"/>',
     'doc-export': f'<path d="M5 3.5h9l4.5 4.5v12.5H5z" fill="url(#paper)" {S}/>'
                   f'<path d="M7.5 17l3-4 2 2.5 1.5-1.5 2.5 3z" fill="#1f5fae"/>'
                   f'<path d="M13 9.5h7.5M18 7l2.5 2.5-2.5 2.5" fill="none" stroke="#e2740c" stroke-width="1.6"/>',
@@ -606,6 +636,9 @@ ICONS = {
     # Pfeile für Klapplisten und Zahlenfelder der Leisten (Stylesheet)
     'arrow-down': f'<path d="M7 9.5h10l-5 5.5z" fill="{INK}"/>',
     'arrow-up': f'<path d="M7 14.5h10l-5-5.5z" fill="{INK}"/>',
+    # dieselben Pfeile hell für das dunkle Farbschema (das Stylesheet lädt die Dateien direkt, ohne Umfärben)
+    'arrow-down-light': '<path d="M7 9.5h10l-5 5.5z" fill="#d6d6d6"/>',
+    'arrow-up-light': '<path d="M7 14.5h10l-5-5.5z" fill="#d6d6d6"/>',
     'nav-first': f'<path d="M6 6v12" stroke="{INK}" stroke-width="1.8"/><path d="M18 6v12l-9-6z" fill="{INK}"/>',
     'nav-prev': f'<path d="M16 6v12l-9-6z" fill="{INK}"/>',
     'nav-next': f'<path d="M8 6v12l9-6z" fill="{INK}"/>',
@@ -633,10 +666,15 @@ ICONS.update(_MENU_ICONS)
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    # Symbole, die nicht hier stehen (von Hand gezeichnet, z. B. d3-*, docker-3d, qr-bill), bleiben; nur mit --prune
+    # werden sie entfernt (früher immer, dabei gingen von Hand gezeichnete Symbole verloren)
     keep = set(name + '.svg' for name in ICONS)
-    for f in os.listdir(OUT):
-        if f.endswith('.svg') and f not in keep:
+    others = sorted(f for f in os.listdir(OUT) if f.endswith('.svg') and f not in keep)
+    if '--prune' in _sys.argv:
+        for f in others:
             os.remove(os.path.join(OUT, f))
+    elif others:
+        print('%d Symbole ohne Eintrag hier bleiben unverändert (--prune entfernt sie)' % len(others))
     for name, body in ICONS.items():
         with open(os.path.join(OUT, name + '.svg'), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(svg(body))

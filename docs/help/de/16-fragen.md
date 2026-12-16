@@ -162,6 +162,23 @@ Nur die Tastenkürzel setzen Sie einfacher zurück: **Extras > Optionen > Arbeit
 
 Unter Windows verknüpfen Sie die Dateitypen unter **Extras > Optionen > Global > Filter > Verknüpfen**. Ein Häkchen bei «VEK (TANGENTA)» macht TANGENTA zum Standardprogramm für `.vek`-Dateien. SVG, NEF und PNG erscheinen im Explorer unter «Öffnen mit», ohne das bisherige Standardprogramm zu ersetzen. Unter macOS und Linux ordnen das Programmpaket beziehungsweise die Desktop-Datei die Dateitypen zu.
 
+### Zeigt der Explorer keine Vorschau von .vek-Dateien?
+
+Das Setup richtet unter Windows Miniaturen und das Vorschaufenster (im Explorer `Alt+P`) für `.vek`-Zeichnungen und `.vte`-Vorlagen ein. Beide zeigen das Vorschaubild, das TANGENTA beim Speichern in die Datei schreibt. Dateien ohne Vorschaubild, etwa von Skripten erzeugte, zeigen im Vorschaufenster «Keine Vorschau gespeichert»; öffnen und speichern Sie sie einmal mit TANGENTA.
+
+### Welche Befehlszeilen-Optionen gibt es?
+
+`tangenta --help` gibt die Optionen aus, ohne ein Fenster zu öffnen:
+
+| Aufruf | Wirkung |
+|---|---|
+| `tangenta Datei …` | öffnet die Dateien (auch `tangenta:`-Links) |
+| `tangenta --mcp` bzw. `--mcp=PORT` | schaltet die [MCP-Schnittstelle](09-ki.md#dlg-mcp) ein |
+| `tangenta --template-refresh …` | Werkzeug für Vorlagen: Vorschaubild neu rechnen, Bericht schreiben; ohne Fenster |
+| `tangenta --install-fonts`, `--remove-fonts`, `--apply-fonts` | Schriften installieren bzw. entfernen (für das Setup) |
+
+Eine unbekannte Option meldet TANGENTA und beendet sich, statt sie als Dateinamen zu nehmen.
+
 ### Kann ich CorelDRAW-Dateien öffnen?
 
 Ja. **Datei > Öffnen …** liest CDR- und CMX-Dateien als bearbeitbare Kurven und Texte. Siehe [Dateien](12-dateien.md#cdr).

@@ -1,0 +1,1105 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Haushalt/Budgetplaner-Haushalt.vte",
+  "sourceHash": "482f16a6a2556f55",
+  "language": "fr",
+  "title": {
+    "source": "Budgetplaner Haushalt (Monat und Jahr)",
+    "translation": "Budget du ménage (mois et année)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 8 pt fett Sperrung 320 #B9832F"
+      ],
+      "source": [
+        "HAUSHALTSBUDGET"
+      ],
+      "translation": [
+        "BUDGET DU MÉNAGE"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 26 pt #26332E"
+      ],
+      "source": [
+        "Monatsbudget"
+      ],
+      "translation": [
+        "Budget mensuel"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 11 pt kursiv #7A857F"
+      ],
+      "source": [
+        "für den Monat [MMM] [YYYY]  ·  Haushalt Gerber"
+      ],
+      "translation": [
+        "Mois : [MMM] [YYYY]  ·  Ménage Rochat"
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "cell/8/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A1",
+      "source": "Posten",
+      "translation": "Poste"
+    },
+    {
+      "key": "cell/8/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle B1",
+      "source": "Budget CHF",
+      "translation": "Budget CHF"
+    },
+    {
+      "key": "cell/8/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle C1",
+      "source": "Effektiv CHF",
+      "translation": "Effectif CHF"
+    },
+    {
+      "key": "cell/8/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle D1",
+      "source": "Differenz CHF",
+      "translation": "Écart CHF"
+    },
+    {
+      "key": "cell/8/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A2",
+      "source": "EINNAHMEN",
+      "translation": "REVENUS"
+    },
+    {
+      "key": "cell/8/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A3",
+      "source": "Lohn netto",
+      "translation": "Salaire net"
+    },
+    {
+      "key": "cell/8/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A4",
+      "source": "Nebenerwerb / Bonus",
+      "translation": "Revenu accessoire / bonus"
+    },
+    {
+      "key": "cell/8/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A5",
+      "source": "Kinder- und Ausbildungszulagen",
+      "translation": "Allocations familiales"
+    },
+    {
+      "key": "cell/8/5/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A6",
+      "source": "Übrige Einnahmen",
+      "translation": "Autres revenus"
+    },
+    {
+      "key": "cell/8/6/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A7",
+      "source": "Total Einnahmen",
+      "translation": "Total revenus"
+    },
+    {
+      "key": "cell/8/7/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A8",
+      "source": "FIXKOSTEN",
+      "translation": "CHARGES FIXES"
+    },
+    {
+      "key": "cell/8/8/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A9",
+      "source": "Miete inkl. Nebenkosten",
+      "translation": "Loyer, charges comprises"
+    },
+    {
+      "key": "cell/8/9/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A10",
+      "source": "Krankenkasse",
+      "translation": "Caisse maladie"
+    },
+    {
+      "key": "cell/8/10/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A11",
+      "source": "Steuern (Rückstellung)",
+      "translation": "Impôts (provision)"
+    },
+    {
+      "key": "cell/8/11/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A12",
+      "source": "Versicherungen (Hausrat, Haftpflicht)",
+      "translation": "Assurances (ménage, RC)"
+    },
+    {
+      "key": "cell/8/12/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A13",
+      "source": "Handy, Internet, Serafe",
+      "translation": "Mobile, internet, Serafe"
+    },
+    {
+      "key": "cell/8/13/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A14",
+      "source": "ÖV-Abo / Auto",
+      "translation": "Abonnement TP / voiture"
+    },
+    {
+      "key": "cell/8/14/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A15",
+      "source": "Kinderbetreuung",
+      "translation": "Garde des enfants"
+    },
+    {
+      "key": "cell/8/15/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A16",
+      "source": "Abos und Mitgliedschaften",
+      "translation": "Abonnements et cotisations"
+    },
+    {
+      "key": "cell/8/16/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A17",
+      "source": "Total Fixkosten",
+      "translation": "Total charges fixes"
+    },
+    {
+      "key": "cell/8/17/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A18",
+      "source": "VARIABLE AUSGABEN",
+      "translation": "DÉPENSES VARIABLES"
+    },
+    {
+      "key": "cell/8/18/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A19",
+      "source": "Lebensmittel und Haushalt",
+      "translation": "Alimentation et ménage"
+    },
+    {
+      "key": "cell/8/19/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A20",
+      "source": "Kleider und Schuhe",
+      "translation": "Vêtements et chaussures"
+    },
+    {
+      "key": "cell/8/20/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A21",
+      "source": "Freizeit, Ausgang, Hobby",
+      "translation": "Loisirs, sorties, hobbies"
+    },
+    {
+      "key": "cell/8/21/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A22",
+      "source": "Gesundheit, Coiffeur",
+      "translation": "Santé, coiffeur"
+    },
+    {
+      "key": "cell/8/22/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A23",
+      "source": "Geschenke und Spenden",
+      "translation": "Cadeaux et dons"
+    },
+    {
+      "key": "cell/8/23/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A24",
+      "source": "Unvorhergesehenes",
+      "translation": "Imprévus"
+    },
+    {
+      "key": "cell/8/24/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A25",
+      "source": "Total Variable Ausgaben",
+      "translation": "Total dépenses variables"
+    },
+    {
+      "key": "cell/8/25/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A26",
+      "source": "SPAREN",
+      "translation": "ÉPARGNE"
+    },
+    {
+      "key": "cell/8/26/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A27",
+      "source": "Säule 3a",
+      "translation": "Pilier 3a"
+    },
+    {
+      "key": "cell/8/27/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A28",
+      "source": "Notgroschen",
+      "translation": "Réserve d’urgence"
+    },
+    {
+      "key": "cell/8/28/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A29",
+      "source": "Ferien",
+      "translation": "Vacances"
+    },
+    {
+      "key": "cell/8/29/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A30",
+      "source": "Total Sparen",
+      "translation": "Total épargne"
+    },
+    {
+      "key": "cell/8/30/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Monatsbudget",
+      "info": "Tabellenzelle A31",
+      "source": "Bleibt übrig (Einnahmen – Ausgaben – Sparen)",
+      "translation": "Reste (revenus – dépenses – épargne)"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Monatsbudget",
+      "object": "Hinweis",
+      "info": "Mengentext 178×14 mm",
+      "runs": [
+        "Titillium Web 8.2 pt fett #4F7A63",
+        "Titillium Web 8.2 pt #7A857F"
+      ],
+      "source": [
+        "So geht’s: ",
+        "Budget am Monatsanfang festlegen, Effektiv am Monatsende aus Kontoauszug und Quittungen eintragen. Positive Differenz = besser als geplant. Summen und Saldo rechnet die Tabelle selbst."
+      ],
+      "translation": [
+        "Mode d’emploi : ",
+        "fixer le budget en début de mois, puis reporter en fin de mois les montants effectifs du relevé de compte et des quittances. Écart positif = mieux que prévu. Le tableau calcule lui-même les totaux et le solde."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 8 pt fett Sperrung 320 #B9832F"
+      ],
+      "source": [
+        "HAUSHALTSBUDGET"
+      ],
+      "translation": [
+        "BUDGET DU MÉNAGE"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 26 pt #26332E"
+      ],
+      "source": [
+        "Jahresübersicht [YYYY]"
+      ],
+      "translation": [
+        "Bilan annuel [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 11 pt kursiv #7A857F"
+      ],
+      "source": [
+        "Einnahmen, Ausgaben und Erspartes Monat für Monat"
+      ],
+      "translation": [
+        "Revenus, dépenses et épargne mois par mois"
+      ]
+    },
+    {
+      "key": "cell/18/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A1",
+      "source": "Monat",
+      "translation": "Mois"
+    },
+    {
+      "key": "cell/18/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle B1",
+      "source": "Einnahmen CHF",
+      "translation": "Revenus CHF"
+    },
+    {
+      "key": "cell/18/0/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle C1",
+      "source": "Ausgaben CHF",
+      "translation": "Dépenses CHF"
+    },
+    {
+      "key": "cell/18/0/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle D1",
+      "source": "Gespart CHF",
+      "translation": "Épargné CHF"
+    },
+    {
+      "key": "cell/18/0/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle E1",
+      "source": "Saldo CHF",
+      "translation": "Solde CHF"
+    },
+    {
+      "key": "cell/18/1/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A2",
+      "source": "Januar",
+      "translation": "Janvier"
+    },
+    {
+      "key": "cell/18/2/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A3",
+      "source": "Februar",
+      "translation": "Février"
+    },
+    {
+      "key": "cell/18/3/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A4",
+      "source": "März",
+      "translation": "Mars"
+    },
+    {
+      "key": "cell/18/4/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A5",
+      "source": "April",
+      "translation": "Avril"
+    },
+    {
+      "key": "cell/18/5/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A6",
+      "source": "Mai",
+      "translation": "Mai"
+    },
+    {
+      "key": "cell/18/6/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A7",
+      "source": "Juni",
+      "translation": "Juin"
+    },
+    {
+      "key": "cell/18/7/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A8",
+      "source": "Juli",
+      "translation": "Juillet"
+    },
+    {
+      "key": "cell/18/8/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A9",
+      "source": "August",
+      "translation": "Août"
+    },
+    {
+      "key": "cell/18/9/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A10",
+      "source": "September",
+      "translation": "Septembre"
+    },
+    {
+      "key": "cell/18/10/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A11",
+      "source": "Oktober",
+      "translation": "Octobre"
+    },
+    {
+      "key": "cell/18/11/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A12",
+      "source": "November",
+      "translation": "Novembre"
+    },
+    {
+      "key": "cell/18/12/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A13",
+      "source": "Dezember",
+      "translation": "Décembre"
+    },
+    {
+      "key": "cell/18/13/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Jahresübersicht",
+      "info": "Tabellenzelle A14",
+      "source": "Total Jahr",
+      "translation": "Total annuel"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Sparziele Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt #26332E"
+      ],
+      "source": [
+        "Meine Sparziele"
+      ],
+      "translation": [
+        "Mes objectifs d’épargne"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Ziel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 10 pt fett #26332E"
+      ],
+      "source": [
+        "Sommerferien Sardinien"
+      ],
+      "translation": [
+        "Vacances d’été en Sardaigne"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Ziel Betrag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9 pt #7A857F"
+      ],
+      "source": [
+        "CHF 1’650 von 2’400"
+      ],
+      "translation": [
+        "CHF 1’650 sur 2’400"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Ziel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 10 pt fett #26332E"
+      ],
+      "source": [
+        "Notgroschen (3 Monatslöhne)"
+      ],
+      "translation": [
+        "Réserve d’urgence (3 mois de salaire)"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Ziel Betrag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9 pt #7A857F"
+      ],
+      "source": [
+        "CHF 9’800 von 17’500"
+      ],
+      "translation": [
+        "CHF 9’800 sur 17’500"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Ziel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 10 pt fett #26332E"
+      ],
+      "source": [
+        "Neues Velo"
+      ],
+      "translation": [
+        "Nouveau vélo"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Ziel Betrag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Titillium Web 9 pt #7A857F"
+      ],
+      "source": [
+        "CHF 300 von 1’200"
+      ],
+      "translation": [
+        "CHF 300 sur 1’200"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Faustregeln Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt #26332E"
+      ],
+      "source": [
+        "Faustregeln"
+      ],
+      "translation": [
+        "Règles d’or"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Zahl 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt fett #A8574B"
+      ],
+      "source": [
+        "≤ 30 %"
+      ],
+      "translation": [
+        "≤ 30 %"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Text 1",
+      "info": "Mengentext 32.5×14 mm",
+      "runs": [
+        "Titillium Web 8.2 pt #26332E"
+      ],
+      "source": [
+        "des Nettolohns für Wohnen inkl. Nebenkosten"
+      ],
+      "translation": [
+        "du salaire net pour le loyer, charges comprises"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Zahl 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt fett #3F6E8C"
+      ],
+      "source": [
+        "≥ 10 %"
+      ],
+      "translation": [
+        "≥ 10 %"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Text 2",
+      "info": "Mengentext 32.5×14 mm",
+      "runs": [
+        "Titillium Web 8.2 pt #26332E"
+      ],
+      "source": [
+        "jeden Monat zuerst sparen, dann ausgeben"
+      ],
+      "translation": [
+        "chaque mois, épargner d’abord, dépenser ensuite"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Zahl 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt fett #4F7A63"
+      ],
+      "source": [
+        "3 Monate"
+      ],
+      "translation": [
+        "3 mois"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Text 3",
+      "info": "Mengentext 32.5×14 mm",
+      "runs": [
+        "Titillium Web 8.2 pt #26332E"
+      ],
+      "source": [
+        "Lebenskosten als Notgroschen auf der Seite"
+      ],
+      "translation": [
+        "de dépenses courantes en réserve d’urgence"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Zahl 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt fett #B9832F"
+      ],
+      "source": [
+        "1/12"
+      ],
+      "translation": [
+        "1/12"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Jahresübersicht",
+      "object": "Regel Text 4",
+      "info": "Mengentext 32.5×14 mm",
+      "runs": [
+        "Titillium Web 8.2 pt #26332E"
+      ],
+      "source": [
+        "der Jahressteuer monatlich zurücklegen"
+      ],
+      "translation": [
+        "de l’impôt annuel, à épargner chaque mois"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Monatsbudget",
+      "kind": "name",
+      "page": 1,
+      "source": "Monatsbudget",
+      "translation": "Budget mensuel",
+      "info": "Seite, Tabelle (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zierbalken",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierbalken",
+      "translation": "Barre décorative",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Surtitre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Aquarell Sparglas",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Sparglas",
+      "translation": "Aquarelle bocal d’épargne",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Remarque",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahresübersicht",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahresübersicht",
+      "translation": "Bilan annuel",
+      "info": "Seite, Tabelle (2×)"
+    },
+    {
+      "key": "name/Sparziele Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Sparziele Titel",
+      "translation": "Titre objectifs d’épargne",
+      "info": "Text"
+    },
+    {
+      "key": "names/Ziel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Ziel {}",
+      "translation": "Objectif {}",
+      "info": "Namensmuster für 3 Objekte (Ziel 1 … Ziel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Ziel Betrag {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Ziel Betrag {}",
+      "translation": "Montant objectif {}",
+      "info": "Namensmuster für 3 Objekte (Ziel Betrag 1 … Ziel Betrag 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Balken leer",
+      "kind": "name",
+      "page": 2,
+      "source": "Balken leer",
+      "translation": "Barre vide",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Balken voll",
+      "kind": "name",
+      "page": 2,
+      "source": "Balken voll",
+      "translation": "Barre pleine",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Faustregeln Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Faustregeln Titel",
+      "translation": "Titre règles d’or",
+      "info": "Text"
+    },
+    {
+      "key": "names/Regel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel {}",
+      "translation": "Règle {}",
+      "info": "Namensmuster für 4 Objekte (Regel 1 … Regel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Zahl {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel Zahl {}",
+      "translation": "Chiffre règle {}",
+      "info": "Namensmuster für 4 Objekte (Regel Zahl 1 … Regel Zahl 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Regel Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Regel Text {}",
+      "translation": "Texte règle {}",
+      "info": "Namensmuster für 4 Objekte (Regel Text 1 … Regel Text 4); {} = Nummer/Datum"
+    }
+  ]
+}

@@ -1,0 +1,845 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Gartenbau-DIN-lang.vte",
+  "sourceHash": "3699adddb8d48674",
+  "language": "fr",
+  "title": {
+    "source": "Flyer Garten- und Landschaftsbau",
+    "translation": "Flyer – Paysagisme et jardins"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Grünwerk"
+      ],
+      "translation": [
+        "Atelier Vert"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans SemiBold 4.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "GARTEN- & LANDSCHAFTSBAU"
+      ],
+      "translation": [
+        "PAYSAGISME & JARDINS"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 22 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Ihr Garten."
+      ],
+      "translation": [
+        "Votre jardin."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 22 pt fett #C2683F"
+      ],
+      "source": [
+        "Unser Handwerk."
+      ],
+      "translation": [
+        "Notre métier."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Einleitung",
+      "info": "Mengentext 81×16 mm",
+      "runs": [
+        "Work Sans 8.2 pt #26302A"
+      ],
+      "source": [
+        "Von der ersten Skizze bis zur letzten Pflanze: Wir planen, bauen und pflegen Gärten, in denen man gerne lebt."
+      ],
+      "translation": [
+        "De la première esquisse à la dernière plante : nous concevons, aménageons et entretenons des jardins où il fait bon vivre."
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans Medium 8.2 pt #26302A"
+      ],
+      "source": [
+        "Persönliche Beratung vor Ort"
+      ],
+      "translation": [
+        "Conseil personnalisé sur place"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans Medium 8.2 pt #26302A"
+      ],
+      "source": [
+        "Feste Offerte – ohne Überraschungen"
+      ],
+      "translation": [
+        "Devis ferme – sans surprise"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Vorteil",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans Medium 8.2 pt #26302A"
+      ],
+      "source": [
+        "Eigenes Team seit über 25 Jahren"
+      ],
+      "translation": [
+        "Notre propre équipe depuis plus de 25 ans"
+      ],
+      "style": "Vorteil"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 11.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "052 555 63 10"
+      ],
+      "translation": [
+        "021 555 63 10"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 7.2 pt #DDE6D3"
+      ],
+      "source": [
+        "gruenwerk-garten.ch"
+      ],
+      "translation": [
+        "atelier-vert.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 6.5 pt fett Sperrung 180 #C2683F"
+      ],
+      "source": [
+        "LEISTUNGEN"
+      ],
+      "translation": [
+        "PRESTATIONS"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 15.5 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Alles für Ihren Garten"
+      ],
+      "translation": [
+        "Tout pour votre jardin"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 9.2 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Gartenplanung"
+      ],
+      "translation": [
+        "Conception de jardins"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung Text",
+      "info": "Mengentext 69×11 mm",
+      "runs": [
+        "Work Sans 7.2 pt #5C665F"
+      ],
+      "source": [
+        "Ideen, Pflanzplan und 3D-Skizze – abgestimmt auf Ort, Budget und Pflegeaufwand."
+      ],
+      "translation": [
+        "Idées, plan de plantation et esquisse 3D – adaptés au lieu, au budget et à l’entretien."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 9.2 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Natursteinarbeiten"
+      ],
+      "translation": [
+        "Travaux en pierre naturelle"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung Text",
+      "info": "Mengentext 69×11 mm",
+      "runs": [
+        "Work Sans 7.2 pt #5C665F"
+      ],
+      "source": [
+        "Sitzplätze, Wege, Trockenmauern und Treppen aus regionalem Stein."
+      ],
+      "translation": [
+        "Terrasses, chemins, murs en pierres sèches et escaliers en pierre de la région."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 9.2 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Bepflanzung"
+      ],
+      "translation": [
+        "Plantations"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung Text",
+      "info": "Mengentext 69×11 mm",
+      "runs": [
+        "Work Sans 7.2 pt #5C665F"
+      ],
+      "source": [
+        "Stauden, Gehölze, Hecken und Rasen – standortgerecht und blühfreudig."
+      ],
+      "translation": [
+        "Vivaces, arbustes, haies et gazon – adaptés au site et généreux en fleurs."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 9.2 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Gartenpflege"
+      ],
+      "translation": [
+        "Entretien de jardins"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Leistung Text",
+      "info": "Mengentext 69×11 mm",
+      "runs": [
+        "Work Sans 7.2 pt #5C665F"
+      ],
+      "source": [
+        "Schnitt, Düngung und Saisonarbeiten im Abo oder auf Abruf."
+      ],
+      "translation": [
+        "Taille, fertilisation et travaux saisonniers par abonnement ou sur demande."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Aktion Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 5.6 pt fett Sperrung 120 #C2683F"
+      ],
+      "source": [
+        "FRÜHLINGSAKTION BIS 30. APRIL"
+      ],
+      "translation": [
+        "PRINTEMPS · JUSQU’AU 30 AVRIL"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Aktion Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 12.5 pt fett #1F3B2D"
+      ],
+      "source": [
+        "Gartencheck gratis"
+      ],
+      "translation": [
+        "Bilan jardin gratuit"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Aktion Text",
+      "info": "Mengentext 50×12 mm",
+      "runs": [
+        "Work Sans 6.6 pt #5C665F"
+      ],
+      "source": [
+        "Wir schauen Ihren Garten an und machen einen Pflegeplan – unverbindlich."
+      ],
+      "translation": [
+        "Nous examinons votre jardin et établissons un plan d’entretien – sans engagement."
+      ]
+    },
+    {
+      "key": "qr/54/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Gartencheck",
+      "info": "QR-Code (url): url",
+      "source": "https://www.gruenwerk-garten.ch/gartencheck",
+      "translation": "https://www.atelier-vert.ch/bilan-jardin"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Grünwerk"
+      ],
+      "translation": [
+        "Atelier Vert"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans SemiBold 4.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "GARTEN- & LANDSCHAFTSBAU"
+      ],
+      "translation": [
+        "PAYSAGISME & JARDINS"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 60×10 mm",
+      "runs": [
+        "Work Sans 6.2 pt #DDE6D3"
+      ],
+      "source": [
+        "Gartenbau Meier AG · Riedstrasse 14 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Jardins Monnier SA · Rue du Lac 14 · 1110 Morges"
+      ]
+    },
+    {
+      "key": "text/62/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 60×10 mm",
+      "runs": [
+        "Work Sans 6.2 pt #DDE6D3"
+      ],
+      "source": [
+        "info@gruenwerk-garten.ch · gruenwerk-garten.ch"
+      ],
+      "translation": [
+        "info@atelier-vert.ch · atelier-vert.ch"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 10 pt fett #FFFFFF"
+      ],
+      "source": [
+        "052 555 63 10"
+      ],
+      "translation": [
+        "021 555 63 10"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/garten-terrasse",
+      "kind": "name",
+      "page": 1,
+      "source": "garten-terrasse",
+      "translation": "jardin-terrasse",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung oben",
+      "translation": "Assombrissement haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet",
+      "translation": "Emblème",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt",
+      "translation": "Feuille",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Blattader",
+      "kind": "name",
+      "page": 1,
+      "source": "Blattader",
+      "translation": "Nervure",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nom logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Accroche logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Welle",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle",
+      "translation": "Onde",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Haken",
+      "kind": "name",
+      "page": 1,
+      "source": "Haken",
+      "translation": "Coche",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Vorteil",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorteil",
+      "translation": "Avantage",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Kurve, Text (3×)"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Nummer",
+      "translation": "Numéro",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 2,
+      "source": "Leistung",
+      "translation": "Prestation",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Leistung Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Leistung Text",
+      "translation": "Texte prestation",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/garten-arbeit",
+      "kind": "name",
+      "page": 2,
+      "source": "garten-arbeit",
+      "translation": "travail-jardin",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Aktion",
+      "kind": "name",
+      "page": 2,
+      "source": "Aktion",
+      "translation": "Offre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aktion Kante",
+      "kind": "name",
+      "page": 2,
+      "source": "Aktion Kante",
+      "translation": "Bord offre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aktion Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Aktion Kicker",
+      "translation": "Surtitre offre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aktion Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Aktion Titel",
+      "translation": "Titre offre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aktion Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Aktion Text",
+      "translation": "Texte offre",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Gartencheck",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Gartencheck",
+      "translation": "QR bilan jardin",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Kontaktband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontaktband",
+      "translation": "Bandeau contact",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Vorteil",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Vorteil",
+      "translation": "Avantage"
+    },
+    {
+      "key": "style/paragraph/Leistung Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Titel",
+      "translation": "Titre prestation"
+    },
+    {
+      "key": "style/paragraph/Leistung Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Text",
+      "translation": "Texte prestation"
+    }
+  ]
+}

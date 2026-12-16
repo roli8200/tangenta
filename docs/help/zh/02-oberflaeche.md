@@ -26,7 +26,7 @@
 | 菜单 | 内容 |
 |---|---|
 | 文件 | 新建、打开、关闭、保存、导入、图片搜索、导出、共享为 PDF、打印、打印预览、拼版、退出 |
-| 编辑 | 撤销、重复、剪贴板、符号、插入二维码、再制、克隆、步长和重复、全选、查找和替换、对象属性 |
+| 编辑 | 撤销、重复、剪贴板、符号、插入二维码、条形码和瑞士 QR 账单、再制、克隆、步长和重复、全选、查找和替换、对象属性 |
 | 视图 | 视图模式、多页视图、全屏预览、缩放、标尺、辅助线、网格、贴齐、界面大小、语言 |
 | 布局 | 插入、再制、重命名、删除、移动和浏览页面，切换方向 |
 | 对象 | 变换、对齐与分布、顺序、组合、转换为曲线、合并、造形、锁定、镜像、填充、轮廓 |
@@ -110,21 +110,28 @@
 
 显示或隐藏泊坞窗：**窗口 > 泊坞窗** 及所需的项目。勾选标记表示哪些窗口已打开。
 
-| 泊坞窗 | 用途 | 章节 |
+| 泊坞窗 | 用途 | 帮助 |
 |---|---|---|
-| 对象管理器 | 以树状结构显示页面、图层和对象 | [页面和图层](11-seiten-ebenen.md) |
-| 造形 | 带预览的焊接、修剪、相交 | [编辑对象](04-objekte.md) |
-| 对象属性 | 所选对象的所有属性（`Alt+Enter`） | [编辑对象](04-objekte.md) |
-| 符号管理器 | 文档中的符号（`Ctrl+F3`） | [编辑对象](04-objekte.md) |
-| 变换 | 位置、旋转、缩放和镜像、大小、倾斜 | [编辑对象](04-objekte.md) |
-| 脚本 | JavaScript 脚本编辑器 | [脚本](14-skripte.md) |
-| 透镜 | 透镜效果（`Alt+F3`） | [效果](07-effekte.md) |
-| 封套 | 带预设的封套（`Ctrl+F7`） | [效果](07-effekte.md) |
-| 角 | 圆角、扇形角或倒角 | [编辑对象](04-objekte.md) |
-| 效果 | 以堆栈形式显示对象的位图效果 | [位图](08-bitmaps.md) |
-| 艺术笔 | 用于笔刷和喷涂的笔触库 | [工具](03-werkzeuge.md) |
-| 页面 | 所有页面的缩略图 | [页面和图层](11-seiten-ebenen.md) |
-| AI | AI 助手（`Ctrl+Alt+K`） | [AI 助手](09-ki.md) |
+| 对象管理器 | 以树状结构显示页面、图层和对象 | [对象管理器](11-seiten-ebenen.md#docker-objects) |
+| 造形 | 带预览的焊接、修剪、相交 | [造形泊坞窗](04-objekte.md#docker-shaping) |
+| 对象属性 | 所选对象的所有属性（`Alt+Enter`） | [对象属性](05-fuellung-kontur.md#docker-properties) |
+| 符号管理器 | 文档中的符号（`Ctrl+F3`） | [符号和克隆](07-effekte.md#docker-symbols) |
+| 变换 | 位置、旋转、缩放和镜像、大小、倾斜 | [变换泊坞窗](04-objekte.md#docker-transform) |
+| 脚本 | JavaScript 脚本编辑器 | [脚本](14-skripte.md#docker-script) |
+| 透镜 | 透镜效果（`Alt+F3`） | [透镜](07-effekte.md#docker-lens) |
+| 封套 | 带预设的封套（`Ctrl+F7`） | [封套](07-effekte.md#docker-envelope) |
+| 角 | 圆角、扇形角或倒角 | [角泊坞窗](04-objekte.md#docker-corners) |
+| 文本属性 | 间距、缩进、分栏和文本绕排 | [文本属性泊坞窗](06-text.md#docker-text) |
+| 样式 | 段落样式、字符样式、对象样式和颜色样式 | [样式](06-text.md#docker-styles) |
+| 路径效果 | 路径效果、对称绘图和透视绘图 | [路径效果](07-effekte.md#docker-path-effects) |
+| 3D | 真实 3D 对象的形状、材质、光线和场景 | [3D 泊坞窗](07-effekte.md#docker-3d-settings) |
+| 效果 | 以堆栈形式显示对象的位图效果 | [矢量对象上的位图效果](07-effekte.md#docker-effects) |
+| 调整 | 用滑块进行图像校正 | [调整](07-effekte.md#docker-adjustments) |
+| 艺术笔 | 用于笔刷和喷涂的笔触库 | [艺术笔泊坞窗](03-werkzeuge.md#docker-artistic) |
+| 页面 | 所有页面的缩略图 | [页面泊坞窗](11-seiten-ebenen.md#docker-pages) |
+| AI | AI 助手（`Ctrl+Alt+K`） | [AI 助手](09-ki.md#docker-ai) |
+
+每个泊坞窗的标题栏右侧有三个小按钮：**?** 打开此泊坞窗的帮助（与您在其中工作时按 `F1` 相同），旁边是取消停靠和关闭。
 
 移动泊坞窗：
 

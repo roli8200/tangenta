@@ -1,4 +1,5 @@
 #include "Canvas.h"
+#include "Theme.h"
 #include "Languages.h"
 
 #include "Blur.h"
@@ -20,6 +21,7 @@
 #include "SmartDrawingTool.h"
 #include "TableObject.h"
 #include "CloneObject.h"
+#include "PlacedPageObject.h"
 #include "SuperClipObject.h"
 #include "BlendObject.h"
 #include "Object3D.h"
@@ -41,6 +43,7 @@
 #include "PathOps.h"
 #include "PickTool.h"
 #include "QrCodeObject.h"
+#include "QrBillObject.h"
 #include "ShapeTool.h"
 #include "RectangleTool.h"
 #include "TextObject.h"
@@ -59,6 +62,7 @@
 #include <QCryptographicHash>
 #include <QPointer>
 #include <QThreadPool>
+#include <QJsonArray>
 #include <QJsonDocument>
 
 #include <QFile>
@@ -86,9 +90,19 @@ namespace {
 // Nur die geschlossenen Teilpfade (Ende = Anfang) eines Pfads (Definition weiter unten)
 QPainterPath closedSubpaths(const QPainterPath& path);
 
-const QColor kDesktop(0xff, 0xff, 0xff);
-const QColor kPageBorder(0x9a, 0x9a, 0x9a);
-const QColor kPageShadow(0xc8, 0xc8, 0xc8);
+// Ablage um die Seite, Seitenrand und -schatten: Oberfläche, folgen dem Farbschema (die Seite selbst nicht)
+QColor deskColor()
+{
+    return theme::color(theme::Ui::Desk);
+}
+QColor pageBorderColor()
+{
+    return theme::color(theme::Ui::PageBorder);
+}
+QColor pageShadowColor()
+{
+    return theme::color(theme::Ui::PageShadow);
+}
 const QColor kGuide(0x2b, 0x5c, 0xd6);
 const QColor kGuideSelected(0xe0, 0x20, 0x20);
 constexpr double kMinZoom = 0.05; // Pixel je mm
@@ -189,6 +203,7 @@ Canvas::Canvas(Editor& editor, QWidget* parent)
         m_effectCache.clear();
         m_fxKeys.clear();
         m_3dBackdrop.clear();
+        m_3dBackdropOut.clear();
         m_3dSceneKeys.clear();
     });
     connect(&m_editor, &Editor::documentReplaced, this, [this] {
@@ -201,6 +216,7 @@ Canvas::Canvas(Editor& editor, QWidget* parent)
         ++m_fxEpoch;
         m_blendCache.clear();
         m_3dBackdrop.clear();
+        m_3dBackdropOut.clear();
         m_3dPreview.clear();
         m_3dProgress.clear();
         m_3dSceneKeys.clear();
@@ -597,7 +613,7 @@ void Canvas::paintEvent(QPaintEvent*)
     if (book)
         paintBookTable(p);
     else
-        p.fillRect(rect(), kDesktop);
+        p.fillRect(rect(), deskColor());
 
     const Page& page = m_editor.currentPage();
     const QRectF pageRect = viewTransform().mapRect(QRectF(QPointF(0, 0), page.size()));
@@ -625,7 +641,7 @@ void Canvas::paintEvent(QPaintEvent*)
     if (partner >= 0) {
         const QRectF partnerRect = pageRect.translated(partnerOffset * m_zoom, 0);
         if (border && !book)
-            p.fillRect(partnerRect.translated(4, 4), kPageShadow);
+            p.fillRect(partnerRect.translated(4, 4), pageShadowColor());
         p.save();
         if (book)
             p.setClipRect(paper, Qt::IntersectClip);
@@ -637,14 +653,14 @@ void Canvas::paintEvent(QPaintEvent*)
         paintPage(p, m_editor.document().page(partner));
         p.restore();
         if (border && !book) {
-            p.setPen(QPen(kPageBorder, 1));
+            p.setPen(QPen(pageBorderColor(), 1));
             p.setBrush(Qt::NoBrush);
             p.drawRect(partnerRect);
         }
     }
     paintCompare(p, pageRect, border);
     if (border && !book)
-        p.fillRect(pageRect.translated(4, 4), kPageShadow);
+        p.fillRect(pageRect.translated(4, 4), pageShadowColor());
     // Hintergrund der Seite (Dokument > Hintergrund: Farbe oder Bitmap); im Buch schon vor der Partnerseite
     if (!book)
         paintBackground(p, pageRect);
@@ -707,7 +723,7 @@ void Canvas::paintEvent(QPaintEvent*)
     }
 
     if (border && !book) {
-        p.setPen(QPen(kPageBorder, 1));
+        p.setPen(QPen(pageBorderColor(), 1));
         p.setBrush(Qt::NoBrush);
         p.drawRect(pageRect);
     }
@@ -885,6 +901,9 @@ void Canvas::paintBackground(QPainter& p, const QRectF& pageRect) const
     QSizeF tile;
     if (opt.flag(QStringLiteral("doc/background/customSize"))) {
         tile = QSizeF(opt.number(QStringLiteral("doc/background/width")), opt.number(QStringLiteral("doc/background/height")));
+        // Seitenverhältnis beibehalten: die Höhe folgt der Breite im Verhältnis der Bilddatei
+        if (opt.flag(QStringLiteral("doc/background/keepRatio")) && tile.width() > 0 && image.width() > 0)
+            tile.setHeight(tile.width() * image.height() / double(image.width()));
     } else {
         const double dpm = image.dotsPerMeterX() > 0 ? image.dotsPerMeterX() : 96.0 / 0.0254;
         tile = QSizeF(image.width() / dpm * 1000.0, image.height() / dpm * 1000.0);
@@ -968,7 +987,7 @@ void Canvas::paintCompare(QPainter& p, const QRectF& pageRect, bool border)
     for (const auto& [index, shift] : pages) {
         const QRectF rect = pageRect.translated(shift * m_zoom);
         if (border && !book)
-            p.fillRect(rect.translated(4, 4), kPageShadow);
+            p.fillRect(rect.translated(4, 4), pageShadowColor());
         p.save();
         if (book)
             p.setClipRect(paper, Qt::IntersectClip);
@@ -980,7 +999,7 @@ void Canvas::paintCompare(QPainter& p, const QRectF& pageRect, bool border)
         paintPage(p, doc.page(index, m_compareLanguage));
         p.restore();
         if (border && !book) {
-            p.setPen(QPen(kPageBorder, 1));
+            p.setPen(QPen(pageBorderColor(), 1));
             p.setBrush(Qt::NoBrush);
             p.drawRect(rect);
         }
@@ -1007,8 +1026,9 @@ void Canvas::paintCompareLabels(QPainter& p, const QRectF& pageRect)
         p.setPen(color);
         p.drawText(QPointF(over.left(), over.top() - lift), doclang::displayName(code));
     };
-    label(left, doc.activeLanguage(), QColor(0x2f, 0x6f, 0xcf));
-    label(left.translated(*offset * m_zoom), m_compareLanguage, QColor(0x6b, 0x70, 0x79));
+    // stehen auf der Ablage: Farben der Oberfläche
+    label(left, doc.activeLanguage(), theme::color(theme::Ui::Blue));
+    label(left.translated(*offset * m_zoom), m_compareLanguage, theme::color(theme::Ui::MutedText));
     p.restore();
 }
 
@@ -1287,6 +1307,111 @@ Canvas::ViewMode Canvas::viewMode() const
     return ViewMode(std::clamp(Options::instance().integer(QStringLiteral("doc/general/viewMode")), 0, 5));
 }
 
+void Canvas::paintPlacedPage(QPainter& p, const PlacedPageObject& o, bool wireframe, bool simple) const
+{
+    using S = PlacedPageObject::Status;
+    const bool top = m_placedContext.isEmpty();
+    const placed::Context ctx = top ? m_editor.placedContext() : m_placedContext.last();
+    const placed::Source src = placed::resolve(o, ctx, m_editor.document().activeLanguage());
+    const QPainterPath frame = viewTransform().map(o.path());
+    const Style& s = o.style();
+    // Füllung des Objekts als Hintergrund der Seite
+    if (!wireframe && !s.fill.isNone()) {
+        QBrush brush = s.fill.brush(o.localPath().boundingRect());
+        brush.setTransform(brush.transform() * o.transform() * viewTransform());
+        p.fillPath(frame, brush);
+    }
+    // Selbstbezug: oben erkennt ihn das Dokument (placed::resolveAll), verschachtelt die Liste der Seiten in Arbeit
+    const std::pair<const Document*, const Page*> key{src.doc, src.page};
+    const bool cycle = (top && o.status() == S::Cycle) || (src.page && m_placedStack.contains(key)) || m_placedStack.size() >= 8;
+    if (src.page && !cycle) {
+        p.save();
+        p.setClipPath(frame, Qt::IntersectClip);
+        // Der Maler bildet die Seite der Quelle ab: Code zeichnet weiter in Ansichtskoordinaten (wie bei der
+        // gedrehten Extrusion), Text bleibt Text, Pfade bleiben Vektoren
+        p.setTransform(viewTransform().inverted() * o.transform() * viewTransform(), true);
+        ++m_warp;
+        m_placedStack.append(key);
+        m_placedContext.append(src.context(ctx));
+        {
+            // Seitenzahl-Felder und Variablen: die Seite in ihrem eigenen Dokument
+            const TextObject::FieldScope fields(src.pageIndex + 1, src.doc->pageCount());
+            for (const Layer* l : placed::layers(src, o.includeMaster())) {
+                if (m_output && !l->printable())
+                    continue;
+                for (int i = 0; i < l->childCount(); ++i)
+                    if (const auto* c = node_cast<DrawObject>(l->child(i))) {
+                        if (wireframe)
+                            paintWireframe(p, *c, simple);
+                        else
+                            paintObject(p, *c);
+                    }
+            }
+        }
+        m_placedContext.removeLast();
+        m_placedStack.removeLast();
+        --m_warp;
+        p.restore();
+    }
+    if (wireframe) {
+        p.save();
+        p.setBrush(Qt::NoBrush);
+        p.setPen(QPen(Qt::black, 0));
+        p.drawPath(frame);
+        p.restore();
+    } else if (s.stroke) {
+        strokeStyled(p, frame, s, m_zoom, true, o.path(), viewTransform());
+    }
+    // Warnzeichen nur am Bildschirm und nur am Objekt dieses Dokuments
+    if (m_output || m_rendering || !top)
+        return;
+    const QString name = QFileInfo(o.file().isEmpty() ? o.absoluteFile() : o.file()).fileName();
+    if (cycle)
+        paintPlacedWarning(p, o, tr("Seite zeigt sich selbst"), true);
+    else if (src.status == S::PageMissing)
+        paintPlacedWarning(p, o, tr("Quellseite fehlt"), true);
+    else if (src.status == S::Missing)
+        paintPlacedWarning(p, o, src.page ? tr("Datei fehlt: %1 (letzter Stand)").arg(name) : tr("Datei fehlt: %1").arg(name), !src.page);
+    else if (!src.page)
+        paintPlacedWarning(p, o, tr("Quelle nicht geladen: %1").arg(name), false);
+}
+
+void Canvas::paintPlacedWarning(QPainter& p, const PlacedPageObject& o, const QString& text, bool error) const
+{
+    const QColor color = error ? QColor(0xc0, 0x39, 0x2b) : QColor(0xe0, 0x8a, 0x1e);
+    const QPainterPath frame = viewTransform().map(o.path());
+    p.save();
+    p.setRenderHint(QPainter::Antialiasing);
+    if (error) {
+        // Nichts zu zeigen: Platzhalter wie ein fehlendes Bild (Kreuz)
+        QColor wash = color;
+        wash.setAlpha(24);
+        p.fillPath(frame, wash);
+        const QPolygonF corners = viewTransform().map(o.transform().map(QPolygonF(o.frame())));
+        if (corners.size() >= 4) {
+            p.setPen(QPen(color, 1));
+            p.drawLine(corners[0], corners[2]);
+            p.drawLine(corners[1], corners[3]);
+        }
+    }
+    p.setPen(QPen(color, 2, Qt::DashLine));
+    p.setBrush(Qt::NoBrush);
+    p.drawPath(frame);
+    QFont small = font();
+    small.setPointSizeF(std::max(7.0, small.pointSizeF() * 0.85));
+    p.setFont(small);
+    const QFontMetricsF fm(small);
+    const QString label = QStringLiteral("⚠ ") + text;
+    const QRectF box = frame.boundingRect();
+    const QRectF tag(box.left(), box.top(), fm.horizontalAdvance(label) + 12, fm.height() + 6);
+    p.setPen(Qt::NoPen);
+    p.setBrush(color);
+    p.drawRoundedRect(tag, 3, 3);
+    p.setPen(Qt::white);
+    p.drawText(tag, Qt::AlignCenter, label);
+    p.restore();
+}
+
 void Canvas::paintWireframe(QPainter& p, const DrawObject& o, bool simple) const
 {
     if (const auto* group = node_cast<GroupObject>(&o)) {
@@ -1304,6 +1429,10 @@ void Canvas::paintWireframe(QPainter& p, const DrawObject& o, bool simple) const
     if (const auto* clone = node_cast<CloneObject>(&o)) {
         if (const auto shown = clone->rendered())
             paintWireframe(p, *shown, simple);
+        return;
+    }
+    if (const auto* placedPage = node_cast<PlacedPageObject>(&o)) {
+        paintPlacedPage(p, *placedPage, true, simple);
         return;
     }
     // Umriss zeigt Bitmaps in Graustufen, einfacher Umriss nur ihren Rahmen
@@ -2876,6 +3005,10 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
             strokeOnly(p, *frame);
         return;
     }
+    if (const auto* placedPage = node_cast<PlacedPageObject>(&o)) {
+        paintPlacedPage(p, *placedPage);
+        return;
+    }
     if (auto* group = node_cast<GroupObject>(&o)) {
         for (int i = 0; i < group->childCount(); ++i) {
             if (auto* child = node_cast<DrawObject>(group->child(i)))
@@ -2888,6 +3021,34 @@ void Canvas::paintObjectSharp(QPainter& p, const DrawObject& o) const
         const QTransform toScreen = o.transform() * viewTransform();
         for (const ArtPiece& piece : sprayed->mediaPieces())
             p.fillPath(toScreen.map(piece.path), piece.color.toQColor());
+        return;
+    }
+    if (const auto* bill = node_cast<QrBillObject>(&o)) {
+        // QR-Rechnung: immer schwarz auf Weiss (Implementation Guidelines); Beschriftung als echte Schrift im PDF
+        const QTransform toScreen = o.transform() * viewTransform();
+        const QrBillObject::Drawing& d = bill->drawing();
+        if (!d.background.isEmpty())
+            p.fillPath(toScreen.map(d.background), Qt::white);
+        p.fillPath(toScreen.map(d.qr), Qt::black);
+        p.fillPath(toScreen.map(d.ink), Qt::black);
+        if (!d.alert.isEmpty())
+            p.fillPath(toScreen.map(d.alert), QColor(0xC0, 0x39, 0x2B));
+        if (!d.sample.isEmpty())
+            p.fillPath(toScreen.map(d.sample), QrBillObject::sampleColor().toQColor());
+        const bool asGlyphs = m_output && m_textAsGlyphs && !m_complexFillsAsBitmaps;
+        for (const TextObject::Piece& piece : d.texts) {
+            const QColor color = piece.color ? piece.color->toQColor() : QColor(Qt::black);
+            if (asGlyphs && !piece.runs.isEmpty()) {
+                p.save();
+                p.setWorldTransform(QTransform::fromScale(1.0 / TextObject::kUnitsPerMm, 1.0 / TextObject::kUnitsPerMm) * toScreen * p.worldTransform());
+                p.setPen(color);
+                for (const QGlyphRun& run : piece.runs)
+                    p.drawGlyphRun(QPointF(0, 0), run);
+                p.restore();
+            } else {
+                p.fillPath(toScreen.map(piece.path), color);
+            }
+        }
         return;
     }
     const QPainterPath screenPath = viewTransform().map(o.path());
@@ -3418,7 +3579,8 @@ QStringList droppedImageFiles(const QMimeData* data)
 void Canvas::dragEnterEvent(QDragEnterEvent* e)
 {
     if (!droppedImageFiles(e->mimeData()).isEmpty() || !droppedModelFiles(e->mimeData()).isEmpty()
-        || !droppedVectorFiles(e->mimeData()).isEmpty() || e->mimeData()->hasImage() || e->mimeData()->hasColor())
+        || !droppedVectorFiles(e->mimeData()).isEmpty() || e->mimeData()->hasImage() || e->mimeData()->hasColor()
+        || e->mimeData()->hasFormat(Editor::clipboardMime()))
         e->acceptProposedAction();
 }
 
@@ -3444,6 +3606,17 @@ void Canvas::dropEvent(QDropEvent* e)
         return;
     }
     QPointF at = toDoc(e->position());
+    // TANGENTA-Objekte (z.B. ein Logo aus dem Andockfenster Projekt/CI): mittig an der Ablagestelle
+    if (e->mimeData()->hasFormat(Editor::clipboardMime())) {
+        const QJsonArray objects = QJsonDocument::fromJson(e->mimeData()->data(Editor::clipboardMime())).array();
+        if (!m_editor.insertObjects(objects, at, tr("Objekte einfügen")).isEmpty()) {
+            e->acceptProposedAction();
+            setTool(ToolId::Pick);
+            activateWindow();
+            setFocus();
+        }
+        return;
+    }
     if (const QStringList vectors = droppedVectorFiles(e->mimeData()); !vectors.isEmpty()) {
         e->acceptProposedAction();
         setTool(ToolId::Pick);
@@ -3718,15 +3891,14 @@ QVariant documentOption(const Editor& editor, const QString& key)
 
 namespace {
 
-const QColor kTableTop(0xdc, 0xd7, 0xcf);
-const QColor kTableBottom(0xcc, 0xc5, 0xb9);
 const QColor kPaper(0xfd, 0xfc, 0xf9);
 
+// Tisch unter dem Büchlein: Oberfläche, im dunklen Schema dunkel
 QBrush tableBrush(const QRectF& area)
 {
     QLinearGradient g(area.topLeft(), area.bottomLeft());
-    g.setColorAt(0, kTableTop);
-    g.setColorAt(1, kTableBottom);
+    g.setColorAt(0, theme::pick(QColor(0xdc, 0xd7, 0xcf), QColor(0x45, 0x43, 0x40)));
+    g.setColorAt(1, theme::pick(QColor(0xcc, 0xc5, 0xb9), QColor(0x36, 0x34, 0x31)));
     return g;
 }
 
@@ -4404,7 +4576,7 @@ void Canvas::paintOtherPages(QPainter& p, const QList<QRectF>& layout) const
         if (!screenRect.adjusted(-8, -24, 8, 8).intersects(QRectF(rect())))
             continue;
         if (border)
-            p.fillRect(screenRect.translated(4, 4), kPageShadow);
+            p.fillRect(screenRect.translated(4, 4), pageShadowColor());
         p.save();
         p.translate(delta);
         paintBackground(p, local);
@@ -4414,7 +4586,7 @@ void Canvas::paintOtherPages(QPainter& p, const QList<QRectF>& layout) const
         paintPage(p, page);
         p.restore();
         if (border) {
-            p.setPen(QPen(kPageBorder, 1));
+            p.setPen(QPen(pageBorderColor(), 1));
             p.setBrush(Qt::NoBrush);
             p.drawRect(screenRect);
         }
@@ -4436,12 +4608,12 @@ void Canvas::paintPageLabels(QPainter& p, const QList<QRectF>& layout) const
             continue;
         const bool isCurrent = i == current;
         if (isCurrent && m_pageSelected) {
-            p.fillRect(label, QColor(0xd6, 0xe6, 0xfa));
+            p.fillRect(label, theme::pick(QColor(0xd6, 0xe6, 0xfa), QColor(0x34, 0x44, 0x5c)));
             p.setPen(QPen(previewColor(), 1));
             p.setBrush(Qt::NoBrush);
             p.drawRect(page);
         }
-        p.setPen(isCurrent ? previewColor() : QColor(0x70, 0x70, 0x70));
+        p.setPen(isCurrent ? previewColor() : theme::pick(QColor(0x70, 0x70, 0x70), QColor(0xb4, 0xb9, 0xc0)));
         const QString text = p.fontMetrics().elidedText(pageTitle(i), Qt::ElideRight, int(label.width()) - 4);
         p.drawText(label.adjusted(2, 0, -2, 0), Qt::AlignLeft | Qt::AlignVCenter, text);
     }
@@ -4531,11 +4703,220 @@ bool needsBackdrop(const d3::Scene& scene)
     return false;
 }
 
+// Gerät des Malers: Bild, Drucker oder Vektorformat (PDF, SVG, EPS/DXF über VectorRecorder)
+output3d::Device deviceOf(const QPainter& p)
+{
+    const QPaintEngine* engine = p.paintEngine();
+    switch (engine ? engine->type() : QPaintEngine::Raster) {
+    case QPaintEngine::Raster: return output3d::Device::Image;
+    case QPaintEngine::Pdf:
+    case QPaintEngine::SVG:
+    case QPaintEngine::Picture:
+    case QPaintEngine::User: return output3d::Device::Vector;
+    default: return output3d::Device::Printer;
+    }
+}
+
 } // namespace
+
+QByteArray Canvas::sceneKey3D(const Object3D& o, const d3::Scene& scene, bool preview) const
+{
+    // Für Objekte im Dokument gemerkt bis zur nächsten Änderung (grosse Profile, z. B. Text, kosten sonst bei jedem
+    // Neuzeichnen). Ohne die Ausgabeeinstellungen: sie ändern das Bild auf dem Bildschirm nicht.
+    QByteArray key;
+    const bool inDocument = !preview && o.id() != InvalidNodeId && m_editor.document().find(o.id()) == &o;
+    if (inDocument)
+        key = m_3dSceneKeys.value(o.id());
+    if (key.isEmpty()) {
+        QJsonObject json = scene.toJson();
+        json.remove(QStringLiteral("output"));
+        key = QCryptographicHash::hash(QJsonDocument(json).toJson(QJsonDocument::Compact), QCryptographicHash::Md5);
+        if (inDocument)
+            m_3dSceneKeys.insert(o.id(), key);
+    }
+    return key;
+}
+
+Canvas::Backdrop3D Canvas::backdrop3D(const Object3D& o, const QRectF& area, double r, bool output) const
+{
+    // Was darunter liegt (Glas bricht es, Spiegel zeigen es), gröber gerastert; die Ausgabe feiner als der Bildschirm
+    const double rb = std::min(r, std::sqrt((output ? 6e6 : 0.8e6) / (area.width() * area.height())));
+    QHash<NodeId, Backdrop3D>& cache = output ? m_3dBackdropOut : m_3dBackdrop;
+    auto it = cache.find(o.id());
+    if (o.id() != InvalidNodeId && it != cache.end() && it->pxPerMm == rb && it->area == area)
+        return *it;
+    Backdrop3D b;
+    b.pxPerMm = rb;
+    b.area = area;
+    b.image = QImage(std::max(1, int(std::ceil(area.width() * rb))), std::max(1, int(std::ceil(area.height() * rb))),
+                     QImage::Format_ARGB32_Premultiplied);
+    b.image.fill(Qt::white);
+    {
+        auto* self = const_cast<Canvas*>(this);
+        struct Restore {
+            Canvas* c;
+            double zoom;
+            QPointF origin;
+            std::optional<QRectF> renderArea;
+            bool rendering;
+            ~Restore()
+            {
+                c->m_zoom = zoom;
+                c->m_origin = origin;
+                c->m_renderArea = renderArea;
+                c->m_rendering = rendering;
+            }
+        } restore{self, m_zoom, m_origin, m_renderArea, m_rendering};
+        // Seitenkoordinaten unverändert, der Maler bildet sie in die Szenenebene ab
+        self->m_zoom = 1.0;
+        self->m_origin = QPointF();
+        m_renderArea = QRectF(QPointF(-1e6, -1e6), QSizeF(2e6, 2e6));
+        m_rendering = true;
+        QPainter bp(&b.image);
+        bp.setRenderHint(QPainter::Antialiasing);
+        bp.scale(rb, rb);
+        bp.translate(-area.topLeft());
+        bp.setTransform(o.transform().inverted(), true);
+        paintBackdrop(bp, o, Backdrop::Below);
+    }
+    b.key = QCryptographicHash::hash(QByteArrayView(reinterpret_cast<const char*>(b.image.constBits()), b.image.sizeInBytes()),
+                                     QCryptographicHash::Md5);
+    if (o.id() != InvalidNodeId)
+        cache.insert(o.id(), b);
+    return b;
+}
+
+output3d::Job Canvas::outputJob3D(const Object3D& o, double pageScale, double zoom, output3d::Device device) const
+{
+    output3d::Job job;
+    const d3::Scene& scene = o.scene();
+    const QRectF bounds = o.renderBounds();
+    if (scene.bodies.isEmpty() || bounds.isEmpty())
+        return job;
+    // Auflösung je mm der Szenenebene: Vektorformate die der Szene (Druckauflösung), Drucker und Bilder ihre eigene,
+    // höchstens die der Szene. Auf 0,01 dpi gerundet, damit Vorbereitung und Ausgabe denselben Schlüssel finden.
+    const d3::PrintOutput& po = scene.output;
+    const double dpiMax = std::clamp(po.dpi, 72.0, 2400.0);
+    const double dpi = device == output3d::Device::Vector ? dpiMax : std::min(dpiMax, zoom * 25.4);
+    double r = std::round(dpi * pageScale * 100.0) / 100.0 / 25.4;
+    if (bounds.width() * bounds.height() * r * r > output3d::kMaxPixels)
+        r = std::floor(std::sqrt(output3d::kMaxPixels / (bounds.width() * bounds.height())) * 25.4 * 100.0) / 100.0 / 25.4;
+    r = std::max(r, 1e-3);
+    const QSize size(std::max(1, int(std::ceil(bounds.width() * r))), std::max(1, int(std::ceil(bounds.height() * r))));
+    const QRectF area(bounds.topLeft(), QSizeF(size) / r);
+    job.request.scene = scene;
+    job.request.area = area;
+    job.request.size = size;
+    job.request.samples = po.samples;
+    job.silhouette = po.sharpEdges && device != output3d::Device::Image;
+    if (po.mode == d3::PrintOutput::Mode::Vector && d3::vectorApplies(scene)) {
+        // Vektor vereinfacht: unabhängig von Gerät und Auflösung (Flächen werden in einem festen Raster bestimmt)
+        job.vector = true;
+        job.request.area = bounds;
+        job.request.size = QSize(std::max(1, int(std::ceil(bounds.width() * 20.0))), std::max(1, int(std::ceil(bounds.height() * 20.0))));
+        QCryptographicHash hash(QCryptographicHash::Md5);
+        hash.addData(sceneKey3D(o, scene, false));
+        hash.addData(QJsonDocument(po.toJson()).toJson(QJsonDocument::Compact));
+        hash.addData(QStringLiteral("vector %1 %2 %3 %4").arg(bounds.x(), 0, 'g', 12).arg(bounds.y(), 0, 'g', 12)
+                         .arg(bounds.width(), 0, 'g', 12).arg(bounds.height(), 0, 'g', 12).toUtf8());
+        job.key = hash.result();
+        return job;
+    }
+    QByteArray backdropKey;
+    if (needsBackdrop(scene) && o.parent()) {
+        const Backdrop3D b = backdrop3D(o, area, r, true);
+        job.request.backdrop = b.image;
+        job.request.backdropRect = area;
+        backdropKey = b.key;
+    }
+    QCryptographicHash hash(QCryptographicHash::Md5);
+    hash.addData(sceneKey3D(o, scene, false));
+    hash.addData(QJsonDocument(po.toJson()).toJson(QJsonDocument::Compact));
+    hash.addData(QStringLiteral("print %1 %2 %3 %4 %5 %6 %7")
+                     .arg(area.x(), 0, 'g', 12)
+                     .arg(area.y(), 0, 'g', 12)
+                     .arg(size.width())
+                     .arg(size.height())
+                     .arg(r, 0, 'g', 12)
+                     .arg(job.silhouette)
+                     .arg(output3d::tileSize())
+                     .toUtf8());
+    hash.addData(backdropKey);
+    job.key = hash.result();
+    return job;
+}
+
+bool Canvas::prepare3DOutput(const QList<int>& pages, double pxPerMm, output3d::Device device, QString* error) const
+{
+    const Document& doc = m_editor.document();
+    QList<output3d::Job> jobs;
+    {
+        // Zustand der Ausgabe wie in renderPage (nicht druckbare Ebenen fehlen auch im Hintergrund von Glas)
+        auto* self = const_cast<Canvas*>(this);
+        struct Restore {
+            Canvas* c;
+            bool output;
+            QList<NodeId> hidden;
+            ~Restore()
+            {
+                c->m_output = output;
+                c->m_hidden = hidden;
+            }
+        } restore{self, m_output, m_hidden};
+        m_output = true;
+        self->m_hidden.clear();
+        std::function<void(const DrawObject&)> visit = [&](const DrawObject& d) {
+            if (const auto* o = node_cast<Object3D>(&d)) {
+                output3d::Job job = outputJob3D(*o, std::sqrt(std::abs(o->transform().determinant())), pxPerMm, device);
+                if (!job.key.isEmpty())
+                    jobs << job;
+            }
+            for (int i = 0; i < d.childCount(); ++i)
+                if (const auto* c = node_cast<DrawObject>(d.child(i)))
+                    visit(*c);
+        };
+        auto visitPage = [&](const Page& page) {
+            for (int l = 0; l < page.childCount(); ++l) {
+                auto* layer = node_cast<Layer>(page.child(l));
+                if (!layer || !layer->visible() || !layer->printable())
+                    continue;
+                for (int i = 0; i < layer->childCount(); ++i)
+                    if (auto* o = node_cast<DrawObject>(layer->child(i)); o && (m_renderFilter.isEmpty() || m_renderFilter.contains(o->id())))
+                        visit(*o);
+            }
+        };
+        visitPage(doc.masterPage());
+        QSet<int> seen;
+        for (int index : pages)
+            if (index >= 0 && index < doc.pageCount() && !seen.contains(index)) {
+                seen.insert(index);
+                visitPage(doc.page(index));
+            }
+    }
+    if (jobs.isEmpty())
+        return true;
+    return output3d::renderAll(window(), jobs, error);
+}
 
 void Canvas::paint3D(QPainter& p, const Object3D& o) const
 {
-    const d3::Scene* preview = o.id() != InvalidNodeId ? preview3D(o.id()) : nullptr;
+    if (m_output) {
+        // Druck und Export (Stufe 5): Ausgabeauflösung in Kacheln, Körper mit der Silhouette als Vektorpfad beschnitten
+        const output3d::Job job = outputJob3D(o, std::sqrt(std::abs(o.transform().determinant())), m_zoom, deviceOf(p));
+        if (job.key.isEmpty())
+            return;
+        std::shared_ptr<const output3d::Shot> shot = output3d::find(job.key);
+        if (!shot)
+            shot = output3d::render(job);
+        if (shot) {
+            p.save();
+            p.setTransform(o.transform() * viewTransform(), true);
+            output3d::paint(p, *shot);
+            p.restore();
+            return;
+        }
+    }
+    const d3::Scene* preview = !m_output && o.id() != InvalidNodeId ? preview3D(o.id()) : nullptr;
     const d3::Scene& scene = preview ? *preview : o.scene();
     const QRectF bounds = preview ? Object3D::boundsOf(scene) : o.renderBounds();
     if (scene.bodies.isEmpty() || bounds.isEmpty())
@@ -4547,11 +4928,7 @@ void Canvas::paint3D(QPainter& p, const Object3D& o) const
     // Auflösung des Bildes (Bildpunkte je mm der Szenenebene)
     double r = 0.0;
     double maxPixels = 4e6;
-    if (m_output) {
-        // Druck und Export: Ausgabeauflösung, vorerst höchstens 300 dpi
-        r = std::min(scale, 300.0 / 25.4);
-        maxPixels = 24e6;
-    } else if (m_rendering) {
+    if (m_rendering) {
         r = scale;
     } else {
         // Zweierpotenz: nicht bei jedem Zoomschritt neu rechnen
@@ -4567,73 +4944,17 @@ void Canvas::paint3D(QPainter& p, const Object3D& o) const
     const QSize size(std::max(1, int(std::ceil(bounds.width() * r))), std::max(1, int(std::ceil(bounds.height() * r))));
     const QRectF area(bounds.topLeft(), QSizeF(size) / r);
     // Ansicht: viermal so viele Abtastwerte wie die Qualitätsstufe; das Bild wird im Hintergrund schrittweise
-    // feiner (Glas, weiche Schatten rauschen sonst sichtbar). Druck und Export: Qualitätsstufe.
-    const int samples = interactive ? 2 : (m_output || m_rendering ? 0 : 4 * d3::defaultSamples(scene.quality));
+    // feiner (Glas, weiche Schatten rauschen sonst sichtbar). Vorschaubilder: Qualitätsstufe.
+    const int samples = interactive ? 2 : (m_rendering ? 0 : 4 * d3::defaultSamples(scene.quality));
 
-    // Was darunter liegt (Glas bricht es, Spiegel zeigen es), gröber gerastert
     QImage backdrop;
     QByteArray backdropKey;
     if (needsBackdrop(scene) && o.parent()) {
-        const double rb = std::min(r, std::sqrt(0.8e6 / (area.width() * area.height())));
-        auto it = m_3dBackdrop.find(o.id());
-        if (o.id() == InvalidNodeId || it == m_3dBackdrop.end() || it->pxPerMm != rb || it->area != area) {
-            Backdrop3D b;
-            b.pxPerMm = rb;
-            b.area = area;
-            b.image = QImage(std::max(1, int(std::ceil(area.width() * rb))), std::max(1, int(std::ceil(area.height() * rb))),
-                             QImage::Format_ARGB32_Premultiplied);
-            b.image.fill(Qt::white);
-            {
-                auto* self = const_cast<Canvas*>(this);
-                struct Restore {
-                    Canvas* c;
-                    double zoom;
-                    QPointF origin;
-                    std::optional<QRectF> renderArea;
-                    bool rendering;
-                    ~Restore()
-                    {
-                        c->m_zoom = zoom;
-                        c->m_origin = origin;
-                        c->m_renderArea = renderArea;
-                        c->m_rendering = rendering;
-                    }
-                } restore{self, m_zoom, m_origin, m_renderArea, m_rendering};
-                // Seitenkoordinaten unverändert, der Maler bildet sie in die Szenenebene ab
-                self->m_zoom = 1.0;
-                self->m_origin = QPointF();
-                m_renderArea = QRectF(QPointF(-1e6, -1e6), QSizeF(2e6, 2e6));
-                m_rendering = true;
-                QPainter bp(&b.image);
-                bp.setRenderHint(QPainter::Antialiasing);
-                bp.scale(rb, rb);
-                bp.translate(-area.topLeft());
-                bp.setTransform(o.transform().inverted(), true);
-                paintBackdrop(bp, o, Backdrop::Below);
-            }
-            b.key = QCryptographicHash::hash(QByteArrayView(reinterpret_cast<const char*>(b.image.constBits()), b.image.sizeInBytes()),
-                                             QCryptographicHash::Md5);
-            if (o.id() != InvalidNodeId)
-                m_3dBackdrop.insert(o.id(), b);
-            backdrop = b.image;
-            backdropKey = b.key;
-        } else {
-            backdrop = it->image;
-            backdropKey = it->key;
-        }
+        const Backdrop3D b = backdrop3D(o, area, r, false);
+        backdrop = b.image;
+        backdropKey = b.key;
     }
-
-    // Szene als Hash; für Objekte im Dokument gemerkt bis zur nächsten Änderung (grosse Profile,
-    // z. B. Text, kosten sonst bei jedem Neuzeichnen)
-    QByteArray sceneKey;
-    const bool inDocument = !preview && o.id() != InvalidNodeId && m_editor.document().find(o.id()) == &o;
-    if (inDocument)
-        sceneKey = m_3dSceneKeys.value(o.id());
-    if (sceneKey.isEmpty()) {
-        sceneKey = QCryptographicHash::hash(QJsonDocument(scene.toJson()).toJson(QJsonDocument::Compact), QCryptographicHash::Md5);
-        if (inDocument)
-            m_3dSceneKeys.insert(o.id(), sceneKey);
-    }
+    const QByteArray sceneKey = sceneKey3D(o, scene, preview != nullptr);
     QCryptographicHash hash(QCryptographicHash::Md5);
     hash.addData(sceneKey);
     hash.addData(QStringLiteral("%1 %2 %3 %4 %5 %6").arg(area.x()).arg(area.y()).arg(size.width()).arg(size.height()).arg(samples).arg(r).toUtf8());
@@ -4654,13 +4975,10 @@ void Canvas::paint3D(QPainter& p, const Object3D& o) const
     QImage image;
     QRectF imageArea;
     Render3DQueue& queue = Render3DQueue::instance();
-    if (m_output) {
-        const d3::RenderResult res = queue.renderNow(make());
-        image = res.image;
-        imageArea = area;
-    } else {
+    {
         Render3DQueue::Shot shot = m_rendering ? queue.shot(slot) : queue.request(slot, key, make, 0);
-        if (m_rendering && shot.image.isNull()) {
+        // Vorschaubilder warten nicht, während die Ausgabe im Hintergrund rechnet (sonst stünde das Fenster still)
+        if (m_rendering && shot.image.isNull() && !output3d::busy()) {
             // Vorschaubilder (Seiten, Vollbild): einmal schnell rechnen
             d3::RenderRequest req = make();
             req.samples = 4;

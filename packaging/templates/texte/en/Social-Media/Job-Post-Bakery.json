@@ -1,0 +1,763 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Stellenangebot-Beitrag-Baeckerei.vte",
+  "sourceHash": "b731636cbe40066a",
+  "language": "en",
+  "title": {
+    "source": "Stellenangebot-Beitrag – Bäckerei",
+    "translation": "Job post – Bakery"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Logo",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 30 pt #8b4a22"
+      ],
+      "source": [
+        "Bäckerei Kornblume"
+      ],
+      "translation": [
+        "Cornflower Bakery"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Kleber Pensum",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 34.5 pt #3a2416"
+      ],
+      "source": [
+        "80–100 %"
+      ],
+      "translation": [
+        "80–100%"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Kleber Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 24 pt fett #3a2416"
+      ],
+      "source": [
+        "ab 1. März"
+      ],
+      "translation": [
+        "from 1 March"
+      ],
+      "style": "Kleber Datum"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 81 pt #8b4a22"
+      ],
+      "source": [
+        "Wir suchen dich!"
+      ],
+      "translation": [
+        "We’re hiring!"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Beruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 42 pt fett #3a2416"
+      ],
+      "source": [
+        "Bäcker-Konditor EFZ"
+      ],
+      "translation": [
+        "Baker & pastry chef"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Einleitung",
+      "info": "Mengentext 238.125×39.6875 mm",
+      "runs": [
+        "Hind 27 pt #3a2416"
+      ],
+      "source": [
+        "Für unsere Backstube in Riedbach: frühmorgens, mit Herz und Handwerk."
+      ],
+      "translation": [
+        "For our bakehouse in Riedbach: early mornings, with heart and craft."
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Blickfang",
+      "object": "Wischhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 22.5 pt fett #8b4a22"
+      ],
+      "source": [
+        "Alle Infos im nächsten Bild  →"
+      ],
+      "translation": [
+        "All the details in the next image  →"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 60 pt #f7f3ec"
+      ],
+      "source": [
+        "Das erwartet dich"
+      ],
+      "translation": [
+        "What to expect"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 24 pt fett #e1a325"
+      ],
+      "source": [
+        "Bäcker-Konditor EFZ  ·  80–100 %  ·  ab 1. März"
+      ],
+      "translation": [
+        "Baker & pastry chef  ·  80–100%  ·  from 1 March"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 39 pt #8b4a22"
+      ],
+      "source": [
+        "Deine Aufgaben"
+      ],
+      "translation": [
+        "Your tasks"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Aufgaben",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Brot, Zopf und Kleingebäck von Hand herstellen"
+      ],
+      "translation": [
+        "Make bread, plaited loaves and rolls by hand"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/31/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Aufgaben",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Torten und Patisserie für die Theke fertigen"
+      ],
+      "translation": [
+        "Prepare cakes and pastries for the counter"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/31/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Aufgaben",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Teige vorbereiten und den Ofen bedienen"
+      ],
+      "translation": [
+        "Prepare doughs and operate the oven"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/31/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Aufgaben",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Hygiene- und Qualitätsvorgaben einhalten"
+      ],
+      "translation": [
+        "Follow hygiene and quality standards"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Abschnitt",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 39 pt #8b4a22"
+      ],
+      "source": [
+        "Das bieten wir"
+      ],
+      "translation": [
+        "What we offer"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Angebot",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Moderne Backstube und ein herzliches Team"
+      ],
+      "translation": [
+        "A modern bakehouse and a warm-hearted team"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/33/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Angebot",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Fünf Wochen Ferien und Rabatt im Laden"
+      ],
+      "translation": [
+        "Five weeks of holiday and a staff discount"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/33/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Angebot",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Unterstützung bei Weiterbildungen"
+      ],
+      "translation": [
+        "Support for further training"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/33/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Angebot",
+      "info": "Mengentext 243.417×71.4375 mm",
+      "runs": [
+        "Hind 25.5 pt #3a2416"
+      ],
+      "source": [
+        "Arbeitsschluss meist um 12 Uhr"
+      ],
+      "translation": [
+        "Work usually finishes at noon"
+      ],
+      "style": "Aufgaben"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Abril Fatface 39 pt #8b4a22"
+      ],
+      "source": [
+        "Jetzt bewerben"
+      ],
+      "translation": [
+        "Apply now"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Kontakt",
+      "info": "Mengentext 97.8958×66.1458 mm",
+      "runs": [
+        "Hind 24 pt fett #3a2416"
+      ],
+      "source": [
+        "Marco Frei"
+      ],
+      "translation": [
+        "Marco Frei"
+      ],
+      "style": "Kleber Datum"
+    },
+    {
+      "key": "text/39/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Kontakt",
+      "info": "Mengentext 97.8958×66.1458 mm",
+      "runs": [
+        "Hind 22.5 pt #3a2416"
+      ],
+      "source": [
+        "Leitung Backstube"
+      ],
+      "translation": [
+        "Head of bakehouse"
+      ],
+      "style": "Kontakt"
+    },
+    {
+      "key": "text/39/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Kontakt",
+      "info": "Mengentext 97.8958×66.1458 mm",
+      "runs": [
+        "Hind 22.5 pt #3a2416"
+      ],
+      "source": [
+        "034 512 37 80"
+      ],
+      "translation": [
+        "034 512 37 80"
+      ],
+      "style": "Kontakt"
+    },
+    {
+      "key": "text/39/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "Kontakt",
+      "info": "Mengentext 97.8958×66.1458 mm",
+      "runs": [
+        "Hind 21 pt fett #8b4a22"
+      ],
+      "source": [
+        "jobs@kornblume.ch"
+      ],
+      "translation": [
+        "jobs@kornblume.ch"
+      ]
+    },
+    {
+      "key": "qr/41/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Details",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://kornblume.ch/jobs",
+      "translation": "https://kornblume.ch/jobs"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Details",
+      "object": "QR Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 18 pt #3a2416"
+      ],
+      "source": [
+        "Online bewerben"
+      ],
+      "translation": [
+        "Apply online"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Blickfang",
+      "kind": "name",
+      "page": 1,
+      "source": "Blickfang",
+      "translation": "Eye-catcher",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Feld",
+      "translation": "Logo box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Ähre",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Ähre",
+      "translation": "Wheat logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Halm",
+      "kind": "name",
+      "page": 1,
+      "source": "Halm",
+      "translation": "Stalk",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Korn",
+      "kind": "name",
+      "page": 1,
+      "source": "Korn",
+      "translation": "Grain",
+      "info": "Ellipse (7×)"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kleber",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleber",
+      "translation": "Sticker",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kleber Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleber Ring",
+      "translation": "Sticker ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kleber Pensum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleber Pensum",
+      "translation": "Sticker workload",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kleber Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleber Datum",
+      "translation": "Sticker date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Beruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Beruf",
+      "translation": "Job title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wischhinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Wischhinweis",
+      "translation": "Swipe hint",
+      "info": "Text"
+    },
+    {
+      "key": "name/Details",
+      "kind": "name",
+      "page": 2,
+      "source": "Details",
+      "translation": "Details",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfband",
+      "translation": "Header band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abschnitt",
+      "kind": "name",
+      "page": 2,
+      "source": "Abschnitt",
+      "translation": "Section",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Aufgaben",
+      "kind": "name",
+      "page": 2,
+      "source": "Aufgaben",
+      "translation": "Tasks",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot",
+      "kind": "name",
+      "page": 2,
+      "source": "Angebot",
+      "translation": "Offer",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontaktfeld",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontaktfeld",
+      "translation": "Contact area",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Brote",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Brote",
+      "translation": "Bread photo",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Brote Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Brote Rahmen",
+      "translation": "Bread photo frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 2,
+      "source": "Aufruf",
+      "translation": "Call to action",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Feld",
+      "translation": "QR box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code",
+      "translation": "QR code",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Hinweis",
+      "translation": "QR note",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kleber Datum",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kleber Datum",
+      "translation": "Sticker date"
+    },
+    {
+      "key": "style/paragraph/Abschnitt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Abschnitt",
+      "translation": "Section"
+    },
+    {
+      "key": "style/paragraph/Aufgaben",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Aufgaben",
+      "translation": "Tasks"
+    },
+    {
+      "key": "style/paragraph/Kontakt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kontakt",
+      "translation": "Contact"
+    }
+  ]
+}

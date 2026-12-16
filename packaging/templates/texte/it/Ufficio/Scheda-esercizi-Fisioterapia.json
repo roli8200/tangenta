@@ -1,0 +1,1970 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Uebungsblatt-Physiotherapie.vte",
+  "sourceHash": "612844f8cdf1b210",
+  "language": "it",
+  "title": {
+    "source": "Übungsblatt Physiotherapie",
+    "translation": "Scheda esercizi – Fisioterapia"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Praxisname",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 10.5 pt fett #1E5560"
+      ],
+      "source": [
+        "Physiotherapie am Bach"
+      ],
+      "translation": [
+        "Fisioterapia al Ruscello"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 7.6 pt #64737A"
+      ],
+      "source": [
+        "Bachstrasse 14 · 8999 Seewilen · 044 555 72 90"
+      ],
+      "translation": [
+        "Via del Ruscello 14 · 6500 Bellinzona · 091 555 72 90"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Titel klein",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 11 pt #8E7CC3"
+      ],
+      "source": [
+        "Mein"
+      ],
+      "translation": [
+        "Il mio"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 19 pt fett #1E5560"
+      ],
+      "source": [
+        "Heimprogramm"
+      ],
+      "translation": [
+        "Programma a casa"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Feld Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.4 pt fett Sperrung 150 #64737A"
+      ],
+      "source": [
+        "NAME"
+      ],
+      "translation": [
+        "NOME"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Feld Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.4 pt fett Sperrung 150 #64737A"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATA"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Feld Therapeutin",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.4 pt fett Sperrung 150 #64737A"
+      ],
+      "source": [
+        "THERAPEUTIN"
+      ],
+      "translation": [
+        "TERAPISTA"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Feld Mein Ziel",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.4 pt fett Sperrung 150 #64737A"
+      ],
+      "source": [
+        "MEIN ZIEL"
+      ],
+      "translation": [
+        "OBIETTIVO"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Becken heben",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Lexend 11 pt fett #1E5560"
+      ],
+      "source": [
+        "Becken heben"
+      ],
+      "translation": [
+        "Sollevamento del bacino"
+      ],
+      "style": "Übung Titel"
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Becken heben",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Encode Sans 8.6 pt #1D2B30"
+      ],
+      "source": [
+        "Rückenlage, Beine angestellt. Gesäss anspannen und das Becken anheben, bis Oberschenkel und Rumpf eine Linie bilden. Langsam absenken."
+      ],
+      "translation": [
+        "Supini, gambe piegate. Contrarre i glutei e sollevare il bacino finché cosce e tronco formano una linea. Abbassare lentamente."
+      ],
+      "style": "Übung Text"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Becken heben",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #1E5560"
+      ],
+      "source": [
+        "3 × 10"
+      ],
+      "translation": [
+        "3 × 10"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Zusatz Becken heben",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.8 pt #64737A"
+      ],
+      "source": [
+        "Wiederholungen · Halten 3 s"
+      ],
+      "translation": [
+        "Ripetizioni · tenere 3 s"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "gi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag So",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "do"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Katzenbuckel",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Lexend 11 pt fett #1E5560"
+      ],
+      "source": [
+        "Katzenbuckel"
+      ],
+      "translation": [
+        "Schiena del gatto"
+      ],
+      "style": "Übung Titel"
+    },
+    {
+      "key": "text/49/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Katzenbuckel",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Encode Sans 8.6 pt #1D2B30"
+      ],
+      "source": [
+        "Vierfüsslerstand. Den Rücken langsam rund machen und den Kopf sinken lassen, dann zurück in die Ausgangsstellung. Ruhig weiteratmen."
+      ],
+      "translation": [
+        "A quattro zampe. Incurvare lentamente la schiena e lasciar cadere la testa, poi tornare nella posizione di partenza. Respirare con calma."
+      ],
+      "style": "Übung Text"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Katzenbuckel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #1E5560"
+      ],
+      "source": [
+        "2 × 8"
+      ],
+      "translation": [
+        "2 × 8"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Zusatz Katzenbuckel",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.8 pt #64737A"
+      ],
+      "source": [
+        "Wiederholungen · langsam"
+      ],
+      "translation": [
+        "Ripetizioni · lentamente"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "gi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag So",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "do"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Liegestütz an der Wand",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Lexend 11 pt fett #1E5560"
+      ],
+      "source": [
+        "Liegestütz an der Wand"
+      ],
+      "translation": [
+        "Flessioni al muro"
+      ],
+      "style": "Übung Titel"
+    },
+    {
+      "key": "text/73/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Liegestütz an der Wand",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Encode Sans 8.6 pt #1D2B30"
+      ],
+      "source": [
+        "Hände schulterbreit an der Wand. Den Körper gerade halten, die Ellbogen beugen und wieder strecken."
+      ],
+      "translation": [
+        "Mani al muro alla larghezza delle spalle. Tenere il corpo dritto, piegare i gomiti e distenderli di nuovo."
+      ],
+      "style": "Übung Text"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Liegestütz an der Wand",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #1E5560"
+      ],
+      "source": [
+        "3 × 10"
+      ],
+      "translation": [
+        "3 × 10"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Zusatz Liegestütz an der Wand",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.8 pt #64737A"
+      ],
+      "source": [
+        "Wiederholungen · Pause 30 s"
+      ],
+      "translation": [
+        "Ripetizioni · pausa 30 s"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "gi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag So",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "do"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Aufstehen vom Stuhl",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Lexend 11 pt fett #1E5560"
+      ],
+      "source": [
+        "Aufstehen vom Stuhl"
+      ],
+      "translation": [
+        "Alzarsi dalla sedia"
+      ],
+      "style": "Übung Titel"
+    },
+    {
+      "key": "text/97/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Aufstehen vom Stuhl",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Encode Sans 8.6 pt #1D2B30"
+      ],
+      "source": [
+        "Vorne auf der Sitzfläche sitzen, Arme nach vorne. Ohne Schwung aufstehen und kontrolliert wieder absitzen."
+      ],
+      "translation": [
+        "Sedersi sul bordo anteriore della sedia, braccia in avanti. Alzarsi senza slancio e risedersi in modo controllato."
+      ],
+      "style": "Übung Text"
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Aufstehen vom Stuhl",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #1E5560"
+      ],
+      "source": [
+        "3 × 8"
+      ],
+      "translation": [
+        "3 × 8"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Zusatz Aufstehen vom Stuhl",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.8 pt #64737A"
+      ],
+      "source": [
+        "Wiederholungen · Pause 30 s"
+      ],
+      "translation": [
+        "Ripetizioni · pausa 30 s"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "gi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag So",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "do"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Rudern mit Band",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Lexend 11 pt fett #1E5560"
+      ],
+      "source": [
+        "Rudern mit Band"
+      ],
+      "translation": [
+        "Rematore con elastico"
+      ],
+      "style": "Übung Titel"
+    },
+    {
+      "key": "text/121/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Rudern mit Band",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Encode Sans 8.6 pt #1D2B30"
+      ],
+      "source": [
+        "Band auf Brusthöhe befestigen. Die Ellbogen nah am Körper nach hinten ziehen, Schulterblätter zusammenführen."
+      ],
+      "translation": [
+        "Fissare l’elastico all’altezza del petto. Tirare i gomiti indietro vicino al corpo, avvicinando le scapole."
+      ],
+      "style": "Übung Text"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Rudern mit Band",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #1E5560"
+      ],
+      "source": [
+        "3 × 12"
+      ],
+      "translation": [
+        "3 × 12"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Zusatz Rudern mit Band",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.8 pt #64737A"
+      ],
+      "source": [
+        "Wiederholungen · Pause 30 s"
+      ],
+      "translation": [
+        "Ripetizioni · pausa 30 s"
+      ]
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "gi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag So",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "do"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Fersenheben",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Lexend 11 pt fett #1E5560"
+      ],
+      "source": [
+        "Fersenheben"
+      ],
+      "translation": [
+        "Sollevamento dei talloni"
+      ],
+      "style": "Übung Titel"
+    },
+    {
+      "key": "text/145/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Übung Fersenheben",
+      "info": "Mengentext 92×25 mm",
+      "runs": [
+        "Encode Sans 8.6 pt #1D2B30"
+      ],
+      "source": [
+        "Hinter einem Stuhl stehen und leicht festhalten. Langsam auf die Zehenspitzen und wieder ab."
+      ],
+      "translation": [
+        "In piedi dietro una sedia, tenendosi leggermente. Salire lentamente sulle punte e riscendere."
+      ],
+      "style": "Übung Text"
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Fersenheben",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #1E5560"
+      ],
+      "source": [
+        "3 × 15"
+      ],
+      "translation": [
+        "3 × 15"
+      ]
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Dosierung Zusatz Fersenheben",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 6.8 pt #64737A"
+      ],
+      "source": [
+        "Wiederholungen · langsam"
+      ],
+      "translation": [
+        "Ripetizioni · lentamente"
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mo",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mo"
+      ],
+      "translation": [
+        "lu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Di",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Di"
+      ],
+      "translation": [
+        "ma"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Mi",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Mi"
+      ],
+      "translation": [
+        "me"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/156/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Do",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Do"
+      ],
+      "translation": [
+        "gi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Fr",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Fr"
+      ],
+      "translation": [
+        "ve"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/160/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag Sa",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "Sa"
+      ],
+      "translation": [
+        "sa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Tag So",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 5.2 pt #64737A"
+      ],
+      "source": [
+        "So"
+      ],
+      "translation": [
+        "do"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Hinweis Text",
+      "info": "Mengentext 170×11 mm",
+      "runs": [
+        "Encode Sans 8.2 pt fett #E9895C",
+        "Encode Sans 8.2 pt #1D2B30"
+      ],
+      "source": [
+        "Wichtig: ",
+        "Üben Sie nur so, wie mit Ihrer Therapeutin besprochen. Nehmen die Beschwerden zu, brechen Sie ab und melden Sie sich bei uns."
+      ],
+      "translation": [
+        "Importante: ",
+        "Esegua gli esercizi solo come concordato con la Sua terapista. Se i disturbi aumentano, interrompa e ci contatti."
+      ]
+    },
+    {
+      "key": "text/166/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Übungsblatt",
+      "object": "Fuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Encode Sans 8 pt #64737A"
+      ],
+      "source": [
+        "Nächster Termin: ____________________     Fragen? 044 555 72 90 · physio-ambach.ch"
+      ],
+      "translation": [
+        "Prossimo appuntamento: ________________     Domande? 091 555 72 90 · fisio-ruscello.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Übungsblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Übungsblatt",
+      "translation": "Scheda esercizi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopffläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopffläche",
+      "translation": "Area intestazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Kreis",
+      "translation": "Cerchio logo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Logo Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Bogen",
+      "translation": "Arco logo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Punkt",
+      "translation": "Punto logo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Praxisname",
+      "kind": "name",
+      "page": 1,
+      "source": "Praxisname",
+      "translation": "Nome studio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel klein",
+      "translation": "Titolo piccolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Name",
+      "translation": "Campo nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name",
+      "translation": "Linea nome",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Datum",
+      "translation": "Campo data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Datum",
+      "translation": "Linea data",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Therapeutin",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Therapeutin",
+      "translation": "Campo terapista",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Therapeutin",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Therapeutin",
+      "translation": "Linea terapista",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Mein Ziel",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Mein Ziel",
+      "translation": "Campo obiettivo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Mein Ziel",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Mein Ziel",
+      "translation": "Linea obiettivo",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Karte {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Karte {}",
+      "translation": "Scheda {}",
+      "info": "Namensmuster für 6 Objekte (Karte 1 … Karte 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Bild Becken heben",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Becken heben",
+      "translation": "Immagine sollevamento del bacino",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bildrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrahmen",
+      "translation": "Cornice immagine",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Illustration Becken heben",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Becken heben",
+      "translation": "Illustrazione sollevamento del bacino",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Nummer Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Kreis",
+      "translation": "Cerchio numero",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Nummer {}",
+      "translation": "Numero {}",
+      "info": "Namensmuster für 6 Objekte (Nummer 1 … Nummer 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Übung Becken heben",
+      "kind": "name",
+      "page": 1,
+      "source": "Übung Becken heben",
+      "translation": "Esercizio sollevamento del bacino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Feld",
+      "translation": "Riquadro dosaggio",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Dosierung Becken heben",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Becken heben",
+      "translation": "Dosaggio sollevamento del bacino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Zusatz Becken heben",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Zusatz Becken heben",
+      "translation": "Nota dosaggio sollevamento del bacino",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Mo",
+      "translation": "Casella lu",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Mo",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Mo",
+      "translation": "Giorno lu",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kästchen Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Di",
+      "translation": "Casella ma",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Di",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Di",
+      "translation": "Giorno ma",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kästchen Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Mi",
+      "translation": "Casella me",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Mi",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Mi",
+      "translation": "Giorno me",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kästchen Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Do",
+      "translation": "Casella gi",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Do",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Do",
+      "translation": "Giorno gi",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kästchen Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Fr",
+      "translation": "Casella ve",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Fr",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Fr",
+      "translation": "Giorno ve",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kästchen Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen Sa",
+      "translation": "Casella sa",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Sa",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Sa",
+      "translation": "Giorno sa",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Kästchen So",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen So",
+      "translation": "Casella do",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag So",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag So",
+      "translation": "Giorno do",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Bild Katzenbuckel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Katzenbuckel",
+      "translation": "Immagine schiena del gatto",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Illustration Katzenbuckel",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Katzenbuckel",
+      "translation": "Illustrazione schiena del gatto",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übung Katzenbuckel",
+      "kind": "name",
+      "page": 1,
+      "source": "Übung Katzenbuckel",
+      "translation": "Esercizio schiena del gatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Katzenbuckel",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Katzenbuckel",
+      "translation": "Dosaggio schiena del gatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Zusatz Katzenbuckel",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Zusatz Katzenbuckel",
+      "translation": "Nota dosaggio schiena del gatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Liegestütz an der Wand",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Liegestütz an der Wand",
+      "translation": "Immagine flessioni al muro",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Illustration Liegestütz an der Wand",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Liegestütz an der Wand",
+      "translation": "Illustrazione flessioni al muro",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übung Liegestütz an der Wand",
+      "kind": "name",
+      "page": 1,
+      "source": "Übung Liegestütz an der Wand",
+      "translation": "Esercizio flessioni al muro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Liegestütz an der Wand",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Liegestütz an der Wand",
+      "translation": "Dosaggio flessioni al muro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Zusatz Liegestütz an der Wand",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Zusatz Liegestütz an der Wand",
+      "translation": "Nota dosaggio flessioni al muro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Aufstehen vom Stuhl",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Aufstehen vom Stuhl",
+      "translation": "Immagine alzarsi dalla sedia",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Illustration Aufstehen vom Stuhl",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Aufstehen vom Stuhl",
+      "translation": "Illustrazione alzarsi dalla sedia",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übung Aufstehen vom Stuhl",
+      "kind": "name",
+      "page": 1,
+      "source": "Übung Aufstehen vom Stuhl",
+      "translation": "Esercizio alzarsi dalla sedia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Aufstehen vom Stuhl",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Aufstehen vom Stuhl",
+      "translation": "Dosaggio alzarsi dalla sedia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Zusatz Aufstehen vom Stuhl",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Zusatz Aufstehen vom Stuhl",
+      "translation": "Nota dosaggio alzarsi dalla sedia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Rudern mit Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Rudern mit Band",
+      "translation": "Immagine rematore con elastico",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Illustration Rudern mit Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Rudern mit Band",
+      "translation": "Illustrazione rematore con elastico",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übung Rudern mit Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Übung Rudern mit Band",
+      "translation": "Esercizio rematore con elastico",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Rudern mit Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Rudern mit Band",
+      "translation": "Dosaggio rematore con elastico",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Zusatz Rudern mit Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Zusatz Rudern mit Band",
+      "translation": "Nota dosaggio rematore con elastico",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Fersenheben",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Fersenheben",
+      "translation": "Immagine sollevamento dei talloni",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Illustration Fersenheben",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Fersenheben",
+      "translation": "Illustrazione sollevamento dei talloni",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übung Fersenheben",
+      "kind": "name",
+      "page": 1,
+      "source": "Übung Fersenheben",
+      "translation": "Esercizio sollevamento dei talloni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Fersenheben",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Fersenheben",
+      "translation": "Dosaggio sollevamento dei talloni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dosierung Zusatz Fersenheben",
+      "kind": "name",
+      "page": 1,
+      "source": "Dosierung Zusatz Fersenheben",
+      "translation": "Nota dosaggio sollevamento dei talloni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Feld",
+      "translation": "Riquadro nota",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Akzent",
+      "translation": "Accento nota",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Text",
+      "translation": "Testo nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss",
+      "translation": "Piede",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Übung Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Übung Titel",
+      "translation": "Titolo esercizio"
+    },
+    {
+      "key": "style/paragraph/Übung Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Übung Text",
+      "translation": "Testo esercizio"
+    }
+  ]
+}

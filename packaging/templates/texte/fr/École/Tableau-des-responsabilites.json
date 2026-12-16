@@ -1,0 +1,1990 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Aemtliplan-Klasse.vte",
+ "sourceHash": "dcf9809f77fd2349",
+ "language": "fr",
+ "title": {
+  "source": "Ämtliplan – Klasse",
+  "translation": "Tableau des responsabilités – Classe"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Wandtafel"
+   ],
+   "translation": [
+    "Tableau"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Nach jeder Lektion die Tafel sauber wischen"
+   ],
+   "translation": [
+    "Nettoyer le tableau après chaque leçon"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Pflanzen"
+   ],
+   "translation": [
+    "Plantes"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Am Montag und Donnerstag die Pflanzen giessen"
+   ],
+   "translation": [
+    "Arroser les plantes le lundi et le jeudi"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Boden"
+   ],
+   "translation": [
+    "Sol"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Am Ende des Tages den Boden wischen"
+   ],
+   "translation": [
+    "Balayer le sol à la fin de la journée"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Abfall"
+   ],
+   "translation": [
+    "Déchets"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Papier und Abfall trennen, Körbe leeren"
+   ],
+   "translation": [
+    "Trier papier et déchets, vider les poubelles"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Bücher"
+   ],
+   "translation": [
+    "Livres"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Bücherregal und Leseecke in Ordnung halten"
+   ],
+   "translation": [
+    "Ranger l’étagère et le coin lecture"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 15 pt fett #3a3550"
+   ],
+   "source": [
+    "Licht und Fenster"
+   ],
+   "translation": [
+    "Lumière, fenêtres"
+   ]
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Beim Hinausgehen Licht löschen, Fenster schliessen"
+   ],
+   "translation": [
+    "Éteindre la lumière et fermer les fenêtres"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/133/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Post"
+   ],
+   "translation": [
+    "Courrier"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Briefe ins Sekretariat bringen und abholen"
+   ],
+   "translation": [
+    "Apporter et chercher le courrier au secrétariat"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Pausenkiste"
+   ],
+   "translation": [
+    "Récréation"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Bälle und Spiele hinaus- und hereintragen"
+   ],
+   "translation": [
+    "Sortir et rentrer les ballons et les jeux"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 15 pt fett #3a3550"
+   ],
+   "source": [
+    "Datum und Wetter"
+   ],
+   "translation": [
+    "Date et météo"
+   ]
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Jeden Morgen Datum und Wetter eintragen"
+   ],
+   "translation": [
+    "Noter la date et la météo chaque matin"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/182/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Garderobe"
+   ],
+   "translation": [
+    "Vestiaire"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/183/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Jacken aufhängen und Schuhe ordnen"
+   ],
+   "translation": [
+    "Suspendre les vestes et ranger les chaussures"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Material"
+   ],
+   "translation": [
+    "Matériel"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/199/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Hefte und Blätter austeilen und einsammeln"
+   ],
+   "translation": [
+    "Distribuer et ramasser les cahiers et les feuilles"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/218/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Ämtli",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 17 pt fett #3a3550"
+   ],
+   "source": [
+    "Zeit"
+   ],
+   "translation": [
+    "Horaire"
+   ],
+   "style": "Ämtli"
+  },
+  {
+   "key": "text/219/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Aufgabe",
+   "info": "Mengentext 54×22 mm",
+   "runs": [
+    "Patrick Hand 15.5 pt #5f5974"
+   ],
+   "source": [
+    "Pausen und Termine im Blick behalten"
+   ],
+   "translation": [
+    "Surveiller l’heure des pauses et les rendez-vous"
+   ],
+   "style": "Aufgabe"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 40 pt fett #3a3550"
+   ],
+   "source": [
+    "Unsere Ämtli"
+   ],
+   "translation": [
+    "Nos responsabilités"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 18 pt #77718a"
+   ],
+   "source": [
+    "Klasse 4b · Schulhaus Rebhalde"
+   ],
+   "translation": [
+    "Classe 6P · École des Vignes"
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Woche",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 18 pt #3a3550"
+   ],
+   "source": [
+    "Woche vom"
+   ],
+   "translation": [
+    "Semaine du"
+   ]
+  },
+  {
+   "key": "text/231/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 15 pt #77718a"
+   ],
+   "source": [
+    "Die Ämtli wechseln jeden Montag. Wer fertig ist, darf sein Kärtchen umdrehen."
+   ],
+   "translation": [
+    "Les responsabilités changent chaque lundi. Quand tu as terminé, tu peux retourner ta carte."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Léa"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Hugo"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Elin"
+   ],
+   "translation": [
+    "Chloé"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Leon"
+   ],
+   "translation": [
+    "Louis"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Sofia"
+   ],
+   "translation": [
+    "Zoé"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Nathan"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Emma"
+   ],
+   "translation": [
+    "Emma"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Jonas"
+   ],
+   "translation": [
+    "Lucas"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Lina"
+   ],
+   "translation": [
+    "Manon"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/188/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Nino"
+   ],
+   "translation": [
+    "Noé"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Ella"
+   ],
+   "translation": [
+    "Inès"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/224/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ämtliplan",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Elias"
+   ],
+   "translation": [
+    "Théo"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/253/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Lena"
+   ],
+   "translation": [
+    "Léa"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/266/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Noah"
+   ],
+   "translation": [
+    "Hugo"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/279/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Elin"
+   ],
+   "translation": [
+    "Chloé"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/292/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Leon"
+   ],
+   "translation": [
+    "Louis"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/305/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Sofia"
+   ],
+   "translation": [
+    "Zoé"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/318/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Luca"
+   ],
+   "translation": [
+    "Nathan"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/331/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Emma"
+   ],
+   "translation": [
+    "Emma"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/344/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Jonas"
+   ],
+   "translation": [
+    "Lucas"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/357/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Lina"
+   ],
+   "translation": [
+    "Manon"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/370/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Nino"
+   ],
+   "translation": [
+    "Noé"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/383/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Ella"
+   ],
+   "translation": [
+    "Inès"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/396/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Elias"
+   ],
+   "translation": [
+    "Théo"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/409/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Nora"
+   ],
+   "translation": [
+    "Lou"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/422/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Gian"
+   ],
+   "translation": [
+    "Gabriel"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/435/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Anna"
+   ],
+   "translation": [
+    "Alice"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/448/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Matteo"
+   ],
+   "translation": [
+    "Jules"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/461/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Laura"
+   ],
+   "translation": [
+    "Camille"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/474/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "David"
+   ],
+   "translation": [
+    "Mathis"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/487/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Alina"
+   ],
+   "translation": [
+    "Lina"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/500/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Levin"
+   ],
+   "translation": [
+    "Maël"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/513/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Julia"
+   ],
+   "translation": [
+    "Juliette"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/526/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Samuel"
+   ],
+   "translation": [
+    "Arthur"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/539/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Mila"
+   ],
+   "translation": [
+    "Clara"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/552/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 24 pt #3a3550"
+   ],
+   "source": [
+    "Finn"
+   ],
+   "translation": [
+    "Liam"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/249/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Comfortaa 30 pt fett #3a3550"
+   ],
+   "source": [
+    "Namenskärtchen"
+   ],
+   "translation": [
+    "Cartes prénoms"
+   ]
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Namenskärtchen",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 17 pt #77718a"
+   ],
+   "source": [
+    "Ausschneiden, laminieren und mit Klett oder Magnet ins Ämtli-Feld setzen."
+   ],
+   "translation": [
+    "Découper, plastifier et fixer dans la case avec du scratch ou un aimant."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Ämtliplan",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtliplan",
+   "translation": "Tableau des responsabilités",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Farbband",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbband",
+   "translation": "Bande de couleur",
+   "info": "Rechteck (24×)"
+  },
+  {
+   "key": "name/Ämtli",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli",
+   "translation": "Responsabilités",
+   "info": "Ebene, Text (13×)"
+  },
+  {
+   "key": "name/Ämtli Wandtafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Wandtafel",
+   "translation": "Responsabilité tableau",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte",
+   "translation": "Carte",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Symbolkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbolkreis",
+   "translation": "Cercle du pictogramme",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Symbol Wandtafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Wandtafel",
+   "translation": "Pictogramme tableau",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Cadre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tafel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tafel",
+   "translation": "Tableau",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kreide",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreide",
+   "translation": "Craie",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schwamm",
+   "kind": "name",
+   "page": 1,
+   "source": "Schwamm",
+   "translation": "Éponge",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufgabe",
+   "translation": "Tâche",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Namensfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Namensfeld",
+   "translation": "Case prénom",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Ämtli Pflanzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Pflanzen",
+   "translation": "Responsabilité plantes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Giesskanne",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Giesskanne",
+   "translation": "Pictogramme arrosoir",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Poignée",
+   "info": "Kurve, Rechteck (2×)"
+  },
+  {
+   "key": "name/Ausguss",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausguss",
+   "translation": "Bec",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Brause",
+   "kind": "name",
+   "page": 1,
+   "source": "Brause",
+   "translation": "Pomme d’arrosoir",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Kanne",
+   "kind": "name",
+   "page": 1,
+   "source": "Kanne",
+   "translation": "Arrosoir",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Bande",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Tropfen",
+   "kind": "name",
+   "page": 1,
+   "source": "Tropfen",
+   "translation": "Gouttes",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Ämtli Boden",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Boden",
+   "translation": "Responsabilité sol",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Besen",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Besen",
+   "translation": "Pictogramme balai",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Manche",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zwinge",
+   "kind": "name",
+   "page": 1,
+   "source": "Zwinge",
+   "translation": "Virole",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Borsten",
+   "kind": "name",
+   "page": 1,
+   "source": "Borsten",
+   "translation": "Poils",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Borste",
+   "kind": "name",
+   "page": 1,
+   "source": "Borste",
+   "translation": "Poil",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Ämtli Abfall",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Abfall",
+   "translation": "Responsabilité déchets",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Abfall",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Abfall",
+   "translation": "Pictogramme déchets",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckel",
+   "translation": "Couvercle",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Eimer",
+   "kind": "name",
+   "page": 1,
+   "source": "Eimer",
+   "translation": "Poubelle",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rille",
+   "kind": "name",
+   "page": 1,
+   "source": "Rille",
+   "translation": "Rainure",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Ämtli Bücher",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Bücher",
+   "translation": "Responsabilité livres",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Bücher",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Bücher",
+   "translation": "Pictogramme livres",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Buch",
+   "kind": "name",
+   "page": 1,
+   "source": "Buch",
+   "translation": "Livre",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Buch schräg",
+   "kind": "name",
+   "page": 1,
+   "source": "Buch schräg",
+   "translation": "Livre penché",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Regal",
+   "kind": "name",
+   "page": 1,
+   "source": "Regal",
+   "translation": "Étagère",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ämtli Licht und Fenster",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Licht und Fenster",
+   "translation": "Responsabilité lumière et fenêtres",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Licht",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Licht",
+   "translation": "Pictogramme lumière",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Rayon",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Glas",
+   "kind": "name",
+   "page": 1,
+   "source": "Glas",
+   "translation": "Verre",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Sockel",
+   "kind": "name",
+   "page": 1,
+   "source": "Sockel",
+   "translation": "Culot",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Glühfaden",
+   "kind": "name",
+   "page": 1,
+   "source": "Glühfaden",
+   "translation": "Filament",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ämtli Post",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Post",
+   "translation": "Responsabilité courrier",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Post",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Post",
+   "translation": "Pictogramme courrier",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Couvert",
+   "kind": "name",
+   "page": 1,
+   "source": "Couvert",
+   "translation": "Enveloppe",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Lasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Lasche",
+   "translation": "Rabat",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Timbre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Ämtli Pausenkiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Pausenkiste",
+   "translation": "Responsabilité récréation",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Ball",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Ball",
+   "translation": "Pictogramme ballon",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Ball",
+   "kind": "name",
+   "page": 1,
+   "source": "Ball",
+   "translation": "Ballon",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Naht",
+   "kind": "name",
+   "page": 1,
+   "source": "Naht",
+   "translation": "Couture",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Ämtli Datum und Wetter",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Datum und Wetter",
+   "translation": "Responsabilité date et météo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Kalender",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Kalender",
+   "translation": "Pictogramme calendrier",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Feuille",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "En-tête",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Anneau",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag",
+   "translation": "Jour",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Ämtli Garderobe",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Garderobe",
+   "translation": "Responsabilité vestiaire",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Garderobe",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Garderobe",
+   "translation": "Pictogramme vestiaire",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 1,
+   "source": "Haken",
+   "translation": "Crochet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bügel",
+   "kind": "name",
+   "page": 1,
+   "source": "Bügel",
+   "translation": "Cintre",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/T-Shirt",
+   "kind": "name",
+   "page": 1,
+   "source": "T-Shirt",
+   "translation": "T-shirt",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ämtli Material",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Material",
+   "translation": "Responsabilité matériel",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Stift",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Stift",
+   "translation": "Pictogramme crayon",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Schaft",
+   "translation": "Corps",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Spitze",
+   "translation": "Pointe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Mine",
+   "kind": "name",
+   "page": 1,
+   "source": "Mine",
+   "translation": "Mine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Radierer",
+   "kind": "name",
+   "page": 1,
+   "source": "Radierer",
+   "translation": "Gomme",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kante",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante",
+   "translation": "Arête",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ämtli Zeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Ämtli Zeit",
+   "translation": "Responsabilité horaire",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Uhr",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Uhr",
+   "translation": "Pictogramme horloge",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Uhr",
+   "kind": "name",
+   "page": 1,
+   "source": "Uhr",
+   "translation": "Horloge",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Zifferblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Zifferblatt",
+   "translation": "Cadran",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Trait",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Zeiger",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeiger",
+   "translation": "Aiguille",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Achse",
+   "kind": "name",
+   "page": 1,
+   "source": "Achse",
+   "translation": "Axe",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Woche",
+   "kind": "name",
+   "page": 1,
+   "source": "Woche",
+   "translation": "Semaine",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Symbol Wechsel",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Wechsel",
+   "translation": "Pictogramme changement",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Pfeilbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilbogen",
+   "translation": "Arc de flèche",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilspitze",
+   "translation": "Pointe de flèche",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Remarque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Namen (Beispiel)",
+   "kind": "name",
+   "page": 1,
+   "source": "Namen (Beispiel)",
+   "translation": "Prénoms (exemple)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Namenskärtchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Namenskärtchen",
+   "translation": "Cartes prénoms",
+   "info": "Gruppe, Seite (48×)"
+  },
+  {
+   "key": "name/Kärtchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kärtchen",
+   "translation": "Carte",
+   "info": "Rechteck, Ebene (48×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (47×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Prénom",
+   "info": "Text (36×)"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnittmarken",
+   "translation": "Traits de coupe",
+   "info": "Ebene, Gruppe (36×)"
+  },
+  {
+   "key": "style/paragraph/Ämtli",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ämtli",
+   "translation": "Responsabilités"
+  },
+  {
+   "key": "style/paragraph/Aufgabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufgabe",
+   "translation": "Tâche"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Prénom"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Remarque"
+  }
+ ]
+}

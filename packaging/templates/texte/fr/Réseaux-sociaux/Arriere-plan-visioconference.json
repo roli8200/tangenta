@@ -1,0 +1,357 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Videokonferenz-Hintergrund.vte",
+  "sourceHash": "de6736bd40639f0a",
+  "language": "fr",
+  "title": {
+    "source": "Videokonferenz-Hintergrund – zwei Varianten",
+    "translation": "Arrière-plan de visioconférence – Deux variantes"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Büro",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 30 pt fett Sperrung 160 #5f7458"
+      ],
+      "source": [
+        "GRÜNRAUM"
+      ],
+      "translation": [
+        "VERDURE"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Büro",
+      "object": "Wortmarke Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 18 pt Sperrung 60 #5f7458"
+      ],
+      "source": [
+        "Landschaftsarchitektur"
+      ],
+      "translation": [
+        "Architecture du paysage"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 30 pt fett Sperrung 160 #ffffff"
+      ],
+      "source": [
+        "GRÜNRAUM"
+      ],
+      "translation": [
+        "VERDURE"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Wortmarke Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 18 pt Sperrung 60 #ffffff"
+      ],
+      "source": [
+        "Landschaftsarchitektur"
+      ],
+      "translation": [
+        "Architecture du paysage"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 39 pt fett #ffffff"
+      ],
+      "source": [
+        "Anna Meier"
+      ],
+      "translation": [
+        "Anne Michaud"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 24 pt #ffffff"
+      ],
+      "source": [
+        "Projektleiterin Gartenplanung"
+      ],
+      "translation": [
+        "Cheffe de projet jardins"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 19.5 pt #2f3a2c"
+      ],
+      "source": [
+        "gruenraum-architektur.ch"
+      ],
+      "translation": [
+        "verdure-paysage.ch"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Markenfläche",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 21 pt fett #00a3ff"
+      ],
+      "source": [
+        "Hier sitzt die Person (Mitte frei lassen)"
+      ],
+      "translation": [
+        "La personne est ici (laisser le centre libre)"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Variante Büro",
+      "kind": "name",
+      "page": 1,
+      "source": "Variante Büro",
+      "translation": "Variante bureau",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Logo Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Feld",
+      "translation": "Encadré logo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Firmenzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzeichen",
+      "translation": "Emblème de l’entreprise",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Zeichen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Kreis",
+      "translation": "Cercle emblème",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Zeichen Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Blatt",
+      "translation": "Feuille emblème",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Blattader",
+      "kind": "name",
+      "page": 1,
+      "source": "Blattader",
+      "translation": "Nervure",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotype",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Wortmarke Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke Zusatz",
+      "translation": "Complément logotype",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Variante Markenfläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Variante Markenfläche",
+      "translation": "Variante aplat de marque",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 2,
+      "source": "Gestaltung",
+      "translation": "Mise en page",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Blattform",
+      "kind": "name",
+      "page": 2,
+      "source": "Blattform",
+      "translation": "Forme de feuille",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Holzleiste",
+      "kind": "name",
+      "page": 2,
+      "source": "Holzleiste",
+      "translation": "Baguette en bois",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Maserung",
+      "kind": "name",
+      "page": 2,
+      "source": "Maserung",
+      "translation": "Veinure",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Holzkante",
+      "kind": "name",
+      "page": 2,
+      "source": "Holzkante",
+      "translation": "Chant en bois",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 2,
+      "source": "Funktion",
+      "translation": "Fonction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Webadresse",
+      "translation": "Adresse web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 2,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Repères (ne pas imprimer)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Bereich Person",
+      "kind": "name",
+      "page": 2,
+      "source": "Bereich Person",
+      "translation": "Zone personne",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Remarque repères",
+      "info": "Text"
+    }
+  ]
+}

@@ -1,0 +1,874 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Briefpapier-Musikgesellschaft.vte",
+  "sourceHash": "595267d41ace2e83",
+  "language": "en",
+  "title": {
+    "source": "Briefpapier Musikgesellschaft",
+    "translation": "Club letterhead"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "MH",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 17 pt kursiv #FBF7F1"
+      ],
+      "source": [
+        "MH"
+      ],
+      "translation": [
+        "MH"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 19 pt kursiv #6B1D2C"
+      ],
+      "source": [
+        "Musikgesellschaft"
+      ],
+      "translation": [
+        "Music Society"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 10 pt fett Sperrung 260 #22201F"
+      ],
+      "source": [
+        "HARMONIE EICHWIL"
+      ],
+      "translation": [
+        "HARMONIE EICHWIL"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Zusatz",
+      "info": "Mengentext 60×14 mm",
+      "runs": [
+        "Alegreya 9 pt kursiv #B48A3C"
+      ],
+      "source": [
+        "gegründet 1879"
+      ],
+      "translation": [
+        "founded 1879"
+      ]
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Zusatz",
+      "info": "Mengentext 60×14 mm",
+      "runs": [
+        "Cabin 8 pt #6A6460"
+      ],
+      "source": [
+        "Blasmusik · Jugendmusik · Konzerte"
+      ],
+      "translation": [
+        "Wind band · Youth band · Concerts"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Absenderzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 6.8 pt #6A6460"
+      ],
+      "source": [
+        "Musikgesellschaft Harmonie Eichwil · Postfach 12 · 8994 Eichwil"
+      ],
+      "translation": [
+        "Harmonie Eichwil Music Society · P.O. Box 12 · 8994 Eichwil"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "Familie"
+      ],
+      "translation": []
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "Ruth und Peter Bossart"
+      ],
+      "translation": [
+        "Ruth and Peter Bossart"
+      ]
+    },
+    {
+      "key": "text/17/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "Hinterdorf 22"
+      ],
+      "translation": [
+        "Hinterdorf 22"
+      ]
+    },
+    {
+      "key": "text/17/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Empfänger",
+      "info": "Mengentext 85×28 mm",
+      "runs": [
+        "Cabin 10.5 pt #22201F"
+      ],
+      "source": [
+        "8994 Eichwil"
+      ],
+      "translation": [
+        "8994 Eichwil"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Ort Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Alegreya 10.5 pt #22201F"
+      ],
+      "source": [
+        "Eichwil, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Eichwil, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Cabin 11 pt fett #6B1D2C"
+      ],
+      "source": [
+        "Einladung zum Jahreskonzert «Klangreise»"
+      ],
+      "translation": [
+        "Invitation to our annual concert “Journey in Sound”"
+      ],
+      "style": "Betreff"
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Liebe Gönnerinnen und Gönner, liebe Freunde der Harmonie"
+      ],
+      "translation": [
+        "Dear patrons and friends of the Harmonie,"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Ein ganzes Jahr haben wir geprobt – nun ist es so weit: Am Samstag, 27. Februar, um 20 Uhr laden wir Sie herzlich zu unserem Jahreskonzert in die Mehrzweckhalle Eichwil ein. Unter der Leitung von Claudia Wyss nehmen wir Sie mit auf eine musikalische Reise von den Alpen bis nach Südamerika."
+      ],
+      "translation": [
+        "We have rehearsed for a whole year – and now the time has come: on Saturday, 27 February, at 8 pm, we warmly invite you to our annual concert in the Eichwil community hall. Under the baton of Claudia Wyss, we will take you on a musical journey from the Alps all the way to South America."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Zum ersten Mal tritt auch unsere Jugendmusik mit einem eigenen Konzertteil auf. Nach dem Konzert erwarten Sie Barbetrieb, Tombola und Tanzmusik bis in die frühen Morgenstunden."
+      ],
+      "translation": [
+        "For the first time, our youth band will also play its own part of the programme. After the concert, the bar, a raffle and dance music await you until the early hours."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Als Dank für Ihre Treue liegen diesem Brief zwei Eintrittskarten bei. Wir freuen uns auf Ihren Besuch und einen beschwingten Abend mit Ihnen."
+      ],
+      "translation": [
+        "To thank you for your loyalty, we enclose two tickets with this letter. We look forward to seeing you and to a lively evening together."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/19/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Brieftext",
+      "info": "Mengentext 166×110 mm",
+      "runs": [
+        "Alegreya 11 pt #22201F"
+      ],
+      "source": [
+        "Mit musikalischen Grüssen"
+      ],
+      "translation": [
+        "With musical greetings"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Unterschrift 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 15 pt #6B1D2C"
+      ],
+      "source": [
+        "Thomas Gisler"
+      ],
+      "translation": [
+        "Thomas Gisler"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Unterschrift 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Petit Formal Script 15 pt #6B1D2C"
+      ],
+      "source": [
+        "Claudia Wyss"
+      ],
+      "translation": [
+        "Claudia Wyss"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name Präsident",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #6A6460"
+      ],
+      "source": [
+        "Thomas Gisler, Präsident"
+      ],
+      "translation": [
+        "Thomas Gisler, President"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Name Dirigentin",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #6A6460"
+      ],
+      "source": [
+        "Claudia Wyss, Dirigentin"
+      ],
+      "translation": [
+        "Claudia Wyss, Conductor"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7 pt fett Sperrung 150 #6B1D2C"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTACT"
+      ]
+    },
+    {
+      "key": "text/31/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Postfach 12 · 8994 Eichwil"
+      ],
+      "translation": [
+        "P.O. Box 12 · 8994 Eichwil"
+      ]
+    },
+    {
+      "key": "text/31/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "079 555 40 18"
+      ],
+      "translation": [
+        "+41 79 555 40 18"
+      ]
+    },
+    {
+      "key": "text/31/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "info@harmonie-eichwil.ch"
+      ],
+      "translation": [
+        "info@harmonie-eichwil.ch"
+      ]
+    },
+    {
+      "key": "text/31/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Kontakt",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "harmonie-eichwil.ch"
+      ],
+      "translation": [
+        "harmonie-eichwil.ch"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7 pt fett Sperrung 150 #6B1D2C"
+      ],
+      "source": [
+        "VORSTAND"
+      ],
+      "translation": [
+        "COMMITTEE"
+      ]
+    },
+    {
+      "key": "text/32/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Thomas Gisler, Präsident"
+      ],
+      "translation": [
+        "Thomas Gisler, President"
+      ]
+    },
+    {
+      "key": "text/32/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Sandra Meier, Aktuarin"
+      ],
+      "translation": [
+        "Sandra Meier, Secretary"
+      ]
+    },
+    {
+      "key": "text/32/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Reto Huber, Kassier"
+      ],
+      "translation": [
+        "Reto Huber, Treasurer"
+      ]
+    },
+    {
+      "key": "text/32/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Vorstand",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Claudia Wyss, Dirigentin"
+      ],
+      "translation": [
+        "Claudia Wyss, Conductor"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7 pt fett Sperrung 150 #6B1D2C"
+      ],
+      "source": [
+        "KONTO"
+      ],
+      "translation": [
+        "ACCOUNT"
+      ]
+    },
+    {
+      "key": "text/33/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Regionalbank Eichwil"
+      ],
+      "translation": [
+        "Regionalbank Eichwil"
+      ]
+    },
+    {
+      "key": "text/33/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "IBAN CH00 8000 0000 1234 5678 9"
+      ],
+      "translation": [
+        "IBAN CH00 8000 0000 1234 5678 9"
+      ]
+    },
+    {
+      "key": "text/33/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Vereins-Nr. 1879-04"
+      ],
+      "translation": [
+        "Club no. 1879-04"
+      ]
+    },
+    {
+      "key": "text/33/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Brief",
+      "object": "Fuss Konto",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Cabin 7.8 pt #22201F"
+      ],
+      "source": [
+        "Spenden sind willkommen"
+      ],
+      "translation": [
+        "Donations welcome"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Brief",
+      "kind": "name",
+      "page": 1,
+      "source": "Brief",
+      "translation": "Letter",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Monogramm",
+      "kind": "name",
+      "page": 1,
+      "source": "Monogramm",
+      "translation": "Monogram",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Ring aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring aussen",
+      "translation": "Outer ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis",
+      "translation": "Circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/MH",
+      "kind": "name",
+      "page": 1,
+      "source": "MH",
+      "translation": "Initials",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 1",
+      "translation": "Name 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 2",
+      "translation": "Name 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notenlinien Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Notenlinien Kopf",
+      "translation": "Header staff",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Notenlinien Kopf {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Notenlinien Kopf {}",
+      "translation": "Header staff line {}",
+      "info": "Namensmuster für 5 Objekte (Notenlinien Kopf 1 … Notenlinien Kopf 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopflinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopflinie",
+      "translation": "Header rule",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Absenderzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Absenderzeile",
+      "translation": "Sender line",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfänger",
+      "kind": "name",
+      "page": 1,
+      "source": "Empfänger",
+      "translation": "Recipient",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Datum",
+      "translation": "Place date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Brieftext",
+      "kind": "name",
+      "page": 1,
+      "source": "Brieftext",
+      "translation": "Body text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift 1",
+      "translation": "Signature 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift 2",
+      "translation": "Signature 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Präsident",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Präsident",
+      "translation": "President name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Dirigentin",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Dirigentin",
+      "translation": "Conductor name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussgrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussgrund",
+      "translation": "Footer background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notenlinien Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Notenlinien Fuss",
+      "translation": "Footer staff",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Notenlinien Fuss {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Notenlinien Fuss {}",
+      "translation": "Footer staff line {}",
+      "info": "Namensmuster für 5 Objekte (Notenlinien Fuss 1 … Notenlinien Fuss 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fuss Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Kontakt",
+      "translation": "Footer contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss Vorstand",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Vorstand",
+      "translation": "Footer committee",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss Konto",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Konto",
+      "translation": "Footer account",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Brieftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Brieftext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Betreff",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Betreff",
+      "translation": "Subject"
+    }
+  ]
+}

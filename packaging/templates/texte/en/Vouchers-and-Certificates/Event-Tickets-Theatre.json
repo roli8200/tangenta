@@ -1,0 +1,1273 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Eintrittskarten-Theater.vte",
+  "sourceHash": "38c6a063b7fb865f",
+  "language": "en",
+  "title": {
+    "source": "Eintrittskarten mit Abriss",
+    "translation": "Event tickets with stub"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt Sperrung 280 #D4A852"
+      ],
+      "source": [
+        "THEATERVEREIN BÜHNE SEEWIL"
+      ],
+      "translation": [
+        "SEEWIL STAGE PLAYERS"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Stück",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt fett kursiv #FFFFFF"
+      ],
+      "source": [
+        "Die Erbtante"
+      ],
+      "translation": [
+        "The Rich Aunt"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #B9A79A"
+      ],
+      "source": [
+        "Komödie in drei Akten"
+      ],
+      "translation": [
+        "A comedy in three acts"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 13. März"
+      ],
+      "translation": [
+        "Saturday, 13 March"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "BEGINN"
+      ],
+      "translation": [
+        "STARTS"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "20.00 Uhr"
+      ],
+      "translation": [
+        "8:00 pm"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "PREIS"
+      ],
+      "translation": [
+        "PRICE"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF 25.–"
+      ],
+      "translation": [
+        "CHF 25.–"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6 pt #B9A79A"
+      ],
+      "source": [
+        "Mehrzweckhalle Seewil · Türöffnung 19.15 Uhr · Festwirtschaft"
+      ],
+      "translation": [
+        "Seewil Community Hall · Doors open 7:15 pm · Bar and food"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Abriss Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 250 #8E1B24"
+      ],
+      "source": [
+        "KONTROLLE"
+      ],
+      "translation": [
+        "ADMISSION"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Abriss",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 14 pt fett #1D1416"
+      ],
+      "source": [
+        "Nr. 0001"
+      ],
+      "translation": [
+        "No. 0001"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "REIHE"
+      ],
+      "translation": [
+        "ROW"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Platz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "PLATZ"
+      ],
+      "translation": [
+        "SEAT"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Karte",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt #B9A79A"
+      ],
+      "source": [
+        "Nr. 0001"
+      ],
+      "translation": [
+        "No. 0001"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt Sperrung 280 #D4A852"
+      ],
+      "source": [
+        "THEATERVEREIN BÜHNE SEEWIL"
+      ],
+      "translation": [
+        "SEEWIL STAGE PLAYERS"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Stück",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt fett kursiv #FFFFFF"
+      ],
+      "source": [
+        "Die Erbtante"
+      ],
+      "translation": [
+        "The Rich Aunt"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #B9A79A"
+      ],
+      "source": [
+        "Komödie in drei Akten"
+      ],
+      "translation": [
+        "A comedy in three acts"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 13. März"
+      ],
+      "translation": [
+        "Saturday, 13 March"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "BEGINN"
+      ],
+      "translation": [
+        "STARTS"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "20.00 Uhr"
+      ],
+      "translation": [
+        "8:00 pm"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "PREIS"
+      ],
+      "translation": [
+        "PRICE"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF 25.–"
+      ],
+      "translation": [
+        "CHF 25.–"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6 pt #B9A79A"
+      ],
+      "source": [
+        "Mehrzweckhalle Seewil · Türöffnung 19.15 Uhr · Festwirtschaft"
+      ],
+      "translation": [
+        "Seewil Community Hall · Doors open 7:15 pm · Bar and food"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Abriss Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 250 #8E1B24"
+      ],
+      "source": [
+        "KONTROLLE"
+      ],
+      "translation": [
+        "ADMISSION"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Abriss",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 14 pt fett #1D1416"
+      ],
+      "source": [
+        "Nr. 0002"
+      ],
+      "translation": [
+        "No. 0002"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "REIHE"
+      ],
+      "translation": [
+        "ROW"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Platz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "PLATZ"
+      ],
+      "translation": [
+        "SEAT"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Karte",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt #B9A79A"
+      ],
+      "source": [
+        "Nr. 0002"
+      ],
+      "translation": [
+        "No. 0002"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt Sperrung 280 #D4A852"
+      ],
+      "source": [
+        "THEATERVEREIN BÜHNE SEEWIL"
+      ],
+      "translation": [
+        "SEEWIL STAGE PLAYERS"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Stück",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt fett kursiv #FFFFFF"
+      ],
+      "source": [
+        "Die Erbtante"
+      ],
+      "translation": [
+        "The Rich Aunt"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #B9A79A"
+      ],
+      "source": [
+        "Komödie in drei Akten"
+      ],
+      "translation": [
+        "A comedy in three acts"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 13. März"
+      ],
+      "translation": [
+        "Saturday, 13 March"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "BEGINN"
+      ],
+      "translation": [
+        "STARTS"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "20.00 Uhr"
+      ],
+      "translation": [
+        "8:00 pm"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "PREIS"
+      ],
+      "translation": [
+        "PRICE"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF 25.–"
+      ],
+      "translation": [
+        "CHF 25.–"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6 pt #B9A79A"
+      ],
+      "source": [
+        "Mehrzweckhalle Seewil · Türöffnung 19.15 Uhr · Festwirtschaft"
+      ],
+      "translation": [
+        "Seewil Community Hall · Doors open 7:15 pm · Bar and food"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Abriss Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 250 #8E1B24"
+      ],
+      "source": [
+        "KONTROLLE"
+      ],
+      "translation": [
+        "ADMISSION"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Abriss",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 14 pt fett #1D1416"
+      ],
+      "source": [
+        "Nr. 0003"
+      ],
+      "translation": [
+        "No. 0003"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "REIHE"
+      ],
+      "translation": [
+        "ROW"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Platz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "PLATZ"
+      ],
+      "translation": [
+        "SEAT"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Karte",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt #B9A79A"
+      ],
+      "source": [
+        "Nr. 0003"
+      ],
+      "translation": [
+        "No. 0003"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt Sperrung 280 #D4A852"
+      ],
+      "source": [
+        "THEATERVEREIN BÜHNE SEEWIL"
+      ],
+      "translation": [
+        "SEEWIL STAGE PLAYERS"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Stück",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt fett kursiv #FFFFFF"
+      ],
+      "source": [
+        "Die Erbtante"
+      ],
+      "translation": [
+        "The Rich Aunt"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 11 pt kursiv #B9A79A"
+      ],
+      "source": [
+        "Komödie in drei Akten"
+      ],
+      "translation": [
+        "A comedy in three acts"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 13. März"
+      ],
+      "translation": [
+        "Saturday, 13 March"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "BEGINN"
+      ],
+      "translation": [
+        "STARTS"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Beginn",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "20.00 Uhr"
+      ],
+      "translation": [
+        "8:00 pm"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #D4A852"
+      ],
+      "source": [
+        "PREIS"
+      ],
+      "translation": [
+        "PRICE"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF 25.–"
+      ],
+      "translation": [
+        "CHF 25.–"
+      ]
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6 pt #B9A79A"
+      ],
+      "source": [
+        "Mehrzweckhalle Seewil · Türöffnung 19.15 Uhr · Festwirtschaft"
+      ],
+      "translation": [
+        "Seewil Community Hall · Doors open 7:15 pm · Bar and food"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Abriss Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 250 #8E1B24"
+      ],
+      "source": [
+        "KONTROLLE"
+      ],
+      "translation": [
+        "ADMISSION"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Abriss",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 14 pt fett #1D1416"
+      ],
+      "source": [
+        "Nr. 0004"
+      ],
+      "translation": [
+        "No. 0004"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "REIHE"
+      ],
+      "translation": [
+        "ROW"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Label Platz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 200 #B9A79A"
+      ],
+      "source": [
+        "PLATZ"
+      ],
+      "translation": [
+        "SEAT"
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Eintrittskarten",
+      "object": "Nummer Karte",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt #B9A79A"
+      ],
+      "source": [
+        "Nr. 0004"
+      ],
+      "translation": [
+        "No. 0004"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Eintrittskarten",
+      "kind": "name",
+      "page": 1,
+      "source": "Eintrittskarten",
+      "translation": "Tickets",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Eintrittskarte {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Eintrittskarte {}",
+      "translation": "Ticket {}",
+      "info": "Namensmuster für 4 Objekte (Eintrittskarte 0001 … Eintrittskarte 0004); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte",
+      "translation": "Ticket",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Foto Bühne",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Bühne",
+      "translation": "Stage photo",
+      "info": "Bild (4×)"
+    },
+    {
+      "key": "name/Goldkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldkante",
+      "translation": "Gold edge",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Club",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Stück",
+      "kind": "name",
+      "page": 1,
+      "source": "Stück",
+      "translation": "Play",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Label Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Datum",
+      "translation": "Date label",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Label Beginn",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Beginn",
+      "translation": "Start label",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Beginn",
+      "kind": "name",
+      "page": 1,
+      "source": "Beginn",
+      "translation": "Start time",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Label Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Preis",
+      "translation": "Price label",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Price",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Venue",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Abriss",
+      "kind": "name",
+      "page": 1,
+      "source": "Abriss",
+      "translation": "Stub",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Abrisslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Abrisslinie",
+      "translation": "Tear line",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Abriss Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Abriss Titel",
+      "translation": "Stub title",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Nummer Abriss",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Abriss",
+      "translation": "Stub number",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Label Reihe",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Reihe",
+      "translation": "Row label",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Feld Reihe",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Reihe",
+      "translation": "Row box",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Label Platz",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Platz",
+      "translation": "Seat label",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Feld Platz",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Platz",
+      "translation": "Seat box",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Nummer Karte",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Karte",
+      "translation": "Ticket number",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "names/Schnittlinie {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Schnittlinie {}",
+      "translation": "Cut line {}",
+      "info": "Namensmuster für 3 Objekte (Schnittlinie 1 … Schnittlinie 3); {} = Nummer/Datum"
+    }
+  ]
+}

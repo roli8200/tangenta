@@ -1,0 +1,1514 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Broschuere-Schreinerei.vte",
+  "sourceHash": "1dd08a2b6b524105",
+  "language": "fr",
+  "title": {
+    "source": "Broschüre Schreinerei (4 Seiten)",
+    "translation": "Brochure – Menuiserie (4 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Holzwerk Rüegg"
+      ],
+      "translation": [
+        "Menuiserie Rochat"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Medium 5.2 pt Sperrung 150 #E8D3B8"
+      ],
+      "source": [
+        "SCHREINEREI · INNENAUSBAU · SEIT 1962"
+      ],
+      "translation": [
+        "AGENCEMENT INTÉRIEUR · DEPUIS 1962"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 34 pt #2A2420"
+      ],
+      "source": [
+        "Holz,"
+      ],
+      "translation": [
+        "Le bois,"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 34 pt kursiv #4E3626"
+      ],
+      "source": [
+        "das bleibt."
+      ],
+      "translation": [
+        "fait pour durer."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 118×24 mm",
+      "runs": [
+        "Fira Sans Light 9.6 pt #6E645C"
+      ],
+      "source": [
+        "Massgefertigte Küchen, Schränke, Treppen und Innenausbau aus unserer Werkstatt in Lindenegg – geplant mit Ihnen, gebaut für Generationen."
+      ],
+      "translation": [
+        "Cuisines, armoires, escaliers et agencements sur mesure, réalisés dans notre atelier de Vuarrens – conçus avec vous, construits pour des générations."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 8 pt Sperrung 60 #4E3626"
+      ],
+      "source": [
+        "holzwerk-rueegg.ch"
+      ],
+      "translation": [
+        "menuiserie-rochat.ch"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 7.5 pt Sperrung 200 #C08F5B"
+      ],
+      "source": [
+        "ÜBER UNS"
+      ],
+      "translation": [
+        "À PROPOS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Titel",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Libre Baskerville 24 pt #2A2420"
+      ],
+      "source": [
+        "Drei Generationen, eine Leidenschaft: gutes Holz und saubere Arbeit."
+      ],
+      "translation": [
+        "Trois générations, une passion :\nle bon bois et le travail soigné."
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "1962 hat Ernst Rüegg in einer alten Scheune die ersten Stubentische gebaut. Heute arbeiten 14 Fachleute und drei Lernende in unserer hellen Werkstatt am Dorfrand – mit moderner CNC-Technik und viel Handarbeit."
+      ],
+      "translation": [
+        "En 1962, Ernest Rochat fabriquait ses premières tables de ferme dans une vieille grange. Aujourd’hui, 14 spécialistes et trois apprentis travaillent dans notre atelier lumineux en bordure du village – avec une technique CNC moderne et beaucoup de travail à la main."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/22/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "Wir verarbeiten vor allem Eiche, Esche, Nussbaum und Fichte aus Wäldern der Region. Kurze Wege, natürliche Oberflächen mit Öl und Wachs und eine Verarbeitung, die man sieht und spürt."
+      ],
+      "translation": [
+        "Nous travaillons surtout le chêne, le frêne, le noyer et l’épicéa des forêts de la région. Des circuits courts, des surfaces naturelles à l’huile et à la cire, et une finition qui se voit et se sent."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/22/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans SemiBold 9.4 pt #4E3626"
+      ],
+      "source": [
+        "Unser Versprechen"
+      ],
+      "translation": [
+        "Notre promesse"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/22/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lauftext",
+      "info": "Mengentext 82×110 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "Jeder Auftrag beginnt mit einem Gespräch bei Ihnen zu Hause. Wir messen genau, zeichnen Varianten und zeigen Ihnen Holzmuster, bis alles passt."
+      ],
+      "translation": [
+        "Chaque projet commence par un entretien chez vous. Nous mesurons avec précision, dessinons des variantes et vous montrons des échantillons de bois jusqu’à ce que tout soit parfait."
+      ],
+      "style": "Lauftext"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zitat",
+      "info": "Mengentext 68×20 mm",
+      "runs": [
+        "Libre Baskerville 9.4 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "«Ein Möbel ist erst fertig, wenn man es gerne berührt.»"
+      ],
+      "translation": [
+        "« Un meuble est terminé quand on a envie de le toucher. »"
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zitat",
+      "info": "Mengentext 68×20 mm",
+      "runs": [
+        "Fira Sans 7 pt #E8D3B8"
+      ],
+      "source": [
+        "Thomas Rüegg, Schreinermeister"
+      ],
+      "translation": [
+        "Thomas Rochat, maître menuisier"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Jahre Erfahrung"
+      ],
+      "translation": [
+        "années d’expérience"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Mitarbeitende"
+      ],
+      "translation": [
+        "collaborateurs"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 22 pt #4E3626"
+      ],
+      "source": [
+        "80 %"
+      ],
+      "translation": [
+        "80 %"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Holz aus der Region"
+      ],
+      "translation": [
+        "bois de la région"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 22 pt #4E3626"
+      ],
+      "source": [
+        "5 Jahre"
+      ],
+      "translation": [
+        "5 ans"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Zahl Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #6E645C"
+      ],
+      "source": [
+        "Garantie auf Möbel"
+      ],
+      "translation": [
+        "garantie sur les meubles"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lehrstellen",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Fira Sans SemiBold 9.4 pt #4E3626"
+      ],
+      "source": [
+        "Ausgebildet bei uns"
+      ],
+      "translation": [
+        "Formés chez nous"
+      ]
+    },
+    {
+      "key": "text/36/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Lehrstellen",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Fira Sans Light 9.4 pt #2A2420"
+      ],
+      "source": [
+        "Wir bilden jedes Jahr Schreinerinnen und Schreiner EFZ aus. Schnupperlehre? Melden Sie sich bei uns – wir zeigen Ihnen gerne die Werkstatt."
+      ],
+      "translation": [
+        "Chaque année, nous formons des menuisiers CFC. Envie d’un stage découverte ? Contactez-nous – nous vous ferons volontiers visiter l’atelier."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 7.5 pt Sperrung 200 #C08F5B"
+      ],
+      "source": [
+        "LEISTUNGEN"
+      ],
+      "translation": [
+        "PRESTATIONS"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 15 pt #2A2420"
+      ],
+      "source": [
+        "Was wir für Sie bauen"
+      ],
+      "translation": [
+        "Ce que nous créons pour vous"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Küchen"
+      ],
+      "translation": [
+        "Cuisines"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Massküchen in Holz, Lack oder Furnier – inklusive Geräte, Montage und Anschlüsse."
+      ],
+      "translation": [
+        "Cuisines sur mesure en bois, laque ou placage – appareils, montage et raccordements compris."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Einbauschränke"
+      ],
+      "translation": [
+        "Armoires encastrées"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Ankleiden, Garderoben und Dachschrägen: jeder Zentimeter wird genutzt."
+      ],
+      "translation": [
+        "Dressings, vestiaires et sous-pentes : chaque centimètre est utilisé."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Treppen"
+      ],
+      "translation": [
+        "Escaliers"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Massive Wangen- und Faltwerktreppen, Geländer und Stufenrenovationen."
+      ],
+      "translation": [
+        "Escaliers massifs à limons ou à marches pliées, garde-corps et rénovation de marches."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Innenausbau"
+      ],
+      "translation": [
+        "Agencement intérieur"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Wandverkleidungen, Akustikdecken, Türen und Einrichtungen für Praxen und Läden."
+      ],
+      "translation": [
+        "Lambris, plafonds acoustiques, portes et aménagements pour cabinets et commerces."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Möbel nach Mass"
+      ],
+      "translation": [
+        "Meubles sur mesure"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Esstische, Sideboards und Betten aus einem Stamm – Unikate mit Geschichte."
+      ],
+      "translation": [
+        "Tables, buffets et lits taillés dans un même tronc – des pièces uniques qui ont une histoire."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt #4E3626"
+      ],
+      "source": [
+        "Service & Reparatur"
+      ],
+      "translation": [
+        "Service & réparations"
+      ],
+      "style": "Leistung Titel"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Text",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Fira Sans Light 8.6 pt #6E645C"
+      ],
+      "source": [
+        "Beschläge, Fronten, Schubladen und kleine Arbeiten – schnell und sauber."
+      ],
+      "translation": [
+        "Ferrures, façades, tiroirs et petits travaux – rapidement et proprement."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 7.5 pt Sperrung 200 #E0B888"
+      ],
+      "source": [
+        "SO ARBEITEN WIR"
+      ],
+      "translation": [
+        "NOTRE DÉMARCHE"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Mengentext 90×30 mm",
+      "runs": [
+        "Libre Baskerville 19 pt #FFFFFF"
+      ],
+      "source": [
+        "In vier Schritten zu Ihrem Möbel"
+      ],
+      "translation": [
+        "Votre meuble en quatre étapes"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Beratung"
+      ],
+      "translation": [
+        "Conseil"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Wir besuchen Sie, hören zu und messen aus."
+      ],
+      "translation": [
+        "Nous venons chez vous, écoutons et mesurons."
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Entwurf"
+      ],
+      "translation": [
+        "Projet"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Skizze, 3D-Ansicht und eine verbindliche Offerte."
+      ],
+      "translation": [
+        "Esquisse, vue 3D et offre ferme."
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Werkstatt"
+      ],
+      "translation": [
+        "Atelier"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Fertigung in Lindenegg – Besuch jederzeit möglich."
+      ],
+      "translation": [
+        "Fabriqué à Vuarrens – visites bienvenues."
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Montage"
+      ],
+      "translation": [
+        "Pose"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Schritt Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Light 8.2 pt #E8DCCB"
+      ],
+      "source": [
+        "Sauber eingebaut, Abfall nehmen wir mit."
+      ],
+      "translation": [
+        "Pose soignée, nous reprenons les déchets."
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 17 pt #2A2420"
+      ],
+      "source": [
+        "Besuchen Sie uns in der Werkstatt."
+      ],
+      "translation": [
+        "Venez nous voir à l’atelier."
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Text",
+      "info": "Mengentext 100×14 mm",
+      "runs": [
+        "Fira Sans Light 9.2 pt #6E645C"
+      ],
+      "source": [
+        "Holzmuster, Beschläge und fertige Möbel zum Anfassen – am besten mit Termin."
+      ],
+      "translation": [
+        "Échantillons de bois, ferrures et meubles finis à toucher – de préférence sur rendez-vous."
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "ADRESSE"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Holzwerk Rüegg AG"
+      ],
+      "translation": [
+        "Menuiserie Rochat SA"
+      ]
+    },
+    {
+      "key": "text/99/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Sägereiweg 7 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Chemin de la Scierie 7 · 1418 Vuarrens"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TÉLÉPHONE"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "052 555 71 40"
+      ],
+      "translation": [
+        "021 555 71 40"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "werkstatt@holzwerk-rueegg.ch"
+      ],
+      "translation": [
+        "atelier@menuiserie-rochat.ch"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans SemiBold 6.5 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "ÖFFNUNGSZEITEN"
+      ],
+      "translation": [
+        "HORAIRES"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Mo–Fr 7.00–12.00 · 13.15–17.30"
+      ],
+      "translation": [
+        "Lu–ve 7 h–12 h · 13 h 15–17 h 30"
+      ]
+    },
+    {
+      "key": "text/105/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Kontakt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #2A2420"
+      ],
+      "source": [
+        "Sa nach Vereinbarung"
+      ],
+      "translation": [
+        "Sa sur rendez-vous"
+      ]
+    },
+    {
+      "key": "qr/107/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Webseite",
+      "info": "QR-Code (url): url",
+      "source": "https://www.holzwerk-rueegg.ch",
+      "translation": "https://www.menuiserie-rochat.ch"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7 pt #6E645C"
+      ],
+      "source": [
+        "Referenzen online"
+      ],
+      "translation": [
+        "Nos références en ligne"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Baskerville 12 pt fett #4E3626"
+      ],
+      "source": [
+        "Holzwerk Rüegg"
+      ],
+      "translation": [
+        "Menuiserie Rochat"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans Medium 5.2 pt Sperrung 150 #C08F5B"
+      ],
+      "source": [
+        "SCHREINEREI · INNENAUSBAU · SEIT 1962"
+      ],
+      "translation": [
+        "AGENCEMENT INTÉRIEUR · DEPUIS 1962"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite, Text (4×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/schrein-werkstatt",
+      "kind": "name",
+      "page": 1,
+      "source": "schrein-werkstatt",
+      "translation": "menuiserie-atelier",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung oben",
+      "translation": "Assombrissement haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Signet Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Rahmen",
+      "translation": "Cadre emblème",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Signet Brett",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Brett",
+      "translation": "Planche emblème",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nom logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Complément logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titelfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelfeld",
+      "translation": "Zone titre",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzent",
+      "translation": "Accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Über uns",
+      "kind": "name",
+      "page": 2,
+      "source": "Über uns",
+      "translation": "À propos",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 2,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Lauftext",
+      "kind": "name",
+      "page": 2,
+      "source": "Lauftext",
+      "translation": "Texte courant",
+      "info": "Text"
+    },
+    {
+      "key": "name/Detail Schwalbenschwanz",
+      "kind": "name",
+      "page": 2,
+      "source": "Detail Schwalbenschwanz",
+      "translation": "Détail queue-d’aronde",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zitat Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat Feld",
+      "translation": "Zone citation",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat",
+      "translation": "Citation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl",
+      "translation": "Chiffre",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Zahl Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl Text",
+      "translation": "Texte chiffre",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Lehrstellen",
+      "kind": "name",
+      "page": 2,
+      "source": "Lehrstellen",
+      "translation": "Apprentissage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Numéro de page",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Leistungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistungen",
+      "translation": "Prestations",
+      "info": "Seite"
+    },
+    {
+      "key": "name/schrein-kueche",
+      "kind": "name",
+      "page": 3,
+      "source": "schrein-kueche",
+      "translation": "menuiserie-cuisine",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 3,
+      "source": "Nummer",
+      "translation": "Numéro",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung",
+      "translation": "Prestation",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Leistung Text",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Text",
+      "translation": "Texte prestation",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 4,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/schrein-treppe",
+      "kind": "name",
+      "page": 4,
+      "source": "schrein-treppe",
+      "translation": "menuiserie-escalier",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kreis",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis",
+      "translation": "Cercle",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Schritt Nr",
+      "kind": "name",
+      "page": 4,
+      "source": "Schritt Nr",
+      "translation": "N° étape",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Verbindung",
+      "kind": "name",
+      "page": 4,
+      "source": "Verbindung",
+      "translation": "Liaison",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Schritt",
+      "kind": "name",
+      "page": 4,
+      "source": "Schritt",
+      "translation": "Étape",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Schritt Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Schritt Text",
+      "translation": "Texte étape",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kontaktfeld",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontaktfeld",
+      "translation": "Zone contact",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Titel",
+      "translation": "Titre contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Text",
+      "translation": "Texte contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Label",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Label",
+      "translation": "Libellé contact",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kontakt Wert",
+      "kind": "name",
+      "page": 4,
+      "source": "Kontakt Wert",
+      "translation": "Valeur contact",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Feld",
+      "translation": "Zone QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Webseite",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Webseite",
+      "translation": "QR site web",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Text",
+      "translation": "Texte QR",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Surtitre"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Titre"
+    },
+    {
+      "key": "style/paragraph/Lauftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Lauftext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Leistung Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Titel",
+      "translation": "Titre prestation"
+    },
+    {
+      "key": "style/paragraph/Leistung Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Text",
+      "translation": "Texte prestation"
+    }
+  ]
+}

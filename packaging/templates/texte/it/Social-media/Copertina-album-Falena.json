@@ -1,0 +1,186 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Album-Cover-Nachtfalter.vte",
+  "sourceHash": "d09c6f13e0396735",
+  "language": "it",
+  "title": {
+    "source": "Album-Cover Elektronik",
+    "translation": "Copertina album – Musica elettronica"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Künstlerin",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 72 pt fett #F4F1EE"
+      ],
+      "source": [
+        "ELA MOREAU"
+      ],
+      "translation": [
+        "ELA MOREAU"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 72 pt #8E8A96"
+      ],
+      "source": [
+        "LP 03"
+      ],
+      "translation": [
+        "LP 03"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Light 187.5 pt Sperrung 420 #F4F1EE"
+      ],
+      "source": [
+        "NACHTFALTER"
+      ],
+      "translation": [
+        "LA FALENA"
+      ],
+      "tracking": 650
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 48 pt #F06BC0"
+      ],
+      "source": [
+        "Zehn Lieder für die blaue Stunde"
+      ],
+      "translation": [
+        "Dieci canzoni per l’ora blu"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Cover",
+      "kind": "name",
+      "page": 1,
+      "source": "Cover",
+      "translation": "Copertina",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Nachtfalter",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Nachtfalter",
+      "translation": "Immagine falena",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Künstlerin",
+      "kind": "name",
+      "page": 1,
+      "source": "Künstlerin",
+      "translation": "Artista",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie oben",
+      "translation": "Filetto in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie unten",
+      "translation": "Filetto in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Anno",
+      "info": "Text"
+    }
+  ]
+}

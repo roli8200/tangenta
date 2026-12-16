@@ -16,19 +16,53 @@ Los archivos RAW de cámaras digitales se abren e importan como cualquier otra i
 
 > **Consejo:** En **Herramientas > Opciones > Global > Filtros > Asociar** puede especificar que los archivos NEF se abran en TANGENTA al hacer doble clic en ellos (en Windows).
 
-## Convertir en mapa de bits
+## Convertir en mapa de bits {#dlg-convert-bitmap}
 
-**Mapas de bits > Convertir en mapa de bits …** convierte los objetos vectoriales seleccionados en una imagen de píxeles. En el cuadro de diálogo, elija la **Resolución** en ppp y si el fondo debe seguir siendo transparente (**Fondo transparente**).
+**Mapas de bits > Convertir en mapa de bits …** convierte los objetos vectoriales seleccionados en una imagen de píxeles.
 
-## Recortar mapa de bits, máscara de color, modo
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Resolución:** | de 36 a 2400 ppp; más ppp da una imagen más nítida, pero más grande | la resolución de representación de **Herramientas > Opciones … > Documento > Tamaño de página** |
+| **Fondo transparente** | alrededor de los objetos, la imagen sigue siendo transparente; sin la marca, se rellena de blanco | activado |
+
+## Recortar mapa de bits, máscara de color, modo {#bitmap-commands}
 
 | Comando | Efecto |
 |---|---|
 | **Mapas de bits > Recortar mapa de bits** | En una imagen recortada (marco más pequeño que la imagen), se eliminan definitivamente los píxeles que quedan fuera del marco. El archivo se hace más pequeño. |
 | **Mapas de bits > Máscara de color de mapa de bits …** | Oculta un color: elija el color en **Ocultar color** y, en **Tolerancia** (0–100 %), establezca en qué medida se incluyen los colores similares. |
 | **Mapas de bits > Modo** | Convierte la imagen a **Blanco y negro (1 bit) …** (con **Umbral**), **Escala de grises (8 bits)**, **Escala de grises (16 bits)**, **Duotono (8 bits) …** o **Duotono (16 bits) …** (dos colores, ponderación del segundo color). |
-| **Mapas de bits > Remuestrear …** | Vuelve a calcular la imagen con una nueva **Resolución** (ppp); **Nuevo tamaño** muestra el número de píxeles. El tamaño en la página no cambia. |
-| **Mapas de bits > Enderezar imagen …** | Gira la imagen un ángulo pequeño (en pasos de 0.1°) y, si lo desea, recorta los bordes inclinados. |
+| **Mapas de bits > Remuestrear …** | Vuelve a calcular la imagen con una nueva resolución; consulte más abajo. |
+| **Mapas de bits > Enderezar imagen …** | Endereza una imagen torcida; consulte más abajo. |
+
+Los cuadros de diálogo de **Blanco y negro (1 bit) …** y **Duotono …** se describen en [Efectos de mapa de bits en detalle](19-bitmap-effekte.md#fx-mode-bw).
+
+### Máscara de color de mapa de bits {#dlg-color-mask}
+
+**Mapas de bits > Máscara de color de mapa de bits …** hace transparente un color de la imagen, por ejemplo un fondo blanco. La vista previa muestra el resultado sobre un tablero de ajedrez.
+
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Ocultar color:** | el color que debe desaparecer (muestra de color) | blanco |
+| **Tolerancia (%):** | de 0 a 100: cuánto puede desviarse un color para que se oculte igualmente; un valor más alto incluye también tonos similares (sombras, suavizado de bordes) | 10 |
+
+### Remuestrear {#dlg-resample}
+
+**Mapas de bits > Remuestrear …** vuelve a calcular la imagen con un nuevo número de píxeles. El tamaño en la página no cambia.
+
+| Campo | Efecto |
+|---|---|
+| **Resolución:** | de 10 a 4800 ppp, referida al tamaño en la página; se propone la resolución actual. Un valor menor reduce el archivo (p. ej. 150 ppp para pantalla, 300 ppp para impresión); un valor mayor no hace más nítida una imagen |
+| **Nuevo tamaño:** | muestra el número de píxeles resultante |
+
+### Enderezar imagen {#dlg-straighten}
+
+**Mapas de bits > Enderezar imagen …** endereza una imagen fotografiada o escaneada torcida, con vista previa.
+
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Ángulo de rotación (0,1°):** | de −450 a 450 en décimas de grado, es decir, de −45° a +45°; 15 significa 1,5° | 0 |
+| **Recortar (1/0):** | 1: la imagen se amplía lo suficiente para que no queden bordes inclinados (los bordes desaparecen); 0: la imagen solo se gira y en las esquinas quedan cuñas transparentes | 1 |
 
 ## Cuadros de diálogo con vista previa
 
@@ -63,9 +97,9 @@ En **Herramientas > Opciones > Global > Efectos de mapa de bits** puede especifi
 
 **Mapas de bits > Ajuste automático** aplica solo la corrección tonal automática, sin cuadro de diálogo.
 
-### Más correcciones de color
+### Más correcciones de color {#dlg-color-corrections}
 
-En **Efectos > Ajustar** y **Efectos > Corrección** hay más correcciones con vista previa:
+En **Efectos > Ajustar** y **Efectos > Corrección** hay más correcciones con vista previa. Cada cuadro de diálogo con todos sus campos se describe en el capítulo [Efectos de mapa de bits en detalle](19-bitmap-effekte.md#fx-adjust-bci):
 
 | Comando | Descripción breve |
 |---|---|
@@ -107,7 +141,7 @@ En el menú **Mapas de bits**, los efectos están ordenados por grupos:
 | **Ruido** | Añadir ruido, Eliminar ruido |
 | **Enfoque** | Enfocar, Máscara de enfoque |
 
-Cada efecto con ajustes abre un cuadro de diálogo de vista previa con controles deslizantes. **Restablecer** recupera los valores predeterminados.
+Cada efecto con ajustes abre un cuadro de diálogo de vista previa con controles deslizantes. **Restablecer** recupera los valores predeterminados. Cada uno de estos cuadros de diálogo, con todos sus campos, rangos y valores predeterminados, se describe en el capítulo [Efectos de mapa de bits en detalle](19-bitmap-effekte.md); `F1` o **?** en el cuadro de diálogo saltan directamente a la sección correspondiente.
 
 **Aplicado a una imagen**, el efecto cambia los píxeles directamente.
 
@@ -115,9 +149,7 @@ Cada efecto con ajustes abre un cuadro de diálogo de vista previa con controles
 
 ### Cuadros de diálogo especiales
 
-- **Cilindro**: **Modo** horizontal o vertical, intensidad en **Porcentaje**.
-- **Rizo de página**: elija la **Esquina**, la **Dirección** vertical u horizontal, el **Papel** opaco o transparente, el **Color del rizo**, el **Color de fondo** (o transparente), y la anchura y la altura del rizo.
-- **Marco** (Creativo): en **Plantilla de marco**, elija una forma de borde (por ejemplo papel deshilachado, pincelada, borde suave, sello). El **Modo** **Máscara (borde transparente)** hace transparente el borde; **Borde de color** lo pinta con el **Color del marco**. Además hay anchura del borde, opacidad, suavidad, escala, rotación y variación. En un marco SuperClip, el contenido se recorta por el borde calculado.
+**Cilindro**, **Rizo de página** y **Marco** (Creativo) tienen cuadros de diálogo propios: consulte [Cilindro](19-bitmap-effekte.md#fx-3d-cylinder), [Rizo de página](19-bitmap-effekte.md#fx-3d-pagecurl) y [Marco](19-bitmap-effekte.md#fx-creative-frame). En un marco SuperClip, el efecto **Marco** recorta el contenido por el borde calculado.
 
 ### Dibujar y pintar como a mano
 
@@ -132,7 +164,7 @@ En **Bloc de bocetos** también controla el sombreado, la separación del sombre
 
 **Impresionismo** tiene arriba la lista **Estilo**: Monet (según «Impresión, sol naciente»: TANGENTA observa primero la imagen –se elabora lo cercano y esencial, la lejanía solo se insinúa en la bruma–, aplica un fondo fino con unas pocas marcas deliberadas y luego lo pinta todo mediante transferencia de estilo con la pincelada del cuadro de Monet; **Pincelada del modelo** establece con qué intensidad, **Colores (foto – modelo)** si se mantienen los colores de la foto o se utiliza la armonía de colores de Monet), Renoir (suave y cálido), Pissarro (trazos densos y cruzados), Sisley (luminoso y frío), Van Gogh (pinceladas largas y amplias con contornos), Seurat (puntos de color puro) y Cézanne (planos de color inclinados con contornos azules). **Longitud del trazo** y **Sombras de color** parten del estilo elegido (en el centro = como el pintor); **Lienzo visible** y **Contornos** se suman a él.
 
-**Modelos de dibujo:** Bloc de bocetos, Carboncillo y el dibujo previo de Acuarela dibujan los contornos como a mano con los modelos «Informative Drawings» (licencia MIT). Si faltan, el cuadro de diálogo muestra arriba **Descargar modelos de dibujo** (unos 34 MB, una sola vez, con suma de comprobación). Sin los modelos, TANGENTA calcula las líneas por sí mismo; todos los controles siguen funcionando. Los efectos se calculan en segundo plano: el puntero del ratón muestra el reloj de arena y bajo la vista previa avanza una barra de progreso.
+**Modelos de dibujo:** Bloc de bocetos, Carboncillo y el dibujo previo de Acuarela dibujan los contornos como a mano con los modelos «Informative Drawings» (licencia MIT); con el modelo de profundidad «Depth Anything V2» (Apache-2.0), TANGENTA ve qué está delante y qué solo se insinúa en la lejanía. Si faltan, el cuadro de diálogo muestra arriba **Descargar modelos de dibujo**: dos modelos de dibujo de unos 17 MB cada uno y el modelo de profundidad de unos 27 MB, en total unos 61 MB, descargados una sola vez y verificados con suma de comprobación. Sin los modelos, TANGENTA calcula las líneas por sí mismo; todos los controles siguen funcionando. Los efectos se calculan en segundo plano: el puntero del ratón muestra el reloj de arena y bajo la vista previa avanza una barra de progreso.
 
 [Vídeo: Efectos de mapa de bits de un vistazo: 8 efectos en una foto](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
@@ -151,6 +183,8 @@ En **Bloc de bocetos** también controla el sombreado, la separación del sombre
 La IA mantiene la composición y las proporciones, pero inventa los detalles de nuevo. Los efectos calculados, en cambio, funcionan sin internet, exactamente sobre el original y como efectos en vivo.
 
 ## SuperTrace y Calco rápido {#dlg-trace}
+
+> **Procedimiento:** paso a paso en [Vectorizar un logotipo o un boceto](18-ablaeufe.md#workflow-trace).
 
 SuperTrace convierte una imagen de píxeles en curvas vectoriales, por ejemplo un logotipo escaneado.
 
@@ -234,15 +268,15 @@ El campo está bloqueado si no hay configurado ningún acceso adecuado. El cuadr
 1. Elija el **Acceso a IA** y, en **Modelo de imagen**, el modelo del proveedor (para OpenAI, por ejemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image o gemini-3-pro-image-preview). Puede escribir nombres de modelo propios. Para OpenAI, elija además la calidad **Alta**, **Media** o **Baja**: más alta es más precisa, tarda más y cuesta más.
 2. En **Destino**, elija el aspecto deseado: **Natural y equilibrado**, **Vivo, colores intensos**, **Cálido**, **Frío**, **Luminoso y alegre**, **Atmosférico, más oscuro** o **Para impresión**.
 3. En **Mejorar**, marque las tareas:
-   - **Eliminar dominante de color, balance de blancos**
-   - **Exposición y contraste**
-   - **Colores naturales e intensos**
-   - **Realzar el cielo**
-   - **Enfocar, resaltar detalles**
-   - **Eliminar ruido**
-   - **Suavizar la piel (retrato)**
-   - **Restaurar foto antigua**
-   - **Colorear foto en blanco y negro**
+    - **Eliminar dominante de color, balance de blancos**
+    - **Exposición y contraste**
+    - **Colores naturales e intensos**
+    - **Realzar el cielo**
+    - **Enfocar, resaltar detalles**
+    - **Eliminar ruido**
+    - **Suavizar la piel (retrato)**
+    - **Restaurar foto antigua**
+    - **Colorear foto en blanco y negro**
 4. En **Petición** también puede describir con sus propias palabras lo que debe cambiar, por ejemplo «cielo un poco más azul, caras más claras».
 5. En **Aplicar**, elija cómo llega el resultado a la imagen (consulte más abajo).
 6. Haga clic en **Editar con IA** (pulsar Intro en el campo **Petición** tiene el mismo efecto). La respuesta suele tardar entre medio minuto y dos minutos.
@@ -303,6 +337,8 @@ Conviene saber:
 - Para el sangrado sin IA, la imposición ofrece **Completar el sangrado que falta (reflejar el borde de la página)**, consulte [Preparar para la impresión](12-dateien.md#print-ready).
 
 ## Asistente de recorte {#dlg-cutout-assistant}
+
+> **Procedimiento:** paso a paso en [Recortar una imagen](18-ablaeufe.md#workflow-cutout).
 
 **Mapas de bits > Asistente de recorte …** elimina el fondo de una foto. Pruebe primero con IA: **Recortar con IA** encuentra el motivo y lo marca. Si no queda del todo bien, retóquelo a mano o márquelo todo a mano: se pinta una banda sobre el borde, se rellena el interior y TANGENTA calcula la opacidad de cada píxel de la banda. El pelo fino se conserva y los halos de color del fondo anterior se pueden eliminar.
 

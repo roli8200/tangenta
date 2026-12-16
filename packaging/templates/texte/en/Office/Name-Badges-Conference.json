@@ -1,0 +1,1326 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Namensschilder-Tagung.vte",
+  "sourceHash": "935a64c59f9aac08",
+  "language": "en",
+  "title": {
+    "source": "Namensschilder und Tischaufsteller",
+    "translation": "Name badges and table tent"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Andrea"
+      ],
+      "translation": [
+        "Andrea"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Zimmermann"
+      ],
+      "translation": [
+        "Zimmermann"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Gemeindeschreiberin · Gemeinde Talwil"
+      ],
+      "translation": [
+        "Municipal clerk · Municipality of Talwil"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "REFERENTIN"
+      ],
+      "translation": [
+        "SPEAKER"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Luca"
+      ],
+      "translation": [
+        "Luca"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Bernasconi"
+      ],
+      "translation": [
+        "Bernasconi"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Leiter Informatik · Stadt Seefeld"
+      ],
+      "translation": [
+        "Head of IT · City of Seefeld"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "REFERENT"
+      ],
+      "translation": [
+        "SPEAKER"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Sabine"
+      ],
+      "translation": [
+        "Sabine"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Frei"
+      ],
+      "translation": [
+        "Frei"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Gemeinderätin · Gemeinde Oberwilen"
+      ],
+      "translation": [
+        "Municipal councillor · Municipality of Oberwilen"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "TEILNEHMERIN"
+      ],
+      "translation": [
+        "PARTICIPANT"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Jonas"
+      ],
+      "translation": [
+        "Jonas"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Keller"
+      ],
+      "translation": [
+        "Keller"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Projektleiter E-Government · Kanton Mittelland"
+      ],
+      "translation": [
+        "E-government project manager · Canton of Mittelland"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "TEILNEHMER"
+      ],
+      "translation": [
+        "PARTICIPANT"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Mirjam"
+      ],
+      "translation": [
+        "Mirjam"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Steiner"
+      ],
+      "translation": [
+        "Steiner"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Leiterin Einwohnerdienste · Gemeinde Eichwil"
+      ],
+      "translation": [
+        "Head of residents’ services · Municipality of Eichwil"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "TEILNEHMERIN"
+      ],
+      "translation": [
+        "PARTICIPANT"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Daniel"
+      ],
+      "translation": [
+        "Daniel"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Hofstetter"
+      ],
+      "translation": [
+        "Hofstetter"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Bauverwalter · Gemeinde Niederbach"
+      ],
+      "translation": [
+        "Building administrator · Municipality of Niederbach"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "TEILNEHMER"
+      ],
+      "translation": [
+        "PARTICIPANT"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Petra"
+      ],
+      "translation": [
+        "Petra"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Lüthi"
+      ],
+      "translation": [
+        "Lüthi"
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Tagungsleitung · Verein Digitale Gemeinde"
+      ],
+      "translation": [
+        "Conference management · Digital Municipality Association"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "ORGANISATION"
+      ],
+      "translation": [
+        "ORGANISER"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Reto"
+      ],
+      "translation": [
+        "Reto"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Ammann"
+      ],
+      "translation": [
+        "Ammann"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Moderation · Verein Digitale Gemeinde"
+      ],
+      "translation": [
+        "Moderator · Digital Municipality Association"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "ORGANISATION"
+      ],
+      "translation": [
+        "ORGANISER"
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Nina"
+      ],
+      "translation": [
+        "Nina"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Graf"
+      ],
+      "translation": [
+        "Graf"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Redaktorin · Talwiler Anzeiger"
+      ],
+      "translation": [
+        "Editor · Talwiler Anzeiger"
+      ]
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "PRESSE"
+      ],
+      "translation": [
+        "PRESS"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 5.6 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM"
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Vorname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 19 pt fett #1B2430"
+      ],
+      "source": [
+        "Vorname"
+      ],
+      "translation": [
+        "First name"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Nachname",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13 pt #1B2430"
+      ],
+      "source": [
+        "Nachname"
+      ],
+      "translation": [
+        "Last name"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt #667085"
+      ],
+      "source": [
+        "Funktion · Organisation"
+      ],
+      "translation": [
+        "Job title · Organisation"
+      ]
+    },
+    {
+      "key": "text/141/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 6.6 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "TEILNEHMER"
+      ],
+      "translation": [
+        "PARTICIPANT"
+      ]
+    },
+    {
+      "key": "text/162/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Namensschilder",
+      "object": "Hinweis",
+      "info": "Mengentext 180×5 mm",
+      "runs": [
+        "Rubik 6.5 pt #667085"
+      ],
+      "source": [
+        "Bogen A4 · 10 Namensschilder 90 × 54 mm · entlang der Schnittmarken schneiden · passend für Kartenhüllen"
+      ],
+      "translation": [
+        "A4 sheet · 10 name badges 90 × 54 mm · cut along the crop marks · fits standard badge holders"
+      ]
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE [YYYY]"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 44 pt fett #1B2430"
+      ],
+      "source": [
+        "Andrea Zimmermann"
+      ],
+      "translation": [
+        "Andrea Zimmermann"
+      ]
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 15 pt #667085"
+      ],
+      "source": [
+        "Gemeindeschreiberin · Gemeinde Talwil"
+      ],
+      "translation": [
+        "Municipal clerk · Municipality of Talwil"
+      ]
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 220 #5B3FD9"
+      ],
+      "source": [
+        "REFERENTIN"
+      ],
+      "translation": [
+        "SPEAKER"
+      ]
+    },
+    {
+      "key": "text/182/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Tagung",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 110 #1B2430"
+      ],
+      "source": [
+        "FORUM DIGITALE GEMEINDE [YYYY]"
+      ],
+      "translation": [
+        "DIGITAL MUNICIPALITY FORUM [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/183/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 44 pt fett #1B2430"
+      ],
+      "source": [
+        "Andrea Zimmermann"
+      ],
+      "translation": [
+        "Andrea Zimmermann"
+      ]
+    },
+    {
+      "key": "text/184/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 15 pt #667085"
+      ],
+      "source": [
+        "Gemeindeschreiberin · Gemeinde Talwil"
+      ],
+      "translation": [
+        "Municipal clerk · Municipality of Talwil"
+      ]
+    },
+    {
+      "key": "text/186/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tischaufsteller",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 10 pt fett Sperrung 220 #5B3FD9"
+      ],
+      "source": [
+        "REFERENTIN"
+      ],
+      "translation": [
+        "SPEAKER"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Namensschilder",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschilder",
+      "translation": "Name badges",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen",
+      "translation": "Sheet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Namensschild Andrea Zimmermann",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Andrea Zimmermann",
+      "translation": "Name badge Andrea Zimmermann",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Background",
+      "info": "Rechteck (11×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Logo mark",
+      "info": "Gruppe (12×)"
+    },
+    {
+      "key": "name/Netz",
+      "kind": "name",
+      "page": 1,
+      "source": "Netz",
+      "translation": "Network",
+      "info": "Kurve (12×)"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Punkt {}",
+      "translation": "Dot {}",
+      "info": "Namensmuster für 36 Objekte (Punkt 1 … Punkt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tagung",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagung",
+      "translation": "Conference",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Year",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Vorname",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorname",
+      "translation": "First name",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Nachname",
+      "kind": "name",
+      "page": 1,
+      "source": "Nachname",
+      "translation": "Last name",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Funktion",
+      "translation": "Function",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Farbband",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbband",
+      "translation": "Colour band",
+      "info": "Rechteck (10×)"
+    },
+    {
+      "key": "name/Rolle",
+      "kind": "name",
+      "page": 1,
+      "source": "Rolle",
+      "translation": "Role",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Namensschild Luca Bernasconi",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Luca Bernasconi",
+      "translation": "Name badge Luca Bernasconi",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Sabine Frei",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Sabine Frei",
+      "translation": "Name badge Sabine Frei",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Jonas Keller",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Jonas Keller",
+      "translation": "Name badge Jonas Keller",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Mirjam Steiner",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Mirjam Steiner",
+      "translation": "Name badge Mirjam Steiner",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Daniel Hofstetter",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Daniel Hofstetter",
+      "translation": "Name badge Daniel Hofstetter",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Petra Lüthi",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Petra Lüthi",
+      "translation": "Name badge Petra Lüthi",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Reto Ammann",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Reto Ammann",
+      "translation": "Name badge Reto Ammann",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Nina Graf",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Nina Graf",
+      "translation": "Name badge Nina Graf",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Namensschild Vorname Nachname",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensschild Vorname Nachname",
+      "translation": "Name badge First name Last name",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schnittmarken",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittmarken",
+      "translation": "Crop marks",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schnittmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittmarke",
+      "translation": "Crop mark",
+      "info": "Kurve (18×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tischaufsteller",
+      "kind": "name",
+      "page": 2,
+      "source": "Tischaufsteller",
+      "translation": "Table tent",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Vorderseite (steht Kopf)",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorderseite (steht Kopf)",
+      "translation": "Front (upside down)",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 2,
+      "source": "Akzent",
+      "translation": "Accent",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Band oben",
+      "kind": "name",
+      "page": 2,
+      "source": "Band oben",
+      "translation": "Top band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Band unten",
+      "translation": "Bottom band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Falzmarke links",
+      "kind": "name",
+      "page": 2,
+      "source": "Falzmarke links",
+      "translation": "Fold mark left",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Falzmarke rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Falzmarke rechts",
+      "translation": "Fold mark right",
+      "info": "Kurve"
+    }
+  ]
+}

@@ -1,0 +1,1894 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-IT-Startup-Wortmarke.vte",
+ "sourceHash": "a86c1deb2e8874e9",
+ "language": "en",
+ "title": {
+  "source": "Logo-Entwurf IT-Start-up (Wortmarke)",
+  "translation": "IT start-up logo design (wordmark)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 220 #5b3df5"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "LOGO DESIGN"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 12.5 pt #0e0e1a"
+   ],
+   "source": [
+    "QORA · Cloud & Data, Winterthur"
+   ],
+   "translation": [
+    "QORA · Cloud & Data, Winterthur"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 220 #5b3df5"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "PRIMARY LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 9 pt #5e6070"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Draft 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 200 #5b3df5"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "CONCEPT"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "IBM Plex Mono 9 pt #0e0e1a"
+   ],
+   "source": [
+    "Wortmarke in einer breiten, technischen Schrift, weit gesperrt für Ruhe und Präzision."
+   ],
+   "translation": [
+    "A wordmark in a wide, technical typeface, generously letter-spaced for calm and precision."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/20/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "IBM Plex Mono 9 pt #0e0e1a"
+   ],
+   "source": [
+    "Das Signet verbindet Kreis und Quadrat: Daten docken an ein System an – und zusammen ergeben sie ein Q. Violett steht für Software, Cyan für Cloud und Bewegung."
+   ],
+   "translation": [
+    "The symbol joins a circle and a square: data docking onto a system – and together they form a Q. Violet stands for software, cyan for cloud and movement."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 200 #5b3df5"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "USE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "IBM Plex Mono 9 pt #0e0e1a"
+   ],
+   "source": [
+    "Website, App, Präsentationen, Visitenkarten und Rechnungen. Das Signet allein für App-Symbol, Favicon und Social Media."
+   ],
+   "translation": [
+    "Website, app, presentations, business cards and invoices. The symbol on its own for the app icon, favicon and social media."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 58.8249 pt Sperrung 300 #0e0e1a"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 15.8018 pt Sperrung 120 #5e6070"
+   ],
+   "source": [
+    "cloud & data · winterthur"
+   ],
+   "translation": [
+    "cloud & data · winterthur"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 200 #5b3df5"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COLOURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Violett"
+   ],
+   "translation": [
+    "Violet"
+   ]
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Violett",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "HEX  #5B3DF5"
+   ],
+   "translation": [
+    "HEX  #5B3DF5"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/28/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Violett",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "RGB  91  61  245"
+   ],
+   "translation": [
+    "RGB  91  61  245"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/28/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Violett",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "CMYK  63  75  1  3"
+   ],
+   "translation": [
+    "CMYK  63  75  1  3"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Cyan"
+   ],
+   "translation": [
+    "Cyan"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Cyan",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "HEX  #18C8E8"
+   ],
+   "translation": [
+    "HEX  #18C8E8"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/32/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Cyan",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "RGB  24  200  232"
+   ],
+   "translation": [
+    "RGB  24  200  232"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/32/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Cyan",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "CMYK  90  16  2  7"
+   ],
+   "translation": [
+    "CMYK  90  16  2  7"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Nachtschwarz"
+   ],
+   "translation": [
+    "Night black"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Nachtschwarz",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "HEX  #0E0E1A"
+   ],
+   "translation": [
+    "HEX  #0E0E1A"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/36/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Nachtschwarz",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "RGB  14  14  26"
+   ],
+   "translation": [
+    "RGB  14  14  26"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/36/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Nachtschwarz",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "IBM Plex Mono 7.2 pt #0e0e1a"
+   ],
+   "source": [
+    "CMYK  0  0  0  100"
+   ],
+   "translation": [
+    "CMYK  0  0  0  100"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 200 #5b3df5"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "TYPEFACES"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 28 pt #0e0e1a"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Michroma"
+   ],
+   "translation": [
+    "Michroma"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Wortmarke und Titel, nur Versalien"
+   ],
+   "translation": [
+    "Wordmark and titles, capitals only"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 28 pt #0e0e1a"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "IBM Plex Mono"
+   ],
+   "translation": [
+    "IBM Plex Mono"
+   ]
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Zusatz, Fliesstext, Code"
+   ],
+   "translation": [
+    "Descriptor, body text, code"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 220 #5b3df5"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "LOGO DESIGN"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 12.5 pt #0e0e1a"
+   ],
+   "source": [
+    "QORA · Cloud & Data, Winterthur"
+   ],
+   "translation": [
+    "QORA · Cloud & Data, Winterthur"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 7.5 pt fett Sperrung 220 #5b3df5"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTS AND APPLICATIONS"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 9 pt #5e6070"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Draft 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Reversed"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Auf dunklem Grund: Wortmarke weiss, Quadrat cyan."
+   ],
+   "translation": [
+    "On dark backgrounds: wordmark white, square cyan."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 19.6083 pt Sperrung 300 #ffffff"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 5.26728 pt Sperrung 120 #a9abbd"
+   ],
+   "source": [
+    "cloud & data · winterthur"
+   ],
+   "translation": [
+    "cloud & data · winterthur"
+   ]
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Single colour"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Für Stempel, Gravur und Faxe: nur Schwarz."
+   ],
+   "translation": [
+    "For stamps and engraving: black only."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 19.6083 pt Sperrung 300 #0e0e1a"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 5.26728 pt Sperrung 120 #0e0e1a"
+   ],
+   "source": [
+    "cloud & data · winterthur"
+   ],
+   "translation": [
+    "cloud & data · winterthur"
+   ]
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Symbol only"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Als App-Symbol und Favicon auf violettem Grund."
+   ],
+   "translation": [
+    "As app icon and favicon on violet."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Minimum size 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Ab 16 mm Breite ohne Zusatzzeile."
+   ],
+   "translation": [
+    "From 16 mm wide, without the descriptor."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 6.27466 pt Sperrung 300 #0e0e1a"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 6.5 pt #5e6070"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Clear space"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, die Seite des Quadrats."
+   ],
+   "translation": [
+    "Keep x clear all round: the side of the square."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 19.6083 pt Sperrung 300 #0e0e1a"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 6.5 pt #8a7cf0"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 6.5 pt #8a7cf0"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 6.5 pt #8a7cf0"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 6.5 pt #8a7cf0"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Anwendung Visitenkarte"
+   ],
+   "translation": [
+    "Application: business card"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Vorderseite weiss, Rückseite violett."
+   ],
+   "translation": [
+    "Front white, back violet."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 13.0394 pt Sperrung 300 #0e0e1a"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kartenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 6.2 pt #0e0e1a"
+   ],
+   "source": [
+    "Lea Marti"
+   ],
+   "translation": [
+    "Lea Marti"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kartenfunktion",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 5.2 pt #5e6070"
+   ],
+   "source": [
+    "Gründerin und CTO"
+   ],
+   "translation": [
+    "Founder and CTO"
+   ]
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kartenkontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 4.6 pt #0e0e1a"
+   ],
+   "source": [
+    "lea.marti@qora.ch · 052 512 34 70"
+   ],
+   "translation": [
+    "lea.marti@qora.ch · 052 512 34 70"
+   ]
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 8.5 pt fett #0e0e1a"
+   ],
+   "source": [
+    "Anwendung Website"
+   ],
+   "translation": [
+    "Application: website"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "IBM Plex Mono 7.5 pt #5e6070"
+   ],
+   "source": [
+    "Startseite mit Verlauf von Violett zu Blau."
+   ],
+   "translation": [
+    "Home page with a violet-to-blue gradient."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 7.30205 pt Sperrung 300 #ffffff"
+   ],
+   "source": [
+    "QORA"
+   ],
+   "translation": [
+    "QORA"
+   ]
+  },
+  {
+   "key": "text/171/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Startseite Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Ihre Daten."
+   ],
+   "translation": [
+    "Your data."
+   ]
+  },
+  {
+   "key": "text/172/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Startseite Titel 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Michroma 9.5 pt #18c8e8"
+   ],
+   "source": [
+    "Klar geordnet."
+   ],
+   "translation": [
+    "Neatly sorted."
+   ]
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Schaltflächentext",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Mono 5.4 pt #0e0e1a"
+   ],
+   "source": [
+    "Demo anfragen"
+   ],
+   "translation": [
+    "Request a demo"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Primary logo",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Paper background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Page label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Draft",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Header rule",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Heading concept",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Text concept",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Heading use",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Text use",
+   "info": "Text"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Signet",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet",
+   "translation": "Symbol",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Kreisring",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreisring",
+   "translation": "Circle ring",
+   "info": "Ellipse (10×)"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Square",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Wortmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wortmarke",
+   "translation": "Wordmark",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descriptor",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Heading colours",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Violett",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Violett",
+   "translation": "Colour violet",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Violett",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Violett",
+   "translation": "Swatch violet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Colour name",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Violett",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Violett",
+   "translation": "Colour values violet",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Cyan",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Cyan",
+   "translation": "Colour cyan",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Cyan",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Cyan",
+   "translation": "Swatch cyan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Cyan",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Cyan",
+   "translation": "Colour values cyan",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Nachtschwarz",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Nachtschwarz",
+   "translation": "Colour night black",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Nachtschwarz",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Nachtschwarz",
+   "translation": "Swatch night black",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Nachtschwarz",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Nachtschwarz",
+   "translation": "Colour values night black",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Heading typefaces",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Michroma",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Michroma",
+   "translation": "Typeface Michroma",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Type sample",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Typeface name",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Usage",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift IBM Plex Mono",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift IBM Plex Mono",
+   "translation": "Typeface IBM Plex Mono",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Variants",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variant reversed",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Tile reversed",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Tile title",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Tile description",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variant single colour",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Tile single colour",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variant symbol",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Tile symbol",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/App-Symbol",
+   "kind": "name",
+   "page": 2,
+   "source": "App-Symbol",
+   "translation": "App icon",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variant minimum size",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Tile minimum size",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Dimension",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Dimension label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variant clear space",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Tile clear space",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Clear space",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Clear space frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Logo box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Dimension x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante Visitenkarte",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Visitenkarte",
+   "translation": "Variant business card",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Visitenkarte",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Visitenkarte",
+   "translation": "Tile business card",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Visitenkarten",
+   "kind": "name",
+   "page": 2,
+   "source": "Visitenkarten",
+   "translation": "Business cards",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karte Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Karte Rückseite",
+   "translation": "Card back",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karte Vorderseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Karte Vorderseite",
+   "translation": "Card front",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kartenname",
+   "kind": "name",
+   "page": 2,
+   "source": "Kartenname",
+   "translation": "Card name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kartenfunktion",
+   "kind": "name",
+   "page": 2,
+   "source": "Kartenfunktion",
+   "translation": "Card job title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kartenkontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kartenkontakt",
+   "translation": "Card contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kartenkante",
+   "kind": "name",
+   "page": 2,
+   "source": "Kartenkante",
+   "translation": "Card edge",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Website",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Website",
+   "translation": "Variant website",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Website",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Website",
+   "translation": "Tile website",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Laptop",
+   "kind": "name",
+   "page": 2,
+   "source": "Laptop",
+   "translation": "Laptop",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bildschirmrahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildschirmrahmen",
+   "translation": "Screen bezel",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bildschirm",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildschirm",
+   "translation": "Screen",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tastaturteil",
+   "kind": "name",
+   "page": 2,
+   "source": "Tastaturteil",
+   "translation": "Keyboard base",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Griffmulde",
+   "kind": "name",
+   "page": 2,
+   "source": "Griffmulde",
+   "translation": "Finger notch",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Menüpunkt",
+   "kind": "name",
+   "page": 2,
+   "source": "Menüpunkt",
+   "translation": "Menu item",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Startseite Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Startseite Titel",
+   "translation": "Home page title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Startseite Titel 2",
+   "kind": "name",
+   "page": 2,
+   "source": "Startseite Titel 2",
+   "translation": "Home page title 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schaltfläche",
+   "kind": "name",
+   "page": 2,
+   "source": "Schaltfläche",
+   "translation": "Button",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schaltflächentext",
+   "kind": "name",
+   "page": 2,
+   "source": "Schaltflächentext",
+   "translation": "Button text",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Header label"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Header title"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Tile heading"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Tile text"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Colour values"
+  }
+ ]
+}

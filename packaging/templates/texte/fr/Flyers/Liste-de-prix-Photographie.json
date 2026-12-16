@@ -1,0 +1,732 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Preisliste-Fotografie.vte",
+ "sourceHash": "31fa69ed4f438184",
+ "language": "fr",
+ "title": {
+  "source": "Preisliste – Fotografie",
+  "translation": "Liste de prix – Photographie"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sansation 11 pt fett Sperrung 300 #151515"
+   ],
+   "source": [
+    "ANNA VOGT"
+   ],
+   "translation": [
+    "ANNE ROUX"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Marke Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 11 pt kursiv #151515"
+   ],
+   "source": [
+    "Fotografie"
+   ],
+   "translation": [
+    "Photographie"
+   ],
+   "style": "Marke Zusatz"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 44 pt kursiv #151515"
+   ],
+   "source": [
+    "Preisliste"
+   ],
+   "translation": [
+    "Tarifs"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kennzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Sansation 7.4 pt fett Sperrung 160 #b39c7d"
+   ],
+   "source": [
+    "PORTRÄT · FAMILIE · HOCHZEIT · BUSINESS"
+   ],
+   "translation": [
+    "PORTRAIT · FAMILLE · MARIAGE · ENTREPRISE"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gültigkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 8.2 pt #6e6a64"
+   ],
+   "source": [
+    "Gültig ab Januar [YYYY]"
+   ],
+   "translation": [
+    "Valable dès janvier [YYYY]"
+   ],
+   "style": "Klein",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Pakete",
+   "info": "Grafiktext",
+   "runs": [
+    "Sansation 8 pt fett Sperrung 260 #b39c7d"
+   ],
+   "source": [
+    "PAKETE"
+   ],
+   "translation": [
+    "FORFAITS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 16 pt #151515"
+   ],
+   "source": [
+    "Porträt"
+   ],
+   "translation": [
+    "Portrait"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 14 pt #151515"
+   ],
+   "source": [
+    "CHF 290.–"
+   ],
+   "translation": [
+    "CHF 290.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Mengentext 100×12 mm",
+   "runs": [
+    "Gentium Plus 8.8 pt #6e6a64"
+   ],
+   "source": [
+    "1 Stunde im Studio oder draussen, 10 bearbeitete Bilder, Online-Galerie"
+   ],
+   "translation": [
+    "1 heure en studio ou en extérieur, 10 images retouchées, galerie en ligne"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 16 pt #151515"
+   ],
+   "source": [
+    "Familie"
+   ],
+   "translation": [
+    "Famille"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 14 pt #151515"
+   ],
+   "source": [
+    "CHF 420.–"
+   ],
+   "translation": [
+    "CHF 420.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Mengentext 100×12 mm",
+   "runs": [
+    "Gentium Plus 8.8 pt #6e6a64"
+   ],
+   "source": [
+    "1½ Stunden an einem Ort Ihrer Wahl, 20 bearbeitete Bilder, Online-Galerie"
+   ],
+   "translation": [
+    "1 h 30 dans le lieu de votre choix, 20 images retouchées, galerie en ligne"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 16 pt #151515"
+   ],
+   "source": [
+    "Hochzeit"
+   ],
+   "translation": [
+    "Mariage"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 14 pt #151515"
+   ],
+   "source": [
+    "ab CHF 2'800.–"
+   ],
+   "translation": [
+    "dès CHF 2'800.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Mengentext 100×12 mm",
+   "runs": [
+    "Gentium Plus 8.8 pt #6e6a64"
+   ],
+   "source": [
+    "Von den Vorbereitungen bis zum ersten Tanz, alle bearbeiteten Bilder, Album 30 × 30 cm"
+   ],
+   "translation": [
+    "Des préparatifs à la première danse, toutes les images retouchées, album 30 × 30 cm"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 16 pt #151515"
+   ],
+   "source": [
+    "Business"
+   ],
+   "translation": [
+    "Entreprise"
+   ],
+   "style": "Paket"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 14 pt #151515"
+   ],
+   "source": [
+    "ab CHF 650.–"
+   ],
+   "translation": [
+    "dès CHF 650.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Leistung",
+   "info": "Mengentext 100×12 mm",
+   "runs": [
+    "Gentium Plus 8.8 pt #6e6a64"
+   ],
+   "source": [
+    "Porträts für Team und Website, halber Tag vor Ort, Nutzungsrechte inklusive"
+   ],
+   "translation": [
+    "Portraits pour l’équipe et le site web, une demi-journée sur place, droits d’utilisation inclus"
+   ],
+   "style": "Leistung"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis Preise",
+   "info": "Grafiktext",
+   "runs": [
+    "Gentium Plus 8.2 pt #6e6a64"
+   ],
+   "source": [
+    "Alle Preise inkl. MwSt. · Reisezeit in der Region inbegriffen"
+   ],
+   "translation": [
+    "Tous les prix TVA comprise · déplacements dans la région inclus"
+   ],
+   "style": "Klein"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Buchung",
+   "info": "Grafiktext",
+   "runs": [
+    "Sansation 8 pt fett Sperrung 260 #b39c7d"
+   ],
+   "source": [
+    "TERMIN ANFRAGEN"
+   ],
+   "translation": [
+    "DEMANDER UN RENDEZ-VOUS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 90×12 mm",
+   "runs": [
+    "Gentium Plus 8.8 pt #151515"
+   ],
+   "source": [
+    "079 555 21 63 · hallo@anna-vogt.ch"
+   ],
+   "translation": [
+    "079 555 21 63 · bonjour@anne-roux.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 90×12 mm",
+   "runs": [
+    "Gentium Plus 8.8 pt #151515"
+   ],
+   "source": [
+    "Atelier Mühlegasse 5, 8400 Winterthur"
+   ],
+   "translation": [
+    "Atelier Rue du Moulin 5, 2000 Neuchâtel"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "qr/41/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Termin",
+   "info": "QR-Code (url): url",
+   "source": "https://anna-vogt.ch/termin",
+   "translation": "https://anne-roux.ch/rendez-vous"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Graphisme",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Hochzeitspaar im Gegenlicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Hochzeitspaar im Gegenlicht",
+   "translation": "Couple de mariés à contre-jour",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Marke Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke Zusatz",
+   "translation": "Complément de marque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Filet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kennzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzeile",
+   "translation": "Ligne de mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gültigkeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Gültigkeit",
+   "translation": "Validité",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Familie am See",
+   "kind": "name",
+   "page": 2,
+   "source": "Familie am See",
+   "translation": "Famille au bord du lac",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bürogebäude",
+   "kind": "name",
+   "page": 2,
+   "source": "Bürogebäude",
+   "translation": "Immeuble de bureaux",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Hände mit Ringen",
+   "kind": "name",
+   "page": 2,
+   "source": "Hände mit Ringen",
+   "translation": "Mains avec alliances",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Rubrik Pakete",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Pakete",
+   "translation": "Rubrique forfaits",
+   "info": "Text"
+  },
+  {
+   "key": "name/Paket Porträt",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Porträt",
+   "translation": "Forfait portrait",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paket",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket",
+   "translation": "Forfait",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Paket Preis",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Preis",
+   "translation": "Prix du forfait",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Leistung",
+   "kind": "name",
+   "page": 2,
+   "source": "Leistung",
+   "translation": "Prestation",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Trennlinie",
+   "translation": "Filet de séparation",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Paket Familie",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Familie",
+   "translation": "Forfait famille",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paket Hochzeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Hochzeit",
+   "translation": "Forfait mariage",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paket Business",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Business",
+   "translation": "Forfait entreprise",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hinweis Preise",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis Preise",
+   "translation": "Remarque prix",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fussfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Fussfeld",
+   "translation": "Champ de pied",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik Buchung",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Buchung",
+   "translation": "Rubrique réservation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Termin",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Termin",
+   "translation": "Code QR rendez-vous",
+   "info": "QR-Code"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marque"
+  },
+  {
+   "key": "style/paragraph/Marke Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke Zusatz",
+   "translation": "Complément de marque"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titre"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Ligne de mention"
+  },
+  {
+   "key": "style/paragraph/Klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Klein",
+   "translation": "Petit"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Paket",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Paket",
+   "translation": "Forfait"
+  },
+  {
+   "key": "style/paragraph/Paket Preis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Paket Preis",
+   "translation": "Prix du forfait"
+  },
+  {
+   "key": "style/paragraph/Leistung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leistung",
+   "translation": "Prestation"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  }
+ ]
+}

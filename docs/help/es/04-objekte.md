@@ -19,6 +19,19 @@ En **Edición > Seleccionar todo** también están **Texto** (todos los objetos 
 
 La barra de estado muestra qué está seleccionado. Los objetos bloqueados muestran pequeños candados en lugar de tiradores.
 
+### Buscar objetos {#dlg-find-objects}
+
+**Edición > Buscar y reemplazar > Buscar objetos …** selecciona todos los objetos de la página que coinciden con los datos indicados:
+
+| Campo | Efecto |
+|---|---|
+| **Tipo:** | **Todos los tipos**, **Rectángulos**, **Elipses**, **Polígonos y estrellas**, **Curvas**, **Texto**, **Imágenes**, **Grupos**, **Tablas** o **Clones y símbolos** |
+| **El nombre contiene:** | solo los objetos cuyo nombre (Administrador de objetos) contiene este texto; no se distingue entre mayúsculas y minúsculas |
+| **Mismo relleno que el objeto seleccionado** | solo los objetos con exactamente el mismo relleno que el objeto seleccionado en primer lugar |
+| **Mismo contorno que el objeto seleccionado** | lo mismo para el color y el grosor del contorno |
+
+**Seleccionar** sustituye la selección por los objetos encontrados; la barra de estado indica cuántos objetos se han encontrado. Para las dos condiciones «Mismo …», seleccione antes un objeto de muestra.
+
 ## Transformar
 
 <!-- Imagen: selección en modo de escala y en modo de rotación/inclinación -->
@@ -70,7 +83,7 @@ Otro clic vuelve al modo de escala. También puede escribir el ángulo directame
 | `Space` al arrastrar | estampa de inmediato una copia en la posición actual y usted sigue arrastrando |
 | arrastrar con el botón derecho del ratón | al soltar, un menú pregunta: **Mover aquí**, **Copiar aquí**, **Copiar relleno aquí**, **Copiar contorno aquí**, **Copiar todas las propiedades aquí**, **SuperClip dentro** |
 
-### Duplicar
+### Duplicar {#dlg-duplicate}
 
 | Comando | Tecla | Efecto |
 |---|---|---|
@@ -80,6 +93,8 @@ Otro clic vuelve al modo de escala. También puede escribir el ángulo directame
 | **Edición > Repetir** | `Ctrl+R` | repite el último comando sobre la selección actual |
 
 La distancia de duplicado se ajusta en la barra de propiedades cuando no hay nada seleccionado (**Distancia de duplicado horizontal**, **Distancia de duplicado vertical**).
+
+En el cuadro de diálogo **Duplicar por pasos**, introduzca **Número de copias:**, **Desplazamiento horizontal:** y **Desplazamiento vertical:**; cada copia queda desplazada esa distancia respecto a la anterior. Para cuadrículas de muchas copias (baldosas, patrones) también son adecuados los [clones en mosaico](07-effekte.md#dlg-tiled-clones), y para tarjetas de visita en una hoja de impresión, la [imposición](12-dateien.md#dlg-imposition).
 
 [Vídeo: La herramienta Selección – escalar, reflejar, girar, inclinar, duplicar](https://www.youtube.com/watch?v=NiArYGaMrtI)
 
@@ -135,14 +150,14 @@ Para los casos más habituales hay comandos en **Organizar > Alinear y distribui
 
 La referencia es el **último objeto seleccionado** (en el orden en que hizo clic). Si seleccionó con un marco, es el objeto de arriba a la izquierda. Un solo objeto se alinea con la página.
 
-### Diálogo Alinear y distribuir
+### Diálogo Alinear y distribuir {#dlg-align}
 
 **Organizar > Alinear y distribuir > Alinear y distribuir …** (`Ctrl+Shift+A`, también como botón en la barra de propiedades cuando hay varios objetos seleccionados) abre una ventana con dos pestañas. Permanece abierta; **Aplicar** actúa siempre sobre la selección actual.
 
 ![Diálogo Alinear y distribuir, pestaña Alinear](img/dlg-align.png)
 
-- Pestaña **Alinear**: **Izquierda**, **Centrado** o **Derecha** y **Arriba**, **Medio** o **Abajo**. En **Alinear objetos con:** elija la referencia: **Objetos activos**, **Borde de página**, **Centro de la página**, **Cuadrícula** o **Punto especificado** (con x e y en mm). El texto se alinea por su cuadro delimitador.
-- Pestaña **Distribuir**: en horizontal **Izquierda**, **Centrado**, **Espaciado**, **Derecha**; en vertical **Arriba**, **Medio**, **Espaciado**, **Abajo**. **Espaciado** crea huecos iguales entre los objetos. En **Distribuir en** elija **Extensión de la selección** (entre los objetos más exteriores) o **Extensión de la página** (por toda la página).
+- Pestaña **Alinear**: **Izquierda**, **Centro** o **Derecha** y **Arriba**, **Medio** o **Abajo**. En **Alinear objetos con:** elija la referencia: **Objetos activos**, **Borde de página**, **Centro de página**, **Cuadrícula** o **Punto especificado** (con x e y en mm). **Para texto:** está en **Cuadro delimitador**: el texto se alinea por su cuadro delimitador.
+- Pestaña **Distribuir**: en horizontal **Izquierda**, **Centro**, **Espaciado**, **Derecha**; en vertical **Arriba**, **Medio**, **Espaciado**, **Abajo**. **Espaciado** crea huecos iguales entre los objetos. En **Distribuir en** elija **Extensión de la selección** (entre los objetos más exteriores) o **Extensión de la página** (por toda la página).
 
 ## Agrupar y combinar
 

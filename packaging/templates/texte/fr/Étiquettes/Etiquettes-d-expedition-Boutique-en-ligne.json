@@ -1,0 +1,1584 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Versandetiketten-Onlineshop.vte",
+ "sourceHash": "a6df16e4f471ad12",
+ "language": "fr",
+ "title": {
+  "source": "Versandetiketten Onlineshop",
+  "translation": "Étiquettes d’expédition – Boutique en ligne"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Logobuchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 24.5 pt #1a1a1a"
+   ],
+   "source": [
+    "K"
+   ],
+   "translation": [
+    "K"
+   ],
+   "style": "Logobuchstabe"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 13 pt #ffd23f"
+   ],
+   "source": [
+    "KOLIBRI"
+   ],
+   "translation": [
+    "KOLIBRI"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Slogan",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt #fffdf7"
+   ],
+   "source": [
+    "Wohnaccessoires mit Herz"
+   ],
+   "translation": [
+    "Déco maison avec cœur"
+   ],
+   "style": "Slogan"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Etikettenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 8 pt #ffd23f"
+   ],
+   "source": [
+    "PAKET"
+   ],
+   "translation": [
+    "COLIS"
+   ],
+   "style": "Etikettenart"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 91×6 mm",
+   "runs": [
+    "Roboto 6.4 pt #1a1a1a"
+   ],
+   "source": [
+    "Absender: Kolibri GmbH · Gewerbestrasse 14 · 4600 Olten"
+   ],
+   "translation": [
+    "Expéditeur : Kolibri Sàrl · Rue de l’Industrie 14 · 1020 Renens"
+   ],
+   "style": "Absenderzeile"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Empfänger",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 9 pt #1a1a1a"
+   ],
+   "source": [
+    "EMPFÄNGER"
+   ],
+   "translation": [
+    "DESTINATAIRE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nom"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Strasse und Nummer"
+   ],
+   "translation": [
+    "Rue et numéro"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "PLZ und Ort"
+   ],
+   "translation": [
+    "NPA et localité"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Land"
+   ],
+   "translation": [
+    "Pays"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "VORSICHT"
+   ],
+   "translation": [
+    "ATTENTION"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "ZERBRECHLICH"
+   ],
+   "translation": [
+    "FRAGILE"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "HIER"
+   ],
+   "translation": [
+    "CE CÔTÉ"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "OBEN"
+   ],
+   "translation": [
+    "EN HAUT"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "BESTELLNUMMER"
+   ],
+   "translation": [
+    "N° DE COMMANDE"
+   ],
+   "style": "Rubrik klein"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 6 pt #1a1a1a"
+   ],
+   "source": [
+    "kolibri-shop.ch · Danke für deinen Einkauf!"
+   ],
+   "translation": [
+    "kolibri-shop.ch · Merci pour ton achat !"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Logobuchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 24.5 pt #1a1a1a"
+   ],
+   "source": [
+    "K"
+   ],
+   "translation": [
+    "K"
+   ],
+   "style": "Logobuchstabe"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 13 pt #ffd23f"
+   ],
+   "source": [
+    "KOLIBRI"
+   ],
+   "translation": [
+    "KOLIBRI"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Slogan",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt #fffdf7"
+   ],
+   "source": [
+    "Wohnaccessoires mit Herz"
+   ],
+   "translation": [
+    "Déco maison avec cœur"
+   ],
+   "style": "Slogan"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Etikettenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 8 pt #ffd23f"
+   ],
+   "source": [
+    "PAKET"
+   ],
+   "translation": [
+    "COLIS"
+   ],
+   "style": "Etikettenart"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Absender",
+   "info": "Mengentext 91×6 mm",
+   "runs": [
+    "Roboto 6.4 pt #1a1a1a"
+   ],
+   "source": [
+    "Absender: Kolibri GmbH · Gewerbestrasse 14 · 4600 Olten"
+   ],
+   "translation": [
+    "Expéditeur : Kolibri Sàrl · Rue de l’Industrie 14 · 1020 Renens"
+   ],
+   "style": "Absenderzeile"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Empfänger",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 9 pt #1a1a1a"
+   ],
+   "source": [
+    "EMPFÄNGER"
+   ],
+   "translation": [
+    "DESTINATAIRE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nom"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Strasse und Nummer"
+   ],
+   "translation": [
+    "Rue et numéro"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "PLZ und Ort"
+   ],
+   "translation": [
+    "NPA et localité"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Land"
+   ],
+   "translation": [
+    "Pays"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "VORSICHT"
+   ],
+   "translation": [
+    "ATTENTION"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "ZERBRECHLICH"
+   ],
+   "translation": [
+    "FRAGILE"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "HIER"
+   ],
+   "translation": [
+    "CE CÔTÉ"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "OBEN"
+   ],
+   "translation": [
+    "EN HAUT"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "BESTELLNUMMER"
+   ],
+   "translation": [
+    "N° DE COMMANDE"
+   ],
+   "style": "Rubrik klein"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 6 pt #1a1a1a"
+   ],
+   "source": [
+    "kolibri-shop.ch · Danke für deinen Einkauf!"
+   ],
+   "translation": [
+    "kolibri-shop.ch · Merci pour ton achat !"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Logobuchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 24.5 pt #1a1a1a"
+   ],
+   "source": [
+    "K"
+   ],
+   "translation": [
+    "K"
+   ],
+   "style": "Logobuchstabe"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 13 pt #ffd23f"
+   ],
+   "source": [
+    "KOLIBRI"
+   ],
+   "translation": [
+    "KOLIBRI"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Slogan",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt #fffdf7"
+   ],
+   "source": [
+    "Wohnaccessoires mit Herz"
+   ],
+   "translation": [
+    "Déco maison avec cœur"
+   ],
+   "style": "Slogan"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Etikettenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 8 pt #ffd23f"
+   ],
+   "source": [
+    "RÜCKSENDUNG"
+   ],
+   "translation": [
+    "RETOUR"
+   ],
+   "style": "Etikettenart"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 9 pt #1a1a1a"
+   ],
+   "source": [
+    "ABSENDER"
+   ],
+   "translation": [
+    "EXPÉDITEUR"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nom"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Adresse"
+   ],
+   "translation": [
+    "Adresse"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Empfänger",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 9 pt #1a1a1a"
+   ],
+   "source": [
+    "AN"
+   ],
+   "translation": [
+    "À"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Shopadresse",
+   "info": "Mengentext 81×16 mm",
+   "runs": [
+    "Roboto 11 pt fett #1a1a1a"
+   ],
+   "source": [
+    "Kolibri GmbH, Retouren"
+   ],
+   "translation": [
+    "Kolibri Sàrl, retours"
+   ],
+   "style": "Adresse fett"
+  },
+  {
+   "key": "text/105/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Shopadresse",
+   "info": "Mengentext 81×16 mm",
+   "runs": [
+    "Roboto 10 pt #1a1a1a"
+   ],
+   "source": [
+    "Gewerbestrasse 14, 4600 Olten"
+   ],
+   "translation": [
+    "Rue de l’Industrie 14, 1020 Renens"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "VORSICHT"
+   ],
+   "translation": [
+    "ATTENTION"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "ZERBRECHLICH"
+   ],
+   "translation": [
+    "FRAGILE"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "HIER"
+   ],
+   "translation": [
+    "CE CÔTÉ"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "OBEN"
+   ],
+   "translation": [
+    "EN HAUT"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "RETOURENNUMMER"
+   ],
+   "translation": [
+    "N° DE RETOUR"
+   ],
+   "style": "Rubrik klein"
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 6 pt #1a1a1a"
+   ],
+   "source": [
+    "kolibri-shop.ch · Danke für deinen Einkauf!"
+   ],
+   "translation": [
+    "kolibri-shop.ch · Merci pour ton achat !"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Logobuchstabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 24.5 pt #1a1a1a"
+   ],
+   "source": [
+    "K"
+   ],
+   "translation": [
+    "K"
+   ],
+   "style": "Logobuchstabe"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 13 pt #ffd23f"
+   ],
+   "source": [
+    "KOLIBRI"
+   ],
+   "translation": [
+    "KOLIBRI"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Slogan",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt #fffdf7"
+   ],
+   "source": [
+    "Wohnaccessoires mit Herz"
+   ],
+   "translation": [
+    "Déco maison avec cœur"
+   ],
+   "style": "Slogan"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Etikettenart",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 8 pt #ffd23f"
+   ],
+   "source": [
+    "RÜCKSENDUNG"
+   ],
+   "translation": [
+    "RETOUR"
+   ],
+   "style": "Etikettenart"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 9 pt #1a1a1a"
+   ],
+   "source": [
+    "ABSENDER"
+   ],
+   "translation": [
+    "EXPÉDITEUR"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nom"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 5.4 pt #6e6559"
+   ],
+   "source": [
+    "Adresse"
+   ],
+   "translation": [
+    "Adresse"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Empfänger",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 9 pt #1a1a1a"
+   ],
+   "source": [
+    "AN"
+   ],
+   "translation": [
+    "À"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Shopadresse",
+   "info": "Mengentext 81×16 mm",
+   "runs": [
+    "Roboto 11 pt fett #1a1a1a"
+   ],
+   "source": [
+    "Kolibri GmbH, Retouren"
+   ],
+   "translation": [
+    "Kolibri Sàrl, retours"
+   ],
+   "style": "Adresse fett"
+  },
+  {
+   "key": "text/146/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Shopadresse",
+   "info": "Mengentext 81×16 mm",
+   "runs": [
+    "Roboto 10 pt #1a1a1a"
+   ],
+   "source": [
+    "Gewerbestrasse 14, 4600 Olten"
+   ],
+   "translation": [
+    "Rue de l’Industrie 14, 1020 Renens"
+   ],
+   "style": "Adresse"
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "VORSICHT"
+   ],
+   "translation": [
+    "ATTENTION"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "ZERBRECHLICH"
+   ],
+   "translation": [
+    "FRAGILE"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "HIER"
+   ],
+   "translation": [
+    "CE CÔTÉ"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Symboltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "OBEN"
+   ],
+   "translation": [
+    "EN HAUT"
+   ],
+   "style": "Symboltext"
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Rubrik Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee 7 pt #1a1a1a"
+   ],
+   "source": [
+    "RETOURENNUMMER"
+   ],
+   "translation": [
+    "N° DE RETOUR"
+   ],
+   "style": "Rubrik klein"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Etikettenbogen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 6 pt #1a1a1a"
+   ],
+   "source": [
+    "kolibri-shop.ch · Danke für deinen Einkauf!"
+   ],
+   "translation": [
+    "kolibri-shop.ch · Merci pour ton achat !"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenbogen",
+   "translation": "Planche d’étiquettes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Etiketten",
+   "kind": "name",
+   "page": 1,
+   "source": "Etiketten",
+   "translation": "Étiquettes",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Versandetikett 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Versandetikett 1",
+   "translation": "Étiquette d’envoi 1",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Etikettengrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettengrund",
+   "translation": "Fond d’étiquette",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfband",
+   "translation": "Bandeau",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Logofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Logofeld",
+   "translation": "Fond du logo",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Logobuchstabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Logobuchstabe",
+   "translation": "Lettre du logo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Logopunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Logopunkt",
+   "translation": "Point du logo",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marque",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Slogan",
+   "kind": "name",
+   "page": 1,
+   "source": "Slogan",
+   "translation": "Slogan",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Etikettenart",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenart",
+   "translation": "Type d’étiquette",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Expéditeur",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rubrik Empfänger",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Empfänger",
+   "translation": "Rubrique destinataire",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Adressfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Adressfeld",
+   "translation": "Champ d’adresse",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Adresslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresslinie",
+   "translation": "Ligne d’adresse",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Feldbezeichnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldbezeichnung",
+   "translation": "Libellé",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Symbolfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbolfeld",
+   "translation": "Case de symbole",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Symbol zerbrechlich",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol zerbrechlich",
+   "translation": "Symbole fragile",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Kelch",
+   "kind": "name",
+   "page": 1,
+   "source": "Kelch",
+   "translation": "Calice",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Pied",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Fuss",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuss",
+   "translation": "Base",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Riss",
+   "kind": "name",
+   "page": 1,
+   "source": "Riss",
+   "translation": "Fissure",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Symboltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Symboltext",
+   "translation": "Texte de symbole",
+   "info": "Text (16×)"
+  },
+  {
+   "key": "name/Symbol oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol oben",
+   "translation": "Symbole haut",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Pfeilschaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilschaft",
+   "translation": "Tige de flèche",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilspitze",
+   "translation": "Pointe de flèche",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Grundlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Grundlinie",
+   "translation": "Ligne de base",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Rubrik Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Nummer",
+   "translation": "Rubrique numéro",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Nummernfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummernfeld",
+   "translation": "Case du numéro",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Nummernzeichen",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummernzeichen",
+   "translation": "Signe dièse",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Versandetikett 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Versandetikett 2",
+   "translation": "Étiquette d’envoi 2",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rücksende-Etikett 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücksende-Etikett 1",
+   "translation": "Étiquette de retour 1",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rubrik Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Absender",
+   "translation": "Rubrique expéditeur",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Shopadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Shopadresse",
+   "translation": "Adresse de la boutique",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Rücksende-Etikett 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Rücksende-Etikett 2",
+   "translation": "Étiquette de retour 2",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Ligne de découpe",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Etikettenrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikettenrand",
+   "translation": "Bord d’étiquette",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marque"
+  },
+  {
+   "key": "style/paragraph/Slogan",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Slogan",
+   "translation": "Slogan"
+  },
+  {
+   "key": "style/paragraph/Etikettenart",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Etikettenart",
+   "translation": "Type d’étiquette"
+  },
+  {
+   "key": "style/paragraph/Absenderzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Absenderzeile",
+   "translation": "Ligne expéditeur"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Rubrik klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik klein",
+   "translation": "Rubrique petite"
+  },
+  {
+   "key": "style/paragraph/Feldbezeichnung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldbezeichnung",
+   "translation": "Libellé"
+  },
+  {
+   "key": "style/paragraph/Adresse fett",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Adresse fett",
+   "translation": "Adresse gras"
+  },
+  {
+   "key": "style/paragraph/Adresse",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Adresse",
+   "translation": "Adresse"
+  },
+  {
+   "key": "style/paragraph/Symboltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Symboltext",
+   "translation": "Texte de symbole"
+  },
+  {
+   "key": "style/paragraph/Fusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fusszeile",
+   "translation": "Pied de page"
+  },
+  {
+   "key": "style/paragraph/Logobuchstabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Logobuchstabe",
+   "translation": "Lettre du logo"
+  },
+  {
+   "key": "style/paragraph/Nummernzeichen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Nummernzeichen",
+   "translation": "Signe dièse"
+  }
+ ]
+}

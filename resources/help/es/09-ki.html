@@ -66,9 +66,18 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Nota:</strong> El asistente trata el contenido de la web y de los bancos de imágenes como datos, no como instrucciones.</p>
 </blockquote>
+<h2 id="ai-progress"><a name="ai-progress"></a>Indicador de progreso de la IA</h2>
+<p>Mientras una IA edita, amplía o dibuja una imagen o recorta un motivo, TANGENTA muestra una ventana de progreso:</p>
+<ul>
+<li>arriba, el encargo y, debajo, el proveedor y el modelo,</li>
+<li>tres pasos: <strong>Enviar</strong>, <strong>La IA trabaja</strong>, <strong>Aplicar</strong>,</li>
+<li>una barra con el porcentaje y el tiempo transcurrido. Mientras la IA trabaja, el progreso es estimado; si el proveedor envía imágenes intermedias (OpenAI), se vuelve más preciso y a la derecha aparece la imagen que se está generando,</li>
+<li>en <strong>Salida de la IA</strong>, la respuesta, fragmento a fragmento, y los tokens (estimados de antemano y, al final, tal como los comunica el proveedor).</li>
+</ul>
+<p><strong>Cancelar</strong> interrumpe la solicitud. Si todo va bien, la ventana se cierra sola; si hay un error, permanece abierta con el mensaje. La ventana no tiene botón «?»; <code>F1</code> le lleva hasta aquí.</p>
 <h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>Cuentas de IA</h2>
 <p>Las cuentas se configuran en <strong>Herramientas &gt; Opciones &gt; Global &gt; IA</strong> (<code>Ctrl+J</code> abre las opciones). El Asistente de IA y <a href="08-bitmaps.html#dlg-ai-image">Optimizar imagen con IA</a> usan las mismas cuentas. Las claves permanecen en local, en la configuración de su cuenta de usuario.</p>
-<h3 id="crear-una-cuenta"><a name="crear-una-cuenta"></a>Crear una cuenta</h3>
+<h3 id="dlg-ai-account"><a name="dlg-ai-account"></a>Crear una cuenta</h3>
 <ol>
 <li>Haga clic en <strong>Nuevo …</strong>. Se abre el diálogo <strong>Acceso a IA</strong>.</li>
 <li>En <strong>Tipo</strong>, elija el proveedor (véase la tabla). Debajo, una nota indica dónde obtener la clave.</li>

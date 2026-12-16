@@ -1,0 +1,1295 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Lebenslauf-Klassisch.vte",
+ "sourceHash": "51cbcbfbfb2f75f1",
+ "language": "fr",
+ "title": {
+  "source": "Lebenslauf klassisch",
+  "translation": "Curriculum vitae – Classique"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.4 pt fett Sperrung 300 #8c7b5e"
+   ],
+   "source": [
+    "LEBENSLAUF"
+   ],
+   "translation": [
+    "CURRICULUM VITAE"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Libertinus Serif 31 pt #1f3550"
+   ],
+   "source": [
+    "Daniel Hofstetter"
+   ],
+   "translation": [
+    "Damien Favre"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Beruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Libertinus Serif 12.5 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Kaufmännischer Sachbearbeiter, Finanzen und Controlling"
+   ],
+   "translation": [
+    "Employé de commerce, finances et controlling"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 118×17 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Talackerstrasse 18 · 8634 Talbrunn"
+   ],
+   "translation": [
+    "Rue du Collège 18 · 1530 Payerne"
+   ]
+  },
+  {
+   "key": "text/6/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 118×17 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "079 384 21 57 · daniel.hofstetter@beispielpost.ch"
+   ],
+   "translation": [
+    "079 384 21 57 · damien.favre@exemple-poste.ch"
+   ]
+  },
+  {
+   "key": "text/6/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 118×17 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Geboren am 14. März 1990 · Schweizer · verheiratet"
+   ],
+   "translation": [
+    "Né le 14 mars 1990 · Suisse · marié"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Profil",
+   "info": "Grafiktext",
+   "runs": [
+    "Libertinus Serif 14 pt #1f3550"
+   ],
+   "source": [
+    "Profil"
+   ],
+   "translation": [
+    "Profil"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Profiltext",
+   "info": "Mengentext 166×20.3997 mm",
+   "runs": [
+    "Source Sans 3 9.4 pt #2e3440"
+   ],
+   "source": [
+    "Verlässlicher Sachbearbeiter mit acht Jahren Erfahrung in der Debitoren-, Kreditoren- und Anlagenbuchhaltung. Ich arbeite genau, behalte auch im Monatsabschluss den Überblick und suche eine Stelle, in der ich mehr Verantwortung im Controlling übernehme."
+   ],
+   "translation": [
+    "Employé fiable, fort de huit ans d’expérience en comptabilité débiteurs, créanciers et immobilisations. Je travaille avec précision, garde une vue d’ensemble lors des bouclements mensuels et cherche un poste avec davantage de responsabilités en controlling."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Berufserfahrung",
+   "info": "Grafiktext",
+   "runs": [
+    "Libertinus Serif 14 pt #1f3550"
+   ],
+   "source": [
+    "Berufserfahrung"
+   ],
+   "translation": [
+    "Expérience professionnelle"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "seit 2021"
+   ],
+   "translation": [
+    "depuis 2021"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Sachbearbeiter Finanzen und Controlling"
+   ],
+   "translation": [
+    "Collaborateur finances et controlling"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/19/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Brunner Haustechnik AG, Talbrunn"
+   ],
+   "translation": [
+    "Favre Techniques du bâtiment SA, Payerne"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/19/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Monats- und Jahresabschlüsse für drei Gesellschaften vorbereiten"
+   ],
+   "translation": [
+    "Préparer les bouclements mensuels et annuels de trois sociétés"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/19/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 1",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Budgetprozess und Kostenstellenrechnung mitgestalten"
+   ],
+   "translation": [
+    "Contribuer au budget et à la comptabilité analytique"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "2017 – 2021"
+   ],
+   "translation": [
+    "2017 – 2021"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Sachbearbeiter Buchhaltung"
+   ],
+   "translation": [
+    "Collaborateur comptable"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/22/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Gemeindeverwaltung Seeberg"
+   ],
+   "translation": [
+    "Administration communale de Moudon"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/22/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Kreditoren- und Debitorenbuchhaltung, Mahnwesen"
+   ],
+   "translation": [
+    "Comptabilité créanciers et débiteurs, rappels"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/22/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 2",
+   "info": "Mengentext 130×23.567 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Lernende im kaufmännischen Bereich betreut"
+   ],
+   "translation": [
+    "Encadrement des apprentis de commerce"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "2014 – 2017"
+   ],
+   "translation": [
+    "2014 – 2017"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 130×18.8341 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Kaufmännischer Angestellter"
+   ],
+   "translation": [
+    "Employé de commerce"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/25/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 130×18.8341 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Treuhandbüro Keller & Partner, Rietwil"
+   ],
+   "translation": [
+    "Fiduciaire Keller & Associés, Lucens"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/25/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station 3",
+   "info": "Mengentext 130×18.8341 mm",
+   "runs": [
+    "Source Sans 3 9 pt #2e3440"
+   ],
+   "source": [
+    "Buchhaltungen und Steuererklärungen für kleine Unternehmen vorbereitet"
+   ],
+   "translation": [
+    "Comptabilités et déclarations d’impôt pour de petites entreprises"
+   ],
+   "style": "Beschreibung"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Ausbildung",
+   "info": "Grafiktext",
+   "runs": [
+    "Libertinus Serif 14 pt #1f3550"
+   ],
+   "source": [
+    "Ausbildung"
+   ],
+   "translation": [
+    "Formation"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "2019 – 2021"
+   ],
+   "translation": [
+    "2019 – 2021"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ausbildung 1",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Fachmann im Finanz- und Rechnungswesen mit eidg. Fachausweis"
+   ],
+   "translation": [
+    "Spécialiste en finance et comptabilité, brevet fédéral"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/31/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ausbildung 1",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Höhere Fachschule für Wirtschaft, Rietwil"
+   ],
+   "translation": [
+    "École supérieure d’économie, Yverdon"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "2011 – 2014"
+   ],
+   "translation": [
+    "2011 – 2014"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ausbildung 2",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Kaufmann EFZ mit Berufsmaturität"
+   ],
+   "translation": [
+    "Employé de commerce CFC avec maturité professionnelle"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/34/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ausbildung 2",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Gemeindeverwaltung Seeberg und Wirtschaftsschule Rietwil"
+   ],
+   "translation": [
+    "Administration communale de Moudon et École professionnelle d’Yverdon"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Weiterbildung",
+   "info": "Grafiktext",
+   "runs": [
+    "Libertinus Serif 14 pt #1f3550"
+   ],
+   "source": [
+    "Weiterbildung"
+   ],
+   "translation": [
+    "Formation continue"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "2023"
+   ],
+   "translation": [
+    "2023"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Weiterbildung 1",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Controlling und Kennzahlen (acht Kurstage)"
+   ],
+   "translation": [
+    "Controlling et indicateurs (huit jours de cours)"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/40/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Weiterbildung 1",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Bildungszentrum Rietwil"
+   ],
+   "translation": [
+    "Centre de formation d’Yverdon"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Sans 3 8.6 pt fett #8c7b5e"
+   ],
+   "source": [
+    "2022"
+   ],
+   "translation": [
+    "2022"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Weiterbildung 2",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Libertinus Serif 11 pt fett #1f3550"
+   ],
+   "source": [
+    "Lohnbuchhaltung und Sozialversicherungen"
+   ],
+   "translation": [
+    "Comptabilité salariale et assurances sociales"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Weiterbildung 2",
+   "info": "Mengentext 130×14.1012 mm",
+   "runs": [
+    "Source Sans 3 9 pt kursiv #6b7280"
+   ],
+   "source": [
+    "Weiterbildungszentrum Seeberg"
+   ],
+   "translation": [
+    "Centre de formation continue de Moudon"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Sprachen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.4 pt fett Sperrung 120 #1f3550"
+   ],
+   "source": [
+    "SPRACHEN"
+   ],
+   "translation": [
+    "LANGUES"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/47/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Sprachen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Deutsch – Muttersprache"
+   ],
+   "translation": [
+    "Français – langue maternelle"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/47/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Sprachen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Französisch – sehr gut (C1)"
+   ],
+   "translation": [
+    "Allemand – très bien (C1)"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/47/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Sprachen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Englisch – gut (B2)"
+   ],
+   "translation": [
+    "Anglais – bien (B2)"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/47/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Sprachen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Italienisch – Grundkenntnisse (A2)"
+   ],
+   "translation": [
+    "Italien – notions (A2)"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Informatik",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.4 pt fett Sperrung 120 #1f3550"
+   ],
+   "source": [
+    "INFORMATIK"
+   ],
+   "translation": [
+    "INFORMATIQUE"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/48/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Informatik",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "ERP-System, Finanzmodul – sehr gut"
+   ],
+   "translation": [
+    "ERP, module finances – très bien"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/48/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Informatik",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Tabellenkalkulation – sehr gut"
+   ],
+   "translation": [
+    "Tableur – très bien"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/48/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Informatik",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Lohnsoftware – gut"
+   ],
+   "translation": [
+    "Logiciel de salaires – bien"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/48/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Informatik",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Textverarbeitung – sehr gut"
+   ],
+   "translation": [
+    "Traitement de texte – très bien"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Interessen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.4 pt fett Sperrung 120 #1f3550"
+   ],
+   "source": [
+    "INTERESSEN"
+   ],
+   "translation": [
+    "LOISIRS"
+   ],
+   "style": "Kleintitel"
+  },
+  {
+   "key": "text/49/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Interessen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Langlauf und Skitouren"
+   ],
+   "translation": [
+    "Ski de fond et randonnée à ski"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/49/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Interessen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Gesang im Kammerchor Talbrunn"
+   ],
+   "translation": [
+    "Chant au chœur de Payerne"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/49/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Interessen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Kassier im Turnverein"
+   ],
+   "translation": [
+    "Caissier de la société de gym"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/49/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Spalte Interessen",
+   "info": "Mengentext 50×32.3757 mm",
+   "runs": [
+    "Source Sans 3 8.8 pt #2e3440"
+   ],
+   "source": [
+    "Referenzen gerne auf Anfrage"
+   ],
+   "translation": [
+    "Références sur demande"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lebenslauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebenslauf",
+   "translation": "CV",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "En-tête",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Type de document",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nom",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Beruf",
+   "translation": "Profession",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fotorahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fotorahmen",
+   "translation": "Cadre photo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Porträt",
+   "kind": "name",
+   "page": 1,
+   "source": "Porträt",
+   "translation": "Portrait",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Ligne d’en-tête",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kopflinie fein",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie fein",
+   "translation": "Ligne d’en-tête fine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Profil",
+   "kind": "name",
+   "page": 1,
+   "source": "Profil",
+   "translation": "Profil",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Profil",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Profil",
+   "translation": "Titre profil",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Profil",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Profil",
+   "translation": "Ligne profil",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Profiltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Profiltext",
+   "translation": "Texte profil",
+   "info": "Text"
+  },
+  {
+   "key": "name/Berufserfahrung",
+   "kind": "name",
+   "page": 1,
+   "source": "Berufserfahrung",
+   "translation": "Expérience professionnelle",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Berufserfahrung",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Berufserfahrung",
+   "translation": "Titre expérience",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Berufserfahrung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Berufserfahrung",
+   "translation": "Ligne expérience",
+   "info": "Kurve"
+  },
+  {
+   "key": "names/Station {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Station {}",
+   "translation": "Poste {}",
+   "info": "Namensmuster für 6 Objekte (Station 1 … Station 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Période",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausbildung",
+   "translation": "Formation",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Ausbildung",
+   "translation": "Titre formation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Ausbildung",
+   "translation": "Ligne formation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ausbildung 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausbildung 1",
+   "translation": "Formation 1",
+   "info": "Gruppe, Text (2×)"
+  },
+  {
+   "key": "name/Ausbildung 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausbildung 2",
+   "translation": "Formation 2",
+   "info": "Gruppe, Text (2×)"
+  },
+  {
+   "key": "name/Weiterbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Weiterbildung",
+   "translation": "Formation continue",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Weiterbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Weiterbildung",
+   "translation": "Titre formation continue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Weiterbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Weiterbildung",
+   "translation": "Ligne formation continue",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Weiterbildung 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Weiterbildung 1",
+   "translation": "Formation continue 1",
+   "info": "Gruppe, Text (2×)"
+  },
+  {
+   "key": "name/Weiterbildung 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Weiterbildung 2",
+   "translation": "Formation continue 2",
+   "info": "Gruppe, Text (2×)"
+  },
+  {
+   "key": "name/Linie Spalten",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Spalten",
+   "translation": "Ligne colonnes",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Spalte Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Sprachen",
+   "translation": "Colonne langues",
+   "info": "Text"
+  },
+  {
+   "key": "name/Spalte Informatik",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Informatik",
+   "translation": "Colonne informatique",
+   "info": "Text"
+  },
+  {
+   "key": "name/Spalte Interessen",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Interessen",
+   "translation": "Colonne loisirs",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Abschnittstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnittstitel",
+   "translation": "Titre de section"
+  },
+  {
+   "key": "style/paragraph/Zeitraum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeitraum",
+   "translation": "Période"
+  },
+  {
+   "key": "style/paragraph/Station",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Station",
+   "translation": "Poste"
+  },
+  {
+   "key": "style/paragraph/Firma",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Firma",
+   "translation": "Entreprise"
+  },
+  {
+   "key": "style/paragraph/Beschreibung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beschreibung",
+   "translation": "Description"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Texte courant"
+  },
+  {
+   "key": "style/paragraph/Kleintitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kleintitel",
+   "translation": "Petit titre"
+  },
+  {
+   "key": "style/paragraph/Liste",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Liste",
+   "translation": "Liste"
+  }
+ ]
+}

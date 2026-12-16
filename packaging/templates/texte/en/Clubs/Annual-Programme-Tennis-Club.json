@@ -1,0 +1,3036 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Jahresprogramm-Tennisclub.vte",
+  "sourceHash": "90ca5d82359d7f11",
+  "language": "en",
+  "title": {
+    "source": "Jahresprogramm Tennisclub",
+    "translation": "Tennis club annual programme"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Clubname",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 15 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "TENNISCLUB SEEBLICK"
+      ],
+      "translation": [
+        "SEEBLICK TENNIS CLUB"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Gründung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8 pt #E9EFE6"
+      ],
+      "source": [
+        "Seewilen · gegründet 1974"
+      ],
+      "translation": [
+        "Seewilen · founded 1974"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 64 pt #FFFFFF"
+      ],
+      "source": [
+        "JAHRES"
+      ],
+      "translation": [
+        "ANNUAL"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 40 pt #D7E84A"
+      ],
+      "source": [
+        "PROGRAMM [YYYY]"
+      ],
+      "translation": [
+        "PROGRAMME [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Vorwort Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 18 pt #24523A"
+      ],
+      "source": [
+        "Liebe Mitglieder"
+      ],
+      "translation": [
+        "Dear members"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Vorwort",
+      "info": "Mengentext 178×50 mm",
+      "runs": [
+        "Exo 2 9.4 pt #1F2620"
+      ],
+      "source": [
+        "Eine neue Saison steht vor der Tür – und mit ihr viele Gelegenheiten, gemeinsam zu spielen, zu feiern und neue Gesichter auf unseren Plätzen willkommen zu heissen. Neben den Meisterschaften legen wir dieses Jahr einen Schwerpunkt auf den Nachwuchs: Das Tenniscamp im Juli ist offen für alle Kinder aus der Region."
+      ],
+      "translation": [
+        "A new season is just around the corner – and with it plenty of chances to play together, celebrate and welcome new faces on our courts. Alongside the championships, this year we are focusing on young players: the tennis camp in July is open to all children from the region."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Vorwort",
+      "info": "Mengentext 178×50 mm",
+      "runs": [
+        "Exo 2 9.4 pt #1F2620"
+      ],
+      "source": [
+        "Merken Sie sich die Daten vor, bringen Sie Freunde mit und helfen Sie an den Frondiensttagen mit. Ohne Sie wäre unser Club nicht, was er ist. Auf eine schöne Saison!"
+      ],
+      "translation": [
+        "Save the dates, bring your friends along and lend a hand on our work days. Without you, our club would not be what it is. Here’s to a great season!"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/15/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Vorwort",
+      "info": "Mengentext 178×50 mm",
+      "runs": [
+        "Exo 2 9.4 pt fett kursiv #C8553D"
+      ],
+      "source": [
+        "Martin Zürcher, Präsident"
+      ],
+      "translation": [
+        "Martin Zürcher, President"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "HÖHEPUNKTE"
+      ],
+      "translation": [
+        "HIGHLIGHTS"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Monat 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 7.5 pt fett Sperrung 200 #C8553D"
+      ],
+      "source": [
+        "APRIL"
+      ],
+      "translation": [
+        "APRIL"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.6 pt fett #1F2620"
+      ],
+      "source": [
+        "Saisoneröffnung"
+      ],
+      "translation": [
+        "Season opening"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Text 1",
+      "info": "Mengentext 46×8 mm",
+      "runs": [
+        "Exo 2 7.8 pt #6B716A"
+      ],
+      "source": [
+        "Plauschturnier und Apéro für alle"
+      ],
+      "translation": [
+        "Fun tournament and apéro for all"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Tag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 22 pt #24523A"
+      ],
+      "source": [
+        "12-20"
+      ],
+      "translation": [
+        "12-20"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Monat 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 7.5 pt fett Sperrung 200 #C8553D"
+      ],
+      "source": [
+        "JUNI"
+      ],
+      "translation": [
+        "JUNE"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.6 pt fett #1F2620"
+      ],
+      "source": [
+        "Clubmeisterschaft"
+      ],
+      "translation": [
+        "Club championship"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Text 2",
+      "info": "Mengentext 46×8 mm",
+      "runs": [
+        "Exo 2 7.8 pt #6B716A"
+      ],
+      "source": [
+        "Einzel Damen, Herren und Junioren"
+      ],
+      "translation": [
+        "Women’s, men’s and junior singles"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Monat 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 7.5 pt fett Sperrung 200 #C8553D"
+      ],
+      "source": [
+        "OKTOBER"
+      ],
+      "translation": [
+        "OCTOBER"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.6 pt fett #1F2620"
+      ],
+      "source": [
+        "Saisonabschluss"
+      ],
+      "translation": [
+        "Season finale"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Höhepunkt Text 3",
+      "info": "Mengentext 46×8 mm",
+      "runs": [
+        "Exo 2 7.8 pt #6B716A"
+      ],
+      "source": [
+        "Rangverkündigung und Abendessen"
+      ],
+      "translation": [
+        "Prize-giving and dinner"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Fuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 7.8 pt #6B716A"
+      ],
+      "source": [
+        "tc-seeblick.ch · Clubhaus Seestrasse 60 · 8999 Seewilen"
+      ],
+      "translation": [
+        "tc-seeblick.ch · Clubhouse Seestrasse 60 · 8999 Seewilen"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Seitentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 22 pt #FFFFFF"
+      ],
+      "source": [
+        "PROGRAMM [YYYY]"
+      ],
+      "translation": [
+        "PROGRAMME [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Hinweis Änderungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8 pt #CFE0D3"
+      ],
+      "source": [
+        "Änderungen auf tc-seeblick.ch"
+      ],
+      "translation": [
+        "Updates at tc-seeblick.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat April",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "APRIL"
+      ],
+      "translation": [
+        "APRIL"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Platzinstandstellung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Sa 10. April"
+      ],
+      "translation": [
+        "Sat 10 April"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Platzinstandstellung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Platzinstandstellung"
+      ],
+      "translation": [
+        "Court preparation"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Platzinstandstellung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Frondienst, 9.00 Uhr, Znüni offeriert"
+      ],
+      "translation": [
+        "Work day, 9:00 am, morning snack provided"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Saisoneröffnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "So 18. April"
+      ],
+      "translation": [
+        "Sun 18 April"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Saisoneröffnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Saisoneröffnung"
+      ],
+      "translation": [
+        "Season opening"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Saisoneröffnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Plauschturnier ab 10.00 Uhr, anschliessend Apéro"
+      ],
+      "translation": [
+        "Fun tournament from 10:00 am, followed by apéro"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat Mai",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "MAI"
+      ],
+      "translation": [
+        "MAY"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Interclub-Meisterschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "ab Sa 8. Mai"
+      ],
+      "translation": [
+        "from Sat 8 May"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Interclub-Meisterschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Interclub-Meisterschaft"
+      ],
+      "translation": [
+        "Interclub championship"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Interclub-Meisterschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Heimspiele jeweils samstags, Zuschauer willkommen"
+      ],
+      "translation": [
+        "Home matches on Saturdays, spectators welcome"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Schnuppertraining Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Mi 12. Mai"
+      ],
+      "translation": [
+        "Wed 12 May"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Schnuppertraining Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Schnuppertraining Junioren"
+      ],
+      "translation": [
+        "Junior taster session"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Schnuppertraining Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "14.00–16.00 Uhr, Schläger vorhanden"
+      ],
+      "translation": [
+        "14:00–16:00, rackets provided"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Grillabend",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Fr 28. Mai"
+      ],
+      "translation": [
+        "Fri 28 May"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Grillabend",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Grillabend"
+      ],
+      "translation": [
+        "Barbecue evening"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Grillabend",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "ab 18.30 Uhr auf der Clubhaus-Terrasse"
+      ],
+      "translation": [
+        "from 6:30 pm on the clubhouse terrace"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat Juni",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "JUNI"
+      ],
+      "translation": [
+        "JUNE"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Clubmeisterschaft Einzel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "12.–20. Juni"
+      ],
+      "translation": [
+        "12–20 June"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Clubmeisterschaft Einzel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Clubmeisterschaft Einzel"
+      ],
+      "translation": [
+        "Club championship singles"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Clubmeisterschaft Einzel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Anmeldung bis 31. Mai am Anschlagbrett"
+      ],
+      "translation": [
+        "Sign up by 31 May on the notice board"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Mixed-Nachtturnier",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Fr 25. Juni"
+      ],
+      "translation": [
+        "Fri 25 June"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Mixed-Nachtturnier",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Mixed-Nachtturnier"
+      ],
+      "translation": [
+        "Mixed night tournament"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Mixed-Nachtturnier",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "ab 19.00 Uhr, Spiel unter Flutlicht"
+      ],
+      "translation": [
+        "from 7:00 pm, play under floodlights"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat Juli",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "JULI"
+      ],
+      "translation": [
+        "JULY"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Tenniscamp Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "5.–9. Juli"
+      ],
+      "translation": [
+        "5–9 July"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Tenniscamp Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Tenniscamp Junioren"
+      ],
+      "translation": [
+        "Junior tennis camp"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Tenniscamp Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Ferienwoche für 7- bis 16-Jährige"
+      ],
+      "translation": [
+        "Holiday week for ages 7 to 16"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat August",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "AUGUST"
+      ],
+      "translation": [
+        "AUGUST"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Familien-Tennistag",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "So 22. August"
+      ],
+      "translation": [
+        "Sun 22 August"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Familien-Tennistag",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Familien-Tennistag"
+      ],
+      "translation": [
+        "Family tennis day"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Familien-Tennistag",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Spiele für Gross und Klein, Mittagessen vom Grill"
+      ],
+      "translation": [
+        "Games for young and old, lunch from the grill"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Finals Doppel-Meisterschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Sa 28. August"
+      ],
+      "translation": [
+        "Sat 28 August"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Finals Doppel-Meisterschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Finals Doppel-Meisterschaft"
+      ],
+      "translation": [
+        "Doubles championship finals"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Finals Doppel-Meisterschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "ab 13.00 Uhr, danach Rangverkündigung"
+      ],
+      "translation": [
+        "from 1:00 pm, followed by prize-giving"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat September",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "SEPTEMBER"
+      ],
+      "translation": [
+        "SEPTEMBER"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Seeblick-Cup Senioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Sa 11. September"
+      ],
+      "translation": [
+        "Sat 11 September"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Seeblick-Cup Senioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Seeblick-Cup Senioren"
+      ],
+      "translation": [
+        "Seeblick Cup Seniors"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Seeblick-Cup Senioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Turnier 55+ mit Gästen aus der Region"
+      ],
+      "translation": [
+        "55+ tournament with guests from the region"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat Oktober",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "OKTOBER"
+      ],
+      "translation": [
+        "OCTOBER"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Saisonabschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Sa 16. Oktober"
+      ],
+      "translation": [
+        "Sat 16 October"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Saisonabschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Saisonabschluss"
+      ],
+      "translation": [
+        "Season finale"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Saisonabschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Plauschturnier und Abendessen im Clubhaus"
+      ],
+      "translation": [
+        "Fun tournament and dinner in the clubhouse"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Plätze einwintern",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Sa 23. Oktober"
+      ],
+      "translation": [
+        "Sat 23 October"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Plätze einwintern",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Plätze einwintern"
+      ],
+      "translation": [
+        "Winterising the courts"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Plätze einwintern",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Frondienst, 9.00 Uhr"
+      ],
+      "translation": [
+        "Work day, 9:00 am"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat November",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "NOVEMBER"
+      ],
+      "translation": [
+        "NOVEMBER"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Generalversammlung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Fr 19. November"
+      ],
+      "translation": [
+        "Fri 19 November"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Generalversammlung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Generalversammlung"
+      ],
+      "translation": [
+        "Annual general meeting"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Generalversammlung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "19.30 Uhr, Restaurant Sonne, Seewilen"
+      ],
+      "translation": [
+        "7:30 pm, Restaurant Sonne, Seewilen"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Monat Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #C8553D"
+      ],
+      "source": [
+        "DEZEMBER"
+      ],
+      "translation": [
+        "DECEMBER"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Datum Chlausabend",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #C8553D"
+      ],
+      "source": [
+        "Fr 10. Dezember"
+      ],
+      "translation": [
+        "Fri 10 December"
+      ],
+      "style": "Datum"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Anlass Chlausabend",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 9.4 pt fett #1F2620"
+      ],
+      "source": [
+        "Chlausabend"
+      ],
+      "translation": [
+        "St Nicholas evening"
+      ],
+      "style": "Anlass"
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Info Chlausabend",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "18.00 Uhr in der Tennishalle Rietbach"
+      ],
+      "translation": [
+        "6:00 pm at the Rietbach indoor courts"
+      ],
+      "style": "Anlass Info"
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #24523A"
+      ],
+      "source": [
+        "TRAINING"
+      ],
+      "translation": [
+        "TRAINING"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Junioren"
+      ],
+      "translation": [
+        "Juniors"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Zeit Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Mi 14.00–17.00"
+      ],
+      "translation": [
+        "Wed 14:00–17:00"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Damen-Doppel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Damen-Doppel"
+      ],
+      "translation": [
+        "Women’s doubles"
+      ]
+    },
+    {
+      "key": "text/115/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Zeit Damen-Doppel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Di 9.00–11.00"
+      ],
+      "translation": [
+        "Tue 9:00–11:00"
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Plauschtennis",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Plauschtennis"
+      ],
+      "translation": [
+        "Social tennis"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Zeit Plauschtennis",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Do ab 18.30"
+      ],
+      "translation": [
+        "Thu from 18:30"
+      ]
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Aktive",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Aktive"
+      ],
+      "translation": [
+        "Active members"
+      ]
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Training Zeit Aktive",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "Mo und Fr ab 18.00"
+      ],
+      "translation": [
+        "Mon and Fri from 18:00"
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Kontakte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #24523A"
+      ],
+      "source": [
+        "KONTAKTE"
+      ],
+      "translation": [
+        "CONTACTS"
+      ]
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Rolle Präsident",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 6.8 pt fett Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "PRÄSIDENT"
+      ],
+      "translation": [
+        "PRESIDENT"
+      ]
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Name Martin Zürcher",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Martin Zürcher"
+      ],
+      "translation": [
+        "Martin Zürcher"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Telefon Martin Zürcher",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "079 555 41 20"
+      ],
+      "translation": [
+        "+41 79 555 41 20"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Rolle Spielleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 6.8 pt fett Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "SPIELLEITUNG"
+      ],
+      "translation": [
+        "COMPETITIONS"
+      ]
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Name Andrea Baumgartner",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Andrea Baumgartner"
+      ],
+      "translation": [
+        "Andrea Baumgartner"
+      ]
+    },
+    {
+      "key": "text/127/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Telefon Andrea Baumgartner",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "079 555 41 21"
+      ],
+      "translation": [
+        "+41 79 555 41 21"
+      ]
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Rolle Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 6.8 pt fett Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "JUNIOREN"
+      ],
+      "translation": [
+        "JUNIORS"
+      ]
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Name Simon Hug",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Simon Hug"
+      ],
+      "translation": [
+        "Simon Hug"
+      ]
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Telefon Simon Hug",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "079 555 41 22"
+      ],
+      "translation": [
+        "+41 79 555 41 22"
+      ]
+    },
+    {
+      "key": "text/131/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Rolle Platzwart",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 6.8 pt fett Sperrung 120 #C8553D"
+      ],
+      "source": [
+        "PLATZWART"
+      ],
+      "translation": [
+        "GROUNDSKEEPER"
+      ]
+    },
+    {
+      "key": "text/132/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Name Peter Ammann",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.8 pt fett #1F2620"
+      ],
+      "source": [
+        "Peter Ammann"
+      ],
+      "translation": [
+        "Peter Ammann"
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Telefon Peter Ammann",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.2 pt #6B716A"
+      ],
+      "source": [
+        "079 555 41 23"
+      ],
+      "translation": [
+        "+41 79 555 41 23"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Beiträge Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Squada One 13 pt Sperrung 80 #24523A"
+      ],
+      "source": [
+        "BEITRÄGE"
+      ],
+      "translation": [
+        "FEES"
+      ]
+    },
+    {
+      "key": "text/136/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Beitrag Erwachsene",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt #1F2620"
+      ],
+      "source": [
+        "Erwachsene"
+      ],
+      "translation": [
+        "Adults"
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Betrag Erwachsene",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt fett #1F2620"
+      ],
+      "source": [
+        "CHF 380"
+      ],
+      "translation": [
+        "CHF 380"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Beitrag Paare",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt #1F2620"
+      ],
+      "source": [
+        "Paare"
+      ],
+      "translation": [
+        "Couples"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Betrag Paare",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt fett #1F2620"
+      ],
+      "source": [
+        "CHF 650"
+      ],
+      "translation": [
+        "CHF 650"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Beitrag Studierende",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt #1F2620"
+      ],
+      "source": [
+        "Studierende"
+      ],
+      "translation": [
+        "Students"
+      ]
+    },
+    {
+      "key": "text/141/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Betrag Studierende",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt fett #1F2620"
+      ],
+      "source": [
+        "CHF 190"
+      ],
+      "translation": [
+        "CHF 190"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/142/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Beitrag Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt #1F2620"
+      ],
+      "source": [
+        "Junioren"
+      ],
+      "translation": [
+        "Juniors"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Betrag Junioren",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt fett #1F2620"
+      ],
+      "source": [
+        "CHF 120"
+      ],
+      "translation": [
+        "CHF 120"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Beitrag Eintritt einmalig",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt #1F2620"
+      ],
+      "source": [
+        "Eintritt einmalig"
+      ],
+      "translation": [
+        "Joining fee"
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Betrag Eintritt einmalig",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8.4 pt fett #1F2620"
+      ],
+      "source": [
+        "CHF 200"
+      ],
+      "translation": [
+        "CHF 200"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Schnupper Text",
+      "info": "Mengentext 40×20 mm",
+      "runs": [
+        "Squada One 13 pt #D7E84A"
+      ],
+      "source": [
+        "Schnuppern?"
+      ],
+      "translation": [
+        "Fancy a try?"
+      ]
+    },
+    {
+      "key": "text/147/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Programm",
+      "object": "Schnupper Text",
+      "info": "Mengentext 40×20 mm",
+      "runs": [
+        "Exo 2 8 pt #FFFFFF"
+      ],
+      "source": [
+        "Drei Gratislektionen für neue Mitglieder – einfach melden."
+      ],
+      "translation": [
+        "Three free lessons for new members – just get in touch."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titelseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelseite",
+      "translation": "Cover",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Tennisplatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Tennisplatz",
+      "translation": "Tennis court",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung",
+      "translation": "Darkening",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Clubzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Clubzeichen",
+      "translation": "Club badge",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Wappen Ball",
+      "kind": "name",
+      "page": 1,
+      "source": "Wappen Ball",
+      "translation": "Badge ball",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Ball Naht links",
+      "kind": "name",
+      "page": 1,
+      "source": "Ball Naht links",
+      "translation": "Ball seam left",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Ball Naht rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Ball Naht rechts",
+      "translation": "Ball seam right",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Wappen Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Wappen Ring",
+      "translation": "Badge ring",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Clubname",
+      "kind": "name",
+      "page": 1,
+      "source": "Clubname",
+      "translation": "Club name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gründung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gründung",
+      "translation": "Founding",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorwort Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorwort Titel",
+      "translation": "Foreword title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorwort",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorwort",
+      "translation": "Foreword",
+      "info": "Text"
+    },
+    {
+      "key": "name/Höhepunkte Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Höhepunkte Titel",
+      "translation": "Highlights title",
+      "info": "Text"
+    },
+    {
+      "key": "names/Höhepunkt Karte {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Höhepunkt Karte {}",
+      "translation": "Highlight card {}",
+      "info": "Namensmuster für 3 Objekte (Höhepunkt Karte 1 … Höhepunkt Karte 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Höhepunkt Akzent {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Höhepunkt Akzent {}",
+      "translation": "Highlight accent {}",
+      "info": "Namensmuster für 3 Objekte (Höhepunkt Akzent 1 … Höhepunkt Akzent 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Höhepunkt Tag {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Höhepunkt Tag {}",
+      "translation": "Highlight day {}",
+      "info": "Namensmuster für 3 Objekte (Höhepunkt Tag 1 … Höhepunkt Tag 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Höhepunkt Monat {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Höhepunkt Monat {}",
+      "translation": "Highlight month {}",
+      "info": "Namensmuster für 3 Objekte (Höhepunkt Monat 1 … Höhepunkt Monat 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Höhepunkt Titel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Höhepunkt Titel {}",
+      "translation": "Highlight title {}",
+      "info": "Namensmuster für 3 Objekte (Höhepunkt Titel 1 … Höhepunkt Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Höhepunkt Text {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Höhepunkt Text {}",
+      "translation": "Highlight text {}",
+      "info": "Namensmuster für 3 Objekte (Höhepunkt Text 1 … Höhepunkt Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss",
+      "translation": "Footer",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 2,
+      "source": "Programm",
+      "translation": "Programme",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfband",
+      "translation": "Header band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Seitentitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitentitel",
+      "translation": "Page title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Änderungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Änderungen",
+      "translation": "Changes note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat April",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat April",
+      "translation": "Month April",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie April",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie April",
+      "translation": "Line April",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Platzinstandstellung",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Platzinstandstellung",
+      "translation": "Date Court preparation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Platzinstandstellung",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Platzinstandstellung",
+      "translation": "Event Court preparation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Platzinstandstellung",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Platzinstandstellung",
+      "translation": "Info Court preparation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Saisoneröffnung",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Saisoneröffnung",
+      "translation": "Date Season opening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Saisoneröffnung",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Saisoneröffnung",
+      "translation": "Event Season opening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Saisoneröffnung",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Saisoneröffnung",
+      "translation": "Info Season opening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Mai",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat Mai",
+      "translation": "Month May",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Mai",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Mai",
+      "translation": "Line May",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Interclub-Meisterschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Interclub-Meisterschaft",
+      "translation": "Date Interclub championship",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Interclub-Meisterschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Interclub-Meisterschaft",
+      "translation": "Event Interclub championship",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Interclub-Meisterschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Interclub-Meisterschaft",
+      "translation": "Info Interclub championship",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Schnuppertraining Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Schnuppertraining Junioren",
+      "translation": "Date Junior taster session",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Schnuppertraining Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Schnuppertraining Junioren",
+      "translation": "Event Junior taster session",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Schnuppertraining Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Schnuppertraining Junioren",
+      "translation": "Info Junior taster session",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Grillabend",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Grillabend",
+      "translation": "Date Barbecue evening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Grillabend",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Grillabend",
+      "translation": "Event Barbecue evening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Grillabend",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Grillabend",
+      "translation": "Info Barbecue evening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Juni",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat Juni",
+      "translation": "Month June",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Juni",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Juni",
+      "translation": "Line June",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Clubmeisterschaft Einzel",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Clubmeisterschaft Einzel",
+      "translation": "Date Club championship singles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Clubmeisterschaft Einzel",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Clubmeisterschaft Einzel",
+      "translation": "Event Club championship singles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Clubmeisterschaft Einzel",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Clubmeisterschaft Einzel",
+      "translation": "Info Club championship singles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Mixed-Nachtturnier",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Mixed-Nachtturnier",
+      "translation": "Date Mixed night tournament",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Mixed-Nachtturnier",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Mixed-Nachtturnier",
+      "translation": "Event Mixed night tournament",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Mixed-Nachtturnier",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Mixed-Nachtturnier",
+      "translation": "Info Mixed night tournament",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Juli",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat Juli",
+      "translation": "Month July",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Juli",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Juli",
+      "translation": "Line July",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Tenniscamp Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Tenniscamp Junioren",
+      "translation": "Date Junior tennis camp",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Tenniscamp Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Tenniscamp Junioren",
+      "translation": "Event Junior tennis camp",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Tenniscamp Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Tenniscamp Junioren",
+      "translation": "Info Junior tennis camp",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat August",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat August",
+      "translation": "Month August",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie August",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie August",
+      "translation": "Line August",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Familien-Tennistag",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Familien-Tennistag",
+      "translation": "Date Family tennis day",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Familien-Tennistag",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Familien-Tennistag",
+      "translation": "Event Family tennis day",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Familien-Tennistag",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Familien-Tennistag",
+      "translation": "Info Family tennis day",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Finals Doppel-Meisterschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Finals Doppel-Meisterschaft",
+      "translation": "Date Doubles championship finals",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Finals Doppel-Meisterschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Finals Doppel-Meisterschaft",
+      "translation": "Event Doubles championship finals",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Finals Doppel-Meisterschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Finals Doppel-Meisterschaft",
+      "translation": "Info Doubles championship finals",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat September",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat September",
+      "translation": "Month September",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie September",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie September",
+      "translation": "Line September",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Seeblick-Cup Senioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Seeblick-Cup Senioren",
+      "translation": "Date Seeblick Cup Seniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Seeblick-Cup Senioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Seeblick-Cup Senioren",
+      "translation": "Event Seeblick Cup Seniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Seeblick-Cup Senioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Seeblick-Cup Senioren",
+      "translation": "Info Seeblick Cup Seniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Oktober",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat Oktober",
+      "translation": "Month October",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Oktober",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Oktober",
+      "translation": "Line October",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Saisonabschluss",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Saisonabschluss",
+      "translation": "Date Season finale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Saisonabschluss",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Saisonabschluss",
+      "translation": "Event Season finale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Saisonabschluss",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Saisonabschluss",
+      "translation": "Info Season finale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Plätze einwintern",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Plätze einwintern",
+      "translation": "Date Winterising the courts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Plätze einwintern",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Plätze einwintern",
+      "translation": "Event Winterising the courts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Plätze einwintern",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Plätze einwintern",
+      "translation": "Info Winterising the courts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat November",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat November",
+      "translation": "Month November",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie November",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie November",
+      "translation": "Line November",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Generalversammlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Generalversammlung",
+      "translation": "Date Annual general meeting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Generalversammlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Generalversammlung",
+      "translation": "Event Annual general meeting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Generalversammlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Generalversammlung",
+      "translation": "Info Annual general meeting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Dezember",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat Dezember",
+      "translation": "Month December",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Dezember",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Dezember",
+      "translation": "Line December",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum Chlausabend",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum Chlausabend",
+      "translation": "Date St Nicholas evening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Chlausabend",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Chlausabend",
+      "translation": "Event St Nicholas evening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Info Chlausabend",
+      "kind": "name",
+      "page": 2,
+      "source": "Info Chlausabend",
+      "translation": "Info St Nicholas evening",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenleiste",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenleiste",
+      "translation": "Sidebar",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Training Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Titel",
+      "translation": "Training title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Junioren",
+      "translation": "Training juniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Zeit Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Zeit Junioren",
+      "translation": "Training time juniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Damen-Doppel",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Damen-Doppel",
+      "translation": "Training women’s doubles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Zeit Damen-Doppel",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Zeit Damen-Doppel",
+      "translation": "Training time women’s doubles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Plauschtennis",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Plauschtennis",
+      "translation": "Training social tennis",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Zeit Plauschtennis",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Zeit Plauschtennis",
+      "translation": "Training time social tennis",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Aktive",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Aktive",
+      "translation": "Training active members",
+      "info": "Text"
+    },
+    {
+      "key": "name/Training Zeit Aktive",
+      "kind": "name",
+      "page": 2,
+      "source": "Training Zeit Aktive",
+      "translation": "Training time active members",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie 1",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie 1",
+      "translation": "Divider 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kontakte Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakte Titel",
+      "translation": "Contacts title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Präsident",
+      "kind": "name",
+      "page": 2,
+      "source": "Rolle Präsident",
+      "translation": "Role president",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Martin Zürcher",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Martin Zürcher",
+      "translation": "Name Martin Zürcher",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Martin Zürcher",
+      "kind": "name",
+      "page": 2,
+      "source": "Telefon Martin Zürcher",
+      "translation": "Phone Martin Zürcher",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Spielleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Rolle Spielleitung",
+      "translation": "Role competitions",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Andrea Baumgartner",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Andrea Baumgartner",
+      "translation": "Name Andrea Baumgartner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Andrea Baumgartner",
+      "kind": "name",
+      "page": 2,
+      "source": "Telefon Andrea Baumgartner",
+      "translation": "Phone Andrea Baumgartner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Rolle Junioren",
+      "translation": "Role juniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Simon Hug",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Simon Hug",
+      "translation": "Name Simon Hug",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Simon Hug",
+      "kind": "name",
+      "page": 2,
+      "source": "Telefon Simon Hug",
+      "translation": "Phone Simon Hug",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rolle Platzwart",
+      "kind": "name",
+      "page": 2,
+      "source": "Rolle Platzwart",
+      "translation": "Role groundskeeper",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Peter Ammann",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Peter Ammann",
+      "translation": "Name Peter Ammann",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Peter Ammann",
+      "kind": "name",
+      "page": 2,
+      "source": "Telefon Peter Ammann",
+      "translation": "Phone Peter Ammann",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie 2",
+      "translation": "Divider 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beiträge Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Beiträge Titel",
+      "translation": "Fees title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Erwachsene",
+      "kind": "name",
+      "page": 2,
+      "source": "Beitrag Erwachsene",
+      "translation": "Fee adults",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Erwachsene",
+      "kind": "name",
+      "page": 2,
+      "source": "Betrag Erwachsene",
+      "translation": "Amount adults",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Paare",
+      "kind": "name",
+      "page": 2,
+      "source": "Beitrag Paare",
+      "translation": "Fee couples",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Paare",
+      "kind": "name",
+      "page": 2,
+      "source": "Betrag Paare",
+      "translation": "Amount couples",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Studierende",
+      "kind": "name",
+      "page": 2,
+      "source": "Beitrag Studierende",
+      "translation": "Fee students",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Studierende",
+      "kind": "name",
+      "page": 2,
+      "source": "Betrag Studierende",
+      "translation": "Amount students",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Beitrag Junioren",
+      "translation": "Fee juniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Junioren",
+      "kind": "name",
+      "page": 2,
+      "source": "Betrag Junioren",
+      "translation": "Amount juniors",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beitrag Eintritt einmalig",
+      "kind": "name",
+      "page": 2,
+      "source": "Beitrag Eintritt einmalig",
+      "translation": "Fee joining fee",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betrag Eintritt einmalig",
+      "kind": "name",
+      "page": 2,
+      "source": "Betrag Eintritt einmalig",
+      "translation": "Amount joining fee",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnupper Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Schnupper Feld",
+      "translation": "Taster box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schnupper Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schnupper Text",
+      "translation": "Taster text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Anlass",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Anlass",
+      "translation": "Event"
+    },
+    {
+      "key": "style/paragraph/Anlass Info",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Anlass Info",
+      "translation": "Event info"
+    },
+    {
+      "key": "style/paragraph/Datum",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Datum",
+      "translation": "Date"
+    }
+  ]
+}

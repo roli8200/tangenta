@@ -1,0 +1,777 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Instagram-Karussell-Keramik.vte",
+  "sourceHash": "bdf314502ceb1a76",
+  "language": "fr",
+  "title": {
+    "source": "Instagram-Beitragsserie Keramikatelier (3 Seiten)",
+    "translation": "Carrousel Instagram – Atelier céramique (3 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 18 pt Sperrung 260 #B5573B"
+      ],
+      "source": [
+        "ATELIER ERDTON"
+      ],
+      "translation": [
+        "ATELIER OCRE"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 46.5 pt #3B2A22"
+      ],
+      "source": [
+        "So pflegst du"
+      ],
+      "translation": [
+        "Prends soin de"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 46.5 pt kursiv #3B2A22"
+      ],
+      "source": [
+        "handgemachte"
+      ],
+      "translation": [
+        "ta céramique"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 46.5 pt kursiv #B5573B"
+      ],
+      "source": [
+        "Keramik"
+      ],
+      "translation": [
+        "faite main"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 111.125×52.9167 mm",
+      "runs": [
+        "Manrope 21 pt #3B2A22"
+      ],
+      "source": [
+        "Drei einfache Gewohnheiten, damit Tassen, Schalen und Teller aus der Werkstatt viele Jahre schön bleiben."
+      ],
+      "translation": [
+        "Trois habitudes simples pour que tasses, bols et assiettes de l’atelier restent beaux pendant des années."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Knopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 18.75 pt #FFFFFF"
+      ],
+      "source": [
+        "Wischen für die Tipps  →"
+      ],
+      "translation": [
+        "Découvre les astuces  →"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Profilname",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 18 pt #3B2A22"
+      ],
+      "source": [
+        "@atelier.erdton"
+      ],
+      "translation": [
+        "@atelier.ocre"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 18 pt Sperrung 260 #F3ECE2"
+      ],
+      "source": [
+        "PFLEGE-ABC"
+      ],
+      "translation": [
+        "ABC DE L’ENTRETIEN"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 49.5 pt #FFFFFF"
+      ],
+      "source": [
+        "3 Tipps aus"
+      ],
+      "translation": [
+        "3 astuces"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 49.5 pt kursiv #F3ECE2"
+      ],
+      "source": [
+        "der Werkstatt"
+      ],
+      "translation": [
+        "de l’atelier"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Tipp 01",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 25.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Von Hand spülen"
+      ],
+      "translation": [
+        "Laver à la main"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Tipp Text 01",
+      "info": "Mengentext 201.083×29.1042 mm",
+      "runs": [
+        "Manrope 18.75 pt #F3ECE2"
+      ],
+      "source": [
+        "Mildes Spülmittel und ein weicher Schwamm schonen die Glasur – der Geschirrspüler macht sie mit der Zeit matt."
+      ],
+      "translation": [
+        "Un liquide vaisselle doux et une éponge souple ménagent l’émail – le lave-vaisselle le ternit avec le temps."
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Tipp 02",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 25.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Langsam aufwärmen"
+      ],
+      "translation": [
+        "Réchauffer en douceur"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Tipp Text 02",
+      "info": "Mengentext 201.083×29.1042 mm",
+      "runs": [
+        "Manrope 18.75 pt #F3ECE2"
+      ],
+      "source": [
+        "Keine Temperaturschocks: Kalte Tassen nicht direkt mit kochendem Wasser füllen und nie leer auf die Herdplatte stellen."
+      ],
+      "translation": [
+        "Évite les chocs thermiques : pas d’eau bouillante dans une tasse froide, et jamais de tasse vide sur la plaque."
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Tipp 03",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 25.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Gut trocknen lassen"
+      ],
+      "translation": [
+        "Bien laisser sécher"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Tipp Text 03",
+      "info": "Mengentext 201.083×29.1042 mm",
+      "runs": [
+        "Manrope 18.75 pt #F3ECE2"
+      ],
+      "source": [
+        "Den unglasierten Fuss nach dem Spülen ganz trocknen lassen, bevor das Stück in den Schrank kommt."
+      ],
+      "translation": [
+        "Laisse sécher complètement le pied non émaillé après le lavage, avant de ranger la pièce dans l’armoire."
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipps",
+      "object": "Profilname",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 18 pt #F3ECE2"
+      ],
+      "source": [
+        "@atelier.erdton"
+      ],
+      "translation": [
+        "@atelier.ocre"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope SemiBold 18 pt Sperrung 260 #E3D2BA"
+      ],
+      "source": [
+        "NEU IM ATELIER"
+      ],
+      "translation": [
+        "NOUVEAU À L’ATELIER"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 54 pt #FFFFFF"
+      ],
+      "source": [
+        "Töpferkurs"
+      ],
+      "translation": [
+        "Poterie"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Fraunces 45 pt kursiv #E3D2BA"
+      ],
+      "source": [
+        "für Einsteiger"
+      ],
+      "translation": [
+        "pour débutants"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Kurstext",
+      "info": "Mengentext 111.125×50.2708 mm",
+      "runs": [
+        "Manrope 20.25 pt #F3ECE2"
+      ],
+      "source": [
+        "An einem Nachmittag drehst du deine erste eigene Schale – wir glasieren und brennen sie für dich."
+      ],
+      "translation": [
+        "En un après-midi, tu tournes ton tout premier bol – nous l’émaillons et le cuisons pour toi."
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Angabe Wann",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 15 pt fett Sperrung 180 #E3D2BA"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUAND"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Wert Wann",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope Medium 19.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 13. März, 13–17 Uhr"
+      ],
+      "translation": [
+        "Samedi 13 mars, 13 h–17 h"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Angabe Wo",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 15 pt fett Sperrung 180 #E3D2BA"
+      ],
+      "source": [
+        "WO"
+      ],
+      "translation": [
+        "OÙ"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Wert Wo",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope Medium 19.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Mühlegasse 7, 8999 Wiesental"
+      ],
+      "translation": [
+        "Rue du Moulin 7, 1145 Bière"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Angabe Kosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 15 pt fett Sperrung 180 #E3D2BA"
+      ],
+      "source": [
+        "KOSTEN"
+      ],
+      "translation": [
+        "PRIX"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Wert Kosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope Medium 19.5 pt #FFFFFF"
+      ],
+      "source": [
+        "CHF 120.– inkl. Ton und Brand"
+      ],
+      "translation": [
+        "CHF 120.– avec argile et cuisson"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Aufruf",
+      "object": "Knopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18.75 pt fett #3B2A22"
+      ],
+      "source": [
+        "Platz sichern – Link in Bio"
+      ],
+      "translation": [
+        "Inscris-toi – lien en bio"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (3×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Bogen Schatten",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogen Schatten",
+      "translation": "Ombre arche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto im Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto im Bogen",
+      "translation": "Photo dans l’arche",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bogenfenster",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenfenster",
+      "translation": "Fenêtre en arche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Keramik",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Keramik",
+      "translation": "Photo céramique",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Marque",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Filet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Titel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Titel {}",
+      "translation": "Titre {}",
+      "info": "Namensmuster für 7 Objekte (Titel 1 … Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Knopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf",
+      "translation": "Bouton",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Knopf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf Text",
+      "translation": "Texte bouton",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Profilname",
+      "kind": "name",
+      "page": 1,
+      "source": "Profilname",
+      "translation": "Nom de profil",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "names/Seitenpunkt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Seitenpunkt {}",
+      "translation": "Point de page {}",
+      "info": "Namensmuster für 9 Objekte (Seitenpunkt 1 … Seitenpunkt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tipps",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipps",
+      "translation": "Astuces",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kreis hell",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreis hell",
+      "translation": "Cercle clair",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto Tasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Tasse",
+      "translation": "Photo tasse",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Tasse Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Tasse Rahmen",
+      "translation": "Cadre photo tasse",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 2,
+      "source": "Rubrik",
+      "translation": "Rubrique",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "names/Trennlinie {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Trennlinie {}",
+      "translation": "Séparateur {}",
+      "info": "Namensmuster für 3 Objekte (Trennlinie 01 … Trennlinie 03); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Numéro {}",
+      "info": "Namensmuster für 3 Objekte (Nummer 01 … Nummer 03); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tipp {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Tipp {}",
+      "translation": "Astuce {}",
+      "info": "Namensmuster für 3 Objekte (Tipp 01 … Tipp 03); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tipp Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Tipp Text {}",
+      "translation": "Texte astuce {}",
+      "info": "Namensmuster für 3 Objekte (Tipp Text 01 … Tipp Text 03); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 3,
+      "source": "Aufruf",
+      "translation": "Appel à l’action",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto Töpferscheibe",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Töpferscheibe",
+      "translation": "Photo tour de potier",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kante",
+      "kind": "name",
+      "page": 3,
+      "source": "Kante",
+      "translation": "Bordure",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kurstext",
+      "kind": "name",
+      "page": 3,
+      "source": "Kurstext",
+      "translation": "Texte cours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Wann",
+      "kind": "name",
+      "page": 3,
+      "source": "Angabe Wann",
+      "translation": "Libellé quand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Wann",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Wann",
+      "translation": "Valeur quand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Wo",
+      "kind": "name",
+      "page": 3,
+      "source": "Angabe Wo",
+      "translation": "Libellé où",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Wo",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Wo",
+      "translation": "Valeur où",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angabe Kosten",
+      "kind": "name",
+      "page": 3,
+      "source": "Angabe Kosten",
+      "translation": "Libellé prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Kosten",
+      "kind": "name",
+      "page": 3,
+      "source": "Wert Kosten",
+      "translation": "Valeur prix",
+      "info": "Text"
+    }
+  ]
+}

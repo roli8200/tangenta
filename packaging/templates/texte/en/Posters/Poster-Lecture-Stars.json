@@ -1,0 +1,565 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Vortragsabend-Sterne.vte",
+  "sourceHash": "ae94352d0f8f73f1",
+  "language": "en",
+  "title": {
+    "source": "Vortragsabend",
+    "translation": "Lecture evening poster"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Veranstalter",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8 pt fett Sperrung 240 #FFFFFF"
+      ],
+      "source": [
+        "VOLKSHOCHSCHULE TALWIL"
+      ],
+      "translation": [
+        "TALWIL ADULT EDUCATION CENTRE"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Reihe",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 6.8 pt #F3C969"
+      ],
+      "source": [
+        "Reihe «Blick nach oben» · 3/5"
+      ],
+      "translation": [
+        "Series “Looking up” · 3/5"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 9 pt fett Sperrung 320 #F3C969"
+      ],
+      "source": [
+        "VORTRAGSABEND"
+      ],
+      "translation": [
+        "EVENING LECTURE"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 34 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Sterne über dem Dorf"
+      ],
+      "translation": [
+        "Stars over the village"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 15 pt kursiv #AFC0DD"
+      ],
+      "source": [
+        "Warum wir die Nacht wieder dunkler brauchen"
+      ],
+      "translation": [
+        "Why we need darker nights again"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Initialen",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 12 pt fett #0E1A33"
+      ],
+      "source": [
+        "RG"
+      ],
+      "translation": [
+        "RG"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Referent",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 11.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Dr. Reto Gasser"
+      ],
+      "translation": [
+        "Dr Reto Gasser"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Referent Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 8.8 pt #AFC0DD"
+      ],
+      "source": [
+        "Astrophysiker und Leiter der Sternwarte Hohfluh"
+      ],
+      "translation": [
+        "Astrophysicist and director of the Hohfluh Observatory"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Beschrieb",
+      "info": "Mengentext 174×30 mm",
+      "runs": [
+        "Roboto 9.8 pt #DCE3F0"
+      ],
+      "source": [
+        "Über unseren Dörfern ist es kaum noch richtig dunkel. Reto Gasser zeigt mit eindrücklichen Aufnahmen, was die Lichtverschmutzung für Menschen, Zugvögel und Insekten bedeutet – und wie Gemeinden, Gewerbe und Private mit einfachen Mitteln den Sternenhimmel zurückholen. Mit anschliessender Fragerunde."
+      ],
+      "translation": [
+        "Our villages are hardly ever truly dark any more. Using striking images, Reto Gasser shows what light pollution means for people, migratory birds and insects – and how municipalities, businesses and private individuals can bring back the starry sky with simple measures. Followed by questions from the audience."
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eckdaten 1",
+      "info": "Mengentext 52×20 mm",
+      "runs": [
+        "Roboto 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Dienstag, 16. November"
+      ],
+      "translation": [
+        "Tuesday, 16 November"
+      ]
+    },
+    {
+      "key": "text/20/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eckdaten 1",
+      "info": "Mengentext 52×20 mm",
+      "runs": [
+        "Roboto 8.4 pt #AFC0DD"
+      ],
+      "source": [
+        "19.30 Uhr, Türöffnung 19.00"
+      ],
+      "translation": [
+        "7:30 pm, doors open 7:00 pm"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eckdaten 2",
+      "info": "Mengentext 52×20 mm",
+      "runs": [
+        "Roboto 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Aula Schulhaus Sonnmatt"
+      ],
+      "translation": [
+        "Sonnmatt School Hall"
+      ]
+    },
+    {
+      "key": "text/24/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eckdaten 2",
+      "info": "Mengentext 52×20 mm",
+      "runs": [
+        "Roboto 8.4 pt #AFC0DD"
+      ],
+      "source": [
+        "Schulweg 12, Talwil"
+      ],
+      "translation": [
+        "Schulweg 12, Talwil"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Symbol CHF",
+      "info": "Grafiktext",
+      "runs": [
+        "Roboto 5 pt fett #F3C969"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eckdaten 3",
+      "info": "Mengentext 52×20 mm",
+      "runs": [
+        "Roboto 9.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Eintritt CHF 15.–"
+      ],
+      "translation": [
+        "Admission CHF 15.–"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eckdaten 3",
+      "info": "Mengentext 52×20 mm",
+      "runs": [
+        "Roboto 8.4 pt #AFC0DD"
+      ],
+      "source": [
+        "VHS-Mitglieder und Jugendliche gratis"
+      ],
+      "translation": [
+        "Free for members and young people"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hinweis",
+      "info": "Mengentext 128×14 mm",
+      "runs": [
+        "Roboto 8.6 pt fett #F3C969",
+        "Roboto 8.6 pt #DCE3F0"
+      ],
+      "source": [
+        "Bei klarem Himmel ",
+        "beobachten wir nach dem Vortrag mit Teleskopen der Sternwarte auf dem Pausenplatz. Anmeldung erwünscht: vhs-talwil.ch oder 044 555 62 10."
+      ],
+      "translation": [
+        "If the sky is clear, ",
+        "we’ll look through the observatory’s telescopes in the school yard after the talk. Please register: vhs-talwil.ch or 044 555 62 10."
+      ]
+    },
+    {
+      "key": "qr/30/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "QR Anmeldung",
+      "info": "QR-Code (url): url",
+      "source": "https://vhs-talwil.ch/sterne",
+      "translation": "https://vhs-talwil.ch/stars"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Sternenhimmel",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Sternenhimmel",
+      "translation": "Starry sky photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Veranstalter",
+      "kind": "name",
+      "page": 1,
+      "source": "Veranstalter",
+      "translation": "Organiser",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reihe Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Reihe Rahmen",
+      "translation": "Series frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Reihe",
+      "kind": "name",
+      "page": 1,
+      "source": "Reihe",
+      "translation": "Series",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Initialen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen Kreis",
+      "translation": "Initials circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Initialen",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen",
+      "translation": "Initials",
+      "info": "Text"
+    },
+    {
+      "key": "name/Referent",
+      "kind": "name",
+      "page": 1,
+      "source": "Referent",
+      "translation": "Speaker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Referent Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Referent Funktion",
+      "translation": "Speaker role",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschrieb",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschrieb",
+      "translation": "Description",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band Eckdaten",
+      "kind": "name",
+      "page": 1,
+      "source": "Band Eckdaten",
+      "translation": "Key facts band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Uhr",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Uhr",
+      "translation": "Clock icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Uhr Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Uhr Ring",
+      "translation": "Clock ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeiger",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiger",
+      "translation": "Hands",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Eckdaten {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Eckdaten {}",
+      "translation": "Key facts {}",
+      "info": "Namensmuster für 3 Objekte (Eckdaten 1 … Eckdaten 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Symbol Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Ort",
+      "translation": "Location icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke",
+      "translation": "Pin",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Marke Loch",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Loch",
+      "translation": "Pin hole",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Münze",
+      "kind": "name",
+      "page": 1,
+      "source": "Münze",
+      "translation": "Coin",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Symbol CHF",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol CHF",
+      "translation": "CHF icon",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Anmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Anmeldung",
+      "translation": "QR registration",
+      "info": "QR-Code"
+    }
+  ]
+}

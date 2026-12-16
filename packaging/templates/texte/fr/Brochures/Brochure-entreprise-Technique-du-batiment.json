@@ -1,0 +1,1828 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Firmenbroschuere-Haustechnik.vte",
+  "sourceHash": "18d385129e8361cf",
+  "language": "fr",
+  "title": {
+    "source": "Firmenbroschüre Haustechnik (4 Seiten)",
+    "translation": "Brochure d’entreprise – Technique du bâtiment (4 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 13 pt fett Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "BRUNNER"
+      ],
+      "translation": [
+        "PERRIN"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.6 pt Sperrung 300 #F7C58F"
+      ],
+      "source": [
+        "HAUSTECHNIK AG"
+      ],
+      "translation": [
+        "INSTALLATIONS SA"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Ausgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "Firmenporträt [YYYY]"
+      ],
+      "translation": [
+        "Portrait d’entreprise [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 40 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Wärme. Wasser."
+      ],
+      "translation": [
+        "Chaleur. Eau."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 40 pt fett #F29E4C"
+      ],
+      "source": [
+        "Zukunft."
+      ],
+      "translation": [
+        "Avenir."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 130×20 mm",
+      "runs": [
+        "Spectral 13 pt kursiv #E6EEF0"
+      ],
+      "source": [
+        "Heizung, Sanitär und Solartechnik aus einer Hand – seit drei Generationen für das Thurgau."
+      ],
+      "translation": [
+        "Chauffage, sanitaire et solaire, un seul partenaire – depuis trois générations dans la Broye."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Leistungen kurz",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "Heizung  ·  Sanitär  ·  Solar  ·  Service"
+      ],
+      "translation": [
+        "Chauffage  ·  Sanitaire  ·  Solaire  ·  Service"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #F29E4C"
+      ],
+      "source": [
+        "www.brunner-haustechnik.ch"
+      ],
+      "translation": [
+        "www.perrin-installations.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11 pt fett Sperrung 300 #0B3C49"
+      ],
+      "source": [
+        "ÜBER UNS"
+      ],
+      "translation": [
+        "À PROPOS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Überschrift",
+      "info": "Mengentext 174×30 mm",
+      "runs": [
+        "Outfit 26 pt fett #0B3C49"
+      ],
+      "source": [
+        "Ein Familienbetrieb mit Weitblick"
+      ],
+      "translation": [
+        "Une entreprise familiale visionnaire"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Einleitung",
+      "info": "Mengentext 174×22 mm",
+      "runs": [
+        "Spectral 13 pt kursiv #125566"
+      ],
+      "source": [
+        "Was 1987 als Zwei-Mann-Werkstatt in Amriswil begann, ist heute ein Team aus 46 Fachleuten, das Häuser effizient heizt, Bäder neu erfindet und Dächer zu Kraftwerken macht."
+      ],
+      "translation": [
+        "En 1987, deux artisans ouvraient un atelier à Payerne. Aujourd’hui, 46 spécialistes chauffent vos maisons, repensent vos bains et font de vos toits des centrales."
+      ],
+      "style": "Einleitung"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Unsere Haltung"
+      ],
+      "translation": [
+        "Notre philosophie"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/26/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wir planen jede Anlage so, als wäre es unsere eigene: sauber dimensioniert, langlebig und einfach zu bedienen. Vom ersten Gespräch bis zum jährlichen Service haben Sie eine feste Ansprechperson, die Ihr Haus kennt."
+      ],
+      "translation": [
+        "Nous concevons chaque installation comme si c’était la nôtre : bien dimensionnée, durable et simple à utiliser. Du premier entretien au service annuel, vous avez un interlocuteur attitré qui connaît votre maison."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/26/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Unsere Monteure sind in eigenen Weiterbildungen geschult und arbeiten mit Herstellern zusammen, die wir seit Jahren kennen. So bleiben Ersatzteile verfügbar – auch in zwanzig Jahren noch."
+      ],
+      "translation": [
+        "Nos monteurs suivent nos propres formations et travaillent avec des fabricants que nous connaissons depuis des années. Les pièces de rechange restent ainsi disponibles – même dans vingt ans."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/26/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Energie für morgen"
+      ],
+      "translation": [
+        "L’énergie de demain"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/26/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wärmepumpen, Photovoltaik und Speicher verbinden wir zu einem System, das Ihren Eigenverbrauch erhöht und die Nebenkosten senkt. Wir kümmern uns um Förderbeiträge, Bewilligungen und die Abnahme durch das Elektrizitätswerk."
+      ],
+      "translation": [
+        "Nous associons pompes à chaleur, photovoltaïque et stockage en un système qui augmente votre autoconsommation et réduit vos charges. Nous nous occupons des subventions, des autorisations et de la réception par le distributeur d’électricité."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/26/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Ersetzen Sie bitte diesen Text durch Ihre eigene Firmengeschichte, Ihre Werte und das, was Ihren Betrieb besonders macht."
+      ],
+      "translation": [
+        "Remplacez ce texte par l’histoire de votre entreprise, vos valeurs et ce qui la rend unique."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 1",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "JAHRE ERFAHRUNG"
+      ],
+      "translation": [
+        "ANS D’EXPÉRIENCE"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 2",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "FACHLEUTE IM TEAM"
+      ],
+      "translation": [
+        "SPÉCIALISTES"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl 3",
+      "info": "Mengentext 39.5×14 mm",
+      "runs": [
+        "Outfit 30 pt fett #F29E4C"
+      ],
+      "source": [
+        "1200+"
+      ],
+      "translation": [
+        "1200+"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 3",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "ANLAGEN IN BETRIEB"
+      ],
+      "translation": [
+        "INSTALLATIONS POSÉES"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl 4",
+      "info": "Mengentext 39.5×14 mm",
+      "runs": [
+        "Outfit 30 pt fett #F29E4C"
+      ],
+      "source": [
+        "24 h"
+      ],
+      "translation": [
+        "24 h"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 4",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "PIKETTDIENST"
+      ],
+      "translation": [
+        "SERVICE DE PIQUET"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9 pt fett Sperrung 300 #F29E4C"
+      ],
+      "source": [
+        "UNSERE LEISTUNGEN"
+      ],
+      "translation": [
+        "NOS PRESTATIONS"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Überschrift",
+      "info": "Mengentext 174×30 mm",
+      "runs": [
+        "Outfit 26 pt fett #0B3C49"
+      ],
+      "source": [
+        "Alles rund um Ihr Haus"
+      ],
+      "translation": [
+        "Tout pour votre maison"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Heizung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Heizung"
+      ],
+      "translation": [
+        "Chauffage"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/48/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Heizung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wärmepumpen, Pellet- und Fernwärmeanschlüsse, Fussbodenheizungen, hydraulischer Abgleich."
+      ],
+      "translation": [
+        "Pompes à chaleur, pellets, chauffage à distance, chauffage au sol, équilibrage hydraulique."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Sanitär",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Sanitär"
+      ],
+      "translation": [
+        "Sanitaire"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/52/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Sanitär",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Neubau und Umbau, Trinkwasser-Installationen, Enthärtung und Regenwassernutzung."
+      ],
+      "translation": [
+        "Neuf et rénovation, installations d’eau potable, adoucissement et récupération de l’eau de pluie."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Solartechnik",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Solartechnik"
+      ],
+      "translation": [
+        "Solaire"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/64/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Solartechnik",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Photovoltaik mit Speicher, Ladestation fürs Elektroauto, Eigenverbrauchsoptimierung."
+      ],
+      "translation": [
+        "Photovoltaïque avec stockage, borne de recharge, optimisation de l’autoconsommation."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Lüftung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Lüftung"
+      ],
+      "translation": [
+        "Ventilation"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/70/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Lüftung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Komfortlüftung mit Wärmerückgewinnung für gesundes Raumklima und weniger Energieverlust."
+      ],
+      "translation": [
+        "Ventilation douce avec récupération de chaleur pour un air sain et moins de pertes d’énergie."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Badumbau",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Badumbau"
+      ],
+      "translation": [
+        "Rénovation de bains"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/75/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Badumbau",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Planung, Koordination aller Handwerker und Umbau aus einer Hand – meist in drei Wochen."
+      ],
+      "translation": [
+        "Étude, coordination des corps de métier et travaux – en général en trois semaines."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Service",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Service"
+      ],
+      "translation": [
+        "Service"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/80/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Service",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wartungsverträge, Fernüberwachung und 24-h-Pikett, damit es zu Hause warm bleibt."
+      ],
+      "translation": [
+        "Contrats d’entretien, télésurveillance et piquet 24 h/24 pour que la maison reste au chaud."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kundenstimme",
+      "info": "Mengentext 78×40 mm",
+      "runs": [
+        "Spectral 11.5 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Vom ersten Besuch bis zum fertigen Bad lief alles wie abgemacht. Pünktlich, sauber und mit Herz bei der Sache."
+      ],
+      "translation": [
+        "De la première visite à la salle de bains terminée, tout s’est passé comme convenu. Ponctuels, soigneux et passionnés."
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kundenstimme Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.5 pt fett #F29E4C"
+      ],
+      "source": [
+        "Familie Gubler, Romanshorn"
+      ],
+      "translation": [
+        "Famille Pittet, Lucens"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Hinweis",
+      "info": "Mengentext 174×16 mm",
+      "runs": [
+        "Outfit 9 pt #5F6E73"
+      ],
+      "source": [
+        "Alle Arbeiten mit Garantie und fester Ansprechperson. Offerten sind kostenlos und unverbindlich."
+      ],
+      "translation": [
+        "Tous les travaux avec garantie et interlocuteur attitré. Les offres sont gratuites et sans engagement."
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 13 pt fett Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "BRUNNER"
+      ],
+      "translation": [
+        "PERRIN"
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.6 pt Sperrung 300 #F7C58F"
+      ],
+      "source": [
+        "HAUSTECHNIK AG"
+      ],
+      "translation": [
+        "INSTALLATIONS SA"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 34 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Wir beraten"
+      ],
+      "translation": [
+        "Nous vous"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 34 pt fett #F29E4C"
+      ],
+      "source": [
+        "Sie gern."
+      ],
+      "translation": [
+        "conseillons."
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Einladung",
+      "info": "Mengentext 120×30 mm",
+      "runs": [
+        "Spectral 12 pt kursiv #D7E3E6"
+      ],
+      "source": [
+        "Rufen Sie an oder besuchen Sie unsere Ausstellung – wir nehmen uns Zeit für Ihr Projekt."
+      ],
+      "translation": [
+        "Appelez-nous ou visitez notre exposition – nous prenons le temps qu’il faut pour votre projet."
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "ADRESSE"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Adresse",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Brunner Haustechnik AG"
+      ],
+      "translation": [
+        "Perrin Installations SA"
+      ]
+    },
+    {
+      "key": "text/103/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Adresse",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Bahnhofstrasse 41"
+      ],
+      "translation": [
+        "Rue de la Gare 41"
+      ]
+    },
+    {
+      "key": "text/103/2",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Adresse",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "8580 Amriswil"
+      ],
+      "translation": [
+        "1530 Payerne"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TÉLÉPHONE"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Telefon",
+      "info": "Mengentext 100×6 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "071 411 27 60"
+      ],
+      "translation": [
+        "026 411 27 60"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert E-Mail",
+      "info": "Mengentext 100×6 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "info@brunner-haustechnik.ch"
+      ],
+      "translation": [
+        "info@perrin-installations.ch"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label Ausstellung",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "AUSSTELLUNG"
+      ],
+      "translation": [
+        "EXPOSITION"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Ausstellung",
+      "info": "Mengentext 100×12 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Mo–Fr 7.30–12.00 / 13.15–17.30"
+      ],
+      "translation": [
+        "Lu–ve 7 h 30–12 h / 13 h 15–17 h 30"
+      ]
+    },
+    {
+      "key": "text/109/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Ausstellung",
+      "info": "Mengentext 100×12 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Sa 9.00–12.00 nach Vereinbarung"
+      ],
+      "translation": [
+        "Sa 9 h–12 h sur rendez-vous"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Pikett Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 17 pt fett #0B3C49"
+      ],
+      "source": [
+        "24-h-Pikettdienst"
+      ],
+      "translation": [
+        "Service de piquet 24 h/24"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Pikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt #0B3C49"
+      ],
+      "source": [
+        "Heizung ausgefallen? Wasserrohrbruch? Wir sind da."
+      ],
+      "translation": [
+        "Panne de chauffage ? Fuite d’eau ? Nous sommes là."
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Pikett Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 20 pt fett #FFFFFF"
+      ],
+      "source": [
+        "071 411 27 99"
+      ],
+      "translation": [
+        "026 411 27 99"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "qr/115/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR-Code Webseite",
+      "info": "QR-Code (url): url",
+      "source": "https://www.brunner-haustechnik.ch",
+      "translation": "https://www.perrin-installations.ch"
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Online-Offerte"
+      ],
+      "translation": [
+        "Offre en ligne"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Impressum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 7.5 pt #8FAAB1"
+      ],
+      "source": [
+        "© [YYYY] Brunner Haustechnik AG"
+      ],
+      "translation": [
+        "© [YYYY] Perrin Installations SA"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Titelbild Haus",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Haus",
+      "translation": "Image de couverture maison",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf unten",
+      "translation": "Dégradé bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Dégradé haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Brunner Haustechnik",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Brunner Haustechnik",
+      "translation": "Logo Perrin Installations",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Zeichen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Kreis",
+      "translation": "Cercle emblème",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Zeichen Tropfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Tropfen",
+      "translation": "Goutte emblème",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nom logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Complément logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Ausgabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausgabe",
+      "translation": "Édition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Akzentstrich",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentstrich",
+      "translation": "Trait d’accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 1",
+      "translation": "Ligne de titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 2",
+      "translation": "Ligne de titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistungen kurz",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistungen kurz",
+      "translation": "Prestations en bref",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Adresse web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Über uns",
+      "kind": "name",
+      "page": 2,
+      "source": "Über uns",
+      "translation": "À propos",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Foto Team",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Team",
+      "translation": "Photo équipe",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 2,
+      "source": "Etikett",
+      "translation": "Étiquette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Etikett Text",
+      "translation": "Texte étiquette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Überschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Überschrift",
+      "translation": "Titre",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fliesstext Über uns",
+      "kind": "name",
+      "page": 2,
+      "source": "Fliesstext Über uns",
+      "translation": "Texte courant à propos",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahlen Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Kennzahlen Grund",
+      "translation": "Fond chiffres clés",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl {}",
+      "translation": "Chiffre clé {}",
+      "info": "Namensmuster für 4 Objekte (Kennzahl 1 … Kennzahl 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl Text {}",
+      "translation": "Texte chiffre clé {}",
+      "info": "Namensmuster für 4 Objekte (Kennzahl Text 1 … Kennzahl Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Trenner {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Trenner {}",
+      "translation": "Séparateur {}",
+      "info": "Namensmuster für 3 Objekte (Trenner 1 … Trenner 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Numéro de page",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Leistungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistungen",
+      "translation": "Prestations",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 3,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol flamme",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol flamme",
+      "translation": "Icône flamme",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Symbol Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Grund",
+      "translation": "Fond icône",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Flamme",
+      "kind": "name",
+      "page": 3,
+      "source": "Flamme",
+      "translation": "Flamme",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung Heizung",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Heizung",
+      "translation": "Prestation chauffage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol tropfen",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol tropfen",
+      "translation": "Icône goutte",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Tropfen",
+      "kind": "name",
+      "page": 3,
+      "source": "Tropfen",
+      "translation": "Goutte",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung Sanitär",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Sanitär",
+      "translation": "Prestation sanitaire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol sonne",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol sonne",
+      "translation": "Icône soleil",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Sonne",
+      "kind": "name",
+      "page": 3,
+      "source": "Sonne",
+      "translation": "Soleil",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Strahl {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Strahl {}",
+      "translation": "Rayon {}",
+      "info": "Namensmuster für 8 Objekte (Strahl 1 … Strahl 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Leistung Solartechnik",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Solartechnik",
+      "translation": "Prestation solaire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol luft",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol luft",
+      "translation": "Icône air",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Welle {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Welle {}",
+      "translation": "Vague {}",
+      "info": "Namensmuster für 3 Objekte (Welle 1 … Welle 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Leistung Lüftung",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Lüftung",
+      "translation": "Prestation ventilation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol haus",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol haus",
+      "translation": "Icône maison",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Haus",
+      "kind": "name",
+      "page": 3,
+      "source": "Haus",
+      "translation": "Maison",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tür",
+      "kind": "name",
+      "page": 3,
+      "source": "Tür",
+      "translation": "Porte",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Leistung Badumbau",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Badumbau",
+      "translation": "Prestation rénovation de bains",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol werkzeug",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol werkzeug",
+      "translation": "Icône outil",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schlüssel Stiel",
+      "kind": "name",
+      "page": 3,
+      "source": "Schlüssel Stiel",
+      "translation": "Manche de clé",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schlüssel Kopf",
+      "kind": "name",
+      "page": 3,
+      "source": "Schlüssel Kopf",
+      "translation": "Tête de clé",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Leistung Service",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Service",
+      "translation": "Prestation service",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Bad",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Bad",
+      "translation": "Photo salle de bains",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zitat Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Zitat Grund",
+      "translation": "Fond citation",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 3,
+      "source": "Anführungszeichen",
+      "translation": "Guillemet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kundenstimme",
+      "kind": "name",
+      "page": 3,
+      "source": "Kundenstimme",
+      "translation": "Témoignage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kundenstimme Name",
+      "kind": "name",
+      "page": 3,
+      "source": "Kundenstimme Name",
+      "translation": "Nom témoignage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 3,
+      "source": "Hinweis",
+      "translation": "Remarque",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 4,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Deko",
+      "kind": "name",
+      "page": 4,
+      "source": "Deko",
+      "translation": "Décor",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Deko Rahmen",
+      "kind": "name",
+      "page": 4,
+      "source": "Deko Rahmen",
+      "translation": "Cadre décor",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreis Deko",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis Deko",
+      "translation": "Cercle décor",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 4,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 4,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 4,
+      "source": "Einladung",
+      "translation": "Invitation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Adresse",
+      "kind": "name",
+      "page": 4,
+      "source": "Label Adresse",
+      "translation": "Libellé adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Adresse",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Adresse",
+      "translation": "Valeur adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Telefon",
+      "kind": "name",
+      "page": 4,
+      "source": "Label Telefon",
+      "translation": "Libellé téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Telefon",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Telefon",
+      "translation": "Valeur téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label E-Mail",
+      "kind": "name",
+      "page": 4,
+      "source": "Label E-Mail",
+      "translation": "Libellé e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert E-Mail",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert E-Mail",
+      "translation": "Valeur e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Ausstellung",
+      "kind": "name",
+      "page": 4,
+      "source": "Label Ausstellung",
+      "translation": "Libellé exposition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Ausstellung",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Ausstellung",
+      "translation": "Valeur exposition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Grund",
+      "translation": "Fond piquet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Pikett Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Titel",
+      "translation": "Titre piquet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Text",
+      "translation": "Texte piquet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Nummer",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Nummer",
+      "translation": "Numéro piquet",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Webseite",
+      "kind": "name",
+      "page": 4,
+      "source": "QR-Code Webseite",
+      "translation": "Code QR site web",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Text",
+      "translation": "Texte QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Impressum",
+      "kind": "name",
+      "page": 4,
+      "source": "Impressum",
+      "translation": "Mentions légales",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Überschrift",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Überschrift",
+      "translation": "Titre"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Einleitung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Einleitung",
+      "translation": "Introduction"
+    },
+    {
+      "key": "style/paragraph/Kennzahl",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kennzahl",
+      "translation": "Chiffre clé"
+    },
+    {
+      "key": "style/paragraph/Kennzahl Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kennzahl Text",
+      "translation": "Texte chiffre clé"
+    }
+  ]
+}

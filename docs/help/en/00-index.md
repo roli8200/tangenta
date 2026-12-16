@@ -2,7 +2,7 @@
 
 Welcome to TANGENTA. This help explains how to draw, design, edit images, and print or share your work with the program.
 
-## What is TANGENTA?
+## What is TANGENTA? {#about}
 
 TANGENTA is a free vector graphics program for Windows, macOS, and Linux. It is made for everyone who works with classic vector graphics: menus, shortcuts, dockers, and tools are where you expect them. `F6` draws a rectangle, `Ctrl+Q` converts to curves, `G` starts the interactive fill.
 
@@ -15,11 +15,21 @@ TANGENTA is a free vector graphics program for Windows, macOS, and Linux. It is 
 
 TANGENTA is free software under the GNU General Public License, version 3. You may use it without license fees on as many computers as you like, including at work.
 
+### About TANGENTA {#dlg-about}
+
+**Help > About TANGENTA …** shows the splash screen and below it:
+
+- the installed version of TANGENTA, the Qt version and the operating system (you need this information when you report a bug),
+- the license (GNU General Public License, version 3) and the publisher,
+- links to **tangenta.ch** and the **Source code on GitHub**.
+
+**Close** (or `Esc`) closes the window. To check whether there is a newer version, use **Help > Check for New Version …**.
+
 ![TANGENTA main window with a poster being edited](img/main-window.png)
 
 ## How this help is organized
 
-The chapters build on each other. If you are new, start with the first two.
+The chapters build on each other. If you are new, start with the first two. If you want to complete a specific task, such as printing a booklet or creating a PDF for the print shop, the chapter [Step by Step](18-ablaeufe.md) takes you through each workflow from start to finish.
 
 This help is available in German, English, French, Italian, Spanish, Portuguese, and Chinese. The language follows the user interface language you set under **View > Language**.
 
@@ -41,10 +51,15 @@ This help is available in German, English, French, Italian, Spanish, Portuguese,
 | [Scripts](14-skripte.md) | automate tasks with JavaScript |
 | [Shortcuts](15-tastenkuerzel.md) | all shortcuts by area |
 | [Frequently Asked Questions](16-fragen.md) | answers to common questions and help with problems |
+| [CI and Projects](17-ci-projekte.md) | corporate identity as a CI package, cascade Customer → Project → Publication, locks, signing, projects, CI check |
+| [Step by Step](18-ablaeufe.md) | workflows from A to Z: printing, print-ready PDF, booklet and imposition, multilingual documents, print merge, templates, books, cutouts, tracing, handing over files, web |
+| [Bitmap Effects in Detail](19-bitmap-effekte.md) | every effect and correction dialog with all fields |
+| [Options in Detail](20-optionen.md) | every page of the Options dialog with all fields |
 
 ### Opening the help
 
-- Press `F1` or choose **Help > Help Contents** to open this help in the program.
+- Press `F1` or choose **Help > Help Contents** to open this help in the program. `F1` jumps straight to the right place: to the dialog that is open, to the docker you are working in, or otherwise to the selected tool.
+- Dialogs have a small **?** button at the top right, and dockers have one in the title bar next to the undock and close buttons ("Help for this dialog" or "Help for this docker"). A click opens the help for exactly this window. Messages, progress displays and the file selection have no such button, nor does a floating docker on Windows and macOS (it then has the system's window frame); there, `F1` helps. While a dialog is open, the help window belongs to it and closes with it.
 - **Help > TANGENTA on the Web (tangenta.ch)** opens the website with features, download, and tutorials.
 - **Help > About TANGENTA …** shows the installed version.
 

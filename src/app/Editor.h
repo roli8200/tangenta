@@ -3,6 +3,7 @@
 #include "SpreadsheetImport.h"
 #include "TableObject.h"
 #include "Align.h"
+#include "CiCascade.h"
 
 #include "CurveObject.h"
 #include "Document.h"
@@ -10,11 +11,13 @@
 #include "DrawObject.h"
 #include "EllipseObject.h"
 #include "PathOps.h"
+#include "PlacedPageObject.h"
 #include "PolygonObject.h"
 #include "Scene3D.h"
 #include "TextObject.h"
 #include "Vectorizer.h"
 
+#include <QHash>
 #include <QList>
 #include <QMarginsF>
 #include <QMimeData>
@@ -74,12 +77,8 @@ public:
     const Document& document() const { return *m_doc; }
     void setDocument(std::unique_ptr<Document> doc, const QString& filePath);
     QString filePath() const { return m_filePath; }
-    void setFilePath(const QString& path)
-    {
-        m_filePath = path;
-        if (m_doc)
-            m_doc->setFileName(path);
-    }
+    // Neuer Speicherort: relative Pfade platzierter Seiten folgen (ohne Rückgängig-Schritt)
+    void setFilePath(const QString& path);
 
     // --- Mehrere offene Dokumente ---------------------------------------------------------
     // Genau eines ist aktiv (document()); die übrigen ruhen mit Seite und Auswahl.
@@ -167,7 +166,16 @@ public:
     bool treatAllObjectsAsFilled() const { return m_treatAllAsFilled; }
     void setTreatAllObjectsAsFilled(bool on) { m_treatAllAsFilled = on; }
 
-    Style defaultStyle() const { return m_defaultStyle; }
+    // Vorgabe für neue Objekte. Im CI-Dokument mit verbotenen fremden Farben ohne fremde Werte: Füllung «keine», Kontur
+    // in der dunkelsten CI-Farbe (EditorCi.cpp)
+    Style defaultStyle() const;
+    // Vorgaben für neuen Text: im CI-Dokument Schrift und Farbe des Grund-Absatzstils (Link::baseParagraphStyle), sonst
+    // die Vorgaben der Eigenschaftsleiste (shapeDefaults)
+    CharFormat textDefaults(TextObject::Kind kind) const;
+    // Füllung und Kontur für neuen Text: Farbe des Grundstils bzw. CI-Farbe statt Schwarz
+    Style newTextStyle() const;
+    // Neuen Text vorbereiten: im CI-Dokument bekommen seine Absätze den Grundstil (verknüpft, folgt dem CI)
+    void prepareNewText(TextObject& text) const;
     ShapeDefaults& shapeDefaults() { return m_shapeDefaults; }
     const ShapeDefaults& shapeDefaults() const { return m_shapeDefaults; }
     SnapSettings& snapSettings() { return m_snap; }
@@ -408,6 +416,34 @@ public:
     QStringList linkedSheets(const QString& path) const;
     // Alle Dateien, mit denen Tabellen im Dokument verknüpft sind
     QStringList tableLinks() const;
+
+    // --- Platzierte Seiten (ROKA 02.12., Datei > Seite platzieren) -----------------------------------------------
+    // Ausgangspunkt der Auflösung: dieses Dokument mit seiner Datei
+    placed::Context placedContext() const;
+    // Seite pageId (Originalseite) aus file (leer = dieses Dokument) als verknüpftes Objekt mittig auf die aktuelle
+    // Seite, ein Rückgängig-Schritt. Lädt die Datei. InvalidNodeId mit error, wenn sie fehlt, die Seite fehlt oder
+    // sich die Seite selbst zeigen würde (auch über andere Dateien: A→B→A).
+    NodeId placePage(const QString& file, NodeId pageId, QString* error = nullptr);
+    // Quelle eines platzierten Objekts (in der aktiven Sprache)
+    placed::Source placedSource(NodeId id) const;
+    // Andere Seite derselben Quelle zeigen (ein Rückgängig-Schritt); false bei Selbstbezug
+    bool setPlacedPageSource(NodeId id, NodeId pageId, QString* error = nullptr);
+    // Fremde Quellen laden bzw. neu laden (force: auch unveränderte); true, wenn sich etwas geändert hat. Ohne
+    // Rückgängig-Schritt: die platzierten Seiten folgen der Quelle, die Ansicht wird neu gezeichnet.
+    bool refreshPlacedPages(bool force = false);
+    // Alle Dateien (auch verschachtelte), die platzierte Seiten zeigen und gefunden wurden
+    QStringList placedPageFiles() const;
+    // Platzierte Seiten, deren Quelle fehlt (Datei oder Seite) oder die sich selbst zeigen
+    QList<NodeId> brokenPlacedPages() const;
+    // Verknüpfung lösen: das Objekt durch eine Gruppe aus Kopien der Quellobjekte ersetzen (an seiner Stelle, mit
+    // seiner Transformation; ragt der Inhalt über den Rahmen, ein SuperClip). Ein Rückgängig-Schritt; liefert die Gruppe.
+    NodeId unlinkPlacedPage(NodeId id);
+    // Vor dem Speichern unter filePath: relative Pfade neu berechnen (ohne Rückgängig-Schritt)
+    void updatePlacedPagePaths(const QString& filePath);
+    // Zwischenablage: platzierte Seiten aus «diesem Dokument» merken sich ihr Dokument; in ein anderes eingefügt, zeigen
+    // sie auf dessen Datei (sonst träfe die Seitennummer dort eine beliebige Seite)
+    QJsonObject placedPagesForClipboard(const QJsonObject& json) const;
+    QJsonObject placedPagesFromClipboard(const QJsonObject& json) const;
     // Rahmen eines Bildes (Beschneiden mit dem Formwerkzeug)
     void setImageFrame(NodeId id, const QList<SubPath>& frame, const QString& label);
     // Ausgewähltes Bild (genau eines), sonst nullptr
@@ -417,6 +453,10 @@ public:
     NodeId vectorizeImage(NodeId id, const trace::Result& result, bool deleteOriginal);
     // Bearbeitete Pixel übernehmen (Bildanpassung, Effekte); Grösse und Rahmen bleiben
     void setImagePixels(NodeId id, const QImage& pixels, const QString& label);
+    // Neue Pixel für mehrere Bilder auf einmal (Schlüssel aus dem Bildpool, z.B. mit KI hochgerechnet): ein Rückgängig-Schritt;
+    // Grösse auf der Seite, Rahmen, Transformation und Effekte bleiben. Gesperrte Bilder bleiben, wie sie sind. Liefert die
+    // Zahl der geänderten Bilder.
+    int setImageKeys(const QHash<NodeId, QString>& keys, const QString& label);
     // Bild mit KI erweitert: neue, grössere Pixel; margins = neue Ränder in lokalen mm. Das Original bleibt an seinem Platz,
     // der Rahmen wächst mit (ein mit dem Formwerkzeug beschnittener Rahmen bleibt, wie er war)
     void expandImage(NodeId id, const QImage& pixels, const QMarginsF& margins, const QString& label);
@@ -629,7 +669,36 @@ public:
     bool replaceObjects(const QList<NodeId>& targets, const std::function<Replacement(const DrawObject&)>& fn,
                         const QString& label);
 
+    // --- CI (ROKA 07.12.2026, EditorCi.cpp) ----------------------------------------------------------------------
+    // Verweis des Dokuments auf sein CI (leer = kein CI) und der darin gehaltene zusammengeführte Stand
+    ci::Link ciLink() const;
+    bool hasCi() const { return !ciLink().isEmpty(); }
+    // Zusammengeführtes CI übernehmen: Absatz-, Zeichen- und Farbstile (gleichnamige werden ersetzt), Farben in die
+    // Dokumentpalette, Seitenformat mit Satzspiegel und Raster, Masterseite (Ebene «CI: <Name>») und der Verweis.
+    // Ein Rückgängig-Schritt. packagePath wird relativ zum Dokument gespeichert, wenn möglich.
+    void applyCi(const ci::Resolved& resolved, const QString& packagePath, const QString& label);
+    // Verweis lösen: Stile und Farben bleiben als eigene des Dokuments, Sperren entfallen
+    void unlinkCi();
+    // Gesperrt durch das CI? lockedBy = Name des sperrenden CI («gesperrt durch CI <Name>»)
+    bool isCiLocked(ci::Kind kind, const QString& name, QString* lockedBy = nullptr) const;
+    // Stilart des Stile-Andockfensters ("paragraph", "character", "color", "object") und Name
+    bool isStyleCiLocked(const QString& kind, const QString& name, QString* lockedBy = nullptr) const;
+    bool isStyleFromCi(const QString& kind, const QString& name) const;
+    // Fremde Farben bzw. Schriften verboten: nur CI-Werte
+    bool ciAllowsColor(const Color& color) const;
+    bool ciAllowsFill(const Fill& fill) const;
+    bool ciAllowsFont(const QString& family) const;
+    // CI-Prüfung (Menü und vor dem PDF-Export)
+    QList<ci::Violation> checkCi() const { return ci::check(*m_doc, ciLink()); }
+    // Objekte (JSON wie in der Zwischenablage) einfügen, mittig an center bzw. auf der Seite; ein Rückgängig-Schritt,
+    // die neuen Objekte werden ausgewählt (Logo aus dem CI hineinziehen)
+    QList<NodeId> insertObjects(const QJsonArray& objects, std::optional<QPointF> center, const QString& label);
+    // Tooltip für gesperrte Bedienelemente
+    static QString ciLockedText(const QString& ciName);
+
 signals:
+    // Eine Änderung wurde abgelehnt, weil das CI sie verbietet (Meldung für die Statusleiste)
+    void ciRefused(const QString& message);
     void superClipEditChanged(NodeId clip);
     void documentReplaced();
     void documentChanged();
@@ -640,6 +709,19 @@ signals:
     void drawingSymmetryChanged();
 
 private:
+    // CI-Sperren durchsetzen (EditorCi.cpp): gesperrte Stile und Farbstile bekommen ihren CI-Wert zurück, gelöschte
+    // kommen wieder. true = etwas wurde zurückgesetzt (message: Meldung dazu)
+    bool enforceCiLocks(StyleSheet& sheet, QString* message) const;
+    // Farbe verboten? Dann ciRefused melden und true liefern
+    bool refuseCiFill(const Fill& fill);
+    bool refuseCiColor(const std::optional<Color>& color);
+    // Seitenformat durch das CI gesperrt? Dann melden und true liefern
+    bool refuseCiPage();
+    // Neuer Speicherort: Pfad des CI-Pakets im Verweis relativ dazu (ohne Rückgängig-Schritt)
+    void updateCiPath(const QString& filePath);
+    // Gelesener CI-Verweis, solange sich sein JSON nicht ändert (wird bei jeder Änderung des Dokuments gefragt)
+    mutable QJsonValue m_ciRaw;
+    mutable ci::Link m_ciCached;
     void onDocumentChanged();
     // Oberste ausgewählte Objekte in Baumreihenfolge; gesperrte nur auf Wunsch
     QList<NodeId> topLevelSelection(bool includeLocked = false) const;

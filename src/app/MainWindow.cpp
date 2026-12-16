@@ -1,17 +1,22 @@
 #include "MainWindow.h"
+#include "AiDevice.h"
 #include "CrossRefDialog.h"
 #include "TableOfContents.h"
 #include "TocDialog.h"
 #include "StyleSheet.h"
 #include "ViewportDialog.h"
 #include <QFileSystemWatcher>
+#include <QGuiApplication>
 #include "SpreadsheetImport.h"
 #include "Busy.h"
 #include "MaterialLibrary.h"
+#include "HelpButton.h"
 #include "HelpWindow.h"
 #include "Splash.h"
 #include "StartPanel.h"
 #include "LanguageBar.h"
+#include "CiDialogs.h"
+#include "ProjectDocker.h"
 #include "LanguagePicker.h"
 #include "Ai.h"
 #include "Languages.h"
@@ -66,6 +71,7 @@
 #include "OutlineDialog.h"
 #include "PatternDialog.h"
 #include "QrCodeDialog.h"
+#include "QrBillDialog.h"
 #include "BarcodeObject.h"
 #include "ExportDialog.h"
 #include "SvgImport.h"
@@ -79,12 +85,15 @@
 #include "PdfExport.h"
 #include "PdfSettingsDialog.h"
 #include "PickTool.h"
+#include "PlacePageDialog.h"
+#include "PlacedPageObject.h"
 #include "PropertyBar.h"
 #include "Output.h"
 #include "SpellChecker.h"
 #include "SpellDialog.h"
 #include "AiArtDialog.h"
 #include "AiExpandDialog.h"
+#include "UpscaleDialog.h"
 #include "AiImageDialog.h"
 #include "MenuIcons.h"
 #include "AiPanel.h"
@@ -105,6 +114,7 @@
 #include "TextTool.h"
 #include "Language.h"
 #include "UiScale.h"
+#include "Theme.h"
 #include "Ruler.h"
 
 #include <QActionGroup>
@@ -256,6 +266,8 @@ public:
     {
         setAttribute(Qt::WA_DeleteOnClose, false);
         auto* view = new SnapshotView;
+        // Standbild der Zeichnung: echte Farben auch im dunklen Farbschema
+        view->setProperty("documentPreview", true);
         auto* layout = new QVBoxLayout(view);
         layout->setContentsMargins(0, 0, 0, 0);
         setWidget(view);
@@ -286,7 +298,7 @@ private:
             if (!layout() || layout()->count() > 0)
                 return;
             QPainter p(this);
-            p.fillRect(rect(), palette().color(QPalette::Mid));
+            p.fillRect(rect(), theme::isDark() ? theme::color(theme::Ui::Desk) : palette().color(QPalette::Mid));
             p.drawPixmap(0, 0, snapshot);
         }
     };
@@ -317,51 +329,59 @@ MainWindow::MainWindow(QWidget* parent)
     setDockOptions(QMainWindow::AllowTabbedDocks | QMainWindow::AnimatedDocks);
     // Leisten im klassischen Stil: flach, feine Trennlinien, kompakte Felder mit dünnem Rand.
     // Nur Leisten sind gemeint; Dialoge behalten den Systemstil.
-    setStyleSheet(QStringLiteral(R"(
-        QToolBar { background: #f2f3f5; border: none; border-bottom: 1px solid #d5d8dc; spacing: 1px; padding: 1px 3px; }
-        QToolBar::separator { background: #cdd1d6; width: 1px; height: 1px; margin: 4px 5px; }
+    static const QString kBarSheet = QStringLiteral(R"(
+        QToolBar { background: @bar; border: none; border-bottom: 1px solid @barBorder; spacing: 1px; padding: 1px 3px; }
+        QToolBar::separator { background: @barSeparator; width: 1px; height: 1px; margin: 4px 5px; }
         QToolBar QToolButton { border: 1px solid transparent; border-radius: 2px; padding: 2px; background: transparent; }
-        QToolBar QToolButton:hover { background: #e4ecf6; border-color: #b8cbe2; }
-        QToolBar QToolButton:pressed, QToolBar QToolButton:checked { background: #d3e0f0; border-color: #91afd6; }
+        QToolBar QToolButton:hover { background: @hover; border-color: @hoverBorder; }
+        QToolBar QToolButton:pressed, QToolBar QToolButton:checked { background: @checked; border-color: @checkedBorder; }
         QToolBar QToolButton:disabled { background: transparent; border-color: transparent; }
-        QToolBar QFrame#barSeparator { background: #cdd1d6; }
-        QToolBar QLabel { color: #3a3d42; }
+        QToolBar QFrame#barSeparator { background: @barSeparator; }
+        QToolBar QLabel { color: @barText; }
         QToolBar QAbstractSpinBox, QToolBar QComboBox {
-            background: #ffffff; border: 1px solid #b3b9c1; border-radius: 2px;
-            padding: 0px 3px; min-height: 15px; selection-background-color: #3d7bd6; }
+            background: @field; border: 1px solid @fieldBorder; border-radius: 2px;
+            padding: 0px 3px; min-height: 15px; selection-background-color: @accent; }
         QToolBar QAbstractSpinBox[stacked="true"] { padding: 1px 3px; min-height: 17px; }
         QToolBar QAbstractSpinBox[stacked="true"] { min-height: 13px; max-height: 13px; }
-        QToolBar QAbstractSpinBox:focus, QToolBar QComboBox:focus, QToolBar QComboBox:on { border-color: #3d7bd6; }
-        QToolBar QAbstractSpinBox:disabled, QToolBar QComboBox:disabled { background: #f2f3f5; color: #9aa0a8; border-color: #cdd1d6; }
+        QToolBar QAbstractSpinBox:focus, QToolBar QComboBox:focus, QToolBar QComboBox:on { border-color: @accent; }
+        QToolBar QAbstractSpinBox:disabled, QToolBar QComboBox:disabled { background: @bar; color: @disabledText; border-color: @barSeparator; }
         QToolBar QComboBox { padding-right: 16px; }
-        QToolBar QComboBox::drop-down { width: 15px; border: none; border-left: 1px solid #dde0e4; }
-        QToolBar QComboBox::down-arrow { image: url(:/icons/arrow-down.svg); width: 12px; height: 12px; }
+        QToolBar QComboBox::drop-down { width: 15px; border: none; border-left: 1px solid @dropBorder; }
+        QToolBar QComboBox::down-arrow { image: url(@arrowDown); width: 12px; height: 12px; }
         QToolBar QAbstractSpinBox::up-button, QToolBar QAbstractSpinBox::down-button {
-            width: 13px; border: none; border-left: 1px solid #dde0e4; background: #f7f8f9; }
+            width: 13px; border: none; border-left: 1px solid @dropBorder; background: @spinButton; }
         QToolBar QAbstractSpinBox::up-button { subcontrol-position: top right; }
         QToolBar QAbstractSpinBox::down-button { subcontrol-position: bottom right; }
-        QToolBar QAbstractSpinBox::up-button:hover, QToolBar QAbstractSpinBox::down-button:hover { background: #e4ecf6; }
-        QToolBar QAbstractSpinBox::up-arrow { image: url(:/icons/arrow-up.svg); width: 10px; height: 10px; }
-        QToolBar QAbstractSpinBox::down-arrow { image: url(:/icons/arrow-down.svg); width: 10px; height: 10px; }
+        QToolBar QAbstractSpinBox::up-button:hover, QToolBar QAbstractSpinBox::down-button:hover { background: @hover; }
+        QToolBar QAbstractSpinBox::up-arrow { image: url(@arrowUp); width: 10px; height: 10px; }
+        QToolBar QAbstractSpinBox::down-arrow { image: url(@arrowDown); width: 10px; height: 10px; }
         QToolBar QToolButton::menu-indicator { image: none; width: 0px; }
-        QToolBar QToolButton#snapButton { border: 1px solid #c3c8ce; background: #ffffff; padding: 2px 18px 2px 6px; }
-        QToolBar QToolButton#snapButton:hover { background: #e4ecf6; border-color: #b8cbe2; }
-        QToolBar QToolButton#snapButton::menu-indicator { image: url(:/icons/arrow-down.svg); width: 12px; height: 12px;
+        QToolBar QToolButton#snapButton { border: 1px solid @snapBorder; background: @field; padding: 2px 18px 2px 6px; }
+        QToolBar QToolButton#snapButton:hover { background: @hover; border-color: @hoverBorder; }
+        QToolBar QToolButton#snapButton::menu-indicator { image: url(@arrowDown); width: 12px; height: 12px;
             subcontrol-origin: padding; subcontrol-position: right center; right: 3px; }
-        QMenu { background: #ffffff; border: 1px solid #a9b0b9; padding: 3px 0px; }
-        QMenu::item { padding: 4px 26px 4px 8px; color: #1d1d1d; border: 1px solid transparent; margin: 0px 3px; }
-        QMenu::item:selected { background: #dfeaf7; border-color: #a9c3e3; border-radius: 2px; }
-        QMenu::item:disabled { color: #9aa0a8; }
+        QMenu { background: @menu; border: 1px solid @menuBorder; padding: 3px 0px; }
+        QMenu::item { padding: 4px 26px 4px 8px; color: @menuText; border: 1px solid transparent; margin: 0px 3px; }
+        QMenu::item:selected { background: @menuSelected; border-color: @menuSelectedBorder; border-radius: 2px; }
+        QMenu::item:disabled { color: @disabledText; }
         QMenu::icon { padding-left: 6px; }
         QMenu[checkColumn="true"]::item { padding-left: 30px; }
         QMenu[checkColumn="true"]::icon { padding-left: 50px; }
-        QMenu::separator { height: 1px; background: #e1e4e8; margin: 3px 8px; }
+        QMenu::separator { height: 1px; background: @menuSeparator; margin: 3px 8px; }
         QMenu#flyout::item { padding: 5px 30px 5px 8px; }
         QMenu#flyout::indicator { width: 0px; }
-        QMenu#flyout::icon:checked { background: #d3e0f0; border: 1px solid #91afd6; border-radius: 2px; }
-    )"));
+        QMenu#flyout::icon:checked { background: @checked; border: 1px solid @checkedBorder; border-radius: 2px; }
+    )");
+    theme::bind(this, [this] { setStyleSheet(theme::css(kBarSheet)); });
     m_canvasArea = createCanvasArea();
     m_mdi = new QMdiArea(this);
+    {
+        // Fläche hinter nicht maximierten Dokumentfenstern: im dunklen Schema wie die Ablage
+        const QBrush lightBackground = m_mdi->background();
+        theme::bind(m_mdi, [this, lightBackground] {
+            m_mdi->setBackground(theme::isDark() ? QBrush(theme::color(theme::Ui::Desk).darker(115)) : lightBackground);
+        });
+    }
     m_mdi->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     m_mdi->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     // Arbeitsbereich: die Fenster der Dokumente oder, ohne Dokument, der Startbereich (ROKA 30.11.)
@@ -394,6 +414,7 @@ MainWindow::MainWindow(QWidget* parent)
     assignMenuIcons(menuBar());
     registerUrlProtocol();
     registerThumbnailHandler();
+    setupCi();
 
     // Farbpalette ganz rechts, ausserhalb der Andockfenster: als feste Leiste im
     // rechten Leistenbereich, der immer rechts vom Andockbereich liegt. Andockfenster bilden davor
@@ -435,6 +456,11 @@ MainWindow::MainWindow(QWidget* parent)
     m_documentPaletteAction->setIcon(icon(QStringLiteral("color-palettes")));
     auto refreshDocColors = [this, docColors] {
         docColors->setColors(m_editor.document().paletteColors(), DocumentPalette::documentColors(m_editor.document()));
+        QList<std::pair<Color, QString>> locked;
+        for (const ci::ResolvedElement& r : m_editor.ciLink().elements)
+            if (const std::optional<Color> c = r.element.color(); c && r.element.locked)
+                locked << std::pair{*c, r.origin.name};
+        docColors->setLockedColors(locked);
     };
     docColors->setSelectionColors([this] { return DocumentPalette::colorsOf(m_editor.selectedObjects()); });
     connect(docColors, &DocumentPalette::ownColorsChanged, this,
@@ -475,7 +501,7 @@ MainWindow::MainWindow(QWidget* parent)
         QFont bold = m_busyLabel->font();
         bold.setWeight(QFont::DemiBold);
         m_busyLabel->setFont(bold);
-        m_busyLabel->setStyleSheet(QStringLiteral("color: #1d3f73;"));
+        theme::bind(m_busyLabel, [this] { m_busyLabel->setStyleSheet(QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::DarkBlue))); });
         // Der Text weicht nie; enger wird zuerst die Seiteninfo in der Mitte, dann der Balken
         m_busyLabel->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Preferred);
         row->addWidget(m_busyLabel);
@@ -511,6 +537,19 @@ MainWindow::MainWindow(QWidget* parent)
         m_busyBackgroundDue = m_busyBackground;
         refreshBusy();
     });
+    // KI-Modelle: fällt eines von der Grafikkarte auf den Prozessor zurück, einmal unten in der Statusleiste sagen
+    {
+        QPointer<MainWindow> self(this);
+        aidevice::setNoticeHandler([self](const QString& message) {
+            QMetaObject::invokeMethod(
+                qApp,
+                [self, message] {
+                    if (self)
+                        self->statusBar()->showMessage(message, 15000);
+                },
+                Qt::QueuedConnection);
+        });
+    }
     {
         auto clock = std::make_shared<QElapsedTimer>();
         busy::setHandler({[this, clock](const QString& what, busy::Kind kind) {
@@ -568,7 +607,7 @@ MainWindow::MainWindow(QWidget* parent)
     connect(m_canvas, &Canvas::guideContextMenuRequested, this, &MainWindow::showGuideContextMenu);
     connect(m_canvas, &Canvas::baselineContextMenuRequested, this, &MainWindow::showBaselineContextMenu);
     connect(m_canvas, &Canvas::pageContextMenuRequested, this, &MainWindow::showPageContextMenu);
-    connect(m_canvas, &Canvas::objectEditRequested, this, &MainWindow::editQrCode);
+    connect(m_canvas, &Canvas::objectEditRequested, this, &MainWindow::editObject);
     connect(m_canvas, &Canvas::vectorFilesDropped, this, [this](const QStringList& paths, const QPointF& at) {
         for (const QString& path : paths)
             importVectorFile(path, false, at);
@@ -592,6 +631,18 @@ MainWindow::MainWindow(QWidget* parent)
                 if (QFileInfo::exists(path))
                     refreshTableLink(path);
             watchTableLinks();
+            // Platzierte Seiten: Quelldateien laden (auch geänderte), beobachten, fehlende melden
+            m_editor.refreshPlacedPages();
+            watchPlacedPages();
+            if (const int broken = int(m_editor.brokenPlacedPages().size()); broken > 0)
+                statusBar()->showMessage(tr("%n platzierte Seite(n) ohne Quelle (Datei oder Seite fehlt, oder Selbstbezug).", nullptr, broken),
+                                         10000);
+            else
+                for (const DrawObject* o : m_editor.document().allObjects())
+                    if (const auto* bill = node_cast<QrBillObject>(o); bill && bill->creditorMissing()) {
+                        statusBar()->showMessage(tr("QR-Rechnung: %1").arg(QrBillObject::missingCreditorText()), 15000);
+                        break;
+                    }
         });
     });
     connect(&m_editor, &Editor::selectionChanged, this, [this] {
@@ -612,6 +663,8 @@ MainWindow::MainWindow(QWidget* parent)
 
     // Optionen: Vorgaben der Menübefehle merken, eigene Tastenkürzel und Einstellungen anwenden
     Options::instance().attach(&m_editor);
+    // QR-Rechnung: Zahlungsempfänger aus Extras › Optionen › Global › QR-Rechnung (danach bei jeder Änderung von selbst)
+    Options::instance().publishQrBillCreditor();
     connect(&Options::instance(), &Options::changed, this, &MainWindow::applyOptions);
     applyShortcuts();
     applyOptions();
@@ -631,6 +684,8 @@ MainWindow::MainWindow(QWidget* parent)
 MainWindow::~MainWindow()
 {
     busy::setHandler({});
+    aidevice::setNoticeHandler({});
+    ColorDialog::setRestriction({}); // fragt sonst das Dokument dieses Fensters (CI-Farben)
     setBusyCursor(-1);
     // Ein Feld der Eigenschaftsleiste übernimmt seine Eingabe beim Fokusverlust und schreibt dabei
     // in m_editor. Das muss jetzt geschehen: Beim Schliessen in ~QWidget gibt es m_editor nicht mehr.
@@ -670,9 +725,17 @@ QWidget* MainWindow::createCanvasArea()
     grid->setContentsMargins(0, 0, 0, 0);
     grid->setSpacing(0);
     // Sprachleiste über dem Lineal (nur bei mehrsprachigen Dokumenten sichtbar)
-    m_languageBar = new LanguageBar(area);
+    // Darüber die CI-Hinweisleiste («CI aktualisiert – übernehmen?», ROKA 07.12.2026)
+    auto* bars = new QWidget(area);
+    auto* barsLayout = new QVBoxLayout(bars);
+    barsLayout->setContentsMargins(0, 0, 0, 0);
+    barsLayout->setSpacing(0);
+    m_ciNotice = new CiNoticeBar(bars);
+    barsLayout->addWidget(m_ciNotice);
+    m_languageBar = new LanguageBar(bars);
     m_languageBar->hide();
-    grid->addWidget(m_languageBar, 0, 0, 1, 3);
+    barsLayout->addWidget(m_languageBar);
+    grid->addWidget(bars, 0, 0, 1, 3);
     grid->addWidget(m_rulerCorner, 1, 0);
     grid->addWidget(m_hRuler, 1, 1);
     grid->addWidget(m_vRuler, 2, 0);
@@ -859,6 +922,9 @@ void MainWindow::createMenusAndToolbars()
     QAction* saveTemplate = action(QStringLiteral("doc-save-template"), tr("Als Vorla&ge speichern …"), QKeySequence(), [this] { saveAsTemplate(); });
     QAction* importDoc = action(QStringLiteral("doc-import"), tr("&Importieren …"), QKeySequence(Qt::CTRL | Qt::Key_I),
                                 [this] { importFiles(); });
+    QAction* placePageAction = action(QStringLiteral("page-place"), tr("Seite pla&tzieren …"), QKeySequence(), [this] { placePage(); });
+    placePageAction->setObjectName(QStringLiteral("placePage"));
+    placePageAction->setToolTip(tr("Eine Seite dieses oder eines anderen Dokuments als verknüpftes Objekt einfügen"));
     QAction* imageSearch = action(QStringLiteral("image-search"), tr("&Bildersuche …"), QKeySequence(), [this] { searchImages(); });
     QAction* exportDoc = action(QStringLiteral("doc-export"), tr("&Exportieren …"), QKeySequence(Qt::CTRL | Qt::Key_E),
                                 [this] { exportFile(); });
@@ -867,7 +933,7 @@ void MainWindow::createMenusAndToolbars()
     QAction* printDoc = action(QStringLiteral("doc-print"), tr("&Drucken …"), QKeySequence::Print, [this] { printDocument(); });
     QAction* preview = action(QString(), tr("Druck&vorschau …"), QKeySequence(), [this] { printPreview(); });
     QAction* collectDoc = action(QStringLiteral("collect-output"), tr("Für Ausgabe &sammeln …"), QKeySequence(), [this] {
-        const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
+        const QString base = documentBaseName(); // wie Speichern: Name der Datei bzw. der Vorlage
         const QString parent = QFileDialog::getExistingDirectory(this, tr("Für Ausgabe sammeln: Zielordner"),
                                                                  m_editor.filePath().isEmpty() ? QDir::homePath() : QFileInfo(m_editor.filePath()).absolutePath());
         if (parent.isEmpty())
@@ -886,11 +952,13 @@ void MainWindow::createMenusAndToolbars()
         if (!report.fontsMissing.isEmpty())
             text += QLatin1Char('\n') + tr("Ohne Schriftdatei: %1").arg(report.fontsMissing.join(QStringLiteral(", ")));
         if (!report.lowResolution.isEmpty())
-            text += QLatin1Char('\n') + tr("Geringe Auflösung: %1").arg(report.lowResolution.join(QStringLiteral(", ")));
+            text += QLatin1Char('\n') + tr("Geringe Auflösung: %1").arg(report.lowResolution.join(QStringLiteral(", "))) + QLatin1Char('\n')
+                    + tr("Abhilfe: «Bitmaps › Auflösung mit KI erhöhen …» rechnet sie hoch.");
         QMessageBox::information(this, tr("Für Ausgabe sammeln"), text);
     });
     QAction* mergeDoc = action(QStringLiteral("print-merge"), tr("Seriend&ruck …"), QKeySequence(), [this] {
         PrintMergeDialog dialog(m_editor, *m_canvas, this);
+        dialog.setDocumentName(documentBaseName());
         dialog.exec();
     });
     QAction* imposeDoc = action(QStringLiteral("doc-impose"), tr("&Ausschiessen …"), QKeySequence(), [this] {
@@ -966,7 +1034,7 @@ void MainWindow::createMenusAndToolbars()
     file->addAction(openUrl); // nach «Zuletzt geöffnete» (das bleibt direkt unter «Öffnen»)
     file->addActions({closeDoc, closeAll, saveDoc, saveDocAs, saveTemplate});
     file->addSeparator();
-    file->addActions({importDoc, imageSearch, exportDoc, html, pdf});
+    file->addActions({importDoc, placePageAction, imageSearch, exportDoc, html, pdf});
     file->addSeparator();
     file->addActions({printDoc, preview, mergeDoc, imposeDoc, collectDoc});
     file->addSeparator();
@@ -1009,6 +1077,8 @@ void MainWindow::createMenusAndToolbars()
         code->setTransform(QTransform::fromTranslate(c.x() - code->size().width() / 2.0, c.y() - code->size().height() / 2.0));
         m_editor.addObject(std::move(code), tr("Strichcode einfügen"));
     });
+    edit->addAction(placePageAction); // wie die anderen Einfügen-Befehle; auch unter Datei neben Importieren
+    edit->addAction(icon(QStringLiteral("qr-bill")), tr("Schweizer QR-&Rechnung …"), this, [this] { insertQrBill(); });
     edit->addSeparator();
     edit->addAction(duplicate);
     edit->addAction(duplicateInPlace);
@@ -1287,8 +1357,8 @@ void MainWindow::createMenusAndToolbars()
     });
     layoutMenu->addSeparator();
     QMenu* numbers = layoutMenu->addMenu(icon(QStringLiteral("page-number")), tr("Seiten&zahl einfügen"));
-    numbers->addAction(tr("Auf &allen Seiten"), this, [this] { m_editor.insertPageNumber(true, m_editor.shapeDefaults().artisticText); });
-    numbers->addAction(tr("Auf der aktiven &Ebene"), this, [this] { m_editor.insertPageNumber(false, m_editor.shapeDefaults().artisticText); });
+    numbers->addAction(tr("Auf &allen Seiten"), this, [this] { m_editor.insertPageNumber(true, m_editor.textDefaults(TextObject::Kind::Artistic)); });
+    numbers->addAction(tr("Auf der aktiven &Ebene"), this, [this] { m_editor.insertPageNumber(false, m_editor.textDefaults(TextObject::Kind::Artistic)); });
     numbers->addSeparator();
     m_insertPageNumberField = numbers->addAction(tr("Seitenzahl als &Feld im Text"), this,
                                                  [this] { m_canvas->textTool().insertField(TextObject::kPageNumberField); });
@@ -1299,6 +1369,8 @@ void MainWindow::createMenusAndToolbars()
         m_insertPageNumberField->setEnabled(editing);
         m_insertPageCountField->setEnabled(editing);
     });
+
+    createCiMenus(file, closeDoc, layoutMenu);
 
     // Menü "Anordnen"
     QMenu* object = menuBar()->addMenu(tr("An&ordnen"));
@@ -1714,6 +1786,12 @@ void MainWindow::createMenusAndToolbars()
             runImageDialog(tr("Bild mit KI optimieren"), dialog);
         }
     });
+    // Zu wenig Auflösung für den Druck (ROKA 14.12.2026): lokal mit Real-ESRGAN; «Einfach» löst den Befehl über seinen Namen aus
+    QAction* upscaleAction = bitmaps->addAction(icon(QStringLiteral("bitmap-upscale")), tr("Auflösung mit KI &erhöhen …"), this,
+                                                [this] { upscaleImagesWithAi(); });
+    upscaleAction->setObjectName(QStringLiteral("bitmapUpscale"));
+    upscaleAction->setStatusTip(tr("Fotos mit zu wenig Auflösung für den Druck mit KI hochrechnen; die Grösse auf der Seite bleibt"));
+    m_bitmapActions << upscaleAction;
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-expand")), tr("Bild mit KI &erweitern …"), this,
                                           [this] { expandImageWithAi(); });
     m_bitmapActions << bitmaps->addAction(icon(QStringLiteral("bitmap-cutout-lab")), tr("Freistellungs-&Assistent …"), this,
@@ -1724,6 +1802,7 @@ void MainWindow::createMenusAndToolbars()
             EffectDialog dialog(tr("Bild geraderichten"), image->image(),
                                 {SliderSpec{tr("Drehwinkel (0,1°):"), -450, 450, 0}, SliderSpec{tr("Zuschneiden (1/0):"), 0, 1, 1}},
                                 [](const QImage& i, const QList<int>& v) { return filters::straighten(i, v[0] / 10.0, v[1] == 1); }, this);
+            dialog.setProperty("helpTopic", QStringLiteral("dlg-straighten"));
             runImageDialog(tr("Bild geraderichten"), dialog);
         }
     });
@@ -1820,9 +1899,19 @@ void MainWindow::createMenusAndToolbars()
     });
     assistant->setShortcut(QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_K));
     assistant->setStatusTip(tr("Mit der KI im Dokument arbeiten (Zugänge unter Optionen > Global > KI)"));
-    // Mitgelieferte Schriften wählen und installieren (ROKA 06.12.2026); nur wenn das Setup sie mitgebracht hat
-    if (FontInstallDialog::available()) {
+    // Mitgelieferte Schriften wählen und installieren (ROKA 06.12.2026): mit Schriften im Programmordner der Dialog,
+    // unter Windows sonst der Hinweis auf «Ändern» im Setup (ab 0.95 installiert das Setup die Schriften, ROKA 14.12.)
+#ifdef Q_OS_WIN
+    const bool fontsEntry = true;
+#else
+    const bool fontsEntry = FontInstallDialog::available();
+#endif
+    if (fontsEntry) {
         QAction* fonts = extras->addAction(icon(QStringLiteral("font")), tr("Schriften &installieren …"), this, [this] {
+            if (!FontInstallDialog::available()) {
+                FontInstallDialog::showSetupHint(this);
+                return;
+            }
             FontInstallDialog dialog(this);
             dialog.exec();
         });
@@ -1903,6 +1992,35 @@ void MainWindow::createMenusAndToolbars()
         }
     };
     qApp->installEventFilter(new HelpKeyFilter(this));
+    // Optionen › Allgemein › «Dialogfelder beim Anzeigen zentrieren»: an = Qt zentriert über dem Hauptfenster;
+    // aus = jeder Dialog (Klasse + objectName) öffnet an der Stelle, an der er zuletzt geschlossen wurde
+    class DialogPlacement : public QObject {
+    public:
+        using QObject::QObject;
+        bool eventFilter(QObject* watched, QEvent* event) override
+        {
+            if (event->type() != QEvent::Show && event->type() != QEvent::Hide)
+                return QObject::eventFilter(watched, event);
+            auto* dialog = qobject_cast<QDialog*>(watched);
+            if (!dialog || qobject_cast<QFileDialog*>(dialog) || qobject_cast<QMessageBox*>(dialog) || !dialog->isWindow())
+                return QObject::eventFilter(watched, event);
+            const QString key = QStringLiteral("dialogs/position/%1-%2")
+                                    .arg(QString::fromLatin1(dialog->metaObject()->className()), dialog->objectName());
+            QSettings settings;
+            if (event->type() == QEvent::Hide) {
+                settings.setValue(key, dialog->pos());
+            } else if (!Options::instance().flag(QStringLiteral("ws/general/centerDialogs")) && settings.contains(key)) {
+                // nur, wenn die gemerkte Stelle noch auf einem Bildschirm liegt
+                const QPoint pos = settings.value(key).toPoint();
+                if (QGuiApplication::screenAt(pos + QPoint(40, 20)))
+                    dialog->move(pos);
+            }
+            return QObject::eventFilter(watched, event);
+        }
+    };
+    qApp->installEventFilter(new DialogPlacement(this));
+    // «?»-Knopf oben rechts in Dialogen und in den Titelleisten der Andockfenster (ROKA 08.12.)
+    m_helpButtons = new HelpButtons([](const QWidget* w) { return windowHelpTopic(w); }, [this](const QString& topic) { showHelp(topic); }, this);
     QMenu* help = menuBar()->addMenu(tr("&Hilfe"));
     help->menuAction()->setProperty("withoutDocument", true);
     QAction* contents = help->addAction(icon(QStringLiteral("help-contents")), tr("&Hilfe-Inhalt"), this,
@@ -1987,10 +2105,22 @@ void MainWindow::createMenusAndToolbars()
         const QList<const DrawObject*> objects = m_editor.selectedObjects();
         if (id == QLatin1String("qrEdit") && objects.size() == 1)
             editQrCode(objects.first()->id());
+        else if (id == QLatin1String("qrbillEdit") && objects.size() == 1)
+            editQrBill(objects.first()->id());
         else if (id == QLatin1String("blendPath"))
             blendAlongPath();
         else if (id == QLatin1String("blendDetach") && objects.size() == 1)
             m_editor.detachBlendPath(objects.first()->id());
+        else if (id == QLatin1String("placedEdit") && objects.size() == 1)
+            editPlacedPageSource(objects.first()->id());
+        else if (id == QLatin1String("placedRefresh")) {
+            m_editor.refreshPlacedPages(true);
+            watchPlacedPages();
+            statusBar()->showMessage(m_editor.brokenPlacedPages().isEmpty() ? tr("Platzierte Seiten aktualisiert.")
+                                                                           : tr("Aktualisiert; bei einer platzierten Seite fehlt die Quelle."),
+                                     6000);
+        } else if (id == QLatin1String("placedUnlink") && objects.size() == 1)
+            m_editor.unlinkPlacedPage(objects.first()->id());
     });
     addToolBar(propertyBar);
     m_propertyBar = propertyBar;
@@ -2237,6 +2367,7 @@ QDockWidget* MainWindow::addDocker(const QString& title, const QString& objectNa
     dock->setWidget(scroll);
     dock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
     addDockWidget(Qt::RightDockWidgetArea, dock);
+    m_helpButtons->addTo(dock);
     m_dockerMenu->addAction(dock->toggleViewAction());
     // Über das Menü eingeblendet: als Reiter nach vorn holen, nicht hinter dem bisherigen verstecken
     connect(dock->toggleViewAction(), &QAction::triggered, dock, [dock](bool on) {
@@ -2288,6 +2419,9 @@ void MainWindow::createDockers()
         dialog.exec();
         m_aiPanel->reloadAccounts();
     });
+    // Projekt/CI (ROKA 07.12.2026)
+    m_projectDocker = new ProjectDocker(m_editor, *m_canvas, this);
+    m_projectDock = addDocker(tr("Projekt/CI"), QStringLiteral("projectCi"), m_projectDocker);
     // Alle als Reiter einer Gruppe (wie gewohnt), nicht übereinander
     for (QDockWidget* d : {m_propertiesDock, m_symbolDock, m_transformDock, m_scriptDock})
         tabifyDockWidget(m_firstDocker, d);
@@ -2317,6 +2451,8 @@ void MainWindow::createDockers()
     m_envelopeDock->hide();
     tabifyDockWidget(m_firstDocker, m_aiDock);
     m_aiDock->hide();
+    tabifyDockWidget(m_firstDocker, m_projectDock);
+    m_projectDock->hide();
     m_firstDocker->raise();
 }
 
@@ -2590,6 +2726,27 @@ QString MainWindow::documentBaseName() const
     return tr("Unbenannt");
 }
 
+QString MainWindow::suggestedExportPath(const QString& suffix) const
+{
+    const QString file = documentBaseName() + QLatin1Char('.') + suffix;
+    // Projektdokument (gespeichert im Projektordner oder neu im offenen Projekt): Ordner «Ausgabe» (ROKA 09.12.2026)
+    std::optional<project::Project> p;
+    if (m_project && (m_editor.filePath().isEmpty() || m_project->contains(m_editor.filePath())))
+        p = m_project;
+    else
+        p = project::findForFile(m_editor.filePath());
+    if (p) {
+        QDir().mkpath(p->outputPath());
+        return QDir(p->outputPath()).filePath(file);
+    }
+    // Sonst: zuletzt verwendet, sonst der Ordner der Zeichnung, sonst «Dokumente» (nicht der Benutzerordner mit .cache usw.)
+    QString dir = QSettings().value(QStringLiteral("files/exportDir")).toString();
+    if (dir.isEmpty() || !QFileInfo(dir).isDir())
+        dir = m_editor.filePath().isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)
+                                             : QFileInfo(m_editor.filePath()).absolutePath();
+    return QDir(dir).filePath(file);
+}
+
 void MainWindow::updateTitle()
 {
     QString name = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).fileName();
@@ -2635,9 +2792,12 @@ void MainWindow::updateStatus()
     }
     if (objects.size() == 1) {
         const bool onMaster = m_editor.document().pageOf(objects.first()->id()) == &m_editor.document().masterPage();
-        m_infoLabel->setText(tr("%1 auf %2%3")
-                                 .arg(displayName(*objects.first()), displayName(*objects.first()->parent()),
-                                      onMaster ? tr(" (Masterseite)") : QString()));
+        QString text = tr("%1 auf %2%3").arg(displayName(*objects.first()), displayName(*objects.first()->parent()),
+                                             onMaster ? tr(" (Masterseite)") : QString());
+        // QR-Rechnung mit «Zahlungsempfänger aus den Optionen», die Optionen sind leer
+        if (const auto* bill = node_cast<QrBillObject>(objects.first()); bill && bill->creditorMissing())
+            text += QStringLiteral(" — ") + QrBillObject::missingCreditorText();
+        m_infoLabel->setText(text);
     } else {
         m_infoLabel->setText(tr("%1 Objekte ausgewählt").arg(objects.size()));
     }
@@ -2735,12 +2895,16 @@ void MainWindow::applyShortcuts()
 void MainWindow::applyOptions()
 {
     const Options& o = Options::instance();
+    // Farbschema: wechselt nur, wenn die Wahl neu ist
+    theme::applySetting();
     {
         // 3D: Rechenweg (Optionen > Global > 3D)
         static const QList<d3::Backend> kBackends{d3::Backend::Auto, d3::Backend::Cuda, d3::Backend::Vulkan, d3::Backend::D3D11,
                                                   d3::Backend::OpenGL, d3::Backend::Metal, d3::Backend::Cpu};
         Render3DQueue::instance().setBackend(kBackends.value(o.integer(QStringLiteral("global/3d/backend")), d3::Backend::Auto));
     }
+    // KI-Modelle: Grafikkarte (Optionen > Global > KI); eine neue Wahl verwirft die geladenen Modelle
+    aidevice::setPreference(o.text(QStringLiteral("global/ai/gpu")));
     m_editor.document().setUndoLimit(o.integer(QStringLiteral("ws/general/undo")));
     RectangleObject::setScaleCorners(o.flag(QStringLiteral("ws/tools/rect/scaleCorners")));
     {
@@ -2819,6 +2983,8 @@ void MainWindow::applyOptions()
     m_canvas->update();
     m_hRuler->update();
     m_vRuler->update();
+    // Statusleiste: z. B. QR-Rechnung, deren Zahlungsempfänger jetzt in den Optionen steht
+    updateStatus();
     // Startseite ohne Dokument: Optionen > OK blendete Werkzeugkasten und Eigenschaftsleiste wieder ein (Video 57)
     if (m_documentless) {
         hideForDocumentless();
@@ -2965,8 +3131,11 @@ bool MainWindow::saveAs()
 {
     QSettings settings;
     // Vorschlag: der bisherige Name (auch der eines geöffneten PDFs) als TANGENTA-Dokument
-    const QString suggestion = QDir(settings.value(QStringLiteral("files/lastDir")).toString())
-                                   .filePath(documentBaseName() + QLatin1Char('.') + QLatin1String(io::FileSuffix));
+    QString folder = settings.value(QStringLiteral("files/lastDir")).toString();
+    // Neues Dokument im offenen Projekt: in dessen Dokumentordner
+    if (m_project && m_editor.filePath().isEmpty())
+        folder = m_project->documentsPath();
+    const QString suggestion = QDir(folder).filePath(documentBaseName() + QLatin1Char('.') + QLatin1String(io::FileSuffix));
     QString path = QFileDialog::getSaveFileName(this, tr("Speichern unter"), suggestion, fileFilter());
     if (path.isEmpty())
         return false;
@@ -2990,6 +3159,7 @@ void MainWindow::newDocument(bool ask)
     }
     // "Neues Dokument erstellen"
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("newDocumentDialog"));
     dialog.setWindowTitle(tr("Neues Dokument erstellen"));
     dialog.setMinimumWidth(460); // sonst kürzte der Fenstermanager den Titel (Video 57)
     auto* form = new QFormLayout(&dialog);
@@ -3095,6 +3265,37 @@ void MainWindow::expandImageWithAi()
     m_editor.expandImage(id, dialog.resultImage(), dialog.resultMargins(), tr("Bild mit KI erweitern"));
 }
 
+void MainWindow::upscaleImagesWithAi()
+{
+    if (!m_editor.selectedImage())
+        return;
+    UpscaleDialog dialog(m_editor, this);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    const QList<UpscaleJob> jobs = dialog.jobs();
+    if (jobs.isEmpty())
+        return;
+    const QString label = tr("Auflösung mit KI erhöhen");
+    bool cancelled = false;
+    QString error;
+    QHash<NodeId, QString> keys;
+    {
+        busy::Scope busy(tr("Auflösung wird mit KI erhöht …"));
+        keys = runUpscaleJobs(this, jobs, dialog.quality(), &cancelled, &error);
+    }
+    if (cancelled) {
+        statusBar()->showMessage(tr("Abgebrochen; die Bilder bleiben, wie sie waren."), 8000);
+        return;
+    }
+    if (!error.isEmpty()) {
+        QMessageBox::warning(this, label, tr("Das Hochrechnen ging nicht: %1").arg(error));
+        return;
+    }
+    // alle Bilder in einem Rückgängig-Schritt; Grösse auf der Seite, Rahmen und Effekte bleiben
+    const int changed = m_editor.setImageKeys(keys, label);
+    statusBar()->showMessage(tr("%n Bild(er) mit KI hochgerechnet.", nullptr, changed), 8000);
+}
+
 void MainWindow::createDocument(const QSizeF& pageSize, int pages, bool multiPageView, bool bookView)
 {
     if (multiPageView || bookView) {
@@ -3113,6 +3314,7 @@ void MainWindow::createDocument(const QSizeF& pageSize, int pages, bool multiPag
             m_editor.insertPage(i);
     }
     m_editor.setCurrentPageIndex(0);
+    applyProjectCi(); // im offenen Projekt: Projekt-CI
     m_editor.document().setClean();
     updateTitle();
 }
@@ -3381,6 +3583,7 @@ void MainWindow::addLanguage()
 {
     const Document& doc = m_editor.document();
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("newLanguageDialog"));
     dialog.setWindowTitle(tr("Neue Sprache"));
     auto* form = new QFormLayout(&dialog);
     auto* intro = new QLabel(tr("Jede Seite wird als Kopie in der neuen Sprache angelegt. Texte, Bilder und Lage lassen sich danach "
@@ -3726,26 +3929,48 @@ QByteArray MainWindow::explorerThumbnail() const
 void MainWindow::registerThumbnailHandler()
 {
 #ifdef Q_OS_WIN
-    // Explorer-Vorschau (.vek/.vte): DLL neben dem Programm für den eigenen Benutzer anmelden; das Setup meldet sie
-    // zusätzlich für den ganzen Rechner an. Nur das Programm selbst, nicht Prüfprogramme.
+    // Explorer-Vorschau (.vek/.vte): Miniaturansicht und Vorschaufenster (Alt+P) aus der DLL neben dem Programm für den
+    // eigenen Benutzer anmelden; das Setup meldet sie zusätzlich für den ganzen Rechner an. Nur das Programm selbst,
+    // nicht Prüfprogramme.
     if (QFileInfo(QCoreApplication::applicationFilePath()).baseName().compare(QLatin1String("tangenta"), Qt::CaseInsensitive) != 0)
         return;
     const QString dll = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("tangenta-thumbs.dll"));
     if (!QFileInfo::exists(dll))
         return;
-    const QString clsid = QStringLiteral("{F496C6A2-0BE3-43A7-AEF4-AC9847B9AD73}");
-    const QString handler = QStringLiteral("{e357fccd-a995-4576-b01f-234630154e96}");
+    // Kennungen wie in src/shell/ShellModule.cpp und tools/package-windows.ps1 (Vergleich: tst_tools::explorerHandlerIds)
+    const QString thumbnailClsid = QStringLiteral("{F496C6A2-0BE3-43A7-AEF4-AC9847B9AD73}");
+    const QString previewClsid = QStringLiteral("{287008CC-0A45-4405-A75D-5C7042A253BD}");
+    // Schlüssel unter ShellEx (IThumbnailProvider, IPreviewHandler); prevhost.exe (64 Bit) für das Vorschaufenster
+    const QString thumbnailHandler = QStringLiteral("{e357fccd-a995-4576-b01f-234630154e96}");
+    const QString previewHandler = QStringLiteral("{8895b1c6-b41f-4c1c-a562-0d564250836f}");
+    const QString prevhostAppId = QStringLiteral("{6d2b5079-2f0b-48dd-ab7f-97cec514d30b}");
+    const QString previewName = QStringLiteral("TANGENTA-Vorschaufenster");
     QSettings classes(QStringLiteral("HKEY_CURRENT_USER\\Software\\Classes"), QSettings::NativeFormat);
+    QSettings previewHandlers(QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\PreviewHandlers"),
+                              QSettings::NativeFormat);
     const QString native = QDir::toNativeSeparators(dll);
-    if (classes.value(QStringLiteral("CLSID/%1/InprocServer32/.").arg(clsid)).toString() == native
-        && classes.value(QStringLiteral(".vek/ShellEx/%1/.").arg(handler)).toString() == clsid)
+    if (classes.value(QStringLiteral("CLSID/%1/InprocServer32/.").arg(thumbnailClsid)).toString() == native
+        && classes.value(QStringLiteral(".vek/ShellEx/%1/.").arg(thumbnailHandler)).toString() == thumbnailClsid
+        && classes.value(QStringLiteral("CLSID/%1/InprocServer32/.").arg(previewClsid)).toString() == native
+        && classes.value(QStringLiteral(".vek/ShellEx/%1/.").arg(previewHandler)).toString() == previewClsid
+        && previewHandlers.contains(previewClsid))
         return;
-    classes.setValue(QStringLiteral("CLSID/%1/.").arg(clsid), QStringLiteral("TANGENTA-Vorschau"));
-    classes.setValue(QStringLiteral("CLSID/%1/InprocServer32/.").arg(clsid), native);
-    classes.setValue(QStringLiteral("CLSID/%1/InprocServer32/ThreadingModel").arg(clsid), QStringLiteral("Apartment"));
-    for (const QString& ext : {QStringLiteral(".vek"), QStringLiteral(".vte")})
-        classes.setValue(QStringLiteral("%1/ShellEx/%2/.").arg(ext, handler), clsid);
+    auto server = [&](const QString& clsid, const QString& name) {
+        classes.setValue(QStringLiteral("CLSID/%1/.").arg(clsid), name);
+        classes.setValue(QStringLiteral("CLSID/%1/InprocServer32/.").arg(clsid), native);
+        classes.setValue(QStringLiteral("CLSID/%1/InprocServer32/ThreadingModel").arg(clsid), QStringLiteral("Apartment"));
+    };
+    server(thumbnailClsid, QStringLiteral("TANGENTA-Vorschau"));
+    server(previewClsid, previewName);
+    classes.setValue(QStringLiteral("CLSID/%1/DisplayName").arg(previewClsid), previewName);
+    classes.setValue(QStringLiteral("CLSID/%1/AppID").arg(previewClsid), prevhostAppId);
+    for (const QString& ext : {QStringLiteral(".vek"), QStringLiteral(".vte")}) {
+        classes.setValue(QStringLiteral("%1/ShellEx/%2/.").arg(ext, thumbnailHandler), thumbnailClsid);
+        classes.setValue(QStringLiteral("%1/ShellEx/%2/.").arg(ext, previewHandler), previewClsid);
+    }
     classes.sync();
+    previewHandlers.setValue(previewClsid, previewName);
+    previewHandlers.sync();
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
 #endif
 }
@@ -4140,6 +4365,78 @@ void MainWindow::refreshTableLink(const QString& path)
         statusBar()->showMessage(tr("Verknüpfte Tabelle aktualisiert: %1").arg(QFileInfo(path).fileName()), 6000);
 }
 
+void MainWindow::placePage()
+{
+    PlacePageDialog dialog(m_editor, this);
+    if (dialog.exec() != QDialog::Accepted || dialog.pageId() == InvalidNodeId)
+        return;
+    QString error;
+    if (m_editor.placePage(dialog.sourceFile(), dialog.pageId(), &error) == InvalidNodeId) {
+        QMessageBox::warning(this, tr("Seite platzieren"), error);
+        return;
+    }
+    watchPlacedPages();
+}
+
+void MainWindow::watchPlacedPages()
+{
+    if (!m_placedWatcher) {
+        m_placedWatcher = new QFileSystemWatcher(this);
+        connect(m_placedWatcher, &QFileSystemWatcher::fileChanged, this, [this](const QString& path) {
+            // Speichern ersetzt die Datei (Hilfsdatei, dann umbenennen): kurz warten, neu laden, wieder beobachten
+            QTimer::singleShot(400, this, [this, path] {
+                if (m_editor.refreshPlacedPages())
+                    statusBar()->showMessage(tr("Platzierte Seite aktualisiert: %1").arg(QFileInfo(path).fileName()), 6000);
+                watchPlacedPages();
+            });
+        });
+    }
+    const QStringList files = m_editor.placedPageFiles();
+    const QStringList watched = m_placedWatcher->files();
+    for (const QString& path : watched)
+        if (!files.contains(path))
+            m_placedWatcher->removePath(path);
+    for (const QString& path : files)
+        if (QFileInfo::exists(path) && !watched.contains(path))
+            m_placedWatcher->addPath(path);
+}
+
+void MainWindow::editPlacedPageSource(NodeId id)
+{
+    const auto* o = m_editor.document().findAs<PlacedPageObject>(id);
+    if (!o)
+        return;
+    const placed::Source src = m_editor.placedSource(id);
+    if (!o->isExternal()) {
+        // Dieses Dokument: zur Quellseite
+        const int index = src.page ? m_editor.document().pageIndex(src.page->id()) : -1;
+        if (index < 0) {
+            QMessageBox::warning(this, tr("Quelle bearbeiten"), tr("Die Quellseite gibt es in diesem Dokument nicht mehr."));
+            return;
+        }
+        m_editor.setCurrentPageIndex(index);
+        return;
+    }
+    // Andere Datei: in TANGENTA öffnen (oder ihr Fenster nach vorne holen) und zur Seite gehen
+    QString path = src.doc && !src.fromSnapshot ? src.file : QString();
+    if (path.isEmpty())
+        for (const QString& candidate : placed::candidatePaths(*o, m_editor.placedContext().file))
+            if (QFileInfo(candidate).isFile()) {
+                path = candidate;
+                break;
+            }
+    if (path.isEmpty()) {
+        QMessageBox::warning(this, tr("Quelle bearbeiten"),
+                             tr("Die Datei %1 fehlt.").arg(QDir::toNativeSeparators(o->absoluteFile().isEmpty() ? o->file() : o->absoluteFile())));
+        return;
+    }
+    const NodeId page = o->sourcePage();
+    if (!openFile(path))
+        return;
+    if (const int index = m_editor.document().pageIndex(page); index >= 0)
+        m_editor.setCurrentPageIndex(index);
+}
+
 void MainWindow::importPaths(const QStringList& paths)
 {
     for (const QString& path : paths) {
@@ -4279,6 +4576,7 @@ void MainWindow::convertToBitmap()
         return;
     // In Bitmap konvertieren: Auflösung, transparenter Hintergrund
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("convertToBitmapDialog"));
     dialog.setWindowTitle(tr("In Bitmap konvertieren"));
     auto* form = new QFormLayout(&dialog);
     auto* dpi = new QSpinBox(&dialog);
@@ -4346,6 +4644,7 @@ void MainWindow::addBitmapCommands(QMenu* bitmaps)
         };
         EffectDialog dialog(tr("Bitmap-Farbmaske"), image->image(), {ColorSpec{tr("Farbe ausblenden:"), Color(255, 255, 255)}},
                             {SliderSpec{tr("Toleranz (%):"), 0, 100, 10}}, mask, this);
+        dialog.setProperty("helpTopic", QStringLiteral("dlg-color-mask"));
         if (dialog.exec() == QDialog::Accepted)
             applyImageEffect(tr("Bitmap-Farbmaske"), [mask, v = dialog.values(), c = dialog.colors()](const QImage& i) { return mask(i, v, c); });
     });
@@ -4360,6 +4659,7 @@ void MainWindow::addBitmapCommands(QMenu* bitmaps)
             return;
         const QImage pixels = image->image();
         QDialog dialog(this);
+        dialog.setObjectName(QStringLiteral("resampleBitmapDialog"));
         dialog.setWindowTitle(tr("Bitmap neu aufbauen"));
         auto* form = new QFormLayout(&dialog);
         const double mmW = image->size().width();
@@ -4502,13 +4802,11 @@ bool MainWindow::prepareTextInsertion(bool allowNew)
         id = texts.first()->id();
     } else if (allowNew) {
         auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
-        text->setPlainText(QString(), m_editor.shapeDefaults().artisticText);
+        text->setPlainText(QString(), m_editor.textDefaults(TextObject::Kind::Artistic));
+        m_editor.prepareNewText(*text);
         const QSizeF page = m_editor.currentPage().size();
         text->setTransform(QTransform::fromTranslate(page.width() / 2.0 - 10.0, page.height() - 12.0));
-        Style ink;
-        ink.fill = Fill::solid(Color(0, 0, 0));
-        ink.stroke.reset();
-        text->setStyle(ink);
+        text->setStyle(m_editor.newTextStyle());
         id = m_editor.addObject(std::move(text), tr("Text"));
     }
     if (id == InvalidNodeId)
@@ -4553,7 +4851,7 @@ void MainWindow::fillTextInsertMenu(QMenu* menu)
     menu->addAction(icon(QStringLiteral("text-bullets")), tr("&Inhaltsverzeichnis …"), this, [this] { showTableOfContentsDialog(); });
     menu->addSeparator();
     menu->addAction(icon(QStringLiteral("page-number")), tr("Seitenzahl auf &allen Seiten"), this,
-                    [this] { m_editor.insertPageNumber(true, m_editor.shapeDefaults().artisticText); });
+                    [this] { m_editor.insertPageNumber(true, m_editor.textDefaults(TextObject::Kind::Artistic)); });
     menu->addAction(icon(QStringLiteral("page-number")), tr("Seiten&zahl"), this, [this, &tool] {
         if (prepareTextInsertion(true))
             tool.insertField(TextObject::kPageNumberField);
@@ -4631,6 +4929,7 @@ void MainWindow::createTableMenu()
     QMenu* menu = menuBar()->addMenu(tr("Ta&belle"));
     menu->addAction(icon(QStringLiteral("tool-table")), tr("&Neue Tabelle erstellen …"), this, [this] {
         QDialog dialog(this);
+        dialog.setObjectName(QStringLiteral("newTableDialog"));
         dialog.setWindowTitle(tr("Neue Tabelle erstellen"));
         auto* form = new QFormLayout(&dialog);
         auto* rows = new QSpinBox(&dialog);
@@ -4865,6 +5164,7 @@ void MainWindow::bevelDialog()
     if (!bevel.isActive())
         bevel.style = Bevel::Style::Soft;
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("bevelDialog"));
     dialog.setWindowTitle(tr("Abschrägung"));
     auto* form = new QFormLayout(&dialog);
     auto* style = new QComboBox(&dialog);
@@ -4915,6 +5215,7 @@ void MainWindow::multiDuplicate()
         return;
     // Vielfach duplizieren: Anzahl und Versatz je Kopie
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("multiDuplicateDialog"));
     dialog.setWindowTitle(tr("Vielfach duplizieren"));
     auto* form = new QFormLayout(&dialog);
     auto* count = new QSpinBox(&dialog);
@@ -4945,6 +5246,7 @@ void MainWindow::multiDuplicate()
 void MainWindow::copyPropertiesDialog()
 {
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("copyPropertiesDialog"));
     dialog.setWindowTitle(tr("Eigenschaften kopieren"));
     auto* layout = new QVBoxLayout(&dialog);
     auto* pen = new QCheckBox(tr("Umrissstift (Breite, Linienstil, Pfeile)"), &dialog);
@@ -4971,6 +5273,7 @@ void MainWindow::copyPropertiesDialog()
 void MainWindow::findObjectsDialog()
 {
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("findObjectsDialog"));
     dialog.setWindowTitle(tr("Objekte suchen"));
     auto* form = new QFormLayout(&dialog);
     auto* type = new QComboBox(&dialog);
@@ -5013,6 +5316,7 @@ void MainWindow::findObjectsDialog()
 void MainWindow::replaceTextDialog()
 {
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("replaceTextDialog"));
     dialog.setWindowTitle(tr("Text ersetzen"));
     auto* form = new QFormLayout(&dialog);
     auto* find = new QLineEdit(&dialog);
@@ -5058,8 +5362,10 @@ void MainWindow::showAlignDialog(int tab)
 void MainWindow::exportFile()
 {
     QSettings settings;
-    const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
-    const QString dir = settings.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
+    // Name wie beim Speichern, Ordner: im Projekt «Ausgabe», sonst der zuletzt verwendete
+    const QString suggestion = suggestedExportPath(QStringLiteral("x"));
+    const QString base = QFileInfo(suggestion).completeBaseName();
+    const QString dir = QFileInfo(suggestion).absolutePath();
     // Formate wie im klassischen Dialog "Exportieren"; die erste Endung gilt, wenn keine eingetippt wurde
     const QList<std::pair<QString, QStringList>> formats{
         {tr("PDF – Adobe Portable Document Format"), {QStringLiteral("pdf")}},
@@ -5110,7 +5416,7 @@ void MainWindow::exportFile()
     if (suffix == QLatin1String("html") || suffix == QLatin1String("htm")) {
         QApplication::setOverrideCursor(Qt::WaitCursor);
         busy::Scope busy(tr("Wird exportiert: %1 …").arg(QFileInfo(path).fileName()));
-        ok = output::exportHtml(*m_canvas, path, base, &error);
+        ok = output::exportHtml(*m_canvas, path, documentBaseName(), &error);
     } else {
         const bool bitmap = output::imageExportSuffixes().contains(suffix == QLatin1String("jpeg") ? QStringLiteral("jpg")
                                                                     : suffix == QLatin1String("tiff") ? QStringLiteral("tif") : suffix);
@@ -5184,6 +5490,7 @@ bool MainWindow::exportGlyph(const QString& path)
         }
     }
     QDialog dialog(this);
+    dialog.setObjectName(QStringLiteral("exportGlyphDialog"));
     dialog.setWindowTitle(tr("Als Schriftzeichen exportieren"));
     auto* form = new QFormLayout(&dialog);
     auto* family = new QLineEdit(existing && !existing->family.isEmpty() ? existing->family : QFileInfo(path).completeBaseName(), &dialog);
@@ -5240,13 +5547,11 @@ bool MainWindow::exportGlyph(const QString& path)
 
 void MainWindow::sharePdf()
 {
+    if (!confirmCiBeforeExport()) // CI-Prüfung als Warnung (ROKA 07.12.2026)
+        return;
     QSettings settings;
-    const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
-    // Ordner: zuletzt verwendet, sonst der Ordner der Zeichnung, sonst «Dokumente» (nicht der Benutzerordner mit .cache usw.)
-    QString dir = settings.value(QStringLiteral("files/exportDir")).toString();
-    if (dir.isEmpty() || !QFileInfo(dir).isDir())
-        dir = m_editor.filePath().isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) : QFileInfo(m_editor.filePath()).absolutePath();
-    PdfSaveDialog dialog(*m_canvas, QDir(dir).filePath(base + QStringLiteral(".pdf")), this);
+    // Name wie beim Speichern; Ordner: im Projekt «Ausgabe», sonst zuletzt verwendet bzw. der Ordner der Zeichnung
+    PdfSaveDialog dialog(*m_canvas, suggestedExportPath(QStringLiteral("pdf")), this);
     if (dialog.exec() != QDialog::Accepted || dialog.selectedFiles().isEmpty())
         return;
     QString path = dialog.selectedFiles().first();
@@ -5319,10 +5624,8 @@ bool MainWindow::writePdf(const QString& path, const PdfSettings& settings)
 void MainWindow::publishHtml()
 {
     QSettings settings;
-    const QString base = m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName();
-    const QString dir = settings.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
-    QString path = QFileDialog::getSaveFileName(this, tr("Im Web veröffentlichen"),
-                                                QDir(dir).filePath(base + QStringLiteral(".html")), tr("HTML (*.html *.htm)"));
+    QString path = QFileDialog::getSaveFileName(this, tr("Im Web veröffentlichen"), suggestedExportPath(QStringLiteral("html")),
+                                                tr("HTML (*.html *.htm)"));
     if (path.isEmpty())
         return;
     if (const QString suffix = QFileInfo(path).suffix().toLower(); suffix != QLatin1String("html") && suffix != QLatin1String("htm"))
@@ -5332,7 +5635,7 @@ void MainWindow::publishHtml()
     bool ok = false;
     {
         busy::Scope busy(tr("Wird exportiert: %1 …").arg(QFileInfo(path).fileName()));
-        ok = output::exportHtml(*m_canvas, path, base, &error);
+        ok = output::exportHtml(*m_canvas, path, documentBaseName(), &error);
     }
     if (!ok)
         QMessageBox::warning(this, tr("Im Web veröffentlichen"), error);
@@ -5343,7 +5646,7 @@ void MainWindow::publishHtml()
 void MainWindow::printDocument()
 {
     QPrinter printer(QPrinter::HighResolution);
-    printer.setDocName(m_editor.filePath().isEmpty() ? tr("Unbenannt") : QFileInfo(m_editor.filePath()).completeBaseName());
+    printer.setDocName(documentBaseName());
     QPrintDialog dialog(&printer, this);
     dialog.setOption(QAbstractPrintDialog::PrintCurrentPage, true);
     dialog.setOption(QAbstractPrintDialog::PrintPageRange, true);
@@ -5380,6 +5683,7 @@ void MainWindow::printPreview()
 {
     QPrinter printer(QPrinter::HighResolution);
     QPrintPreviewDialog dialog(&printer, this);
+    dialog.setObjectName(QStringLiteral("printPreviewDialog"));
     dialog.setWindowTitle(tr("Druckvorschau"));
     const QList<int> pages = Options::instance().flag(QStringLiteral("global/print/currentOnly"))
                                  ? QList<int>{m_editor.currentPageIndex()}
@@ -5446,12 +5750,18 @@ bool MainWindow::openFile(const QString& path)
             window->setProperty("sourceName", name);
         updateTitle();
         statusBar()->showMessage(tr("Neues Dokument aus der Vorlage «%1». Die Vorlage selbst bleibt unverändert.").arg(name), 8000);
+        // Im Projekt: das Projekt-CI gilt auch für Dokumente aus Vorlagen (ohne eigenes CI)
+        if (!m_editor.hasCi())
+            applyProjectCi();
+        else
+            checkCiUpdate();
         holdBusyUntilPainted(tr("Seite wird aufgebaut …"));
         return true;
     }
     const QString notice = doc->loadNotice();
     showDocument(std::move(doc), path);
     rememberLastFile(path);
+    checkCiUpdate(); // neuerer Stand des verknüpften CI → Hinweisleiste
     // Bilder werden erst beim ersten Zeichnen dekodiert: bis dahin Sanduhr und Anzeige behalten
     holdBusyUntilPainted(tr("Seite wird aufgebaut …"));
     if (!notice.isEmpty()) // z.B. doppelte Ids repariert (Fehlerbericht 05.12.)
@@ -5619,11 +5929,9 @@ bool MainWindow::pasteFromClipboard(const QString& format)
         QString text = mime->text();
         text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
         auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
-        t->setPlainText(text.trimmed(), m_editor.shapeDefaults().artisticText);
-        Style style;
-        style.fill = Fill::solid(Color(0, 0, 0));
-        style.stroke.reset();
-        t->setStyle(style);
+        t->setPlainText(text.trimmed(), m_editor.textDefaults(TextObject::Kind::Artistic));
+        m_editor.prepareNewText(*t);
+        t->setStyle(m_editor.newTextStyle());
         const QRectF b = t->boundingRect();
         const QPointF c = QRectF(QPointF(0, 0), m_editor.currentPage().size()).center();
         t->setTransform(QTransform::fromTranslate(c.x() - b.center().x(), c.y() - b.center().y()));
@@ -5718,6 +6026,10 @@ bool MainWindow::saveAsTemplate(const QString& given)
     }
     if (QFileInfo(path).suffix().toLower() != QLatin1String(io::TemplateSuffix))
         path += QLatin1Char('.') + QLatin1String(io::TemplateSuffix);
+    // Titel aus dem Manifest der Vorlage gehört zu ihrem Dateinamen: unter neuem Namen zeigt der Dialog wieder den
+    // Dateinamen (die Sprache bleibt)
+    if (QFileInfo(path).completeBaseName() != documentBaseName())
+        m_editor.document().setTemplateTitle(QString());
     QString error;
     bool saved = false;
     {
@@ -5797,11 +6109,62 @@ void MainWindow::showHelp(const QString& topic)
     HelpWindow::open(this, topic);
 }
 
-QString MainWindow::helpTopic() const
+const QHash<QString, QString>& MainWindow::dialogHelpTopics()
 {
-    // Dialoge nach Klasse, Andockfenster nach Name, sonst das Werkzeug der Zeichenfläche
+    // Dialoge nach Klasse, ad-hoc-Dialoge (QDialog ohne eigene Klasse) nach objectName
     static const QHash<QString, QString> dialogs{
         {QStringLiteral("vek::CutoutAssistant"), QStringLiteral("dlg-cutout-assistant")},
+        // «?»-Knopf (08.12.): alle übrigen Dialogklassen und die ad-hoc-Dialoge nach objectName
+        {QStringLiteral("vek::AiArtDialog"), QStringLiteral("dlg-ai-art")},
+        {QStringLiteral("vek::AiExpandDialog"), QStringLiteral("dlg-ai-expand")},
+        {QStringLiteral("vek::AiImageDialog"), QStringLiteral("dlg-ai-image")},
+        {QStringLiteral("vek::UpscaleDialog"), QStringLiteral("dlg-ai-upscale")},
+        {QStringLiteral("vek::AiProgressWindow"), QStringLiteral("ai-progress")},
+        {QStringLiteral("vek::OptionsDialog"), QStringLiteral("dlg-options")},
+        {QStringLiteral("vek::FontInstallDialog"), QStringLiteral("dlg-fonts")},
+        {QStringLiteral("vek::CrossRefDialog"), QStringLiteral("dlg-cross-reference")},
+        {QStringLiteral("vek::TocDialog"), QStringLiteral("toc")},
+        {QStringLiteral("vek::StyleDialog"), QStringLiteral("dlg-style")},
+        {QStringLiteral("vek::TemplateDialog"), QStringLiteral("dlg-templates")},
+        {QStringLiteral("vek::TableImportDialog"), QStringLiteral("dlg-table-import")},
+        {QStringLiteral("vek::MaterialDownloadDialog"), QStringLiteral("dlg-material-download")},
+        {QStringLiteral("vek::ImagePreviewDialog"), QStringLiteral("dlg-bitmap-effects")},
+        {QStringLiteral("vek::FrameDialog"), QStringLiteral("fx-creative-frame")},
+        {QStringLiteral("vek::CylinderDialog"), QStringLiteral("fx-3d-cylinder")},
+        {QStringLiteral("vek::PageCurlDialog"), QStringLiteral("fx-3d-pagecurl")},
+        {QStringLiteral("vek::SampleTargetDialog"), QStringLiteral("fx-adjust-sampletarget")},
+        {QStringLiteral("vek::SelectiveColorDialog"), QStringLiteral("fx-adjust-selectivecolor")},
+        {QStringLiteral("vek::ReplaceColorsDialog"), QStringLiteral("fx-adjust-replacecolors")},
+        {QStringLiteral("vek::ChannelMixerDialog"), QStringLiteral("fx-adjust-channelmixer")},
+        {QStringLiteral("vek::PhotoMosaicDialog"), QStringLiteral("dlg-photo-mosaic")},
+        {QStringLiteral("vek::PointillizeDialog"), QStringLiteral("dlg-pointillize")},
+        {QStringLiteral("newDocumentDialog"), QStringLiteral("dlg-new-document")},
+        {QStringLiteral("newLanguageDialog"), QStringLiteral("dlg-new-language")},
+        {QStringLiteral("importPagesDialog"), QStringLiteral("dlg-import-pages")},
+        {QStringLiteral("convertToBitmapDialog"), QStringLiteral("dlg-convert-bitmap")},
+        {QStringLiteral("resampleBitmapDialog"), QStringLiteral("dlg-resample")},
+        {QStringLiteral("newTableDialog"), QStringLiteral("dlg-new-table")},
+        {QStringLiteral("bevelDialog"), QStringLiteral("dlg-bevel")},
+        {QStringLiteral("multiDuplicateDialog"), QStringLiteral("dlg-duplicate")},
+        {QStringLiteral("copyPropertiesDialog"), QStringLiteral("dlg-copy-properties")},
+        {QStringLiteral("findObjectsDialog"), QStringLiteral("dlg-find-objects")},
+        {QStringLiteral("replaceTextDialog"), QStringLiteral("dlg-replace-text")},
+        {QStringLiteral("exportGlyphDialog"), QStringLiteral("dlg-export-glyph")},
+        {QStringLiteral("calibrateRulersDialog"), QStringLiteral("dlg-calibrate-rulers")},
+        {QStringLiteral("labelDialog"), QStringLiteral("dlg-label-custom")},
+        {QStringLiteral("aiAccountDialog"), QStringLiteral("dlg-ai-account")},
+        {QStringLiteral("insertPagesDialog"), QStringLiteral("dlg-insert-pages")},
+        {QStringLiteral("duplicatePageDialog"), QStringLiteral("dlg-duplicate-page")},
+        {QStringLiteral("movePageDialog"), QStringLiteral("dlg-move-page")},
+        {QStringLiteral("remoteLoginDialog"), QStringLiteral("dlg-remote-login")},
+        {QStringLiteral("aboutDialog"), QStringLiteral("dlg-about")},
+        {QStringLiteral("tableWindowDialog"), QStringLiteral("dlg-table-window")},
+        {QStringLiteral("imageViewer"), QStringLiteral("dlg-image-viewer")},
+        {QStringLiteral("printPreviewDialog"), QStringLiteral("dlg-print-preview")},
+        {QStringLiteral("ciFontDialog"), QStringLiteral("dlg-ci-font")},
+        {QStringLiteral("ciVariableDialog"), QStringLiteral("dlg-ci-variable")},
+        {QStringLiteral("ciPageDialog"), QStringLiteral("dlg-ci-page")},
+        {QStringLiteral("ciTakeOverDialog"), QStringLiteral("dlg-ci-take-over")},
         {QStringLiteral("vek::TraceDialog"), QStringLiteral("dlg-trace")},
         {QStringLiteral("vek::ImageSearchDialog"), QStringLiteral("dlg-image-search")},
         {QStringLiteral("vek::ExportDialog"), QStringLiteral("dlg-export")},
@@ -5814,14 +6177,29 @@ QString MainWindow::helpTopic() const
         {QStringLiteral("vek::OutlinePenDialog"), QStringLiteral("dlg-outline-pen")},
         {QStringLiteral("vek::SpellDialog"), QStringLiteral("dlg-spell")},
         {QStringLiteral("vek::QrCodeDialog"), QStringLiteral("dlg-qrcode")},
+        {QStringLiteral("vek::QrBillDialog"), QStringLiteral("dlg-qrbill")},
+        {QStringLiteral("vek::TableCellPicker"), QStringLiteral("dlg-qrbill-cell")},
         {QStringLiteral("vek::FontMatchDialog"), QStringLiteral("dlg-font-match")},
         {QStringLiteral("vek::ImageAdjustDialog"), QStringLiteral("dlg-image-adjust")},
         {QStringLiteral("vek::ToneCurveDialog"), QStringLiteral("dlg-tone-curve")},
         {QStringLiteral("vek::EffectDialog"), QStringLiteral("dlg-bitmap-effects")},
-        {QStringLiteral("vek::AlignDialog"), QStringLiteral("docker-align")},
+        {QStringLiteral("vek::AlignDialog"), QStringLiteral("dlg-align")},
         {QStringLiteral("vek::PrintMergeDialog"), QStringLiteral("dlg-print-merge")},
+        {QStringLiteral("vek::PlacePageDialog"), QStringLiteral("dlg-place-page")},
         {QStringLiteral("vek::TiledClonesDialog"), QStringLiteral("dlg-tiled-clones")},
+        {QStringLiteral("vek::CiEditorDialog"), QStringLiteral("dlg-ci-editor")},
+        {QStringLiteral("vek::CiLinkDialog"), QStringLiteral("dlg-ci-link")},
+        {QStringLiteral("vek::CiCheckDialog"), QStringLiteral("dlg-ci-check")},
+        {QStringLiteral("vek::CiUpdateDialog"), QStringLiteral("dlg-ci-update")},
+        {QStringLiteral("vek::CiColorChooser"), QStringLiteral("dlg-ci-colors")},
+        {QStringLiteral("vek::NewProjectDialog"), QStringLiteral("dlg-new-project")},
     };
+    return dialogs;
+}
+
+const QHash<QString, QString>& MainWindow::dockerHelpTopics()
+{
+    // Andockfenster nach objectName (addDocker)
     static const QHash<QString, QString> dockers{
         {QStringLiteral("objectManager"), QStringLiteral("docker-objects")},
         {QStringLiteral("shaping"), QStringLiteral("docker-shaping")},
@@ -5830,47 +6208,148 @@ QString MainWindow::helpTopic() const
         {QStringLiteral("transform"), QStringLiteral("docker-transform")},
         {QStringLiteral("scripts"), QStringLiteral("docker-script")},
         {QStringLiteral("lens"), QStringLiteral("docker-lens")},
-        {QStringLiteral("envelope"), QStringLiteral("tool-effects")},
+        {QStringLiteral("envelope"), QStringLiteral("docker-envelope")},
         {QStringLiteral("corners"), QStringLiteral("docker-corners")},
         {QStringLiteral("textProperties"), QStringLiteral("docker-text")},
         {QStringLiteral("styles"), QStringLiteral("docker-styles")},
         {QStringLiteral("pathEffects"), QStringLiteral("docker-path-effects")},
-        {QStringLiteral("object3d"), QStringLiteral("docker-3d")},
+        {QStringLiteral("object3d"), QStringLiteral("docker-3d-settings")},
         {QStringLiteral("bitmapEffects"), QStringLiteral("docker-effects")},
         {QStringLiteral("adjustments"), QStringLiteral("docker-adjustments")},
-        {QStringLiteral("artisticMedia"), QStringLiteral("tool-artistic")},
+        {QStringLiteral("artisticMedia"), QStringLiteral("docker-artistic")},
         {QStringLiteral("pages"), QStringLiteral("docker-pages")},
         {QStringLiteral("ai"), QStringLiteral("docker-ai")},
+        {QStringLiteral("projectCi"), QStringLiteral("docker-project-ci")},
     };
-    QWidget* w = QApplication::focusWidget();
-    if (!w)
-        w = QApplication::activeModalWidget() ? QApplication::activeModalWidget() : QApplication::activeWindow();
-    for (QWidget* p = w; p; p = p->parentWidget()) {
-        if (qobject_cast<HelpWindow*>(p))
+    return dockers;
+}
+
+const QList<std::pair<QStringList, QString>>& MainWindow::optionPageHelpTopics()
+{
+    // Seiten des Optionen-Dialogs: Pfad aus denselben Teilen wie in OptionsDialog (jeder Teil für sich übersetzt) -> Kennung.
+    // Knoten ohne eigene Seite zeigen ihre erste Unterseite und springen deshalb dorthin.
+    static const QList<std::pair<QStringList, QString>> pages{
+        {{QStringLiteral("Arbeitsbereich")}, QStringLiteral("opt-ws-general")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Allgemein")}, QStringLiteral("opt-ws-general")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Anzeige")}, QStringLiteral("opt-ws-display")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Bearbeiten")}, QStringLiteral("opt-ws-edit")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/An Objekten ausrichten")}, QStringLiteral("opt-ws-snap")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Dynamische Hilfslinien")}, QStringLiteral("opt-ws-dynamic-guides")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Ausrichtungshilfslinien")}, QStringLiteral("opt-ws-alignment-guides")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Warnungen")}, QStringLiteral("opt-ws-warnings")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Skripte")}, QStringLiteral("opt-ws-scripts")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Speichern")}, QStringLiteral("opt-ws-save")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/SuperTrace")}, QStringLiteral("opt-ws-supertrace")},
+        {{QStringLiteral("Arbeitsbereich"), QStringLiteral("/Plugins")}, QStringLiteral("opt-ws-plugins")},
+        {{QStringLiteral("Arbeitsbereich/Text")}, QStringLiteral("opt-text-frames")},
+        {{QStringLiteral("Arbeitsbereich/Text"), QStringLiteral("/Mengentextrahmen")}, QStringLiteral("opt-text-frames")},
+        {{QStringLiteral("Arbeitsbereich/Text"), QStringLiteral("/Schriften")}, QStringLiteral("opt-text-fonts")},
+        {{QStringLiteral("Arbeitsbereich/Text"), QStringLiteral("/Rechtschreibprüfung")}, QStringLiteral("opt-text-spelling")},
+        {{QStringLiteral("Arbeitsbereich/Text"), QStringLiteral("/Blitzkorrektur")}, QStringLiteral("opt-text-quickcorrect")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette")}, QStringLiteral("opt-tool-dimension")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Bemassung")}, QStringLiteral("opt-tool-dimension")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Formerkennung")}, QStringLiteral("opt-tool-shape-recognition")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/"), QStringLiteral("Freihand/Bezier")}, QStringLiteral("opt-tool-freehand")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Hilfsmittel 'Auswahl'")}, QStringLiteral("opt-tool-pick")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Hilfsmittel 'Ellipse'")}, QStringLiteral("opt-tool-ellipse")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Hilfsmittel 'Radierer'")}, QStringLiteral("opt-tool-eraser")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Hilfsmittel 'Rechteck'")}, QStringLiteral("opt-tool-rectangle")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Hilfsmittel 'Tabelle'")}, QStringLiteral("opt-tool-table")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Hilfsmittel 'Verbindung'")}, QStringLiteral("opt-tool-connector")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Maschenfüllung")}, QStringLiteral("opt-tool-mesh")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Messer")}, QStringLiteral("opt-tool-knife")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Millimeterpapier")}, QStringLiteral("opt-tool-graph-paper")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Spirale")}, QStringLiteral("opt-tool-spiral")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/Winkelmasse")}, QStringLiteral("opt-tool-angular-dimension")},
+        {{QStringLiteral("Arbeitsbereich/Hilfsmittelpalette"), QStringLiteral("/"), QStringLiteral("Zoom/Schwenken")}, QStringLiteral("opt-tool-zoom")},
+        {{QStringLiteral("Arbeitsbereich/Anpassung")}, QStringLiteral("dlg-customize-toolbars")},
+        {{QStringLiteral("Arbeitsbereich/Anpassung"), QStringLiteral("/Befehlsleisten")}, QStringLiteral("dlg-customize-toolbars")},
+        {{QStringLiteral("Arbeitsbereich/Anpassung"), QStringLiteral("/Befehle")}, QStringLiteral("dlg-shortcuts")},
+        {{QStringLiteral("Arbeitsbereich/Anpassung"), QStringLiteral("/Farbpalette")}, QStringLiteral("opt-palette")},
+        {{QStringLiteral("Arbeitsbereich/Anpassung"), QStringLiteral("/Anwendung")}, QStringLiteral("opt-application")},
+        {{QStringLiteral("Dokument")}, QStringLiteral("opt-doc-general")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Allgemein")}, QStringLiteral("opt-doc-general")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Seitengrösse")}, QStringLiteral("opt-doc-page-size")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Layout")}, QStringLiteral("opt-doc-layout")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Etikett")}, QStringLiteral("labels")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Hintergrund")}, QStringLiteral("opt-doc-background")},
+        {{QStringLiteral("Dokument/Hilfslinien")}, QStringLiteral("opt-doc-guides")},
+        {{QStringLiteral("Dokument/Hilfslinien"), QStringLiteral("/Horizontal")}, QStringLiteral("opt-doc-guides-horizontal")},
+        {{QStringLiteral("Dokument/Hilfslinien"), QStringLiteral("/Vertikal")}, QStringLiteral("opt-doc-guides-vertical")},
+        {{QStringLiteral("Dokument/Hilfslinien"), QStringLiteral("/Hilfslinien")}, QStringLiteral("opt-doc-guides-slanted")},
+        {{QStringLiteral("Dokument/Hilfslinien"), QStringLiteral("/Voreinstellungen")}, QStringLiteral("opt-doc-guides-presets")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Gitter")}, QStringLiteral("grid")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Lineale")}, QStringLiteral("rulers")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/Speichern")}, QStringLiteral("opt-doc-save")},
+        {{QStringLiteral("Dokument"), QStringLiteral("/HTML exportieren")}, QStringLiteral("opt-doc-html")},
+        {{QStringLiteral("Global")}, QStringLiteral("opt-print")},
+        {{QStringLiteral("Global"), QStringLiteral("/Drucken")}, QStringLiteral("opt-print")},
+        {{QStringLiteral("Global"), QStringLiteral("/Drucken/Treiberkompatibilität")}, QStringLiteral("opt-print-driver")},
+        {{QStringLiteral("Global"), QStringLiteral("/Bitmap Effects")}, QStringLiteral("opt-bitmap-effects")},
+        {{QStringLiteral("Global"), QStringLiteral("/Vorlagen")}, QStringLiteral("template-folders")},
+        {{QStringLiteral("Global"), QStringLiteral("/QR-Rechnung")}, QStringLiteral("dlg-options-qrbill")},
+        {{QStringLiteral("Global"), QStringLiteral("/Filter")}, QStringLiteral("opt-filters")},
+        {{QStringLiteral("Global"), QStringLiteral("/Filter/Verknüpfen")}, QStringLiteral("opt-associate")},
+        {{QStringLiteral("Global"), QStringLiteral("/Farbe")}, QStringLiteral("opt-color")},
+        {{QStringLiteral("Global"), QStringLiteral("/Bildersuche")}, QStringLiteral("opt-image-search")},
+        {{QStringLiteral("Global"), QStringLiteral("/KI")}, QStringLiteral("dlg-ai-accounts")},
+        {{QStringLiteral("Global"), QStringLiteral("/MCP")}, QStringLiteral("dlg-mcp")},
+        {{QStringLiteral("Global"), QStringLiteral("/3D")}, QStringLiteral("opt-3d")},
+        {{QStringLiteral("Global"), QStringLiteral("/Websuche")}, QStringLiteral("opt-web-search")},
+    };
+    return pages;
+}
+
+QString MainWindow::optionPageHelpTopic(const QString& path)
+{
+    for (const auto& [parts, topic] : optionPageHelpTopics()) {
+        QString translated;
+        for (const QString& part : parts)
+            translated += QCoreApplication::translate("vek::OptionsDialog", part.toUtf8().constData());
+        if (translated == path)
+            return topic;
+    }
+    return {};
+}
+
+QString MainWindow::windowHelpTopic(const QWidget* widget, bool* found)
+{
+    if (found)
+        *found = true;
+    for (const QWidget* p = widget; p; p = p->parentWidget()) {
+        if (qobject_cast<const HelpWindow*>(p))
             return {};
         if (const QString t = p->property("helpTopic").toString(); !t.isEmpty())
             return t;
-        if (auto* options = qobject_cast<OptionsDialog*>(p)) {
-            // Seitennamen in der Übersetzung des Optionen-Dialogs vergleichen
-            const QString path = options->currentPagePath();
-            auto page = [](const char* name) { return QCoreApplication::translate("vek::OptionsDialog", name); };
-            if (path.endsWith(page("/MCP")))
-                return QStringLiteral("dlg-mcp");
-            if (path.endsWith(page("/KI")))
-                return QStringLiteral("dlg-ai-accounts");
-            if (path.endsWith(page("/Befehlsleisten")))
-                return QStringLiteral("dlg-customize-toolbars");
-            if (path.endsWith(page("/Befehle")))
-                return QStringLiteral("dlg-shortcuts");
-            return QStringLiteral("dlg-options");
+        if (auto* options = qobject_cast<const OptionsDialog*>(p)) {
+            // je Seite ein eigener Abschnitt (Kapitel «Optionen im Einzelnen» bzw. Fachkapitel)
+            const QString t = optionPageHelpTopic(options->currentPagePath());
+            return t.isEmpty() ? QStringLiteral("dlg-options") : t;
         }
-        if (const QString t = dialogs.value(QString::fromLatin1(p->metaObject()->className())); !t.isEmpty())
+        if (const QString t = dialogHelpTopics().value(QString::fromLatin1(p->metaObject()->className())); !t.isEmpty())
             return t;
-        if (auto* dock = qobject_cast<QDockWidget*>(p))
-            return dockers.value(dock->objectName());
+        if (qobject_cast<const QDialog*>(p) && !p->objectName().isEmpty())
+            if (const QString t = dialogHelpTopics().value(p->objectName()); !t.isEmpty())
+                return t;
+        if (auto* dock = qobject_cast<const QDockWidget*>(p))
+            return dockerHelpTopics().value(dock->objectName());
         if (p->isWindow())
-            break; // anderes Fenster ohne eigenes Thema: das Werkzeug
+            break; // anderes Fenster ohne eigenes Thema
     }
+    if (found)
+        *found = false;
+    return {};
+}
+
+QString MainWindow::helpTopic() const
+{
+    // Dialoge und Andockfenster mit eigener Kennung, sonst das Werkzeug der Zeichenfläche
+    QWidget* w = QApplication::focusWidget();
+    if (!w)
+        w = QApplication::activeModalWidget() ? QApplication::activeModalWidget() : QApplication::activeWindow();
+    bool found = false;
+    if (const QString t = windowHelpTopic(w, &found); found)
+        return t;
     static const QHash<int, QString> tools{
         {int(ToolId::Pick), QStringLiteral("tool-pick")}, {int(ToolId::Shape), QStringLiteral("tool-shape")},
         {int(ToolId::Smear), QStringLiteral("tool-shape")}, {int(ToolId::Smudge), QStringLiteral("tool-shape")},
@@ -5882,7 +6361,7 @@ QString MainWindow::helpTopic() const
         {int(ToolId::Pan), QStringLiteral("tool-zoom")}, {int(ToolId::Freehand), QStringLiteral("tool-curve")},
         {int(ToolId::Line), QStringLiteral("tool-curve")}, {int(ToolId::Bezier), QStringLiteral("tool-curve")},
         {int(ToolId::LiveSketch), QStringLiteral("tool-livesketch")},
-        {int(ToolId::Rotate3D), QStringLiteral("tool-3d-rotate")},
+        {int(ToolId::Rotate3D), QStringLiteral("docker-3d")},
         {int(ToolId::SmartDrawing), QStringLiteral("tool-curve")}, {int(ToolId::Pen), QStringLiteral("tool-curve")},
         {int(ToolId::BSpline), QStringLiteral("tool-curve")}, {int(ToolId::Polyline), QStringLiteral("tool-curve")},
         {int(ToolId::ThreePointCurve), QStringLiteral("tool-curve")}, {int(ToolId::ArtisticMedia), QStringLiteral("tool-artistic")},
@@ -6127,6 +6606,78 @@ void MainWindow::blendAlongPath()
     m_canvas->setTool(ToolId::Pick);
     m_canvas->pickTool().beginPickTarget([this, id](NodeId path) { m_editor.blendAlongPath(id, path); });
     statusBar()->showMessage(tr("Pfad anklicken, an dem die Überblendung entlang laufen soll"), 8000);
+}
+
+void MainWindow::editObject(NodeId id)
+{
+    const Node* object = m_editor.document().find(id);
+    if (node_cast<PlacedPageObject>(object))
+        editPlacedPageSource(id);
+    else if (node_cast<QrBillObject>(object))
+        editQrBill(id);
+    else if (node_cast<ImageObject>(object)) {
+        m_editor.setSelection({id});
+        editBitmap();
+    } else
+        editQrCode(id);
+}
+
+namespace {
+
+// Sprache der aktuellen Seite (mehrsprachige Dokumente), sonst die Oberflächensprache
+QString billPageLanguage(const Editor& editor)
+{
+    const QString language = editor.document().languageOf(editor.currentPage());
+    return language.isEmpty() ? templatefields::fallbackLanguage() : language;
+}
+
+} // namespace
+
+void MainWindow::openQrBillOptions(QWidget* parent)
+{
+    // Über dem QR-Rechnungs-Dialog: modal, direkt auf der Seite Global > QR-Rechnung
+    OptionsDialog options(m_editor, this, parent);
+    options.selectPage(OptionsDialog::qrBillPagePath());
+    options.exec();
+}
+
+void MainWindow::insertQrBill()
+{
+    QrBillObject sample;
+    // Vorgaben aus Extras › Optionen › Global › QR-Rechnung: Zahlungsempfänger, sobald eingetragen; Währung, Sprache;
+    // eine QR-IBAN verlangt die QR-Referenz
+    const Options& o = Options::instance();
+    const qrbill::Creditor creditor = qrbill::optionsCreditor();
+    sample.setCreditorFromOptions(!creditor.isEmpty());
+    sample.setCurrency(o.integer(QStringLiteral("global/qrbill/currency")) == 1 ? QStringLiteral("EUR") : QStringLiteral("CHF"));
+    sample.setLanguage(qrbill::languages().value(o.integer(QStringLiteral("global/qrbill/language")) - 1));
+    if (const QString iban = qrbill::compact(creditor.account); qrbill::isValidIban(iban) && qrbill::isQrIban(iban))
+        sample.setReferenceType(qrbill::Reference::Qr);
+    QrBillDialog dialog(sample, m_editor.document(), billPageLanguage(m_editor), true, this);
+    dialog.setOptionsOpener([this, &dialog] { openQrBillOptions(&dialog); });
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    auto bill = std::make_unique<QrBillObject>();
+    dialog.applyTo(*bill);
+    // Zahlteil mit Empfangsschein gehört an den unteren Rand der Rechnung
+    const QSizeF page = m_editor.currentPage().size();
+    bill->setTransform(QTransform::fromTranslate((page.width() - QrBillObject::kWidth) / 2.0, page.height() - QrBillObject::kHeight));
+    m_editor.addObject(std::move(bill), tr("QR-Rechnung einfügen"));
+}
+
+void MainWindow::editQrBill(NodeId id)
+{
+    const auto* bill = node_cast<QrBillObject>(m_editor.document().find(id));
+    if (!bill)
+        return;
+    QrBillDialog dialog(*bill, m_editor.document(), billPageLanguage(m_editor), false, this);
+    dialog.setOptionsOpener([this, &dialog] { openQrBillOptions(&dialog); });
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+    m_editor.modifyObject(id, [&dialog](DrawObject& o) {
+        if (auto* target = node_cast<QrBillObject>(&o))
+            dialog.applyTo(*target);
+    }, tr("QR-Rechnung bearbeiten"));
 }
 
 void MainWindow::editQrCode(NodeId id)

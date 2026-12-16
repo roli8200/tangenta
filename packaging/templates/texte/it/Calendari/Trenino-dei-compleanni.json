@@ -1,0 +1,1259 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Kalender/Geburtstagszug-Kalender.vte",
+  "sourceHash": "3736a75f2d848b91",
+  "language": "it",
+  "title": {
+    "source": "Geburtstagszug (immerwährender Geburtstagskalender)",
+    "translation": "Trenino dei compleanni (calendario perpetuo)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 30 pt fett #D94848"
+      ],
+      "source": [
+        "Unser Geburtstagszug"
+      ],
+      "translation": [
+        "Il trenino dei compleanni"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 13 pt #2E3440"
+      ],
+      "source": [
+        "Kindergarten Wiesenweg · Wer hat wann Geburtstag?"
+      ],
+      "translation": [
+        "Asilo Prato Fiorito · Quando compi gli anni?"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Lok Schrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 9 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kita"
+      ],
+      "translation": [
+        "Asilo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/126/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Januar",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #4C8FD6"
+      ],
+      "source": [
+        "Januar"
+      ],
+      "translation": [
+        "Gennaio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Februar",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #8E6CCF"
+      ],
+      "source": [
+        "Februar"
+      ],
+      "translation": [
+        "Febbraio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/157/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat März",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #4CB58A"
+      ],
+      "source": [
+        "März"
+      ],
+      "translation": [
+        "Marzo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/181/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/182/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/198/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat April",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #F2B230"
+      ],
+      "source": [
+        "April"
+      ],
+      "translation": [
+        "Aprile"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/205/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/206/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/222/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Mai",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #E8708A"
+      ],
+      "source": [
+        "Mai"
+      ],
+      "translation": [
+        "Maggio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/229/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/230/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/246/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Juni",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #F08A3C"
+      ],
+      "source": [
+        "Juni"
+      ],
+      "translation": [
+        "Giugno"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/253/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/254/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/270/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Juli",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #E5533D"
+      ],
+      "source": [
+        "Juli"
+      ],
+      "translation": [
+        "Luglio"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/277/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/278/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/294/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat August",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #2FA7B8"
+      ],
+      "source": [
+        "August"
+      ],
+      "translation": [
+        "Agosto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/301/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/302/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/318/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat September",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 9.6 pt fett #C08A3E"
+      ],
+      "source": [
+        "September"
+      ],
+      "translation": [
+        "Settembre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/325/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/326/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/342/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Oktober",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #D9653B"
+      ],
+      "source": [
+        "Oktober"
+      ],
+      "translation": [
+        "Ottobre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/349/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/350/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/366/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat November",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #7A8B9C"
+      ],
+      "source": [
+        "November"
+      ],
+      "translation": [
+        "Novembre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/373/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/374/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/390/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Monat Dezember",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #3F6FB5"
+      ],
+      "source": [
+        "Dezember"
+      ],
+      "translation": [
+        "Dicembre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/397/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/398/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Hinweis Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Patrick Hand 7.5 pt #A2A9B4"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/411/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Schild Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 13 pt fett #D94848"
+      ],
+      "source": [
+        "Hoch soll"
+      ],
+      "translation": [
+        "Tanti"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/412/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Geburtstagszug",
+      "object": "Schild Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 13 pt fett #D94848"
+      ],
+      "source": [
+        "es leben!"
+      ],
+      "translation": [
+        "auguri!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Geburtstagszug",
+      "kind": "name",
+      "page": 1,
+      "source": "Geburtstagszug",
+      "translation": "Trenino dei compleanni",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Wiese",
+      "kind": "name",
+      "page": 1,
+      "source": "Wiese",
+      "translation": "Prato",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelfläche",
+      "translation": "Riquadro titolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gleis 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Gleis 1",
+      "translation": "Binario 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schwelle",
+      "kind": "name",
+      "page": 1,
+      "source": "Schwelle",
+      "translation": "Traversina",
+      "info": "Rechteck (84×)"
+    },
+    {
+      "key": "name/Gleis 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Gleis 2",
+      "translation": "Binario 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lokomotive",
+      "kind": "name",
+      "page": 1,
+      "source": "Lokomotive",
+      "translation": "Locomotiva",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kessel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kessel",
+      "translation": "Caldaia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Führerhaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Führerhaus",
+      "translation": "Cabina",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dach",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach",
+      "translation": "Tetto",
+      "info": "Rechteck (13×)"
+    },
+    {
+      "key": "name/Fenster",
+      "kind": "name",
+      "page": 1,
+      "source": "Fenster",
+      "translation": "Finestrino",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kamin",
+      "kind": "name",
+      "page": 1,
+      "source": "Kamin",
+      "translation": "Fumaiolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kaminrand",
+      "kind": "name",
+      "page": 1,
+      "source": "Kaminrand",
+      "translation": "Bordo del fumaiolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Dampfwolke {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Dampfwolke {}",
+      "translation": "Nuvola di vapore {}",
+      "info": "Namensmuster für 3 Objekte (Dampfwolke 1 … Dampfwolke 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kesselband {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kesselband {}",
+      "translation": "Fascia caldaia {}",
+      "info": "Namensmuster für 3 Objekte (Kesselband 1 … Kesselband 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Umlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Umlauf",
+      "translation": "Passerella",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Laterne",
+      "kind": "name",
+      "page": 1,
+      "source": "Laterne",
+      "translation": "Lanterna",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Puffer",
+      "kind": "name",
+      "page": 1,
+      "source": "Puffer",
+      "translation": "Respingente",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Lok Schrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Lok Schrift",
+      "translation": "Scritta locomotiva",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rad",
+      "kind": "name",
+      "page": 1,
+      "source": "Rad",
+      "translation": "Ruota",
+      "info": "Gruppe, Ellipse (54×)"
+    },
+    {
+      "key": "name/Radkappe",
+      "kind": "name",
+      "page": 1,
+      "source": "Radkappe",
+      "translation": "Coprimozzo",
+      "info": "Ellipse (27×)"
+    },
+    {
+      "key": "name/Achse",
+      "kind": "name",
+      "page": 1,
+      "source": "Achse",
+      "translation": "Asse",
+      "info": "Ellipse (27×)"
+    },
+    {
+      "key": "name/Wagen Januar",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Januar",
+      "translation": "Vagone gennaio",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Wagenkasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagenkasten",
+      "translation": "Cassa del vagone",
+      "info": "Rechteck (12×)"
+    },
+    {
+      "key": "name/Dachschatten",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachschatten",
+      "translation": "Ombra del tetto",
+      "info": "Rechteck (12×)"
+    },
+    {
+      "key": "name/Namensfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Namensfeld",
+      "translation": "Riquadro nomi",
+      "info": "Rechteck (12×)"
+    },
+    {
+      "key": "name/Monatsschild",
+      "kind": "name",
+      "page": 1,
+      "source": "Monatsschild",
+      "translation": "Targhetta del mese",
+      "info": "Rechteck (12×)"
+    },
+    {
+      "key": "name/Monat Januar",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Januar",
+      "translation": "Mese gennaio",
+      "info": "Text"
+    },
+    {
+      "key": "names/Namenszeile {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Namenszeile {}",
+      "translation": "Riga nome {}",
+      "info": "Namensmuster für 72 Objekte (Namenszeile 1 … Namenszeile 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Hinweis Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Name",
+      "translation": "Indicazione nome",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Hinweis Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Datum",
+      "translation": "Indicazione data",
+      "info": "Text (12×)"
+    },
+    {
+      "key": "name/Kupplung",
+      "kind": "name",
+      "page": 1,
+      "source": "Kupplung",
+      "translation": "Aggancio",
+      "info": "Rechteck (11×)"
+    },
+    {
+      "key": "name/Wagen Februar",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Februar",
+      "translation": "Vagone febbraio",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat Februar",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Februar",
+      "translation": "Mese febbraio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen März",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen März",
+      "translation": "Vagone marzo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat März",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat März",
+      "translation": "Mese marzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen April",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen April",
+      "translation": "Vagone aprile",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat April",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat April",
+      "translation": "Mese aprile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen Mai",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Mai",
+      "translation": "Vagone maggio",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat Mai",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Mai",
+      "translation": "Mese maggio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen Juni",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Juni",
+      "translation": "Vagone giugno",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat Juni",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Juni",
+      "translation": "Mese giugno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen Juli",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Juli",
+      "translation": "Vagone luglio",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat Juli",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Juli",
+      "translation": "Mese luglio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen August",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen August",
+      "translation": "Vagone agosto",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat August",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat August",
+      "translation": "Mese agosto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen September",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen September",
+      "translation": "Vagone settembre",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat September",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat September",
+      "translation": "Mese settembre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen Oktober",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Oktober",
+      "translation": "Vagone ottobre",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat Oktober",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Oktober",
+      "translation": "Mese ottobre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen November",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen November",
+      "translation": "Vagone novembre",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat November",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat November",
+      "translation": "Mese novembre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wagen Dezember",
+      "kind": "name",
+      "page": 1,
+      "source": "Wagen Dezember",
+      "translation": "Vagone dicembre",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Monat Dezember",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Dezember",
+      "translation": "Mese dicembre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kupplung Lok",
+      "kind": "name",
+      "page": 1,
+      "source": "Kupplung Lok",
+      "translation": "Aggancio locomotiva",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bahnhofsschild",
+      "kind": "name",
+      "page": 1,
+      "source": "Bahnhofsschild",
+      "translation": "Cartello della stazione",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Pfosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfosten",
+      "translation": "Palo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schild",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild",
+      "translation": "Cartello",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schild Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Zeile 1",
+      "translation": "Cartello riga 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schild Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Zeile 2",
+      "translation": "Cartello riga 2",
+      "info": "Text"
+    }
+  ]
+}

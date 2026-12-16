@@ -1,0 +1,306 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/LinkedIn-Banner-IT-Beratung.vte",
+  "sourceHash": "a8cec9968c451dbd",
+  "language": "en",
+  "title": {
+    "source": "LinkedIn-Banner IT-Beratung",
+    "translation": "LinkedIn banner for an IT consultant"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display SemiBold 15 pt Sperrung 250 #2EC4B6"
+      ],
+      "source": [
+        "KLARSICHT IT-BERATUNG"
+      ],
+      "translation": [
+        "CLEARVIEW IT CONSULTING"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Black 43.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Digitalisierung, die im"
+      ],
+      "translation": [
+        "Digitalisation that"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Black 43.5 pt #9FF0E5"
+      ],
+      "source": [
+        "Betrieb ankommt."
+      ],
+      "translation": [
+        "works in practice."
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Thema 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Medium 16.5 pt #AFC0D6"
+      ],
+      "source": [
+        "Prozesse"
+      ],
+      "translation": [
+        "Workflow"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Thema 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Medium 16.5 pt #AFC0D6"
+      ],
+      "source": [
+        "Cloud-Lösungen"
+      ],
+      "translation": [
+        "Cloud solutions"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Thema 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Medium 16.5 pt #AFC0D6"
+      ],
+      "source": [
+        "IT-Sicherheit"
+      ],
+      "translation": [
+        "Cybersecurity"
+      ],
+      "align": "center",
+      "tracking": -30
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Thema 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display Medium 16.5 pt #AFC0D6"
+      ],
+      "source": [
+        "Schulungen"
+      ],
+      "translation": [
+        "Training"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display SemiBold 14.25 pt #FFFFFF"
+      ],
+      "source": [
+        "www.klarsicht-it.ch  ·  031 555 42 10"
+      ],
+      "translation": [
+        "www.clearview-it.ch  ·  +41 31 555 42 10"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Banner",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display SemiBold 16.5 pt #FF3B30"
+      ],
+      "source": [
+        "Profilbild"
+      ],
+      "translation": [
+        "Profile photo"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Banner",
+      "kind": "name",
+      "page": 1,
+      "source": "Banner",
+      "translation": "Banner",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Design",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Linien",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Linien",
+      "translation": "Lines image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunklung Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung Text",
+      "translation": "Text shade",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Rule",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Brand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "names/Thema {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Thema {}",
+      "translation": "Topic {}",
+      "info": "Namensmuster für 4 Objekte (Thema 1 … Thema 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Punkt {}",
+      "translation": "Dot {}",
+      "info": "Namensmuster für 3 Objekte (Punkt 1 … Punkt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Profilbild (druckt nicht)",
+      "kind": "name",
+      "page": 1,
+      "source": "Profilbild (druckt nicht)",
+      "translation": "Profile photo (does not print)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Profilbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Profilbild",
+      "translation": "Profile photo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    }
+  ]
+}

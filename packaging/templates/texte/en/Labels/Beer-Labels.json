@@ -1,0 +1,913 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Etiketten/Bieretiketten-Hopfenstich.vte",
+  "sourceHash": "ba763cfbd9e24726",
+  "language": "en",
+  "title": {
+    "source": "Bieretiketten",
+    "translation": "Beer labels"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/2/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Bogentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 10 pt Sperrung 60 #221C16"
+      ],
+      "source": [
+        "Bieretiketten Brauerei Hopfenstich"
+      ],
+      "translation": [
+        "Beer labels – Hopfield Brewery"
+      ]
+    },
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Bogenhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Courier Prime 6.5 pt #6A5F52"
+      ],
+      "source": [
+        "Front 88 × 112 mm · Rücken 88 × 56 mm · Farben je Sorte im Grund und Band"
+      ],
+      "translation": [
+        "Front 88 × 112 mm · Back 88 × 56 mm · Colours per beer in background and band"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brauerei",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7 pt Sperrung 400 #F8F1E0"
+      ],
+      "source": [
+        "BRAUEREI"
+      ],
+      "translation": [
+        "BREWERY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brauerei Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 15 pt #F8F1E0"
+      ],
+      "source": [
+        "Hopfenstich"
+      ],
+      "translation": [
+        "Hopfield"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 5.5 pt Sperrung 250 #F8F1E0"
+      ],
+      "source": [
+        "TALWIESE · SEIT 2014"
+      ],
+      "translation": [
+        "TALWIESE · SINCE 2014"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sorte",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 17 pt #F8F1E0"
+      ],
+      "source": [
+        "HELLES"
+      ],
+      "translation": [
+        "HELLES"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 6.5 pt Sperrung 180 #F8F1E0"
+      ],
+      "source": [
+        "LAGERBIER · HELL"
+      ],
+      "translation": [
+        "LAGER · PALE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Alkohol und Menge",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7.5 pt Sperrung 120 #F8F1E0"
+      ],
+      "source": [
+        "4,8 % VOL  ·  33 CL"
+      ],
+      "translation": [
+        "4.8 % VOL  ·  33 CL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7.5 pt Sperrung 150 #F8F1E0"
+      ],
+      "source": [
+        "HOPFENSTICH HELLES"
+      ],
+      "translation": [
+        "HOPFIELD HELLES"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #221C16"
+      ],
+      "source": [
+        "Zutaten: Wasser, Gerstenmalz, Hopfen, Hefe."
+      ],
+      "translation": [
+        "Ingredients: water, barley malt, hops, yeast."
+      ]
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt fett #221C16"
+      ],
+      "source": [
+        "Alkohol 4,8 % vol · Inhalt 33 cl"
+      ],
+      "translation": [
+        "Alcohol 4.8 % vol · Contents 33 cl"
+      ]
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #6A5F52"
+      ],
+      "source": [
+        "Kühl und dunkel lagern. Mindestens haltbar bis: siehe Flaschenhals."
+      ],
+      "translation": [
+        "Store in a cool, dark place. Best before: see bottle neck."
+      ]
+    },
+    {
+      "key": "text/21/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #6A5F52"
+      ],
+      "source": [
+        "Brauerei Hopfenstich GmbH, Mühleweg 4, 8999 Talwiese"
+      ],
+      "translation": [
+        "Hopfield Brewery GmbH, Mühleweg 4, 8999 Talwiese"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brautag Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 5.5 pt Sperrung 100 #6A5F52"
+      ],
+      "source": [
+        "Brautag"
+      ],
+      "translation": [
+        "Brewed on"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brauerei",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7 pt Sperrung 400 #F8F1E0"
+      ],
+      "source": [
+        "BRAUEREI"
+      ],
+      "translation": [
+        "BREWERY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brauerei Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 15 pt #F8F1E0"
+      ],
+      "source": [
+        "Hopfenstich"
+      ],
+      "translation": [
+        "Hopfield"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 5.5 pt Sperrung 250 #F8F1E0"
+      ],
+      "source": [
+        "TALWIESE · SEIT 2014"
+      ],
+      "translation": [
+        "TALWIESE · SINCE 2014"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sorte",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 17 pt #F8F1E0"
+      ],
+      "source": [
+        "AMBER"
+      ],
+      "translation": [
+        "AMBER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 6.5 pt Sperrung 180 #F8F1E0"
+      ],
+      "source": [
+        "AMBER ALE · BERNSTEINFARBEN"
+      ],
+      "translation": [
+        "AMBER ALE · COPPER-COLOURED"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Alkohol und Menge",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7.5 pt Sperrung 120 #F8F1E0"
+      ],
+      "source": [
+        "5,4 % VOL  ·  33 CL"
+      ],
+      "translation": [
+        "5.4 % VOL  ·  33 CL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7.5 pt Sperrung 150 #F8F1E0"
+      ],
+      "source": [
+        "HOPFENSTICH AMBER"
+      ],
+      "translation": [
+        "HOPFIELD AMBER"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #221C16"
+      ],
+      "source": [
+        "Zutaten: Wasser, Gerstenmalz, Karamellmalz, Hopfen, Hefe."
+      ],
+      "translation": [
+        "Ingredients: water, barley malt, caramel malt, hops, yeast."
+      ]
+    },
+    {
+      "key": "text/43/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt fett #221C16"
+      ],
+      "source": [
+        "Alkohol 5,4 % vol · Inhalt 33 cl"
+      ],
+      "translation": [
+        "Alcohol 5.4 % vol · Contents 33 cl"
+      ]
+    },
+    {
+      "key": "text/43/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #6A5F52"
+      ],
+      "source": [
+        "Kühl und dunkel lagern. Mindestens haltbar bis: siehe Flaschenhals."
+      ],
+      "translation": [
+        "Store in a cool, dark place. Best before: see bottle neck."
+      ]
+    },
+    {
+      "key": "text/43/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #6A5F52"
+      ],
+      "source": [
+        "Brauerei Hopfenstich GmbH, Mühleweg 4, 8999 Talwiese"
+      ],
+      "translation": [
+        "Hopfield Brewery GmbH, Mühleweg 4, 8999 Talwiese"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brautag Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 5.5 pt Sperrung 100 #6A5F52"
+      ],
+      "source": [
+        "Brautag"
+      ],
+      "translation": [
+        "Brewed on"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brauerei",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7 pt Sperrung 400 #F8F1E0"
+      ],
+      "source": [
+        "BRAUEREI"
+      ],
+      "translation": [
+        "BREWERY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brauerei Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 15 pt #F8F1E0"
+      ],
+      "source": [
+        "Hopfenstich"
+      ],
+      "translation": [
+        "Hopfield"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 5.5 pt Sperrung 250 #F8F1E0"
+      ],
+      "source": [
+        "TALWIESE · SEIT 2014"
+      ],
+      "translation": [
+        "TALWIESE · SINCE 2014"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sorte",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 17 pt #F8F1E0"
+      ],
+      "source": [
+        "WEIZEN"
+      ],
+      "translation": [
+        "WHEAT"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stil",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 6.5 pt Sperrung 180 #F8F1E0"
+      ],
+      "source": [
+        "WEISSBIER · NATURTRÜB"
+      ],
+      "translation": [
+        "WHEAT BEER · UNFILTERED"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Alkohol und Menge",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7.5 pt Sperrung 120 #F8F1E0"
+      ],
+      "source": [
+        "5,1 % VOL  ·  33 CL"
+      ],
+      "translation": [
+        "5.1 % VOL  ·  33 CL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 7.5 pt Sperrung 150 #F8F1E0"
+      ],
+      "source": [
+        "HOPFENSTICH WEIZEN"
+      ],
+      "translation": [
+        "HOPFIELD WHEAT"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #221C16"
+      ],
+      "source": [
+        "Zutaten: Wasser, Weizenmalz, Gerstenmalz, Hopfen, Hefe."
+      ],
+      "translation": [
+        "Ingredients: water, wheat malt, barley malt, hops, yeast."
+      ]
+    },
+    {
+      "key": "text/65/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt fett #221C16"
+      ],
+      "source": [
+        "Alkohol 5,1 % vol · Inhalt 33 cl"
+      ],
+      "translation": [
+        "Alcohol 5.1 % vol · Contents 33 cl"
+      ]
+    },
+    {
+      "key": "text/65/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #6A5F52"
+      ],
+      "source": [
+        "Kühl und dunkel lagern. Mindestens haltbar bis: siehe Flaschenhals."
+      ],
+      "translation": [
+        "Store in a cool, dark place. Best before: see bottle neck."
+      ]
+    },
+    {
+      "key": "text/65/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Angaben",
+      "info": "Mengentext 50×40 mm",
+      "runs": [
+        "Courier Prime 6.3 pt #6A5F52"
+      ],
+      "source": [
+        "Brauerei Hopfenstich GmbH, Mühleweg 4, 8999 Talwiese"
+      ],
+      "translation": [
+        "Hopfield Brewery GmbH, Mühleweg 4, 8999 Talwiese"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Brautag Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fjalla One 5.5 pt Sperrung 100 #6A5F52"
+      ],
+      "source": [
+        "Brautag"
+      ],
+      "translation": [
+        "Brewed on"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Bogentitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogentitel",
+      "translation": "Sheet title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bogenhinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenhinweis",
+      "translation": "Sheet note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Frontetikett Helles",
+      "kind": "name",
+      "page": 1,
+      "source": "Frontetikett Helles",
+      "translation": "Front label Helles",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Background",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen",
+      "translation": "Frame",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Rahmen fein",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen fein",
+      "translation": "Fine frame",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Brauerei",
+      "kind": "name",
+      "page": 1,
+      "source": "Brauerei",
+      "translation": "Brewery",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Brauerei Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Brauerei Name",
+      "translation": "Brewery name",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Place",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Hopfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Hopfen",
+      "translation": "Hops",
+      "info": "SuperClip, Bild (6×)"
+    },
+    {
+      "key": "name/Hopfen Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Hopfen Rahmen",
+      "translation": "Hops frame",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Ribbon",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Sorte",
+      "kind": "name",
+      "page": 1,
+      "source": "Sorte",
+      "translation": "Beer type",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Stil",
+      "kind": "name",
+      "page": 1,
+      "source": "Stil",
+      "translation": "Style",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Alkohol und Menge",
+      "kind": "name",
+      "page": 1,
+      "source": "Alkohol und Menge",
+      "translation": "Alcohol and volume",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Rückenetikett Helles",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückenetikett Helles",
+      "translation": "Back label Helles",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf",
+      "translation": "Header",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Kopf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Text",
+      "translation": "Header text",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Angaben",
+      "kind": "name",
+      "page": 1,
+      "source": "Angaben",
+      "translation": "Details",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/EAN-13",
+      "kind": "name",
+      "page": 1,
+      "source": "EAN-13",
+      "translation": "EAN-13",
+      "info": "Strichcode (3×)"
+    },
+    {
+      "key": "name/Brautag Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Brautag Titel",
+      "translation": "Brew date label",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Brautag",
+      "kind": "name",
+      "page": 1,
+      "source": "Brautag",
+      "translation": "Brew date",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Frontetikett Amber",
+      "kind": "name",
+      "page": 1,
+      "source": "Frontetikett Amber",
+      "translation": "Front label Amber",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückenetikett Amber",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückenetikett Amber",
+      "translation": "Back label Amber",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Frontetikett Weizen",
+      "kind": "name",
+      "page": 1,
+      "source": "Frontetikett Weizen",
+      "translation": "Front label Wheat",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rückenetikett Weizen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückenetikett Weizen",
+      "translation": "Back label Wheat",
+      "info": "Gruppe"
+    }
+  ]
+}

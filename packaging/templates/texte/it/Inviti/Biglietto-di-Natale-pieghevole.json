@@ -1,0 +1,394 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Weihnachtskarte-Klappkarte.vte",
+  "sourceHash": "7b318404848966e1",
+  "language": "it",
+  "title": {
+    "source": "Weihnachtskarte (Klappkarte)",
+    "translation": "Biglietto di Natale (pieghevole)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Great Vibes 30 pt #9C1F25"
+      ],
+      "source": [
+        "Frohe Weihnachten"
+      ],
+      "translation": [
+        "Buon Natale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6.5 pt Sperrung 300 #28513A"
+      ],
+      "source": [
+        "UND EIN GUTES NEUES JAHR"
+      ],
+      "translation": [
+        "E FELICE ANNO NUOVO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 5.5 pt #7B756D"
+      ],
+      "source": [
+        "Familie Muster · Lindenweg 3 · 8999 Talwil"
+      ],
+      "translation": [
+        "Famiglia Rossi · Via dei Tigli 3 · 6596 Gordola"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Gedanke",
+      "info": "Mengentext 77×40 mm",
+      "runs": [
+        "Cormorant Garamond 14 pt kursiv #28513A"
+      ],
+      "source": [
+        "Zeit für Kerzenlicht, gute Gespräche und die Menschen, die uns wichtig sind."
+      ],
+      "translation": [
+        "Tempo di lume di candela, di belle chiacchierate e delle persone a cui teniamo."
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Anrede",
+      "info": "Grafiktext",
+      "runs": [
+        "Great Vibes 24 pt #9C1F25"
+      ],
+      "source": [
+        "Liebe Freunde"
+      ],
+      "translation": [
+        "Cari amici"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Grusstext",
+      "info": "Mengentext 77×62 mm",
+      "runs": [
+        "Cormorant Garamond 12 pt #33302C"
+      ],
+      "source": [
+        "Wir danken euch für alle schönen Begegnungen in diesem Jahr und wünschen euch frohe, friedliche Festtage."
+      ],
+      "translation": [
+        "Grazie per tutti i bei momenti trascorsi insieme quest’anno. Vi auguriamo feste serene e gioiose."
+      ],
+      "style": "Gruss"
+    },
+    {
+      "key": "text/24/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Grusstext",
+      "info": "Mengentext 77×62 mm",
+      "runs": [
+        "Cormorant Garamond 12 pt #33302C"
+      ],
+      "source": [
+        "Kommt gut ins neue Jahr – wir freuen uns auf ein Wiedersehen!"
+      ],
+      "translation": [
+        "Buon anno nuovo – a presto rivederci!"
+      ],
+      "style": "Gruss"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Herzlich",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 12 pt kursiv #7B756D"
+      ],
+      "source": [
+        "Herzlich"
+      ],
+      "translation": [
+        "Con affetto"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Namen",
+      "info": "Grafiktext",
+      "runs": [
+        "Great Vibes 20 pt #28513A"
+      ],
+      "source": [
+        "Anna, Marco, Lia und Tim"
+      ],
+      "translation": [
+        "Anna, Marco, Lia e Teo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 6 pt Sperrung 300 #B38A4A"
+      ],
+      "source": [
+        "WEIHNACHTEN [YYYY]"
+      ],
+      "translation": [
+        "NATALE [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Aussenseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Aussenseite",
+      "translation": "Esterno",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Carta",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Aquarell Winterdorf",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Winterdorf",
+      "translation": "Acquerello villaggio invernale",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tannenzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Tannenzeichen",
+      "translation": "Simbolo abete",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Spitze",
+      "kind": "name",
+      "page": 1,
+      "source": "Spitze",
+      "translation": "Punta",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Mitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitte",
+      "translation": "Centro",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Unten",
+      "translation": "Base",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Stamm",
+      "kind": "name",
+      "page": 1,
+      "source": "Stamm",
+      "translation": "Tronco",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Innenseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Innenseite",
+      "translation": "Interno",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Innen links",
+      "kind": "name",
+      "page": 2,
+      "source": "Innen links",
+      "translation": "Interno sinistro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zweige",
+      "kind": "name",
+      "page": 2,
+      "source": "Zweige",
+      "translation": "Rami",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Tannenzeichen innen",
+      "kind": "name",
+      "page": 2,
+      "source": "Tannenzeichen innen",
+      "translation": "Simbolo abete interno",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Gedanke",
+      "kind": "name",
+      "page": 2,
+      "source": "Gedanke",
+      "translation": "Pensiero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anrede",
+      "kind": "name",
+      "page": 2,
+      "source": "Anrede",
+      "translation": "Saluto iniziale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Grusstext",
+      "kind": "name",
+      "page": 2,
+      "source": "Grusstext",
+      "translation": "Testo auguri",
+      "info": "Text"
+    },
+    {
+      "key": "name/Herzlich",
+      "kind": "name",
+      "page": 2,
+      "source": "Herzlich",
+      "translation": "Con affetto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Namen",
+      "kind": "name",
+      "page": 2,
+      "source": "Namen",
+      "translation": "Nomi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahr",
+      "translation": "Anno",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Gruss",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gruss",
+      "translation": "Auguri"
+    }
+  ]
+}

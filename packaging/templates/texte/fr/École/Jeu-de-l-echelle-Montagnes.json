@@ -1,0 +1,1185 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Leiterspiel-Bergwelt.vte",
+ "sourceHash": "2711586cc43eda52",
+ "language": "fr",
+ "title": {
+  "source": "Leiterspiel – Bergwelt",
+  "translation": "Jeu de l’échelle – Montagnes"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Start",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 13 pt #3e9a55"
+   ],
+   "source": [
+    "Start"
+   ],
+   "translation": [
+    "Départ"
+   ]
+  },
+  {
+   "key": "text/205/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Ziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 13 pt #d8453b"
+   ],
+   "source": [
+    "Gipfel"
+   ],
+   "translation": [
+    "Sommet"
+   ]
+  },
+  {
+   "key": "text/295/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 40 pt #253041"
+   ],
+   "source": [
+    "Bergwelt"
+   ],
+   "translation": [
+    "Montagnes"
+   ]
+  },
+  {
+   "key": "text/296/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 12.5 pt fett #2f7fc1"
+   ],
+   "source": [
+    "Leiterspiel mit Seilbahnen und Rutschbahnen"
+   ],
+   "translation": [
+    "Jeu de l’échelle avec téléphériques et toboggans"
+   ]
+  },
+  {
+   "key": "text/297/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Spielinfo",
+   "info": "Mengentext 106×30 mm",
+   "runs": [
+    "Signika 12.5 pt #253041"
+   ],
+   "source": [
+    "Für 2 bis 4 Kinder ab 5 Jahren. Ihr braucht einen Würfel und die Spielfiguren von Seite 2."
+   ],
+   "translation": [
+    "Pour 2 à 4 enfants dès 5 ans. Il vous faut un dé et les pions de la page 2."
+   ],
+   "style": "Spieltext"
+  },
+  {
+   "key": "text/309/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Legende Seilbahn",
+   "info": "Mengentext 82×22 mm",
+   "runs": [
+    "Lilita One 16 pt #253041"
+   ],
+   "source": [
+    "Seilbahn"
+   ],
+   "translation": [
+    "Téléphérique"
+   ],
+   "style": "Spieltitel"
+  },
+  {
+   "key": "text/309/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Legende Seilbahn",
+   "info": "Mengentext 82×22 mm",
+   "runs": [
+    "Signika 12.5 pt #253041"
+   ],
+   "source": [
+    "Du fährst hinauf."
+   ],
+   "translation": [
+    "Tu montes."
+   ],
+   "style": "Spieltext"
+  },
+  {
+   "key": "text/310/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Legende Rutschbahn",
+   "info": "Mengentext 82×22 mm",
+   "runs": [
+    "Lilita One 16 pt #253041"
+   ],
+   "source": [
+    "Rutschbahn"
+   ],
+   "translation": [
+    "Toboggan"
+   ],
+   "style": "Spieltitel"
+  },
+  {
+   "key": "text/310/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Legende Rutschbahn",
+   "info": "Mengentext 82×22 mm",
+   "runs": [
+    "Signika 12.5 pt #253041"
+   ],
+   "source": [
+    "Du rutschst hinunter."
+   ],
+   "translation": [
+    "Tu glisses en bas."
+   ],
+   "style": "Spieltext"
+  },
+  {
+   "key": "text/312/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Ziel Text",
+   "info": "Mengentext 106×34 mm",
+   "runs": [
+    "Lilita One 16 pt #253041"
+   ],
+   "source": [
+    "Wer zuerst auf dem Gipfel ist, gewinnt!"
+   ],
+   "translation": [
+    "Le premier au sommet gagne !"
+   ],
+   "style": "Spieltitel"
+  },
+  {
+   "key": "text/312/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Spielplan",
+   "object": "Ziel Text",
+   "info": "Mengentext 106×34 mm",
+   "runs": [
+    "Signika 12.5 pt #253041"
+   ],
+   "source": [
+    "Die ganzen Regeln stehen auf Seite 2."
+   ],
+   "translation": [
+    "Toutes les règles sont en page 2."
+   ],
+   "style": "Spieltext"
+  },
+  {
+   "key": "text/337/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 34 pt #253041"
+   ],
+   "source": [
+    "Spielregeln"
+   ],
+   "translation": [
+    "Règles"
+   ]
+  },
+  {
+   "key": "text/338/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 15 pt fett #2f7fc1"
+   ],
+   "source": [
+    "Bergwelt-Leiterspiel"
+   ],
+   "translation": [
+    "Jeu de l’échelle Montagnes"
+   ]
+  },
+  {
+   "key": "text/342/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Alle stellen ihre Spielfigur vor das Feld 1 im Tal."
+   ],
+   "translation": [
+    "Chacun place son pion devant la case 1, dans la vallée."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/346/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Wer die höchste Zahl würfelt, beginnt. Danach geht es im Uhrzeigersinn weiter."
+   ],
+   "translation": [
+    "Le plus grand nombre commence. On joue ensuite dans le sens des aiguilles d’une montre."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/350/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Würfle und ziehe so viele Felder weiter, wie der Würfel zeigt."
+   ],
+   "translation": [
+    "Lance le dé et avance d’autant de cases qu’il indique."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/354/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Landest du bei einer Talstation, fährst du mit der Seilbahn bis zur Bergstation hinauf."
+   ],
+   "translation": [
+    "Si tu t’arrêtes à une station du bas, tu montes en téléphérique jusqu’à la station du haut."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/358/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Landest du oben auf einer Rutschbahn, rutschst du bis zu ihrem Ende hinunter."
+   ],
+   "translation": [
+    "Si tu t’arrêtes en haut d’un toboggan, tu glisses jusqu’en bas."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/362/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Mit einer Sechs darfst du noch einmal würfeln."
+   ],
+   "translation": [
+    "Avec un six, tu peux rejouer."
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/366/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Regel",
+   "info": "Mengentext 182×16.75 mm",
+   "runs": [
+    "Signika 14 pt #253041"
+   ],
+   "source": [
+    "Auf den Gipfel (Feld 100) kommst du nur mit der genauen Zahl. Wer zuerst oben ist, gewinnt!"
+   ],
+   "translation": [
+    "Tu n’atteins le sommet (case 100) qu’avec le nombre exact. Le premier arrivé gagne !"
+   ],
+   "style": "Regel"
+  },
+  {
+   "key": "text/372/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Steinbock"
+   ],
+   "translation": [
+    "Bouquetin"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/377/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Steinbock"
+   ],
+   "translation": [
+    "Bouquetin"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/385/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Murmeltier"
+   ],
+   "translation": [
+    "Marmotte"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/390/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Murmeltier"
+   ],
+   "translation": [
+    "Marmotte"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/398/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Adler"
+   ],
+   "translation": [
+    "Aigle"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/403/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Adler"
+   ],
+   "translation": [
+    "Aigle"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/411/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Gämse"
+   ],
+   "translation": [
+    "Chamois"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/416/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Figur",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 12 pt #253041"
+   ],
+   "source": [
+    "Gämse"
+   ],
+   "translation": [
+    "Chamois"
+   ],
+   "style": "Figur"
+  },
+  {
+   "key": "text/419/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Zwischentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 16 pt #253041"
+   ],
+   "source": [
+    "Spielfiguren zum Ausschneiden"
+   ],
+   "translation": [
+    "Pions à découper"
+   ]
+  },
+  {
+   "key": "text/448/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Zwischentitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lilita One 16 pt #253041"
+   ],
+   "source": [
+    "Würfel zum Basteln"
+   ],
+   "translation": [
+    "Dé à bricoler"
+   ]
+  },
+  {
+   "key": "text/449/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Bastelhinweis",
+   "info": "Mengentext 93×50 mm",
+   "runs": [
+    "Signika 12.5 pt #253041"
+   ],
+   "source": [
+    "Ausschneiden, an den Linien falten und mit Klebeband zu einem Würfel zusammenkleben."
+   ],
+   "translation": [
+    "Découper, plier le long des lignes et coller avec du ruban adhésif pour former un dé."
+   ],
+   "style": "Spieltext"
+  },
+  {
+   "key": "text/449/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Spielregeln",
+   "object": "Bastelhinweis",
+   "info": "Mengentext 93×50 mm",
+   "runs": [
+    "Signika 12.5 pt #253041"
+   ],
+   "source": [
+    "Spielfiguren: ausschneiden, in der Mitte falten und unten zusammenkleben."
+   ],
+   "translation": [
+    "Pions : découper, plier au milieu et coller le bas."
+   ],
+   "style": "Spieltext"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Spielplan",
+   "kind": "name",
+   "page": 1,
+   "source": "Spielplan",
+   "translation": "Plateau de jeu",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Landschaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Landschaft",
+   "translation": "Paysage",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Berglandschaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Berglandschaft",
+   "translation": "Paysage de montagne",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Spielbrett",
+   "kind": "name",
+   "page": 1,
+   "source": "Spielbrett",
+   "translation": "Plateau",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Spielbrett Rand",
+   "kind": "name",
+   "page": 1,
+   "source": "Spielbrett Rand",
+   "translation": "Bord du plateau",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld",
+   "translation": "Case",
+   "info": "Rechteck (100×)"
+  },
+  {
+   "key": "name/Feldnummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldnummer",
+   "translation": "Numéro de case",
+   "info": "Text (100×)"
+  },
+  {
+   "key": "name/Start",
+   "kind": "name",
+   "page": 1,
+   "source": "Start",
+   "translation": "Départ",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Ziel",
+   "translation": "Arrivée",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Seilbahnen und Rutschbahnen",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahnen und Rutschbahnen",
+   "translation": "Téléphériques et toboggans",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Rutschbahn 98 bis 79",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn 98 bis 79",
+   "translation": "Toboggan 98 à 79",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rutschbahn Rand",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn Rand",
+   "translation": "Bord du toboggan",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Rutschbahn",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn",
+   "translation": "Toboggan",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Rutschbahn Mitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn Mitte",
+   "translation": "Ligne du toboggan",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Rutschbahn 93 bis 73",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn 93 bis 73",
+   "translation": "Toboggan 93 à 73",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rutschbahn 64 bis 44",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn 64 bis 44",
+   "translation": "Toboggan 64 à 44",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rutschbahn 52 bis 32",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn 52 bis 32",
+   "translation": "Toboggan 52 à 32",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rutschbahn 37 bis 18",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn 37 bis 18",
+   "translation": "Toboggan 37 à 18",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rutschbahn 26 bis 6",
+   "kind": "name",
+   "page": 1,
+   "source": "Rutschbahn 26 bis 6",
+   "translation": "Toboggan 26 à 6",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seilbahn 3 bis 22",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 3 bis 22",
+   "translation": "Téléphérique 3 à 22",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seil",
+   "kind": "name",
+   "page": 1,
+   "source": "Seil",
+   "translation": "Câble",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Station",
+   "kind": "name",
+   "page": 1,
+   "source": "Station",
+   "translation": "Station",
+   "info": "Rechteck (14×)"
+  },
+  {
+   "key": "name/Gehänge",
+   "kind": "name",
+   "page": 1,
+   "source": "Gehänge",
+   "translation": "Suspente",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Kabine",
+   "kind": "name",
+   "page": 1,
+   "source": "Kabine",
+   "translation": "Cabine",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Fenster",
+   "kind": "name",
+   "page": 1,
+   "source": "Fenster",
+   "translation": "Fenêtre",
+   "info": "Rechteck (16×)"
+  },
+  {
+   "key": "name/Seilbahn 8 bis 29",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 8 bis 29",
+   "translation": "Téléphérique 8 à 29",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seilbahn 14 bis 35",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 14 bis 35",
+   "translation": "Téléphérique 14 à 35",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seilbahn 41 bis 62",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 41 bis 62",
+   "translation": "Téléphérique 41 à 62",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seilbahn 46 bis 67",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 46 bis 67",
+   "translation": "Téléphérique 46 à 67",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seilbahn 70 bis 89",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 70 bis 89",
+   "translation": "Téléphérique 70 à 89",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seilbahn 76 bis 95",
+   "kind": "name",
+   "page": 1,
+   "source": "Seilbahn 76 bis 95",
+   "translation": "Téléphérique 76 à 95",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Infos",
+   "kind": "name",
+   "page": 1,
+   "source": "Infos",
+   "translation": "Infos",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Infofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Infofeld",
+   "translation": "Encadré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Spielinfo",
+   "kind": "name",
+   "page": 1,
+   "source": "Spielinfo",
+   "translation": "Infos du jeu",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Filet",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Symbol Seilbahn",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Seilbahn",
+   "translation": "Pictogramme téléphérique",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Rutschbahn",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Rutschbahn",
+   "translation": "Pictogramme toboggan",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Legende Seilbahn",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Seilbahn",
+   "translation": "Légende téléphérique",
+   "info": "Text"
+  },
+  {
+   "key": "name/Legende Rutschbahn",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Rutschbahn",
+   "translation": "Légende toboggan",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ziel Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Ziel Text",
+   "translation": "Texte arrivée",
+   "info": "Text"
+  },
+  {
+   "key": "name/Spielfigur",
+   "kind": "name",
+   "page": 1,
+   "source": "Spielfigur",
+   "translation": "Pion",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Körper",
+   "kind": "name",
+   "page": 1,
+   "source": "Körper",
+   "translation": "Corps",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Tête",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Glanz",
+   "kind": "name",
+   "page": 1,
+   "source": "Glanz",
+   "translation": "Reflet",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Spielregeln",
+   "kind": "name",
+   "page": 2,
+   "source": "Spielregeln",
+   "translation": "Règles",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 2,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 2,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Berge Streifen",
+   "kind": "name",
+   "page": 2,
+   "source": "Berge Streifen",
+   "translation": "Bande montagnes",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 2,
+   "source": "Inhalt",
+   "translation": "Contenu",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titelfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Titelfeld",
+   "translation": "Cadre du titre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Regelfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Regelfeld",
+   "translation": "Cadre règle",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Nummer Kreis",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer Kreis",
+   "translation": "Cercle numéro",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Regel",
+   "kind": "name",
+   "page": 2,
+   "source": "Regel",
+   "translation": "Règle",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Figur Steinbock",
+   "kind": "name",
+   "page": 2,
+   "source": "Figur Steinbock",
+   "translation": "Pion bouquetin",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Figurkarte",
+   "kind": "name",
+   "page": 2,
+   "source": "Figurkarte",
+   "translation": "Carte pion",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Figur",
+   "kind": "name",
+   "page": 2,
+   "source": "Figur",
+   "translation": "Pion",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Figur Murmeltier",
+   "kind": "name",
+   "page": 2,
+   "source": "Figur Murmeltier",
+   "translation": "Pion marmotte",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Figur Adler",
+   "kind": "name",
+   "page": 2,
+   "source": "Figur Adler",
+   "translation": "Pion aigle",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Figur Gämse",
+   "kind": "name",
+   "page": 2,
+   "source": "Figur Gämse",
+   "translation": "Pion chamois",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zwischentitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Zwischentitel",
+   "translation": "Intertitre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Würfelnetz",
+   "kind": "name",
+   "page": 2,
+   "source": "Würfelnetz",
+   "translation": "Patron du dé",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Würfelseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Würfelseite",
+   "translation": "Face du dé",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Auge",
+   "kind": "name",
+   "page": 2,
+   "source": "Auge",
+   "translation": "Point",
+   "info": "Ellipse (21×)"
+  },
+  {
+   "key": "name/Bastelhinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Bastelhinweis",
+   "translation": "Consigne de bricolage",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hilfslinien",
+   "kind": "name",
+   "page": 2,
+   "source": "Hilfslinien",
+   "translation": "Repères",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Falzlinie",
+   "translation": "Ligne de pliage",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "style/paragraph/Spieltitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spieltitel",
+   "translation": "Titre jeu"
+  },
+  {
+   "key": "style/paragraph/Spieltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spieltext",
+   "translation": "Texte jeu"
+  },
+  {
+   "key": "style/paragraph/Regel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Regel",
+   "translation": "Règle"
+  },
+  {
+   "key": "style/paragraph/Figur",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Figur",
+   "translation": "Pion"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ a { color: #1f5fae; }
 <body>
 <h1 id="ayuda-de-tangenta"><a name="ayuda-de-tangenta"></a>Ayuda de TANGENTA</h1>
 <p>Bienvenido a TANGENTA. Esta ayuda explica cómo dibujar, diseñar, editar imágenes e imprimir o compartir su trabajo con el programa.</p>
-<h2 id="qu-es-tangenta"><a name="qu-es-tangenta"></a>¿Qué es TANGENTA?</h2>
+<h2 id="about"><a name="about"></a>¿Qué es TANGENTA?</h2>
 <p>TANGENTA es un programa gratuito de gráficos vectoriales para Windows, macOS y Linux. Está pensado para todas las personas que trabajan con gráficos vectoriales clásicos: los menús, los atajos, las ventanas acoplables y las herramientas están donde usted espera encontrarlos. <code>F6</code> dibuja un rectángulo, <code>Ctrl+Q</code> convierte en curvas, <code>G</code> inicia el relleno interactivo.</p>
 <ul>
 <li><strong>Dibujo y formas</strong>: rectángulo, elipse, polígono, estrella, espiral, mano alzada, Bézier, medios artísticos, formas perfectas, tablas, cotas y conectores; edición de nodos, soldar, recortar, cuchillo y borrador.</li>
@@ -27,9 +27,17 @@ a { color: #1f5fae; }
 <li><strong>Archivos</strong>: formato propio <code>.vek</code>; abre CDR, CMX, PDF, AI, SVG, EPS y DXF; exporta PDF, SVG, EPS, DXF, CDR y los formatos de imagen habituales.</li>
 </ul>
 <p>TANGENTA es software libre bajo la Licencia Pública General de GNU, versión 3. Puede usarlo sin pagar licencias en tantos ordenadores como desee, también en el trabajo.</p>
+<h3 id="dlg-about"><a name="dlg-about"></a>Acerca de TANGENTA</h3>
+<p><strong>Ayuda &gt; Acerca de TANGENTA …</strong> muestra la imagen de inicio y, debajo:</p>
+<ul>
+<li>la versión instalada de TANGENTA, la versión de Qt y el sistema operativo (estos datos se necesitan al informar de un error),</li>
+<li>la licencia (GNU General Public License, versión 3) y el editor,</li>
+<li>enlaces a <strong>tangenta.ch</strong> y al <strong>Código fuente en GitHub</strong>.</li>
+</ul>
+<p><strong>Cerrar</strong> (o <code>Esc</code>) cierra la ventana. <strong>Ayuda &gt; Buscar nueva versión …</strong> comprueba si hay una versión más reciente.</p>
 <p><img alt="Ventana principal de TANGENTA con un cartel en edición" src="../img/en/main-window.png" width="760" /></p>
 <h2 id="c-mo-est-organizada-esta-ayuda"><a name="c-mo-est-organizada-esta-ayuda"></a>Cómo está organizada esta ayuda</h2>
-<p>Los capítulos se basan unos en otros. Si es nuevo en el programa, empiece por los dos primeros.</p>
+<p>Los capítulos se basan unos en otros. Si es nuevo en el programa, empiece por los dos primeros. Si quiere realizar una tarea concreta, como imprimir un cuadernillo o crear un PDF para la imprenta, encontrará en el capítulo <a href="18-ablaeufe.html">Paso a paso</a> los procedimientos de principio a fin.</p>
 <p>Esta ayuda está disponible en alemán, inglés, francés, italiano, español, portugués y chino. El idioma sigue el idioma de la interfaz que haya ajustado en <strong>Ver &gt; Idioma</strong>.</p>
 <table>
 <thead>
@@ -103,11 +111,28 @@ a { color: #1f5fae; }
 <td><a href="16-fragen.html">Preguntas frecuentes</a></td>
 <td>respuestas a preguntas habituales y ayuda ante problemas</td>
 </tr>
+<tr>
+<td><a href="17-ci-projekte.html">CI y proyectos</a></td>
+<td>imagen corporativa como paquete de CI, cascada Cliente → Proyecto → Publicación, bloqueos, firma, proyectos, comprobación de CI</td>
+</tr>
+<tr>
+<td><a href="18-ablaeufe.html">Paso a paso</a></td>
+<td>procedimientos de la A a la Z: imprimir, PDF listo para la imprenta, cuadernillo e imposición, documentos multilingües, combinación de correspondencia, plantillas, libros, recortes de fondo, vectorización, entrega de archivos, web</td>
+</tr>
+<tr>
+<td><a href="19-bitmap-effekte.html">Efectos de mapa de bits en detalle</a></td>
+<td>cada cuadro de diálogo de efecto y de corrección con todos sus campos</td>
+</tr>
+<tr>
+<td><a href="20-optionen.html">Opciones en detalle</a></td>
+<td>cada página del cuadro de diálogo Opciones con todos sus campos</td>
+</tr>
 </tbody>
 </table>
 <h3 id="abrir-la-ayuda"><a name="abrir-la-ayuda"></a>Abrir la ayuda</h3>
 <ul>
-<li>Pulse <code>F1</code> o elija <strong>Ayuda &gt; Contenido de la ayuda</strong> para abrir esta ayuda en el programa.</li>
+<li>Pulse <code>F1</code> o elija <strong>Ayuda &gt; Contenido de la ayuda</strong> para abrir esta ayuda en el programa. <code>F1</code> salta directamente al lugar adecuado: al cuadro de diálogo que está abierto, a la ventana acoplable en la que está trabajando o, si no, a la herramienta seleccionada.</li>
+<li>Los cuadros de diálogo tienen arriba a la derecha, y las ventanas acoplables en la barra de título junto a Desacoplar y Cerrar, un pequeño botón <strong>?</strong> («Ayuda sobre este cuadro de diálogo» o «Ayuda sobre esta ventana acoplable»). Un clic abre la ayuda justo sobre esa ventana. Los mensajes, los indicadores de progreso y la selección de archivos no tienen este botón, como tampoco una ventana acoplable flotante en Windows y macOS (lleva entonces el marco de ventana del sistema); en esos casos sirve <code>F1</code>. Si hay un cuadro de diálogo abierto, la ventana de ayuda le pertenece y se cierra con él.</li>
 <li><strong>Ayuda &gt; TANGENTA en la Web (tangenta.ch)</strong> abre el sitio web con funciones, descarga y tutoriales.</li>
 <li><strong>Ayuda &gt; Acerca de TANGENTA …</strong> muestra la versión instalada.</li>
 </ul>

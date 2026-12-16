@@ -1,4 +1,5 @@
 #include "SuperClipBar.h"
+#include "Theme.h"
 
 #include "Canvas.h"
 #include "Editor.h"
@@ -17,7 +18,9 @@ SuperClipBar::SuperClipBar(Canvas& canvas)
     setObjectName(QStringLiteral("superClipBar"));
     setFrameShape(QFrame::StyledPanel);
     setAutoFillBackground(true);
-    setStyleSheet(QStringLiteral("#superClipBar{background:#f4f4f4;border:1px solid #9a9a9a;border-radius:3px;}"));
+    theme::bind(this, [this] {
+        setStyleSheet(theme::css(QStringLiteral("#superClipBar{background:@{#f4f4f4|#303338};border:1px solid @{#9a9a9a|#5a5f67};border-radius:3px;}")));
+    });
     auto* row = new QHBoxLayout(this);
     row->setContentsMargins(3, 2, 3, 2);
     row->setSpacing(1);

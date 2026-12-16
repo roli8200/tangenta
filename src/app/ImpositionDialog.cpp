@@ -1,4 +1,5 @@
 #include "ImpositionDialog.h"
+#include "Theme.h"
 
 #include "Busy.h"
 #include "Canvas.h"
@@ -6,6 +7,8 @@
 #include "Editor.h"
 #include "ExpressionSpinBox.h"
 #include "Output.h"
+#include "PdfExport.h"
+#include "PdfSettingsDialog.h"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -493,9 +496,11 @@ void ImpositionDialog::update()
     if (m_result.ok() && s.mirrorBleed && s.bleed > 0)
         text += tr("<br>Wo nichts über den Seitenrand reicht, wird der Rand in den Anschnitt gespiegelt.");
     if (!m_result.warning.isEmpty())
-        text += QStringLiteral("<br><span style='color:#b35c00'>%1</span>").arg(m_result.warning);
+        text += QStringLiteral("<br><span style='color:%1'>%2</span>")
+                    .arg(theme::pick(QColor(0xb3, 0x5c, 0x00), theme::color(theme::Ui::Warning)).name(), m_result.warning);
     if (!m_result.ok())
-        text = QStringLiteral("<span style='color:#b00020'>%1</span>").arg(m_result.error);
+        text = QStringLiteral("<span style='color:%1'>%2</span>")
+                   .arg(theme::pick(QColor(0xb0, 0x00, 0x20), theme::color(theme::Ui::Error)).name(), m_result.error);
     m_summary->setText(text);
     // Bogenseiten der Reihe nach, wie sie aus dem Drucker kommen
     QList<std::pair<int, bool>> sides;
@@ -571,28 +576,47 @@ void ImpositionDialog::print()
 
 void ImpositionDialog::savePdf()
 {
-    QSettings settings;
-    const QString dir = settings.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
+    QSettings store;
+    const QString dir = store.value(QStringLiteral("files/exportDir"), QDir::homePath()).toString();
     const bool printReady = m_result.printReady;
-    QString path = QFileDialog::getSaveFileName(this, printReady ? tr("Druckfertiges PDF speichern") : tr("Ausgeschossen als PDF speichern"),
-                                                QDir(dir).filePath(m_title + (printReady ? tr(" – druckfertig.pdf") : tr(" – ausgeschossen.pdf"))),
-                                                tr("PDF (*.pdf)"));
-    if (path.isEmpty())
+    // Wie «Als PDF freigeben» mit PDF-Voreinstellung und «Einstellungen …» (Schriften als Kurven, Farben, PDF/X …);
+    // Anschnitt und Marken bestimmt das Ausschiessen (ROKA 14.12.2026)
+    PdfSaveDialog dialog(m_canvas, QDir(dir).filePath(m_title + (printReady ? tr(" – druckfertig.pdf") : tr(" – ausgeschossen.pdf"))), this);
+    dialog.setWindowTitle(printReady ? tr("Druckfertiges PDF speichern") : tr("Ausgeschossen als PDF speichern"));
+    dialog.setImposition(settings().bleed);
+    if (dialog.exec() != QDialog::Accepted || dialog.selectedFiles().isEmpty())
         return;
+    QString path = dialog.selectedFiles().first();
     if (QFileInfo(path).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) != 0)
         path += QStringLiteral(".pdf"); // ohne Endung getippt (wie beim Seriendruck, Video 62)
+    PdfSettings::remember(dialog.settings(), dialog.presetName());
+    // Lesezeichen je Bogenseite
+    QStringList names;
+    for (int s = 0; s < m_result.sheets.size(); ++s)
+        for (bool back : {false, true}) {
+            if (back && !m_result.sheets[s].hasBack)
+                continue;
+            names << (m_result.duplex ? tr("Bogen %1 von %2, %3").arg(s + 1).arg(m_result.sheets.size()).arg(back ? tr("Rückseite") : tr("Vorderseite"))
+                                      : tr("Bogen %1 von %2").arg(s + 1).arg(m_result.sheets.size()));
+        }
     QString error;
+    QStringList notes;
     bool ok = false;
     {
         busy::Scope busy(tr("PDF wird geschrieben: %1 …").arg(QFileInfo(path).fileName()));
-        ok = output::exportImposedPdf(m_canvas, path, m_result, m_pages, m_info->isChecked() ? m_title : QString(), &error);
+        ok = pdfexport::exportImposedPdf(m_canvas, path, m_result, m_pages, m_info->isChecked() ? m_title : QString(), names, dialog.settings(),
+                                         &error, &notes);
     }
     if (!ok) {
         QMessageBox::warning(this, tr("Als PDF speichern"), error);
         return;
     }
+    if (!notes.isEmpty())
+        QMessageBox::information(this, tr("Als PDF speichern"),
+                                 QCoreApplication::translate("vek::MainWindow", "Das PDF ist geschrieben, aber ohne Ghostscript fehlt: %1.")
+                                     .arg(notes.join(QStringLiteral(", "))));
     // Rückmeldung mit Ort (Video 52: nach dem Speichern geschah sichtbar nichts)
-    settings.setValue(QStringLiteral("files/exportDir"), QFileInfo(path).absolutePath());
+    store.setValue(QStringLiteral("files/exportDir"), QFileInfo(path).absolutePath());
     m_saved->setText(tr("Gespeichert: %1").arg(QDir::toNativeSeparators(path)));
     m_saved->setToolTip(QDir::toNativeSeparators(path));
     m_saved->show();

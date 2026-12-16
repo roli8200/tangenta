@@ -1,0 +1,1731 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Haushalt/Reise-Checkliste-Packliste.vte",
+  "sourceHash": "b59c2ff6e624b143",
+  "language": "en",
+  "title": {
+    "source": "Reise-Checkliste / Packliste",
+    "translation": "Travel checklist / packing list"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 8 pt Sperrung 360 #D9653B"
+      ],
+      "source": [
+        "REISE-CHECKLISTE"
+      ],
+      "translation": [
+        "TRAVEL CHECKLIST"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Covered By Your Grace 64 pt #2E3440"
+      ],
+      "source": [
+        "Packliste"
+      ],
+      "translation": [
+        "Pack & go"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 10 pt #7B8290"
+      ],
+      "source": [
+        "Nichts vergessen – abhaken und los!"
+      ],
+      "translation": [
+        "Forget nothing – just tick it off!"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Reiseziel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 6.5 pt Sperrung 150 #7B8290"
+      ],
+      "source": [
+        "REISEZIEL"
+      ],
+      "translation": [
+        "DESTINATION"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Reiseziel Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Covered By Your Grace 15 pt #2A7F86"
+      ],
+      "source": [
+        "Algarve, Portugal"
+      ],
+      "translation": [
+        "Algarve, Portugal"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Abreise",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 6.5 pt Sperrung 150 #7B8290"
+      ],
+      "source": [
+        "ABREISE"
+      ],
+      "translation": [
+        "DEPARTURE"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Abreise Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Covered By Your Grace 15 pt #2A7F86"
+      ],
+      "source": [
+        "Sa, 3. Juli"
+      ],
+      "translation": [
+        "Sat 3 July"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rückkehr",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 6.5 pt Sperrung 150 #7B8290"
+      ],
+      "source": [
+        "RÜCKKEHR"
+      ],
+      "translation": [
+        "RETURN"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rückkehr Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Covered By Your Grace 15 pt #2A7F86"
+      ],
+      "source": [
+        "Mo, 12. Juli"
+      ],
+      "translation": [
+        "Mon 12 July"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Gepäck",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 6.5 pt Sperrung 150 #7B8290"
+      ],
+      "source": [
+        "GEPÄCK"
+      ],
+      "translation": [
+        "LUGGAGE"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Gepäck Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "Covered By Your Grace 15 pt #2A7F86"
+      ],
+      "source": [
+        "1 Koffer, 1 Rucksack"
+      ],
+      "translation": [
+        "1 case, 1 backpack"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rubrik Titel Dokumente & Geld",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "DOKUMENTE & GELD"
+      ],
+      "translation": [
+        "DOCUMENTS & MONEY"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Pass / Identitätskarte",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Pass / Identitätskarte"
+      ],
+      "translation": [
+        "Passport / ID card"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Flugtickets, Boardingpass",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Flugtickets, Boardingpass"
+      ],
+      "translation": [
+        "Flight tickets, boarding pass"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Hotel- und Mietauto-Bestätigung",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Hotel- und Mietauto-Bestätigung"
+      ],
+      "translation": [
+        "Hotel and hire car bookings"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Krankenkassenkarte",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Krankenkassenkarte"
+      ],
+      "translation": [
+        "Health insurance card"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Kreditkarte, etwas Bargeld (EUR)",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Kreditkarte, etwas Bargeld (EUR)"
+      ],
+      "translation": [
+        "Credit card, some cash (EUR)"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Führerausweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Führerausweis"
+      ],
+      "translation": [
+        "Driving licence"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Notfallnummern notiert",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Notfallnummern notiert"
+      ],
+      "translation": [
+        "Emergency numbers noted"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Offline-Karten, Reiseführer",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Offline-Karten, Reiseführer"
+      ],
+      "translation": [
+        "Offline maps, guidebook"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rubrik Titel Reiseapotheke",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "REISEAPOTHEKE"
+      ],
+      "translation": [
+        "FIRST-AID KIT"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Persönliche Medikamente",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Persönliche Medikamente"
+      ],
+      "translation": [
+        "Personal medication"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Pflaster und Desinfektion",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Pflaster und Desinfektion"
+      ],
+      "translation": [
+        "Plasters and disinfectant"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Schmerzmittel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Schmerzmittel"
+      ],
+      "translation": [
+        "Painkillers"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Mückenschutz",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Mückenschutz"
+      ],
+      "translation": [
+        "Insect repellent"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Sonnencreme und After-Sun",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Sonnencreme und After-Sun"
+      ],
+      "translation": [
+        "Sun cream and after-sun"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Mittel gegen Reiseübelkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Mittel gegen Reiseübelkeit"
+      ],
+      "translation": [
+        "Travel sickness tablets"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Fieberthermometer",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Fieberthermometer"
+      ],
+      "translation": [
+        "Thermometer"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rubrik Titel Kleidung",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "KLEIDUNG"
+      ],
+      "translation": [
+        "CLOTHING"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "T-Shirts und Tops",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "T-Shirts und Tops"
+      ],
+      "translation": [
+        "T-shirts and tops"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Kurze und lange Hosen",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Kurze und lange Hosen"
+      ],
+      "translation": [
+        "Shorts and trousers"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Unterwäsche und Socken",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Unterwäsche und Socken"
+      ],
+      "translation": [
+        "Underwear and socks"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Pyjama",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Pyjama"
+      ],
+      "translation": [
+        "Pyjamas"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Badekleider und Badetuch",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Badekleider und Badetuch"
+      ],
+      "translation": [
+        "Swimwear and beach towel"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Leichte Jacke / Pullover",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Leichte Jacke / Pullover"
+      ],
+      "translation": [
+        "Light jacket / jumper"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Sandalen und Turnschuhe",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Sandalen und Turnschuhe"
+      ],
+      "translation": [
+        "Sandals and trainers"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Sonnenhut und Sonnenbrille",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Sonnenhut und Sonnenbrille"
+      ],
+      "translation": [
+        "Sun hat and sunglasses"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rubrik Titel Technik",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "TECHNIK"
+      ],
+      "translation": [
+        "ELECTRONICS"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Handy und Ladekabel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Handy und Ladekabel"
+      ],
+      "translation": [
+        "Phone and charger"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Reiseadapter",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Reiseadapter"
+      ],
+      "translation": [
+        "Travel adapter"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Powerbank",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Powerbank"
+      ],
+      "translation": [
+        "Power bank"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Kopfhörer",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Kopfhörer"
+      ],
+      "translation": [
+        "Headphones"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Kamera und Speicherkarte",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Kamera und Speicherkarte"
+      ],
+      "translation": [
+        "Camera and memory card"
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "E-Reader oder Buch",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "E-Reader oder Buch"
+      ],
+      "translation": [
+        "E-reader or book"
+      ]
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rubrik Titel Hygiene & Pflege",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "HYGIENE & PFLEGE"
+      ],
+      "translation": [
+        "TOILETRIES"
+      ]
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Zahnbürste und Zahnpasta",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Zahnbürste und Zahnpasta"
+      ],
+      "translation": [
+        "Toothbrush and toothpaste"
+      ]
+    },
+    {
+      "key": "text/125/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Duschmittel und Shampoo",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Duschmittel und Shampoo"
+      ],
+      "translation": [
+        "Shower gel and shampoo"
+      ]
+    },
+    {
+      "key": "text/128/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Deo",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Deo"
+      ],
+      "translation": [
+        "Deodorant"
+      ]
+    },
+    {
+      "key": "text/131/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Haarbürste",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Haarbürste"
+      ],
+      "translation": [
+        "Hairbrush"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rasierer",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Rasierer"
+      ],
+      "translation": [
+        "Razor"
+      ]
+    },
+    {
+      "key": "text/137/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Brille / Kontaktlinsen",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Brille / Kontaktlinsen"
+      ],
+      "translation": [
+        "Glasses / contact lenses"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Taschentücher",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Taschentücher"
+      ],
+      "translation": [
+        "Tissues"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Nagelschere, Pinzette",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Nagelschere, Pinzette"
+      ],
+      "translation": [
+        "Nail scissors, tweezers"
+      ]
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Rubrik Titel Vor der Abreise",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins SemiBold 7.6 pt Sperrung 140 #FFFFFF"
+      ],
+      "source": [
+        "VOR DER ABREISE"
+      ],
+      "translation": [
+        "BEFORE YOU LEAVE"
+      ]
+    },
+    {
+      "key": "text/149/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Pflanzen versorgen",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Pflanzen versorgen"
+      ],
+      "translation": [
+        "Arrange plant care"
+      ]
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Briefkasten leeren lassen",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Briefkasten leeren lassen"
+      ],
+      "translation": [
+        "Have the post collected"
+      ]
+    },
+    {
+      "key": "text/155/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Kühlschrank leeren",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Kühlschrank leeren"
+      ],
+      "translation": [
+        "Empty the fridge"
+      ]
+    },
+    {
+      "key": "text/158/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Fenster schliessen, Storen runter",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Fenster schliessen, Storen runter"
+      ],
+      "translation": [
+        "Close windows, lower blinds"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Abfall entsorgen",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Abfall entsorgen"
+      ],
+      "translation": [
+        "Take out the rubbish"
+      ]
+    },
+    {
+      "key": "text/164/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Abwesenheitsnotiz einrichten",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Abwesenheitsnotiz einrichten"
+      ],
+      "translation": [
+        "Set up out-of-office reply"
+      ]
+    },
+    {
+      "key": "text/167/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Nachbarn Bescheid geben",
+      "info": "Grafiktext",
+      "runs": [
+        "Poppins 7.8 pt #2E3440"
+      ],
+      "source": [
+        "Nachbarn Bescheid geben"
+      ],
+      "translation": [
+        "Let the neighbours know"
+      ]
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Packliste",
+      "object": "Notizen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Covered By Your Grace 16 pt #D9653B"
+      ],
+      "source": [
+        "Nicht vergessen"
+      ],
+      "translation": [
+        "Don’t forget"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Packliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Packliste",
+      "translation": "Pack & go",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Reiseutensilien",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Reiseutensilien",
+      "translation": "Travel items photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Aufhellung",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufhellung",
+      "translation": "Highlight",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Header line",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reiseziel",
+      "kind": "name",
+      "page": 1,
+      "source": "Reiseziel",
+      "translation": "Destination",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reiseziel Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Reiseziel Wert",
+      "translation": "Destination value",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reiseziel Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Reiseziel Linie",
+      "translation": "Destination line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Abreise",
+      "kind": "name",
+      "page": 1,
+      "source": "Abreise",
+      "translation": "Departure",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abreise Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Abreise Wert",
+      "translation": "Departure value",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abreise Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Abreise Linie",
+      "translation": "Departure line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Rückkehr",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückkehr",
+      "translation": "Return",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückkehr Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückkehr Wert",
+      "translation": "Return value",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückkehr Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückkehr Linie",
+      "translation": "Return line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gepäck",
+      "kind": "name",
+      "page": 1,
+      "source": "Gepäck",
+      "translation": "Luggage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gepäck Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Gepäck Wert",
+      "translation": "Luggage value",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gepäck Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Gepäck Linie",
+      "translation": "Luggage line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Rubrik Dokumente & Geld",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Dokumente & Geld",
+      "translation": "Section documents & money",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Rubrik Titel Dokumente & Geld",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Titel Dokumente & Geld",
+      "translation": "Section title documents & money",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen",
+      "translation": "Checkbox",
+      "info": "Rechteck (44×)"
+    },
+    {
+      "key": "name/Pass / Identitätskarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Pass / Identitätskarte",
+      "translation": "Passport / ID card",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve (44×)"
+    },
+    {
+      "key": "name/Flugtickets, Boardingpass",
+      "kind": "name",
+      "page": 1,
+      "source": "Flugtickets, Boardingpass",
+      "translation": "Flight tickets, boarding pass",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hotel- und Mietauto-Bestätigung",
+      "kind": "name",
+      "page": 1,
+      "source": "Hotel- und Mietauto-Bestätigung",
+      "translation": "Hotel and hire car bookings",
+      "info": "Text"
+    },
+    {
+      "key": "name/Krankenkassenkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Krankenkassenkarte",
+      "translation": "Health insurance card",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kreditkarte, etwas Bargeld (EUR)",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreditkarte, etwas Bargeld (EUR)",
+      "translation": "Credit card, some cash (EUR)",
+      "info": "Text"
+    },
+    {
+      "key": "name/Führerausweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Führerausweis",
+      "translation": "Driving licence",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfallnummern notiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfallnummern notiert",
+      "translation": "Emergency numbers noted",
+      "info": "Text"
+    },
+    {
+      "key": "name/Offline-Karten, Reiseführer",
+      "kind": "name",
+      "page": 1,
+      "source": "Offline-Karten, Reiseführer",
+      "translation": "Offline maps, guidebook",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Reiseapotheke",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Reiseapotheke",
+      "translation": "Section first-aid kit",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Rubrik Titel Reiseapotheke",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Titel Reiseapotheke",
+      "translation": "Section title first-aid kit",
+      "info": "Text"
+    },
+    {
+      "key": "name/Persönliche Medikamente",
+      "kind": "name",
+      "page": 1,
+      "source": "Persönliche Medikamente",
+      "translation": "Personal medication",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pflaster und Desinfektion",
+      "kind": "name",
+      "page": 1,
+      "source": "Pflaster und Desinfektion",
+      "translation": "Plasters and disinfectant",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schmerzmittel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schmerzmittel",
+      "translation": "Painkillers",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mückenschutz",
+      "kind": "name",
+      "page": 1,
+      "source": "Mückenschutz",
+      "translation": "Insect repellent",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sonnencreme und After-Sun",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonnencreme und After-Sun",
+      "translation": "Sun cream and after-sun",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mittel gegen Reiseübelkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Mittel gegen Reiseübelkeit",
+      "translation": "Travel sickness tablets",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fieberthermometer",
+      "kind": "name",
+      "page": 1,
+      "source": "Fieberthermometer",
+      "translation": "Thermometer",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Kleidung",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Kleidung",
+      "translation": "Section clothing",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Rubrik Titel Kleidung",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Titel Kleidung",
+      "translation": "Section title clothing",
+      "info": "Text"
+    },
+    {
+      "key": "name/T-Shirts und Tops",
+      "kind": "name",
+      "page": 1,
+      "source": "T-Shirts und Tops",
+      "translation": "T-shirts and tops",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurze und lange Hosen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurze und lange Hosen",
+      "translation": "Shorts and trousers",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterwäsche und Socken",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterwäsche und Socken",
+      "translation": "Underwear and socks",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pyjama",
+      "kind": "name",
+      "page": 1,
+      "source": "Pyjama",
+      "translation": "Pyjamas",
+      "info": "Text"
+    },
+    {
+      "key": "name/Badekleider und Badetuch",
+      "kind": "name",
+      "page": 1,
+      "source": "Badekleider und Badetuch",
+      "translation": "Swimwear and beach towel",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leichte Jacke / Pullover",
+      "kind": "name",
+      "page": 1,
+      "source": "Leichte Jacke / Pullover",
+      "translation": "Light jacket / jumper",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sandalen und Turnschuhe",
+      "kind": "name",
+      "page": 1,
+      "source": "Sandalen und Turnschuhe",
+      "translation": "Sandals and trainers",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sonnenhut und Sonnenbrille",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonnenhut und Sonnenbrille",
+      "translation": "Sun hat and sunglasses",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Technik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Technik",
+      "translation": "Section electronics",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Rubrik Titel Technik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Titel Technik",
+      "translation": "Section title electronics",
+      "info": "Text"
+    },
+    {
+      "key": "name/Handy und Ladekabel",
+      "kind": "name",
+      "page": 1,
+      "source": "Handy und Ladekabel",
+      "translation": "Phone and charger",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reiseadapter",
+      "kind": "name",
+      "page": 1,
+      "source": "Reiseadapter",
+      "translation": "Travel adapter",
+      "info": "Text"
+    },
+    {
+      "key": "name/Powerbank",
+      "kind": "name",
+      "page": 1,
+      "source": "Powerbank",
+      "translation": "Power bank",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopfhörer",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfhörer",
+      "translation": "Headphones",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kamera und Speicherkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Kamera und Speicherkarte",
+      "translation": "Camera and memory card",
+      "info": "Text"
+    },
+    {
+      "key": "name/E-Reader oder Buch",
+      "kind": "name",
+      "page": 1,
+      "source": "E-Reader oder Buch",
+      "translation": "E-reader or book",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Hygiene & Pflege",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Hygiene & Pflege",
+      "translation": "Section toiletries",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Rubrik Titel Hygiene & Pflege",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Titel Hygiene & Pflege",
+      "translation": "Section title toiletries",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahnbürste und Zahnpasta",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahnbürste und Zahnpasta",
+      "translation": "Toothbrush and toothpaste",
+      "info": "Text"
+    },
+    {
+      "key": "name/Duschmittel und Shampoo",
+      "kind": "name",
+      "page": 1,
+      "source": "Duschmittel und Shampoo",
+      "translation": "Shower gel and shampoo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Deo",
+      "kind": "name",
+      "page": 1,
+      "source": "Deo",
+      "translation": "Deodorant",
+      "info": "Text"
+    },
+    {
+      "key": "name/Haarbürste",
+      "kind": "name",
+      "page": 1,
+      "source": "Haarbürste",
+      "translation": "Hairbrush",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rasierer",
+      "kind": "name",
+      "page": 1,
+      "source": "Rasierer",
+      "translation": "Razor",
+      "info": "Text"
+    },
+    {
+      "key": "name/Brille / Kontaktlinsen",
+      "kind": "name",
+      "page": 1,
+      "source": "Brille / Kontaktlinsen",
+      "translation": "Glasses / contact lenses",
+      "info": "Text"
+    },
+    {
+      "key": "name/Taschentücher",
+      "kind": "name",
+      "page": 1,
+      "source": "Taschentücher",
+      "translation": "Tissues",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nagelschere, Pinzette",
+      "kind": "name",
+      "page": 1,
+      "source": "Nagelschere, Pinzette",
+      "translation": "Nail scissors, tweezers",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Vor der Abreise",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Vor der Abreise",
+      "translation": "Section before you leave",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Rubrik Titel Vor der Abreise",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Titel Vor der Abreise",
+      "translation": "Section title before you leave",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pflanzen versorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Pflanzen versorgen",
+      "translation": "Arrange plant care",
+      "info": "Text"
+    },
+    {
+      "key": "name/Briefkasten leeren lassen",
+      "kind": "name",
+      "page": 1,
+      "source": "Briefkasten leeren lassen",
+      "translation": "Have the post collected",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kühlschrank leeren",
+      "kind": "name",
+      "page": 1,
+      "source": "Kühlschrank leeren",
+      "translation": "Empty the fridge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fenster schliessen, Storen runter",
+      "kind": "name",
+      "page": 1,
+      "source": "Fenster schliessen, Storen runter",
+      "translation": "Close windows, lower blinds",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abfall entsorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Abfall entsorgen",
+      "translation": "Take out the rubbish",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abwesenheitsnotiz einrichten",
+      "kind": "name",
+      "page": 1,
+      "source": "Abwesenheitsnotiz einrichten",
+      "translation": "Set up out-of-office reply",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nachbarn Bescheid geben",
+      "kind": "name",
+      "page": 1,
+      "source": "Nachbarn Bescheid geben",
+      "translation": "Let the neighbours know",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notizfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Notizfeld",
+      "translation": "Notes box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notizen Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Notizen Titel",
+      "translation": "Notes title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notizlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Notizlinie",
+      "translation": "Notes line",
+      "info": "Kurve"
+    }
+  ]
+}

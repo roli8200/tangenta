@@ -1,0 +1,1075 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/LinkedIn-Karussell-Tipps.vte",
+  "sourceHash": "3853d2db0a2e127c",
+  "language": "fr",
+  "title": {
+    "source": "LinkedIn-Karussell – 3 Tipps für Offerten",
+    "translation": "Carrousel LinkedIn – 3 conseils pour les offres"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Sandra Keller  ·  Offerten, die verkaufen"
+      ],
+      "translation": [
+        "Sophie Ducret  ·  Des offres qui vendent"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Wischhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Weiter wischen  →"
+      ],
+      "translation": [
+        "Glissez pour la suite  →"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 22.5 pt fett Sperrung 200 #ef6f5e"
+      ],
+      "source": [
+        "LEITFADEN FÜR KMU"
+      ],
+      "translation": [
+        "GUIDE POUR LES PME"
+      ],
+      "style": "Dachzeile"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 234.95×124.354 mm",
+      "runs": [
+        "Noto Serif 66 pt fett #1c2e4a"
+      ],
+      "source": [
+        "3 Tipps für überzeugende Offerten"
+      ],
+      "translation": [
+        "3 conseils pour des offres convaincantes"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 124.354×79.375 mm",
+      "runs": [
+        "Manrope 28.5 pt #24272e"
+      ],
+      "source": [
+        "Wie Sie mit klarer Struktur mehr Aufträge gewinnen."
+      ],
+      "translation": [
+        "Comment une structure claire vous fait gagner plus de mandats."
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Sandra Keller  ·  Offerten, die verkaufen"
+      ],
+      "translation": [
+        "Sophie Ducret  ·  Des offres qui vendent"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Wischhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Weiter wischen  →"
+      ],
+      "translation": [
+        "Glissez pour la suite  →"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 22.5 pt fett Sperrung 300 #1c2e4a"
+      ],
+      "source": [
+        "TIPP"
+      ],
+      "translation": [
+        "CONSEIL"
+      ],
+      "style": "Dachzeile 2"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Titel und Text",
+      "info": "Mengentext 234.95×105.833 mm",
+      "runs": [
+        "Noto Serif 46.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Mit dem Nutzen beginnen"
+      ],
+      "translation": [
+        "Commencer par le bénéfice"
+      ],
+      "style": "Titel und Text"
+    },
+    {
+      "key": "text/36/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Titel und Text",
+      "info": "Mengentext 234.95×105.833 mm",
+      "runs": [
+        "Manrope 24.75 pt #24272e"
+      ],
+      "source": [
+        "Beginnen Sie nicht mit Ihrer Firma, sondern mit dem Ergebnis für Ihre Kundschaft. Der erste Satz entscheidet, ob weitergelesen wird."
+      ],
+      "translation": [
+        "Ne commencez pas par votre entreprise, mais par le résultat pour votre clientèle. La première phrase décide de la suite."
+      ],
+      "style": "Titel und Text 2"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Beispiel Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18 pt fett Sperrung 200 #6b6f78"
+      ],
+      "source": [
+        "STATT"
+      ],
+      "translation": [
+        "AU LIEU DE"
+      ],
+      "style": "Beispiel Etikett"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Beispiel schwach",
+      "info": "Mengentext 212.725×26.4583 mm",
+      "runs": [
+        "Manrope 22.5 pt #6b6f78"
+      ],
+      "source": [
+        "«Wir sind seit 1998 Ihr Partner für Lagertechnik.»"
+      ],
+      "translation": [
+        "« Votre partenaire en stockage depuis 1998. »"
+      ],
+      "style": "Beispiel schwach"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Beispiel Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18 pt fett Sperrung 200 #ef6f5e"
+      ],
+      "source": [
+        "BESSER"
+      ],
+      "translation": [
+        "MIEUX"
+      ],
+      "style": "Beispiel Etikett 2"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Tipp 1",
+      "object": "Beispiel gut",
+      "info": "Mengentext 212.725×26.4583 mm",
+      "runs": [
+        "Manrope 22.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "«Ihr neues Lager ist in drei Wochen startklar.»"
+      ],
+      "translation": [
+        "« Votre nouvel entrepôt sera opérationnel dans trois semaines. »"
+      ],
+      "style": "Dachzeile 2"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Sandra Keller  ·  Offerten, die verkaufen"
+      ],
+      "translation": [
+        "Sophie Ducret  ·  Des offres qui vendent"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Wischhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Weiter wischen  →"
+      ],
+      "translation": [
+        "Glissez pour la suite  →"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 22.5 pt fett Sperrung 300 #1c2e4a"
+      ],
+      "source": [
+        "TIPP"
+      ],
+      "translation": [
+        "CONSEIL"
+      ],
+      "style": "Dachzeile 2"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Titel und Text",
+      "info": "Mengentext 234.95×105.833 mm",
+      "runs": [
+        "Noto Serif 46.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Preise klar gliedern"
+      ],
+      "translation": [
+        "Structurer clairement les prix"
+      ],
+      "style": "Titel und Text"
+    },
+    {
+      "key": "text/54/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Titel und Text",
+      "info": "Mengentext 234.95×105.833 mm",
+      "runs": [
+        "Manrope 24.75 pt #24272e"
+      ],
+      "source": [
+        "Zeigen Sie Pakete oder Positionen mit festen Preisen. Wer vergleichen kann, entscheidet schneller und verhandelt weniger."
+      ],
+      "translation": [
+        "Présentez des forfaits ou des postes à prix fixe. Qui peut comparer décide plus vite et négocie moins."
+      ],
+      "style": "Titel und Text 2"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Beispiel Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18 pt fett Sperrung 200 #6b6f78"
+      ],
+      "source": [
+        "STATT"
+      ],
+      "translation": [
+        "AU LIEU DE"
+      ],
+      "style": "Beispiel Etikett"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Beispiel schwach",
+      "info": "Mengentext 212.725×26.4583 mm",
+      "runs": [
+        "Manrope 22.5 pt #6b6f78"
+      ],
+      "source": [
+        "«Aufwand nach Stunden, gemäss Rapport.»"
+      ],
+      "translation": [
+        "« Facturé à l’heure, selon rapport. »"
+      ],
+      "style": "Beispiel schwach"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Beispiel Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18 pt fett Sperrung 200 #ef6f5e"
+      ],
+      "source": [
+        "BESSER"
+      ],
+      "translation": [
+        "MIEUX"
+      ],
+      "style": "Beispiel Etikett 2"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Tipp 2",
+      "object": "Beispiel gut",
+      "info": "Mengentext 212.725×26.4583 mm",
+      "runs": [
+        "Manrope 22.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "«Paket Standard: CHF 4800.– fix, inkl. Montage.»"
+      ],
+      "translation": [
+        "« Forfait Standard : CHF 4800.– fixe, montage compris. »"
+      ],
+      "style": "Dachzeile 2"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Sandra Keller  ·  Offerten, die verkaufen"
+      ],
+      "translation": [
+        "Sophie Ducret  ·  Des offres qui vendent"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Wischhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Weiter wischen  →"
+      ],
+      "translation": [
+        "Glissez pour la suite  →"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 22.5 pt fett Sperrung 300 #1c2e4a"
+      ],
+      "source": [
+        "TIPP"
+      ],
+      "translation": [
+        "CONSEIL"
+      ],
+      "style": "Dachzeile 2"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Titel und Text",
+      "info": "Mengentext 234.95×105.833 mm",
+      "runs": [
+        "Noto Serif 46.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Den nächsten Schritt nennen"
+      ],
+      "translation": [
+        "Indiquer la prochaine étape"
+      ],
+      "style": "Titel und Text"
+    },
+    {
+      "key": "text/72/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Titel und Text",
+      "info": "Mengentext 234.95×105.833 mm",
+      "runs": [
+        "Manrope 24.75 pt #24272e"
+      ],
+      "source": [
+        "Schliessen Sie mit einer klaren Frist und einem konkreten Vorschlag für das weitere Vorgehen."
+      ],
+      "translation": [
+        "Concluez avec un délai clair et une proposition concrète pour la suite."
+      ],
+      "style": "Titel und Text 2"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Beispiel Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18 pt fett Sperrung 200 #6b6f78"
+      ],
+      "source": [
+        "STATT"
+      ],
+      "translation": [
+        "AU LIEU DE"
+      ],
+      "style": "Beispiel Etikett"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Beispiel schwach",
+      "info": "Mengentext 212.725×26.4583 mm",
+      "runs": [
+        "Manrope 22.5 pt #6b6f78"
+      ],
+      "source": [
+        "«Wir freuen uns auf Ihre Rückmeldung.»"
+      ],
+      "translation": [
+        "« Dans l’attente de votre retour. »"
+      ],
+      "style": "Beispiel schwach"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Beispiel Etikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 18 pt fett Sperrung 200 #ef6f5e"
+      ],
+      "source": [
+        "BESSER"
+      ],
+      "translation": [
+        "MIEUX"
+      ],
+      "style": "Beispiel Etikett 2"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Tipp 3",
+      "object": "Beispiel gut",
+      "info": "Mengentext 212.725×26.4583 mm",
+      "runs": [
+        "Manrope 22.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "«Gültig bis 31. Mai. Ich rufe Sie am Montag an.»"
+      ],
+      "translation": [
+        "« Valable jusqu’au 31 mai. Je vous appelle lundi. »"
+      ],
+      "style": "Dachzeile 2"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Schluss",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 19.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Sandra Keller  ·  Offerten, die verkaufen"
+      ],
+      "translation": [
+        "Sophie Ducret  ·  Des offres qui vendent"
+      ],
+      "style": "Kopfzeile"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Schluss",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Serif 46.5 pt fett #1c2e4a"
+      ],
+      "source": [
+        "Sandra Keller"
+      ],
+      "translation": [
+        "Sophie Ducret"
+      ],
+      "style": "Titel und Text"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Schluss",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 24 pt #6b6f78"
+      ],
+      "source": [
+        "Beraterin für Verkauf und Offertwesen"
+      ],
+      "translation": [
+        "Conseillère en vente et en offres"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Schluss",
+      "object": "Text",
+      "info": "Mengentext 213.783×58.2083 mm",
+      "runs": [
+        "Manrope 28.5 pt #24272e"
+      ],
+      "source": [
+        "Hat es geholfen? Folgen Sie mir für wöchentliche Tipps zu Verkauf und Offerten."
+      ],
+      "translation": [
+        "Cela vous a aidé ? Suivez-moi pour des conseils hebdomadaires sur la vente et les offres."
+      ],
+      "style": "Untertitel"
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Schluss",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 28.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Jetzt folgen"
+      ],
+      "translation": [
+        "Suivre"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Schluss",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 22.5 pt fett #ef6f5e"
+      ],
+      "source": [
+        "sandra-keller.ch"
+      ],
+      "translation": [
+        "sophie-ducret.ch"
+      ],
+      "style": "Dachzeile"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (5×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse (5×)"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "En-tête",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Seitenzähler",
+      "kind": "name",
+      "page": 1,
+      "source": "Seitenzähler",
+      "translation": "Compteur de pages",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Fortschritt Spur",
+      "kind": "name",
+      "page": 1,
+      "source": "Fortschritt Spur",
+      "translation": "Piste de progression",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Fortschritt",
+      "kind": "name",
+      "page": 1,
+      "source": "Fortschritt",
+      "translation": "Progression",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Wischhinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Wischhinweis",
+      "translation": "Indication de balayage",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachzeile",
+      "translation": "Surtitre",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol Offerte",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Offerte",
+      "translation": "Icône offre",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Blatt hinten",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt hinten",
+      "translation": "Feuille arrière",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt",
+      "translation": "Feuille",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile",
+      "translation": "Ligne",
+      "info": "Rechteck (7×)"
+    },
+    {
+      "key": "name/Häkchen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Häkchen Kreis",
+      "translation": "Cercle coche",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Häkchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Häkchen",
+      "translation": "Coche",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Tipp {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Tipp {}",
+      "translation": "Conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp 1 … Tipp 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ziffer",
+      "kind": "name",
+      "page": 2,
+      "source": "Ziffer",
+      "translation": "Chiffre",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Titel und Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel und Text",
+      "translation": "Titre et texte",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Feld Beispiel",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Beispiel",
+      "translation": "Encadré exemple",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Feld Akzent",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Akzent",
+      "translation": "Barre d’accent",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Beispiel Etikett",
+      "kind": "name",
+      "page": 2,
+      "source": "Beispiel Etikett",
+      "translation": "Libellé exemple",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Beispiel schwach",
+      "kind": "name",
+      "page": 2,
+      "source": "Beispiel schwach",
+      "translation": "Exemple faible",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Beispiel gut",
+      "kind": "name",
+      "page": 2,
+      "source": "Beispiel gut",
+      "translation": "Bon exemple",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Schluss",
+      "kind": "name",
+      "page": 5,
+      "source": "Schluss",
+      "translation": "Conclusion",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Foto Ring",
+      "kind": "name",
+      "page": 5,
+      "source": "Foto Ring",
+      "translation": "Anneau photo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 5,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Foto Rahmen",
+      "kind": "name",
+      "page": 5,
+      "source": "Foto Rahmen",
+      "translation": "Cadre photo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 5,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 5,
+      "source": "Funktion",
+      "translation": "Fonction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 5,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schaltfläche",
+      "kind": "name",
+      "page": 5,
+      "source": "Schaltfläche",
+      "translation": "Bouton",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 5,
+      "source": "Aufruf",
+      "translation": "Appel à l’action",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 5,
+      "source": "Webadresse",
+      "translation": "Adresse web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kopfzeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kopfzeile",
+      "translation": "En-tête"
+    },
+    {
+      "key": "style/paragraph/Seitenzähler",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Seitenzähler",
+      "translation": "Compteur de pages"
+    },
+    {
+      "key": "style/paragraph/Dachzeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Dachzeile",
+      "translation": "Surtitre"
+    },
+    {
+      "key": "style/paragraph/Untertitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Untertitel",
+      "translation": "Sous-titre"
+    },
+    {
+      "key": "style/paragraph/Ziffer",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Ziffer",
+      "translation": "Chiffre"
+    },
+    {
+      "key": "style/paragraph/Dachzeile 2",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Dachzeile 2",
+      "translation": "Surtitre 2"
+    },
+    {
+      "key": "style/paragraph/Titel und Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel und Text",
+      "translation": "Titre et texte"
+    },
+    {
+      "key": "style/paragraph/Titel und Text 2",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel und Text 2",
+      "translation": "Titre et texte 2"
+    },
+    {
+      "key": "style/paragraph/Beispiel Etikett",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Beispiel Etikett",
+      "translation": "Libellé exemple"
+    },
+    {
+      "key": "style/paragraph/Beispiel schwach",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Beispiel schwach",
+      "translation": "Exemple faible"
+    },
+    {
+      "key": "style/paragraph/Beispiel Etikett 2",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Beispiel Etikett 2",
+      "translation": "Libellé exemple 2"
+    }
+  ]
+}

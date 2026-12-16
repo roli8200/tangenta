@@ -1,0 +1,1025 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Takeaway-Thai.vte",
+  "sourceHash": "5a99cfff55fcb7c6",
+  "language": "fr",
+  "title": {
+    "source": "Take-away-Flyer",
+    "translation": "Flyer – Thaï à l’emporter"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 34 pt #A8C545"
+      ],
+      "source": [
+        "lotus"
+      ],
+      "translation": [
+        "lotus"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 34 pt #FFF8EC"
+      ],
+      "source": [
+        "küche"
+      ],
+      "translation": [
+        "cuisine"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6 pt fett Sperrung 150 #FFF8EC"
+      ],
+      "source": [
+        "THAI TAKE-AWAY · FRISCH AUS DEM WOK"
+      ],
+      "translation": [
+        "THAÏ À L’EMPORTER · DIRECTEMENT DU WOK"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Plakette 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MITTAGS-"
+      ],
+      "translation": [
+        "MENU"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Plakette 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MENÜ"
+      ],
+      "translation": [
+        "DU MIDI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Plakette Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 10 pt #FFFFFF"
+      ],
+      "source": [
+        "15.50"
+      ],
+      "translation": [
+        "15.50"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bestellen",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 13 pt #A8C545"
+      ],
+      "source": [
+        "Bestellen & abholen"
+      ],
+      "translation": [
+        "Commander & emporter"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 20 pt #FFFFFF"
+      ],
+      "source": [
+        "031 555 48 80"
+      ],
+      "translation": [
+        "024 555 48 80"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 7 pt #FFF8EC"
+      ],
+      "source": [
+        "In 15 Minuten bereit · Lieferung ab CHF 25.–"
+      ],
+      "translation": [
+        "Prêt en 15 minutes · livraison dès CHF 25.–"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6.5 pt #A9C2B6"
+      ],
+      "source": [
+        "Lindenweg 3 · 3999 Bernau · lotuskueche.ch"
+      ],
+      "translation": [
+        "Rue des Tilleuls 3 · 1400 Yverdon-les-Bains · lotuscuisine.ch"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 14 pt #FFF8EC"
+      ],
+      "source": [
+        "Unsere Karte"
+      ],
+      "translation": [
+        "Notre carte"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Legende",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6 pt fett #A8C545"
+      ],
+      "source": [
+        "● mild  ●● scharf"
+      ],
+      "translation": [
+        "● doux  ●● piquant"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Righteous 12 pt #E4572E"
+      ],
+      "source": [
+        "Vorspeisen"
+      ],
+      "translation": [
+        "Entrées"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "1  Frühlingsrollen (4 Stück)",
+        "\t8.50"
+      ],
+      "translation": [
+        "1  Rouleaux de printemps (4 pièces)",
+        "\t8.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "mit Gemüse und süss-scharfer Sauce · vegetarisch"
+      ],
+      "translation": [
+        "aux légumes, sauce aigre-douce pimentée · végétarien"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #E4572E",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "2  Tom Kha Gai",
+        "  ●",
+        "\t9.50"
+      ],
+      "translation": [
+        "2  Tom Kha Gai",
+        "  ●",
+        "\t9.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Kokossuppe mit Poulet, Galgant und Zitronengras"
+      ],
+      "translation": [
+        "Soupe coco au poulet, galanga et citronnelle"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Righteous 12 pt #E4572E"
+      ],
+      "source": [
+        "Aus dem Wok"
+      ],
+      "translation": [
+        "Du wok"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/23/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #E4572E",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "3  Pad Thai",
+        "  ●",
+        "\t19.50"
+      ],
+      "translation": [
+        "3  Pad Thai",
+        "  ●",
+        "\t19.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Reisnudeln, Ei, Sprossen, Erdnüsse · mit Crevetten oder Tofu"
+      ],
+      "translation": [
+        "Nouilles de riz, œuf, pousses de soja, cacahuètes · crevettes ou tofu"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #E4572E",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "4  Pad Krapao",
+        "  ●●",
+        "\t18.50"
+      ],
+      "translation": [
+        "4  Pad Krapao",
+        "  ●●",
+        "\t18.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Hackfleisch vom Rind mit Thai-Basilikum, Reis und Spiegelei"
+      ],
+      "translation": [
+        "Bœuf haché au basilic thaï, riz et œuf au plat"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "5  Gebratener Reis",
+        "\t17.00"
+      ],
+      "translation": [
+        "5  Riz sauté",
+        "\t17.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/11",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "mit Gemüse, Ei und Poulet oder Tofu"
+      ],
+      "translation": [
+        "aux légumes, œuf et poulet ou tofu"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/12",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Righteous 12 pt #E4572E"
+      ],
+      "source": [
+        "Curry"
+      ],
+      "translation": [
+        "Currys"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/23/13",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #E4572E",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "6  Grünes Curry",
+        "  ●●",
+        "\t19.50"
+      ],
+      "translation": [
+        "6  Curry vert",
+        "  ●●",
+        "\t19.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/14",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Poulet, Thai-Aubergine, Bambus, Kokosmilch, Jasminreis"
+      ],
+      "translation": [
+        "Poulet, aubergine thaïe, bambou, lait de coco, riz jasmin"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/15",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #E4572E",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "7  Rotes Curry mit Ente",
+        "  ●",
+        "\t23.50"
+      ],
+      "translation": [
+        "7  Curry rouge au canard",
+        "  ●",
+        "\t23.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/16",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Ananas, Cherrytomaten, Basilikum, Jasminreis"
+      ],
+      "translation": [
+        "Ananas, tomates cerises, basilic, riz jasmin"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/17",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #E4572E",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "8  Massaman Curry",
+        "  ●",
+        "\t21.00"
+      ],
+      "translation": [
+        "8  Curry massaman",
+        "  ●",
+        "\t21.00"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/18",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Rind, Kartoffeln, Erdnüsse, Zwiebeln · mild"
+      ],
+      "translation": [
+        "Bœuf, pommes de terre, cacahuètes, oignons · doux"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/19",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Righteous 12 pt #E4572E"
+      ],
+      "source": [
+        "Süsses & Getränke"
+      ],
+      "translation": [
+        "Desserts & boissons"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/23/20",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "9  Mango Sticky Rice",
+        "\t8.50"
+      ],
+      "translation": [
+        "9  Mango sticky rice",
+        "\t8.50"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/21",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "Klebreis mit Kokosmilch und frischer Mango"
+      ],
+      "translation": [
+        "Riz gluant au lait de coco et mangue fraîche"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "text/23/22",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 9 pt fett #1E2B26",
+        "Public Sans 9 pt fett #1E2B26"
+      ],
+      "source": [
+        "10  Thai-Eistee / Limetten-Soda",
+        "\t4.80"
+      ],
+      "translation": [
+        "10  Thé glacé thaï / soda citron vert",
+        "\t4.80"
+      ],
+      "style": "Gericht",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/23/23",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Karte",
+      "info": "Mengentext 79×150 mm",
+      "runs": [
+        "Public Sans 7 pt #68736E"
+      ],
+      "source": [
+        "hausgemacht, 3 dl"
+      ],
+      "translation": [
+        "fait maison, 3 dl"
+      ],
+      "style": "Beschrieb"
+    },
+    {
+      "key": "qr/26/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR-Code Bestellen",
+      "info": "QR-Code (url): url",
+      "source": "https://lotuskueche.ch/bestellen",
+      "translation": "https://lotuscuisine.ch/commander"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Online",
+      "info": "Grafiktext",
+      "runs": [
+        "Righteous 10 pt #A8C545"
+      ],
+      "source": [
+        "Online bestellen"
+      ],
+      "translation": [
+        "Commander en ligne"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6.3 pt #FFF8EC"
+      ],
+      "source": [
+        "Di – Sa 11 – 14 und 17 – 21.30 Uhr"
+      ],
+      "translation": [
+        "ma – sa 11 h – 14 h et 17 h – 21 h 30"
+      ]
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 6.3 pt #FFF8EC"
+      ],
+      "source": [
+        "So 17 – 21 Uhr · Mo geschlossen"
+      ],
+      "translation": [
+        "di 17 h – 21 h · fermé le lundi"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bild Nudelbox",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Nudelbox",
+      "translation": "Image boîte de nouilles",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang oben",
+      "translation": "Transition haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Übergang unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang unten",
+      "translation": "Transition bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 1",
+      "translation": "Nom 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Name 2",
+      "translation": "Nom 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette",
+      "translation": "Pastille",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Plakette 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 1",
+      "translation": "Pastille 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 2",
+      "translation": "Pastille 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette Preis",
+      "translation": "Pastille prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bestellen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bestellen",
+      "translation": "Commander",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Remarque",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopf",
+      "translation": "En-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende",
+      "translation": "Légende",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte",
+      "translation": "Carte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 2,
+      "source": "Fuss",
+      "translation": "Pied de page",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Bestellen",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code Bestellen",
+      "translation": "Code QR commande",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Online",
+      "kind": "name",
+      "page": 2,
+      "source": "Online",
+      "translation": "En ligne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiten",
+      "translation": "Horaires",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Rubrik",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rubrik",
+      "translation": "Rubrique"
+    },
+    {
+      "key": "style/paragraph/Gericht",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Gericht",
+      "translation": "Plat"
+    },
+    {
+      "key": "style/paragraph/Beschrieb",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Beschrieb",
+      "translation": "Description"
+    }
+  ]
+}

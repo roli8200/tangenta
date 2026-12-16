@@ -1,0 +1,1647 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Gutscheine-und-Urkunden/Gutscheinheft-Geschenk.vte",
+ "sourceHash": "82f3928ac962e8a6",
+ "language": "fr",
+ "title": {
+  "source": "Gutscheinheft zum Verschenken",
+  "translation": "Carnet de bons cadeaux"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel Heft",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 22 pt #ffffff"
+   ],
+   "source": [
+    "Gutscheine"
+   ],
+   "translation": [
+    "Bons cadeaux"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel Heft",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 22 pt #ffffff"
+   ],
+   "source": [
+    "für dich"
+   ],
+   "translation": [
+    "pour toi"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Untertitel",
+   "info": "Mengentext 50×10 mm",
+   "runs": [
+    "Ubuntu 8.4 pt #ffffff"
+   ],
+   "source": [
+    "Kleine Geschenke, die von Herzen kommen."
+   ],
+   "translation": [
+    "De petits cadeaux qui viennent du cœur."
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Von",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8.4 pt #ffffff"
+   ],
+   "source": [
+    "von"
+   ],
+   "translation": [
+    "de"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e3a72f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Frühstück ans Bett"
+   ],
+   "translation": [
+    "Petit-déjeuner au lit"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mit frischem Zopf, Kaffee und Orangensaft – an einem Sonntag deiner Wahl."
+   ],
+   "translation": [
+    "Avec une tresse fraîche, du café et du jus d’orange – un dimanche de ton choix."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #2a9d8f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Kinoabend"
+   ],
+   "translation": [
+    "Soirée cinéma"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Film nach deiner Wahl, Popcorn und die bequemste Decke inklusive."
+   ],
+   "translation": [
+    "Film de ton choix, pop-corn et la couverture la plus douce compris."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e8674f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Wanderung"
+   ],
+   "translation": [
+    "Randonnée"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Ein Tag in den Bergen mit Picknick, das ich vorbereite."
+   ],
+   "translation": [
+    "Une journée en montagne avec un pique-nique préparé par moi."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e3a72f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Küchendienst"
+   ],
+   "translation": [
+    "Service vaisselle"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Eine Woche lang räume ich die Küche auf und wasche ab."
+   ],
+   "translation": [
+    "Pendant une semaine, je range la cuisine et je fais la vaisselle."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #2a9d8f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Lieblingsessen"
+   ],
+   "translation": [
+    "Plat préféré"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Ich koche dein Lieblingsmenü, mit Dessert und schön gedecktem Tisch."
+   ],
+   "translation": [
+    "Je cuisine ton menu préféré, avec dessert et une jolie table."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e8674f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Spieleabend"
+   ],
+   "translation": [
+    "Soirée jeux"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Brettspiele, Snacks und gute Musik – du wählst die Spiele aus."
+   ],
+   "translation": [
+    "Jeux de société, en-cas et bonne musique – c’est toi qui choisis."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e3a72f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 14.5 pt #3a2e2a"
+   ],
+   "source": [
+    "Ausschlafen"
+   ],
+   "translation": [
+    "Grasse matinée"
+   ],
+   "style": "Gutscheintitel"
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Text",
+   "info": "Mengentext 49.5×16 mm",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Ich übernehme den Morgen, und du schläfst, so lange du willst."
+   ],
+   "translation": [
+    "Je m’occupe du matin, et tu dors aussi longtemps que tu veux."
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt und Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Titel Anleitung",
+   "info": "Grafiktext",
+   "runs": [
+    "Courgette 15 pt #ffffff"
+   ],
+   "source": [
+    "So entsteht dein Heft"
+   ],
+   "translation": [
+    "Ton carnet en trois étapes"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8.4 pt #ffffff"
+   ],
+   "source": [
+    "Alle Felder ausschneiden."
+   ],
+   "translation": [
+    "Découpe toutes les cases."
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/155/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8.4 pt #ffffff"
+   ],
+   "source": [
+    "Deckblatt nach vorne, diese Seite nach hinten."
+   ],
+   "translation": [
+    "La couverture devant, cette page derrière."
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8.4 pt #ffffff"
+   ],
+   "source": [
+    "Am linken Rand zweimal heften – fertig!"
+   ],
+   "translation": [
+    "Agrafe deux fois sur le bord gauche – c’est prêt !"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e3a72f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/172/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/181/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #2a9d8f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/182/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/186/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/195/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e8674f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/196/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/200/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/209/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e3a72f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/214/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/223/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #2a9d8f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/224/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/228/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/237/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e8674f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/238/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/242/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "text/251/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt fett Sperrung 250 #e3a72f"
+   ],
+   "source": [
+    "GUTSCHEIN"
+   ],
+   "translation": [
+    "BON"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/252/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Text leer",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 8 pt #3a2e2a"
+   ],
+   "source": [
+    "Mein Geschenk für dich:"
+   ],
+   "translation": [
+    "Mon cadeau pour toi :"
+   ],
+   "style": "Gutscheintext"
+  },
+  {
+   "key": "text/256/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite und leere Gutscheine",
+   "object": "Eingelöst",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 6.4 pt #8a7f78"
+   ],
+   "source": [
+    "Eingelöst am"
+   ],
+   "translation": [
+    "Utilisé le"
+   ],
+   "style": "Eingelöst"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Deckblatt und Gutscheine",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckblatt und Gutscheine",
+   "translation": "Couverture et bons",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gutscheine",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutscheine",
+   "translation": "Bons cadeaux",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Deckblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckblatt",
+   "translation": "Couverture",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche",
+   "translation": "Fond",
+   "info": "Rechteck (16×)"
+  },
+  {
+   "key": "name/Zierrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierrahmen",
+   "translation": "Cadre décoratif",
+   "info": "Rechteck (16×)"
+  },
+  {
+   "key": "name/Geschenk",
+   "kind": "name",
+   "page": 1,
+   "source": "Geschenk",
+   "translation": "Cadeau",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paket",
+   "kind": "name",
+   "page": 1,
+   "source": "Paket",
+   "translation": "Paquet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckel",
+   "translation": "Couvercle",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Band",
+   "translation": "Ruban",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schleife",
+   "kind": "name",
+   "page": 1,
+   "source": "Schleife",
+   "translation": "Nœud",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Schleife innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Schleife innen",
+   "translation": "Intérieur du nœud",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Knoten",
+   "kind": "name",
+   "page": 1,
+   "source": "Knoten",
+   "translation": "Nœud central",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Titel Heft",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Heft",
+   "translation": "Titre du carnet",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Von",
+   "kind": "name",
+   "page": 1,
+   "source": "Von",
+   "translation": "De",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Von",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Von",
+   "translation": "Ligne de",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Gutschein Frühstück ans Bett",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Frühstück ans Bett",
+   "translation": "Bon petit-déjeuner au lit",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte",
+   "translation": "Carte",
+   "info": "Rechteck (14×)"
+  },
+  {
+   "key": "name/Kreis Symbol",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis Symbol",
+   "translation": "Cercle du symbole",
+   "info": "Ellipse (14×)"
+  },
+  {
+   "key": "name/Symbol Frühstück",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Frühstück",
+   "translation": "Symbole petit-déjeuner",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Tasse",
+   "translation": "Tasse",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Henkel",
+   "kind": "name",
+   "page": 1,
+   "source": "Henkel",
+   "translation": "Anse",
+   "info": "Ellipse, Rechteck (3×)"
+  },
+  {
+   "key": "name/Untertasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertasse",
+   "translation": "Soucoupe",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Cœur",
+   "info": "Kurve (9×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text (14×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Texte",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Eingelöst",
+   "kind": "name",
+   "page": 1,
+   "source": "Eingelöst",
+   "translation": "Utilisé",
+   "info": "Text (14×)"
+  },
+  {
+   "key": "name/Linie Eingelöst",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Eingelöst",
+   "translation": "Ligne utilisé",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Gutschein Kinoabend",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Kinoabend",
+   "translation": "Bon soirée cinéma",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Kino",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Kino",
+   "translation": "Symbole cinéma",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Popcorn",
+   "kind": "name",
+   "page": 1,
+   "source": "Popcorn",
+   "translation": "Pop-corn",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Tüte",
+   "kind": "name",
+   "page": 1,
+   "source": "Tüte",
+   "translation": "Cornet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Rayure",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Gutschein Wanderung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Wanderung",
+   "translation": "Bon randonnée",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Wanderung",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Wanderung",
+   "translation": "Symbole randonnée",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Berg",
+   "kind": "name",
+   "page": 1,
+   "source": "Berg",
+   "translation": "Montagne",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schnee",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnee",
+   "translation": "Neige",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Gutschein Küchendienst",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Küchendienst",
+   "translation": "Bon service vaisselle",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Küche",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Küche",
+   "translation": "Symbole cuisine",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Teller",
+   "kind": "name",
+   "page": 1,
+   "source": "Teller",
+   "translation": "Assiette",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Tellerrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Tellerrand",
+   "translation": "Bord de l’assiette",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Seifenblase",
+   "kind": "name",
+   "page": 1,
+   "source": "Seifenblase",
+   "translation": "Bulle de savon",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Gutschein Lieblingsessen",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Lieblingsessen",
+   "translation": "Bon plat préféré",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Essen",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Essen",
+   "translation": "Symbole repas",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Topf",
+   "kind": "name",
+   "page": 1,
+   "source": "Topf",
+   "translation": "Casserole",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Griff",
+   "kind": "name",
+   "page": 1,
+   "source": "Griff",
+   "translation": "Poignée",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Dampf",
+   "kind": "name",
+   "page": 1,
+   "source": "Dampf",
+   "translation": "Vapeur",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Gutschein Spieleabend",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Spieleabend",
+   "translation": "Bon soirée jeux",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Spiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Spiel",
+   "translation": "Symbole jeu",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Würfel",
+   "kind": "name",
+   "page": 1,
+   "source": "Würfel",
+   "translation": "Dé",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Auge",
+   "kind": "name",
+   "page": 1,
+   "source": "Auge",
+   "translation": "Point du dé",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "name/Gutschein Ausschlafen",
+   "kind": "name",
+   "page": 1,
+   "source": "Gutschein Ausschlafen",
+   "translation": "Bon grasse matinée",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Schlaf",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Schlaf",
+   "translation": "Symbole sommeil",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Mond",
+   "kind": "name",
+   "page": 1,
+   "source": "Mond",
+   "translation": "Lune",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Schnittlinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinien (nicht drucken)",
+   "translation": "Lignes de coupe (ne pas imprimer)",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Ligne de coupe",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Rückseite und leere Gutscheine",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite und leere Gutscheine",
+   "translation": "Dos et bons vierges",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Heftrückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Heftrückseite",
+   "translation": "Dos du carnet",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Anleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Anleitung",
+   "translation": "Titre des instructions",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kreis Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreis Nummer",
+   "translation": "Cercle numéro",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Schritt",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt",
+   "translation": "Étape",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Gutschein leer",
+   "kind": "name",
+   "page": 2,
+   "source": "Gutschein leer",
+   "translation": "Bon vierge",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Symbol leer",
+   "kind": "name",
+   "page": 2,
+   "source": "Symbol leer",
+   "translation": "Symbole cœur",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Text leer",
+   "kind": "name",
+   "page": 2,
+   "source": "Text leer",
+   "translation": "Texte vierge",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve (21×)"
+  },
+  {
+   "key": "style/paragraph/Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung",
+   "translation": "Mention"
+  },
+  {
+   "key": "style/paragraph/Gutscheintitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gutscheintitel",
+   "translation": "Titre du bon"
+  },
+  {
+   "key": "style/paragraph/Gutscheintext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gutscheintext",
+   "translation": "Texte du bon"
+  },
+  {
+   "key": "style/paragraph/Eingelöst",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eingelöst",
+   "translation": "Utilisé"
+  },
+  {
+   "key": "style/paragraph/Schritt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt",
+   "translation": "Étape"
+  }
+ ]
+}

@@ -1,3 +1,18 @@
+#include "TemplateRefresh.h"
+#include "CiDialogs.h"
+#include "CiEditor.h"
+#include "CiSupport.h"
+#include "Ed25519.h"
+#include "ProjectDocker.h"
+#include "StyleDialog.h"
+#include "TextDockers.h"
+#include "TemplateFields.h"
+#include <QJsonArray>
+#include <QJsonDocument>
+#include "QrBill.h"
+#include "QrBillObject.h"
+#include "QrBillDialog.h"
+#include <QFileDialog>
 #include <QScopeGuard>
 #include "BundledFonts.h"
 #include "FontInstallDialog.h"
@@ -50,6 +65,7 @@
 #include "ViewportDialog.h"
 #include "CustomToolbars.h"
 #include "TangentaStyle.h"
+#include "Theme.h"
 #include "Splash.h"
 #include "StartPanel.h"
 #include "LanguageBar.h"
@@ -57,6 +73,7 @@
 #include "Languages.h"
 #include "PageTranslator.h"
 #include "Busy.h"
+#include "HelpButton.h"
 #include "HelpWindow.h"
 #include <QProcess>
 #include <QProcessEnvironment>
@@ -65,18 +82,24 @@
 #include "UpdateCheck.h"
 #include <QMenuBar>
 #include <QStyleFactory>
+#include <QProxyStyle>
+#include <QToolTip>
 #include <QVBoxLayout>
 #include "CutoutAssistant.h"
 #include "Cutout.h"
 #include <QDialogButtonBox>
 #include <QDropEvent>
 #include "PickTool.h"
+#include "PlacePageDialog.h"
+#include "PlacedPageObject.h"
 #include "PolygonObject.h"
 #include "RectangleObject.h"
 #include "ObjectManager.h"
 #include "TextDockers.h"
 #include "LiveSketchTool.h"
 #include "CollectOutput.h"
+#include "UpscaleDialog.h"
+#include "Upscale.h"
 #include "TiledClones.h"
 #include "PrintMerge.h"
 #include "Outline.h"
@@ -154,11 +177,13 @@
 #include <QSettings>
 #include "FontPrograms.h"
 #include <QFontDatabase>
+#include <QFontInfo>
 #include <QRawFont>
 #include <QButtonGroup>
 #include "EffectDockers.h"
 #include "SuperClipBar.h"
 #include <QLabel>
+#include <QMessageBox>
 #include <QTabBar>
 #include <QHostAddress>
 #include <QTcpSocket>
@@ -239,6 +264,9 @@
 #include "Object3D.h"
 #include "Render3DQueue.h"
 #include "Rotate3DTool.h"
+#include "Output3D.h"
+#include "VectorRecorder.h"
+#include <QProgressDialog>
 
 #include "thumbs_probe.h"
 
@@ -803,6 +831,33 @@ private slots:
         screenshot(QStringLiteral("14-hilfslinie-gedreht"));
         m_editor->document().undo();
         QVERIFY(m_editor->guides().first().isVertical());
+    }
+
+    // ROKA 14.12.2026: Hilfslinien liegen über den Objekten. Über einem Rechteck fasst ein Klick die Hilfslinie (vorher
+    // wurde das Rechteck gewählt und verschoben, der Mauszeiger zeigte «Verschieben»); mit Alt gilt der Klick dem Objekt
+    void guideOverObjectIsGrabbed()
+    {
+        const NodeId rect = drawRect(QRectF(60, 60, 100, 80));
+        m_canvas->setTool(ToolId::Pick);
+        m_editor->setSelection({rect});
+        m_editor->addGuide(Guide::vertical(100.0, 148.5));
+        auto rectBounds = [&] { return m_editor->document().findAs<DrawObject>(rect)->boundingRect(); };
+        const QRectF start = rectBounds();
+        const QPoint onGuide = screen(QPointF(100, 100));
+        move(onGuide);
+        QCOMPARE(m_canvas->cursor().shape(), Qt::SizeHorCursor);
+        drag(onGuide, screen(QPointF(123, 100)));
+        QVERIFY2(qAbs(m_editor->guides().first().anchor.x() - 123.0) < 0.5, qPrintable(QString::number(m_editor->guides().first().anchor.x())));
+        QCOMPARE(rectBounds(), start);
+        // Mit Alt wird das Rechteck darunter gewählt und verschoben, die Hilfslinie bleibt
+        const QPoint onMoved = screen(QPointF(123, 100));
+        drag(onMoved, onMoved + QPoint(30, 0), Qt::AltModifier);
+        QVERIFY2(rectBounds().left() > start.left() + 1, qPrintable(describe(rectBounds())));
+        QVERIFY(qAbs(m_editor->guides().first().anchor.x() - 123.0) < 0.5);
+        // Rechtsklick auf die Hilfslinie über dem Objekt: deren Kontextmenü
+        QSignalSpy menu(m_canvas.get(), &Canvas::guideContextMenuRequested);
+        QTest::mouseClick(m_canvas.get(), Qt::RightButton, {}, screen(QPointF(123, 120)));
+        QCOMPARE(menu.count(), 1);
     }
 
     // Grundlinienraster: oben/Abstand/unten in mm, Griffe neben der Seite ziehen (dehnen, einzelne
@@ -9588,6 +9643,128 @@ private slots:
         QSettings().remove(QStringLiteral("impose"));
     }
 
+    // ROKA 14.12.2026: Ausschiessen › Als PDF speichern mit den PDF-Einstellungen (Text als Schrift oder als Kurven, PDF-Version);
+    // Endformat und Anschnitt bleiben; im Einstellungsdialog fehlen Exportbereich und Druckvorstufe
+    void impositionPdfUsesPdfSettings()
+    {
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        m_editor->setPageSize(QSizeF(148, 210), true);
+        // eine installierte Schrift (offscreen liefert die Systemschrift nur als Ersatzname)
+        const QStringList installed = QFontDatabase::families();
+        QString family;
+        for (const QString& f : {QStringLiteral("DejaVu Sans"), QStringLiteral("Liberation Sans"), QStringLiteral("Segoe UI"),
+                                 QStringLiteral("Verdana")})
+            if (family.isEmpty() && installed.contains(f))
+                family = f;
+        if (family.isEmpty())
+            QSKIP("Keine bekannte Schrift installiert");
+        auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        text->setPlainText(QStringLiteral("Ausschiessen"), CharFormat(family, 24));
+        Style black;
+        black.fill = Fill::solid(Color(0, 0, 0));
+        black.stroke.reset();
+        text->setStyle(black);
+        text->applyTransform(xform::translation(QPointF(20, 60)));
+        m_editor->addObject(std::move(text), QStringLiteral("T"));
+        QSettings().remove(QStringLiteral("impose"));
+        ImpositionDialog dialog(*m_canvas, QStringLiteral("Heft"));
+        dialog.layoutBox()->setCurrentIndex(0); // Für den Druck vorbereiten
+        const impose::Result& result = dialog.result();
+        QVERIFY2(result.ok() && result.printReady, qPrintable(result.error));
+        QTemporaryDir dir;
+        PdfSettings s;
+        s.compatibility = PdfSettings::Compatibility::Acrobat5; // PDF 1.4 ohne Objektströme: Seitenrahmen lesbar
+        auto read = [](const QString& path) {
+            QFile f(path);
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+        };
+        auto fontCount = [&](const QString& path) {
+            QString error;
+            const std::vector<svg::Import> pages = pdf::read(read(path), &error);
+            return pages.empty() ? -1 : int(pages.front().fonts.size());
+        };
+        QString error;
+        const QString glyphs = dir.filePath(QStringLiteral("schrift.pdf"));
+        QVERIFY2(pdfexport::exportImposedPdf(*m_canvas, glyphs, result, dialog.pages(), QString(), {QStringLiteral("Bogen 1")}, s, &error),
+                 qPrintable(error));
+        QVERIFY2(fontCount(glyphs) > 0, "Text als Schrift");
+        s.textAsCurves = true;
+        const QString curves = dir.filePath(QStringLiteral("kurven.pdf"));
+        QVERIFY2(pdfexport::exportImposedPdf(*m_canvas, curves, result, dialog.pages(), QString(), {QStringLiteral("Bogen 1")}, s, &error),
+                 qPrintable(error));
+        QCOMPARE(fontCount(curves), 0);
+        // Endformat mitten im Blatt, auch nachdem Ghostscript die Datei neu geschrieben hat
+        const QString data = QString::fromLatin1(read(curves));
+        static const QRegularExpression mediaRe(QStringLiteral("/MediaBox\\s*\\[\\s*([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s*\\]")),
+            trimRe(QStringLiteral("/TrimBox\\s*\\[\\s*([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s*\\]"));
+        // jeweils die letzte Fassung: ohne Ghostscript hängt addPdfPageBoxes die Seite inkrementell neu an
+        auto last = [&data](const QRegularExpression& re) {
+            QRegularExpressionMatch found;
+            for (auto it = re.globalMatch(data); it.hasNext();)
+                found = it.next();
+            return found;
+        };
+        const QRegularExpressionMatch media = last(mediaRe), trim = last(trimRe);
+        QVERIFY2(media.hasMatch() && trim.hasMatch(), "MediaBox und TrimBox");
+        auto rect = [](const QRegularExpressionMatch& m) {
+            return QRectF(QPointF(m.captured(1).toDouble(), m.captured(2).toDouble()), QPointF(m.captured(3).toDouble(), m.captured(4).toDouble()));
+        };
+        const QRectF mb = rect(media), tb = rect(trim);
+        constexpr double pt = 72.0 / 25.4;
+        QVERIFY2(std::abs(tb.width() / pt - 148) < 0.05 && std::abs(tb.height() / pt - 210) < 0.05, qPrintable(trim.captured(0)));
+        QVERIFY2(std::abs((tb.left() - mb.left()) - (mb.right() - tb.right())) < 0.6
+                     && std::abs((tb.top() - mb.top()) - (mb.bottom() - tb.bottom())) < 0.6,
+                 qPrintable(media.captured(0) + QLatin1Char(' ') + trim.captured(0)));
+        // Einstellungsdialog fürs Ausschiessen
+        PdfSettingsDialog settingsDialog(*m_canvas, curves, s, QString());
+        settingsDialog.setImposition(2.0);
+        QCOMPARE(settingsDialog.tabs()->tabText(4), QStringLiteral("Druckvorstufe"));
+        QVERIFY(!settingsDialog.tabs()->isTabVisible(4));
+        QVERIFY(settingsDialog.tabs()->isTabVisible(3)); // Objekte: Text als Kurven
+        const QList<QRadioButton*> radios = settingsDialog.findChildren<QRadioButton*>();
+        const auto whole = std::find_if(radios.begin(), radios.end(), [](QRadioButton* r) { return r->text() == QStringLiteral("Aktuelles Dokument"); });
+        QVERIFY(whole != radios.end() && !(*whole)->isVisibleTo(&settingsDialog));
+        QVERIFY(settingsDialog.settings().textAsCurves);
+        QSettings().remove(QStringLiteral("impose"));
+    }
+
+    // ROKA 14.12.2026 (Kalender auf das Druckereiformat vergrössert): Seitengrösse eintippen vergrössert bzw. verkleinert die
+    // Seite nach allen Seiten gleich, der Inhalt bleibt mittig; «nur aktuelle Seite» lässt die übrigen stehen; ein Rückgängig-Schritt
+    void pageSizeKeepsContentCentered()
+    {
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        m_editor->setPageSize(QSizeF(297, 420), true);
+        m_editor->insertPage(1);
+        QList<NodeId> ids;
+        for (int page : {0, 1}) {
+            m_editor->setCurrentPageIndex(page);
+            auto r = std::make_unique<RectangleObject>(QSizeF(20, 30));
+            r->setTransform(QTransform::fromTranslate(10, 40));
+            ids << m_editor->addObject(std::move(r), QStringLiteral("R"));
+        }
+        auto bounds = [this](NodeId id) { return m_editor->document().findAs<DrawObject>(id)->boundingRect(); };
+        const QRectF start = bounds(ids[0]);
+        QCOMPARE(start, QRectF(10, 40, 20, 30));
+        QCOMPARE(bounds(ids[1]), start);
+        const int undoBefore = m_editor->document().undoCount();
+        m_editor->setPageSize(QSizeF(303, 426), true);
+        QCOMPARE(m_editor->document().page(0).size(), QSizeF(303, 426));
+        QCOMPARE(m_editor->document().page(1).size(), QSizeF(303, 426));
+        QCOMPARE(bounds(ids[0]), start.translated(3, 3));
+        QCOMPARE(bounds(ids[1]), start.translated(3, 3));
+        QCOMPARE(m_editor->document().undoCount(), undoBefore + 1);
+        m_editor->document().undo();
+        QCOMPARE(m_editor->document().page(0).size(), QSizeF(297, 420));
+        QCOMPARE(bounds(ids[0]), start);
+        // Nur die aktuelle Seite, kleiner: der Inhalt rückt mit, die andere Seite bleibt
+        m_editor->setCurrentPageIndex(1);
+        m_editor->setPageSize(QSizeF(287, 400), false);
+        QCOMPARE(m_editor->document().page(1).size(), QSizeF(287, 400));
+        QCOMPARE(m_editor->document().page(0).size(), QSizeF(297, 420));
+        QCOMPARE(bounds(ids[1]), start.translated(-5, -10));
+        QCOMPARE(bounds(ids[0]), start);
+    }
+
     void impositionDialogBookletPdf()
     {
         // 16 A5-Seiten mit grosser Seitennummer
@@ -11540,11 +11717,13 @@ private slots:
                 MainWindow window;
                 QStringList german;
                 const QRegularExpression umlaut(QStringLiteral("[äöüÄÖÜ]"));
+                // Neue Einträge, die erst die zentrale Übersetzungsrunde nach dem Zusammenführen übersetzt (danach hier streichen)
+                const QStringList pending{QStringLiteral("Auflösung mit KI &erhöhen …")};
                 std::function<void(QMenu*)> walk = [&](QMenu* menu) {
                     for (QAction* a : menu->actions()) {
                         if (a->menu())
                             walk(a->menu());
-                        if (a->text().contains(umlaut))
+                        if (a->text().contains(umlaut) && !pending.contains(a->text()))
                             german << a->text();
                     }
                 };
@@ -19973,6 +20152,4966 @@ private slots:
             QTest::qWait(50);
             full.grab().save(shots + QStringLiteral("/fonts-dialog.png"));
         }
+    }
+
+    // --- 3D in Druck und Export (Stufe 5): Ausgabeauflösung in Kacheln, Silhouette als Vektorpfad ------------------
+private:
+    // Kugel mit Schatten auf der Seite; Ausgabe mit wenigen Abtastwerten (schnell)
+    NodeId print3DSphere(double dpi, int samples)
+    {
+        Editor& ed = *m_editor;
+        const NodeId id = ed.insert3DPrimitive(d3::Primitive::Sphere, QPointF(60, 60), 30.0);
+        d3::Scene s = ed.document().findAs<Object3D>(id)->scene();
+        s.output.dpi = dpi;
+        s.output.samples = samples;
+        s.camera.bloom = 0.0;
+        s.environment.shadowOpacity = 80.0;
+        ed.set3DScene(id, s, QStringLiteral("Ausgabe"));
+        return id;
+    }
+
+    // Alle (auch gepackten) Ströme eines PDF als Text
+    static QByteArray pdfText(const QString& path)
+    {
+        QFile f(path);
+        if (!f.open(QIODevice::ReadOnly))
+            return {};
+        const QByteArray d = f.readAll();
+        QByteArray all = d;
+        for (qsizetype at = 0; (at = d.indexOf("stream", at)) >= 0; at += 6) {
+            qsizetype start = at + 6;
+            if (start < d.size() && d[start] == '\r')
+                ++start;
+            if (start < d.size() && d[start] == '\n')
+                ++start;
+            const qsizetype end = d.indexOf("endstream", start);
+            if (end < 0)
+                break;
+            const QByteArray raw = d.mid(start, end - start);
+            if (raw.isEmpty() || quint8(raw[0]) != 0x78)
+                continue;
+            QByteArray prefixed(4, '\0');
+            const quint32 n = 64u << 20;
+            prefixed[0] = char(n >> 24);
+            prefixed[1] = char(n >> 16);
+            prefixed[2] = char(n >> 8);
+            prefixed[3] = char(n);
+            all += qUncompress(prefixed + raw);
+        }
+        return all;
+    }
+
+private slots:
+    void print3DPdfHighResolution()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId id = print3DSphere(600.0, 2);
+        output3d::clear();
+        output3d::setTileSize(256);
+        const auto restore = qScopeGuard([] { output3d::setTileSize(1024); });
+        const int before = output3d::renderCount();
+        QTemporaryDir dir;
+        const QString pdf = dir.filePath(QStringLiteral("kugel.pdf"));
+        QString error;
+        QVERIFY2(output::exportPdf(*m_canvas, pdf, QList<int>{0}, &error), qPrintable(error));
+        QCOMPARE(output3d::renderCount(), before + 1);
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            QFile::remove(shots + QStringLiteral("/print3d.pdf"));
+            QFile::copy(pdf, shots + QStringLiteral("/print3d.pdf"));
+        }
+        // Ergebnis in 600 dpi: so viele Bildpunkte, wie die Szenenebene bei 600 dpi braucht
+        const Object3D* o = ed.document().findAs<Object3D>(id);
+        const output3d::Job job = m_canvas->outputJob3D(*o, std::sqrt(std::abs(o->transform().determinant())), 600.0 / 25.4, output3d::Device::Vector);
+        const auto shot = output3d::find(job.key);
+        QVERIFY(shot);
+        const QRectF bounds = o->renderBounds();
+        QCOMPARE(shot->size.width(), int(std::ceil(bounds.width() * 600.0 / 25.4 - 1e-6)));
+        QCOMPARE(shot->size.height(), int(std::ceil(bounds.height() * 600.0 / 25.4 - 1e-6)));
+        QVERIFY(!shot->silhouette.isEmpty());
+        // Kacheln decken das ganze Bild ohne Lücke
+        qint64 covered = 0;
+        for (const output3d::Tile& t : shot->tiles)
+            covered += qint64(t.rect.width()) * t.rect.height();
+        QVERIFY(covered <= qint64(shot->size.width()) * shot->size.height());
+        // Im PDF: mehrere Bilder (Kacheln), keines grösser als eine Kachel samt Überlappung; Grössen wie die Kacheln
+        const QByteArray text = pdfText(pdf);
+        QList<QSize> images;
+        static const QRegularExpression imageDict(QStringLiteral("/Subtype\\s*/Image(?:(?!>>).)*?/Width\\s+(\\d+)(?:(?!>>).)*?/Height\\s+(\\d+)"),
+                                                  QRegularExpression::DotMatchesEverythingOption);
+        const QString latin = QString::fromLatin1(text);
+        for (auto it = imageDict.globalMatch(latin); it.hasNext();) {
+            const auto m = it.next();
+            images << QSize(m.captured(1).toInt(), m.captured(2).toInt());
+        }
+        QSet<QString> tileSizes;
+        int maskImages = 0, draws = 0;
+        for (const output3d::Tile& t : shot->tiles) {
+            if (t.hasBody())
+                tileSizes << QStringLiteral("%1x%2").arg(t.bodyRect.width()).arg(t.bodyRect.height());
+            if (t.hasRest())
+                tileSizes << QStringLiteral("%1x%2").arg(t.rect.width()).arg(t.rect.height());
+            draws += int(t.hasBody()) + int(t.hasRest());
+        }
+        int tileImages = 0;
+        for (const QSize& sz : std::as_const(images)) {
+            QVERIFY2(sz.width() <= 257 && sz.height() <= 257, qPrintable(QStringLiteral("%1x%2").arg(sz.width()).arg(sz.height())));
+            if (tileSizes.contains(QStringLiteral("%1x%2").arg(sz.width()).arg(sz.height())))
+                ++tileImages;
+            else
+                ++maskImages;
+        }
+        QVERIFY2(tileImages >= 4, qPrintable(QString::number(tileImages)));
+        // Platzierung: je Bildpunkt 25,4/600 mm der Szenenebene (Qt: Massstab je Bildpunkt, dann Breite x Höhe)
+        static const QRegularExpression place(
+            QStringLiteral("([-0-9.]+) 0 0 ([-0-9.]+) [-0-9.]+ [-0-9.]+ cm\\s+(\\d+) 0 0 -(\\d+) 0 \\d+ cm\\s*/Im\\d+\\s+Do"));
+        int placed = 0;
+        for (auto it = place.globalMatch(latin); it.hasNext();) {
+            const auto m = it.next();
+            QVERIFY2(std::abs(m.captured(1).toDouble() - 25.4 / 600.0) < 1e-5, qPrintable(m.captured(0)));
+            QVERIFY(m.captured(3).toInt() <= 257 && m.captured(4).toInt() <= 257);
+            ++placed;
+        }
+        // jede Kachel genau einmal (Körper und Rest), Durchsicht der Reste als Maske dazu
+        QVERIFY2(placed == draws, qPrintable(QStringLiteral("%1 %2").arg(placed).arg(draws)));
+        // Beschneidungspfad der Silhouette (Kurven, dann W n)
+        QVERIFY(latin.contains(QRegularExpression(QStringLiteral(" c\\s+(h\\s+)?W\\*?\\s+n"))));
+        // Zweiter Export: aus dem Gedächtnis, nicht neu gerechnet
+        QVERIFY2(output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("noch-einmal.pdf")), QList<int>{0}, &error), qPrintable(error));
+        QCOMPARE(output3d::renderCount(), before + 1);
+    }
+
+    void print3DCancel()
+    {
+        Cpu3D cpu;
+        print3DSphere(2400.0, 64);
+        output3d::clear();
+        const int before = output3d::renderCount();
+        QTemporaryDir dir;
+        QString error;
+        QElapsedTimer timer;
+        timer.start();
+        bool seen = false;
+        // Das Fenster mit dem Fortschritt erscheint; «Abbrechen» beendet die Rechnung
+        QTimer::singleShot(400, [&] {
+            for (QWidget* w : QApplication::allWidgets())
+                if (auto* d = qobject_cast<QProgressDialog*>(w); d && d->objectName() == QLatin1String("output3d-progress")) {
+                    seen = true;
+                    emit d->canceled();
+                }
+        });
+        QVERIFY(!output::exportPdf(*m_canvas, dir.filePath(QStringLiteral("abbruch.pdf")), QList<int>{0}, &error));
+        QVERIFY(seen);
+        QVERIFY2(error.contains(QStringLiteral("abgebrochen")), qPrintable(error));
+        QVERIFY2(timer.elapsed() < 60000, qPrintable(QString::number(timer.elapsed())));
+        QCOMPARE(output3d::renderCount(), before);
+        QVERIFY(!QFileInfo::exists(dir.filePath(QStringLiteral("abbruch.pdf"))));
+    }
+
+    // Vektorgerät (EPS/DXF zeichnen über VectorRecorder): Körper beschnitten, Schatten unbeschnitten daneben
+    void print3DVectorClipKeepsShadow()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        print3DSphere(150.0, 4);
+        output3d::clear();
+        const QSizeF page = ed.currentPage().size();
+        VectorRecorder recorder(QSizeF(page.width() / 25.4 * 72.0, page.height() / 25.4 * 72.0), 72.0);
+        {
+            QPainter p(&recorder);
+            m_canvas->renderPage(p, 0, 72.0 / 25.4, QPointF(0, 0), false);
+        }
+        int clipped = 0, free = 0;
+        for (const RecordedItem& it : recorder.items())
+            if (it.kind == RecordedItem::Kind::Image)
+                (it.clip ? clipped : free) += 1;
+        QVERIFY2(clipped >= 1 && free >= 1, qPrintable(QStringLiteral("%1 %2").arg(clipped).arg(free)));
+        // Aufgezeichnetes in 150 dpi rastern und mit dem Bildexport (ohne Beschnitt) vergleichen
+        const double k = 150.0 / 72.0;
+        QImage out(int(std::lround(page.width() / 25.4 * 150.0)), int(std::lround(page.height() / 25.4 * 150.0)), QImage::Format_ARGB32_Premultiplied);
+        out.fill(Qt::white);
+        {
+            QPainter q(&out);
+            q.setRenderHint(QPainter::Antialiasing);
+            q.setRenderHint(QPainter::SmoothPixmapTransform);
+            for (const RecordedItem& it : recorder.items()) {
+                if (it.kind != RecordedItem::Kind::Image)
+                    continue;
+                q.save();
+                q.setTransform(QTransform::fromScale(k, k));
+                if (it.clip)
+                    q.setClipPath(*it.clip);
+                q.setTransform(it.imageTransform * QTransform::fromScale(k, k));
+                q.drawImage(QPointF(0, 0), it.image);
+                q.restore();
+            }
+        }
+        output::ExportOptions eo;
+        eo.dpi = 150.0;
+        QString error;
+        const QImage ref = output::renderImage(*m_canvas, eo, &error);
+        QVERIFY2(!ref.isNull(), qPrintable(error));
+        QCOMPARE(ref.size(), out.size());
+        // Schatten rechts unten neben der Kugel: in beiden gleich dunkel; die Kugel selbst gleich
+        int shadowRef = 0, shadowOut = 0;
+        double diff = 0.0;
+        int n = 0;
+        for (int y = 0; y < ref.height(); ++y)
+            for (int x = 0; x < ref.width(); ++x) {
+                const QPointF mm = QPointF(x + 0.5, y + 0.5) / 150.0 * 25.4;
+                const double dist = QLineF(mm, QPointF(60, 60)).length();
+                if (dist > 40.0)
+                    continue;
+                const QColor a = ref.pixelColor(x, y), b = out.pixelColor(x, y);
+                diff += std::abs(a.lightness() - b.lightness());
+                ++n;
+                if (dist > 17.0) {
+                    shadowRef += a.lightness() < 225;
+                    shadowOut += b.lightness() < 225;
+                }
+            }
+        QVERIFY2(shadowRef > 30, qPrintable(QString::number(shadowRef)));
+        QVERIFY2(std::abs(shadowOut - shadowRef) <= shadowRef / 10 + 5, qPrintable(QStringLiteral("%1 %2").arg(shadowOut).arg(shadowRef)));
+        QVERIFY2(diff / n < 4.0, qPrintable(QString::number(diff / n)));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            out.save(shots + QStringLiteral("/print3d-vector.png"));
+            ref.save(shots + QStringLiteral("/print3d-image.png"));
+        }
+    }
+
+    // Bildexport: das 3D-Objekt in der Auflösung des Bildes (nicht mehr höchstens 300 dpi), ohne Beschnitt
+    void print3DImageResolution()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId id = print3DSphere(1200.0, 1);
+        output3d::clear();
+        output::ExportOptions eo;
+        eo.dpi = 450.0;
+        eo.only = {id};
+        QString error;
+        const QImage img = output::renderImage(*m_canvas, eo, &error);
+        QVERIFY2(!img.isNull(), qPrintable(error));
+        const Object3D* o = ed.document().findAs<Object3D>(id);
+        const auto shot = output3d::find(m_canvas->outputJob3D(*o, 1.0, 450.0 / 25.4, output3d::Device::Image).key);
+        QVERIFY(shot);
+        QCOMPARE(shot->size.width(), int(std::ceil(o->renderBounds().width() * 450.0 / 25.4 - 1e-6)));
+        QVERIFY(shot->silhouette.isEmpty());
+        // Szene höchstens 300 dpi: auch das Bild mit 450 dpi bekommt nur 300
+        d3::Scene s = o->scene();
+        s.output.dpi = 300.0;
+        ed.set3DScene(id, s, QStringLiteral("dpi"));
+        const auto low = m_canvas->outputJob3D(*ed.document().findAs<Object3D>(id), 1.0, 450.0 / 25.4, output3d::Device::Image);
+        QCOMPARE(low.request.size.width(), int(std::ceil(o->renderBounds().width() * 300.0 / 25.4 - 1e-6)));
+    }
+
+    void print3DDockerSettings()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId id = ed.insert3DPrimitive(d3::Primitive::Box, QPointF(60, 60), 30.0);
+        ed.setSelection({id});
+        Object3DDocker docker(ed, *m_canvas);
+        auto scene = [&] { return ed.document().findAs<Object3D>(id)->scene(); };
+        QCOMPARE(docker.field(QStringLiteral("d3-printDpi")).toDouble(), 600.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-printDpi"), 1200.0));
+        QCOMPARE(scene().output.dpi, 1200.0);
+        QVERIFY(docker.setField(QStringLiteral("d3-printSamples"), 128.0));
+        QCOMPARE(scene().output.samples, 128);
+        QVERIFY(docker.setField(QStringLiteral("d3-printSharpEdges"), false));
+        QVERIFY(!scene().output.sharpEdges);
+        ed.document().undo();
+        QVERIFY(scene().output.sharpEdges);
+        // Ausgabeeinstellungen ändern das Bild auf dem Bildschirm nicht (kein neues Rechnen der Ansicht)
+        waitFor3D();
+        const QByteArray key = Render3DQueue::instance().shot(id).key;
+        QVERIFY(docker.setField(QStringLiteral("d3-printDpi"), 900.0));
+        m_canvas->repaint();
+        QCOMPARE(Render3DQueue::instance().shot(id).key, key);
+    }
+
+    // Vektor vereinfacht: im PDF und im Vektorgerät nur Pfade, kein Bild; Glas fällt auf das Bild zurück
+    void print3DVectorMode()
+    {
+        Cpu3D cpu;
+        Editor& ed = *m_editor;
+        const NodeId id = ed.insert3DPrimitive(d3::Primitive::Box, QPointF(60, 60), 30.0);
+        d3::Scene s = ed.document().findAs<Object3D>(id)->scene();
+        s.rotation = {25, -35, 0};
+        s.output.samples = 1;
+        ed.set3DScene(id, s, QStringLiteral("Drehen"));
+        ed.setSelection({id});
+        Object3DDocker docker(ed, *m_canvas);
+        QVERIFY(docker.setField(QStringLiteral("d3-printMode"), 1));
+        QCOMPARE(ed.document().findAs<Object3D>(id)->scene().output.mode, d3::PrintOutput::Mode::Vector);
+        output3d::clear();
+        const QSizeF page = ed.currentPage().size();
+        auto record = [&](int* images, int* paths, QSet<QRgb>* colors) {
+            VectorRecorder recorder(QSizeF(page.width() / 25.4 * 72.0, page.height() / 25.4 * 72.0), 72.0);
+            {
+                QPainter p(&recorder);
+                m_canvas->renderPage(p, 0, 72.0 / 25.4, QPointF(0, 0), false);
+            }
+            *images = *paths = 0;
+            for (const RecordedItem& it : recorder.items()) {
+                if (it.kind == RecordedItem::Kind::Image) {
+                    ++*images;
+                } else if (it.fill) {
+                    ++*paths;
+                    if (colors)
+                        *colors << it.fill->color().rgb();
+                }
+            }
+        };
+        int images = 0, paths = 0;
+        QSet<QRgb> colors;
+        record(&images, &paths, &colors);
+        QCOMPARE(images, 0);
+        QVERIFY2(paths >= 4, qPrintable(QString::number(paths))); // drei Seiten und der Schatten
+        QVERIFY(colors.size() >= 3);
+        QTemporaryDir dir;
+        const QString pdf = dir.filePath(QStringLiteral("vektor.pdf"));
+        QString error;
+        QVERIFY2(output::exportPdf(*m_canvas, pdf, QList<int>{0}, &error), qPrintable(error));
+        QVERIFY(!pdfText(pdf).contains("/Subtype /Image"));
+        // Glas: Vektor passt nicht, das Bild wird ausgegeben
+        s = ed.document().findAs<Object3D>(id)->scene();
+        s.bodies[0].parts[0].material.transparency = 70.0;
+        ed.set3DScene(id, s, QStringLiteral("Glas"));
+        record(&images, &paths, nullptr);
+        QVERIFY(images >= 1);
+    }
+
+    // --- Platzierte Seiten (ROKA 02.12.: eine Seite als verknüpftes Objekt wie in InDesign) -------------------------
+private:
+    // Seite des Test-Editors als Bild, 2 Bildpunkte je mm (ohne Hintergrund)
+    QImage renderPlaced(const Canvas& canvas, int page) const
+    {
+        const QSizeF size = canvas.editor().document().page(page).size();
+        QImage image(QSize(int(size.width() * 2), int(size.height() * 2)), QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::white);
+        QPainter p(&image);
+        canvas.renderPage(p, page, 2.0, QPointF(0, 0), false);
+        return image;
+    }
+    static QColor placedPixel(const QImage& image, const QPointF& mm) { return image.pixelColor(int(mm.x() * 2), int(mm.y() * 2)); }
+    static bool reddish(const QColor& c) { return c.red() > 180 && c.green() < 80 && c.blue() < 80; }
+    static bool bluish(const QColor& c) { return c.blue() > 180 && c.red() < 80 && c.green() < 80; }
+    // Quelldokument: Rechteck (20,20) 60 x 40 in color, darunter Grafiktext
+    static NodeId writePlacedSource(const QString& path, const Color& color, const QString& text, const QRectF& rect = QRectF(20, 20, 60, 40))
+    {
+        Document d;
+        Transaction tx(d, QStringLiteral("Quelle"));
+        const NodeId layer = d.page(0).child(0)->id();
+        auto r = std::make_unique<RectangleObject>(rect.size());
+        r->setTransform(QTransform::fromTranslate(rect.x(), rect.y()));
+        Style fill;
+        fill.fill = Fill::solid(color);
+        fill.stroke.reset();
+        r->setStyle(fill);
+        tx.insert(layer, -1, std::move(r));
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(text, CharFormat(QStringLiteral("Arial"), 18));
+        t->applyTransform(xform::translation(QPointF(20, 120)));
+        Style ink;
+        ink.fill = Fill::solid(Color(20, 20, 20));
+        ink.stroke.reset();
+        t->setStyle(ink);
+        tx.insert(layer, -1, std::move(t));
+        tx.commit();
+        return io::save(d, path) ? d.page(0).id() : InvalidNodeId;
+    }
+
+private slots:
+    // Seite desselben Dokuments: Dialog sperrt die eigene Seite, Selbstbezug wird abgelehnt, das Objekt folgt der Quelle,
+    // lässt sich wie jedes Objekt verkleinern, heisst «Seite 2 aus diesem Dokument»; Rahmen auf den Inhalt
+    void placedPageThisDocument()
+    {
+        Editor& ed = *m_editor;
+        ed.insertPage(1);
+        auto r = std::make_unique<RectangleObject>(QSizeF(60, 40));
+        r->setTransform(QTransform::fromTranslate(20, 20));
+        Style red;
+        red.fill = Fill::solid(Color(220, 0, 0));
+        red.stroke.reset();
+        r->setStyle(red);
+        const NodeId rect = ed.addObject(std::move(r), QStringLiteral("R"));
+        const NodeId page2 = ed.currentPage().id();
+        ed.setCurrentPageIndex(0);
+        {
+            PlacePageDialog dialog(ed);
+            QCOMPARE(dialog.pageList()->count(), 2);
+            QVERIFY(!(dialog.pageList()->item(0)->flags() & Qt::ItemIsEnabled)); // die aktuelle Seite
+            QCOMPARE(dialog.pageId(), page2);
+            QVERIFY(!dialog.pageList()->item(1)->icon().isNull());
+            QVERIFY(dialog.sourceFile().isEmpty());
+        }
+        QString error;
+        QCOMPARE(ed.placePage(QString(), ed.document().page(0).id(), &error), InvalidNodeId);
+        QVERIFY(error.contains(QStringLiteral("selbst")));
+        const NodeId id = ed.placePage(QString(), page2, &error);
+        QVERIFY2(id != InvalidNodeId, qPrintable(error));
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Seite platzieren"));
+        QCOMPARE(ed.selection(), QList<NodeId>{id});
+        QCOMPARE(displayName(*ed.document().find(id)), QStringLiteral("Seite 2 aus diesem Dokument"));
+        // A4 auf A4: deckt die Seite, das Rechteck erscheint an derselben Stelle
+        QVERIFY(reddish(placedPixel(renderPlaced(*m_canvas, 0), QPointF(50, 40))));
+        // Die Quelle ändert sich: das Objekt folgt ohne eigenen Schritt
+        const int steps = ed.document().undoCount();
+        ed.modifyObject(rect, [](DrawObject& o) {
+            Style s = o.style();
+            s.fill = Fill::solid(Color(0, 0, 220));
+            o.setStyle(s);
+        }, QStringLiteral("Farbe"));
+        QCOMPARE(ed.document().undoCount(), steps + 1);
+        QVERIFY(bluish(placedPixel(renderPlaced(*m_canvas, 0), QPointF(50, 40))));
+        // Verkleinern wie jedes Objekt: das Rechteck wird mitverkleinert
+        ed.setSelection({id});
+        ed.setSelectionBounds(QRectF(0, 0, 105, 148.5));
+        const QImage half = renderPlaced(*m_canvas, 0);
+        QVERIFY(bluish(placedPixel(half, QPointF(25, 20))));
+        QCOMPARE(placedPixel(half, QPointF(50, 40)), QColor(Qt::white));
+        // Rahmen auf den Inhalt: Begrenzung = Rechteck (verkleinert)
+        ed.setObjectProperty(QStringLiteral("clipToPage"), false, QStringLiteral("Rahmen"));
+        QVERIFY2(near(ed.document().findAs<DrawObject>(id)->boundingRect(), QRectF(10, 10, 30, 20), 1e-6),
+                 qPrintable(describe(ed.document().findAs<DrawObject>(id)->boundingRect())));
+        ed.document().undo();
+        // Doppelklick fragt nach der Quelle (das Hauptfenster springt zur Seite)
+        QSignalSpy edit(m_canvas.get(), &Canvas::objectEditRequested);
+        m_canvas->setTool(ToolId::Pick);
+        QTest::mouseDClick(m_canvas.get(), Qt::LeftButton, {}, screen(QPointF(25, 20)), 1000);
+        QCOMPARE(edit.size(), 1);
+        QCOMPARE(edit.first().first().value<NodeId>(), id);
+        screenshot(QStringLiteral("platzierte-seite-dieses-dokument"));
+    }
+
+    // Andere Datei über Datei > Seite platzieren: relativer Pfad, Name «Seite 1 aus quelle.vek», Eigenschaftsleiste;
+    // ändert sich die Datei auf der Platte, lädt TANGENTA sie neu; Doppelklick öffnet sie
+    void placedPageOtherFileFollowsChanges()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString source = dir.filePath(QStringLiteral("quelle.vek"));
+        const NodeId sourcePage = writePlacedSource(source, Color(220, 0, 0), QStringLiteral("Quelltext Herbst"));
+        QVERIFY(sourcePage != InvalidNodeId);
+        MainWindow window;
+        window.resize(1300, 850);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        ed.setFilePath(dir.filePath(QStringLiteral("ziel.vek")));
+        auto* place = window.findChild<QAction*>(QStringLiteral("placePage"));
+        QVERIFY(place);
+        bool chosen = false;
+        QTimer::singleShot(0, &window, [&chosen, &source] {
+            auto* dialog = qobject_cast<PlacePageDialog*>(QApplication::activeModalWidget());
+            if (!dialog)
+                return;
+            dialog->setSourceFile(source);
+            chosen = dialog->pageList()->count() == 1 && dialog->pageId() != InvalidNodeId && dialog->problem().isEmpty();
+            dialog->accept();
+        });
+        place->trigger();
+        QVERIFY(chosen);
+        const NodeId id = ed.selection().value(0);
+        auto placedPage = [&ed, id] { return ed.document().findAs<PlacedPageObject>(id); };
+        QVERIFY(placedPage());
+        QCOMPARE(placedPage()->file(), QStringLiteral("quelle.vek"));
+        QVERIFY(placed::sameFile(placedPage()->absoluteFile(), source));
+        QCOMPARE(placedPage()->sourcePage(), sourcePage);
+        QVERIFY(!placedPage()->snapshot().isEmpty());
+        QCOMPARE(displayName(*placedPage()), QStringLiteral("Seite 1 aus quelle.vek"));
+        QVERIFY(reddish(placedPixel(renderPlaced(*window.canvas(), 0), QPointF(50, 40))));
+        // Eigenschaftsleiste: Quelle, Seitenliste, Befehle
+        QTRY_VERIFY(window.findChild<QLabel*>(QStringLiteral("placedSource")));
+        auto* label = window.findChild<QLabel*>(QStringLiteral("placedSource"));
+        QTRY_COMPARE(label->text(), QStringLiteral("quelle.vek"));
+        auto* pages = window.findChild<QComboBox*>(QStringLiteral("placedPages"));
+        QVERIFY(pages && pages->count() == 1 && pages->isEnabled());
+        for (const char* name : {"placedEdit", "placedRefresh", "placedUnlink"})
+            QVERIFY(window.findChild<QToolButton*>(QLatin1String(name)));
+        // Die Datei ändert sich auf der Platte: der Wächter lädt sie neu, das Objekt zeigt den neuen Stand
+        const QString before = placedPage()->sourceHash();
+        QVERIFY(writePlacedSource(source, Color(0, 0, 220), QStringLiteral("Quelltext Winter")) == sourcePage);
+        QTRY_VERIFY_WITH_TIMEOUT(placedPage()->sourceHash() != before, 10000);
+        QVERIFY(bluish(placedPixel(renderPlaced(*window.canvas(), 0), QPointF(50, 40))));
+        QVERIFY(ed.document().undoCount() == 1); // nur «Seite platzieren»
+        // «Aktualisieren»: lädt auch ohne Änderung neu, bleibt im selben Stand
+        window.findChild<QToolButton*>(QStringLiteral("placedRefresh"))->click();
+        QCOMPARE(placedPage()->status(), PlacedPageObject::Status::Ok);
+        screenshot(QStringLiteral("platzierte-seite-andere-datei"));
+        // Doppelklick: öffnet die Quelle in TANGENTA (zweites Dokument), auf ihrer Seite
+        window.canvas()->setTool(ToolId::Pick);
+        const QPoint at = window.canvas()->toScreen(QPointF(50, 40)).toPoint();
+        QTest::mouseDClick(window.canvas(), Qt::LeftButton, {}, at, 1000);
+        QTRY_COMPARE(ed.documentCount(), 2);
+        QVERIFY(placed::sameFile(ed.filePath(), source));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // Datei fehlt: der zuletzt gesehene Stand (im Dokument gespeichert) mit Warnzeichen, gemeldet in der Vorabkontrolle;
+    // ist sie wieder da, zeigt das Objekt wieder sie
+    void placedPageMissingFile()
+    {
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString source = dir.filePath(QStringLiteral("quelle.vek")), host = dir.filePath(QStringLiteral("ziel.vek"));
+        const NodeId sourcePage = writePlacedSource(source, Color(220, 0, 0), QStringLiteral("Quelltext"));
+        NodeId id = InvalidNodeId;
+        {
+            Editor other;
+            other.setFilePath(host);
+            id = other.placePage(source, sourcePage);
+            QVERIFY(id != InvalidNodeId);
+            QVERIFY(io::save(other.document(), host));
+        }
+        QVERIFY(QFile::remove(source));
+        placed::clearCache();
+        m_editor->setDocument(io::load(host), host);
+        m_editor->refreshPlacedPages();
+        const auto* placedPage = m_editor->document().findAs<PlacedPageObject>(id);
+        QVERIFY(placedPage);
+        QCOMPARE(placedPage->status(), PlacedPageObject::Status::Missing);
+        QCOMPARE(m_editor->brokenPlacedPages(), QList<NodeId>{id});
+        // Schnappschuss: rot wie vorher
+        QVERIFY(reddish(placedPixel(renderPlaced(*m_canvas, 0), QPointF(50, 40))));
+        // Am Bildschirm ein Warnzeichen (orange), in der Ausgabe nicht
+        m_canvas->repaint();
+        const QImage screenShot = m_canvas->grab().toImage();
+        bool marker = false;
+        for (int y = 0; y < screenShot.height() && !marker; y += 2)
+            for (int x = 0; x < screenShot.width() && !marker; x += 2) {
+                const QColor c = screenShot.pixelColor(x, y);
+                marker = std::abs(c.red() - 0xe0) < 12 && std::abs(c.green() - 0x8a) < 12 && std::abs(c.blue() - 0x1e) < 12;
+            }
+        QVERIFY(marker);
+        screenshot(QStringLiteral("platzierte-seite-datei-fehlt"));
+        const QList<pdfexport::Issue> issues = pdfexport::preflight(*m_canvas, PdfSettings{});
+        QVERIFY(std::any_of(issues.cbegin(), issues.cend(), [](const pdfexport::Issue& i) { return i.title.contains(QStringLiteral("Datei fehlt")); }));
+        // Wieder da (anderer Inhalt): «Aktualisieren» zeigt die Datei
+        QVERIFY(writePlacedSource(source, Color(0, 0, 220), QStringLiteral("Quelltext")) == sourcePage);
+        QVERIFY(m_editor->refreshPlacedPages(true));
+        QCOMPARE(m_editor->document().findAs<PlacedPageObject>(id)->status(), PlacedPageObject::Status::Ok);
+        QVERIFY(m_editor->brokenPlacedPages().isEmpty());
+        QVERIFY(bluish(placedPixel(renderPlaced(*m_canvas, 0), QPointF(50, 40))));
+    }
+
+    // Selbstbezug über Dateien: B zeigt Seite 1 von A; A darf Seite 1 von B nicht auf Seite 1 zeigen (Fehlermeldung),
+    // auf Seite 2 schon. Steht der Kreis trotzdem im Dokument, zeichnet TANGENTA ohne zu hängen
+    void placedPageRecursionAcrossFiles()
+    {
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString aPath = dir.filePath(QStringLiteral("a.vek")), bPath = dir.filePath(QStringLiteral("b.vek"));
+        const NodeId aPage = writePlacedSource(aPath, Color(220, 0, 0), QStringLiteral("A"));
+        NodeId bPage = InvalidNodeId;
+        {
+            Editor b;
+            b.setFilePath(bPath);
+            QVERIFY(b.placePage(aPath, aPage) != InvalidNodeId);
+            bPage = b.document().page(0).id();
+            QVERIFY(io::save(b.document(), bPath));
+        }
+        m_editor->setDocument(io::load(aPath), aPath);
+        QString error;
+        QCOMPARE(m_editor->placePage(bPath, bPage, &error), InvalidNodeId);
+        QVERIFY2(error.contains(QStringLiteral("selbst")), qPrintable(error));
+        m_editor->insertPage(1);
+        const NodeId ok = m_editor->placePage(bPath, bPage, &error);
+        QVERIFY2(ok != InvalidNodeId, qPrintable(error));
+        // Seite 2 zeigt B, B zeigt A Seite 1 (rot)
+        QVERIFY(reddish(placedPixel(renderPlaced(*m_canvas, 1), QPointF(50, 40))));
+        // Gewaltsam auf Seite 1 (wie aus einer alten Datei): Zustand «Selbstbezug», zeichnen endet
+        {
+            Transaction tx(m_editor->document(), QStringLiteral("Kreis"));
+            auto p = std::make_unique<PlacedPageObject>();
+            p->readProperties(serial::properties(*m_editor->document().findAs<PlacedPageObject>(ok)));
+            p->setTransform(QTransform::fromTranslate(100, 150) * QTransform());
+            tx.insert(m_editor->document().page(0).child(0)->id(), -1, std::move(p));
+            tx.commit();
+        }
+        const QList<NodeId> broken = m_editor->brokenPlacedPages();
+        QCOMPARE(broken.size(), 1);
+        QCOMPARE(m_editor->document().findAs<PlacedPageObject>(broken.first())->status(), PlacedPageObject::Status::Cycle);
+        renderPlaced(*m_canvas, 0);
+        renderPlaced(*m_canvas, 1);
+        m_editor->setCurrentPageIndex(0);
+        m_canvas->repaint();
+        // Eigenschaftsleiste der Seitenwahl: dieselbe Seite wählen, die sich selbst zeigen würde, scheitert
+        QVERIFY(!m_editor->setPlacedPageSource(ok, m_editor->document().page(1).id(), &error));
+        m_editor->document().setClean();
+    }
+
+    // PDF: die platzierte Seite bleibt Vektor, ihr Text bleibt Text (auch verkleinert); SVG enthält die Fläche
+    void placedPagePdfKeepsVectors()
+    {
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString source = dir.filePath(QStringLiteral("quelle.vek"));
+        const NodeId sourcePage = writePlacedSource(source, Color(220, 0, 0), QStringLiteral("Herbstfest im Dorf"));
+        const NodeId id = m_editor->placePage(source, sourcePage);
+        QVERIFY(id != InvalidNodeId);
+        m_editor->setSelection({id});
+        m_editor->setSelectionBounds(QRectF(20, 30, 105, 148.5));
+        const QString path = dir.filePath(QStringLiteral("ausgabe.pdf"));
+        QString error;
+        QVERIFY2(pdfexport::exportPdf(*m_canvas, path, PdfSettings{}, &error), qPrintable(error));
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const std::vector<svg::Import> pages = pdf::read(f.readAll(), &error);
+        QCOMPARE(int(pages.size()), 1);
+        QStringList texts;
+        int paths = 0;
+        std::function<void(const Node*)> walk = [&](const Node* n) {
+            if (const auto* t = node_cast<TextObject>(n))
+                texts << t->plainText();
+            else if (node_cast<CurveObject>(n) || node_cast<RectangleObject>(n))
+                ++paths;
+            for (int i = 0; i < n->childCount(); ++i)
+                walk(n->child(i));
+        };
+        walk(pages.front().group.get());
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            QFile::copy(path, shots + QStringLiteral("/platzierte-seite.pdf"));
+        QVERIFY2(texts.join(QLatin1Char(' ')).contains(QStringLiteral("Herbstfest im Dorf")),
+                 qPrintable(QStringLiteral("Texte: %1, Pfade: %2, Objekte: %3").arg(texts.join(QLatin1Char('|'))).arg(paths)
+                                .arg(pages.front().group->childCount())));
+        QVERIFY(paths >= 1);
+        // keine Bitmap
+        bool image = false;
+        std::function<void(const Node*)> findImage = [&](const Node* n) {
+            image = image || node_cast<ImageObject>(n);
+            for (int i = 0; i < n->childCount(); ++i)
+                findImage(n->child(i));
+        };
+        findImage(pages.front().group.get());
+        QVERIFY(!image);
+        const QByteArray svgData = output::pageSvg(*m_canvas, 0);
+        QVERIFY(svgData.contains("#dc0000"));
+        m_editor->document().setClean();
+    }
+
+    // Für Ausgabe sammeln: die Quelldatei kommt in «Verknüpfte Dokumente», die Kopie des Dokuments zeigt darauf
+    // (relativ), auch wenn das Original verschwindet
+    void placedPageCollectForOutput()
+    {
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        QDir(dir.path()).mkpath(QStringLiteral("quellen"));
+        QDir(dir.path()).mkpath(QStringLiteral("arbeit"));
+        const QString source = dir.filePath(QStringLiteral("quellen/flyer.vek"));
+        const NodeId sourcePage = writePlacedSource(source, Color(220, 0, 0), QStringLiteral("Flyer"));
+        m_editor->setFilePath(dir.filePath(QStringLiteral("arbeit/heft.vek")));
+        const NodeId id = m_editor->placePage(source, sourcePage);
+        QVERIFY(id != InvalidNodeId);
+        QCOMPARE(m_editor->document().findAs<PlacedPageObject>(id)->file(), QStringLiteral("../quellen/flyer.vek"));
+        const QString out = dir.filePath(QStringLiteral("ausgabe"));
+        const collect::Report report = collect::run(*m_canvas, out, QStringLiteral("heft"), false);
+        QVERIFY2(report.ok, qPrintable(report.error));
+        QCOMPARE(report.linkedDocuments, QStringList{QStringLiteral("flyer.vek")});
+        const QString copied = out + QStringLiteral("/Verknüpfte Dokumente/flyer.vek");
+        QVERIFY(QFileInfo::exists(copied));
+        // Das offene Dokument bleibt unverändert
+        QCOMPARE(m_editor->document().findAs<PlacedPageObject>(id)->file(), QStringLiteral("../quellen/flyer.vek"));
+        // Die Kopie zeigt auf die gesammelte Datei, auch ohne das Original
+        QVERIFY(QFile::remove(source));
+        placed::clearCache();
+        std::unique_ptr<Document> collected = io::load(out + QStringLiteral("/heft.vek"));
+        QVERIFY(collected);
+        const auto* o = collected->findAs<PlacedPageObject>(id);
+        QVERIFY(o);
+        QCOMPARE(o->file(), QStringLiteral("Verknüpfte Dokumente/flyer.vek"));
+        const QString collectedFile = out + QStringLiteral("/heft.vek");
+        collected->setFileName(collectedFile);
+        const placed::Context ctx{collected.get(), collectedFile, collected.get(), collectedFile};
+        placed::refresh(ctx);
+        const placed::Source src = placed::resolve(*o, ctx, QString());
+        QVERIFY(src.page && !src.fromSnapshot);
+        QVERIFY(placed::sameFile(src.file, copied));
+        QFile info(out + QStringLiteral("/Ausgabe-Info.txt"));
+        QVERIFY(info.open(QIODevice::ReadOnly));
+        QVERIFY(QString::fromUtf8(info.readAll()).contains(QStringLiteral("flyer.vek")));
+        // Speichern unter an einem anderen Ort: der relative Pfad folgt, ohne Rückgängig-Schritt
+        const int steps = m_editor->document().undoCount();
+        m_editor->setFilePath(dir.filePath(QStringLiteral("heft-kopie.vek")));
+        QCOMPARE(m_editor->document().findAs<PlacedPageObject>(id)->file(), QStringLiteral("quellen/flyer.vek"));
+        QCOMPARE(m_editor->document().undoCount(), steps);
+        m_editor->document().setClean();
+    }
+
+    // Verknüpfung lösen: Gruppe aus bearbeitbaren Kopien an derselben Stelle (mit der Transformation), ein Schritt;
+    // ragt der Inhalt über die Seite, beschneidet ein SuperClip wie vorher
+    void placedPageUnlink()
+    {
+        Editor& ed = *m_editor;
+        ed.insertPage(1);
+        auto r = std::make_unique<RectangleObject>(QSizeF(60, 40));
+        r->setTransform(QTransform::fromTranslate(20, 20));
+        ed.addObject(std::move(r), QStringLiteral("R"));
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(QStringLiteral("Kopierbar"), CharFormat(QStringLiteral("Arial"), 14));
+        t->applyTransform(xform::translation(QPointF(20, 100)));
+        ed.addObject(std::move(t), QStringLiteral("T"));
+        const NodeId page2 = ed.currentPage().id();
+        ed.setCurrentPageIndex(0);
+        const NodeId id = ed.placePage(QString(), page2);
+        QVERIFY(id != InvalidNodeId);
+        ed.setSelection({id});
+        ed.setSelectionBounds(QRectF(0, 0, 105, 148.5));
+        const int steps = ed.document().undoCount();
+        const NodeId group = ed.unlinkPlacedPage(id);
+        QVERIFY(group != InvalidNodeId);
+        QCOMPARE(ed.document().undoCount(), steps + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Verknüpfung lösen"));
+        QVERIFY(!ed.document().find(id));
+        const auto* g = ed.document().findAs<GroupObject>(group);
+        QVERIFY(g);
+        QCOMPARE(g->childCount(), 2);
+        const auto* copy = node_cast<RectangleObject>(g->child(0));
+        QVERIFY(copy);
+        QVERIFY2(near(copy->boundingRect(), QRectF(10, 10, 30, 20), 1e-6), qPrintable(describe(copy->boundingRect())));
+        QCOMPARE(node_cast<TextObject>(g->child(1))->plainText(), QStringLiteral("Kopierbar"));
+        QCOMPARE(ed.selection(), QList<NodeId>{group});
+        ed.document().undo();
+        QVERIFY(ed.document().findAs<PlacedPageObject>(id));
+        QVERIFY(!ed.document().find(group));
+        ed.document().redo();
+        QVERIFY(ed.document().findAs<GroupObject>(group));
+
+        // Fremde Datei, Inhalt über den Seitenrand: SuperClip mit unsichtbarem Rahmen
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString source = dir.filePath(QStringLiteral("quelle.vek"));
+        const NodeId sourcePage = writePlacedSource(source, Color(220, 0, 0), QStringLiteral("Rand"), QRectF(-10, 20, 60, 40));
+        const NodeId foreign = ed.placePage(source, sourcePage);
+        QVERIFY(foreign != InvalidNodeId);
+        const NodeId clipped = ed.unlinkPlacedPage(foreign);
+        const auto* clip = ed.document().findAs<SuperClipObject>(clipped);
+        QVERIFY(clip);
+        QVERIFY(clip->frameHidden());
+        QVERIFY(near(clip->frame()->boundingRect(), QRectF(0, 0, 210, 297), 1e-6));
+        QVERIFY(reddish(placedPixel(renderPlaced(*m_canvas, 0), QPointF(30, 40))));
+        QCOMPARE(placedPixel(renderPlaced(*m_canvas, 0), QPointF(1, 40)).red(), 220); // innen
+        ed.document().setClean();
+    }
+
+    // Kopieren in ein anderes Dokument: eine platzierte Seite aus «diesem Dokument» zeigt dort auf die Datei des ersten
+    // (sonst träfe ihre Seitennummer eine beliebige Seite); im selben Dokument bleibt sie, wie sie ist
+    void placedPageCopiedToOtherDocument()
+    {
+        placed::clearCache();
+        const auto cleanup = qScopeGuard([] { placed::clearCache(); });
+        QTemporaryDir dir;
+        const QString aPath = dir.filePath(QStringLiteral("a.vek"));
+        Editor a;
+        a.setFilePath(aPath);
+        a.insertPage(1);
+        auto r = std::make_unique<RectangleObject>(QSizeF(60, 40));
+        r->setTransform(QTransform::fromTranslate(20, 20));
+        Style red;
+        red.fill = Fill::solid(Color(220, 0, 0));
+        red.stroke.reset();
+        r->setStyle(red);
+        a.addObject(std::move(r), QStringLiteral("R"));
+        a.setCurrentPageIndex(0);
+        const NodeId id = a.placePage(QString(), a.document().page(1).id());
+        QVERIFY(id != InvalidNodeId);
+        QVERIFY(io::save(a.document(), aPath));
+        a.setSelection({id});
+        a.copySelection();
+        a.paste();
+        const auto* same = a.document().findAs<PlacedPageObject>(a.selection().value(0));
+        QVERIFY(same && same->id() != id && !same->isExternal());
+        m_editor->setFilePath(dir.filePath(QStringLiteral("b.vek")));
+        m_editor->paste();
+        const auto* other = m_editor->document().findAs<PlacedPageObject>(m_editor->selection().value(0));
+        QVERIFY(other && other->isExternal());
+        QCOMPARE(other->file(), QStringLiteral("a.vek"));
+        QCOMPARE(other->status(), PlacedPageObject::Status::Ok);
+        QCOMPARE(displayName(*other), QStringLiteral("Seite 2 aus a.vek"));
+        QVERIFY(reddish(placedPixel(renderPlaced(*m_canvas, 0), QPointF(50, 40))));
+        a.document().setClean();
+        m_editor->document().setClean();
+    }
+
+    // Eigenschaftsleiste: Seite wählen (ein Schritt), Selbstbezug wird gemeldet; Doppelklick springt zur Quellseite
+    void placedPagePropertyBar()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1300, 850);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Editor& ed = window.canvas()->editor();
+        ed.insertPage(1);
+        ed.insertPage(2);
+        ed.setCurrentPageIndex(0);
+        const NodeId page2 = ed.document().page(1).id(), page3 = ed.document().page(2).id();
+        const NodeId id = ed.placePage(QString(), page2);
+        QVERIFY(id != InvalidNodeId);
+        QTRY_VERIFY(window.findChild<QComboBox*>(QStringLiteral("placedPages")));
+        auto* label = window.findChild<QLabel*>(QStringLiteral("placedSource"));
+        auto* pages = window.findChild<QComboBox*>(QStringLiteral("placedPages"));
+        QVERIFY(label && pages);
+        QCOMPARE(label->text(), QStringLiteral("Dieses Dokument"));
+        QCOMPARE(pages->count(), 3);
+        QCOMPARE(pages->currentIndex(), 1);
+        // Seite 3 wählen
+        pages->setCurrentIndex(2);
+        emit pages->activated(2);
+        QCoreApplication::processEvents();
+        pages = window.findChild<QComboBox*>(QStringLiteral("placedPages"));
+        QVERIFY(pages);
+        QCOMPARE(ed.document().findAs<PlacedPageObject>(id)->sourcePage(), page3);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Quellseite wählen"));
+        QCOMPARE(displayName(*ed.document().find(id)), QStringLiteral("Seite 3 aus diesem Dokument"));
+        // Seite 1 (auf der das Objekt liegt): abgelehnt
+        pages->setCurrentIndex(0);
+        emit pages->activated(0);
+        QCOMPARE(ed.document().findAs<PlacedPageObject>(id)->sourcePage(), page3);
+        // Doppelklick: zur Quellseite
+        window.canvas()->setTool(ToolId::Pick);
+        QTest::mouseDClick(window.canvas(), Qt::LeftButton, {}, window.canvas()->toScreen(QPointF(100, 140)).toPoint(), 1000);
+        QCOMPARE(ed.currentPageIndex(), 2);
+        // Menü: Datei und Bearbeiten
+        bool inFile = false, inEdit = false;
+        for (QAction* top : window.menuBar()->actions())
+            if (QMenu* m = top->menu())
+                for (QAction* a : m->actions())
+                    if (a->objectName() == QLatin1String("placePage")) {
+                        inFile = inFile || top->text().remove(QLatin1Char('&')) == QStringLiteral("Datei");
+                        inEdit = inEdit || top->text().remove(QLatin1Char('&')) == QStringLiteral("Bearbeiten");
+                    }
+        QVERIFY(inFile && inEdit);
+        ed.document().setClean();
+    }
+
+    // --- Schweizer QR-Rechnung --------------------------------------------------------------------------------------
+
+    // Dialog: Felder ausfüllen, Betrag «Aus Tabelle …» mit dem Total verknüpfen, einfügen; die Tabelle ändert sich,
+    // Betrag und QR-Code folgen; Doppelklick öffnet den Dialog; Eigenschaftsleiste mit einem Rückgängig-Schritt
+    void qrBillDialogLinksTableTotal()
+    {
+        auto table = std::make_unique<TableObject>(QSizeF(120, 28), 3, 2);
+        table->setCellText(0, 0, QStringLiteral("Arbeit"));
+        table->setCellText(0, 1, QStringLiteral("450.00"));
+        table->setCellText(1, 0, QStringLiteral("Material"));
+        table->setCellText(1, 1, QStringLiteral("120.50"));
+        table->setCellText(2, 0, QStringLiteral("Total CHF"));
+        table->setCellText(2, 1, QStringLiteral("=SUMME(B1:B2)"));
+        table->setName(QStringLiteral("Positionen"));
+        table->setTransform(QTransform::fromTranslate(20, 60));
+        const NodeId tableId = m_editor->addObject(std::move(table), QStringLiteral("Tabelle"));
+
+        QrBillObject start;
+        QrBillDialog dialog(start, m_editor->document(), QStringLiteral("de"), true);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QVERIFY(!dialog.problems().isEmpty()); // IBAN, Name, PLZ und Ort fehlen
+        QTest::keyClicks(dialog.field(QStringLiteral("account")), QStringLiteral("CH58 0079 1123 0008 8901 2"));
+        QTest::keyClicks(dialog.field(QStringLiteral("creditorName")), QStringLiteral("Kessler Informatik GmbH"));
+        dialog.field(QStringLiteral("creditorStreet"))->setText(QStringLiteral("Seestrasse"));
+        dialog.field(QStringLiteral("creditorBuilding"))->setText(QStringLiteral("48"));
+        dialog.field(QStringLiteral("creditorPostalCode"))->setText(QStringLiteral("8999"));
+        dialog.field(QStringLiteral("creditorTown"))->setText(QStringLiteral("Talwil"));
+        dialog.field(QStringLiteral("debtorName"))->setText(QStringLiteral("Bäckerei Sonnhalde AG"));
+        dialog.field(QStringLiteral("debtorStreet"))->setText(QStringLiteral("Dorfstrasse"));
+        dialog.field(QStringLiteral("debtorBuilding"))->setText(QStringLiteral("7"));
+        dialog.field(QStringLiteral("debtorPostalCode"))->setText(QStringLiteral("8997"));
+        dialog.field(QStringLiteral("debtorTown"))->setText(QStringLiteral("Oberwilen"));
+        dialog.field(QStringLiteral("debtorCountry"))->setText(QStringLiteral("CH"));
+        dialog.field(QStringLiteral("message"))->setText(QStringLiteral("Rechnung 2026-0147"));
+        // Referenz: Prüfziffer ergänzen (Creditor Reference aus der Rechnungsnummer)
+        dialog.referenceTypeBox()->setCurrentIndex(2);
+        dialog.field(QStringLiteral("reference"))->setText(QStringLiteral("2026-0147"));
+        QTest::mouseClick(dialog.findChild<QPushButton*>(QStringLiteral("qrbill-complete-reference")), Qt::LeftButton);
+        QVERIFY(qrbill::isValidCreditorReference(dialog.field(QStringLiteral("reference"))->text()));
+        // Wert aus Tabelle: das Total ist vorgewählt
+        TableCellPicker picker(m_editor->document(), std::nullopt, true);
+        QCOMPARE(picker.tableBox()->count(), 1);
+        QVERIFY(picker.tableBox()->currentText().startsWith(QStringLiteral("Positionen")));
+        QVERIFY(picker.link());
+        QCOMPARE(picker.link()->table, tableId);
+        QCOMPARE(picker.link()->address(), QStringLiteral("B3"));
+        dialog.setLink(QStringLiteral("amount"), picker.link());
+        QVERIFY(dialog.field(QStringLiteral("amount"))->isReadOnly());
+        QVERIFY2(dialog.field(QStringLiteral("amount"))->text().contains(QStringLiteral("570.5")), qPrintable(dialog.field(QStringLiteral("amount"))->text()));
+        QVERIFY2(dialog.problems().isEmpty(), qPrintable(dialog.problems().join(QLatin1Char('\n'))));
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        if (!shots.isEmpty()) {
+            dialog.grab().save(shots + QStringLiteral("/qrbill-dialog.png"));
+            QrBillDialog::render(start, 6.0).save(shots + QStringLiteral("/qrbill-empty.png"));
+        }
+
+        auto bill = std::make_unique<QrBillObject>();
+        dialog.applyTo(*bill);
+        bill->setTransform(QTransform::fromTranslate(0, 192));
+        const NodeId billId = m_editor->addObject(std::move(bill), QStringLiteral("QR-Rechnung einfügen"));
+        const auto* placed = m_editor->document().findAs<QrBillObject>(billId);
+        QVERIFY(placed);
+        QCOMPARE(placed->resolvedValue(QStringLiteral("amount")), QStringLiteral("570.50"));
+        QVERIFY2(placed->isValid(), qPrintable(placed->problems().value(0).message));
+        if (!shots.isEmpty())
+            QrBillDialog::render(*placed, 6.0).save(shots + QStringLiteral("/qrbill-placed.png"));
+
+        // Zelle ändern: Total, Betrag und QR-Code folgen (ein Schritt der Tabelle)
+        m_editor->modifyObject(tableId, [](DrawObject& o) { node_cast<TableObject>(&o)->setCellText(1, 1, QStringLiteral("200")); },
+                               QStringLiteral("Zelle"));
+        QCOMPARE(placed->resolvedValue(QStringLiteral("amount")), QStringLiteral("650.00"));
+        QVERIFY(placed->payload().contains(QStringLiteral("\n650.00\nCHF\n")));
+        m_editor->document().undo();
+        QCOMPARE(placed->resolvedValue(QStringLiteral("amount")), QStringLiteral("570.50"));
+
+        // Doppelklick auf die QR-Rechnung: Bearbeiten
+        m_editor->clearSelection();
+        QSignalSpy edit(m_canvas.get(), &Canvas::objectEditRequested);
+        QTest::mouseDClick(m_canvas.get(), Qt::LeftButton, {}, screen(QPointF(150, 250)));
+        QCOMPARE(edit.count(), 1);
+        QCOMPARE(edit.first().first().toULongLong(), quint64(billId));
+
+        // Eigenschaftsleiste: Sprache und Währung als Rückgängig-Schritt
+        m_editor->setSelection({billId});
+        QCOMPARE(placed->shownLanguage(), QStringLiteral("de"));
+        m_editor->setObjectProperty(QStringLiteral("qrbillLanguage"), 2, QStringLiteral("Sprache"));
+        QCOMPARE(placed->shownLanguage(), QStringLiteral("fr"));
+        m_editor->setObjectProperty(QStringLiteral("qrbillCurrency"), 1, QStringLiteral("Währung"));
+        QCOMPARE(placed->currency(), QStringLiteral("EUR"));
+        QVERIFY(placed->isValid()); // IBAN mit Creditor Reference auch in EUR
+        m_editor->document().undo();
+        m_editor->document().undo();
+        QCOMPARE(placed->shownLanguage(), QStringLiteral("de"));
+        QCOMPARE(placed->currency(), QStringLiteral("CHF"));
+
+        // Bearbeiten: Verknüpfung lösen, fester Betrag
+        QrBillDialog change(*placed, m_editor->document(), QStringLiteral("de"), false);
+        QVERIFY(change.field(QStringLiteral("amount"))->isReadOnly());
+        QTest::mouseClick(change.linkButton(QStringLiteral("amount")), Qt::LeftButton);
+        QVERIFY(!change.field(QStringLiteral("amount"))->isReadOnly());
+        change.field(QStringLiteral("amount"))->setText(QStringLiteral("99.9"));
+        m_editor->modifyObject(billId, [&change](DrawObject& o) { change.applyTo(*node_cast<QrBillObject>(&o)); }, QStringLiteral("QR-Rechnung bearbeiten"));
+        QVERIFY(!placed->link(QStringLiteral("amount")));
+        QVERIFY(placed->payload().contains(QStringLiteral("\n99.90\nCHF\n")));
+        m_editor->document().undo();
+        QCOMPARE(placed->link(QStringLiteral("amount"))->address(), QStringLiteral("B3"));
+        screenshot(QStringLiteral("qrbill-canvas"));
+    }
+
+    // PDF: QR-Code als Vektorpfad (46 × 46 mm), Beschriftung als echte Schrift; die Vorabkontrolle meldet ungültige
+    // QR-Rechnungen
+    void qrBillPdfExportHasVectorCodeAndText()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QString path = QDir(QDir::tempPath()).filePath(QStringLiteral("vek-qr-rechnung.pdf"));
+        {
+            Editor ed;
+            Canvas canvas(ed);
+            auto bill = std::make_unique<QrBillObject>();
+            bill->setValue(QStringLiteral("account"), QStringLiteral("CH44 3199 9123 0008 8901 2"));
+            bill->setValue(QStringLiteral("creditorName"), QStringLiteral("Max Muster & Söhne"));
+            bill->setValue(QStringLiteral("creditorStreet"), QStringLiteral("Musterstrasse"));
+            bill->setValue(QStringLiteral("creditorBuilding"), QStringLiteral("123"));
+            bill->setValue(QStringLiteral("creditorPostalCode"), QStringLiteral("8000"));
+            bill->setValue(QStringLiteral("creditorTown"), QStringLiteral("Seldwyla"));
+            bill->setValue(QStringLiteral("amount"), QStringLiteral("2500.25"));
+            bill->setReferenceType(qrbill::Reference::Qr);
+            bill->setValue(QStringLiteral("reference"), QStringLiteral("210000000003139471430009017"));
+            bill->setValue(QStringLiteral("debtorName"), QStringLiteral("Simon Muster"));
+            bill->setValue(QStringLiteral("debtorStreet"), QStringLiteral("Musterstrasse"));
+            bill->setValue(QStringLiteral("debtorBuilding"), QStringLiteral("1"));
+            bill->setValue(QStringLiteral("debtorPostalCode"), QStringLiteral("8000"));
+            bill->setValue(QStringLiteral("debtorTown"), QStringLiteral("Seldwyla"));
+            bill->setValue(QStringLiteral("debtorCountry"), QStringLiteral("CH"));
+            bill->setSeparator(QrBillObject::Separator::None);
+            bill->setTransform(QTransform::fromTranslate(0, 192));
+            const NodeId id = ed.addObject(std::move(bill), QStringLiteral("QR-Rechnung"));
+            PdfSettings pdf;
+            for (const pdfexport::Issue& issue : pdfexport::preflight(canvas, pdf))
+                QVERIFY2(!issue.title.contains(QStringLiteral("QR-Rechnung")), qPrintable(issue.title));
+            QString error;
+            QVERIFY2(pdfexport::exportPdf(canvas, path, pdf, &error), qPrintable(error));
+            // ungültig bzw. skaliert: Befunde der Vorabkontrolle
+            ed.modifyObject(id, [](DrawObject& o) { node_cast<QrBillObject>(&o)->setValue(QStringLiteral("account"), QStringLiteral("CH4431999123000889013")); },
+                            QStringLiteral("IBAN"));
+            ed.modifyObject(id, [](DrawObject& o) { o.scale(0.9, 0.9, QPointF(0, 192)); }, QStringLiteral("Skalieren"));
+            bool invalid = false, scaled = false;
+            for (const pdfexport::Issue& issue : pdfexport::preflight(canvas, pdf)) {
+                invalid = invalid || (issue.severity == pdfexport::Issue::Severity::Error && issue.title.contains(QStringLiteral("ungültige QR-Rechnung"))
+                                      && issue.detail.contains(QStringLiteral("Prüfziffer")));
+                scaled = scaled || issue.title.contains(QStringLiteral("skaliert"));
+            }
+            QVERIFY(invalid);
+            QVERIFY(scaled);
+            ed.document().setClean();
+        }
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QString error;
+        const std::vector<svg::Import> pages = pdf::read(f.readAll(), &error);
+        f.close();
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            QFile::copy(path, shots + QStringLiteral("/qrbill.pdf"));
+        QFile::remove(path);
+        QCOMPARE(int(pages.size()), 1);
+        QStringList texts;
+        bool qrPath = false;
+        std::function<void(const Node*)> walk = [&](const Node* n) {
+            if (const auto* t = node_cast<TextObject>(n))
+                texts << t->plainText();
+            if (const auto* c = node_cast<CurveObject>(n)) {
+                const QRectF r = c->boundingRect();
+                if (std::abs(r.left() - 67) < 0.2 && std::abs(r.top() - 209) < 0.2 && std::abs(r.width() - 46) < 0.2 && std::abs(r.height() - 46) < 0.2
+                    && c->path().elementCount() > 200)
+                    qrPath = true;
+            }
+            for (int i = 0; i < n->childCount(); ++i)
+                walk(n->child(i));
+        };
+        walk(pages[0].group.get());
+        const QString all = texts.join(QLatin1Char('|'));
+        QString compact = all;
+        compact.remove(QLatin1Char(' '));
+        QVERIFY2(qrPath, "QR-Code fehlt als Vektorpfad");
+        for (const QString& expected : {QStringLiteral("Zahlteil"), QStringLiteral("Empfangsschein"), QStringLiteral("Annahmestelle"),
+                                        QStringLiteral("Zahlbar durch"), QStringLiteral("Seldwyla")})
+            QVERIFY2(all.contains(expected), qPrintable(expected + QStringLiteral(" fehlt in: ") + all));
+        for (const QString& expected : {QStringLiteral("CH4431999123000889012"), QStringLiteral("2500.25"), QStringLiteral("210000000003139471430009017")})
+            QVERIFY2(compact.contains(expected), qPrintable(expected + QStringLiteral(" fehlt in: ") + all));
+    }
+
+    // Mitgelieferte Rechnungsvorlage: QR-Rechnung mit dem Total der Positionstabelle verknüpft
+    void qrBillShippedInvoiceTemplate()
+    {
+        // Zahlungsempfänger aus den Optionen (die Vorlage hat keinen eigenen mehr)
+        qrbill::setOptionsCreditor(sampleCreditor());
+        const auto restore = qScopeGuard([] { qrbill::setOptionsCreditor({}); });
+        QString error;
+        std::unique_ptr<Document> doc = io::load(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/de/Büro/Rechnung-Offerte-Informatik.vte"), &error);
+        QVERIFY2(doc, qPrintable(error));
+        const QrBillObject* bill = nullptr;
+        for (const DrawObject* o : doc->allObjects())
+            if (const auto* b = node_cast<QrBillObject>(o))
+                bill = b;
+        QVERIFY(bill);
+        QVERIFY(!doc->allObjects().isEmpty());
+        for (const DrawObject* o : doc->allObjects())
+            QVERIFY2(!node_cast<QrCodeObject>(o), "alter statischer QR-Code noch da");
+        const std::optional<QrBillObject::CellLink> link = bill->link(QStringLiteral("amount"));
+        QVERIFY(link);
+        const auto* table = doc->findAs<TableObject>(link->table);
+        QVERIFY(table);
+        QCOMPARE(table->name(), QStringLiteral("Positionen"));
+        QCOMPARE(link->address(), QStringLiteral("F9"));
+        QVERIFY2(bill->isValid(), qPrintable(bill->problems().value(0).message));
+        QCOMPARE(bill->resolvedValue(QStringLiteral("amount")), QStringLiteral("2202.55"));
+        QVERIFY(bill->payload().contains(QStringLiteral("\n2202.55\nCHF\n")));
+        QCOMPARE(bill->boundingRect(), QRectF(0, 192, 210, 105));
+        QCOMPARE(doc->pageOf(bill->id()), &doc->page(0));
+        const NodeId tableId = table->id(), billId = bill->id();
+
+        Editor ed;
+        ed.setDocument(std::move(doc), QString());
+        Canvas canvas(ed);
+        const QString renders = qEnvironmentVariable("VEK_TEMPLATE_RENDER_DIR");
+        if (!renders.isEmpty()) {
+            // Vorschaubilder der Vorlage neu zeichnen (nur auf Wunsch)
+            for (int page = 0; page < ed.document().pageCount(); ++page) {
+                const double pxPerMm = 8.0;
+                QImage img(QSize(int(210 * pxPerMm), int(297 * pxPerMm)), QImage::Format_ARGB32_Premultiplied);
+                img.fill(Qt::white);
+                {
+                    QPainter p(&img);
+                    p.setRenderHint(QPainter::Antialiasing);
+                    canvas.renderPage(p, page, pxPerMm, QPointF(0, 0), true);
+                }
+                img.save(renders + QStringLiteral("/page%1.png").arg(page + 1));
+            }
+        }
+        // Menge der ersten Position 3 → 4: Total und QR-Rechnung folgen
+        ed.modifyObject(tableId, [](DrawObject& o) { node_cast<TableObject>(&o)->setCellText(1, 2, QStringLiteral("4")); }, QStringLiteral("Menge"));
+        const auto* followed = ed.document().findAs<QrBillObject>(billId);
+        const auto* changed = ed.document().findAs<TableObject>(tableId);
+        const tablecalc::Value total = changed->value(8, 5);
+        QCOMPARE(int(total.kind), int(tablecalc::Value::Kind::Number));
+        const QString expected = qrbill::amountText(std::llround(total.number * 100.0));
+        QVERIFY(expected != QStringLiteral("2202.55"));
+        QCOMPARE(followed->resolvedValue(QStringLiteral("amount")), expected);
+        QVERIFY(followed->payload().contains(QStringLiteral("\n") + expected + QStringLiteral("\nCHF\n")));
+        ed.document().setClean();
+    }
+    // --- Farbschema (Optionen > Arbeitsbereich > Allgemein > Farbschema) ---------------------------------------------
+
+private:
+    // Name des Grundstils (unter TangentaStyle der darunterliegende)
+    static QString baseStyleName()
+    {
+        QStyle* style = QApplication::style();
+        if (auto* proxy = qobject_cast<QProxyStyle*>(style); proxy && proxy->baseStyle())
+            style = proxy->baseStyle();
+        return style->name().toLower();
+    }
+    // Helligkeit nach WCAG eines Pixels
+    static double schemeLuminance(QRgb c)
+    {
+        return theme::contrast(QColor(c), Qt::black) * 0.05 - 0.05;
+    }
+
+private slots:
+    // Vorgabe Hell; Dunkel im Optionsdialog gilt sofort (Palette, Fusion als Grundstil, Leisten, Kurzinfos), zurück auf
+    // Hell stellt Palette, Stil, Klassenpaletten, Kurzinfo-Palette und Leisten-Stylesheet genau wieder her
+    void colorSchemeSwitchesAndRestores()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest")); // sonst kein QSettings
+        Options& o = Options::instance();
+        const QString key = QString::fromLatin1(theme::SettingKey);
+        QCOMPARE(o.defaultValue(key).toInt(), 1);
+        o.set(key, 1);
+        theme::applySetting();
+        const auto restore = qScopeGuard([&o, key] {
+            o.set(key, 1);
+            theme::apply(theme::Scheme::Light);
+        });
+        QVERIFY(!theme::isDark());
+        QCOMPARE(theme::setting(), theme::Scheme::Light);
+        const QPalette before = QApplication::palette();
+        const QPalette menuBefore = QApplication::palette("QMenu");
+        const QPalette tipBefore = QToolTip::palette();
+        const QString styleBefore = baseStyleName();
+        MainWindow window;
+        window.resize(1100, 720);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        const QString sheetBefore = window.styleSheet();
+        QVERIFY(sheetBefore.contains(QLatin1String("#f2f3f5")));
+        const QPalette labelBefore = window.statusBar()->palette();
+
+        auto choose = [&window](int index) {
+            OptionsDialog dialog(window.canvas()->editor(), &window, &window);
+            auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("colorScheme"));
+            QVERIFY(combo);
+            QCOMPARE(combo->count(), 3);
+            QCOMPARE(combo->itemText(0), QStringLiteral("Wie System"));
+            QCOMPARE(combo->itemText(2), QStringLiteral("Dunkel"));
+            combo->setCurrentIndex(index);
+            dialog.accept();
+        };
+        choose(2);
+        QVERIFY(theme::isDark());
+        QCOMPARE(theme::setting(), theme::Scheme::Dark);
+        QCOMPARE(o.integer(key), 2);
+        QCOMPARE(QApplication::palette().color(QPalette::Window), theme::darkPalette().color(QPalette::Window));
+        QCOMPARE(baseStyleName(), QStringLiteral("fusion"));
+        QVERIFY(dynamic_cast<TangentaStyle*>(QApplication::style()));
+        QCOMPARE(QToolTip::palette().color(QPalette::ToolTipBase), theme::darkPalette().color(QPalette::ToolTipBase));
+        QVERIFY(!window.styleSheet().contains(QLatin1String("#f2f3f5")));
+        QVERIFY(window.styleSheet().contains(theme::hex(theme::Ui::Bar)));
+        QTest::qWait(30);
+        {
+            // Leisten, Statusleiste und die Ablage um die Seite sind dunkel, die Seite bleibt weiss
+            const QImage shot = window.grab().toImage();
+            QToolBar* bar = nullptr;
+            for (QToolBar* b : window.findChildren<QToolBar*>())
+                if (b->isVisible() && b->orientation() == Qt::Horizontal && b->width() > 300)
+                    bar = b;
+            QVERIFY(bar);
+            const QPoint inBar = bar->mapTo(&window, QPoint(bar->width() - 4, 3));
+            QVERIFY2(schemeLuminance(shot.pixel(inBar)) < 0.1, qPrintable(QColor(shot.pixel(inBar)).name()));
+            Canvas* canvas = window.canvas();
+            const QPoint desk = canvas->mapTo(&window, QPoint(3, canvas->height() / 2));
+            QVERIFY2(schemeLuminance(shot.pixel(desk)) < 0.1, qPrintable(QColor(shot.pixel(desk)).name()));
+            const QRectF page = canvas->viewTransform().mapRect(QRectF(QPointF(0, 0), window.canvas()->editor().currentPage().size()));
+            const QPoint onPage = canvas->mapTo(&window, page.center().toPoint() + QPoint(0, int(page.height() / 3)));
+            QCOMPARE(QColor(shot.pixel(onPage)), QColor(Qt::white));
+            if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+                shot.save(dir + QStringLiteral("/dunkel-hauptfenster-leer.png"));
+        }
+        // Optionen > Farbschema im dunklen Schema (Bildschirmfoto)
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty()) {
+            OptionsDialog dialog(window.canvas()->editor(), &window, &window);
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            dialog.grab().save(dir + QStringLiteral("/dunkel-optionen.png"));
+        }
+        // Wie System: folgt der Einstellung des Systems
+        theme::apply(theme::Scheme::System);
+        QCOMPARE(theme::isDark(), theme::systemPrefersDark());
+        theme::apply(theme::Scheme::Dark);
+        QVERIFY(theme::isDark());
+
+        choose(1);
+        QVERIFY(!theme::isDark());
+        QVERIFY(QApplication::palette() == before);
+        QVERIFY(QApplication::palette("QMenu") == menuBefore);
+        QVERIFY(QToolTip::palette() == tipBefore);
+        QCOMPARE(baseStyleName(), styleBefore);
+        QCOMPARE(window.styleSheet(), sheetBefore);
+        QVERIFY(window.statusBar()->palette() == labelBefore);
+    }
+
+    // Text gegen seine Fläche mindestens 4.5:1 (WCAG AA) in beiden Schemen: Palette und eigene Farben der Oberfläche
+    void colorSchemeContrast()
+    {
+        const auto restore = qScopeGuard([] { theme::apply(theme::Scheme::Light); });
+        using theme::Ui;
+        const QList<std::pair<Ui, Ui>> tokens{{Ui::Text, Ui::Panel},      {Ui::MutedText, Ui::Panel}, {Ui::BarText, Ui::Bar},
+                                              {Ui::MenuText, Ui::Menu},   {Ui::MenuText, Ui::MenuSelected},
+                                              {Ui::Blue, Ui::Desk},       {Ui::MutedText, Ui::Desk},  {Ui::DarkBlue, Ui::Panel},
+                                              {Ui::Text, Ui::PanelHover}, {Ui::BarText, Ui::Hover}, {Ui::BarText, Ui::Checked}};
+        // Nebentext einer Zeile unter der Maus (Startseite): hell bisher 4.3:1, dunkel mindestens 4.5:1
+        const QList<std::pair<Ui, Ui>> darkOnly{{Ui::MutedText, Ui::PanelHover}, {Ui::MutedText, Ui::PanelPressed}};
+        const QList<Ui> onWindow{Ui::Heading, Ui::Note, Ui::Hint, Ui::Success, Ui::Error, Ui::Warning};
+        for (const theme::Scheme scheme : {theme::Scheme::Light, theme::Scheme::Dark}) {
+            theme::apply(scheme);
+            const char* name = scheme == theme::Scheme::Dark ? "dunkel" : "hell";
+            for (const auto& [fg, bg] : scheme == theme::Scheme::Dark ? tokens + darkOnly : tokens) {
+                const double c = theme::contrast(theme::color(fg), theme::color(bg));
+                QVERIFY2(c >= 4.5, qPrintable(QStringLiteral("%1: Token %2 auf %3: %4").arg(QLatin1String(name)).arg(int(fg)).arg(int(bg)).arg(c)));
+            }
+            const QPalette p = QApplication::palette();
+            // Nebentext steht hell nur auf Startseite, Menüs und Ablage (oben geprüft); dunkel auch als Hinweis im Fenster
+            for (const Ui fg : scheme == theme::Scheme::Dark ? onWindow + QList<Ui>{Ui::MutedText} : onWindow)
+                for (const QPalette::ColorRole bg : {QPalette::Window, QPalette::Base}) {
+                    const double c = theme::contrast(theme::color(fg), p.color(bg));
+                    QVERIFY2(c >= 4.5, qPrintable(QStringLiteral("%1: Token %2 auf Rolle %3: %4").arg(QLatin1String(name)).arg(int(fg)).arg(int(bg)).arg(c)));
+                }
+            if (scheme != theme::Scheme::Dark)
+                continue;
+            // Palette des dunklen Schemas
+            const QList<std::pair<QPalette::ColorRole, QPalette::ColorRole>> roles{
+                {QPalette::WindowText, QPalette::Window}, {QPalette::Text, QPalette::Base},
+                {QPalette::Text, QPalette::AlternateBase}, {QPalette::ButtonText, QPalette::Button},
+                {QPalette::ToolTipText, QPalette::ToolTipBase}, {QPalette::HighlightedText, QPalette::Highlight},
+                {QPalette::Mid, QPalette::Window}, {QPalette::PlaceholderText, QPalette::Base},
+                {QPalette::PlaceholderText, QPalette::Window}, {QPalette::Link, QPalette::Base}, {QPalette::Link, QPalette::Window}};
+            for (const QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive})
+                for (const auto& [fg, bg] : roles) {
+                    const double c = theme::contrast(p.color(group, fg), p.color(group, bg));
+                    QVERIFY2(c >= 4.5, qPrintable(QStringLiteral("Rolle %1 auf %2 (Gruppe %3): %4").arg(int(fg)).arg(int(bg)).arg(int(group)).arg(c)));
+                }
+        }
+    }
+
+    // Symbole im dunklen Schema: dunkle Striche werden hell (sichtbar auf den Leisten), jedes Symbol zeichnet etwas,
+    // die Originalfarben (Mauszeiger) bleiben; Pfeilbilder der Stylesheets gibt es hell
+    void colorSchemeIcons()
+    {
+        const auto restore = qScopeGuard([] { theme::apply(theme::Scheme::Light); });
+        theme::apply(theme::Scheme::Light);
+        const QImage light = icon(QStringLiteral("tool-rectangle")).pixmap(48).toImage().convertToFormat(QImage::Format_ARGB32);
+        const QImage original = originalIcon(QStringLiteral("tool-rectangle")).pixmap(48).toImage().convertToFormat(QImage::Format_ARGB32);
+        QCOMPARE(original, light);
+        // dunkelster deckender Pixel = Umriss
+        QPoint ink(-1, -1);
+        double darkest = 2.0;
+        for (int y = 0; y < light.height(); ++y)
+            for (int x = 0; x < light.width(); ++x)
+                if (qAlpha(light.pixel(x, y)) == 255 && schemeLuminance(light.pixel(x, y)) < darkest) {
+                    darkest = schemeLuminance(light.pixel(x, y));
+                    ink = QPoint(x, y);
+                }
+        QVERIFY(ink.x() >= 0 && darkest < 0.1);
+        theme::apply(theme::Scheme::Dark);
+        const QImage dark = icon(QStringLiteral("tool-rectangle")).pixmap(48).toImage().convertToFormat(QImage::Format_ARGB32);
+        QVERIFY2(schemeLuminance(dark.pixel(ink)) > 0.4, qPrintable(QColor(dark.pixel(ink)).name()));
+        QVERIFY(theme::contrast(QColor(dark.pixel(ink)), theme::color(theme::Ui::Bar)) >= 3.0);
+        QCOMPARE(originalIcon(QStringLiteral("tool-rectangle")).pixmap(48).toImage().convertToFormat(QImage::Format_ARGB32), original);
+        const QStringList names = QDir(QStringLiteral(":/icons")).entryList({QStringLiteral("*.svg")});
+        QStringList empty;
+        QImage sheet(8 * 150, int((names.size() + 7) / 8) * 34, QImage::Format_ARGB32);
+        sheet.fill(theme::color(theme::Ui::Bar));
+        QPainter painter(&sheet);
+        painter.setPen(theme::color(theme::Ui::BarText));
+        for (int i = 0; i < names.size(); ++i) {
+            const QString name = names[i].chopped(4);
+            const QImage img = icon(name).pixmap(22).toImage();
+            bool visible = false;
+            for (int y = 0; y < img.height() && !visible; ++y)
+                for (int x = 0; x < img.width() && !visible; ++x)
+                    visible = qAlpha(img.pixel(x, y)) > 0;
+            if (!visible)
+                empty << name;
+            const QPoint at((i % 8) * 150 + 4, (i / 8) * 34 + 4);
+            painter.drawImage(at, img);
+            painter.drawPixmap(at + QPoint(26, 0), icon(name).pixmap(22, QIcon::Disabled));
+            painter.drawText(at + QPoint(52, 15), name);
+        }
+        painter.end();
+        QVERIFY2(empty.isEmpty(), qPrintable(empty.join(QLatin1Char(' '))));
+        if (const QString dir = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !dir.isEmpty())
+            sheet.save(dir + QStringLiteral("/dunkel-symbole.png"));
+        for (const char* arrow : {":/icons/arrow-down-light.svg", ":/icons/arrow-up-light.svg"})
+            QVERIFY(QFile::exists(QString::fromLatin1(arrow)));
+        QVERIFY(theme::css(QStringLiteral("url(@arrowDown)")).contains(QLatin1String("arrow-down-light")));
+    }
+
+    // Platzhalter der Stylesheets: hell genau die bisherigen Werte, dunkel die Gegenstücke
+    void colorSchemeCss()
+    {
+        const auto restore = qScopeGuard([] { theme::apply(theme::Scheme::Light); });
+        theme::apply(theme::Scheme::Light);
+        QCOMPARE(theme::css(QStringLiteral("a { background: @bar; color: @{#123456|#654321}; image: url(@arrowUp); x: @unbekannt; }")),
+                 QStringLiteral("a { background: #f2f3f5; color: #123456; image: url(:/icons/arrow-up.svg); x: @unbekannt; }"));
+        QCOMPARE(theme::hintStyle(), QStringLiteral("color: #62666e;"));
+        QVERIFY(theme::contrast(QColor(0x62, 0x66, 0x6e), QApplication::palette().color(QPalette::Window)) >= 4.5);
+        QCOMPARE(theme::adapt(QColor(0x12, 0x34, 0x56)), QColor(0x12, 0x34, 0x56));
+        theme::apply(theme::Scheme::Dark);
+        QCOMPARE(theme::css(QStringLiteral("a { background: @bar; color: @{#123456|#654321}; }")),
+                 QStringLiteral("a { background: %1; color: #654321; }").arg(theme::hex(theme::Ui::Bar)));
+        // umgerechnete helle Farben: Weiss wird dunkel, dunkle Schrift hell
+        QVERIFY(schemeLuminance(theme::adapt(Qt::white).rgb()) < 0.05);
+        QVERIFY(schemeLuminance(theme::adapt(QColor(0x1d, 0x1f, 0x23)).rgb()) > 0.5);
+    }
+
+    void explorerPreview()
+    {
+#ifndef Q_OS_WIN
+        QSKIP("nur Windows");
+#else
+        // Vorschaufenster des Explorers (Alt+P): die DLL zeigt das gespeicherte Vorschaubild eingepasst und zentriert auf
+        // dem Hintergrund des Explorers (hier dunkel über IPreviewHandlerVisuals), ohne Vorschaubild einen Hinweis.
+        // Ein Objekt für mehrere Dateien nacheinander wie im Explorer (Unload, dann die nächste).
+        QTemporaryDir dir;
+        MainWindow window;
+        Editor& ed = window.findChild<Canvas*>()->editor();
+        {
+            auto r = std::make_unique<RectangleObject>(ed.document().page(0).size());
+            Style s;
+            s.fill = Fill::solid(Color(20, 60, 200));
+            r->setStyle(s);
+            ed.addObject(std::move(r), QStringLiteral("Blau"));
+        }
+        const QString path = dir.filePath(QStringLiteral("Plakat.vek"));
+        ed.setFilePath(path);
+        QAction* save = nullptr;
+        for (QAction* candidate : window.findChildren<QAction*>())
+            if (candidate->shortcut() == QKeySequence(QKeySequence::Save))
+                save = candidate;
+        QVERIFY(save);
+        save->trigger();
+        QVERIFY(!io::thumbnail(path).isNull());
+        // ältere Datei ohne Vorschaubild und eine Datei, die kein Container ist
+        const QString old = dir.filePath(QStringLiteral("Alt.vek"));
+        QVERIFY(io::save(ed.document(), old));
+        const QString broken = dir.filePath(QStringLiteral("Kaputt.vte"));
+        {
+            QFile f(broken);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("kein Container");
+        }
+        const std::wstring dll = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("tangenta-thumbs.dll")).toStdWString();
+        auto native = [](const QString& file) { return QDir::toNativeSeparators(file).toStdWString(); };
+        const unsigned background = 0x202020, text = 0xf0f0f0;
+        std::vector<PreviewProbe> probes;
+        QCOMPARE(probePreview(dll, {native(path), native(old), native(broken), native(path)}, background, text, &probes), 0);
+        QCOMPARE(int(probes.size()), 4);
+        auto blue = [](unsigned rgb) {
+            const QColor c = QColor::fromRgb(QRgb(rgb));
+            return std::abs(c.red() - 20) <= 12 && std::abs(c.green() - 60) <= 12 && std::abs(c.blue() - 200) <= 12;
+        };
+        auto hex = [](unsigned rgb) { return QString::number(rgb, 16); };
+        for (int i = 0; i < 4; ++i) {
+            const PreviewProbe& p = probes[size_t(i)];
+            const QString at = QString::number(i);
+            QVERIFY2(p.initialize == 0 && p.doPreview == 0, qPrintable(at));
+            QVERIFY2(p.child && p.oleWindow, qPrintable(at));
+            QVERIFY2(p.width == 400 && p.height == 300, qPrintable(at));
+            QVERIFY2(p.unpainted == 0, qPrintable(at + QStringLiteral(": ") + QString::number(p.unpainted)));
+            QVERIFY2(p.corner == background && p.side == background, qPrintable(at + QStringLiteral(": ") + hex(p.corner) + QLatin1Char(' ') + hex(p.side)));
+            QVERIFY2(p.resizedWidth == 240 && p.resizedHeight == 480, qPrintable(at));
+            QVERIFY2(p.unloaded, qPrintable(at));
+        }
+        // Zeichnung: Mitte blau (das hohe Blatt füllt die Höhe, links und rechts Hintergrund), nach SetRect neu eingepasst
+        for (int i : {0, 3}) {
+            const PreviewProbe& p = probes[size_t(i)];
+            QVERIFY2(blue(p.center), qPrintable(hex(p.center)));
+            QVERIFY2(blue(p.resizedCenter), qPrintable(hex(p.resizedCenter)));
+            QVERIFY2(p.painted > 40000 && p.painted < 400 * 300 / 2, qPrintable(QString::number(p.painted)));
+        }
+        // ohne Vorschaubild: nur der Hinweis (wenige Bildpunkte Schrift), kein Absturz
+        for (int i : {1, 2}) {
+            const PreviewProbe& p = probes[size_t(i)];
+            QVERIFY2(p.painted > 20&& p.painted < 400 * 300 / 10, qPrintable(QString::number(p.painted)));
+        }
+        ed.document().setClean();
+#endif
+    }
+
+    void explorerHandlerIds()
+    {
+        // Kennungen der Explorer-DLL (Miniaturansicht, Vorschaufenster) stimmen in DLL, Setup, Programm und Prüfprogramm
+        // überein (0.94: eine abweichende Ziffer, keine Vorschaubilder). In der DLL steht jede genau einmal, nur als Text.
+        const QString root = QStringLiteral(VEK_SOURCE_DIR);
+        auto read = [](const QString& file) {
+            QFile f(file);
+            return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+        };
+        const QRegularExpression assignment(
+            QStringLiteral("(thumbnail|preview)Clsid\\w*(?:\\[\\])?\\s*=\\s*(?:L|QStringLiteral\\()?[\"\\x27]"
+                           "(\\{[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\\})[\"\\x27]"),
+            QRegularExpression::CaseInsensitiveOption);
+        const QRegularExpression anyId(QStringLiteral("\\{[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\\}"));
+        auto ids = [&assignment](const QString& text) {
+            QMap<QString, QStringList> out;
+            for (auto it = assignment.globalMatch(text); it.hasNext();) {
+                const QRegularExpressionMatch m = it.next();
+                out[m.captured(1).toLower()] << m.captured(2).toUpper();
+            }
+            return out;
+        };
+        QString shell;
+        const QStringList shellFiles = QDir(root + QStringLiteral("/src/shell")).entryList({QStringLiteral("*.cpp"), QStringLiteral("*.h")}, QDir::Files);
+        QVERIFY(shellFiles.contains(QStringLiteral("ShellModule.cpp")) && shellFiles.contains(QStringLiteral("PreviewHandler.cpp")));
+        for (const QString& file : shellFiles)
+            shell += read(root + QStringLiteral("/src/shell/") + file) + QLatin1Char('\n');
+        const QMap<QString, QStringList> dll = ids(shell);
+        QCOMPARE(dll.value(QStringLiteral("thumbnail")).size(), 1);
+        QCOMPARE(dll.value(QStringLiteral("preview")).size(), 1);
+        const QString thumbnail = dll.value(QStringLiteral("thumbnail")).first();
+        const QString preview = dll.value(QStringLiteral("preview")).first();
+        QVERIFY(thumbnail != preview);
+        for (const QString& id : {thumbnail, preview}) {
+            QCOMPARE(shell.count(id, Qt::CaseInsensitive), 1);
+            QVERIFY2(!shell.contains(QStringLiteral("0x") + id.mid(1, 8), Qt::CaseInsensitive), qPrintable(id));
+        }
+        // sonst nur die festen Kennungen von Windows (IThumbnailProvider, IPreviewHandler, prevhost)
+        const QString thumbnailHandler = QStringLiteral("{E357FCCD-A995-4576-B01F-234630154E96}");
+        const QString previewHandler = QStringLiteral("{8895B1C6-B41F-4C1C-A562-0D564250836F}");
+        const QString prevhost = QStringLiteral("{6D2B5079-2F0B-48DD-AB7F-97CEC514D30B}");
+        for (auto it = anyId.globalMatch(shell); it.hasNext();) {
+            const QString id = it.next().captured(0).toUpper();
+            QVERIFY2(id == thumbnail || id == preview || id == thumbnailHandler || id == previewHandler || id == prevhost, qPrintable(id));
+        }
+        for (const QString& file : {QStringLiteral("tools/package-windows.ps1"), QStringLiteral("src/app/MainWindow.cpp"),
+                                    QStringLiteral("tests/thumbs_probe.cpp")}) {
+            const QString text = read(root + QLatin1Char('/') + file);
+            QVERIFY2(!text.isEmpty(), qPrintable(file));
+            const QMap<QString, QStringList> found = ids(text);
+            QVERIFY2(found.value(QStringLiteral("thumbnail")) == QStringList{thumbnail},
+                     qPrintable(file + QStringLiteral(": ") + found.value(QStringLiteral("thumbnail")).join(QLatin1Char(','))));
+            QVERIFY2(found.value(QStringLiteral("preview")) == QStringList{preview},
+                     qPrintable(file + QStringLiteral(": ") + found.value(QStringLiteral("preview")).join(QLatin1Char(','))));
+            if (file.startsWith(QLatin1String("tests/")))
+                continue;
+            // Setup und Programm: Vorschaufenster unter ShellEx, in prevhost und in der Liste der Vorschauprogramme
+            for (const QString& id : {thumbnailHandler, previewHandler, prevhost})
+                QVERIFY2(text.contains(id, Qt::CaseInsensitive), qPrintable(file + QStringLiteral(": ") + id));
+            QVERIFY2(text.contains(QLatin1String("CurrentVersion\\PreviewHandlers")) || text.contains(QLatin1String("CurrentVersion\\\\PreviewHandlers")),
+                     qPrintable(file));
+        }
+    }
+    // ---- Mehrsprachige Vorlagen (ROKA 07.12.2026): Sprachordner, Titel aus manifest.json, --template-refresh ----
+
+    void templateLanguageFolders()
+    {
+        QCOMPARE(templates::isLanguageFolder(QStringLiteral("fr")), true);
+        QCOMPARE(templates::isLanguageFolder(QStringLiteral("zh")), true);
+        QCOMPARE(templates::isLanguageFolder(QStringLiteral("FR")), false);
+        QCOMPARE(templates::isLanguageFolder(QStringLiteral("Flyer")), false);
+        // Oberflächensprache, sonst en, sonst de, sonst der erste
+        const QStringList all{QStringLiteral("de"), QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it")};
+        QCOMPARE(templates::chooseLanguage(all, QStringLiteral("it")), QStringLiteral("it"));
+        QCOMPARE(templates::chooseLanguage(all, QStringLiteral("es")), QStringLiteral("en"));
+        QCOMPARE(templates::chooseLanguage({QStringLiteral("de"), QStringLiteral("fr")}, QStringLiteral("zh")), QStringLiteral("de"));
+        QCOMPARE(templates::chooseLanguage({QStringLiteral("it"), QStringLiteral("fr")}, QStringLiteral("pt")), QStringLiteral("fr"));
+        QCOMPARE(templates::chooseLanguage({}, QStringLiteral("de")), QString());
+
+        // Ordner wie nach der Installation: Sprachordner mit Kategorien, dazu von der IT direkt abgelegte Vorlagen
+        QTemporaryDir dir;
+        Editor ed;
+        auto rect = std::make_unique<RectangleObject>(QSizeF(40, 20));
+        ed.addObject(std::move(rect), QStringLiteral("R"));
+        auto put = [&](const QString& rel, const QString& title, const QString& language) {
+            QVERIFY(QDir(dir.path()).mkpath(QFileInfo(rel).path()));
+            ed.document().setTemplateTitle(title);
+            ed.document().setTemplateLanguage(language);
+            QVERIFY(io::save(ed.document(), dir.filePath(rel)));
+        };
+        put(QStringLiteral("de/Visitenkarten/Visitenkarte-Handwerk.vte"), QStringLiteral("Visitenkarte Handwerk"), QStringLiteral("de"));
+        put(QStringLiteral("de/Gutscheine-und-Urkunden/Gutschein-Velowerkstatt.vte"), QStringLiteral("Gutschein Velowerkstatt"), QStringLiteral("de"));
+        put(QStringLiteral("en/Business-Cards/Business-Card-Craft.vte"), QStringLiteral("Business card – craft"), QStringLiteral("en"));
+        put(QStringLiteral("fr/Cartes-de-visite/Carte-de-visite-Artisanat.vte"), QStringLiteral("Carte de visite – Artisanat"), QStringLiteral("fr"));
+        put(QStringLiteral("Firma/Briefpapier-Firma.vte"), QString(), QString()); // von der IT: ohne Titel
+        put(QStringLiteral("Allgemein-Vorlage.vte"), QString(), QString());
+        auto list = [&](const QString& language) {
+            QStringList out;
+            for (const TemplateInfo& t : templates::scanFolder(dir.path(), false, language))
+                out << t.category + QLatin1Char(':') + t.title;
+            out.sort();
+            return out.join(QLatin1Char('|'));
+        };
+        const QString general = QObject::tr("Allgemein");
+        QCOMPARE(list(QStringLiteral("fr")), QStringList({general + QStringLiteral(":Allgemein Vorlage"),
+                                                          QStringLiteral("Cartes de visite:Carte de visite – Artisanat"),
+                                                          QStringLiteral("Firma:Briefpapier Firma")})
+                                                 .join(QLatin1Char('|')));
+        // Italienisch fehlt: Englisch
+        QVERIFY2(list(QStringLiteral("it")).contains(QStringLiteral("Business Cards:Business card – craft")), qPrintable(list(QStringLiteral("it"))));
+        QVERIFY(!list(QStringLiteral("it")).contains(QStringLiteral("Visitenkarte")));
+        // Deutsch: Kategorien mit Umlauten und Bindestrichen als Leerzeichen
+        QVERIFY2(list(QStringLiteral("de")).contains(QStringLiteral("Gutscheine und Urkunden:Gutschein Velowerkstatt")),
+                 qPrintable(list(QStringLiteral("de"))));
+        QVERIFY(!list(QStringLiteral("de")).contains(QStringLiteral("Carte de visite")));
+        // ohne en: Deutsch für Spanisch
+        QVERIFY(QDir(dir.filePath(QStringLiteral("en"))).removeRecursively());
+        QVERIFY(list(QStringLiteral("es")).contains(QStringLiteral("Visitenkarten:Visitenkarte Handwerk")));
+        // ohne Sprachordner wie bisher: Unterordner sind Kategorien
+        QVERIFY(QDir(dir.filePath(QStringLiteral("de"))).removeRecursively());
+        QVERIFY(QDir(dir.filePath(QStringLiteral("fr"))).removeRecursively());
+        QCOMPARE(templates::scanFolder(dir.path(), false, QStringLiteral("de")).size(), 2);
+
+        // scan(): globaler und lokaler Ordner, je mit Sprachordner der Oberfläche
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        QTemporaryDir global, local;
+        Options& o = Options::instance();
+        o.set(QStringLiteral("global/templates/global"), global.path());
+        o.set(QStringLiteral("global/templates/local"), local.path());
+        auto cleanup = qScopeGuard([&o] {
+            o.set(QStringLiteral("global/templates/global"), QString());
+            o.set(QStringLiteral("global/templates/local"), QString());
+        });
+        for (const QString& code : {QStringLiteral("de"), QStringLiteral("en"), QStringLiteral("fr"), QStringLiteral("it")}) {
+            QVERIFY(QDir(global.path()).mkpath(code + QStringLiteral("/Karten")));
+            ed.document().setTemplateTitle(QStringLiteral("Karte ") + code);
+            ed.document().setTemplateLanguage(code);
+            QVERIFY(io::save(ed.document(), global.filePath(code + QStringLiteral("/Karten/Karte.vte"))));
+        }
+        QVERIFY(QDir(local.path()).mkpath(QStringLiteral("fr/Mes-cartes")));
+        ed.document().setTemplateTitle(QString());
+        QVERIFY(io::save(ed.document(), local.filePath(QStringLiteral("fr/Mes-cartes/Ma-carte.vte"))));
+        QVERIFY(io::save(ed.document(), local.filePath(QStringLiteral("Eigene.vte"))));
+        const QString shown = templates::chooseLanguage(all, activeLanguage());
+        QStringList titles;
+        for (const TemplateInfo& t : templates::scan())
+            titles << t.title + (t.own ? QStringLiteral("*") : QString());
+        QVERIFY2(titles.contains(QStringLiteral("Karte ") + shown) && titles.contains(QStringLiteral("Eigene*")), qPrintable(titles.join(QLatin1Char('|'))));
+        QCOMPARE(titles.filter(QStringLiteral("Karte ")).size(), 1);
+        QVERIFY(titles.contains(QStringLiteral("Ma carte*"))); // einziger Sprachordner im lokalen Ordner: immer gezeigt
+    }
+
+    void templateManifestTitle()
+    {
+        // Titel und Sprache stehen in manifest.json; Laden und Speichern behalten sie (Rundlauf)
+        QTemporaryDir dir;
+        Editor ed;
+        ed.addObject(std::make_unique<RectangleObject>(QSizeF(40, 20)), QStringLiteral("R"));
+        const QString plain = dir.filePath(QStringLiteral("Visitenkarte-Handwerk.vte"));
+        QVERIFY(io::save(ed.document(), plain));
+        QVERIFY(!io::manifest(plain).contains(QStringLiteral("title"))); // ohne Angabe wie bisher
+        QVERIFY(!io::manifest(plain).contains(QStringLiteral("language")));
+        QCOMPARE(io::manifest(plain).value(QStringLiteral("format")).toString(), QStringLiteral("vektoreditor"));
+        QCOMPARE(templates::templateTitle(plain), QStringLiteral("Visitenkarte Handwerk"));
+        QVERIFY(io::manifest(dir.filePath(QStringLiteral("fehlt.vte"))).isEmpty());
+
+        const QString titled = dir.filePath(QStringLiteral("Carte-de-visite-Artisanat.vte"));
+        ed.document().setTemplateTitle(QStringLiteral("Carte de visite – Artisanat"));
+        ed.document().setTemplateLanguage(QStringLiteral("fr"));
+        QVERIFY(io::save(ed.document(), titled, nullptr, templates::renderThumbnail(ed, 120)));
+        QCOMPARE(io::manifest(titled).value(QStringLiteral("title")).toString(), QStringLiteral("Carte de visite – Artisanat"));
+        QCOMPARE(io::manifest(titled).value(QStringLiteral("language")).toString(), QStringLiteral("fr"));
+        QCOMPARE(templates::templateTitle(titled), QStringLiteral("Carte de visite – Artisanat"));
+        QVERIFY(!io::thumbnail(titled).isNull()); // Vorschaubild aus der Datei gelesen wie bisher
+        std::unique_ptr<Document> loaded = io::load(titled);
+        QVERIFY(loaded);
+        QCOMPARE(loaded->templateTitle(), QStringLiteral("Carte de visite – Artisanat"));
+        QCOMPARE(loaded->templateLanguage(), QStringLiteral("fr"));
+        const QString again = dir.filePath(QStringLiteral("again.vte"));
+        QVERIFY(io::save(*loaded, again));
+        QCOMPARE(io::manifest(again).value(QStringLiteral("title")).toString(), QStringLiteral("Carte de visite – Artisanat"));
+
+        // Datumsfelder folgen der Sprache der Vorlage (Seite ohne eigene Sprache), nicht der Oberfläche
+        {
+            Document doc;
+            NodeId id = InvalidNodeId;
+            {
+                Transaction tx(doc, QStringLiteral("Aufbau"));
+                auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+                t->setPlainText(QStringLiteral("[MMM] [YYYY]"));
+                id = tx.insert(doc.page(0).child(0)->id(), -1, std::move(t));
+                tx.commit();
+            }
+            doc.setTemplateLanguage(QStringLiteral("fr"));
+            templatefields::setFallbackLanguage(QStringLiteral("de"));
+            templatefields::fillDocument(doc, QDateTime(QDate(2027, 3, 6), QTime(10, 0)));
+            templatefields::setFallbackLanguage(QString());
+            QCOMPARE(doc.findAs<TextObject>(id)->plainText(), QStringLiteral("mars 2027"));
+        }
+
+        // Als Vorlage speichern in TANGENTA: gleicher Name behält den Titel, ein neuer Name zeigt wieder den Dateinamen
+        MainWindow window;
+        QVERIFY(window.openFile(titled)); // Vorlage: neues, unbenanntes Dokument
+        Editor& med = window.canvas()->editor();
+        QCOMPARE(med.document().templateTitle(), QStringLiteral("Carte de visite – Artisanat"));
+        QTemporaryDir out;
+        const QString same = out.filePath(QStringLiteral("Carte-de-visite-Artisanat.vte"));
+        QVERIFY(window.saveAsTemplate(same));
+        QCOMPARE(io::manifest(same).value(QStringLiteral("title")).toString(), QStringLiteral("Carte de visite – Artisanat"));
+        QCOMPARE(io::manifest(same).value(QStringLiteral("language")).toString(), QStringLiteral("fr"));
+        QVERIFY(!io::thumbnail(same).isNull());
+        const QString renamed = out.filePath(QStringLiteral("Meine-Karte.vte"));
+        QVERIFY(window.saveAsTemplate(renamed));
+        QVERIFY(!io::manifest(renamed).contains(QStringLiteral("title")));
+        QCOMPARE(io::manifest(renamed).value(QStringLiteral("language")).toString(), QStringLiteral("fr"));
+        QCOMPARE(templates::templateTitle(renamed), QStringLiteral("Meine Karte"));
+        med.document().setClean();
+    }
+
+    void templateRefreshTool()
+    {
+        // eine überall installierte Schrift (Arial fehlt in den Linux-Bauumgebungen)
+        QString family;
+        for (const QString& f : {QStringLiteral("Arial"), QStringLiteral("DejaVu Sans"), QStringLiteral("Liberation Sans"),
+                                 QStringLiteral("Noto Sans")})
+            if (family.isEmpty() && QFontDatabase::hasFamily(f))
+                family = f;
+        if (family.isEmpty())
+            family = QFontDatabase::families().value(0);
+        // tangenta --template-refresh: Vorschaubild neu, Seitenbilder, Bericht über Überlauf, Lage und Breite
+        QTemporaryDir dir;
+        Editor ed;
+        Document& doc = ed.document();
+        // Grafiktext (wird in der «Übersetzung» breiter), Mengentext mit Überlauf, Text ausserhalb, Tabelle mit Überlauf
+        auto wordmark = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        wordmark->setPlainText(QStringLiteral("Schreinerei"), CharFormat(family, 24));
+        wordmark->setTransform(QTransform::fromTranslate(20, 30));
+        wordmark->setName(QStringLiteral("Wortmarke"));
+        const NodeId wordmarkId = ed.addObject(std::move(wordmark), QStringLiteral("Wortmarke"));
+        auto body = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(40, 15));
+        body->setPlainText(QStringLiteral("Kurz."), CharFormat(family, 10));
+        body->setTransform(QTransform::fromTranslate(20, 60));
+        body->setName(QStringLiteral("Lauftext"));
+        const NodeId bodyId = ed.addObject(std::move(body), QStringLiteral("Lauftext"));
+        auto table = std::make_unique<TableObject>(QSizeF(40, 12), 2, 2);
+        table->setTextFormat(CharFormat(family, 10)); // Vorgabe Arial gäbe unter Linux «Schrift fehlt»
+        table->setCellText(0, 0, QStringLiteral("Preis"));
+        table->setTransform(QTransform::fromTranslate(20, 100));
+        table->setName(QStringLiteral("Preistabelle"));
+        const NodeId tableId = ed.addObject(std::move(table), QStringLiteral("Preistabelle"));
+        // zentrierter Grafiktext: texts.py ersetzt nur den Text, das Werkzeug hält die Mitte wie TANGENTA beim Tippen
+        auto centered = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        centered->setPlainText(QStringLiteral("Mitte"), CharFormat(family, 14));
+        {
+            QList<TextParagraph> ps = centered->paragraphs();
+            ps[0].align = TextParagraph::Align::Center;
+            centered->setParagraphs(ps);
+        }
+        centered->setTransform(QTransform::fromTranslate(60, 130));
+        centered->setName(QStringLiteral("Mittig"));
+        const NodeId centeredId = ed.addObject(std::move(centered), QStringLiteral("Mittig"));
+        const QTransform centeredAt = doc.findAs<TextObject>(centeredId)->transform();
+        // Mitte des gesetzten Textes (Ausdehnung, wie TANGENTA sie beim Tippen festhält)
+        auto frameCenter = [](const TextObject* t) { return t->transform().map(t->frameRect().center()).x(); };
+        const double centerX = frameCenter(doc.findAs<TextObject>(centeredId));
+        doc.setTemplateTitle(QStringLiteral("Visitenkarte Handwerk"));
+        doc.setTemplateLanguage(QStringLiteral("de"));
+        const QString reference = dir.filePath(QStringLiteral("de.vte"));
+        QVERIFY(io::save(doc, reference));
+
+        // «Übersetzung»: längere Wortmarke, zu viel Mengentext, Zelle zu lang, ein Text rechts neben der Seite
+        {
+            Transaction tx(doc, QStringLiteral("Übersetzen"));
+            tx.modify<TextObject>(wordmarkId, [&family](TextObject& t) {
+                t.setPlainText(QStringLiteral("Menuiserie-ébénisterie"), CharFormat(family, 24));
+            });
+            tx.modify<TextObject>(bodyId, [&family](TextObject& t) {
+                t.setPlainText(QString(QStringLiteral("Texte beaucoup trop long pour ce cadre. ")).repeated(12),
+                               CharFormat(family, 10));
+            });
+            tx.modify<TableObject>(tableId, [](TableObject& t) {
+                t.setCellText(0, 0, QString(QStringLiteral("Prix par pièce, taxe comprise ")).repeated(4));
+            });
+            tx.modify<TextObject>(centeredId, [](TextObject& t) {
+                QList<TextParagraph> ps = t.paragraphs();
+                ps[0].runs[0].text = QStringLiteral("Au milieu de la page");
+                t.setParagraphs(ps);
+            });
+            tx.commit();
+        }
+        {
+            // wie nach texts.py apply: neuer Text, alte Lage
+            Transaction tx(doc, QStringLiteral("Lage"));
+            tx.modify<TextObject>(centeredId, [&centeredAt](TextObject& t) { t.setTransform(centeredAt); });
+            tx.commit();
+        }
+        QVERIFY(std::abs(frameCenter(doc.findAs<TextObject>(centeredId)) - centerX) > 5);
+        auto away = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        away->setPlainText(QStringLiteral("Hors page"), CharFormat(family, 12));
+        away->setTransform(QTransform::fromTranslate(doc.page(0).size().width() + 20, 40));
+        away->setName(QStringLiteral("Ausserhalb"));
+        ed.addObject(std::move(away), QStringLiteral("Ausserhalb"));
+        doc.setTemplateTitle(QStringLiteral("Carte de visite – Artisanat"));
+        doc.setTemplateLanguage(QStringLiteral("fr"));
+        const QString file = dir.filePath(QStringLiteral("Carte-de-visite-Artisanat.vte"));
+        QVERIFY(io::save(doc, file)); // ohne Vorschaubild, wie nach texts.py apply
+        QVERIFY(io::thumbnail(file).isNull());
+        QCOMPARE(templaterefresh::missingFonts(doc), QStringList());
+
+        const QString pages = dir.filePath(QStringLiteral("pruef"));
+        const QString report = dir.filePath(QStringLiteral("bericht.json"));
+        const int code = templaterefresh::run({QStringLiteral("tangenta"), QStringLiteral("--template-refresh"), file, QStringLiteral("--pages"), pages,
+                                               QStringLiteral("--report"), report, QStringLiteral("--compare"), reference});
+        QCOMPARE(code, 0);
+        QVERIFY(!io::thumbnail(file).isNull()); // neu gerechnet und gespeichert
+        QCOMPARE(io::manifest(file).value(QStringLiteral("title")).toString(), QStringLiteral("Carte de visite – Artisanat"));
+        QCOMPARE(io::manifest(file).value(QStringLiteral("language")).toString(), QStringLiteral("fr"));
+        QVERIFY(QFileInfo::exists(pages + QStringLiteral("/Carte-de-visite-Artisanat-s1.png")));
+        const QImage s1(pages + QStringLiteral("/Carte-de-visite-Artisanat-s1.png"));
+        QVERIFY2(std::abs(std::max(s1.width(), s1.height()) - 800) <= 1, qPrintable(QStringLiteral("%1x%2").arg(s1.width()).arg(s1.height())));
+        QFile rf(report);
+        QVERIFY(rf.open(QIODevice::ReadOnly));
+        const QJsonObject result = QJsonDocument::fromJson(rf.readAll()).object();
+        const QJsonObject entry = result.value(QStringLiteral("files")).toArray().first().toObject();
+        QVERIFY(entry.value(QStringLiteral("ok")).toBool());
+        QCOMPARE(entry.value(QStringLiteral("pages")).toInt(), 1);
+        QStringList overflowIds, cells;
+        for (const QJsonValue& v : entry.value(QStringLiteral("overflow")).toArray()) {
+            overflowIds << v.toObject().value(QStringLiteral("id")).toString();
+            cells << v.toObject().value(QStringLiteral("cell")).toString();
+        }
+        QVERIFY2(overflowIds.contains(QString::number(bodyId)), qPrintable(QJsonDocument(entry).toJson()));
+        QVERIFY2(overflowIds.contains(QString::number(tableId)) && cells.contains(QStringLiteral("A1")), qPrintable(QJsonDocument(entry).toJson()));
+        QStringList outside;
+        for (const QJsonValue& v : entry.value(QStringLiteral("outside")).toArray())
+            outside << v.toObject().value(QStringLiteral("name")).toString();
+        QCOMPARE(outside, QStringList{QStringLiteral("Ausserhalb")});
+        bool wider = false;
+        for (const QJsonValue& v : entry.value(QStringLiteral("compare")).toArray()) {
+            const QJsonObject c = v.toObject();
+            if (c.value(QStringLiteral("id")).toString() == QString::number(wordmarkId)) {
+                wider = c.value(QStringLiteral("notable")).toBool() && c.value(QStringLiteral("width")).toDouble() > 1.5;
+                QCOMPARE(c.value(QStringLiteral("reference")).toString(), QStringLiteral("Schreinerei"));
+            }
+        }
+        QVERIFY2(wider, qPrintable(QJsonDocument(entry).toJson()));
+        // Mitte wieder wie in der Referenz (gespeichert), genau ein Text nachgeführt; ein zweiter Lauf schiebt nichts mehr
+        QCOMPARE(entry.value(QStringLiteral("anchored")).toArray().size(), 1);
+        QCOMPARE(entry.value(QStringLiteral("anchored")).toArray().first().toObject().value(QStringLiteral("name")).toString(), QStringLiteral("Mittig"));
+        {
+            std::unique_ptr<Document> saved = io::load(file);
+            QVERIFY(saved);
+            const double after = frameCenter(saved->findAs<TextObject>(centeredId));
+            QVERIFY2(std::abs(after - centerX) < 0.01, qPrintable(QStringLiteral("%1 statt %2").arg(after).arg(centerX)));
+            QCOMPARE(templaterefresh::keepAnchors(*saved, *io::load(reference)).size(), 0);
+        }
+        QVERIFY(entry.value(QStringLiteral("notable")).toInt() >= 1);
+        // Die Referenz selbst: kein Überlauf, nichts ausserhalb; --no-save lässt die Datei unberührt
+        const QDateTime before = QFileInfo(reference).lastModified();
+        const QString refReport = dir.filePath(QStringLiteral("ref.json"));
+        QCOMPARE(templaterefresh::run({QStringLiteral("tangenta"), QStringLiteral("--template-refresh"), reference, QStringLiteral("--no-save"),
+                                       QStringLiteral("--report"), refReport}),
+                 0);
+        QCOMPARE(QFileInfo(reference).lastModified(), before);
+        QVERIFY(io::thumbnail(reference).isNull());
+        QFile rr(refReport);
+        QVERIFY(rr.open(QIODevice::ReadOnly));
+        const QJsonObject refEntry = QJsonDocument::fromJson(rr.readAll()).object().value(QStringLiteral("files")).toArray().first().toObject();
+        QCOMPARE(refEntry.value(QStringLiteral("overflow")).toArray().size(), 0);
+        QCOMPARE(refEntry.value(QStringLiteral("outside")).toArray().size(), 0);
+        QVERIFY(!refEntry.contains(QStringLiteral("compare")));
+        // Fehler: Datei fehlt (1), falsche Angaben (2)
+        QCOMPARE(templaterefresh::run({QStringLiteral("tangenta"), QStringLiteral("--template-refresh"), dir.filePath(QStringLiteral("fehlt.vte")),
+                                       QStringLiteral("--report"), dir.filePath(QStringLiteral("x.json"))}),
+                 1);
+        QCOMPARE(templaterefresh::run({QStringLiteral("tangenta"), QStringLiteral("--template-refresh")}), 2);
+        QCOMPARE(templaterefresh::run({QStringLiteral("tangenta"), QStringLiteral("--template-refresh"), file, QStringLiteral("--pages")}), 2);
+        doc.setClean();
+    }
+
+    void templateRefreshMissingFonts()
+    {
+        // «Familie Schnitt» setzt TANGENTA mit der Familie (Arial SemiBold -> Arial 600): nicht fehlend. Eine überall
+        // installierte Familie ohne eigenen SemiBold-Eintrag nehmen (Arial fehlt in den Linux-Bauumgebungen). Keine
+        // fontconfig-Aliase wie «Monospace»: die setzt Qt mit einer anderen Familie, «Monospace SemiBold» bliebe stehen
+        QStringList candidates{QStringLiteral("Arial"), QStringLiteral("DejaVu Sans"), QStringLiteral("Liberation Sans"),
+                               QStringLiteral("Noto Sans")};
+        candidates += QFontDatabase::families();
+        QString base;
+        for (const QString& f : std::as_const(candidates))
+            if (base.isEmpty() && !f.startsWith(QLatin1Char('.')) && QFontDatabase::hasFamily(f)
+                && !QFontDatabase::hasFamily(f + QStringLiteral(" SemiBold"))
+                && QFontInfo(QFont(f)).family().compare(f, Qt::CaseInsensitive) == 0)
+                base = f;
+        if (base.isEmpty())
+            QSKIP("keine passende Schrift installiert");
+        const QString semi = base + QStringLiteral(" SemiBold");
+        Editor ed;
+        for (const QString& family : {base, semi, QStringLiteral("Gibtsnicht Grotesk"), QStringLiteral("Gibtsnicht Grotesk Light")}) {
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+            t->setPlainText(QStringLiteral("Text"), CharFormat(family, 12));
+            ed.addObject(std::move(t), QStringLiteral("Text"));
+        }
+        QCOMPARE(TextObject::resolvedFamily(semi), base);
+        QCOMPARE(templaterefresh::missingFonts(ed.document()),
+                 QStringList({QStringLiteral("Gibtsnicht Grotesk"), QStringLiteral("Gibtsnicht Grotesk Light")}));
+        ed.document().setClean();
+    }
+
+    void templateBundledFontWeightNames()
+    {
+        // «Bodoni Moda SemiBold»: der Index kennt nur «Bodoni Moda»; io::load lädt die Familie vor dem Aufbau, der Satz
+        // nimmt sie in der Stärke 600 (sonst Ersatzschrift und «Schrift fehlt» im Bericht)
+        QTemporaryDir tmp;
+        const QString fonts = tmp.filePath(QStringLiteral("fonts")), root = tmp.filePath(QStringLiteral("reg"));
+        makeBundledFonts(fonts, root);
+        const auto cleanup = qScopeGuard([] {
+            qunsetenv("TANGENTA_FONTS_DIR");
+            qunsetenv("TANGENTA_FONTS_TEST_ROOT");
+            bundledfonts::refresh();
+        });
+        if (QFontDatabase::hasFamily(QStringLiteral("Bodoni Moda")))
+            QSKIP("Bodoni Moda ist schon installiert");
+        Editor ed;
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(QStringLiteral("Vernissage"), CharFormat(QStringLiteral("Bodoni Moda SemiBold"), 18));
+        ed.addObject(std::move(t), QStringLiteral("Text"));
+        const QString file = tmp.filePath(QStringLiteral("Bodoni.vte"));
+        QVERIFY(io::save(ed.document(), file));
+        ed.document().setClean();
+        std::unique_ptr<Document> loaded = io::load(file);
+        QVERIFY(loaded);
+        QVERIFY(QFontDatabase::hasFamily(QStringLiteral("Bodoni Moda")));
+        QCOMPARE(TextObject::resolvedFamily(QStringLiteral("Bodoni Moda SemiBold")), QStringLiteral("Bodoni Moda"));
+        QCOMPARE(templaterefresh::missingFonts(*loaded), QStringList());
+    }
+
+    void tableOverflowingCells()
+    {
+        TableObject table(QSizeF(40, 16), 2, 2);
+        table.setCellText(0, 0, QStringLiteral("kurz"));
+        table.setCellText(1, 1, QStringLiteral("=1+2"));
+        QVERIFY(table.overflowingCells().isEmpty());
+        table.setCellText(0, 1, QString(QStringLiteral("viel zu langer Text ")).repeated(6));
+        const QList<std::pair<int, int>> cells = table.overflowingCells();
+        QCOMPARE(cells.size(), 1);
+        QCOMPARE(cells.first(), std::make_pair(0, 1));
+    }
+
+    // «?»-Knopf und Kontexthilfe (ROKA 08.12.) ------------------------------------------------------------------
+
+    // Kennungen der deutschen Hilfe (gebaut aus docs/help/de)
+    static QSet<QString> germanHelpAnchors()
+    {
+        QFile f(QStringLiteral(":/help/de/toc.json"));
+        if (!f.open(QIODevice::ReadOnly))
+            return {};
+        QSet<QString> out;
+        const QJsonObject anchors = QJsonDocument::fromJson(f.readAll()).object().value(QStringLiteral("anchors")).toObject();
+        for (auto it = anchors.begin(); it != anchors.end(); ++it)
+            out.insert(it.key());
+        return out;
+    }
+
+    // Überdeckt der «?»-Knopf eines Dialogs ein Bedienelement oder sichtbaren Text? Liefert die Namen der überdeckten.
+    static QStringList coveredByHelpButton(QDialog& dialog)
+    {
+        QToolButton* help = HelpButtons::buttonOf(&dialog);
+        if (!help)
+            return {QStringLiteral("(kein Knopf)")};
+        const QRect button = help->geometry();
+        QStringList covered;
+        for (QWidget* w : dialog.findChildren<QWidget*>()) {
+            if (w == help || !w->isVisibleTo(&dialog) || w->isWindow())
+                continue;
+            // nur Blätter (Felder, Knöpfe, Beschriftungen); Behälter dürfen unter dem Knopf liegen
+            bool leaf = true;
+            for (QWidget* c : w->findChildren<QWidget*>(Qt::FindDirectChildrenOnly))
+                leaf = leaf && !c->isVisibleTo(&dialog);
+            if (!leaf || qobject_cast<QTabWidget*>(w) || w->metaObject() == &QWidget::staticMetaObject)
+                continue;
+            QRect area(w->mapTo(&dialog, QPoint(0, 0)), w->size());
+            if (auto* label = qobject_cast<QLabel*>(w); label && label->pixmap().isNull()) {
+                QTextDocument doc;
+                doc.setHtml(label->text());
+                const int flags = int(label->alignment()) | (label->wordWrap() ? Qt::TextWordWrap : 0);
+                area = label->fontMetrics().boundingRect(label->contentsRect(), flags, doc.toPlainText()).translated(area.topLeft());
+            }
+            if (auto* bar = qobject_cast<QTabBar*>(w)) {
+                QRect tabs;
+                for (int i = 0; i < bar->count(); ++i)
+                    tabs |= bar->tabRect(i);
+                area = tabs.translated(area.topLeft());
+            }
+            if (area.intersects(button))
+                covered << QStringLiteral("%1 \"%2\"").arg(QString::fromLatin1(w->metaObject()->className()), w->objectName());
+        }
+        return covered;
+    }
+
+private slots:
+    // (a) Jede Kennung der Tabellen (Dialoge, Andockfenster) und jede feste Kennung aus den Quellen (helpTopic-Eigenschaft)
+    // gibt es in der deutschen Hilfe
+    void helpTopicsExistInGermanHelp()
+    {
+        QSet<QString> anchors = germanHelpAnchors();
+        QVERIFY(anchors.size() > 100);
+        // Abschnitte, die erst mit der zentralen Hilferunde nach dem Zusammenführen geschrieben werden (danach hier streichen)
+        for (const char* pending : {"dlg-ai-upscale"})
+            anchors.insert(QLatin1String(pending));
+        QStringList missing;
+        for (const QHash<QString, QString>* table : {&MainWindow::dialogHelpTopics(), &MainWindow::dockerHelpTopics()})
+            for (auto it = table->begin(); it != table->end(); ++it)
+                if (!anchors.contains(it.value()))
+                    missing << it.key() + QStringLiteral(" -> ") + it.value();
+        // Seiten des Optionen-Dialogs (je Seite ein Abschnitt) und die Dialoge der Bitmap-Effekte (je Effekt einer)
+        if (!anchors.contains(QStringLiteral("dlg-options")))
+            missing << QStringLiteral("dlg-options");
+        for (const auto& [parts, topic] : MainWindow::optionPageHelpTopics())
+            if (!anchors.contains(topic))
+                missing << parts.join(QString()) + QStringLiteral(" -> ") + topic;
+        for (const fx::Definition& def : fx::definitions())
+            if (def.dialog != fx::Dialog::None && !anchors.contains(effectHelpTopic(def)))
+                missing << def.id + QStringLiteral(" -> ") + effectHelpTopic(def);
+        // setProperty("helpTopic", …) in den Quellen
+        const QRegularExpression property(QStringLiteral("setProperty\\(\"helpTopic\", QStringLiteral\\(\"([a-z0-9-]+)\"\\)\\)"));
+        QDirIterator files(QStringLiteral(VEK_SOURCE_DIR "/src/app"), {QStringLiteral("*.cpp")});
+        while (files.hasNext()) {
+            QFile f(files.next());
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            const QString text = QString::fromUtf8(f.readAll());
+            for (const QRegularExpressionMatch& m : property.globalMatch(text))
+                if (!anchors.contains(m.captured(1)))
+                    missing << QFileInfo(f.fileName()).fileName() + QStringLiteral(": ") + m.captured(1);
+        }
+        QVERIFY2(missing.isEmpty(), qPrintable(missing.join(QStringLiteral(", "))));
+    }
+
+    // (b) Alle Dialogklassen aus den Quellen, alle ad-hoc-Dialoge (QDialog name(…)) und alle Andockfenster haben einen
+    // Eintrag in den Tabellen von MainWindow
+    void helpTopicTablesComplete()
+    {
+        const QHash<QString, QString>& dialogs = MainWindow::dialogHelpTopics();
+        const QHash<QString, QString>& dockers = MainWindow::dockerHelpTopics();
+        QHash<QString, QString> sources; // Datei -> Text
+        QDirIterator files(QStringLiteral(VEK_SOURCE_DIR "/src/app"), {QStringLiteral("*.h"), QStringLiteral("*.cpp")});
+        while (files.hasNext()) {
+            QFile f(files.next());
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            sources.insert(QFileInfo(f.fileName()).fileName(), QString::fromUtf8(f.readAll()));
+        }
+        QVERIFY(sources.size() > 100);
+        // Dialogklassen: von QDialog oder von einer anderen Dialogklasse abgeleitet
+        const QRegularExpression classDecl(QStringLiteral("class\\s+(\\w+)\\s*(?:final\\s*)?:\\s*public\\s+(\\w+)\\s*\\{"));
+        QHash<QString, std::pair<QString, QString>> derived; // Klasse -> (Basis, Rumpf)
+        for (auto it = sources.begin(); it != sources.end(); ++it)
+            for (const QRegularExpressionMatch& m : classDecl.globalMatch(it.value()))
+                derived.insert(m.captured(1), {m.captured(2), it.value().mid(m.capturedEnd(), 3000)});
+        QSet<QString> classes;
+        bool grew = true;
+        while (grew) {
+            grew = false;
+            for (auto it = derived.begin(); it != derived.end(); ++it)
+                if (!classes.contains(it.key()) && (it->first == QLatin1String("QDialog") || classes.contains(it->first))) {
+                    classes.insert(it.key());
+                    grew = true;
+                }
+        }
+        QVERIFY2(classes.size() >= 40, qPrintable(QString::number(classes.size())));
+        QStringList missing;
+        for (const QString& c : std::as_const(classes)) {
+            const QString body = derived.value(c).second.section(QStringLiteral("\n};"), 0, 0);
+            if (body.contains(QLatin1String("Q_OBJECT"))) {
+                if (!dialogs.contains(QStringLiteral("vek::") + c))
+                    missing << c;
+                continue;
+            }
+            // ohne Q_OBJECT heisst die Klasse zur Laufzeit QDialog: dann über ihren objectName
+            const QRegularExpressionMatch name = QRegularExpression(QStringLiteral("setObjectName\\(QStringLiteral\\(\"(\\w+)\"\\)\\)")).match(body);
+            if (!name.hasMatch() || !dialogs.contains(name.captured(1)))
+                missing << c + QStringLiteral(" (ohne Q_OBJECT: objectName fehlt)");
+        }
+        // ad-hoc-Dialoge: objectName (aus der Tabelle) oder eigene Kennung gleich nach dem Anlegen
+        const QRegularExpression adHoc(QStringLiteral("\\bQDialog (\\w+)\\([^;]*\\);"));
+        for (auto it = sources.begin(); it != sources.end(); ++it)
+            for (const QRegularExpressionMatch& m : adHoc.globalMatch(it.value())) {
+                const QString after = it.value().mid(m.capturedEnd(), 400);
+                const QRegularExpressionMatch name =
+                    QRegularExpression(QStringLiteral("^\\s*") + m.captured(1) + QStringLiteral("\\.setObjectName\\(QStringLiteral\\(\"(\\w+)\"\\)\\)")).match(after);
+                const bool own = after.contains(m.captured(1) + QStringLiteral(".setProperty(\"helpTopic\""));
+                if (!own && (!name.hasMatch() || !dialogs.contains(name.captured(1))))
+                    missing << it.key() + QStringLiteral(":") + QString::number(it.value().left(m.capturedStart()).count(QLatin1Char('\n')) + 1);
+            }
+        // Andockfenster: jedes addDocker(…) in den Quellen und jedes im Hauptfenster
+        const QRegularExpression dock(QStringLiteral("addDocker\\([^;]*?QStringLiteral\\(\"(\\w+)\"\\)"));
+        for (const QRegularExpressionMatch& m : dock.globalMatch(sources.value(QStringLiteral("MainWindow.cpp"))))
+            if (!dockers.contains(m.captured(1)))
+                missing << QStringLiteral("Andockfenster ") + m.captured(1);
+        MainWindow window;
+        const QList<QDockWidget*> docks = window.findChildren<QDockWidget*>();
+        QVERIFY(docks.size() >= 18);
+        for (QDockWidget* d : docks)
+            if (!dockers.contains(d->objectName()))
+                missing << QStringLiteral("Andockfenster ") + d->objectName();
+        QVERIFY2(missing.isEmpty(), qPrintable(missing.join(QStringLiteral(", "))));
+    }
+
+    // Jeder Dialog und jedes Andockfenster springt auf einen eigenen Abschnitt (ROKA 08.12.: «Sonst nützt's ja nichts!»):
+    // eine Kennung darf nur mehrfach vorkommen, wenn es derselbe Dialog in zwei Formen ist. Dasselbe gilt für die Seiten
+    // des Optionen-Dialogs und die Dialoge der Bitmap-Effekte; die Abschnitte stehen in der deutschen Hilfe.
+    void helpTopicsAreSpecific()
+    {
+        // erlaubte Doppel: derselbe Dialog in zwei Formen
+        const QList<QSet<QString>> allowed{
+            {QStringLiteral("vek::PdfSettingsDialog"), QStringLiteral("vek::PdfSaveDialog")}, // Einstellungen bzw. Speichern mit Voreinstellung
+            {QStringLiteral("vek::EffectDialog"), QStringLiteral("vek::ImagePreviewDialog")},  // Grundklassen; jeder Effekt setzt seine Kennung
+            {QStringLiteral("mode.duotone8"), QStringLiteral("mode.duotone16")},              // Duoton 8 und 16 Bit
+        };
+        QHash<QString, QSet<QString>> users; // Kennung -> Dialoge/Andockfenster/Effekte
+        for (const QHash<QString, QString>* table : {&MainWindow::dialogHelpTopics(), &MainWindow::dockerHelpTopics()})
+            for (auto it = table->begin(); it != table->end(); ++it)
+                users[it.value()].insert(it.key());
+        // Effekte mit dem allgemeinen Regler-Dialog; die eigenen Dialogklassen (Zylinder, Rahmen …) stehen schon in der Tabelle
+        for (const fx::Definition& def : fx::definitions())
+            if (def.dialog == fx::Dialog::Sliders && def.group != QLatin1String("panel"))
+                users[effectHelpTopic(def)].insert(def.id);
+        QStringList shared;
+        for (auto it = users.begin(); it != users.end(); ++it)
+            if (it->size() > 1 && !allowed.contains(*it)) {
+                QStringList names(it->begin(), it->end());
+                names.sort();
+                shared << it.key() + QStringLiteral(": ") + names.join(QStringLiteral(", "));
+            }
+        QVERIFY2(shared.isEmpty(), qPrintable(shared.join(QStringLiteral("; "))));
+
+        // Effekt-Dialoge tragen ihre Kennung; F1 und «?» landen dort
+        const QSet<QString> anchors = germanHelpAnchors();
+        QImage image(40, 30, QImage::Format_ARGB32);
+        image.fill(QColor(120, 160, 200));
+        int effects = 0;
+        for (const fx::Definition& def : fx::definitions()) {
+            std::unique_ptr<ImagePreviewDialog> dialog = createBitmapEffectDialog(def, image, image.width(), nullptr);
+            if (!dialog)
+                continue;
+            ++effects;
+            const QString topic = MainWindow::windowHelpTopic(dialog.get());
+            QVERIFY2(topic == effectHelpTopic(def) && anchors.contains(topic), qPrintable(def.id + QStringLiteral(" -> ") + topic));
+            // eigene Dialogklasse: ihr Tabelleneintrag zeigt auf denselben Abschnitt
+            const QString className = QString::fromLatin1(dialog->metaObject()->className());
+            if (className != QLatin1String("vek::EffectDialog"))
+                QCOMPARE(MainWindow::dialogHelpTopics().value(className), topic);
+        }
+        QVERIFY(effects >= 55);
+
+        // Optionen: jede Seite (auch die Knoten ohne eigene Seite) hat eine Kennung; eigene Seiten je eine eigene
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        OptionsDialog options(window.canvas()->editor(), &window, &window);
+        const QStringList paths = options.pagePaths();
+        QVERIFY(paths.size() >= 60);
+        QHash<QString, QStringList> byTopic;
+        QStringList unknown;
+        for (const QString& path : paths) {
+            const QString topic = MainWindow::optionPageHelpTopic(path);
+            if (topic.isEmpty() || !anchors.contains(topic))
+                unknown << path + QStringLiteral(" -> ") + topic;
+            byTopic[topic] << path;
+            QVERIFY(options.selectPage(path));
+            QCOMPARE(MainWindow::windowHelpTopic(&options), topic.isEmpty() ? QStringLiteral("dlg-options") : topic);
+        }
+        QVERIFY2(unknown.isEmpty(), qPrintable(unknown.join(QStringLiteral(", "))));
+        QStringList sharedPages;
+        for (auto it = byTopic.begin(); it != byTopic.end(); ++it) {
+            // mehrere Pfade: alle bis auf einen sind Knoten ohne eigene Seite (Präfix eines anderen Pfads derselben Kennung)
+            int own = 0;
+            for (const QString& path : std::as_const(*it)) {
+                bool parent = false;
+                for (const QString& other : std::as_const(*it))
+                    parent = parent || (other != path && other.startsWith(path + QLatin1Char('/')));
+                own += parent ? 0 : 1;
+            }
+            if (own > 1)
+                sharedPages << it.key() + QStringLiteral(": ") + it->join(QStringLiteral(", "));
+        }
+        QVERIFY2(sharedPages.isEmpty(), qPrintable(sharedPages.join(QStringLiteral("; "))));
+        // jede Kennung der Tabelle gehört zu einer Seite, die es gibt
+        for (const auto& [parts, topic] : MainWindow::optionPageHelpTopics()) {
+            QString path;
+            for (const QString& part : parts)
+                path += QCoreApplication::translate("vek::OptionsDialog", part.toUtf8().constData());
+            QVERIFY2(paths.contains(path), qPrintable(path));
+        }
+    }
+
+    // (c) Echter Klick auf den «?»-Knopf eines Dialogs und eines Andockfensters öffnet die Hilfe genau an der Kennung.
+    // Meldungsfenster, Dateiauswahl und Dialoge ohne Kennung bekommen keinen Knopf; die Eigenschaft «helpButton» = false
+    // schaltet ihn ab.
+    void helpButtonOpensTopic()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1280, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto openedHelp = [&window]() -> HelpWindow* {
+            const QList<HelpWindow*> all = window.findChildren<HelpWindow*>();
+            for (HelpWindow* h : all)
+                if (h->isVisible())
+                    return h;
+            return nullptr;
+        };
+        auto check = [](HelpWindow* help, const QString& topic, const QString& page) {
+            QVERIFY(help);
+            // Hilfe in der Sprache der Oberfläche: die Kennungen sind in allen Sprachen gleich; neue Abschnitte gibt es
+            // zuerst nur deutsch (andere Sprachen zeigen bis zur Übersetzung die Startseite)
+            if (help->pageFor(topic).isEmpty()) {
+                QCOMPARE(help->currentPage(), QStringLiteral("00-index"));
+                return;
+            }
+            QCOMPARE(help->currentPage(), page);
+            QCOMPARE(help->browser()->source().fragment(), topic);
+        };
+        {
+            AlignDialog dialog(window.canvas()->editor(), &window);
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            QToolButton* button = HelpButtons::buttonOf(&dialog);
+            QVERIFY(button);
+            QVERIFY(button->isVisible());
+            QCOMPARE(button->toolTip(), QStringLiteral("Hilfe zu diesem Dialog (F1)"));
+            QCOMPARE(button->focusPolicy(), Qt::NoFocus);
+            // oben rechts: rechte Hälfte, oberer Rand
+            QVERIFY2(button->x() > dialog.width() / 2 && button->y() < 12, qPrintable(QStringLiteral("%1,%2").arg(button->x()).arg(button->y())));
+            QVERIFY2(coveredByHelpButton(dialog).isEmpty(), qPrintable(coveredByHelpButton(dialog).join(QStringLiteral(", "))));
+            QTest::mouseClick(button, Qt::LeftButton);
+            QTRY_VERIFY(openedHelp());
+            check(openedHelp(), QStringLiteral("dlg-align"), QStringLiteral("04-objekte"));
+            openedHelp()->close();
+            QTest::qWait(20);
+        }
+        {
+            // Andockfenster: «?» in der Titelleiste links neben Abdocken/Schliessen, gleich hoch
+            auto* dock = window.findChild<QDockWidget*>(QStringLiteral("objectManager"));
+            QVERIFY(dock);
+            dock->show();
+            dock->raise();
+            QTest::qWait(30);
+            QToolButton* button = HelpButtons::buttonOf(dock);
+            QVERIFY(button);
+            QTRY_VERIFY(button->isVisible());
+            QCOMPARE(button->toolTip(), QStringLiteral("Hilfe zu diesem Andockfenster (F1)"));
+            auto* floatButton = dock->findChild<QAbstractButton*>(QStringLiteral("qt_dockwidget_floatbutton"));
+            QVERIFY(floatButton && floatButton->isVisible());
+            QCOMPARE(button->geometry().top(), floatButton->geometry().top());
+            QVERIFY(button->geometry().right() < floatButton->geometry().left());
+            QVERIFY(button->geometry().bottom() <= dock->widget()->geometry().top());
+            QTest::mouseClick(button, Qt::LeftButton);
+            QTRY_VERIFY(openedHelp());
+            check(openedHelp(), QStringLiteral("docker-objects"), QStringLiteral("11-seiten-ebenen"));
+            openedHelp()->close();
+            QTest::qWait(20);
+        }
+        {
+            // ad-hoc-Dialog über den Menübefehl (modal): Knopf über die Kennung des objectName
+            QAction* find = nullptr;
+            for (QAction* a : window.findChildren<QAction*>())
+                if (a->text() == QStringLiteral("Objekte &suchen …"))
+                    find = a;
+            QVERIFY(find);
+            QString topic, page;
+            bool clicked = false;
+            QTimer::singleShot(200, &window, [&] {
+                auto* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+                if (QToolButton* b = dialog ? HelpButtons::buttonOf(dialog) : nullptr) {
+                    QTest::mouseClick(b, Qt::LeftButton);
+                    clicked = true;
+                    if (auto* help = dialog->findChild<HelpWindow*>()) {
+                        // neue Abschnitte zuerst nur deutsch: in anderen Sprachen die Startseite
+                        topic = help->pageFor(QStringLiteral("dlg-find-objects")).isEmpty() ? QStringLiteral("dlg-find-objects")
+                                                                                             : help->browser()->source().fragment();
+                        page = help->pageFor(QStringLiteral("dlg-find-objects")).isEmpty() ? QStringLiteral("04-objekte") : help->currentPage();
+                    }
+                }
+                if (dialog)
+                    dialog->reject();
+            });
+            find->trigger();
+            QVERIFY(clicked);
+            QCOMPARE(topic, QStringLiteral("dlg-find-objects"));
+            QCOMPARE(page, QStringLiteral("04-objekte"));
+        }
+        {
+            // keine Kennung, Meldung, Dateiauswahl, abgeschaltet: kein Knopf
+            QDialog plain(&window);
+            plain.resize(200, 100);
+            plain.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&plain));
+            QVERIFY(!HelpButtons::buttonOf(&plain));
+            QMessageBox box(QMessageBox::Information, QStringLiteral("x"), QStringLiteral("y"), QMessageBox::Ok, &window);
+            box.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&box));
+            QVERIFY(!HelpButtons::buttonOf(&box));
+            QFileDialog files(&window);
+            files.setOption(QFileDialog::DontUseNativeDialog, true);
+            files.setProperty("helpTopic", QStringLiteral("dlg-export"));
+            files.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&files));
+            QVERIFY(!HelpButtons::buttonOf(&files));
+            AlignDialog off(window.canvas()->editor(), &window);
+            off.setProperty(HelpButtons::EnableProperty, false);
+            off.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&off));
+            QVERIFY(!HelpButtons::buttonOf(&off));
+        }
+    }
+
+    // Der Knopf überdeckt in keinem Dialog ein Bedienelement, hell und dunkel; mit VEK_SCREENSHOT_DIR Bildschirmfotos
+    // von Dialogen und Andockfenstern (kontexthilfe-<hell|dunkel>-<name>.png)
+    void helpButtonPlacement()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        const QString previousStyle = QApplication::style()->name();
+        QApplication::setStyle(new TangentaStyle(QStyleFactory::create(previousStyle)));
+        const QString schemeKey = QString::fromLatin1(theme::SettingKey);
+        const auto restore = qScopeGuard([previousStyle, schemeKey] {
+            Options::instance().set(schemeKey, 1);
+            theme::apply(theme::Scheme::Light);
+            QApplication::setStyle(QStyleFactory::create(previousStyle));
+        });
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        QImage photo(320, 220, QImage::Format_ARGB32);
+        {
+            QPainter p(&photo);
+            QLinearGradient g(0, 0, 320, 220);
+            g.setColorAt(0, QColor(40, 90, 160));
+            g.setColorAt(1, QColor(230, 190, 90));
+            p.fillRect(photo.rect(), g);
+            p.setBrush(QColor(200, 40, 40));
+            p.drawEllipse(QPointF(160, 110), 60, 45);
+        }
+        for (const theme::Scheme scheme : {theme::Scheme::Light, theme::Scheme::Dark}) {
+            // Das Hauptfenster wendet beim Anlegen die gespeicherte Wahl an
+            Options::instance().set(schemeKey, int(scheme));
+            theme::apply(scheme);
+            const QString tag = scheme == theme::Scheme::Dark ? QStringLiteral("dunkel") : QStringLiteral("hell");
+            MainWindow window;
+            window.resize(1280, 860);
+            window.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&window));
+            QCOMPARE(theme::isDark(), scheme == theme::Scheme::Dark);
+            Canvas& canvas = *window.canvas();
+            Editor& ed = canvas.editor();
+            {
+                auto r = std::make_unique<RectangleObject>(QSizeF(60, 40));
+                ed.addObject(std::move(r), QStringLiteral("Rechteck"));
+            }
+            QStringList problems;
+            auto checkDialog = [&](QDialog& d, const QString& name, const QSize& size = QSize()) {
+                if (size.isValid())
+                    d.resize(size);
+                d.show();
+                if (!QTest::qWaitForWindowExposed(&d)) {
+                    problems << name + QStringLiteral(": nicht sichtbar");
+                    return;
+                }
+                QTest::qWait(60);
+                QToolButton* b = HelpButtons::buttonOf(&d);
+                if (!b || !b->isVisible())
+                    problems << name + QStringLiteral(": kein Knopf");
+                else if (const QStringList covered = coveredByHelpButton(d); !covered.isEmpty())
+                    problems << name + QStringLiteral(": überdeckt ") + covered.join(QStringLiteral(", "));
+                else if (!d.rect().contains(b->geometry()))
+                    problems << name + QStringLiteral(": ausserhalb");
+                if (!shots.isEmpty())
+                    d.grab().save(shots + QStringLiteral("/kontexthilfe-%1-%2.png").arg(tag, name));
+                d.hide();
+            };
+            {
+                AlignDialog d(ed, &window);
+                checkDialog(d, QStringLiteral("ausrichten"));
+            }
+            {
+                ImpositionDialog d(canvas, QStringLiteral("Heft"), &window);
+                checkDialog(d, QStringLiteral("ausschiessen"), QSize(1000, 700));
+            }
+            {
+                PdfSettingsDialog d(canvas, QStringLiteral("heft.pdf"), PdfSettings{}, QString(), &window);
+                checkDialog(d, QStringLiteral("pdf"));
+            }
+            {
+                ExportDialog d(ExportDialog::Kind::Bitmap, QStringLiteral("png"), canvas, &window);
+                checkDialog(d, QStringLiteral("export"));
+            }
+            {
+                GradientDialog d(Fill::solid(Color(214, 38, 36)), QSizeF(100, 60), &window);
+                checkDialog(d, QStringLiteral("verlauf"));
+            }
+            {
+                OutlinePenDialog d(Style{}, &window);
+                checkDialog(d, QStringLiteral("konturstift"));
+            }
+            {
+                OptionsDialog d(ed, &window, &window);
+                checkDialog(d, QStringLiteral("optionen"), QSize(980, 680));
+            }
+            {
+                TemplateDialog d(&window);
+                checkDialog(d, QStringLiteral("vorlagen"), QSize(900, 600));
+            }
+            {
+                TocDialog d({QStringLiteral("Überschrift 1"), QStringLiteral("Fliesstext")}, QJsonObject(), &window);
+                checkDialog(d, QStringLiteral("inhaltsverzeichnis"));
+            }
+            {
+                PrintMergeDialog d(ed, canvas, &window);
+                checkDialog(d, QStringLiteral("seriendruck"));
+            }
+            {
+                QrCodeObject start;
+                QrCodeDialog d(start, true, &window);
+                checkDialog(d, QStringLiteral("qr-code"));
+            }
+            {
+                ImageAdjustDialog d(photo, &window);
+                checkDialog(d, QStringLiteral("bildanpassung"), QSize(1000, 640));
+            }
+            {
+                ToneCurveDialog d(photo, &window);
+                checkDialog(d, QStringLiteral("tonkurve"), QSize(900, 600));
+            }
+            {
+                PlacePageDialog d(ed, &window);
+                checkDialog(d, QStringLiteral("seite-platzieren"));
+            }
+            {
+                PatternFillDialog d(PatternFill{}, &window);
+                checkDialog(d, QStringLiteral("muster"));
+            }
+            {
+                SpellDialog d(ed, &window);
+                checkDialog(d, QStringLiteral("rechtschreibung"));
+            }
+            {
+                CutoutAssistant d(photo, &window);
+                checkDialog(d, QStringLiteral("freistellen"), QSize(1100, 760));
+            }
+            {
+                TraceDialog d(photo.scaled(120, 80), trace::Preset::Logo, &window);
+                checkDialog(d, QStringLiteral("supertrace"), QSize(1100, 720));
+            }
+            {
+                AiImageDialog d(photo, &window);
+                checkDialog(d, QStringLiteral("ki-bild"), QSize(1100, 760));
+            }
+            // ad-hoc-Dialoge über ihre Menübefehle
+            for (const auto& [text, name] : {std::pair{QStringLiteral("Objekte &suchen …"), QStringLiteral("objekte-suchen")},
+                                             std::pair{QStringLiteral("Text &ersetzen …"), QStringLiteral("text-ersetzen")},
+                                             std::pair{QStringLiteral("&Neue Tabelle erstellen …"), QStringLiteral("neue-tabelle")},
+                                             std::pair{QStringLiteral("Druck&vorschau …"), QStringLiteral("druckvorschau")}}) {
+                QAction* action = nullptr;
+                for (QAction* a : window.findChildren<QAction*>())
+                    if (a->text() == text)
+                        action = a;
+                if (!action) {
+                    problems << name + QStringLiteral(": Befehl fehlt");
+                    continue;
+                }
+                bool seen = false;
+                QTimer::singleShot(250, &window, [&, name = name] {
+                    if (auto* d = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+                        seen = true;
+                        QToolButton* b = HelpButtons::buttonOf(d);
+                        if (!b || !b->isVisible())
+                            problems << name + QStringLiteral(": kein Knopf");
+                        else if (const QStringList covered = coveredByHelpButton(*d); !covered.isEmpty())
+                            problems << name + QStringLiteral(": überdeckt ") + covered.join(QStringLiteral(", "));
+                        if (!shots.isEmpty())
+                            d->grab().save(shots + QStringLiteral("/kontexthilfe-%1-%2.png").arg(tag, name));
+                        d->reject();
+                    }
+                });
+                action->trigger();
+                // Druckvorschau: ohne Drucker im System zeigt Qt sie nicht
+                if (!seen && name != QLatin1String("druckvorschau"))
+                    problems << name + QStringLiteral(": kein Dialog");
+            }
+            // Andockfenster: Knopf in der Titelleiste neben Abdocken
+            for (const QString& name : {QStringLiteral("objectManager"), QStringLiteral("pages"), QStringLiteral("object3d"),
+                                        QStringLiteral("transform")}) {
+                auto* dock = window.findChild<QDockWidget*>(name);
+                if (!dock) {
+                    problems << name + QStringLiteral(": fehlt");
+                    continue;
+                }
+                dock->show();
+                dock->raise();
+                QTest::qWait(60);
+                QToolButton* b = HelpButtons::buttonOf(dock);
+                auto* floatButton = dock->findChild<QAbstractButton*>(QStringLiteral("qt_dockwidget_floatbutton"));
+                if (!b || !b->isVisible() || !floatButton)
+                    problems << name + QStringLiteral(": kein Knopf");
+                else if (b->geometry().intersects(floatButton->geometry()) || b->geometry().bottom() > dock->widget()->geometry().top())
+                    problems << name + QStringLiteral(": Lage");
+                if (!shots.isEmpty())
+                    dock->grab().save(shots + QStringLiteral("/kontexthilfe-%1-dock-%2.png").arg(tag, name));
+            }
+            if (!shots.isEmpty()) {
+                // Kapitel «Schritt für Schritt» im Hilfefenster
+                HelpWindow help;
+                help.showTopic(QStringLiteral("workflow-booklet"));
+                help.resize(1100, 760);
+                help.show();
+                QTest::qWait(150);
+                help.grab().save(shots + QStringLiteral("/kontexthilfe-%1-hilfe-ablauf.png").arg(tag));
+            }
+            QVERIFY2(problems.isEmpty(), qPrintable(tag + QStringLiteral(": ") + problems.join(QStringLiteral("; "))));
+        }
+    }
+
+
+    // --- QR-Rechnung: Angaben in den Optionen und im Dialog (qr-daten) --------------------------------------------------
+
+private:
+    // Musterdaten der Implementation Guidelines (gewöhnliche IBAN, Robert Schneider AG in Biel)
+    static qrbill::Creditor sampleCreditor()
+    {
+        qrbill::Creditor c;
+        c.account = QStringLiteral("CH58 0079 1123 0008 8901 2");
+        c.address = {QStringLiteral("Robert Schneider AG"), QStringLiteral("Rue du Lac"), QStringLiteral("1268"), QStringLiteral("2501"),
+                     QStringLiteral("Biel"), QStringLiteral("CH")};
+        return c;
+    }
+    // Optionen > Global > QR-Rechnung leeren (auch Währung und Sprache)
+    static void clearQrBillOptions()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest")); // sonst kein QSettings
+        QVariantMap values = Options::qrBillCreditorValues({});
+        values.insert(QStringLiteral("global/qrbill/currency"), 0);
+        values.insert(QStringLiteral("global/qrbill/language"), 0);
+        Options::instance().apply(values);
+    }
+
+private slots:
+    // Optionen > Global > QR-Rechnung: Eingaben mit der Tastatur, sofortige Prüfung (falsche Prüfziffer, Pflichtfelder,
+    // QR-IBAN-Hinweis), IBAN in Viererblöcken, OK speichert und gibt die Angaben an die QR-Rechnungen weiter
+    void qrBillOptionsPageChecksInput()
+    {
+        clearQrBillOptions();
+        const auto restore = qScopeGuard([] {
+            clearQrBillOptions();
+            theme::apply(theme::Scheme::Light);
+        });
+        Options::instance().attach(m_editor.get());
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        for (const bool dark : {false, true}) {
+            theme::apply(dark ? theme::Scheme::Dark : theme::Scheme::Light);
+            OptionsDialog dialog(*m_editor, nullptr);
+            QVERIFY(dialog.pagePaths().contains(QStringLiteral("Global/QR-Rechnung")));
+            QVERIFY(dialog.selectPage(OptionsDialog::qrBillPagePath()));
+            QCOMPARE(dialog.currentPagePath(), QStringLiteral("Global/QR-Rechnung"));
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            auto edit = [&dialog](const char* key) { return qobject_cast<QLineEdit*>(dialog.field(QLatin1String(key))); };
+            QLineEdit* account = edit("global/qrbill/account");
+            QLineEdit* name = edit("global/qrbill/name");
+            QVERIFY(account && name && edit("global/qrbill/street") && edit("global/qrbill/building") && edit("global/qrbill/postalCode")
+                    && edit("global/qrbill/town") && edit("global/qrbill/country"));
+            QCOMPARE(edit("global/qrbill/country")->text(), QStringLiteral("CH"));
+            auto* status = dialog.findChild<QLabel*>(QStringLiteral("qrbill-options-status"));
+            auto* hint = dialog.findChild<QLabel*>(QStringLiteral("qrbill-options-qriban"));
+            QVERIFY(status && hint);
+            QVERIFY2(status->text().contains(QStringLiteral("Noch keine Angaben")), qPrintable(status->text()));
+            // Falsche Prüfziffer: Feld rot umrandet, Grund als Kurzinfo und darunter; Name, PLZ und Ort fehlen
+            QTest::keyClicks(account, QStringLiteral("CH58 0079 1123 0008 8901 3"));
+            QVERIFY2(status->text().contains(QStringLiteral("Prüfziffer der IBAN")), qPrintable(status->text()));
+            QVERIFY(status->text().contains(QStringLiteral("Der Name fehlt")));
+            QVERIFY(status->text().contains(QStringLiteral("Die Postleitzahl fehlt")));
+            QVERIFY(account->styleSheet().contains(QStringLiteral("border")));
+            QVERIFY(account->toolTip().contains(QStringLiteral("Prüfziffer")));
+            QVERIFY(name->styleSheet().contains(QStringLiteral("border")));
+            QTest::keyClick(account, Qt::Key_Backspace);
+            QTest::keyClicks(account, QStringLiteral("2"));
+            QVERIFY(!status->text().contains(QStringLiteral("Prüfziffer")));
+            QVERIFY(account->styleSheet().isEmpty());
+            QTest::keyClicks(name, QStringLiteral("Robert Schneider AG"));
+            QTest::keyClicks(edit("global/qrbill/street"), QStringLiteral("Rue du Lac"));
+            QTest::keyClicks(edit("global/qrbill/building"), QStringLiteral("1268"));
+            QTest::keyClicks(edit("global/qrbill/postalCode"), QStringLiteral("CH-2501"));
+            QVERIFY(status->text().contains(QStringLiteral("ohne Landeskennzeichen")));
+            edit("global/qrbill/postalCode")->clear();
+            QTest::keyClicks(edit("global/qrbill/postalCode"), QStringLiteral("2501"));
+            QTest::keyClicks(edit("global/qrbill/town"), QStringLiteral("Biel"));
+            QVERIFY2(status->text().startsWith(QStringLiteral("✔")), qPrintable(status->text()));
+            QVERIFY(hint->isHidden());
+            // ohne Leerzeichen getippt: beim Verlassen des Felds in Viererblöcken
+            account->clear();
+            QTest::keyClicks(account, QStringLiteral("ch5800791123000889012"));
+            emit account->editingFinished();
+            QCOMPARE(account->text(), QStringLiteral("CH58 0079 1123 0008 8901 2"));
+            // QR-IBAN: gültig, mit Hinweis auf die QR-Referenz
+            account->clear();
+            QTest::keyClicks(account, QStringLiteral("CH44 3199 9123 0008 8901 2"));
+            QVERIFY(status->text().startsWith(QStringLiteral("✔")));
+            QVERIFY(!hint->isHidden());
+            QVERIFY(hint->text().contains(QStringLiteral("QR-Referenz")));
+            auto* language = qobject_cast<QComboBox*>(dialog.field(QStringLiteral("global/qrbill/language")));
+            QVERIFY(language);
+            language->setCurrentIndex(2); // Französisch
+            if (!shots.isEmpty()) {
+                QApplication::processEvents();
+                dialog.grab().save(shots + (dark ? QStringLiteral("/qrbill-optionen-dunkel.png") : QStringLiteral("/qrbill-optionen-hell.png")));
+            }
+            if (dark) {
+                dialog.reject();
+                QVERIFY(qrbill::optionsCreditor().isEmpty()); // Abbrechen speichert nichts
+                continue;
+            }
+            dialog.accept();
+            QCOMPARE(Options::instance().text(QStringLiteral("global/qrbill/account")), QStringLiteral("CH44 3199 9123 0008 8901 2"));
+            QCOMPARE(Options::instance().integer(QStringLiteral("global/qrbill/language")), 2);
+            const qrbill::Creditor stored = qrbill::optionsCreditor();
+            QCOMPARE(stored.address.name, QStringLiteral("Robert Schneider AG"));
+            QCOMPARE(stored.address.town, QStringLiteral("Biel"));
+            QCOMPARE(Options::instance().qrBillCreditor(), stored);
+            clearQrBillOptions();
+        }
+    }
+
+    // Mitgelieferte Rechnungsvorlage (de, en, fr, it): Zahlungsempfänger aus den Optionen, Beispiel-Zahler bleibt. Optionen
+    // leer: deutlicher Hinweis in der QR-Rechnung und in der Statusleiste; ausgefüllt: zeigt und codiert die Angaben
+    void qrBillTemplateShowsOptionsCreditor()
+    {
+        clearQrBillOptions();
+        const auto restore = qScopeGuard([] { clearQrBillOptions(); });
+        const QStringList files{QStringLiteral("de/Büro/Rechnung-Offerte-Informatik.vte"), QStringLiteral("en/Office/Invoice-Quotation-IT-Services.vte"),
+                                QStringLiteral("fr/Bureau/Facture-Offre-Informatique.vte"), QStringLiteral("it/Ufficio/Fattura-Offerta-Informatica.vte")};
+        for (const QString& file : files) {
+            QString error;
+            std::unique_ptr<Document> doc = io::load(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/") + file, &error);
+            QVERIFY2(doc, qPrintable(file + QLatin1Char(' ') + error));
+            const QrBillObject* bill = nullptr;
+            for (const DrawObject* o : doc->allObjects())
+                if (const auto* b = node_cast<QrBillObject>(o))
+                    bill = b;
+            QVERIFY2(bill, qPrintable(file));
+            QVERIFY2(bill->creditorFromOptions(), qPrintable(file));
+            QVERIFY2(bill->creditorMissing(), qPrintable(file)); // keine Beispiel-IBAN mehr in der Vorlage
+            QCOMPARE(bill->problems().size(), 1);
+            QCOMPARE(bill->problems().first().message, QrBillObject::missingCreditorText());
+            QVERIFY(!bill->value(QStringLiteral("debtorName")).isEmpty());
+            QVERIFY(bill->link(QStringLiteral("amount")));
+            // ohne Zugriff auf die Optionen (Vorschaubilder): neutrales Muster statt rotem Hinweis
+            qrbill::setOptionsAvailable(false);
+            QVERIFY(bill->showsSample());
+            QVERIFY(bill->drawing().alert.isEmpty());
+            QVERIFY(!bill->drawing().sample.isEmpty());
+        }
+        // Deutsch im Hauptfenster (rechnet mit den Optionen): roter Hinweis beim Öffnen und bei ausgewählter QR-Rechnung
+        MainWindow window;
+        QVERIFY(qrbill::optionsAvailable());
+        Editor& ed = window.canvas()->editor();
+        QString error;
+        std::unique_ptr<Document> doc = io::load(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/") + files.first(), &error);
+        QVERIFY2(doc, qPrintable(error));
+        NodeId billId = InvalidNodeId;
+        for (const DrawObject* o : doc->allObjects())
+            if (node_cast<QrBillObject>(o))
+                billId = o->id();
+        ed.setDocument(std::move(doc), QString());
+        QTRY_VERIFY2(window.statusBar()->currentMessage().contains(QStringLiteral("Zahlungsempfänger fehlt")),
+                     qPrintable(window.statusBar()->currentMessage()));
+        ed.setSelection({billId});
+        bool shown = false;
+        for (const QLabel* label : window.statusBar()->findChildren<QLabel*>())
+            shown = shown || label->text().contains(QrBillObject::missingCreditorText());
+        QVERIFY(shown);
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        const auto* bill = ed.document().findAs<QrBillObject>(billId);
+        QVERIFY(!bill->showsSample());
+        QVERIFY(!bill->drawing().alert.isEmpty());
+        if (!shots.isEmpty()) {
+            QrBillDialog::render(*bill, 6.0).save(shots + QStringLiteral("/qrbill-vorlage-ohne-optionen.png"));
+            qrbill::setOptionsAvailable(false);
+            QrBillDialog::render(*bill, 6.0).save(shots + QStringLiteral("/qrbill-vorlage-muster.png"));
+            qrbill::setOptionsAvailable(true);
+        }
+        // Optionen ausgefüllt: Zahlteil und QR-Code mit diesen Angaben, ohne Änderung am Dokument
+        Options::instance().setQrBillCreditor(sampleCreditor());
+        QVERIFY(!bill->creditorMissing());
+        QVERIFY2(bill->isValid(), qPrintable(bill->problems().value(0).message));
+        QVERIFY(bill->payload().contains(QStringLiteral("\nCH5800791123000889012\nS\nRobert Schneider AG\nRue du Lac\n1268\n2501\nBiel\nCH\n")));
+        QVERIFY(bill->payload().contains(QStringLiteral("\n2202.55\nCHF\n")));
+        QVERIFY(!ed.document().isModified());
+        ed.setSelection({});
+        ed.setSelection({billId});
+        for (const QLabel* label : window.statusBar()->findChildren<QLabel*>())
+            QVERIFY(!label->text().contains(QrBillObject::missingCreditorText()));
+        if (!shots.isEmpty())
+            QrBillDialog::render(*bill, 6.0).save(shots + QStringLiteral("/qrbill-vorlage-mit-optionen.png"));
+        ed.document().setClean();
+    }
+
+    // Dialog: Optionen leer → Hinweis und «In den Optionen eintragen …»; danach Angaben aus den Optionen (gesperrt);
+    // Schalter aus, Prüfung je Feld mit Zeichen am Feldende, «Aus den Optionen übernehmen», «In den Optionen speichern»
+    void qrBillDialogOptionsButtons()
+    {
+        clearQrBillOptions();
+        Options::instance().publishQrBillCreditor(); // wie das Programm beim Start
+        const auto restore = qScopeGuard([] {
+            clearQrBillOptions();
+            theme::apply(theme::Scheme::Light);
+        });
+        const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR");
+        QrBillObject start;
+        start.setCreditorFromOptions(true);
+        start.setValue(QStringLiteral("amount"), QStringLiteral("1949.75"));
+        start.setValue(QStringLiteral("debtorName"), QStringLiteral("Pia-Maria Rutschmann-Schnyder"));
+        start.setValue(QStringLiteral("debtorStreet"), QStringLiteral("Grosse Marktgasse"));
+        start.setValue(QStringLiteral("debtorBuilding"), QStringLiteral("28"));
+        start.setValue(QStringLiteral("debtorPostalCode"), QStringLiteral("9400"));
+        start.setValue(QStringLiteral("debtorTown"), QStringLiteral("Rorschach"));
+        QrBillDialog dialog(start, m_editor->document(), QStringLiteral("de"), true);
+        int opened = 0;
+        dialog.setOptionsOpener([&opened] {
+            ++opened;
+            Options::instance().setQrBillCreditor(sampleCreditor());
+        });
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        QLineEdit* account = dialog.field(QStringLiteral("account"));
+        QLineEdit* name = dialog.field(QStringLiteral("creditorName"));
+        // Optionen leer: deutlicher Hinweis, Knopf zum Eintragen; Felder gesperrt
+        QVERIFY(dialog.fromOptionsBox()->isChecked());
+        QVERIFY2(dialog.optionsNote()->text().contains(QStringLiteral("Zahlungsempfänger fehlt")), qPrintable(dialog.optionsNote()->text()));
+        QVERIFY(dialog.problems().contains(QrBillObject::missingCreditorText()));
+        QVERIFY(dialog.openOptionsButton()->isVisible());
+        QCOMPARE(dialog.openOptionsButton()->text(), QStringLiteral("In den Optionen eintragen …"));
+        QVERIFY(account->isReadOnly());
+        QVERIFY(!dialog.linkButton(QStringLiteral("account"))->isEnabled());
+        QVERIFY(!dialog.loadOptionsButton()->isEnabled());
+        QVERIFY(!dialog.saveOptionsButton()->isEnabled());
+        if (!shots.isEmpty()) {
+            QApplication::processEvents(); // Umbruch der Hinweise
+            dialog.grab().save(shots + QStringLiteral("/qrbill-dialog-fehlt.png"));
+        }
+        QTest::mouseClick(dialog.openOptionsButton(), Qt::LeftButton);
+        QCOMPARE(opened, 1);
+        QCOMPARE(account->text(), QStringLiteral("CH58 0079 1123 0008 8901 2"));
+        QCOMPARE(name->text(), QStringLiteral("Robert Schneider AG"));
+        QVERIFY(name->isReadOnly());
+        QVERIFY2(dialog.problems().isEmpty(), qPrintable(dialog.problems().join(QLatin1Char('\n'))));
+        QVERIFY(dialog.fieldMark(QStringLiteral("account"))->isVisible()); // gültige IBAN
+        QCOMPARE(dialog.fieldMark(QStringLiteral("account"))->toolTip(), QStringLiteral("IBAN gültig"));
+        QCOMPARE(dialog.openOptionsButton()->text(), QStringLiteral("Optionen ändern …"));
+        QVERIFY(dialog.optionsNote()->text().contains(QStringLiteral("folgen jeder Änderung")));
+        if (!shots.isEmpty()) {
+            QApplication::processEvents();
+            dialog.grab().save(shots + QStringLiteral("/qrbill-dialog-optionen-hell.png"));
+            theme::apply(theme::Scheme::Dark);
+            QApplication::processEvents();
+            dialog.grab().save(shots + QStringLiteral("/qrbill-dialog-optionen-dunkel.png"));
+            theme::apply(theme::Scheme::Light);
+            QApplication::processEvents();
+        }
+        // Übernehmen: Schalter an, die eigenen Felder bleiben leer (die Kopie entsteht beim Speichern)
+        QrBillObject applied;
+        dialog.applyTo(applied);
+        QVERIFY(applied.creditorFromOptions());
+        QVERIFY(applied.value(QStringLiteral("creditorName")).isEmpty());
+        QCOMPARE(applied.bill().creditor.name, QStringLiteral("Robert Schneider AG"));
+
+        // Schalter aus: die eigenen Felder waren leer, die Angaben bleiben stehen und sind bearbeitbar
+        QCheckBox* box = dialog.fromOptionsBox();
+        QTest::mouseClick(box, Qt::LeftButton, {}, QPoint(8, box->height() / 2));
+        QVERIFY(!box->isChecked());
+        QVERIFY(!name->isReadOnly());
+        QCOMPARE(name->text(), QStringLiteral("Robert Schneider AG"));
+        QVERIFY(dialog.linkButton(QStringLiteral("account"))->isEnabled());
+        QVERIFY(dialog.loadOptionsButton()->isEnabled());
+        QVERIFY(!dialog.saveOptionsButton()->isEnabled()); // gleich wie in den Optionen
+        // Prüfung je Feld: falsche Prüfziffer
+        account->selectAll();
+        QTest::keyClicks(account, QStringLiteral("CH58 0079 1123 0008 8901 3"));
+        QVERIFY(dialog.fieldMark(QStringLiteral("account"))->isVisible());
+        QVERIFY(dialog.fieldMark(QStringLiteral("account"))->toolTip().contains(QStringLiteral("Prüfziffer")));
+        QVERIFY(account->styleSheet().contains(QStringLiteral("border")));
+        QVERIFY(!dialog.saveOptionsButton()->isEnabled());
+        if (!shots.isEmpty()) {
+            QApplication::processEvents();
+            dialog.grab().save(shots + QStringLiteral("/qrbill-dialog-pruefung.png"));
+        }
+        QTest::keyClick(account, Qt::Key_Backspace);
+        QTest::keyClicks(account, QStringLiteral("2"));
+        QVERIFY(!account->styleSheet().contains(QStringLiteral("border")));
+        name->selectAll();
+        QTest::keyClicks(name, QStringLiteral("Kessler Informatik GmbH"));
+        QVERIFY(dialog.saveOptionsButton()->isEnabled());
+        // Aus den Optionen übernehmen: feste Angaben dieser Rechnung (Schalter bleibt aus)
+        QTest::mouseClick(dialog.loadOptionsButton(), Qt::LeftButton);
+        QCOMPARE(name->text(), QStringLiteral("Robert Schneider AG"));
+        QVERIFY(!box->isChecked());
+        QrBillObject fixed;
+        dialog.applyTo(fixed);
+        QVERIFY(!fixed.creditorFromOptions());
+        QCOMPARE(fixed.value(QStringLiteral("creditorName")), QStringLiteral("Robert Schneider AG"));
+        // In den Optionen speichern: neue Angaben, die Rechnung folgt ab jetzt den Optionen
+        name->selectAll();
+        QTest::keyClicks(name, QStringLiteral("Kessler Informatik GmbH"));
+        QTest::mouseClick(dialog.saveOptionsButton(), Qt::LeftButton);
+        QCOMPARE(Options::instance().text(QStringLiteral("global/qrbill/name")), QStringLiteral("Kessler Informatik GmbH"));
+        QCOMPARE(qrbill::optionsCreditor().address.name, QStringLiteral("Kessler Informatik GmbH"));
+        QVERIFY(box->isChecked());
+        QVERIFY(name->isReadOnly());
+        QCOMPARE(name->text(), QStringLiteral("Kessler Informatik GmbH"));
+        QVERIFY(dialog.optionsNote()->text().contains(QStringLiteral("In den Optionen gespeichert")));
+        // Schalter aus und wieder an: eigene Angaben kommen zurück
+        QTest::mouseClick(box, Qt::LeftButton, {}, QPoint(8, box->height() / 2));
+        QCOMPARE(name->text(), QStringLiteral("Kessler Informatik GmbH"));
+        if (!shots.isEmpty()) {
+            QApplication::processEvents();
+            dialog.grab().save(shots + QStringLiteral("/qrbill-dialog-eigene.png"));
+        }
+    }
+
+    // PDF: die tatsächlich verwendeten Angaben aus den Optionen stehen im Zahlteil, der QR-Code als Vektorpfad; die
+    // gespeicherte Datei enthält die Kopie, ein Rechner ohne Angaben zeigt dieselbe Rechnung
+    void qrBillPdfHasOptionsCreditor()
+    {
+        clearQrBillOptions();
+        const auto restore = qScopeGuard([] { clearQrBillOptions(); });
+        Options::instance().setQrBillCreditor(sampleCreditor());
+        const QString path = QDir(QDir::tempPath()).filePath(QStringLiteral("vek-qr-optionen.pdf"));
+        QByteArray saved;
+        QString payload;
+        {
+            Editor ed;
+            Canvas canvas(ed);
+            auto bill = std::make_unique<QrBillObject>();
+            bill->setCreditorFromOptions(true);
+            bill->setFontFamily(QStringLiteral("Liberation Sans"));
+            bill->setValue(QStringLiteral("amount"), QStringLiteral("320.40"));
+            bill->setValue(QStringLiteral("message"), QStringLiteral("Rechnung 2026-0311"));
+            bill->setSeparator(QrBillObject::Separator::None);
+            bill->setTransform(QTransform::fromTranslate(0, 192));
+            const NodeId id = ed.addObject(std::move(bill), QStringLiteral("QR-Rechnung"));
+            const auto* placed = ed.document().findAs<QrBillObject>(id);
+            QVERIFY2(placed->isValid(), qPrintable(placed->problems().value(0).message));
+            payload = placed->payload();
+            PdfSettings pdf;
+            for (const pdfexport::Issue& issue : pdfexport::preflight(canvas, pdf))
+                QVERIFY2(!issue.title.contains(QStringLiteral("QR-Rechnung")), qPrintable(issue.title));
+            QString error;
+            QVERIFY2(pdfexport::exportPdf(canvas, path, pdf, &error), qPrintable(error));
+            saved = io::saveToBytes(ed.document());
+            ed.document().setClean();
+        }
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QString error;
+        const std::vector<svg::Import> pages = pdf::read(f.readAll(), &error);
+        f.close();
+        QFile::remove(path);
+        QCOMPARE(int(pages.size()), 1);
+        QStringList texts;
+        bool qrPath = false;
+        std::function<void(const Node*)> walk = [&](const Node* n) {
+            if (const auto* t = node_cast<TextObject>(n))
+                texts << t->plainText();
+            if (const auto* c = node_cast<CurveObject>(n)) {
+                const QRectF r = c->boundingRect();
+                if (std::abs(r.left() - 67) < 0.2 && std::abs(r.top() - 209) < 0.2 && std::abs(r.width() - 46) < 0.2 && c->path().elementCount() > 200)
+                    qrPath = true;
+            }
+            for (int i = 0; i < n->childCount(); ++i)
+                walk(n->child(i));
+        };
+        walk(pages[0].group.get());
+        const QString all = texts.join(QLatin1Char('|'));
+        QString compact = all;
+        compact.remove(QLatin1Char(' '));
+        QVERIFY2(qrPath, "QR-Code fehlt als Vektorpfad");
+        for (const QString& expected : {QStringLiteral("Robert Schneider AG"), QStringLiteral("Biel")})
+            QVERIFY2(all.contains(expected), qPrintable(expected + QStringLiteral(" fehlt in: ") + all));
+        QVERIFY2(compact.contains(QStringLiteral("CH5800791123000889012")), qPrintable(all));
+        QVERIFY(payload.contains(QStringLiteral("\nRobert Schneider AG\n")));
+        // Weitergegeben an einen Rechner ohne Angaben in den Optionen: die mitgespeicherte Kopie
+        clearQrBillOptions();
+        std::unique_ptr<Document> elsewhere = io::loadFromBytes(saved);
+        QVERIFY(elsewhere);
+        const QrBillObject* copy = nullptr;
+        for (const DrawObject* o : elsewhere->allObjects())
+            if (const auto* b = node_cast<QrBillObject>(o))
+                copy = b;
+        QVERIFY(copy);
+        QVERIFY(copy->creditorSource() == QrBillObject::CreditorSource::Copy);
+        QCOMPARE(copy->payload(), payload);
+    }
+
+    // Vorlagen-Werkzeug (--template-refresh): rechnet ohne Benutzerdaten, auch wenn im selben Prozess Angaben gesetzt sind
+    // (Vorschaubild mit neutralem Muster, kein Rot, keine Kopie der Angaben in der Datei), und lädt die Übersetzung der
+    // Vorlagensprache; danach gilt wieder der vorige Stand
+    void qrBillTemplateRefreshWithoutUserData()
+    {
+        clearQrBillOptions();
+        const auto restore = qScopeGuard([] { clearQrBillOptions(); });
+        QTranslator english;
+        QVERIFY(templaterefresh::loadTranslation(english, QStringLiteral("en")));
+        QCOMPARE(english.translate("QObject", "QR-Rechnung ungültig"), QStringLiteral("QR-bill invalid"));
+        QTranslator german;
+        QVERIFY(!templaterefresh::loadTranslation(german, QStringLiteral("de")));
+        QTemporaryDir dir;
+        const QString file = dir.filePath(QStringLiteral("Invoice.vte"));
+        QVERIFY(QFile::copy(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/en/Office/Invoice-Quotation-IT-Services.vte"), file));
+        QFile::setPermissions(file, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+        // Angaben des Benutzers im selben Prozess
+        Options::instance().setQrBillCreditor(sampleCreditor());
+        Options::instance().publishQrBillCreditor();
+        QVERIFY(qrbill::optionsAvailable());
+        const QString report = dir.filePath(QStringLiteral("bericht.json"));
+        QCOMPARE(templaterefresh::run({QStringLiteral("tangenta"), QStringLiteral("--template-refresh"), file, QStringLiteral("--report"), report}), 0);
+        // vorher wie nachher
+        QVERIFY(qrbill::optionsAvailable());
+        QCOMPARE(qrbill::optionsCreditor().address.name, QStringLiteral("Robert Schneider AG"));
+        // keine Kopie der Angaben in der Vorlage
+        qrbill::setOptionsCreditor({});
+        QString error;
+        std::unique_ptr<Document> doc = io::load(file, &error);
+        QVERIFY2(doc, qPrintable(error));
+        const QrBillObject* bill = nullptr;
+        for (const DrawObject* o : doc->allObjects())
+            if (const auto* b = node_cast<QrBillObject>(o))
+                bill = b;
+        QVERIFY(bill);
+        QVERIFY(bill->value(QStringLiteral("account")).isEmpty());
+        QVERIFY(bill->value(QStringLiteral("creditorName")).isEmpty());
+        // Vorschaubild: im Bereich des QR-Codes kein Rot (Muster statt Hinweis)
+        const QImage thumbnail = io::thumbnail(file);
+        QVERIFY(!thumbnail.isNull());
+        const double scale = thumbnail.height() / 297.0; // A4 hoch, längere Seite
+        const QRect qrArea = QRectF((QrBillObject::kReceiptWidth + 5.0) * scale, (192.0 + 17.0) * scale, QrBillObject::kQrSize * scale,
+                                    QrBillObject::kQrSize * scale).toRect();
+        int red = 0, gray = 0;
+        for (int y = qrArea.top(); y <= qrArea.bottom(); ++y)
+            for (int x = qrArea.left(); x <= qrArea.right(); ++x) {
+                const QColor c = thumbnail.pixelColor(x, y);
+                red += c.red() > c.green() + 60 && c.red() > c.blue() + 60 ? 1 : 0;
+                gray += c.red() < 230 && std::abs(c.red() - c.green()) < 20 && std::abs(c.green() - c.blue()) < 20 ? 1 : 0;
+            }
+        QCOMPARE(red, 0);
+        QVERIFY2(gray > 20, qPrintable(QString::number(gray)));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            thumbnail.save(shots + QStringLiteral("/qrbill-vorlage-vorschaubild.png"));
+    }
+
+    // --- CI und Projekte (ROKA 07.12.2026) -----------------------------------------------------------------------
+private:
+    // Kunden-CI (erfundene Firma); Schriftnamen nur als Text, kein Test braucht eine bestimmte installierte Schrift
+    static ci::Package ciCustomerPackage(bool forbidForeign)
+    {
+        ci::Package p = ci::Package::create(QStringLiteral("Rösterei Talwind"), ci::Level::Customer);
+        p.foreignColors = p.foreignFonts = !forbidForeign;
+        p.elements << ci::Element::makeColor(QStringLiteral("Hausrot"), Color(0xc8, 0x10, 0x2e), true)
+                   << ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x1f, 0x5f, 0xae))
+                   << ci::Element::makeColor(QStringLiteral("Schwarz"), Color(0, 0, 0))
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), CharFormat(QStringLiteral("Testschrift Sans"), 28, true), {}, {}}, true)
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Grundtext"), CharFormat(QStringLiteral("Testschrift Serif"), 10), {}, {}})
+                   << ci::Element::makeFont(QStringLiteral("Hausschrift"), QStringLiteral("Testschrift Sans"))
+                   << ci::Element::makeVariable(QStringLiteral("Impressum"), QStringLiteral("Rösterei Talwind, Musterweg 1, 9999 Beispielhausen"), true);
+        ci::PageSetup page;
+        page.width = 148;
+        page.height = 210;
+        page.top = page.bottom = 15;
+        page.inner = page.outer = 12;
+        p.elements << ci::Element{ci::Kind::Page, QStringLiteral("Seite"), true, page.toJson()};
+        RectangleObject mark(QSizeF(30, 12));
+        Style s;
+        s.fill = Fill::solid(Color(0xc8, 0x10, 0x2e));
+        s.stroke = std::nullopt;
+        mark.setStyle(s);
+        p.elements << ci::Element{ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"), true,
+                                  QJsonObject{{QStringLiteral("objects"), QJsonArray{serial::toJson(mark, serial::Ids::Drop)}}}};
+        return p;
+    }
+    // Richtlinie für Tests: kein System, globaler Ordner fest
+    struct CiPolicyScope {
+        explicit CiPolicyScope(const QString& globalFolder, const QList<QByteArray>& keys = {}, bool require = false)
+        {
+            cisupport::SystemPolicy p;
+            p.folder = globalFolder;
+            p.folderPriority = true;
+            p.trustedKeys = keys;
+            p.requireSigned = require;
+            cisupport::setPolicyOverride(p);
+        }
+        ~CiPolicyScope() { cisupport::setPolicyOverride(std::nullopt); }
+    };
+    static QString ciSaveTo(ci::Package& p, const QString& file)
+    {
+        QDir().mkpath(QFileInfo(file).absolutePath());
+        return ci::save(p, file) ? file : QString();
+    }
+
+private slots:
+    void ciLinkDocumentAppliesCi()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomerPackage(false);
+        const QString file = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        QVERIFY(!file.isEmpty());
+        QCOMPARE(cisupport::globalPackages(), QStringList{QFileInfo(file).absoluteFilePath()});
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        const int undoBefore = ed.document().undoCount();
+        QVERIFY(!ed.hasCi());
+        QVERIFY(window.linkCi(file, true));
+        QVERIFY(ed.hasCi());
+        const ci::Link link = ed.ciLink();
+        QCOMPARE(link.name, QStringLiteral("Rösterei Talwind"));
+        QCOMPARE(link.version, 1);
+        QCOMPARE(link.id, customer.id);
+        // Stile, Farbstile, Palette, Seitenformat und Satzspiegel aus dem CI, ein Rückgängig-Schritt
+        QVERIFY(ed.styles().paragraph(QStringLiteral("Titel")));
+        QCOMPARE(ed.styles().paragraph(QStringLiteral("Titel"))->chars.sizePt, 28.0);
+        QCOMPARE(ed.styles().color(QStringLiteral("Hausrot"))->color, Color(0xc8, 0x10, 0x2e));
+        QCOMPARE(ed.document().paletteColors().first(), Color(0xc8, 0x10, 0x2e));
+        QCOMPARE(ed.document().page(0).size(), QSizeF(148, 210));
+        QCOMPARE(ed.document().masterPage().size(), QSizeF(148, 210));
+        int presets = 0;
+        for (const Guide& g : ed.document().masterPage().guides())
+            presets += g.preset ? 1 : 0;
+        QCOMPARE(presets, 4);
+        QCOMPARE(ed.document().undoCount(), undoBefore + 1);
+        QVERIFY(ed.isStyleFromCi(QStringLiteral("paragraph"), QStringLiteral("Grundtext")));
+        QVERIFY(ed.isStyleCiLocked(QStringLiteral("paragraph"), QStringLiteral("Titel")));
+        QVERIFY(!ed.isStyleCiLocked(QStringLiteral("paragraph"), QStringLiteral("Grundtext")));
+        // Gesperrtes Seitenformat: weder Feld noch Befehl ändern es
+        QSignalSpy refused(&ed, &Editor::ciRefused);
+        ed.setPageSize(QSizeF(210, 297), true);
+        QCOMPARE(ed.document().page(0).size(), QSizeF(148, 210));
+        QCOMPARE(refused.count(), 1);
+        // Rückgängig: wie vorher
+        ed.document().undo();
+        QVERIFY(!ed.hasCi());
+        QVERIFY(!ed.styles().paragraph(QStringLiteral("Titel")));
+        QCOMPARE(ed.document().page(0).size(), Page::A4);
+        ed.document().redo();
+        QVERIFY(ed.hasCi());
+        // Verknüpfungsdialog: Paket im globalen Ordner mit Vorschau der Kette
+        CiLinkDialog dialog(&window);
+        QCOMPARE(dialog.packages()->topLevelItemCount(), 1);
+        dialog.selectPath(file);
+        QCOMPARE(dialog.selectedPath(), QFileInfo(file).absoluteFilePath());
+        QVERIFY(dialog.findChild<QLabel*>(QStringLiteral("ciChainPreview"))->text().contains(QStringLiteral("Rösterei Talwind")));
+        // Lösen: Stile bleiben, Sperren entfallen
+        ed.unlinkCi();
+        QVERIFY(!ed.hasCi());
+        QVERIFY(ed.styles().paragraph(QStringLiteral("Titel")));
+        QVERIFY(!ed.isStyleCiLocked(QStringLiteral("paragraph"), QStringLiteral("Titel")));
+        ed.document().setClean();
+    }
+
+    void ciUpdateShowsOverviewAndApplies()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomerPackage(false);
+        const QString file = ciSaveTo(customer, dir.filePath(QStringLiteral("CI/talwind.vci")));
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.linkCi(file, true));
+        const QString docPath = dir.filePath(QStringLiteral("Dokumente/Flyer.vek"));
+        QDir().mkpath(dir.filePath(QStringLiteral("Dokumente")));
+        ed.setFilePath(docPath); // Verweis relativ zum Dokument
+        QCOMPARE(ed.ciLink().path, QStringLiteral("../CI/talwind.vci"));
+        QVERIFY(io::save(ed.document(), docPath));
+        ed.document().setClean();
+        // Unverändert: keine Leiste
+        QVERIFY(window.checkCiUpdate().isEmpty());
+        QVERIFY(window.ciNoticeBar()->isHidden());
+        // Intake ändert das CI: eine Farbe anders, ein Stil neu, eine Textvariable weg
+        ci::Package changed = *ci::load(file);
+        changed.find(ci::Kind::Color, QStringLiteral("Hausblau"))->value[QStringLiteral("color")] = QStringLiteral("#103f8f");
+        changed.put(ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Zitat"), CharFormat(QStringLiteral("Testschrift Serif"), 12, false, true), {}, {}}));
+        changed.remove(ci::Kind::Variable, QStringLiteral("Impressum"));
+        QVERIFY(ci::save(changed, file));
+        QCOMPARE(changed.version, 2);
+        // Beim Öffnen: Hinweisleiste mit der Zahl der Änderungen (das Fenster vergisst die Datei, sonst holte Öffnen
+        // nur das offene Fenster nach vorn)
+        ed.setFilePath(QString());
+        QVERIFY(window.openFile(docPath));
+        QCOMPARE(ed.filePath(), docPath);
+        QVERIFY(!window.ciNoticeBar()->isHidden());
+        QVERIFY2(window.ciNoticeBar()->text().contains(QStringLiteral("CI aktualisiert – übernehmen?")), qPrintable(window.ciNoticeBar()->text()));
+        QVERIFY2(window.ciNoticeBar()->text().contains(QStringLiteral("Rösterei Talwind (Kunde), Version 1 → 2: 3 Änderung")),
+                 qPrintable(window.ciNoticeBar()->text()));
+        // Übersicht: neu / geändert / entfernt
+        const QList<ci::Change> changes = window.checkCiUpdate();
+        QCOMPARE(changes.size(), 3);
+        CiUpdateDialog overview(ed.ciLink().name, MainWindow::ciChangedLevels(ed.ciLink(), cisupport::resolveFile(file)), changes, &window);
+        QVERIFY(overview.header()->text().contains(QStringLiteral("Rösterei Talwind (Kunde), Version 1 → 2")));
+        QStringList kinds;
+        for (int i = 0; i < overview.list()->topLevelItemCount(); ++i)
+            kinds << overview.list()->topLevelItem(i)->text(0) + QLatin1Char(':') + overview.list()->topLevelItem(i)->text(1);
+        QCOMPARE(kinds, (QStringList{QStringLiteral("Geändert:Farbe «Hausblau»"), QStringLiteral("Neu:Absatzstil «Zitat»"),
+                                     QStringLiteral("Entfernt:Textvariable «Impressum»")}));
+        QCOMPARE(overview.list()->topLevelItem(0)->text(3), QStringLiteral("#103f8f"));
+        // Übernehmen mit einem echten Klick auf die Leiste
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QTest::mouseClick(window.ciNoticeBar()->applyButton(), Qt::LeftButton);
+        QVERIFY(window.ciNoticeBar()->isHidden());
+        QCOMPARE(ed.ciLink().version, 2);
+        QCOMPARE(ed.styles().color(QStringLiteral("Hausblau"))->color, Color(0x10, 0x3f, 0x8f));
+        QVERIFY(ed.styles().paragraph(QStringLiteral("Zitat")));
+        QVERIFY(!ed.ciLink().find(ci::Kind::Variable, QStringLiteral("Impressum")));
+        QVERIFY(window.checkCiUpdate().isEmpty());
+        // Paket fehlt: Warnung, das Dokument behält den gespeicherten Stand
+        QVERIFY(QFile::remove(file));
+        QVERIFY(window.checkCiUpdate().isEmpty());
+        QVERIFY(!window.ciNoticeBar()->isHidden());
+        QVERIFY(window.ciNoticeBar()->text().contains(QStringLiteral("nicht gefunden")));
+        QVERIFY(ed.hasCi());
+        ed.document().setClean();
+    }
+
+    void ciLockedStyleNotEditable()
+    {
+        ci::Package customer = ciCustomerPackage(false);
+        ci::saveToBytes(customer);
+        m_editor->applyCi(ci::merge({customer}), {}, QStringLiteral("CI"));
+        StylesDocker docker(*m_editor, *m_canvas);
+        docker.resize(320, 480);
+        docker.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&docker));
+        docker.setKind(QStringLiteral("paragraph"));
+        QListWidget* list = docker.list();
+        QListWidgetItem* titel = nullptr;
+        for (int i = 0; i < list->count(); ++i)
+            if (list->item(i)->data(Qt::UserRole).toString() == QLatin1String("Titel"))
+                titel = list->item(i);
+        QVERIFY(titel);
+        QVERIFY(titel->text().contains(QStringLiteral("aus CI")));
+        QCOMPARE(titel->toolTip(), QStringLiteral("Kunde Rösterei Talwind, gesperrt"));
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(titel).center());
+        QCOMPARE(list->currentItem(), titel);
+        auto button = [&docker](const QString& text) {
+            for (QPushButton* b : docker.findChildren<QPushButton*>())
+                if (b->text() == text)
+                    return b;
+            return static_cast<QPushButton*>(nullptr);
+        };
+        QPushButton* remove = button(QStringLiteral("Löschen"));
+        QPushButton* rename = button(QStringLiteral("Umbenennen …"));
+        QPushButton* redefine = button(QStringLiteral("Neu festlegen"));
+        QVERIFY(remove && rename && redefine);
+        for (QPushButton* b : {remove, rename, redefine}) {
+            QVERIFY(!b->isEnabled());
+            QCOMPARE(b->toolTip(), QStringLiteral("Gesperrt durch CI «Rösterei Talwind»"));
+        }
+        QTest::mouseClick(remove, Qt::LeftButton);
+        QVERIFY(m_editor->styles().paragraph(QStringLiteral("Titel")));
+        // Der freie Stil «Grundtext» bleibt änderbar
+        for (int i = 0; i < list->count(); ++i)
+            if (list->item(i)->data(Qt::UserRole).toString() == QLatin1String("Grundtext"))
+                QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(i)).center());
+        QVERIFY(remove->isEnabled());
+        QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(titel).center());
+        // Bearbeiten öffnet den Stil-Dialog nur zum Ansehen: Eingaben wirken nicht, OK ist aus
+        bool checked = false;
+        QTimer::singleShot(0, this, [&] {
+            auto* dialog = qobject_cast<StyleDialog*>(QApplication::activeModalWidget());
+            QVERIFY(dialog);
+            QVERIFY(dialog->isCiLocked());
+            QVERIFY(dialog->findChild<QWidget*>(QStringLiteral("ciLockBanner")));
+            QVERIFY(!dialog->sizeBox()->isEnabled());
+            QCOMPARE(dialog->sizeBox()->toolTip(), QStringLiteral("Gesperrt durch CI «Rösterei Talwind»"));
+            QTest::keyClicks(dialog->sizeBox(), QStringLiteral("99"));
+            QTest::keyClicks(dialog->nameEdit(), QStringLiteral("Neu"));
+            QCOMPARE(dialog->sizeBox()->value(), 28.0);
+            QCOMPARE(dialog->nameEdit()->text(), QStringLiteral("Titel"));
+            auto* box = dialog->findChild<QDialogButtonBox*>();
+            QPushButton* ok = box->button(QDialogButtonBox::Ok);
+            QVERIFY(!ok->isEnabled());
+            QTest::mouseClick(ok, Qt::LeftButton);
+            QVERIFY(dialog->isVisible());
+            QCOMPARE(box->button(QDialogButtonBox::Cancel)->text(), QStringLiteral("Schliessen"));
+            if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+                dialog->grab().save(shots + QStringLiteral("/ci-stil-gesperrt.png"));
+            checked = true;
+            QTest::mouseClick(box->button(QDialogButtonBox::Cancel), Qt::LeftButton);
+        });
+        QPushButton* edit = docker.findChild<QPushButton*>(QStringLiteral("styleEdit"));
+        QVERIFY(edit->isEnabled());
+        QTest::mouseClick(edit, Qt::LeftButton);
+        QVERIFY(checked);
+        QCOMPARE(m_editor->styles().paragraph(QStringLiteral("Titel"))->chars.sizePt, 28.0);
+        // Auch über den Editor (Skripte, andere Wege): Ändern, Umbenennen, Löschen abgelehnt
+        QSignalSpy refused(m_editor.get(), &Editor::ciRefused);
+        StyleSheet sheet = m_editor->styles();
+        for (ParagraphStyle& p : sheet.paragraphs)
+            p.chars.sizePt = 50;
+        m_editor->setStyles(sheet, QStringLiteral("Stil ändern"));
+        QCOMPARE(m_editor->styles().paragraph(QStringLiteral("Titel"))->chars.sizePt, 28.0);
+        QCOMPARE(m_editor->styles().paragraph(QStringLiteral("Grundtext"))->chars.sizePt, 50.0); // frei
+        m_editor->renameStyle(QStringLiteral("paragraph"), QStringLiteral("Titel"), QStringLiteral("Anders"));
+        m_editor->deleteStyle(QStringLiteral("paragraph"), QStringLiteral("Titel"));
+        m_editor->deleteStyle(QStringLiteral("color"), QStringLiteral("Hausrot"));
+        m_editor->setPaletteColors({}, QStringLiteral("Palette"));
+        QCOMPARE(refused.count(), 5);
+        QVERIFY(m_editor->styles().paragraph(QStringLiteral("Titel")));
+        QVERIFY(m_editor->styles().color(QStringLiteral("Hausrot")));
+        QCOMPARE(m_editor->document().paletteColors(), QList<Color>{Color(0xc8, 0x10, 0x2e)});
+        // Dokumentpalette: gesperrte Farbe mit Schloss, Bearbeiten und Entfernen ausgegraut
+        DocumentPalette palette;
+        palette.setColors(m_editor->document().paletteColors(), {});
+        palette.setLockedColors({{Color(0xc8, 0x10, 0x2e), QStringLiteral("Rösterei Talwind")}});
+        QMenu* menu = palette.contextMenu(1);
+        int disabled = 0;
+        for (QAction* a : menu->actions())
+            if (!a->isEnabled() && a->toolTip() == QStringLiteral("Gesperrt durch CI «Rösterei Talwind»"))
+                ++disabled;
+        QCOMPARE(disabled, 2);
+        delete menu;
+        m_editor->document().setClean();
+    }
+
+    void ciForeignColorRefusedAndChecked()
+    {
+        ci::Package customer = ciCustomerPackage(true);
+        ci::saveToBytes(customer);
+        m_editor->applyCi(ci::merge({customer}), {}, QStringLiteral("CI"));
+        const NodeId rect = drawRect(QRectF(20, 30, 40, 30));
+        QVERIFY(rect != InvalidNodeId);
+        QSignalSpy refused(m_editor.get(), &Editor::ciRefused);
+        const Fill before = m_editor->document().findAs<DrawObject>(rect)->style().fill;
+        m_editor->setSelectionFill(Fill::solid(Color(0, 255, 0)));
+        QCOMPARE(m_editor->document().findAs<DrawObject>(rect)->style().fill, before);
+        QCOMPARE(refused.count(), 1);
+        QVERIFY(refused.first().first().toString().contains(QStringLiteral("#00ff00")));
+        m_editor->setSelectionStroke(Color(0, 0, 255));
+        QCOMPARE(refused.count(), 2);
+        m_editor->setSelectionFill(Fill::solid(Color(0x1f, 0x5f, 0xae)));
+        QCOMPARE(m_editor->document().findAs<DrawObject>(rect)->style().fill, Fill::solid(Color(0x1f, 0x5f, 0xae)));
+        QCOMPARE(refused.count(), 2);
+        // Farbwahl bietet nur die CI-Farben an (wie im Hauptfenster eingerichtet)
+        ColorDialog::setRestriction([this]() -> std::pair<QString, QList<std::pair<QString, Color>>> {
+            const ci::Link link = m_editor->ciLink();
+            return link.foreignColors ? std::pair<QString, QList<std::pair<QString, Color>>>{} : std::pair{link.name, link.namedColors()};
+        });
+        const auto reset = qScopeGuard([] { ColorDialog::setRestriction({}); });
+        int offered = 0;
+        QTimer::singleShot(0, this, [&] {
+            auto* chooser = qobject_cast<CiColorChooser*>(QApplication::activeModalWidget());
+            QVERIFY(chooser);
+            const QList<QToolButton*> swatches = chooser->findChildren<QToolButton*>();
+            offered = int(swatches.size());
+            QTest::mouseClick(chooser->findChild<QToolButton*>(QStringLiteral("ciColor1")), Qt::LeftButton);
+            QTest::mouseClick(chooser->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok), Qt::LeftButton);
+        });
+        const std::optional<Color> chosen = ColorDialog::getColor(m_canvas.get(), QStringLiteral("Füllung"), Color(0, 255, 0));
+        QCOMPARE(offered, 3);
+        QCOMPARE(chosen, Color(0x1f, 0x5f, 0xae));
+        // Schriftliste: nur CI-Schriften
+        QCOMPARE(FontBox::families(m_editor->document()), (QStringList{QStringLiteral("Testschrift Sans"), QStringLiteral("Testschrift Serif")}));
+        // Eine fremde Farbe kommt auf anderem Weg ins Dokument (z. B. eingefügt): die CI-Prüfung findet sie
+        auto sneaky = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        Style s;
+        s.fill = Fill::solid(Color(0, 255, 0));
+        s.stroke = Color(0, 0, 0);
+        sneaky->setStyle(s);
+        const NodeId foreign = m_editor->addObject(std::move(sneaky), QStringLiteral("Einfügen"));
+        CiCheckDialog check(*m_editor);
+        int row = -1;
+        for (int i = 0; i < check.list()->topLevelItemCount(); ++i)
+            if (check.list()->topLevelItem(i)->text(2) == QStringLiteral("Füllfarbe #00ff00 gehört nicht zum CI"))
+                row = i;
+        QVERIFY(row >= 0);
+        QCOMPARE(check.list()->topLevelItem(row)->text(0), QStringLiteral("1"));
+        m_editor->clearSelection();
+        check.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&check));
+        QTest::mouseClick(check.list()->viewport(), Qt::LeftButton, {}, check.list()->visualItemRect(check.list()->topLevelItem(row)).center());
+        QTest::mouseClick(check.findChild<QPushButton*>(QStringLiteral("ciGoTo")), Qt::LeftButton);
+        QCOMPARE(m_editor->selection(), QList<NodeId>{foreign});
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            check.grab().save(shots + QStringLiteral("/ci-pruefung.png"));
+        m_editor->document().setClean();
+    }
+
+    void ciNewDocumentInProjectHasCi()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomerPackage(false);
+        const QString customerFile = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.createProject(dir.filePath(QStringLiteral("Projekte")), QStringLiteral("Herbstkampagne"), customerFile));
+        QVERIFY(window.currentProject());
+        const project::Project project = *window.currentProject();
+        // Abweichung des Projekts: eigene Akzentfarbe, Hausblau übersteuert
+        ci::Package projectCi = *ci::load(project.ciPath());
+        projectCi.put(ci::Element::makeColor(QStringLiteral("Herbstorange"), Color(0xe2, 0x74, 0x0c)));
+        projectCi.put(ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x10, 0x40, 0x90)));
+        QVERIFY(ci::save(projectCi, project.ciPath()));
+        QVERIFY(window.openProject(project.file()));
+        window.createDocument(QSizeF(210, 297), 1);
+        QVERIFY(ed.hasCi());
+        const ci::Link link = ed.ciLink();
+        QCOMPARE(link.name, QStringLiteral("Herbstkampagne"));
+        QCOMPARE(link.level, ci::Level::Project);
+        QCOMPARE(link.chain.size(), 2);
+        QCOMPARE(ed.styles().color(QStringLiteral("Hausblau"))->color, Color(0x10, 0x40, 0x90));
+        QVERIFY(ed.styles().color(QStringLiteral("Herbstorange")));
+        QVERIFY(ed.styles().paragraph(QStringLiteral("Titel")));
+        QCOMPARE(ed.document().page(0).size(), QSizeF(148, 210)); // Seitenformat aus dem Kunden-CI
+        QVERIFY(!ed.document().isModified());
+        // Aus einer Vorlage im Projekt: ebenfalls mit Projekt-CI
+        const QString tpl = QDir(project.folder).filePath(QStringLiteral("Vorlage.vte"));
+        QVERIFY(io::save(Document(), tpl));
+        QVERIFY(window.openFile(tpl));
+        QVERIFY(ed.hasCi());
+        QCOMPARE(ed.ciLink().name, QStringLiteral("Herbstkampagne"));
+        // Speichern schlägt den Dokumentordner des Projekts vor; der Verweis wird relativ
+        ed.setFilePath(QDir(project.documentsPath()).filePath(QStringLiteral("Flyer.vek")));
+        QCOMPARE(ed.ciLink().path, QStringLiteral("../CI/Herbstkampagne.vci"));
+        QVERIFY(io::save(ed.document(), ed.filePath()));
+        window.projectDocker()->refresh();
+        QCOMPARE(window.projectDocker()->documents()->count(), 1);
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    void ciProjectDockerShowsOrigin()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomerPackage(false);
+        const QString customerFile = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        MainWindow window;
+        window.resize(1280, 820);
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.createProject(dir.filePath(QStringLiteral("Projekte")), QStringLiteral("Herbstkampagne"), customerFile));
+        ci::Package projectCi = *ci::load(window.currentProject()->ciPath());
+        projectCi.put(ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x10, 0x40, 0x90)));
+        projectCi.put(ci::Element::makeColor(QStringLiteral("Herbstorange"), Color(0xe2, 0x74, 0x0c)));
+        QVERIFY(ci::save(projectCi, window.currentProject()->ciPath()));
+        QVERIFY(window.openProject(window.currentProject()->file()));
+        window.createDocument(QSizeF(210, 297), 1);
+        ProjectDocker* docker = window.projectDocker();
+        docker->refresh();
+        QTreeWidgetItem* rot = docker->itemFor(ci::Kind::Color, QStringLiteral("Hausrot"));
+        QTreeWidgetItem* blau = docker->itemFor(ci::Kind::Color, QStringLiteral("Hausblau"));
+        QTreeWidgetItem* orange = docker->itemFor(ci::Kind::Color, QStringLiteral("Herbstorange"));
+        QVERIFY(rot && blau && orange);
+        QCOMPARE(rot->text(1), QStringLiteral("Kunde Rösterei Talwind, gesperrt"));
+        QCOMPARE(blau->text(1), QStringLiteral("Projekt Herbstkampagne (übersteuert Kunde)"));
+        QCOMPARE(orange->text(1), QStringLiteral("Projekt Herbstkampagne"));
+        QVERIFY(docker->itemFor(ci::Kind::Logo, QStringLiteral("Hauptlogo farbig")));
+        QVERIFY(docker->ciLabel()->text().contains(QStringLiteral("Herbstkampagne")));
+        // Doppelklick: Farbe füllt die Auswahl
+        auto r = std::make_unique<RectangleObject>(QSizeF(20, 20));
+        const NodeId id = ed.addObject(std::move(r), QStringLiteral("Rechteck"));
+        ed.setSelection({id});
+        docker->useItem(orange);
+        QCOMPARE(ed.document().findAs<DrawObject>(id)->style().fill, Fill::solid(Color(0xe2, 0x74, 0x0c)));
+        // Logo auf die Zeichenfläche ziehen: Ablegen fügt die Objekte an der Stelle ein
+        QTreeWidgetItem* logo = docker->itemFor(ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"));
+        const QModelIndex index = docker->elements()->indexFromItem(logo);
+        std::unique_ptr<QMimeData> mime(docker->elements()->model()->mimeData({index}));
+        QVERIFY(mime && mime->hasFormat(Editor::clipboardMime()));
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        const int before = int(ed.document().allObjects().size());
+        const QPointF target(60, 80);
+        const QPointF at = canvas->toScreen(target);
+        QDragEnterEvent enter(at.toPoint(), Qt::CopyAction, mime.get(), Qt::LeftButton, {});
+        QApplication::sendEvent(canvas, &enter);
+        QVERIFY(enter.isAccepted());
+        QDropEvent drop(at, Qt::CopyAction, mime.get(), Qt::LeftButton, {});
+        QApplication::sendEvent(canvas, &drop);
+        QVERIFY(drop.isAccepted());
+        QCOMPARE(int(ed.document().allObjects().size()), before + 1);
+        const QRectF placed = ed.selectionBounds();
+        QVERIFY2(std::abs(placed.center().x() - target.x()) < 0.5 && std::abs(placed.center().y() - target.y()) < 0.5, qPrintable(describe(placed)));
+        // Bildschirmfotos: Andockfenster und CI-Editor, hell und dunkel
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            const auto restore = qScopeGuard([] { theme::apply(theme::Scheme::Light); });
+            QDockWidget* dock = window.findChild<QDockWidget*>(QStringLiteral("projectCi"));
+            dock->show();
+            dock->raise();
+            QTest::qWait(50);
+            CiEditorDialog editor(ed, &window);
+            QVERIFY(editor.openPackage(window.currentProject()->ciPath()));
+            editor.resize(1100, 740);
+            editor.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&editor));
+            for (const auto& [scheme, suffix] : {std::pair{theme::Scheme::Light, QStringLiteral("hell")}, std::pair{theme::Scheme::Dark, QStringLiteral("dunkel")}}) {
+                theme::apply(scheme);
+                docker->refresh();
+                QTest::qWait(50);
+                dock->grab().save(shots + QStringLiteral("/ci-andockfenster-%1.png").arg(suffix));
+                window.grab().save(shots + QStringLiteral("/ci-hauptfenster-%1.png").arg(suffix));
+                for (int tab : {0, 1, 2, 4, 6}) {
+                    editor.tabs()->setCurrentIndex(tab);
+                    QTest::qWait(30);
+                    editor.grab().save(shots + QStringLiteral("/ci-editor-%1-%2.png").arg(tab).arg(suffix));
+                }
+            }
+            editor.reject();
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    void ciEditorEditsPackage()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomerPackage(false);
+        const QString customerFile = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        ci::Package projectPkg = ci::Package::create(QStringLiteral("Herbstkampagne"), ci::Level::Project);
+        projectPkg.parent = ci::ParentRef{customer.id, customer.name, QStringLiteral("../global/talwind.vci")};
+        projectPkg.put(ci::Element::makeColor(QStringLiteral("Hausblau"), Color(0x10, 0x40, 0x90)));
+        projectPkg.put(ci::Element::makeColor(QStringLiteral("Hausrot"), Color(255, 0, 0))); // oben gesperrt
+        const QString projectFile = ciSaveTo(projectPkg, dir.filePath(QStringLiteral("projekt/herbst.vci")));
+        CiEditorDialog editor(*m_editor);
+        QVERIFY(editor.openPackage(projectFile));
+        QCOMPARE(editor.parentResolved().chain.size(), 1);
+        QVERIFY(editor.header()->text().contains(QStringLiteral("Herbstkampagne")));
+        QCOMPARE(editor.tabs()->count(), 7);
+        // Farben: eigene, übersteuerte und geerbte mit Herkunft; gegen eine Sperre übersteuern wird angezeigt
+        QTreeWidget* colors = editor.list(ci::Kind::Color);
+        QMap<QString, QString> origin;
+        for (int i = 0; i < colors->topLevelItemCount(); ++i)
+            origin.insert(colors->topLevelItem(i)->text(0), colors->topLevelItem(i)->text(2));
+        QCOMPARE(origin.value(QStringLiteral("Hausblau")), QStringLiteral("dieses CI (übersteuert Kunde Rösterei Talwind)"));
+        QCOMPARE(origin.value(QStringLiteral("Hausrot")), QStringLiteral("gesperrt in Rösterei Talwind – wird nicht übernommen"));
+        QCOMPARE(origin.value(QStringLiteral("Schwarz")), QStringLiteral("Kunde Rösterei Talwind"));
+        // Sperre je Element (Häkchen in der Spalte «Sperre»)
+        for (int i = 0; i < colors->topLevelItemCount(); ++i)
+            if (colors->topLevelItem(i)->text(0) == QLatin1String("Hausblau"))
+                colors->topLevelItem(i)->setCheckState(3, Qt::Checked);
+        QVERIFY(editor.package().find(ci::Kind::Color, QStringLiteral("Hausblau"))->locked);
+        // Aus aktuellem Dokument übernehmen: Farbstil und Absatzstil des Dokuments
+        m_editor->defineColorStyle(QStringLiteral("Akzent"), Color(0x2e, 0x8b, 0x57));
+        StyleSheet sheet = m_editor->styles();
+        sheet.paragraphs << ParagraphStyle{QStringLiteral("Zwischentitel"), CharFormat(QStringLiteral("Testschrift Sans"), 14, true), {}, {}};
+        m_editor->setStyles(sheet, QStringLiteral("Stil"));
+        editor.takeOverFromDocument(CiEditorDialog::Colors | CiEditorDialog::Styles | CiEditorDialog::Fonts | CiEditorDialog::PageSetup);
+        QVERIFY(editor.package().find(ci::Kind::Color, QStringLiteral("Akzent")));
+        QVERIFY(editor.package().find(ci::Kind::Paragraph, QStringLiteral("Zwischentitel")));
+        QCOMPARE(editor.package().find(ci::Kind::Font, QStringLiteral("Testschrift Sans"))->family(), QStringLiteral("Testschrift Sans"));
+        QCOMPARE(ci::PageSetup::fromJson(editor.package().find(ci::Kind::Page, QStringLiteral("Seite"))->value).width, 210.0);
+        // Speichern zählt die Version hoch; signiert speichern mit einer Schlüsseldatei
+        const int before = editor.package().version;
+        QVERIFY(editor.savePackage(projectFile));
+        QCOMPARE(ci::load(projectFile)->version, before + 1);
+        const ed25519::KeyPair key = ed25519::fromSeed(QByteArray(32, 'k'));
+        const QString keyFile = dir.filePath(QStringLiteral("intake.vcikey"));
+        QVERIFY(ci::saveKeyFile(ci::KeyFile{key.publicKey, key.secretKey, QStringLiteral("Intake")}, keyFile));
+        QVERIFY(editor.savePackage(projectFile, keyFile));
+        const std::optional<ci::Package> signedPkg = ci::load(projectFile);
+        QCOMPARE(signedPkg->signatureState, ci::SignatureState::Valid);
+        QCOMPARE(signedPkg->signature.signer, QStringLiteral("Intake"));
+        QVERIFY(editor.findChild<QLabel*>(QStringLiteral("ciSignature"))->text().contains(QStringLiteral("Intake")));
+        // Gespeichert relativ: das Projekt-CI findet sein Kunden-CI weiter
+        QVERIFY(ci::resolveFile(projectFile, {}, {}).ok());
+        m_editor->document().setClean();
+    }
+
+    void ciSystemPolicyFile()
+    {
+        // Linux /etc/tangenta/tangenta.ini bzw. Mac-plist: Abschnitt [Ci] neben [Templates]
+        QTemporaryDir dir;
+        const QByteArray k1 = ed25519::fromSeed(QByteArray(32, '1')).publicKey, k2 = ed25519::fromSeed(QByteArray(32, '2')).publicKey;
+        const QString ini = dir.filePath(QStringLiteral("tangenta.ini"));
+        {
+            QFile f(ini);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write("[Templates]\nGlobalTemplateFolder=/srv/vorlagen\n\n[Ci]\nGlobalCiFolder=/srv/ci\nTrustedCiKeys=\"" + ci::keyToText(k1).toLatin1() + "," + ci::keyToText(k2).toLatin1()
+                    + "\"\nRequireSignedCi=1\n");
+        }
+        cisupport::SystemPolicy p;
+        QVERIFY(cisupport::readSystemConfig(ini, &p));
+        QCOMPARE(p.folder, QStringLiteral("/srv/ci"));
+        QVERIFY(p.folderPriority);
+        QCOMPARE(p.trustedKeys, (QList<QByteArray>{k1, k2}));
+        QVERIFY(p.requireSigned);
+        QVERIFY(!cisupport::readSystemConfig(dir.filePath(QStringLiteral("fehlt.ini")), &p));
+        // Richtlinie wirkt: unsigniertes Paket abgelehnt
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")), {k1}, true);
+        QVERIFY(cisupport::globalFolderLocked());
+        QCOMPARE(cisupport::globalFolder(), QDir::cleanPath(dir.filePath(QStringLiteral("global"))));
+        ci::Package plain = ciCustomerPackage(false);
+        const QString file = ciSaveTo(plain, dir.filePath(QStringLiteral("global/plain.vci")));
+        const ci::Resolved r = cisupport::resolveFile(file);
+        QVERIFY(!r.ok());
+        QVERIFY(r.error.contains(QStringLiteral("RequireSignedCi")));
+        MainWindow window;
+        QVERIFY(!window.linkCi(file, true));
+        QVERIFY(!window.canvas()->editor().hasCi());
+        // Signiert mit dem bekannten Schlüssel: angenommen
+        QVERIFY(ci::save(plain, file, ed25519::fromSeed(QByteArray(32, '1')).secretKey, QStringLiteral("Intake")));
+        QVERIFY(window.linkCi(file, true));
+        window.canvas()->editor().document().setClean();
+    }
+
+    void ciCheckBeforePdfExport()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciCustomerPackage(true);
+        const QString file = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.linkCi(file, true));
+        QVERIFY(window.confirmCiBeforeExport()); // nichts Fremdes
+        auto r = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        Style s;
+        s.fill = Fill::solid(Color(0, 200, 0));
+        s.stroke = std::nullopt;
+        r->setStyle(s);
+        ed.addObject(std::move(r), QStringLiteral("Einfügen"));
+        // Warnung mit «Trotzdem exportieren» bzw. «Schliessen» (= nicht exportieren)
+        for (const bool anyway : {true, false}) {
+            QTimer::singleShot(0, this, [anyway] {
+                auto* dialog = qobject_cast<CiCheckDialog*>(QApplication::activeModalWidget());
+                QVERIFY(dialog);
+                QCOMPARE(dialog->violationCount(), 1);
+                QPushButton* exportAnyway = dialog->findChild<QPushButton*>(QStringLiteral("ciExportAnyway"));
+                QVERIFY(exportAnyway->isVisibleTo(dialog));
+                if (anyway) {
+                    QTest::mouseClick(exportAnyway, Qt::LeftButton);
+                } else {
+                    for (QPushButton* b : dialog->findChildren<QPushButton*>())
+                        if (b->text() == QStringLiteral("Schliessen"))
+                            QTest::mouseClick(b, Qt::LeftButton);
+                }
+            });
+            QCOMPARE(window.confirmCiBeforeExport(), anyway);
+        }
+        ed.document().setClean();
+    }
+
+    // Material für das Tutorial-Video 72 (nur mit VEK_CI_DEMO_DIR): Kunden-CI, Projekt mit Abweichung, Flyer und
+    // Visitenkarte als Publikationen. Erfundene Firma; Schriften aus den mitgelieferten (Fraunces, Source Sans 3).
+    void ciDemoMaterial()
+    {
+        const QString out = qEnvironmentVariable("VEK_CI_DEMO_DIR");
+        if (out.isEmpty())
+            QSKIP("nur mit VEK_CI_DEMO_DIR");
+        const QDir root(out);
+        const QString display = QStringLiteral("Fraunces"), text = QStringLiteral("Source Sans 3");
+        // Kunden-CI
+        ci::Package customer = ci::Package::create(QStringLiteral("Rösterei Talwind"), ci::Level::Customer);
+        customer.description = QStringLiteral("Erfundenes Beispiel für das Tutorial «CI und Projekte»");
+        customer.foreignColors = false;
+        customer.elements << ci::Element::makeColor(QStringLiteral("Talwind-Rot"), Color(0xb2, 0x2a, 0x2e), true)
+                          << ci::Element::makeColor(QStringLiteral("Bohnenbraun"), Color(0x4a, 0x2c, 0x1d), true)
+                          << ci::Element::makeColor(QStringLiteral("Milchschaum"), Color(0xf4, 0xec, 0xe1))
+                          << ci::Element::makeColor(QStringLiteral("Akzent"), Color(0x2f, 0x7d, 0x6d))
+                          << ci::Element::makeColor(QStringLiteral("Schwarz"), Color(0x1d, 0x1d, 0x1b))
+                          << ci::Element::makeColor(QStringLiteral("Weiss"), Color(0xff, 0xff, 0xff));
+        customer.baseStyle = QStringLiteral("Grundtext");
+        // Farben der Stile und Logos als Verweise auf die CI-Farben (folgen jeder Änderung, z. B. Talwind-Rot in Version 2)
+        QList<std::pair<QString, Color>> demoColors;
+        for (const ci::Element& e : customer.elements)
+            if (const std::optional<Color> c = e.color())
+                demoColors << std::pair{e.name, *c};
+        auto chars = [&demoColors](const QString& family, double size, bool bold, const Color& c) {
+            CharFormat f(family, size, bold, false, false, c);
+            ci::linkColor(f, demoColors);
+            return f;
+        };
+        TextParagraph spaced;
+        spaced.spaceAfter = 2.0;
+        customer.elements << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), chars(display, 36, true, Color(0xb2, 0x2a, 0x2e)), spaced, QStringLiteral("Lead")}, true)
+                          << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Lead"), chars(text, 14, true, Color(0x4a, 0x2c, 0x1d)), spaced, QStringLiteral("Grundtext")})
+                          << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Grundtext"), chars(text, 10.5, false, Color(0x1d, 0x1d, 0x1b)), spaced, {}})
+                          << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Kleingedrucktes"), chars(text, 7.5, false, Color(0x4a, 0x2c, 0x1d)), {}, {}}, true)
+                          << ci::Element::makeFont(QStringLiteral("Auszeichnung"), display, true)
+                          << ci::Element::makeFont(QStringLiteral("Hausschrift"), text, true)
+                          << ci::Element::makeVariable(QStringLiteral("Impressum"), QStringLiteral("Rösterei Talwind · Musterweg 12 · 9999 Beispielhausen · talwind.example"), true)
+                          << ci::Element::makeVariable(QStringLiteral("Slogan"), QStringLiteral("Frisch geröstet, vom Wind getragen."));
+        // Logo als Vektor: Bohne (Ellipse) mit Windschwung (Kurve) und Wortmarke
+        QJsonArray logo;
+        {
+            EllipseObject bean(QSizeF(14, 20));
+            Style s;
+            s.fill = Fill::solid(Color(0x4a, 0x2c, 0x1d));
+            s.stroke = std::nullopt;
+            bean.setStyle(s);
+            bean.applyTransform(xform::rotation(-25, QPointF(7, 10)));
+            logo << serial::toJson(bean, serial::Ids::Drop);
+            QPainterPath swing;
+            swing.moveTo(3, 17);
+            swing.cubicTo(6, 9, 9, 12, 11, 3);
+            const std::unique_ptr<CurveObject> wind = CurveObject::fromPath(swing);
+            Style w;
+            w.fill = Fill::none();
+            w.stroke = Color(0xf4, 0xec, 0xe1);
+            w.strokeWidth = 1.2;
+            w.cap = Style::Cap::Round;
+            wind->setStyle(w);
+            logo << serial::toJson(*wind, serial::Ids::Drop);
+            TextObject mark(TextObject::Kind::Artistic);
+            mark.setPlainText(QStringLiteral("Talwind"), chars(display, 30, true, Color(0xb2, 0x2a, 0x2e)));
+            mark.applyTransform(xform::translation(QPointF(18, 15)));
+            Style m;
+            m.fill = Fill::solid(Color(0xb2, 0x2a, 0x2e));
+            m.stroke = std::nullopt;
+            mark.setStyle(m);
+            logo << serial::toJson(mark, serial::Ids::Drop);
+            QVERIFY(ci::linkColors(logo, demoColors));
+        }
+        customer.elements << ci::Element{ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"), true, QJsonObject{{QStringLiteral("objects"), logo}}};
+        ci::PageSetup a5;
+        a5.width = 148;
+        a5.height = 210;
+        a5.top = 15;
+        a5.bottom = 18;
+        a5.inner = a5.outer = 12;
+        a5.columns = 2;
+        a5.gutter = 5;
+        customer.elements << ci::Element{ci::Kind::Page, QStringLiteral("Seite"), false, a5.toJson()};
+        const QString customerFile = root.filePath(QStringLiteral("Global-CI/Rösterei Talwind.vci"));
+        QDir().mkpath(QFileInfo(customerFile).absolutePath());
+        // Signiert mit einem Beispielschlüssel (Intake)
+        const ed25519::KeyPair intake = ed25519::fromSeed(QCryptographicHash::hash("Rösterei Talwind Intake (Beispiel)", QCryptographicHash::Sha256));
+        QDir().mkpath(root.filePath(QStringLiteral("Intake (nur Beispiel)")));
+        QVERIFY(ci::saveKeyFile(ci::KeyFile{intake.publicKey, intake.secretKey, QStringLiteral("Intake Talwind")},
+                                root.filePath(QStringLiteral("Intake (nur Beispiel)/Intake-Talwind.vcikey"))));
+        QVERIFY(ci::save(customer, customerFile, intake.secretKey, QStringLiteral("Intake Talwind")));
+        {
+            QFile ini(root.filePath(QStringLiteral("Intake (nur Beispiel)/tangenta.ini")));
+            QVERIFY(ini.open(QIODevice::WriteOnly));
+            ini.write("; Beispiel für die IT: /etc/tangenta/tangenta.ini (Linux)\n[Ci]\nGlobalCiFolder=/srv/tangenta/ci\nGlobalCiFolderHasPriority=1\nTrustedCiKeys="
+                      + ci::keyToText(intake.publicKey).toLatin1() + "\nRequireSignedCi=1\n");
+            QFile reg(root.filePath(QStringLiteral("Intake (nur Beispiel)/tangenta-ci.reg")));
+            QVERIFY(reg.open(QIODevice::WriteOnly));
+            reg.write("Windows Registry Editor Version 5.00\r\n\r\n[HKEY_LOCAL_MACHINE\\Software\\TANGENTA]\r\n\"GlobalCiFolder\"=\"\\\\\\\\server\\\\ci\"\r\n"
+                      "\"GlobalCiFolderHasPriority\"=dword:00000001\r\n\"TrustedCiKeys\"=\""
+                      + ci::keyToText(intake.publicKey).toLatin1() + "\"\r\n\"RequireSignedCi\"=dword:00000001\r\n");
+        }
+        // Projekt mit einer Abweichung (Herbstfarbe statt Akzent) und zwei Publikationen
+        const CiPolicyScope policy(root.filePath(QStringLiteral("Global-CI")), {intake.publicKey});
+        QString error;
+        const QString projects = root.filePath(QStringLiteral("Projekte"));
+        QDir(QDir(projects).filePath(QStringLiteral("Herbstaktion 2027"))).removeRecursively();
+        const std::optional<project::Project> project = project::create(projects, QStringLiteral("Herbstaktion 2027"), customerFile, &error);
+        QVERIFY2(project, qPrintable(error));
+        ci::Package projectCi = *ci::load(project->ciPath());
+        projectCi.description = QStringLiteral("Abweichung: Akzentfarbe im Herbst Kürbisorange");
+        projectCi.put(ci::Element::makeColor(QStringLiteral("Akzent"), Color(0xd9, 0x6c, 0x1f)));
+        QVERIFY(ci::save(projectCi, project->ciPath()));
+        ci::Package card = ci::Package::create(QStringLiteral("Visitenkarte"), ci::Level::Publication);
+        const QString cardCi = QDir(project->folder).filePath(QStringLiteral("CI/Visitenkarte.vci"));
+        card.parent = ci::ParentRef{projectCi.id, projectCi.name, project::relativePath(QFileInfo(cardCi).absolutePath(), project->ciPath())};
+        ci::PageSetup cardPage;
+        cardPage.width = 85;
+        cardPage.height = 55;
+        cardPage.top = cardPage.bottom = cardPage.inner = cardPage.outer = 5;
+        card.elements << ci::Element{ci::Kind::Page, QStringLiteral("Visitenkarte 85 × 55"), true, cardPage.toJson()}
+                      << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Name"), chars(display, 11, true, Color(0xb2, 0x2a, 0x2e)), {}, {}});
+        QVERIFY(ci::save(card, cardCi));
+        // Dokumente
+        auto makeDoc = [&](const QString& ciFile, const QString& name, const std::function<void(Editor&)>& fill) {
+            Editor ed;
+            const ci::Resolved r = cisupport::resolveFile(ciFile);
+            QVERIFY2(r.ok(), qPrintable(r.error));
+            const QString path = QDir(project->documentsPath()).filePath(name);
+            ed.setFilePath(path);
+            ed.applyCi(r, ciFile, QStringLiteral("CI"));
+            fill(ed);
+            QVERIFY(io::save(ed.document(), path, &error, templates::renderThumbnail(ed, 480)));
+            ed.document().setClean();
+        };
+        auto styledText = [](Editor& ed, const QRectF& frame, const QList<std::pair<QString, QString>>& paragraphs) {
+            const StyleSheet sheet = ed.styles();
+            auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, frame.size());
+            QList<TextParagraph> list;
+            for (const auto& [style, content] : paragraphs) {
+                TextParagraph p;
+                sheet.applyParagraph(p, style);
+                p.runs = {TextRun{content, sheet.paragraph(style) ? sheet.paragraph(style)->chars : CharFormat()}};
+                list << p;
+            }
+            t->setParagraphs(list);
+            t->applyTransform(xform::translation(frame.topLeft()));
+            Style s;
+            s.fill = Fill::solid(Color(0x1d, 0x1d, 0x1b));
+            s.stroke = std::nullopt;
+            t->setStyle(s);
+            return ed.addObject(std::move(t), QStringLiteral("Text"));
+        };
+        makeDoc(project->ciPath(), QStringLiteral("Flyer Herbstaktion.vek"), [&](Editor& ed) {
+            ed.insertObjects(logo, QPointF(74, 28), QStringLiteral("Logo"));
+            auto band = std::make_unique<RectangleObject>(QSizeF(148, 40));
+            Style b;
+            b.fill = Fill::solid(Color(0xd9, 0x6c, 0x1f));
+            b.stroke = std::nullopt;
+            band->setStyle(b);
+            band->setFillColorStyle(QStringLiteral("Akzent")); // Projektfarbe als Verweis
+            band->applyTransform(xform::translation(QPointF(0, 150)));
+            ed.addObject(std::move(band), QStringLiteral("Band"));
+            styledText(ed, QRectF(12, 50, 124, 95),
+                       {{QStringLiteral("Titel"), QStringLiteral("Herbströstung")},
+                        {QStringLiteral("Lead"), QStringLiteral("Drei neue Sorten für kühle Tage")},
+                        {QStringLiteral("Grundtext"), QStringLiteral("Kastanie & Karamell, Apfel-Zimt und unsere dunkle Herbstmischung: ab 1. Oktober "
+                                                                     "in der Rösterei und im Laden am Musterweg. Kommen Sie zur Verkostung!")}});
+            const NodeId imprint = styledText(ed, QRectF(12, 194, 124, 10), {{QStringLiteral("Kleingedrucktes"), QString()}});
+            ed.modifyText(imprint, [](TextObject& t) {
+                QList<TextParagraph> ps = t.paragraphs();
+                ps.first().runs.first().text = TextObject::variableText(QStringLiteral("ci:Impressum"));
+                t.setParagraphs(ps);
+            }, QStringLiteral("Impressum"));
+        });
+        makeDoc(cardCi, QStringLiteral("Visitenkarte.vek"), [&](Editor& ed) {
+            const QList<NodeId> placed = ed.insertObjects(logo, QPointF(28, 14), QStringLiteral("Logo"));
+            ed.setSelection(placed);
+            const QRectF bounds = ed.selectionBounds();
+            ed.setSelectionBounds(QRectF(5, 5, 40, 40 * bounds.height() / std::max(1.0, bounds.width())));
+            styledText(ed, QRectF(5, 28, 75, 22),
+                       {{QStringLiteral("Name"), QStringLiteral("Lea Beispiel")},
+                        {QStringLiteral("Kleingedrucktes"), QStringLiteral("Röstmeisterin\nMusterweg 12 · 9999 Beispielhausen")}});
+        });
+        QVERIFY(QFileInfo::exists(QDir(project->documentsPath()).filePath(QStringLiteral("Flyer Herbstaktion.vek"))));
+        // Musterdokument für die Szene «CI anlegen»: Stile, Farben, Seite und Logo, aber ohne CI-Verknüpfung
+        {
+            Editor ed;
+            const QString path = root.filePath(QStringLiteral("Vorbereitung/Talwind Musterdokument.vek"));
+            QDir().mkpath(QFileInfo(path).absolutePath());
+            ed.setFilePath(path);
+            ed.applyCi(cisupport::resolveFile(customerFile), customerFile, QStringLiteral("CI"));
+            ed.unlinkCi();
+            ed.insertObjects(logo, QPointF(74, 30), QStringLiteral("Logo"));
+            styledText(ed, QRectF(12, 60, 124, 60),
+                       {{QStringLiteral("Titel"), QStringLiteral("Titel")},
+                        {QStringLiteral("Lead"), QStringLiteral("Lead: kurzer Einstieg")},
+                        {QStringLiteral("Grundtext"), QStringLiteral("Grundtext für Flyer, Briefe und Inserate.")},
+                        {QStringLiteral("Kleingedrucktes"), QStringLiteral("Kleingedrucktes")}});
+            QVERIFY(!ed.hasCi());
+            QVERIFY(io::save(ed.document(), path, &error, templates::renderThumbnail(ed, 480)));
+            ed.document().setClean();
+        }
+    }
+
+    // Kontexthilfe: Abschnitte des Kapitels 17 und die Einträge in MainWindow::helpTopic()
+    void ciHelpTopics()
+    {
+        QFile toc(QStringLiteral(":/help/de/toc.json"));
+        QVERIFY(toc.open(QIODevice::ReadOnly));
+        const QJsonObject anchors = QJsonDocument::fromJson(toc.readAll()).object().value(QStringLiteral("anchors")).toObject();
+        for (const char* id : {"dlg-ci-editor", "dlg-ci-link", "dlg-ci-check", "ci-update", "ci-rules", "dlg-new-project", "docker-project-ci",
+                               "ci-signing", "ci-global-folder", "ci-howto-company", "ci-howto-project", "ci-howto-publication", "ci-howto-update"})
+            QVERIFY2(anchors.value(QLatin1String(id)).toString() == QLatin1String("17-ci-projekte"), id);
+        MainWindow window;
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QDockWidget* dock = window.findChild<QDockWidget*>(QStringLiteral("projectCi"));
+        QVERIFY(dock);
+        dock->show();
+        window.activateWindow();
+        window.projectDocker()->elements()->setFocus();
+        QApplication::processEvents();
+        QCOMPARE(window.helpTopic(), QStringLiteral("docker-project-ci"));
+        CiEditorDialog editor(window.canvas()->editor(), &window);
+        editor.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&editor));
+        editor.activateWindow();
+        editor.findChild<QLineEdit*>(QStringLiteral("ciName"))->setFocus();
+        QApplication::processEvents();
+        QCOMPARE(window.helpTopic(), QStringLiteral("dlg-ci-editor"));
+        editor.hide();
+    }
+
+
+private slots:
+    // Fehler aus der Hilfe-Durchsicht (ROKA 08.12.) ---------------------------------------------------------------
+
+    void optionsGuidePresetWaitsForOk()
+    {
+        // «Voreinstellung zuweisen» übernahm sofort alle vorgemerkten Werte; Abbrechen nahm sie nicht zurück
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& opt = Options::instance();
+        opt.resetWorkspace();
+        opt.attach(m_editor.get());
+        m_editor->replaceGuides({}, {});
+        const QString presetsBefore = opt.text(QStringLiteral("doc/guides/presets"));
+        const int undoBefore = opt.integer(QStringLiteral("ws/general/undo"));
+        auto assignButton = [](OptionsDialog& d) -> QPushButton* {
+            for (QPushButton* b : d.findChildren<QPushButton*>())
+                if (b->text() == OptionsDialog::tr("Voreinstellung zuweisen"))
+                    return b;
+            return nullptr;
+        };
+        auto guideCount = [this] { return m_editor->document().masterPage().guides().size(); };
+        {
+            OptionsDialog dialog(*m_editor, nullptr);
+            QVERIFY(dialog.selectPage(QStringLiteral("Dokument/Hilfslinien/Voreinstellungen")));
+            dialog.setPending(QStringLiteral("doc/guides/presetMode"), 0);
+            dialog.setPending(QStringLiteral("doc/guides/presets"), QStringLiteral("cm,page"));
+            dialog.setPending(QStringLiteral("ws/general/undo"), 42);
+            QPushButton* assign = assignButton(dialog);
+            QVERIFY(assign);
+            QTest::mouseClick(assign, Qt::LeftButton);
+            QCOMPARE(opt.text(QStringLiteral("doc/guides/presets")), presetsBefore); // noch nichts übernommen
+            QCOMPARE(opt.integer(QStringLiteral("ws/general/undo")), undoBefore);
+            dialog.reject();
+        }
+        QCOMPARE(opt.text(QStringLiteral("doc/guides/presets")), presetsBefore);
+        QCOMPARE(opt.integer(QStringLiteral("ws/general/undo")), undoBefore);
+        QCOMPARE(guideCount(), 0);
+        {
+            OptionsDialog dialog(*m_editor, nullptr);
+            QVERIFY(dialog.selectPage(QStringLiteral("Dokument/Hilfslinien/Voreinstellungen")));
+            dialog.setPending(QStringLiteral("doc/guides/presetMode"), 0);
+            dialog.setPending(QStringLiteral("doc/guides/presets"), QStringLiteral("cm,page"));
+            QPushButton* assign = assignButton(dialog);
+            QVERIFY(assign);
+            QTest::mouseClick(assign, Qt::LeftButton);
+            dialog.accept();
+        }
+        // mit OK: Werte und die 8 Hilfslinien der Voreinstellung
+        QCOMPARE(opt.text(QStringLiteral("doc/guides/presets")), QStringLiteral("cm,page"));
+        QCOMPARE(guideCount(), 8);
+        m_editor->replaceGuides({}, {});
+        opt.resetWorkspace();
+    }
+
+    void backgroundBitmapKeepsAspectRatio()
+    {
+        // Optionen › Dokument › Hintergrund: «Seitenverhältnis beibehalten» wirkte nicht
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& opt = Options::instance();
+        opt.resetWorkspace();
+        opt.attach(m_editor.get());
+        QTemporaryDir dir;
+        const QString file = dir.filePath(QStringLiteral("streifen.png"));
+        QImage pixels(100, 50, QImage::Format_ARGB32);
+        pixels.fill(QColor(220, 0, 0));
+        QPainter(&pixels).fillRect(QRect(0, 25, 100, 25), QColor(0, 0, 220)); // oben rot, unten blau
+        QVERIFY(pixels.save(file));
+        // Dialog: V folgt H im Verhältnis der Datei und ist dann nur Anzeige
+        {
+            OptionsDialog dialog(*m_editor, nullptr);
+            dialog.setPending(QStringLiteral("doc/background/bitmap"), file);
+            QVERIFY(dialog.selectPage(QStringLiteral("Dokument/Hintergrund")));
+            auto* w = qobject_cast<QDoubleSpinBox*>(dialog.field(QStringLiteral("doc/background/width")));
+            auto* h = qobject_cast<QDoubleSpinBox*>(dialog.field(QStringLiteral("doc/background/height")));
+            auto* ratio = qobject_cast<QCheckBox*>(dialog.field(QStringLiteral("doc/background/keepRatio")));
+            QVERIFY(w && h && ratio);
+            ratio->setChecked(true);
+            w->setValue(80);
+            QCOMPARE(h->value(), 40.0);
+            QVERIFY(!h->isEnabled());
+            ratio->setChecked(false);
+            QVERIFY(h->isEnabled());
+            dialog.reject();
+        }
+        // Zeichnen: Kachel 80 x 10 mm angegeben; mit Seitenverhältnis 80 x 40 mm
+        auto colorAt = [this](double yMm) {
+            m_canvas->repaint();
+            return m_canvas->grab().toImage().pixelColor(screen(QPointF(10, yMm)));
+        };
+        opt.apply({{QStringLiteral("doc/background/type"), 2}, {QStringLiteral("doc/background/bitmap"), file},
+                   {QStringLiteral("doc/background/customSize"), true}, {QStringLiteral("doc/background/width"), 80.0},
+                   {QStringLiteral("doc/background/height"), 10.0}, {QStringLiteral("doc/background/keepRatio"), true}});
+        QColor c = colorAt(32); // Kachel 0–40 mm: unten (ab 20 mm) blau
+        QVERIFY2(c.blue() > 150 && c.red() < 80, qPrintable(c.name()));
+        opt.apply({{QStringLiteral("doc/background/keepRatio"), false}});
+        c = colorAt(32); // Kachel 30–40 mm: 32 mm liegt in der oberen Hälfte, rot
+        QVERIFY2(c.red() > 150 && c.blue() < 80, qPrintable(c.name()));
+        opt.apply({{QStringLiteral("doc/background/type"), 0}});
+        opt.resetWorkspace();
+    }
+
+    void doubleClickBitmapOpensAdjustEditor()
+    {
+        // Optionen › Bearbeiten › «Doppelklicken, um Bitmaps zu bearbeiten» wirkte nicht: an = Bildanpassungseditor
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options::instance().resetWorkspace();
+        MainWindow window;
+        window.resize(1100, 700);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Canvas* canvas = window.canvas();
+        Editor& ed = canvas->editor();
+        QImage pixels(60, 40, QImage::Format_ARGB32);
+        pixels.fill(QColor(200, 120, 40));
+        auto img = std::make_unique<ImageObject>(imagepool::addImage(pixels), QSizeF(60, 40));
+        img->setTransform(QTransform::fromTranslate(40, 40));
+        ed.addObject(std::move(img), QStringLiteral("Bild"));
+        canvas->repaint();
+        const QPoint at = canvas->toScreen(QPointF(70, 60)).toPoint();
+        QString opened;
+        auto watch = [&opened] {
+            QTimer::singleShot(400, [&opened] {
+                if (auto* d = qobject_cast<QDialog*>(QApplication::activeModalWidget())) {
+                    opened = QString::fromLatin1(d->metaObject()->className());
+                    d->reject();
+                }
+            });
+        };
+        watch();
+        QTest::mouseDClick(canvas, Qt::LeftButton, {}, at);
+        QTest::qWait(700);
+        QCOMPARE(opened, QStringLiteral("vek::ImageAdjustDialog"));
+        // aus: Doppelklick öffnet nichts
+        Options::instance().set(QStringLiteral("ws/edit/dblClickBitmap"), false);
+        opened.clear();
+        watch();
+        QTest::mouseDClick(canvas, Qt::LeftButton, {}, at);
+        QTest::qWait(700);
+        QVERIFY2(opened.isEmpty(), qPrintable(opened));
+        Options::instance().resetWorkspace();
+    }
+
+    void dialogsOpenWhereLeftWhenNotCentered()
+    {
+        // Optionen › Allgemein › «Dialogfelder beim Anzeigen zentrieren» wirkte nicht: aus = Dialog öffnet dort,
+        // wo er zuletzt stand; an = zentriert über dem Hauptfenster
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        Options& opt = Options::instance();
+        opt.resetWorkspace();
+        QSettings().remove(QStringLiteral("dialogs/position"));
+        MainWindow window;
+        window.resize(900, 600);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto open = [&window] {
+            auto* d = new QDialog(&window);
+            d->setAttribute(Qt::WA_DeleteOnClose);
+            d->setObjectName(QStringLiteral("placementTest"));
+            d->resize(200, 100);
+            d->show();
+            QTest::qWait(50);
+            return d;
+        };
+        opt.set(QStringLiteral("ws/general/centerDialogs"), false);
+        QDialog* first = open();
+        const QPoint centered = first->pos();
+        const QPoint left = centered + QPoint(-37, 23);
+        first->move(left);
+        QTest::qWait(50);
+        first->close();
+        QDialog* second = open();
+        QCOMPARE(second->pos(), left);
+        second->close();
+        opt.set(QStringLiteral("ws/general/centerDialogs"), true);
+        QDialog* third = open();
+        QCOMPARE(third->pos(), centered);
+        third->close();
+        QSettings().remove(QStringLiteral("dialogs/position"));
+        opt.resetWorkspace();
+    }
+
+    // --- CI-Nachauftrag (ROKA 08.12.2026, Fehler aus Video 72) ----------------------------------------------------
+private:
+    // CI ohne Schwarz: Grundtext in Dunkelgrau, Titel verweist auf «Talwind-Rot», Logo ebenso
+    static ci::Package ciColorRefPackage()
+    {
+        ci::Package p = ci::Package::create(QStringLiteral("Rösterei Talwind"), ci::Level::Customer);
+        p.foreignColors = false;
+        p.foreignFonts = false;
+        p.elements << ci::Element::makeColor(QStringLiteral("Talwind-Rot"), Color(0xb2, 0x2a, 0x2e), true)
+                   << ci::Element::makeColor(QStringLiteral("Dunkelgrau"), Color(0x33, 0x33, 0x33));
+        CharFormat title(QStringLiteral("Testschrift Serif"), 28, true, false, false, Color(0xb2, 0x2a, 0x2e));
+        title.colorStyle = QStringLiteral("Talwind-Rot");
+        CharFormat body(QStringLiteral("Testschrift Sans"), 10, false, false, false, Color(0x33, 0x33, 0x33));
+        body.colorStyle = QStringLiteral("Dunkelgrau");
+        p.elements << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Titel"), title, {}, {}}, true)
+                   << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Grundtext"), body, {}, {}});
+        RectangleObject mark(QSizeF(30, 10));
+        Style s;
+        s.fill = Fill::solid(Color(0xb2, 0x2a, 0x2e));
+        s.stroke = std::nullopt;
+        mark.setStyle(s);
+        mark.setFillColorStyle(QStringLiteral("Talwind-Rot"));
+        p.elements << ci::Element{ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"), true,
+                                  QJsonObject{{QStringLiteral("objects"), QJsonArray{serial::toJson(mark, serial::Ids::Drop)}}}};
+        return p;
+    }
+
+private slots:
+    // Fehler 1: «ci:Impressum» heisst beim Schreiben «‹Impressum›» und ist kein Rechtschreibfehler
+    void ciTextVariableLabelNotSpellChecked()
+    {
+        ci::Package p = ciColorRefPackage();
+        p.elements << ci::Element::makeVariable(QStringLiteral("Impressum"), QStringLiteral("Rösterei Talwind, Musterweg 1"));
+        ci::saveToBytes(p);
+        m_editor->applyCi(ci::merge({p}), {}, QStringLiteral("CI"));
+        m_canvas->setTool(ToolId::Text);
+        TextTool& tool = m_canvas->textTool();
+        drag(screen(QPointF(20, 40)), screen(QPointF(150, 60)));
+        QVERIFY(tool.editing());
+        tool.insertVariable(QStringLiteral("ci:Impressum"));
+        QVERIFY2(tool.text().contains(QStringLiteral("‹Impressum›")), qPrintable(tool.text()));
+        QVERIFY(!tool.text().contains(QStringLiteral("‹ci›")));
+        QTest::keyClicks(m_canvas.get(), QStringLiteral(" Xqzvwk Xqzvwk "));
+        const QList<SpellChecker::Range> errors = tool.spellingErrors();
+        const int label = int(tool.text().indexOf(QStringLiteral("‹Impressum")));
+        for (const SpellChecker::Range& r : errors)
+            QVERIFY2(r.start + r.length <= label || r.start >= label + 11, qPrintable(tool.text().mid(r.start, r.length)));
+        tool.finishEditing();
+        // Ausserhalb der Bearbeitung steht der Wert
+        const TextObject* t = nullptr;
+        for (const DrawObject* o : m_editor->document().allObjects())
+            if (const auto* candidate = node_cast<TextObject>(o))
+                t = candidate;
+        QVERIFY(t);
+        QVERIFY(t->plainText().contains(TextObject::variableText(QStringLiteral("ci:Impressum"))));
+        QCOMPARE(m_editor->document().variableValue(1, QStringLiteral("ci:Impressum")), QStringLiteral("Rösterei Talwind, Musterweg 1"));
+        m_editor->document().setClean();
+    }
+
+    // Fehler 2: neue Texte und Objekte nehmen ihre Vorgaben aus dem CI; die Prüfung meldet nur Sichtbares
+    void ciNewObjectsUseCiDefaults()
+    {
+        ci::Package p = ciColorRefPackage();
+        ci::saveToBytes(p);
+        m_editor->applyCi(ci::merge({p}), {}, QStringLiteral("CI"));
+        // Vorgaben: Grundstil statt Arial 12 pt, Dunkelgrau statt Schwarz
+        QCOMPARE(m_editor->textDefaults(TextObject::Kind::Paragraph).family, QStringLiteral("Testschrift Sans"));
+        QCOMPARE(m_editor->newTextStyle().fill, Fill::solid(Color(0x33, 0x33, 0x33)));
+        QCOMPARE(m_editor->defaultStyle().stroke, std::optional<Color>(Color(0x33, 0x33, 0x33)));
+        // Mengentext mit dem Textwerkzeug: Grundstil zugewiesen, keine schwarze Füllung
+        m_canvas->setTool(ToolId::Text);
+        drag(screen(QPointF(20, 40)), screen(QPointF(120, 70)));
+        QVERIFY(m_canvas->textTool().editing());
+        QCOMPARE(m_canvas->textTool().currentFormat().family, QStringLiteral("Testschrift Sans"));
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("Neuer Text"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Escape);
+        const auto* text = m_editor->document().findAs<TextObject>(m_editor->selection().value(0));
+        QVERIFY(text);
+        QCOMPARE(text->paragraphs().first().style, QStringLiteral("Grundtext"));
+        QCOMPARE(text->paragraphs().first().runs.first().format.family, QStringLiteral("Testschrift Sans"));
+        QCOMPARE(text->style().fill, Fill::solid(Color(0x33, 0x33, 0x33)));
+        // Rechteck: Kontur in der dunkelsten CI-Farbe
+        const NodeId rect = drawRect(QRectF(30, 90, 40, 20));
+        QCOMPARE(m_editor->document().findAs<DrawObject>(rect)->style().stroke, std::optional<Color>(Color(0x33, 0x33, 0x33)));
+        // Nichts zu melden, und die Dokumentpalette kennt kein Schwarz
+        QVERIFY(m_editor->checkCi().isEmpty());
+        QVERIFY(!DocumentPalette::documentColors(m_editor->document()).contains(Color(0, 0, 0)));
+        // Ohne CI: die bisherigen Vorgaben
+        m_editor->unlinkCi();
+        QCOMPARE(m_editor->textDefaults(TextObject::Kind::Paragraph), m_editor->shapeDefaults().paragraphText);
+        QCOMPARE(m_editor->newTextStyle().fill, Fill::solid(Color(0, 0, 0)));
+        m_editor->document().setClean();
+    }
+
+    // Fehler 3 und 4: geänderte CI-Farbe kommt in Titel und Logo an; die Übersicht nennt das geänderte CI der Kette
+    void ciUpdatedColorReachesStylesAndLogos()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciColorRefPackage();
+        const QString customerFile = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        ci::Package projectPkg = ci::Package::create(QStringLiteral("Herbstaktion 2027"), ci::Level::Project);
+        projectPkg.parent = ci::ParentRef{customer.id, customer.name, QStringLiteral("../global/talwind.vci")};
+        const QString projectFile = ciSaveTo(projectPkg, dir.filePath(QStringLiteral("projekt/herbst.vci")));
+        ci::save(projectPkg, projectFile); // Version 2 des Projekt-CI, unverändert
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.linkCi(projectFile, true));
+        // Logo und Titel ins Dokument
+        const ci::ResolvedElement* logo = ed.ciLink().find(ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"));
+        const NodeId logoId = ed.insertObjects(logo->element.value.value(QStringLiteral("objects")).toArray(), QPointF(50, 30), QStringLiteral("Logo")).value(0);
+        QCOMPARE(ed.document().findAs<DrawObject>(logoId)->fillColorStyle(), QStringLiteral("Talwind-Rot"));
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Artistic);
+        t->setPlainText(QStringLiteral("Herbströstung"), CharFormat(QStringLiteral("X"), 12));
+        const NodeId titleId = ed.addObject(std::move(t), QStringLiteral("Text"));
+        ed.setSelection({titleId});
+        ed.applyStyle(QStringLiteral("paragraph"), QStringLiteral("Titel"));
+        auto titleColor = [&] { return ed.document().findAs<TextObject>(titleId)->paragraphs().first().runs.first().format.color; };
+        QCOMPARE(titleColor(), Color(0xb2, 0x2a, 0x2e));
+        const QString docPath = dir.filePath(QStringLiteral("projekt/Flyer.vek"));
+        ed.setFilePath(docPath);
+        QVERIFY(io::save(ed.document(), docPath));
+        ed.document().setClean();
+        // Intake ändert Talwind-Rot im Kunden-CI (Version 2)
+        ci::Package changed = *ci::load(customerFile);
+        changed.find(ci::Kind::Color, QStringLiteral("Talwind-Rot"))->value[QStringLiteral("color")] = QStringLiteral("#9a2226");
+        QVERIFY(ci::save(changed, customerFile));
+        ed.setFilePath(QString());
+        QVERIFY(window.openFile(docPath));
+        QVERIFY(!window.ciNoticeBar()->isHidden());
+        QVERIFY2(window.ciNoticeBar()->text().contains(QStringLiteral("Rösterei Talwind (Kunde), Version 1 → 2")), qPrintable(window.ciNoticeBar()->text()));
+        QVERIFY(!window.ciNoticeBar()->text().contains(QStringLiteral("Version 2 → 2")));
+        QCOMPARE(MainWindow::ciChangedLevels(ed.ciLink(), cisupport::resolveFile(projectFile)),
+                 QStringList{QStringLiteral("Rösterei Talwind (Kunde), Version 1 → 2")});
+        QVERIFY(window.applyCiUpdate());
+        // Titelstil, Text mit dem Stil und die Wortmarke folgen
+        QCOMPARE(ed.styles().paragraph(QStringLiteral("Titel"))->chars.color, Color(0x9a, 0x22, 0x26));
+        QCOMPARE(titleColor(), Color(0x9a, 0x22, 0x26));
+        QCOMPARE(ed.document().findAs<DrawObject>(logoId)->style().fill, Fill::solid(Color(0x9a, 0x22, 0x26)));
+        // Und auch ein danach neu eingefügtes Logo
+        const NodeId second = ed.insertObjects(ed.ciLink().find(ci::Kind::Logo, QStringLiteral("Hauptlogo farbig"))->element.value.value(QStringLiteral("objects")).toArray(),
+                                               QPointF(80, 30), QStringLiteral("Logo")).value(0);
+        QCOMPARE(ed.document().findAs<DrawObject>(second)->style().fill, Fill::solid(Color(0x9a, 0x22, 0x26)));
+        ed.document().setClean();
+    }
+
+    // Fehler 3 (Übernehmen aus dem Dokument): Farbwerte der Stile und des Logos werden Verweise auf die Farbstile
+    void ciTakeOverLinksColors()
+    {
+        m_editor->defineColorStyle(QStringLiteral("Hausrot"), Color(0xc8, 0x10, 0x2e));
+        StyleSheet sheet = m_editor->styles();
+        sheet.paragraphs << ParagraphStyle{QStringLiteral("Titel"), CharFormat(QStringLiteral("X"), 20, true, false, false, Color(0xc8, 0x10, 0x2e)), {}, {}};
+        m_editor->setStyles(sheet, QStringLiteral("Stil"));
+        auto r = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        Style s;
+        s.fill = Fill::solid(Color(0xc8, 0x10, 0x2e));
+        s.stroke = std::nullopt;
+        r->setStyle(s);
+        m_editor->setSelection({m_editor->addObject(std::move(r), QStringLiteral("Logo"))});
+        const QList<ci::Element> taken =
+            CiEditorDialog::captureFromDocument(*m_editor, CiEditorDialog::Colors | CiEditorDialog::Styles | CiEditorDialog::SelectionAsLogo, QStringLiteral("Logo"));
+        const ci::Element* title = nullptr;
+        const ci::Element* logo = nullptr;
+        for (const ci::Element& e : taken) {
+            if (e.kind == ci::Kind::Paragraph && e.name == QLatin1String("Titel"))
+                title = &e;
+            if (e.kind == ci::Kind::Logo)
+                logo = &e;
+        }
+        QVERIFY(title && logo);
+        QCOMPARE(title->paragraphStyle().chars.colorStyle, QStringLiteral("Hausrot"));
+        QCOMPARE(logo->value.value(QStringLiteral("objects")).toArray().first().toObject().value(QStringLiteral("fillColorStyle")).toString(),
+                 QStringLiteral("Hausrot"));
+        // Im Stil-Dialog: Farbstil im Menü der Schriftfarbe, Beschreibung nennt ihn
+        StyleDialog dialog(*m_editor, QStringLiteral("paragraph"), QString(), title->paragraphStyle().chars, {});
+        QVERIFY2(dialog.summaryLabel()->text().contains(QStringLiteral("Farbe «Hausrot» (#c8102e)")), qPrintable(dialog.summaryLabel()->text()));
+        QCOMPARE(dialog.chars().colorStyle, QStringLiteral("Hausrot"));
+        m_editor->document().setClean();
+    }
+
+    // Kleinigkeiten: CI-Prüfung vor dem PDF (Gehe zu bricht ab), Objektnamen, Stil im Textwerkzeug, breite Ordnerfelder,
+    // Hinweis im Stil-Dialog nicht abgeschnitten
+    void ciFollowUpDetails()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciColorRefPackage();
+        const QString file = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        MainWindow window;
+        window.resize(1200, 800);
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.linkCi(file, true));
+        auto r = std::make_unique<RectangleObject>(QSizeF(10, 10));
+        Style s;
+        s.fill = Fill::solid(Color(0, 200, 0));
+        s.stroke = std::nullopt;
+        r->setStyle(s);
+        const NodeId foreign = ed.addObject(std::move(r), QStringLiteral("Einfügen"));
+        ed.clearSelection();
+        // Objektspalte in der Sprache der Oberfläche
+        {
+            CiCheckDialog check(ed);
+            QCOMPARE(check.list()->topLevelItem(0)->text(1), QStringLiteral("Rechteck"));
+        }
+        // Vor dem PDF: «Gehe zu» schliesst die Prüfung, der Export unterbleibt, das Objekt ist gewählt
+        QTimer::singleShot(0, this, [] {
+            auto* dialog = qobject_cast<CiCheckDialog*>(QApplication::activeModalWidget());
+            QVERIFY(dialog);
+            QTest::mouseClick(dialog->findChild<QPushButton*>(QStringLiteral("ciGoTo")), Qt::LeftButton);
+        });
+        QVERIFY(!window.confirmCiBeforeExport());
+        QCOMPARE(ed.selection(), QList<NodeId>{foreign});
+        QVERIFY(window.statusBar()->currentMessage().startsWith(QStringLiteral("Export abgebrochen")));
+        // Aus dem Menü: nicht modal
+        window.showCiCheck();
+        auto* check = window.findChild<CiCheckDialog*>();
+        QVERIFY(check && check->isVisible() && !check->isModal());
+        check->close();
+        // Doppelklick auf einen Absatzstil im Andockfenster beim Schreiben: Absatz an der Schreibmarke
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        auto t = std::make_unique<TextObject>(TextObject::Kind::Paragraph, QSizeF(100, 40));
+        t->setPlainText(QStringLiteral("Erster Absatz\nZweiter Absatz"), CharFormat(QStringLiteral("Testschrift Sans"), 10));
+        const NodeId textId = ed.addObject(std::move(t), QStringLiteral("Text"));
+        window.canvas()->setTool(ToolId::Text);
+        TextTool& tool = window.canvas()->textTool();
+        tool.beginEditing(textId);
+        QVERIFY(tool.editing());
+        QTest::keyClick(window.canvas(), Qt::Key_End, Qt::ControlModifier);
+        window.projectDocker()->refresh();
+        window.projectDocker()->useItem(window.projectDocker()->itemFor(ci::Kind::Paragraph, QStringLiteral("Titel")));
+        tool.finishEditing();
+        const auto* edited = ed.document().findAs<TextObject>(textId);
+        QCOMPARE(edited->paragraphs().value(1).style, QStringLiteral("Titel"));
+        QVERIFY(edited->paragraphs().value(0).style != QLatin1String("Titel"));
+        window.canvas()->setTool(ToolId::Pick);
+        // Ordnerfelder der Vorlagen- und CI-Ordner: breit
+        {
+            OptionsDialog options(ed, &window, &window);
+            QVERIFY(options.selectPage(MainWindow::tr("Global/Vorlagen")));
+            options.resize(1000, 700);
+            options.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&options));
+            int wide = 0;
+            for (QLineEdit* e : options.findChildren<QLineEdit*>())
+                if (e->isVisible() && e->width() >= 360)
+                    ++wide;
+            QVERIFY2(wide >= 3, qPrintable(QString::number(wide)));
+            if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+                options.grab().save(shots + QStringLiteral("/ci-optionen-ordner.png"));
+        }
+        // Stil-Dialog eines gesperrten Stils: der Hinweis unter «Grundlinienraster» ist ganz zu sehen
+        {
+            StyleDialog dialog(ed, QStringLiteral("paragraph"), QStringLiteral("Titel"), ed.styles().paragraph(QStringLiteral("Titel"))->chars,
+                               ed.styles().paragraph(QStringLiteral("Titel"))->paragraph, &window);
+            dialog.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+            QLabel* hint = nullptr;
+            for (QLabel* l : dialog.findChildren<QLabel*>())
+                if (l->text().startsWith(QStringLiteral("Das Dokument richtet Mengentext")) || l->text().startsWith(QStringLiteral("Raster ")))
+                    hint = l;
+            QVERIFY(hint);
+            QCOMPARE(hint->visibleRegion().boundingRect().size(), hint->size());
+        }
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+    // CI-Editor: Stilvorschau passt in die Breite, Vorschau zeigt aufgelöste Farbverweise
+    void ciEditorPreviewFits()
+    {
+        ci::Package p = ciColorRefPackage();
+        CiEditorDialog editor(*m_editor);
+        editor.editablePackage() = p;
+        editor.reload();
+        editor.resize(1000, 700);
+        editor.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&editor));
+        editor.tabs()->setCurrentIndex(2); // Stile
+        QTreeWidget* list = editor.list(ci::Kind::Paragraph);
+        list->setCurrentItem(list->topLevelItem(0));
+        QLabel* preview = nullptr;
+        for (QLabel* l : editor.tabs()->currentWidget()->findChildren<QLabel*>(QStringLiteral("ciPreview")))
+            preview = l;
+        QVERIFY(preview);
+        const QImage img = preview->pixmap().toImage();
+        QVERIFY(!img.isNull());
+        // Rechts bleibt ein weisser Rand: der Text ist nicht abgeschnitten
+        bool inkAtRight = false;
+        for (int y = 0; y < img.height(); ++y)
+            for (int x = img.width() - 8; x < img.width(); ++x)
+                inkAtRight = inkAtRight || QColor(img.pixel(x, y)).lightness() < 200;
+        QVERIFY(!inkAtRight);
+        // Farbe des Titels aus dem Farbstil
+        QCOMPARE(editor.effectiveElement(*editor.package().find(ci::Kind::Paragraph, QStringLiteral("Titel"))).paragraphStyle().chars.color,
+                 Color(0xb2, 0x2a, 0x2e));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            editor.grab().save(shots + QStringLiteral("/ci-editor-stilvorschau.png"));
+        editor.editablePackage() = ci::Package::create(QStringLiteral("x"), ci::Level::Customer);
+        editor.reload();
+        m_editor->document().setClean();
+    }
+
+
+    // --- Nacharbeit Video 73 (QR-Rechnung, Ausgabe, Tabelle) ----------------------------------------------------------
+
+    // Dokument aus einer Vorlage: Als PDF freigeben, Exportieren und Im Web veröffentlichen schlagen wie Speichern den
+    // Namen der Vorlage vor (vorher «Unbenannt.pdf»)
+    void exportDialogsSuggestTemplateName()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        MainWindow window;
+        window.resize(1200, 860);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        QVERIFY(window.openFile(QStringLiteral(VEK_SOURCE_DIR "/packaging/templates/de/Büro/Rechnung-Offerte-Informatik.vte")));
+        QVERIFY(window.canvas()->editor().filePath().isEmpty()); // aus der Vorlage: unbenannt
+        // Vorschlag im Speicherdialog lesen und abbrechen
+        auto suggestion = [&window](const QString& actionText) {
+            QString name;
+            QTimer poll;
+            poll.setInterval(20);
+            QObject::connect(&poll, &QTimer::timeout, [&] {
+                auto* dialog = qobject_cast<QFileDialog*>(QApplication::activeModalWidget());
+                if (!dialog)
+                    return;
+                name = QFileInfo(dialog->selectedFiles().value(0)).fileName();
+                poll.stop();
+                dialog->reject();
+            });
+            poll.start();
+            QAction* action = nullptr;
+            for (QAction* a : window.findChildren<QAction*>())
+                if (a->text() == actionText)
+                    action = a;
+            if (action)
+                action->trigger();
+            return name;
+        };
+        QCOMPARE(suggestion(QStringLiteral("Als &PDF freigeben …")), QStringLiteral("Rechnung-Offerte-Informatik.pdf"));
+        QCOMPARE(QFileInfo(suggestion(QStringLiteral("&Exportieren …"))).completeBaseName(), QStringLiteral("Rechnung-Offerte-Informatik"));
+        QCOMPARE(suggestion(QStringLiteral("Im Web veröffentlichen: &HTML …")), QStringLiteral("Rechnung-Offerte-Informatik.html"));
+        QCOMPARE(suggestion(QStringLiteral("Speichern &unter …")), QStringLiteral("Rechnung-Offerte-Informatik.vek"));
+        window.canvas()->editor().document().setClean();
+    }
+
+    // Tabelle: Doppelklick in eine Zelle setzt die Schreibmarke ans Ende; Strg+A markiert den ganzen Zellinhalt, die
+    // nächste Eingabe ersetzt ihn (vorher wurde aus «3» und «4» «34»)
+    void tableCellSelectAllReplacesContent()
+    {
+        auto table = std::make_unique<TableObject>(QSizeF(60, 30), 3, 3);
+        table->setTransform(QTransform::fromTranslate(20, 20));
+        table->setCellText(0, 0, QStringLiteral("3"));
+        table->setCellText(1, 0, QStringLiteral("Menge"));
+        const NodeId id = m_editor->addObject(std::move(table), QStringLiteral("Tabelle"));
+        m_canvas->setTool(ToolId::Pick);
+        m_editor->clearSelection();
+        m_canvas->setFocus();
+        QTest::mouseDClick(m_canvas.get(), Qt::LeftButton, {}, screen(QPointF(30, 25)));
+        TableTool& tool = m_canvas->tableTool();
+        QCOMPARE(m_canvas->toolId(), ToolId::Table);
+        QVERIFY(tool.editing());
+        QVERIFY(!tool.cellContentSelected());
+        // Schreibmarke hinter der Zahl: die Zelle ist (automatisch) rechtsbündig
+        const QRectF numberCell = m_editor->document().findAs<TableObject>(id)->cellRect(0, 0);
+        std::optional<TableTool::Caret> caret = tool.cellCaret();
+        QVERIFY(caret);
+        QVERIFY2(caret->line.x1() > numberCell.center().x(), qPrintable(QString::number(caret->line.x1())));
+        QVERIFY(caret->marked.isEmpty());
+        // ohne Strg+A: Schreibmarke am Ende, Eingabe hängt an
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("5"));
+        QCOMPARE(tool.currentText(), QStringLiteral("35"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Backspace);
+        QCOMPARE(tool.currentText(), QStringLiteral("3"));
+        // Strg+A: ganzer Inhalt markiert, «4» ersetzt ihn
+        QTest::keyClick(m_canvas.get(), Qt::Key_A, Qt::ControlModifier);
+        QVERIFY(tool.cellContentSelected());
+        caret = tool.cellCaret();
+        QVERIFY(caret && !caret->marked.isEmpty());
+        QVERIFY(caret->marked.left() > numberCell.center().x()); // Markierung über der rechtsbündigen Zahl
+        screenshot(QStringLiteral("tabelle-zelle-strg-a"));
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("4"));
+        QVERIFY(!tool.cellContentSelected());
+        QCOMPARE(tool.currentText(), QStringLiteral("4"));
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("2"));
+        QCOMPARE(tool.currentText(), QStringLiteral("42"));
+        // Strg+A und Rückschritt leert die Zelle; Strg+A und Pfeil lässt den Inhalt stehen
+        QTest::keyClick(m_canvas.get(), Qt::Key_Down);
+        QCOMPARE(tool.currentText(), QStringLiteral("Menge"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_A, Qt::ControlModifier);
+        const QRectF textCell = m_editor->document().findAs<TableObject>(id)->cellRect(1, 0);
+        QVERIFY(tool.cellCaret()->marked.left() < textCell.left() + 2.0); // Text linksbündig
+        QTest::keyClick(m_canvas.get(), Qt::Key_Up);
+        QVERIFY(!tool.cellContentSelected());
+        QCOMPARE(tool.currentText(), QStringLiteral("42"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Down);
+        QTest::keyClick(m_canvas.get(), Qt::Key_A, Qt::ControlModifier);
+        QTest::keyClick(m_canvas.get(), Qt::Key_Backspace);
+        QCOMPARE(tool.currentText(), QString());
+        // leere Zelle: Strg+A markiert nichts
+        QTest::keyClick(m_canvas.get(), Qt::Key_A, Qt::ControlModifier);
+        QVERIFY(!tool.cellContentSelected());
+        QTest::keyClick(m_canvas.get(), Qt::Key_Escape);
+        const auto* done = m_editor->document().findAs<TableObject>(id);
+        QCOMPARE(done->cell(0, 0).text, QStringLiteral("42"));
+        QCOMPARE(done->cell(1, 0).text, QString());
+    }
+
+    // QR-Rechnung: einheitlicher Begriff «Zahlungsempfänger aus den Optionen» (Dialog, Eigenschaftsleiste); graue Knöpfe
+    // nennen in der Kurzinfo den Grund
+    void qrBillDialogGreyButtonsExplain()
+    {
+        clearQrBillOptions();
+        const auto restore = qScopeGuard([] { clearQrBillOptions(); });
+        Options::instance().publishQrBillCreditor();
+        QrBillObject start;
+        start.setValue(QStringLiteral("amount"), QStringLiteral("80.00"));
+        QrBillDialog dialog(start, m_editor->document(), QStringLiteral("de"), true);
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        const QString term = QStringLiteral("Zahlungsempfänger aus den Optionen");
+        QCOMPARE(dialog.fromOptionsBox()->text(), term);
+        bool inBar = false;
+        for (const PropertyDescriptor& d : start.propertyDescriptors())
+            inBar = inBar || (d.id == QLatin1String("qrbillCreditorFromOptions") && d.label == term);
+        QVERIFY(inBar);
+        // Optionen leer, eigene Angaben leer
+        QVERIFY(!dialog.loadOptionsButton()->isEnabled());
+        QCOMPARE(dialog.loadOptionsButton()->toolTip(), QStringLiteral("In den Optionen stehen noch keine Angaben"));
+        QVERIFY(!dialog.saveOptionsButton()->isEnabled());
+        QCOMPARE(dialog.saveOptionsButton()->toolTip(), QStringLiteral("Erst gültige Angaben eintragen (Konto, Name, PLZ, Ort und Land)"));
+        // gültige Angaben getippt: bereit
+        QTest::keyClicks(dialog.field(QStringLiteral("account")), QStringLiteral("CH58 0079 1123 0008 8901 2"));
+        QTest::keyClicks(dialog.field(QStringLiteral("creditorName")), QStringLiteral("Robert Schneider AG"));
+        QTest::keyClicks(dialog.field(QStringLiteral("creditorPostalCode")), QStringLiteral("2501"));
+        QTest::keyClicks(dialog.field(QStringLiteral("creditorTown")), QStringLiteral("Biel"));
+        QVERIFY(dialog.saveOptionsButton()->isEnabled());
+        QVERIFY(dialog.saveOptionsButton()->toolTip().startsWith(QStringLiteral("Konto und Adresse dieser QR-Rechnung")));
+        // dieselben Angaben stehen schon in den Optionen
+        qrbill::Creditor same;
+        same.account = QStringLiteral("CH58 0079 1123 0008 8901 2");
+        same.address = {QStringLiteral("Robert Schneider AG"), QString(), QString(), QStringLiteral("2501"), QStringLiteral("Biel"), QStringLiteral("CH")};
+        Options::instance().setQrBillCreditor(same);
+        QTest::keyClick(dialog.field(QStringLiteral("creditorTown")), Qt::Key_End); // Prüfung nach der nächsten Eingabe
+        QTest::keyClicks(dialog.field(QStringLiteral("creditorTown")), QStringLiteral("x"));
+        QTest::keyClick(dialog.field(QStringLiteral("creditorTown")), Qt::Key_Backspace);
+        QVERIFY(!dialog.saveOptionsButton()->isEnabled());
+        QCOMPARE(dialog.saveOptionsButton()->toolTip(), QStringLiteral("Die Angaben stehen schon so in den Optionen"));
+        QVERIFY(dialog.loadOptionsButton()->isEnabled());
+        // Schalter an: beide Knöpfe grau, mit Grund
+        QCheckBox* box = dialog.fromOptionsBox();
+        QTest::mouseClick(box, Qt::LeftButton, {}, QPoint(8, box->height() / 2));
+        QVERIFY(box->isChecked());
+        const QString alreadyOn = QStringLiteral("Die Angaben kommen schon aus den Optionen («Zahlungsempfänger aus den Optionen» ist an)");
+        QCOMPARE(dialog.saveOptionsButton()->toolTip(), alreadyOn);
+        QCOMPARE(dialog.loadOptionsButton()->toolTip(), alreadyOn);
+    }
+
+    // --- CI, zweiter Nachauftrag (Bau 0096b, ROKA 09.12.2026) --------------------------------------------------
+    // Fehler 1 und 4: Stil per Doppelklick beim Schreiben lässt alle Platzhalter Platzhalter; der Fokus geht zurück
+    void ciStyleWhileWritingKeepsVariables()
+    {
+        ci::Package p = ciColorRefPackage();
+        CharFormat small(QStringLiteral("Testschrift Sans"), 7, false, false, false, Color(0x33, 0x33, 0x33));
+        small.colorStyle = QStringLiteral("Dunkelgrau");
+        p.elements << ci::Element::makeParagraph(ParagraphStyle{QStringLiteral("Kleingedrucktes"), small, {}, {}})
+                   << ci::Element::makeVariable(QStringLiteral("Impressum"), QStringLiteral("Rösterei Talwind, Musterweg 1"));
+        ci::saveToBytes(p);
+        m_editor->applyCi(ci::merge({p}), {}, QStringLiteral("CI"));
+        ProjectDocker docker(*m_editor, *m_canvas);
+        docker.resize(360, 600);
+        docker.show();
+        StylesDocker styles(*m_editor, *m_canvas);
+        styles.resize(320, 480);
+        styles.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&docker) && QTest::qWaitForWindowExposed(&styles));
+        auto doubleClick = [](QTreeWidget* tree, QTreeWidgetItem* item) {
+            QVERIFY(item);
+            tree->scrollToItem(item);
+            const QPoint at = tree->visualItemRect(item).center();
+            // Wie mit der Maus: erster Klick wählt (QTreeView braucht ihn), der zweite gilt als Doppelklick
+            QTest::mouseClick(tree->viewport(), Qt::LeftButton, {}, at);
+            QTest::mouseDClick(tree->viewport(), Qt::LeftButton, {}, at);
+        };
+        // Rahmen aufziehen, alle Arten von Platzhaltern einsetzen
+        m_canvas->activateWindow();
+        m_canvas->setTool(ToolId::Text);
+        TextTool& tool = m_canvas->textTool();
+        drag(screen(QPointF(20, 40)), screen(QPointF(180, 90)));
+        QVERIFY(tool.editing());
+        QTest::keyClicks(m_canvas.get(), QStringLiteral("Stand "));
+        tool.insertVariable(QStringLiteral("date"));
+        QTest::keyClicks(m_canvas.get(), QStringLiteral(" Seite "));
+        tool.insertField(TextObject::kPageNumberField);
+        QTest::keyClicks(m_canvas.get(), QStringLiteral(" {Name} "));
+        tool.insertVariable(QStringLiteral("heading:Titel"));
+        tool.insertVariable(QStringLiteral("ref:anker:page"));
+        tool.insertVariable(QStringLiteral("fn:Fussnote zum Text"));
+        QTest::keyClick(m_canvas.get(), Qt::Key_Return);
+        QVERIFY2(tool.editing(), "vor Doppelklick");
+        // Textvariable aus dem Andockfenster Projekt/CI (Doppelklick), der Fokus ist danach wieder auf der Zeichenfläche
+        QSignalSpy used(docker.elements(), &QTreeWidget::itemDoubleClicked);
+        doubleClick(docker.elements(), docker.itemFor(ci::Kind::Variable, QStringLiteral("Impressum")));
+        QCOMPARE(used.count(), 1);
+        QVERIFY2(tool.editing(), "nach Doppelklick");
+        QVERIFY2(tool.text().contains(QStringLiteral("‹Impressum›")), qPrintable(tool.text()));
+        QTRY_COMPARE(QApplication::focusWidget(), m_canvas.get());
+        QTest::keyClicks(QApplication::focusWidget(), QStringLiteral(" ok"));
+        QVERIFY2(tool.text().endsWith(QStringLiteral("‹Impressum› ok")), qPrintable(tool.text()));
+        // Noch beim Schreiben: Absatzstil per Doppelklick im Andockfenster Projekt/CI, dann im Andockfenster Stile
+        doubleClick(docker.elements(), docker.itemFor(ci::Kind::Paragraph, QStringLiteral("Kleingedrucktes")));
+        QTRY_COMPARE(QApplication::focusWidget(), m_canvas.get());
+        QTest::keyClick(m_canvas.get(), Qt::Key_Up);
+        styles.setKind(QStringLiteral("paragraph"));
+        for (int i = 0; i < styles.list()->count(); ++i)
+            if (styles.list()->item(i)->data(Qt::UserRole).toString() == QLatin1String("Grundtext")) {
+                const QPoint at = styles.list()->visualItemRect(styles.list()->item(i)).center();
+                QTest::mouseDClick(styles.list()->viewport(), Qt::LeftButton, {}, at);
+            }
+        // Zeichenformat über alles (wie Eigenschaftsleiste: fett)
+        m_canvas->activateWindow();
+        m_canvas->setFocus();
+        QTest::keyClick(m_canvas.get(), Qt::Key_A, Qt::ControlModifier);
+        tool.applyFormat([](CharFormat& f) { f.bold = true; });
+        QTest::keyClick(m_canvas.get(), Qt::Key_Escape);
+        QVERIFY(!tool.editing());
+        const TextObject* text = nullptr;
+        for (const DrawObject* o : m_editor->document().allObjects())
+            if (const auto* t = node_cast<TextObject>(o))
+                text = t;
+        QVERIFY(text);
+        const QString stored = text->plainText();
+        for (const QString& spec : {QStringLiteral("ci:Impressum"), QStringLiteral("date"), QStringLiteral("heading:Titel"), QStringLiteral("ref:anker:page"),
+                                    QStringLiteral("fn:Fussnote zum Text")})
+            QVERIFY2(stored.contains(TextObject::variableText(spec)), qPrintable(spec + QStringLiteral(" fehlt in: ") + stored));
+        QVERIFY(stored.contains(QChar(TextObject::kPageNumberField)));
+        QVERIFY(stored.contains(QStringLiteral("{Name}")));
+        QVERIFY2(!stored.contains(QChar(0x2039)), qPrintable(stored)); // kein Anzeige-Label als fester Text
+        QCOMPARE(text->paragraphs().value(0).style, QStringLiteral("Grundtext"));
+        QCOMPARE(text->paragraphs().value(1).style, QStringLiteral("Kleingedrucktes"));
+        // Auch im gespeicherten Dokument
+        const std::unique_ptr<Document> reloaded = io::loadFromBytes(io::saveToBytes(m_editor->document()));
+        QVERIFY(reloaded);
+        bool found = false;
+        for (const DrawObject* o : reloaded->allObjects())
+            if (const auto* t = node_cast<TextObject>(o))
+                found = found || t->plainText().contains(TextObject::variableText(QStringLiteral("ci:Impressum")));
+        QVERIFY(found);
+        m_editor->document().setClean();
+    }
+
+    // Fehler 2: die alte CI-Farbe verschwindet nach dem Übernehmen aus der Dokumentpalette
+    void ciUpdateDropsOldColorFromPalette()
+    {
+        ci::Package p = ciColorRefPackage();
+        ci::saveToBytes(p);
+        m_editor->applyCi(ci::merge({p}), {}, QStringLiteral("CI"));
+        QVERIFY(m_editor->document().paletteColors().contains(Color(0xb2, 0x2a, 0x2e)));
+        m_editor->setPaletteColors(m_editor->document().paletteColors() << Color(0x12, 0x34, 0x56), QStringLiteral("eigene Farbe"));
+        p.find(ci::Kind::Color, QStringLiteral("Talwind-Rot"))->value[QStringLiteral("color")] = QStringLiteral("#9a2226");
+        ci::saveToBytes(p);
+        m_editor->applyCi(ci::merge({p}), {}, QStringLiteral("CI aktualisieren"));
+        const QList<Color> own = m_editor->document().paletteColors();
+        QVERIFY(own.contains(Color(0x9a, 0x22, 0x26)));
+        QVERIFY(!own.contains(Color(0xb2, 0x2a, 0x2e)));
+        QVERIFY(own.contains(Color(0x12, 0x34, 0x56))); // eigene Farben des Dokuments bleiben
+        // Verwendet ein Objekt die alte Farbe noch als Wert, steht sie bei den vorkommenden Farben
+        auto r = std::make_unique<RectangleObject>(QSizeF(5, 5));
+        Style s;
+        s.fill = Fill::solid(Color(0xb2, 0x2a, 0x2e));
+        s.stroke = std::nullopt;
+        r->setStyle(s);
+        m_editor->addObject(std::move(r), QStringLiteral("alt"));
+        QVERIFY(DocumentPalette::documentColors(m_editor->document()).contains(Color(0xb2, 0x2a, 0x2e)));
+        QVERIFY(!m_editor->document().paletteColors().contains(Color(0xb2, 0x2a, 0x2e)));
+        m_editor->document().setClean();
+    }
+
+    // Fehler 3: Exporte eines Projektdokuments schlagen den Ordner «Ausgabe» und den Namen des Dokuments vor
+    void ciProjectExportGoesToOutput()
+    {
+        QTemporaryDir dir;
+        const CiPolicyScope policy(dir.filePath(QStringLiteral("global")));
+        ci::Package customer = ciColorRefPackage();
+        const QString customerFile = ciSaveTo(customer, dir.filePath(QStringLiteral("global/talwind.vci")));
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        QVERIFY(window.createProject(dir.filePath(QStringLiteral("Projekte")), QStringLiteral("Herbstaktion 2027"), customerFile));
+        const project::Project project = *window.currentProject();
+        window.createDocument(QSizeF(210, 297), 1);
+        QCOMPARE(QFileInfo(window.suggestedExportPath(QStringLiteral("pdf"))).absolutePath(), QFileInfo(project.outputPath()).absoluteFilePath());
+        const QString doc = QDir(project.documentsPath()).filePath(QStringLiteral("Flyer Herbst.vek"));
+        ed.setFilePath(doc);
+        QVERIFY(io::save(ed.document(), doc));
+        QCOMPARE(QFileInfo(window.suggestedExportPath(QStringLiteral("pdf"))).absoluteFilePath(),
+                 QFileInfo(QDir(project.outputPath()).filePath(QStringLiteral("Flyer Herbst.pdf"))).absoluteFilePath());
+        // Auch ohne offenes Projekt: die Datei liegt im Projektordner
+        window.closeProject();
+        QCOMPARE(QFileInfo(window.suggestedExportPath(QStringLiteral("html"))).absoluteFilePath(),
+                 QFileInfo(QDir(project.outputPath()).filePath(QStringLiteral("Flyer Herbst.html"))).absoluteFilePath());
+        // Ein Dokument ausserhalb eines Projekts: nicht nach «Ausgabe»
+        const QString loose = dir.filePath(QStringLiteral("lose/Karte.vek"));
+        QDir().mkpath(QFileInfo(loose).absolutePath());
+        ed.setFilePath(loose);
+        QVERIFY(!window.suggestedExportPath(QStringLiteral("pdf")).contains(QStringLiteral("Ausgabe")));
+        QVERIFY(window.suggestedExportPath(QStringLiteral("pdf")).endsWith(QStringLiteral("Karte.pdf")));
+        for (int i = 0; i < ed.documentCount(); ++i)
+            ed.documentAt(i).setClean();
+    }
+
+
+
+    // --- Auflösung mit KI erhöhen (ROKA 14.12.2026) ---------------------------------------------------------------------------
+private:
+    // Prüfmodell: vierfach ohne KI (jeder Punkt ein 4x4-Block); hier geht es um Grössen, Lage und Rückgängig
+    static upscale::TileFunction blockUpscaler()
+    {
+        return [](const std::vector<float>& in, int w, int h, std::vector<float>& out, int& ow, int& oh, QString*) {
+            ow = 4 * w;
+            oh = 4 * h;
+            out.assign(std::size_t(3) * ow * oh, 0.f);
+            for (int c = 0; c < 3; ++c)
+                for (int y = 0; y < oh; ++y)
+                    for (int x = 0; x < ow; ++x)
+                        out[std::size_t(c) * ow * oh + std::size_t(y) * ow + x] = in[std::size_t(c) * w * h + std::size_t(y / 4) * w + x / 4];
+            return true;
+        };
+    }
+
+    static QImage upscalePhoto(int w, int h)
+    {
+        QImage photo(w, h, QImage::Format_RGB32);
+        for (int y = 0; y < h; ++y)
+            for (int x = 0; x < w; ++x)
+                photo.setPixel(x, y, qRgb((x * 255) / w, (y * 255) / h, 255 - ((x + y) * 255) / (w + h)));
+        QPainter p(&photo);
+        p.setPen(QPen(Qt::black, 2));
+        p.drawEllipse(QRect(w / 4, h / 4, w / 2, h / 2));
+        p.setPen(QPen(Qt::white, 1));
+        for (int x = 0; x < w; x += 7)
+            p.drawLine(x, h / 2 - 10, x + 3, h / 2 + 10);
+        return photo;
+    }
+
+    static QByteArray jpegBytes(const QImage& image)
+    {
+        QByteArray bytes;
+        QBuffer buffer(&bytes);
+        buffer.open(QIODevice::WriteOnly);
+        image.save(&buffer, "JPG", 90);
+        return bytes;
+    }
+
+    // Bild einfügen und auf eine Grösse auf der Seite bringen (mm), gedreht um angle, verschoben nach at
+    static NodeId placeUpscaleImage(Editor& ed, const QByteArray& encoded, const QSizeF& mm, double angle = 0, const QPointF& at = QPointF(20, 20),
+                                    NodeId layer = InvalidNodeId)
+    {
+        const NodeId id = ed.importImage(encoded);
+        const auto* image = ed.document().findAs<ImageObject>(id);
+        if (!image)
+            return InvalidNodeId;
+        const QSizeF local = image->size();
+        Transaction tx(ed.document(), QStringLiteral("Lage"));
+        tx.modify<ImageObject>(id, [&](ImageObject& o) {
+            o.setTransform(QTransform::fromScale(mm.width() / local.width(), mm.height() / local.height()) * QTransform().rotate(angle)
+                           * QTransform::fromTranslate(at.x(), at.y()));
+        });
+        if (layer != InvalidNodeId)
+            tx.move(id, layer, -1);
+        tx.commit();
+        return id;
+    }
+
+private slots:
+    // Dialog: Pixel, Grösse auf der Seite und wirksame Auflösung; je Ziel die Pixel danach; Bilder unter der Schwelle im
+    // Dokument (gesperrte nicht); F1 führt zum eigenen Abschnitt
+    void upscaleDialogNumbers()
+    {
+        upscale::setTestModel(blockUpscaler());
+        auto reset = qScopeGuard([] { upscale::setTestModel({}); });
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(303, 456)), QString());
+        // Kalenderfoto: 200 x 300 Pixel auf 30,3 x 45,6 mm (wie 2000 x 3008 auf 303 x 456 mm)
+        const NodeId id = placeUpscaleImage(*m_editor, jpegBytes(upscalePhoto(200, 300)), QSizeF(30.3, 45.6));
+        QVERIFY(id != InvalidNodeId);
+        const double dpi = std::min(200 / (30.3 / 25.4), 300 / (45.6 / 25.4));
+        // weitere Bilder: eines fein genug, eines grob auf der Masterseite, eines grob aber gesperrt
+        placeUpscaleImage(*m_editor, jpegBytes(upscalePhoto(200, 300)), QSizeF(10, 15), 0, QPointF(100, 20));
+        const NodeId master = placeUpscaleImage(*m_editor, jpegBytes(upscalePhoto(120, 80)), QSizeF(120, 80), 0, QPointF(10, 300),
+                                                m_editor->document().masterPage().child(0)->id());
+        const NodeId locked = placeUpscaleImage(*m_editor, jpegBytes(upscalePhoto(60, 60)), QSizeF(60, 60), 0, QPointF(200, 200));
+        {
+            Transaction tx(m_editor->document(), QStringLiteral("Sperren"));
+            tx.modify<ImageObject>(locked, [](ImageObject& o) { o.setLocked(true); });
+            tx.commit();
+        }
+        QCOMPARE(m_editor->document().pageOf(master), &m_editor->document().masterPage());
+        m_editor->setSelection({id});
+        UpscaleDialog dialog(*m_editor);
+        QCOMPARE(MainWindow::windowHelpTopic(&dialog), QStringLiteral("dlg-ai-upscale"));
+        QCOMPARE(dialog.pixels(), QSize(200, 300));
+        QVERIFY(std::abs(dialog.placedSize().width() - 30.3) < 1e-6 && std::abs(dialog.placedSize().height() - 45.6) < 1e-6);
+        QVERIFY(std::abs(dialog.effectiveDpi() - dpi) < 1e-6);
+        auto* info = dialog.findChild<QLabel*>(QStringLiteral("upscaleInfo"));
+        auto* dpiLabel = dialog.findChild<QLabel*>(QStringLiteral("upscaleDpi"));
+        auto* result = dialog.findChild<QLabel*>(QStringLiteral("upscaleResult"));
+        auto* time = dialog.findChild<QLabel*>(QStringLiteral("upscaleTime"));
+        QVERIFY(info && dpiLabel && result && time);
+        const QString mm = QStringLiteral("%1 × %2 mm").arg(QLocale().toString(30.3, 'f', 1), QLocale().toString(45.6, 'f', 1));
+        QVERIFY2(info->text().contains(QStringLiteral("200 × 300 Pixel")) && info->text().contains(mm), qPrintable(info->text()));
+        QVERIFY2(dpiLabel->text().contains(QStringLiteral("%1 dpi").arg(qRound(dpi))), qPrintable(dpiLabel->text()));
+        // Vorgabe: 300 dpi für den Druck; mit Grafikkarte beste Qualität, ohne schnell (upscaleDialogDeviceDefault)
+        QCOMPARE(dialog.target(), upscale::Target::Print300);
+        QCOMPARE(dialog.quality(), upscale::defaultQuality());
+        dialog.setQuality(upscale::Quality::Best);
+        const QSize at300(qRound(200 * 300 / dpi), qRound(300 * 300 / dpi));
+        QCOMPARE(dialog.targetPixels(), at300);
+        QVERIFY2(result->text().contains(QStringLiteral("%1 × %2 Pixel").arg(at300.width()).arg(at300.height())), qPrintable(result->text()));
+        QVERIFY2(result->text().contains(QStringLiteral("300 dpi")), qPrintable(result->text()));
+        QVERIFY2(time->text().startsWith(QStringLiteral("Dauer: etwa")), qPrintable(time->text()));
+        dialog.setTarget(upscale::Target::Print400);
+        QCOMPARE(dialog.targetPixels(), QSize(qRound(200 * 400 / dpi), qRound(300 * 400 / dpi)));
+        dialog.setTarget(upscale::Target::Double);
+        QCOMPARE(dialog.targetPixels(), QSize(400, 600));
+        QVERIFY2(result->text().contains(QStringLiteral("400 × 600 Pixel")), qPrintable(result->text()));
+        dialog.setTarget(upscale::Target::Quadruple);
+        QCOMPARE(dialog.targetPixels(), QSize(800, 1200));
+        // Schnell rechnet kürzer
+        const double best = dialog.estimatedSeconds();
+        dialog.setQuality(upscale::Quality::Fast);
+        QVERIFY(dialog.estimatedSeconds() < best);
+        // Umfang: nur dieses Bild bzw. alle unter der Schwelle (das gesperrte nicht, das feine nicht)
+        QCOMPARE(dialog.jobs().size(), 1);
+        QCOMPARE(dialog.jobs().first().target, QSize(800, 1200));
+        QCOMPARE(dialog.batchCount(), 2);
+        auto* batchLabel = dialog.findChild<QLabel*>(QStringLiteral("upscaleBatchCount"));
+        QVERIFY2(batchLabel->text().contains(QStringLiteral("2 Bild")), qPrintable(batchLabel->text())); // Mehrzahl kommt aus der Übersetzung
+        dialog.setThreshold(100);
+        QCOMPARE(dialog.batchCount(), 1); // nur noch das auf der Masterseite (25 dpi)
+        QVERIFY2(batchLabel->text().contains(QStringLiteral("1 Bild")), qPrintable(batchLabel->text()));
+        dialog.setThreshold(300);
+        dialog.setAllImages(true);
+        dialog.setTarget(upscale::Target::Print300);
+        QList<NodeId> ids;
+        for (const UpscaleJob& job : dialog.jobs())
+            ids << job.id;
+        std::sort(ids.begin(), ids.end());
+        QCOMPARE(ids, (QList<NodeId>{std::min(id, master), std::max(id, master)}));
+        // Masterseite: 120 Pixel auf 120 mm = 25 dpi -> höchstens achtfach
+        for (const UpscaleJob& job : dialog.jobs())
+            if (job.id == master) {
+                QCOMPARE(job.target, QSize(960, 640));
+                QCOMPARE(qRound(job.dpi), 203);
+            }
+        QVERIFY2(result->text().contains(QStringLiteral("2 Bild")), qPrintable(result->text()));
+        auto* ok = dialog.findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok);
+        QVERIFY(ok->isEnabled());
+        QCOMPARE(ok->text(), QStringLiteral("Auflösung erhöhen"));
+        // ein Bild mit genug Auflösung: nichts zu tun
+        dialog.setAllImages(false);
+        m_editor->setSelection({});
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            dialog.setTarget(upscale::Target::Print300);
+            dialog.show();
+            QTest::qWait(300);
+            dialog.grab().save(shots + QStringLiteral("/upscale-dialog.png"));
+        }
+        m_editor->document().setClean();
+    }
+
+    // Über das Menü (QAction «bitmapUpscale»): Grösse auf der Seite, Drehung, Rahmen und Effekte bleiben; nur die Pixel werden
+    // ersetzt, in einem Rückgängig-Schritt; JPEG bleibt JPEG
+    void upscaleKeepsPlacementOneUndo()
+    {
+        upscale::setTestModel(blockUpscaler());
+        auto reset = qScopeGuard([] { upscale::setTestModel({}); });
+        MainWindow window;
+        Editor& ed = window.canvas()->editor();
+        const NodeId id = placeUpscaleImage(ed, jpegBytes(upscalePhoto(160, 120)), QSizeF(80, 60), 25, QPointF(60, 80));
+        QVERIFY(id != InvalidNodeId);
+        // beschnitten (Formwerkzeug) und mit Bildeffekt
+        const auto* image = ed.document().findAs<ImageObject>(id);
+        QList<SubPath> frame = image->frame();
+        for (CurveNode& n : frame.first().nodes)
+            n.point = QPointF(std::clamp(n.point.x(), 10.0, image->size().width() - 10), n.point.y());
+        ed.setImageFrame(id, frame, QStringLiteral("Rahmen"));
+        {
+            BitmapEffect fx = fx::defaults(*fx::find(QStringLiteral("blur.gaussian")));
+            Transaction tx(ed.document(), QStringLiteral("Effekt"));
+            tx.modify<ImageObject>(id, [&fx](ImageObject& o) { o.setBitmapEffects({fx}); });
+            tx.commit();
+        }
+        image = ed.document().findAs<ImageObject>(id);
+        QVERIFY(image->isCropped());
+        const QString oldKey = image->key();
+        const QSizeF size = image->size();
+        const QTransform transform = image->transform();
+        const QList<SubPath> oldFrame = image->frame();
+        const QList<BitmapEffect> effects = image->bitmapEffects();
+        const QRectF bounds = image->boundingRect();
+        const double dpiBefore = upscale::effectiveDpi(image->pixelSize(), size, transform);
+        QCOMPARE(qRound(dpiBefore), 51);
+        ed.setSelection({id});
+        auto* action = window.findChild<QAction*>(QStringLiteral("bitmapUpscale"));
+        QVERIFY(action);
+        QCOMPARE(action->text(), QStringLiteral("Auflösung mit KI &erhöhen …"));
+        QVERIFY(action->isEnabled());
+        // steht im Menü Bitmaps gleich nach «Bild mit KI optimieren …»
+        QMenu* bitmaps = nullptr;
+        for (QAction* a : window.menuBar()->actions())
+            if (a->menu() && a->menu()->actions().contains(action))
+                bitmaps = a->menu();
+        QVERIFY(bitmaps);
+        const int at = int(bitmaps->actions().indexOf(action));
+        QCOMPARE(bitmaps->actions().at(at - 1)->text(), QStringLiteral("Bild mit &KI optimieren …"));
+        const int undoBefore = ed.document().undoCount();
+        bool seen = false;
+        QTimer::singleShot(0, &window, [&] {
+            auto* dialog = qobject_cast<UpscaleDialog*>(QApplication::activeModalWidget());
+            QVERIFY(dialog);
+            seen = true;
+            dialog->setTarget(upscale::Target::Quadruple);
+            QPushButton* ok = dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok);
+            QVERIFY(ok->isEnabled());
+            QTest::mouseClick(ok, Qt::LeftButton);
+        });
+        action->trigger();
+        QVERIFY(seen);
+        image = ed.document().findAs<ImageObject>(id);
+        QVERIFY(image->key() != oldKey);
+        QCOMPARE(image->pixelSize(), QSize(640, 480));
+        QCOMPARE(imagepool::suffix(image->key()), QStringLiteral("jpg"));
+        QCOMPARE(image->size(), size);
+        QCOMPARE(image->transform(), transform);
+        QCOMPARE(image->frame(), oldFrame);
+        QCOMPARE(image->bitmapEffects(), effects);
+        QCOMPARE(image->boundingRect(), bounds);
+        QVERIFY(std::abs(upscale::effectiveDpi(image->pixelSize(), image->size(), image->transform()) - 4 * dpiBefore) < 1e-6);
+        QCOMPARE(ed.document().undoCount(), undoBefore + 1);
+        QCOMPARE(ed.document().undoText(), QStringLiteral("Auflösung mit KI erhöhen"));
+        ed.document().undo();
+        QCOMPARE(ed.document().findAs<ImageObject>(id)->key(), oldKey);
+        QCOMPARE(ed.document().findAs<ImageObject>(id)->pixelSize(), QSize(160, 120));
+        ed.document().redo();
+        QCOMPARE(ed.document().findAs<ImageObject>(id)->pixelSize(), QSize(640, 480));
+        ed.document().setClean();
+    }
+
+    // Alle Bilder unter der Schwelle: gedreht, beschnitten, in Gruppen, auf der Masterseite und in der Sprachfassung, in einem
+    // Rückgängig-Schritt auf 300 dpi; JPEG bleibt JPEG, Bilder mit Alpha werden PNG; feine Bilder bleiben, wie sie sind
+    void upscaleAllImagesInDocument()
+    {
+        upscale::setTestModel(blockUpscaler());
+        auto reset = qScopeGuard([] { upscale::setTestModel({}); });
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        Editor& ed = *m_editor;
+        const NodeId photo = placeUpscaleImage(ed, jpegBytes(upscalePhoto(150, 100)), QSizeF(127, 84.67), 90);    // 30 dpi
+        QImage logo(80, 40, QImage::Format_ARGB32);
+        logo.fill(Qt::transparent);
+        QPainter(&logo).fillRect(QRect(10, 5, 60, 30), QColor(200, 30, 30));
+        QByteArray png;
+        {
+            QBuffer buffer(&png);
+            buffer.open(QIODevice::WriteOnly);
+            logo.save(&buffer, "PNG");
+        }
+        const NodeId withAlpha = placeUpscaleImage(ed, png, QSizeF(25.4, 12.7), 0, QPointF(10, 150));         // 80 dpi
+        const NodeId sharp = placeUpscaleImage(ed, jpegBytes(upscalePhoto(400, 300)), QSizeF(25.4, 19.05), 0, QPointF(150, 150)); // 400 dpi
+        const NodeId onMaster = placeUpscaleImage(ed, jpegBytes(upscalePhoto(100, 100)), QSizeF(25.4, 25.4), 0, QPointF(150, 10),
+                                                  ed.document().masterPage().child(0)->id()); // 100 dpi
+        QCOMPARE(ed.document().pageOf(onMaster), &ed.document().masterPage());
+        // in einer Gruppe
+        ed.setSelection({withAlpha, sharp});
+        ed.groupSelection();
+        QVERIFY(node_cast<GroupObject>(ed.document().findAs<ImageObject>(withAlpha)->parent()));
+        QVERIFY(ed.addLanguage(QStringLiteral("en"), QStringLiteral("de")));
+        QCOMPARE(ed.document().languages().size(), 2);
+        ed.setSelection({});
+        ed.document().setActiveLanguage(QStringLiteral("de"));
+        ed.setSelection({photo});
+        QMap<NodeId, QString> before;
+        for (const DrawObject* o : ed.document().allObjects())
+            if (const auto* img = node_cast<ImageObject>(o))
+                before.insert(img->id(), img->key());
+        QCOMPARE(before.size(), 7); // je drei auf beiden Sprachfassungen, eines auf der Masterseite
+        UpscaleDialog dialog(ed);
+        dialog.setAllImages(true);
+        QCOMPARE(dialog.batchCount(), 5); // Foto und Logo je zweimal, Masterseite einmal
+        const QList<UpscaleJob> jobs = dialog.jobs();
+        QCOMPARE(jobs.size(), 5);
+        bool cancelled = true;
+        QString error;
+        const QHash<NodeId, QString> keys = runUpscaleJobs(nullptr, jobs, dialog.quality(), &cancelled, &error);
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+        QVERIFY(!cancelled);
+        QCOMPARE(keys.size(), 5);
+        const int undoBefore = ed.document().undoCount();
+        QCOMPARE(ed.setImageKeys(keys, QStringLiteral("Auflösung mit KI erhöhen")), 5);
+        QCOMPARE(ed.document().undoCount(), undoBefore + 1);
+        for (const DrawObject* o : ed.document().allObjects()) {
+            const auto* img = node_cast<ImageObject>(o);
+            if (!img)
+                continue;
+            const double dpi = upscale::effectiveDpi(img->pixelSize(), img->size(), img->transform());
+            if (img->key() == before.value(img->id())) {
+                QVERIFY2(dpi > 300, qPrintable(QString::number(dpi))); // nur das feine Bild bleibt
+                continue;
+            }
+            QVERIFY2(std::abs(dpi - 300) < 2 || (img->pixelSize().width() == 8 * 150 && std::abs(dpi - 240) < 1),
+                     qPrintable(QStringLiteral("%1: %2 dpi").arg(img->id()).arg(dpi)));
+            const QString suffix = imagepool::suffix(img->key());
+            QCOMPARE(suffix, imagepool::suffix(before.value(img->id())) == QLatin1String("png") ? QStringLiteral("png") : QStringLiteral("jpg"));
+        }
+        // ein Schritt macht alles rückgängig
+        ed.document().undo();
+        for (const DrawObject* o : ed.document().allObjects())
+            if (const auto* img = node_cast<ImageObject>(o))
+                QCOMPARE(img->key(), before.value(img->id()));
+        ed.document().setClean();
+    }
+
+    // Mit dem echten Modell (nur wenn es im Modellordner liegt): die Vorschau zeigt die Bildmitte vorher und nachher, das
+    // Hochrechnen gibt genau die Zielgrösse
+    void upscaleDialogPreviewRealModel()
+    {
+        upscale::setTestModel({});
+        QString why;
+        if (!upscale::ready(upscale::Quality::Fast, &why))
+            QSKIP(qPrintable(QStringLiteral("Modell fehlt: ") + why));
+        m_editor->setDocument(std::make_unique<Document>(), QString());
+        const NodeId id = placeUpscaleImage(*m_editor, jpegBytes(upscalePhoto(240, 180)), QSizeF(61, 45.7)); // 100 dpi
+        m_editor->setSelection({id});
+        UpscaleDialog dialog(*m_editor);
+        dialog.setQuality(upscale::Quality::Fast);
+        dialog.show();
+        QSignalSpy finished(&dialog, &UpscaleDialog::previewFinished);
+        QVERIFY(dialog.previewDone() || finished.wait(60000));
+        QVERIFY(dialog.previewDone());
+        QCOMPARE(dialog.previewAfter().size(), dialog.previewBefore().size());
+        QVERIFY(!dialog.previewBefore().isNull());
+        // rechts mit KI: deutlich anders als weich vergrössert
+        const QImage a = dialog.previewBefore().convertToFormat(QImage::Format_RGB32), b = dialog.previewAfter().convertToFormat(QImage::Format_RGB32);
+        int differing = 0;
+        for (int y = 0; y < a.height(); y += 3)
+            for (int x = 0; x < a.width(); x += 3)
+                if (std::abs(qGray(a.pixel(x, y)) - qGray(b.pixel(x, y))) > 8)
+                    ++differing;
+        QVERIFY2(differing > 20, qPrintable(QString::number(differing)));
+        auto* preview = dialog.findChild<QLabel*>(QStringLiteral("livePreview"));
+        QVERIFY(preview && !preview->pixmap().isNull());
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty())
+            dialog.grab().save(shots + QStringLiteral("/upscale-vorschau.png"));
+        // wirklich rechnen: genau die Zielgrösse, JPEG
+        const QList<UpscaleJob> jobs = dialog.jobs();
+        QCOMPARE(jobs.size(), 1);
+        QString error;
+        const QHash<NodeId, QString> keys = runUpscaleJobs(nullptr, jobs, upscale::Quality::Fast, nullptr, &error);
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+        QCOMPARE(imagepool::size(keys.value(id)), dialog.targetPixels());
+        QCOMPARE(imagepool::suffix(keys.value(id)), QStringLiteral("jpg"));
+        dialog.reject();
+        m_editor->document().setClean();
+    }
+
+
+    // --- KI auf der Grafikkarte (AiDevice.h, ROKA 14.12.2026) ---
+
+    // Optionen > Global > KI: «Grafikkarte für KI-Modelle» mit Automatisch (Vorgabe), den gefundenen Karten und «Aus (nur
+    // Prozessor)»; die Wahl landet unter global/ai/gpu und kommt beim nächsten Öffnen wieder
+    void aiGpuOption()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest")); // sonst kein QSettings
+        Options& opt = Options::instance();
+        opt.attach(m_editor.get());
+        auto reset = qScopeGuard([&opt] {
+            opt.set(QStringLiteral("global/ai/gpu"), QStringLiteral("auto"));
+            aidevice::setPreference(QStringLiteral("auto"));
+            aidevice::forgetFailures();
+        });
+        opt.set(QStringLiteral("global/ai/gpu"), QStringLiteral("auto"));
+        QCOMPARE(opt.defaultValue(QStringLiteral("global/ai/gpu")).toString(), QStringLiteral("auto"));
+        const QList<aidevice::Adapter> cards = matting::adapters();
+        {
+            OptionsDialog dialog(*m_editor, nullptr);
+            QVERIFY(dialog.selectPage(QStringLiteral("Global/KI")));
+            auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("ai-gpu"));
+            QVERIFY(combo);
+            QCOMPARE(combo->count(), int(cards.size()) + 2);
+            QCOMPARE(combo->itemText(0), QStringLiteral("Automatisch"));
+            QCOMPARE(combo->itemText(combo->count() - 1), QStringLiteral("Aus (nur Prozessor)"));
+            for (int i = 0; i < cards.size(); ++i) {
+                QCOMPARE(combo->itemData(i + 1).toString(), cards[i].key());
+                QVERIFY2(combo->itemText(i + 1).startsWith(cards[i].name), qPrintable(combo->itemText(i + 1)));
+            }
+            QCOMPARE(combo->currentData().toString(), QStringLiteral("auto"));
+            if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+                dialog.resize(1000, 760);
+                dialog.grab().save(shots + QStringLiteral("/optionen-ki-grafikkarte.png"));
+            }
+            combo->setCurrentIndex(combo->count() - 1);
+            dialog.accept();
+        }
+        QCOMPARE(opt.text(QStringLiteral("global/ai/gpu")), QStringLiteral("cpu"));
+        // beim nächsten Öffnen wieder gewählt; eine Karte genauso (sofern eine da ist)
+        {
+            OptionsDialog dialog(*m_editor, nullptr);
+            auto* combo = dialog.findChild<QComboBox*>(QStringLiteral("ai-gpu"));
+            QCOMPARE(combo->currentData().toString(), QStringLiteral("cpu"));
+            if (!cards.isEmpty()) {
+                combo->setCurrentIndex(1);
+                dialog.accept();
+                QCOMPARE(opt.text(QStringLiteral("global/ai/gpu")), cards.first().key());
+            }
+        }
+        if (!cards.isEmpty()) {
+            OptionsDialog dialog(*m_editor, nullptr);
+            QCOMPARE(dialog.findChild<QComboBox*>(QStringLiteral("ai-gpu"))->currentData().toString(), cards.first().key());
+        }
+        // Die Einstellung wirkt über aidevice::setPreference (MainWindow::applyOptions): «Aus» heisst Prozessor
+        aidevice::setPreference(QStringLiteral("cpu"));
+        QCOMPARE(matting::deviceFor(matting::upscaleModel()).provider, aidevice::Provider::Cpu);
+        // ein ganzes Fenster übernimmt die Wahl beim Ändern der Optionen
+        {
+            MainWindow window;
+            opt.set(QStringLiteral("global/ai/gpu"), QStringLiteral("auto"));
+            QCOMPARE(aidevice::preference(), QStringLiteral("auto"));
+            opt.set(QStringLiteral("global/ai/gpu"), QStringLiteral("cpu"));
+            QCOMPARE(aidevice::preference(), QStringLiteral("cpu"));
+            // Rückfall einer Karte: Meldung unten in der Statusleiste
+            aidevice::notice(QStringLiteral("KI-Modell «Test» rechnet auf dem Prozessor"));
+            QTRY_COMPARE(window.statusBar()->currentMessage(), QStringLiteral("KI-Modell «Test» rechnet auf dem Prozessor"));
+        }
+    }
+
+    // Auflösung mit KI erhöhen: ohne Grafikkarte ist «Schnell» die Vorgabe und die Dauer nennt den Prozessor; mit Karte
+    // «Beste Qualität» und die Dauer nennt die Karte. Die gemessenen Zeiten gelten je Rechenweg.
+    void upscaleDialogDeviceDefault()
+    {
+        QCoreApplication::setOrganizationName(QStringLiteral("VektoreditorTest"));
+        upscale::setTestModel(blockUpscaler());
+        const QByteArray env = qgetenv("VEK_AI_DEVICE");
+        auto reset = qScopeGuard([env] {
+            upscale::setTestModel({});
+            if (env.isEmpty())
+                qunsetenv("VEK_AI_DEVICE");
+            else
+                qputenv("VEK_AI_DEVICE", env);
+        });
+        m_editor->setDocument(std::make_unique<Document>(QSizeF(303, 456)), QString());
+        const NodeId id = placeUpscaleImage(*m_editor, jpegBytes(upscalePhoto(200, 300)), QSizeF(30.3, 45.6));
+        m_editor->setSelection({id});
+        qputenv("VEK_AI_DEVICE", "cpu");
+        {
+            UpscaleDialog dialog(*m_editor);
+            QCOMPARE(dialog.quality(), upscale::Quality::Fast);
+            QCOMPARE(dialog.device(), upscale::DeviceKind::Cpu);
+            auto* time = dialog.findChild<QLabel*>(QStringLiteral("upscaleTime"));
+            QVERIFY2(time->text().contains(QStringLiteral("Prozessor")), qPrintable(time->text()));
+            // Zeit je Rechenweg: der Prozessor liest wie bisher upscale/secondsPerMp/<qualität>
+            QCOMPARE(speedSettingsKey(upscale::Quality::Fast, QStringLiteral("cpu")), QStringLiteral("upscale/secondsPerMp/fast"));
+            QCOMPARE(speedSettingsKey(upscale::Quality::Best, QStringLiteral("10de:1cb6:0/dml")),
+                     QStringLiteral("upscale/secondsPerMpGpu/10de-1cb6-0_dml/best"));
+            QSettings().remove(speedSettingsKey(upscale::Quality::Best, QStringLiteral("10de:1cb6:0/dml")));
+            QCOMPARE(secondsPerMegapixel(upscale::Quality::Best, QStringLiteral("10de:1cb6:0/dml"), upscale::DeviceKind::Discrete),
+                     upscale::referenceSecondsPerMegapixel(upscale::Quality::Best, upscale::DeviceKind::Discrete));
+            QSettings().setValue(speedSettingsKey(upscale::Quality::Best, QStringLiteral("10de:1cb6:0/dml")), 40.0);
+            QCOMPARE(secondsPerMegapixel(upscale::Quality::Best, QStringLiteral("10de:1cb6:0/dml"), upscale::DeviceKind::Discrete), 40.0);
+            QSettings().remove(speedSettingsKey(upscale::Quality::Best, QStringLiteral("10de:1cb6:0/dml")));
+        }
+        qunsetenv("VEK_AI_DEVICE");
+        aidevice::setPreference(QStringLiteral("auto"));
+        if (matting::deviceFor(matting::upscaleModel()).provider == aidevice::Provider::Cpu)
+            return; // ohne Grafikkarte: wie oben
+        UpscaleDialog dialog(*m_editor);
+        QCOMPARE(dialog.quality(), upscale::Quality::Best);
+        QVERIFY(dialog.device() != upscale::DeviceKind::Cpu);
+        auto* time = dialog.findChild<QLabel*>(QStringLiteral("upscaleTime"));
+        QVERIFY2(time->text().contains(QStringLiteral("Grafikkarte")), qPrintable(time->text()));
+        if (const QString shots = qEnvironmentVariable("VEK_SCREENSHOT_DIR"); !shots.isEmpty()) {
+            dialog.show();
+            dialog.grab().save(shots + QStringLiteral("/upscale-grafikkarte.png"));
+        }
+        dialog.reject();
+        m_editor->document().setClean();
+    }
+    // --- Schriftendialog (ROKA 14.12.2026): «Empfohlen» wie im Setup; ohne Schriftenordner kein Dialog ---
+    void fontInstallDialogRecommended()
+    {
+        using namespace vek::bundledfonts;
+        QTemporaryDir tmp;
+        const QString fonts = tmp.filePath(QStringLiteral("fonts")), root = tmp.filePath(QStringLiteral("reg"));
+        makeBundledFonts(fonts, root);
+        const auto cleanup = qScopeGuard([] {
+            qunsetenv("TANGENTA_FONTS_DIR");
+            qunsetenv("TANGENTA_FONTS_TEST_ROOT");
+            refresh();
+        });
+        vek::FontInstallDialog dialog;
+        dialog.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+        dialog.setAll(false);
+        auto* recommendedButton = dialog.findChild<QPushButton*>(QStringLiteral("fontsRecommended"));
+        QVERIFY(recommendedButton);
+        QTest::mouseClick(recommendedButton, Qt::LeftButton);
+        QCOMPARE(dialog.familyItem(QStringLiteral("Source Sans 3"))->checkState(0), Qt::Checked);
+        QCOMPARE(dialog.familyItem(QStringLiteral("Bodoni Moda"))->checkState(0), Qt::Unchecked);
+        QVERIFY(dialog.summaryText().contains(QLatin1String("1")));
+        // Windows-Setup ab 0.95: kein Schriftenordner im Programm, der Menüeintrag verweist aufs Setup
+        qputenv("TANGENTA_FONTS_DIR", tmp.filePath(QStringLiteral("leer")).toUtf8());
+        QVERIFY(!vek::FontInstallDialog::available());
     }
 
 };

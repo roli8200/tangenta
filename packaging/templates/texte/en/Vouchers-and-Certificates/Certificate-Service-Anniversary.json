@@ -1,0 +1,420 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Gutscheine-und-Urkunden/Urkunde-Dienstjubilaeum.vte",
+ "sourceHash": "c482e82f2b4873b0",
+ "language": "en",
+ "title": {
+  "source": "Urkunde Dienstjubiläum",
+  "translation": "Service anniversary certificate"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 13 pt Sperrung 520 #1b2a4a"
+   ],
+   "source": [
+    "URKUNDE"
+   ],
+   "translation": [
+    "CERTIFICATE"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Anlass",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 12.5 pt Sperrung 520 #1b2a4a"
+   ],
+   "source": [
+    "JAHRE TREUE"
+   ],
+   "translation": [
+    "YEARS OF LOYALTY"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Widmung",
+   "info": "Grafiktext",
+   "runs": [
+    "EB Garamond 15 pt kursiv #2a2f3a"
+   ],
+   "source": [
+    "Mit Dank und Anerkennung für"
+   ],
+   "translation": [
+    "With thanks and appreciation to"
+   ]
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Cinzel 27 pt #1b2a4a"
+   ],
+   "source": [
+    "Margrit Steiner"
+   ],
+   "translation": [
+    "Margrit Steiner"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Text",
+   "info": "Mengentext 184×24 mm",
+   "runs": [
+    "EB Garamond 12.5 pt #2a2f3a"
+   ],
+   "source": [
+    "Seit 25 Jahren tragen Sie mit Ihrem Wissen, Ihrer Verlässlichkeit und Ihrer Freundlichkeit zum Erfolg der Mühlebach Maschinenbau AG bei. Für Ihre Treue und Ihren grossen Einsatz danken wir Ihnen von Herzen."
+   ],
+   "translation": [
+    "For 25 years you have contributed to the success of Mühlebach Engineering Ltd with your knowledge, reliability and kindness. We thank you wholeheartedly for your loyalty and great commitment."
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Ort und Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "EB Garamond 11.5 pt #2a2f3a"
+   ],
+   "source": [
+    "Seeberg, [D]. [MMM] [YYYY]"
+   ],
+   "translation": [
+    "Seeberg, [D] [MMM] [YYYY]"
+   ],
+   "placeholders": [
+    "[D]",
+    "[MMM]",
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Unterschrift Name",
+   "info": "Grafiktext",
+   "runs": [
+    "EB Garamond 11.5 pt #2a2f3a"
+   ],
+   "source": [
+    "Hans Mühlebach"
+   ],
+   "translation": [
+    "Hans Mühlebach"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Unterschrift Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "EB Garamond 10 pt kursiv #5d6472"
+   ],
+   "source": [
+    "Präsident des Verwaltungsrates"
+   ],
+   "translation": [
+    "Chairman of the Board"
+   ]
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Unterschrift Name",
+   "info": "Grafiktext",
+   "runs": [
+    "EB Garamond 11.5 pt #2a2f3a"
+   ],
+   "source": [
+    "Claudia Rüegg"
+   ],
+   "translation": [
+    "Claudia Rüegg"
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Urkunde",
+   "object": "Unterschrift Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "EB Garamond 10 pt kursiv #5d6472"
+   ],
+   "source": [
+    "Geschäftsführerin"
+   ],
+   "translation": [
+    "Managing Director"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Urkunde",
+   "kind": "name",
+   "page": 1,
+   "source": "Urkunde",
+   "translation": "Certificate",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Frame",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rahmen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen aussen",
+   "translation": "Outer frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Goldband",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldband",
+   "translation": "Gold band",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Diamond",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Raute innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute innen",
+   "translation": "Inner diamond",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Decorative line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Raute Mitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute Mitte",
+   "translation": "Centre diamond",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zierzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierzahl",
+   "translation": "Ornamental number",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anlass",
+   "kind": "name",
+   "page": 1,
+   "source": "Anlass",
+   "translation": "Occasion",
+   "info": "Text"
+  },
+  {
+   "key": "name/Widmung",
+   "kind": "name",
+   "page": 1,
+   "source": "Widmung",
+   "translation": "Dedication",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ort und Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Ort und Datum",
+   "translation": "Place and date",
+   "info": "Text"
+  },
+  {
+   "key": "name/Prägesiegel",
+   "kind": "name",
+   "page": 1,
+   "source": "Prägesiegel",
+   "translation": "Embossed seal",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rosettenrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Rosettenrand",
+   "translation": "Rosette edge",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Siegel innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Siegel innen",
+   "translation": "Inner seal",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Ring fein",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring fein",
+   "translation": "Thin ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Star",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Dot",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Linie Unterschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Unterschrift",
+   "translation": "Signature line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Unterschrift Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterschrift Name",
+   "translation": "Signatory name",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Unterschrift Funktion",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterschrift Funktion",
+   "translation": "Signatory function",
+   "info": "Text (2×)"
+  }
+ ]
+}

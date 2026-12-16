@@ -1,0 +1,434 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Karten/Fotostreifen-Fotobox.vte",
+ "sourceHash": "1d6e26c6e5488da0",
+ "language": "it",
+ "title": {
+  "source": "Fotostreifen für die Fotobox (2 Varianten)",
+  "translation": "Strisce fotografiche per photo booth (2 varianti)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hochzeit",
+   "object": "Namen",
+   "info": "Grafiktext",
+   "runs": [
+    "Yellowtail 17 pt #a8842f"
+   ],
+   "source": [
+    "Laura & David"
+   ],
+   "translation": [
+    "Giulia & Matteo"
+   ],
+   "style": "Namen"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hochzeit",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 6.2 pt fett Sperrung 220 #4a4237"
+   ],
+   "source": [
+    "18. SEPTEMBER 2027"
+   ],
+   "translation": [
+    "18 SETTEMBRE 2027"
+   ],
+   "style": "Datum"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hochzeit",
+   "object": "Dank",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 5.6 pt #4a4237"
+   ],
+   "source": [
+    "Danke, dass ihr mit uns feiert"
+   ],
+   "translation": [
+    "Grazie di festeggiare con noi"
+   ],
+   "style": "Dank"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hochzeit",
+   "object": "Namen",
+   "info": "Grafiktext",
+   "runs": [
+    "Yellowtail 17 pt #a8842f"
+   ],
+   "source": [
+    "Laura & David"
+   ],
+   "translation": [
+    "Giulia & Matteo"
+   ],
+   "style": "Namen"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hochzeit",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 6.2 pt fett Sperrung 220 #4a4237"
+   ],
+   "source": [
+    "18. SEPTEMBER 2027"
+   ],
+   "translation": [
+    "18 SETTEMBRE 2027"
+   ],
+   "style": "Datum"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hochzeit",
+   "object": "Dank",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 5.6 pt #4a4237"
+   ],
+   "source": [
+    "Danke, dass ihr mit uns feiert"
+   ],
+   "translation": [
+    "Grazie di festeggiare con noi"
+   ],
+   "style": "Dank"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Geburtstag",
+   "object": "Namen",
+   "info": "Grafiktext",
+   "runs": [
+    "Yellowtail 17 pt #ff5d8f"
+   ],
+   "source": [
+    "Lena wird 30!"
+   ],
+   "translation": [
+    "Lena fa 30 anni!"
+   ],
+   "style": "Namen"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Geburtstag",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 6.2 pt fett Sperrung 220 #1d3557"
+   ],
+   "source": [
+    "6. MÄRZ 2027"
+   ],
+   "translation": [
+    "6 MARZO 2027"
+   ],
+   "style": "Datum"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Geburtstag",
+   "object": "Dank",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 5.6 pt #1d3557"
+   ],
+   "source": [
+    "Danke fürs Mitfeiern"
+   ],
+   "translation": [
+    "Grazie per la festa"
+   ],
+   "style": "Dank"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Geburtstag",
+   "object": "Namen",
+   "info": "Grafiktext",
+   "runs": [
+    "Yellowtail 17 pt #ff5d8f"
+   ],
+   "source": [
+    "Lena wird 30!"
+   ],
+   "translation": [
+    "Lena fa 30 anni!"
+   ],
+   "style": "Namen"
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Geburtstag",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 6.2 pt fett Sperrung 220 #1d3557"
+   ],
+   "source": [
+    "6. MÄRZ 2027"
+   ],
+   "translation": [
+    "6 MARZO 2027"
+   ],
+   "style": "Datum"
+  },
+  {
+   "key": "text/161/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Geburtstag",
+   "object": "Dank",
+   "info": "Grafiktext",
+   "runs": [
+    "Outfit 5.6 pt #1d3557"
+   ],
+   "source": [
+    "Danke fürs Mitfeiern"
+   ],
+   "translation": [
+    "Grazie per la festa"
+   ],
+   "style": "Dank"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hochzeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Hochzeit",
+   "translation": "Matrimonio",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Striscia",
+   "info": "Ebene, Rechteck (6×)"
+  },
+  {
+   "key": "name/Streifen Hochzeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen Hochzeit",
+   "translation": "Striscia matrimonio",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "names/Foto {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Foto {}",
+   "translation": "Foto {}",
+   "info": "Namensmuster für 12 Objekte (Foto 1 … Foto 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Goldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldlinie",
+   "translation": "Linea dorata",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Linea decorativa",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Cuore",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Namen",
+   "kind": "name",
+   "page": 1,
+   "source": "Namen",
+   "translation": "Nomi",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Data",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Dank",
+   "kind": "name",
+   "page": 1,
+   "source": "Dank",
+   "translation": "Ringraziamento",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen",
+   "translation": "Cornice dorata",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Schnittlinie (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie (nicht drucken)",
+   "translation": "Linea di taglio (non stampare)",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Geburtstag",
+   "kind": "name",
+   "page": 2,
+   "source": "Geburtstag",
+   "translation": "Compleanno",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Streifen Geburtstag",
+   "kind": "name",
+   "page": 2,
+   "source": "Streifen Geburtstag",
+   "translation": "Striscia compleanno",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Konfetti",
+   "kind": "name",
+   "page": 2,
+   "source": "Konfetti",
+   "translation": "Coriandoli",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 2,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (50×)"
+  },
+  {
+   "key": "name/Streifen Konfetti",
+   "kind": "name",
+   "page": 2,
+   "source": "Streifen Konfetti",
+   "translation": "Striscia di coriandoli",
+   "info": "Rechteck (42×)"
+  },
+  {
+   "key": "name/Fotorahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Fotorahmen",
+   "translation": "Cornice foto",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Feld Fusszeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld Fusszeile",
+   "translation": "Riquadro in basso",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 2,
+   "source": "Stern",
+   "translation": "Stella",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "style/paragraph/Namen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Namen",
+   "translation": "Nomi"
+  },
+  {
+   "key": "style/paragraph/Datum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Datum",
+   "translation": "Data"
+  },
+  {
+   "key": "style/paragraph/Dank",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Dank",
+   "translation": "Ringraziamento"
+  }
+ ]
+}

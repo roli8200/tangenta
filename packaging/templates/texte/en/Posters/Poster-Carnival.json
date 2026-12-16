@@ -1,0 +1,586 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Fasnacht.vte",
+  "sourceHash": "b24f1e17bb53900f",
+  "language": "en",
+  "title": {
+    "source": "Plakat Fasnacht",
+    "translation": "Carnival poster (Fasnacht)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 16 pt fett Sperrung 380 #27C4E0"
+      ],
+      "source": [
+        "GUGGEN · UMZUG · MASKENBALL"
+      ],
+      "translation": [
+        "BANDS · PARADE · MASKED BALL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel Schatten",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 150 pt #E4247D"
+      ],
+      "source": [
+        "FASNACHT"
+      ],
+      "translation": [
+        "CARNIVAL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 150 pt #FFD23F"
+      ],
+      "source": [
+        "FASNACHT"
+      ],
+      "translation": [
+        "CARNIVAL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort und Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 30 pt Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "TALWIL [YYYY]"
+      ],
+      "translation": [
+        "TALWIL [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 19 pt #FFFFFF"
+      ],
+      "source": [
+        "SCHMUTZIGER DONNERSTAG 4. BIS GÜDISDIENSTAG 9. FEBRUAR"
+      ],
+      "translation": [
+        "FAT THURSDAY 4 TO SHROVE TUESDAY 9 FEBRUARY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit DO 05.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 15 pt #FFD23F"
+      ],
+      "source": [
+        "DO 05.00"
+      ],
+      "translation": [
+        "THU 05:00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Chesslete – Tagwache mit Pauken",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Chesslete – Tagwache mit Pauken"
+      ],
+      "translation": [
+        "Dawn wake-up parade with drums"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit DO 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 15 pt #FFD23F"
+      ],
+      "source": [
+        "DO 14.00"
+      ],
+      "translation": [
+        "THU 14:00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kinderumzug & Konfettischlacht",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kinderumzug & Konfettischlacht"
+      ],
+      "translation": [
+        "Children’s parade & confetti battle"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit SA 19.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 15 pt #FFD23F"
+      ],
+      "source": [
+        "SA 19.00"
+      ],
+      "translation": [
+        "SAT 19:00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Monsterkonzert der Guggen",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Monsterkonzert der Guggen"
+      ],
+      "translation": [
+        "Guggen monster concert"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit SO 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 15 pt #FFD23F"
+      ],
+      "source": [
+        "SO 14.00"
+      ],
+      "translation": [
+        "SUN 14:00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Grosser Fasnachtsumzug",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Grosser Fasnachtsumzug"
+      ],
+      "translation": [
+        "Grand carnival parade"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit MO 20.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 15 pt #FFD23F"
+      ],
+      "source": [
+        "MO 20.00"
+      ],
+      "translation": [
+        "MON 20:00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Maskenball im Festzelt",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Maskenball im Festzelt"
+      ],
+      "translation": [
+        "Masked ball in the marquee"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit DI 22.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 15 pt #FFD23F"
+      ],
+      "source": [
+        "DI 22.00"
+      ],
+      "translation": [
+        "TUE 22:00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Uslumpete auf dem Dorfplatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 13.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Uslumpete auf dem Dorfplatz"
+      ],
+      "translation": [
+        "Grand finale on the square"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Rubik 11.5 pt #FFE3F0"
+      ],
+      "source": [
+        "Fasnachtsgesellschaft Talwil · Plaketten-Verkauf in allen Beizen · fasnacht-talwil.ch"
+      ],
+      "translation": [
+        "Talwil Carnival Society · Badges on sale in all local pubs · carnival-talwil.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Illustration Larven",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Larven",
+      "translation": "Masks illustration",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Gradient top",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Konfetti",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti",
+      "translation": "Confetti",
+      "info": "Gruppe, Ellipse, Rechteck (31×)"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Header line",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Schatten",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Schatten",
+      "translation": "Title shadow",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort und Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort und Jahr",
+      "translation": "Place and year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programmband",
+      "kind": "name",
+      "page": 1,
+      "source": "Programmband",
+      "translation": "Programme band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kante",
+      "kind": "name",
+      "page": 1,
+      "source": "Kante",
+      "translation": "Edge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeit DO 05.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit DO 05.00",
+      "translation": "Time THU 05:00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Chesslete – Tagwache mit Pauken",
+      "kind": "name",
+      "page": 1,
+      "source": "Chesslete – Tagwache mit Pauken",
+      "translation": "Dawn wake-up parade with drums",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit DO 14.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit DO 14.00",
+      "translation": "Time THU 14:00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kinderumzug & Konfettischlacht",
+      "kind": "name",
+      "page": 1,
+      "source": "Kinderumzug & Konfettischlacht",
+      "translation": "Children’s parade & confetti battle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit SA 19.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit SA 19.00",
+      "translation": "Time SAT 19:00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monsterkonzert der Guggen",
+      "kind": "name",
+      "page": 1,
+      "source": "Monsterkonzert der Guggen",
+      "translation": "Guggen monster concert",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit SO 14.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit SO 14.00",
+      "translation": "Time SUN 14:00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Grosser Fasnachtsumzug",
+      "kind": "name",
+      "page": 1,
+      "source": "Grosser Fasnachtsumzug",
+      "translation": "Grand carnival parade",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit MO 20.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit MO 20.00",
+      "translation": "Time MON 20:00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Maskenball im Festzelt",
+      "kind": "name",
+      "page": 1,
+      "source": "Maskenball im Festzelt",
+      "translation": "Masked ball in the marquee",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit DI 22.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit DI 22.00",
+      "translation": "Time TUE 22:00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Uslumpete auf dem Dorfplatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Uslumpete auf dem Dorfplatz",
+      "translation": "Grand finale on the square",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Programm Zeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Zeit",
+      "translation": "Programme time"
+    },
+    {
+      "key": "style/paragraph/Programm Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Text",
+      "translation": "Programme text"
+    }
+  ]
+}

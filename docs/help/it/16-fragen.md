@@ -162,6 +162,23 @@ Ripristinare solo le scorciatoie è più semplice: **Strumenti > Opzioni > Area 
 
 Su Windows, i tipi di file si associano sotto **Strumenti > Opzioni > Globale > Filtri > Associa**. Un segno di spunta su "VEK (TANGENTA)" rende TANGENTA il programma predefinito per i file `.vek`. SVG, NEF e PNG compaiono in Esplora risorse sotto "Apri con" senza sostituire il programma predefinito esistente. Su macOS e Linux, il pacchetto dell'applicazione o il file desktop assegna i tipi di file.
 
+### Esplora risorse non mostra l'anteprima dei file .vek?
+
+Su Windows il setup configura le miniature e il riquadro di anteprima (in Esplora risorse `Alt+P`) per i disegni `.vek` e i modelli `.vte`. Entrambi mostrano l'immagine di anteprima che TANGENTA scrive nel file al salvataggio. I file senza immagine di anteprima, ad esempio quelli generati da script, mostrano nel riquadro di anteprima «Nessuna anteprima salvata»; aprirli e salvarli una volta con TANGENTA.
+
+### Quali opzioni della riga di comando esistono?
+
+`tangenta --help` mostra le opzioni senza aprire una finestra:
+
+| Comando | Effetto |
+|---|---|
+| `tangenta file …` | apre i file (anche i link `tangenta:`) |
+| `tangenta --mcp` o `--mcp=PORT` | attiva l'[interfaccia MCP](09-ki.md#dlg-mcp) |
+| `tangenta --template-refresh …` | strumento per i modelli: ricalcola l'immagine di anteprima, scrive un rapporto; senza finestra |
+| `tangenta --install-fonts`, `--remove-fonts`, `--apply-fonts` | installa o rimuove i font (per il setup) |
+
+TANGENTA segnala un'opzione sconosciuta e si chiude, invece di interpretarla come nome di file.
+
 ### Si possono aprire file CorelDRAW?
 
 Sì. **File > Apri …** legge i file CDR e CMX come curve e testo modificabili. Vedere [File](12-dateien.md#cdr).

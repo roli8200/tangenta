@@ -59,6 +59,17 @@ QSizeF pageSize(const Canvas& canvas, int index)
     return doc(canvas).page(std::clamp(index, 0, doc(canvas).pageCount() - 1)).size();
 }
 
+// 3D-Objekte vorab in Ausgabeauflösung rechnen (Fortschritt mit «Abbrechen»); false = abgebrochen oder Fehler
+bool prepare3D(const Canvas& canvas, const QList<int>& pages, double pxPerMm, output3d::Device device, QString* error,
+               const QList<NodeId>& only = {})
+{
+    auto& c = const_cast<Canvas&>(canvas);
+    c.setRenderFilter(only);
+    const bool ok = canvas.prepare3DOutput(pages, pxPerMm, device, error);
+    c.setRenderFilter({});
+    return ok;
+}
+
 QPageLayout layoutFor(const QSizeF& mm)
 {
     // Papier immer hochkant angeben, die Ausrichtung dreht es (sonst tauscht Qt Querformat zurück)
@@ -166,6 +177,19 @@ bool print(const Canvas& canvas, QPrinter& printer, const QList<int>& pages, QSt
     const bool fit = !Options::instance().flag(QStringLiteral("global/print/pageSize"));
     if (!fit)
         applyPrinterPaper(printer, imp.sheetSize);
+    {
+        double fitScale = 1.0;
+        if (fit) {
+            const QRectF paper = printer.pageLayout().fullRect(QPageLayout::Millimeter);
+            fitScale = std::min({1.0, paper.width() / imp.sheetSize.width(), paper.height() / imp.sheetSize.height()});
+        }
+        QList<int> indexes;
+        for (const Sheet& sheet : imp.sheets)
+            for (const auto& [index, origin] : sheet.pages)
+                indexes << index;
+        if (!prepare3D(canvas, indexes, printer.resolution() / 25.4 * fitScale, output3d::Device::Printer, error))
+            return false;
+    }
     QPainter p;
     if (!p.begin(&printer)) {
         setError(error, QObject::tr("Der Drucker lässt sich nicht öffnen."));
@@ -301,6 +325,9 @@ QString sideInfo(const QString& title, int sheet, int sheets, bool back)
 bool paintImposed(const Canvas& canvas, QPagedPaintDevice& device, const impose::Result& result, const QList<int>& pages, const QString& title,
                   double resolution, QString* error)
 {
+    if (!prepare3D(canvas, pages, resolution / 25.4, dynamic_cast<QPdfWriter*>(&device) ? output3d::Device::Vector : output3d::Device::Printer,
+                   error))
+        return false;
     QPainter p;
     if (!p.begin(&device)) {
         setError(error, QObject::tr("Die Ausgabe lässt sich nicht öffnen."));
@@ -485,6 +512,8 @@ bool exportPdf(const Canvas& canvas, const QString& path, const QList<int>& page
         setError(error, QObject::tr("Keine Seiten zum Exportieren."));
         return false;
     }
+    if (!prepare3D(canvas, pages, 600.0 / 25.4, output3d::Device::Vector, error))
+        return false;
     QPdfWriter writer(path);
     writer.setResolution(600);
     writer.setCreator(QStringLiteral("TANGENTA"));
@@ -517,6 +546,8 @@ bool exportBitmap(const Canvas& canvas, const QString& path, int page, double dp
         setError(error, QObject::tr("Das Bild wäre mit %1 x %2 Pixeln zu gross.").arg(size.width()).arg(size.height()));
         return false;
     }
+    if (!prepare3D(canvas, {page}, pxPerMm, output3d::Device::Image, error))
+        return false;
     QImage image(size, QImage::Format_ARGB32_Premultiplied);
     const QByteArray format = QFileInfo(path).suffix().toLower().toLatin1();
     const bool alpha = transparent && (format == "png" || format == "tif" || format == "tiff" || format == "webp");
@@ -584,6 +615,8 @@ QImage renderImage(const Canvas& canvas, const ExportOptions& options, QString* 
         setError(error, QObject::tr("Das Bild wäre mit %1 x %2 Pixeln zu gross.").arg(size.width()).arg(size.height()));
         return {};
     }
+    if (!prepare3D(canvas, {options.page}, pxPerMm, output3d::Device::Image, error, options.only))
+        return {};
     QImage image(size, QImage::Format_ARGB32_Premultiplied);
     image.fill(options.transparent ? Qt::transparent : Qt::white);
     image.setDotsPerMeterX(int(std::lround(pxPerMm * 1000.0)));
@@ -686,6 +719,8 @@ bool exportPdf(const Canvas& canvas, const QString& path, const ExportOptions& o
         return exportPdf(canvas, path, options.pages.isEmpty() ? QList<int>{options.page} : options.pages, error);
     // Nur markierte Objekte: eine Seite in der Grösse ihres Rechtecks
     const QRectF area = exportArea(canvas, options);
+    if (!prepare3D(canvas, {options.page}, 1200.0 / 25.4, output3d::Device::Vector, error, options.only))
+        return false;
     QPdfWriter writer(path);
     writer.setCreator(QStringLiteral("TANGENTA"));
     writer.setResolution(1200);
@@ -704,6 +739,8 @@ QByteArray areaSvg(const Canvas& canvas, const ExportOptions& options)
 {
     const QRectF area = exportArea(canvas, options);
     const double pxPerMm = 96.0 / 25.4;
+    if (!prepare3D(canvas, {options.page}, pxPerMm, output3d::Device::Vector, nullptr, options.only))
+        return {};
     QBuffer buffer;
     buffer.open(QIODevice::WriteOnly);
     QSvgGenerator gen;
@@ -722,6 +759,9 @@ QByteArray areaSvg(const Canvas& canvas, const ExportOptions& options)
 
 bool exportSvg(const Canvas& canvas, const QString& path, const ExportOptions& options, QString* error)
 {
+    // 3D-Objekte vorab (Abbrechen: keine Datei)
+    if (!prepare3D(canvas, {options.page}, 96.0 / 25.4, output3d::Device::Vector, error, options.only))
+        return false;
     QFile f(path);
     if (!f.open(QIODevice::WriteOnly) || f.write(areaSvg(canvas, options)) < 0) {
         setError(error, f.errorString());
@@ -969,6 +1009,9 @@ QByteArray areaEps(const Canvas& canvas, const ExportOptions& options)
 
 bool exportEps(const Canvas& canvas, const QString& path, const ExportOptions& options, QString* error)
 {
+    // 3D-Objekte vorab (Abbrechen: keine Datei)
+    if (!prepare3D(canvas, {options.page}, 72.0 / 25.4, output3d::Device::Vector, error, options.only))
+        return false;
     QFile f(path);
     if (!f.open(QIODevice::WriteOnly) || f.write(areaEps(canvas, options)) < 0) {
         setError(error, f.errorString());
@@ -1516,6 +1559,9 @@ QByteArray areaDxf(const Canvas& canvas, const ExportOptions& options, QList<std
 
 bool exportDxf(const Canvas& canvas, const QString& path, const ExportOptions& options, QString* error)
 {
+    // 3D-Objekte vorab (Abbrechen: keine Datei)
+    if (!prepare3D(canvas, {options.page}, 72.0 / 25.4, output3d::Device::Vector, error, options.only))
+        return false;
     QList<std::pair<QString, QImage>> images;
     const QByteArray data = areaDxf(canvas, options, &images, QFileInfo(path).completeBaseName());
     QFile f(path);
@@ -1681,6 +1727,8 @@ QByteArray pageSvg(const Canvas& canvas, int page)
     const QSizeF mm = pageSize(canvas, page);
     // 96 dpi wie im Web; QSvgGenerator schreibt Breite/Höhe in mm aus der Auflösung
     const double pxPerMm = 96.0 / 25.4;
+    if (!prepare3D(canvas, {page}, pxPerMm, output3d::Device::Vector, nullptr))
+        return {};
     QBuffer buffer;
     buffer.open(QIODevice::WriteOnly);
     QSvgGenerator gen;
@@ -1699,6 +1747,8 @@ QByteArray pageSvg(const Canvas& canvas, int page)
 
 bool exportSvg(const Canvas& canvas, const QString& path, int page, QString* error)
 {
+    if (!prepare3D(canvas, {page}, 96.0 / 25.4, output3d::Device::Vector, error))
+        return false;
     QFile f(path);
     if (!f.open(QIODevice::WriteOnly) || f.write(pageSvg(canvas, page)) < 0) {
         setError(error, f.errorString());
@@ -1710,6 +1760,13 @@ bool exportSvg(const Canvas& canvas, const QString& path, int page, QString* err
 bool exportHtml(const Canvas& canvas, const QString& path, const QString& title, QString* error)
 {
     const int count = doc(canvas).pageCount();
+    {
+        QList<int> all;
+        for (int i = 0; i < count; ++i)
+            all << i;
+        if (!prepare3D(canvas, all, 96.0 / 25.4, output3d::Device::Vector, error))
+            return false;
+    }
     QString html;
     html += QStringLiteral("<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n<meta charset=\"utf-8\">\n"
                            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>%1</title>\n"

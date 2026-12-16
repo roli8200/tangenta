@@ -1,0 +1,657 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Vernissage.vte",
+  "sourceHash": "50381dced5e737b4",
+  "language": "fr",
+  "title": {
+    "source": "Vernissage-Einladung",
+    "translation": "Invitation – Vernissage"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 6.5 pt fett Sperrung 260 #B9772F"
+      ],
+      "source": [
+        "VERNISSAGE"
+      ],
+      "translation": [
+        "VERNISSAGE"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Künstlerin",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 17 pt fett #151515"
+      ],
+      "source": [
+        "Selina Wyrsch"
+      ],
+      "translation": [
+        "Céline Morand"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Ausstellungstitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 12 pt #26357A"
+      ],
+      "source": [
+        "Horizonte, abgetragen"
+      ],
+      "translation": [
+        "Horizons, effacés"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Werkangabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 7.5 pt #6E6A64"
+      ],
+      "source": [
+        "Malerei 2023–[YYYY]"
+      ],
+      "translation": [
+        "Peinture 2023–[YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Galerie",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 7.5 pt fett #151515"
+      ],
+      "source": [
+        "Galerie im Waschhaus"
+      ],
+      "translation": [
+        "Galerie du Lavoir"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bildlegende",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 4.8 pt #6E6A64"
+      ],
+      "source": [
+        "«Ebbe IV», Öl und Kaltwachs auf Leinwand, 120 × 120 cm"
+      ],
+      "translation": [
+        "« Marée basse IV », huile et cire froide sur toile, 120 × 120 cm"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 7.5 pt fett #151515"
+      ],
+      "source": [
+        "Galerie im Waschhaus"
+      ],
+      "translation": [
+        "Galerie du Lavoir"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Einladungstext",
+      "info": "Mengentext 86×22 mm",
+      "runs": [
+        "Sansation 8.4 pt #151515"
+      ],
+      "source": [
+        "Wir laden Sie und Ihre Freunde herzlich zur Eröffnung der Ausstellung von Selina Wyrsch ein. Die Künstlerin ist anwesend."
+      ],
+      "translation": [
+        "Nous vous invitons, vous et vos amis, au vernissage de l’exposition de Céline Morand, en présence de l’artiste."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 16 pt fett #151515"
+      ],
+      "source": [
+        "Freitag, 5. März"
+      ],
+      "translation": [
+        "Vendredi 5 mars"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 12 pt #26357A"
+      ],
+      "source": [
+        "ab 18.30 Uhr"
+      ],
+      "translation": [
+        "dès 18 h 30"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Programm",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Sansation 7.6 pt #151515"
+      ],
+      "source": [
+        "19.00 Uhr: Begrüssung durch die Galerie"
+      ],
+      "translation": [
+        "19 h : accueil par la galerie"
+      ],
+      "style": "Programm"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Programm",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Sansation 7.6 pt #151515"
+      ],
+      "source": [
+        "Einführung: Dr. Jonas Abegg, Kunsthistoriker"
+      ],
+      "translation": [
+        "Introduction : Jonas Aubert, historien de l’art"
+      ],
+      "style": "Programm"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Programm",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Sansation 7.6 pt #151515"
+      ],
+      "source": [
+        "Musik: Duo Kiesel, Kontrabass und Akkordeon"
+      ],
+      "translation": [
+        "Musique : Duo Galet, contrebasse et accordéon"
+      ],
+      "style": "Programm"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Programm",
+      "info": "Mengentext 70×24 mm",
+      "runs": [
+        "Sansation 7.6 pt #151515"
+      ],
+      "source": [
+        "Apéro im Innenhof"
+      ],
+      "translation": [
+        "Apéritif dans la cour"
+      ],
+      "style": "Programm"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ausstellung",
+      "info": "Mengentext 56×26 mm",
+      "runs": [
+        "Sansation 6 pt fett Sperrung 200 #B9772F"
+      ],
+      "source": [
+        "AUSSTELLUNG"
+      ],
+      "translation": [
+        "EXPOSITION"
+      ]
+    },
+    {
+      "key": "text/20/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ausstellung",
+      "info": "Mengentext 56×26 mm",
+      "runs": [
+        "Sansation 8 pt fett #151515"
+      ],
+      "source": [
+        "6. März bis 11. April"
+      ],
+      "translation": [
+        "Du 6 mars au 11 avril"
+      ]
+    },
+    {
+      "key": "text/20/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ausstellung",
+      "info": "Mengentext 56×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #6E6A64"
+      ],
+      "source": [
+        "Do/Fr 15–19 Uhr"
+      ],
+      "translation": [
+        "Jeu/ven 15 h – 19 h"
+      ]
+    },
+    {
+      "key": "text/20/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ausstellung",
+      "info": "Mengentext 56×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #6E6A64"
+      ],
+      "source": [
+        "Sa/So 11–17 Uhr"
+      ],
+      "translation": [
+        "Sam/dim 11 h – 17 h"
+      ]
+    },
+    {
+      "key": "text/20/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ausstellung",
+      "info": "Mengentext 56×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #6E6A64"
+      ],
+      "source": [
+        "Finissage So 11. April, 15 Uhr"
+      ],
+      "translation": [
+        "Finissage dim. 11 avril, 15 h"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 44×26 mm",
+      "runs": [
+        "Sansation 6 pt fett Sperrung 200 #B9772F"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "ADRESSE"
+      ]
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 44×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #151515"
+      ],
+      "source": [
+        "Waschhausgasse 9"
+      ],
+      "translation": [
+        "Rue du Lavoir 9"
+      ]
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 44×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #151515"
+      ],
+      "source": [
+        "6340 Lindwil"
+      ],
+      "translation": [
+        "1110 Morges"
+      ]
+    },
+    {
+      "key": "text/21/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 44×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #6E6A64"
+      ],
+      "source": [
+        "041 555 23 19"
+      ],
+      "translation": [
+        "021 555 23 19"
+      ]
+    },
+    {
+      "key": "text/21/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Mengentext 44×26 mm",
+      "runs": [
+        "Sansation 7.6 pt #6E6A64"
+      ],
+      "source": [
+        "galerie-waschhaus.ch"
+      ],
+      "translation": [
+        "galerie-lavoir.ch"
+      ]
+    },
+    {
+      "key": "qr/22/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Galerie",
+      "info": "QR-Code (url): url",
+      "source": "https://galerie-waschhaus.ch",
+      "translation": "https://galerie-lavoir.ch"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Sansation 5.5 pt #6E6A64"
+      ],
+      "source": [
+        "Lageplan"
+      ],
+      "translation": [
+        "Plan d’accès"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Werk",
+      "kind": "name",
+      "page": 1,
+      "source": "Werk",
+      "translation": "Œuvre",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Künstlerin",
+      "kind": "name",
+      "page": 1,
+      "source": "Künstlerin",
+      "translation": "Artiste",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausstellungstitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausstellungstitel",
+      "translation": "Titre de l'exposition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Werkangabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Werkangabe",
+      "translation": "Mention des œuvres",
+      "info": "Text"
+    },
+    {
+      "key": "name/Galerie",
+      "kind": "name",
+      "page": 1,
+      "source": "Galerie",
+      "translation": "Galerie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bildlegende",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildlegende",
+      "translation": "Légende",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Farbkante",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbkante",
+      "translation": "Bord coloré",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 2,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einladungstext",
+      "kind": "name",
+      "page": 2,
+      "source": "Einladungstext",
+      "translation": "Texte d'invitation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 2,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeit",
+      "translation": "Heure",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm",
+      "kind": "name",
+      "page": 2,
+      "source": "Programm",
+      "translation": "Programme",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ausstellung",
+      "kind": "name",
+      "page": 2,
+      "source": "Ausstellung",
+      "translation": "Exposition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Galerie",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Galerie",
+      "translation": "QR galerie",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 2,
+      "source": "QR Text",
+      "translation": "Texte QR",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Programm",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm",
+      "translation": "Programme"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Abschiedsfest.vte",
+  "sourceHash": "40e553fdacb28ae8",
+  "language": "fr",
+  "title": {
+    "source": "Einladung Abschiedsfest",
+    "translation": "Invitation – Fête d’adieu"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 50 pt Sperrung 20 #1E6B66"
+      ],
+      "source": [
+        "TSCHÜSS & MERCI!"
+      ],
+      "translation": [
+        "SALUT & MERCI !"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 12 pt #C8562B"
+      ],
+      "source": [
+        "Wir ziehen nach Vancouver – vorher wird gefeiert!"
+      ],
+      "translation": [
+        "Nous partons à Vancouver – avant, on fait la fête !"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Kopf Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 7.2 pt Sperrung 260 #FFFDF7"
+      ],
+      "source": [
+        "BORDKARTE · ABSCHIEDSFEST"
+      ],
+      "translation": [
+        "CARTE D’EMBARQUEMENT · FÊTE D’ADIEU"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Kopf Code",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 7.2 pt Sperrung 200 #E1A43A"
+      ],
+      "source": [
+        "GER 2027"
+      ],
+      "translation": [
+        "GIR 2027"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Feld VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 6.2 pt Sperrung 220 #8C8273"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Wert VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 15 pt #1E6B66"
+      ],
+      "source": [
+        "TALWIL"
+      ],
+      "translation": [
+        "SAVIGNY"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Feld NACH",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 6.2 pt Sperrung 220 #8C8273"
+      ],
+      "source": [
+        "NACH"
+      ],
+      "translation": [
+        "À"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Wert NACH",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 15 pt #1E6B66"
+      ],
+      "source": [
+        "VANCOUVER"
+      ],
+      "translation": [
+        "VANCOUVER"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Feld DATUM",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 6.2 pt Sperrung 220 #8C8273"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Wert DATUM",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 10.5 pt #33302B"
+      ],
+      "source": [
+        "SA, 21. AUGUST 2027"
+      ],
+      "translation": [
+        "SAM. 21 AOÛT 2027"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Feld ZEIT",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 6.2 pt Sperrung 220 #8C8273"
+      ],
+      "source": [
+        "ZEIT"
+      ],
+      "translation": [
+        "HEURE"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Wert ZEIT",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 10.5 pt #33302B"
+      ],
+      "source": [
+        "AB 16 UHR"
+      ],
+      "translation": [
+        "DÈS 16 H"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Feld GATE",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 6.2 pt Sperrung 220 #8C8273"
+      ],
+      "source": [
+        "GATE"
+      ],
+      "translation": [
+        "PORTE"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Wert GATE",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 13 pt #1E6B66"
+      ],
+      "source": [
+        "GARTEN"
+      ],
+      "translation": [
+        "JARDIN"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Feld ORT",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 6.2 pt Sperrung 220 #8C8273"
+      ],
+      "source": [
+        "ORT"
+      ],
+      "translation": [
+        "LIEU"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Wert ORT",
+      "info": "Grafiktext",
+      "runs": [
+        "Staatliches 10.5 pt #33302B"
+      ],
+      "source": [
+        "REBWEG 7"
+      ],
+      "translation": [
+        "RUE NEUVE 7"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 7.6 pt #8C8273"
+      ],
+      "source": [
+        "Grill, Musik & Abschiedstränen – Kinder willkommen"
+      ],
+      "translation": [
+        "Grillades, musique & larmes d’adieu – enfants bienvenus"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "PLZ Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 7.6 pt #8C8273"
+      ],
+      "source": [
+        "8634 Talwil"
+      ],
+      "translation": [
+        "1073 Savigny"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Antwort",
+      "info": "Mengentext 120×10 mm",
+      "runs": [
+        "Kalam 9 pt #33302B",
+        "Kalam 9 pt fett #C8562B",
+        "Kalam 9 pt #33302B"
+      ],
+      "source": [
+        "Sagt uns bis am 31. Juli Bescheid: ",
+        "076 318 42 90",
+        " · Nadja & Tim Gerber"
+      ],
+      "translation": [
+        "Faites-nous signe d’ici au 31 juillet : ",
+        "076 318 42 90",
+        " · Nadine & Théo Girard"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einladung",
+      "translation": "Invitation",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Fond",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Illustration Koffer",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Koffer",
+      "translation": "Illustration valise",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bordkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Bordkarte",
+      "translation": "Carte d'embarquement",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bordkarte Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Bordkarte Kopf",
+      "translation": "En-tête carte d'embarquement",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopf Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Text",
+      "translation": "Texte d'en-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Code",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf Code",
+      "translation": "Code d'en-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Perforation",
+      "kind": "name",
+      "page": 1,
+      "source": "Perforation",
+      "translation": "Perforation",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Pfeil",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeil",
+      "translation": "Flèche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Pfeilspitze",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeilspitze",
+      "translation": "Pointe de flèche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld VON",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld VON",
+      "translation": "Champ DE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert VON",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert VON",
+      "translation": "Valeur DE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld NACH",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld NACH",
+      "translation": "Champ À",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert NACH",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert NACH",
+      "translation": "Valeur À",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld DATUM",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld DATUM",
+      "translation": "Champ DATE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert DATUM",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert DATUM",
+      "translation": "Valeur DATE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld ZEIT",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld ZEIT",
+      "translation": "Champ HEURE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert ZEIT",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert ZEIT",
+      "translation": "Valeur HEURE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld GATE",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld GATE",
+      "translation": "Champ PORTE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert GATE",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert GATE",
+      "translation": "Valeur PORTE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld ORT",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld ORT",
+      "translation": "Champ LIEU",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert ORT",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert ORT",
+      "translation": "Valeur LIEU",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Remarque",
+      "info": "Text"
+    },
+    {
+      "key": "name/PLZ Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "PLZ Ort",
+      "translation": "NPA localité",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antwort",
+      "kind": "name",
+      "page": 1,
+      "source": "Antwort",
+      "translation": "Réponse",
+      "info": "Text"
+    }
+  ]
+}

@@ -22,7 +22,18 @@ Depois de uma pesquisa em vários acervos, você pode restringir a exibição a 
 ### Vendo os resultados
 
 - Clicar em um bloco mostra abaixo dele o título, o acervo, o **Autor**, a **Licença**, o tamanho e os termos da licença, além de um link **Página no provedor**.
-- Um clique duplo abre uma visualização maior. Use **◀** e **▶** para navegar; **Abrir no navegador** mostra a página no provedor, **Inserir** insere a imagem, e `Esc` ou **Fechar** fecha a visualização.
+- Um clique duplo abre uma visualização maior, veja abaixo.
+
+### Visualização ampliada {#dlg-image-viewer}
+
+Um clique duplo em um bloco abre a imagem em uma janela própria; a imagem se ajusta ao tamanho da janela. Abaixo dela aparecem as mesmas informações que sob os blocos (título, acervo, autor, licença).
+
+| Botão | Efeito |
+|---|---|
+| **◀**, **▶** | resultado anterior ou seguinte (também com as teclas de seta para a esquerda e para a direita) |
+| **Abrir no navegador** | mostra a página da imagem no provedor |
+| **Inserir** | insere a imagem no documento, como **Inserir** na pesquisa de imagens |
+| **Fechar** | fecha a visualização (também `Esc`) |
 
 ### Inserindo e resolução
 

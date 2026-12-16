@@ -224,7 +224,7 @@ void InteractiveFillTool::showPopup()
         });
         QObject::connect(m_popup, &NodePopup::eyedropperRequested, &m_canvas, [this] {
             m_eyedropper = true;
-            m_canvas.setCursor(QCursor(icon(QStringLiteral("eyedropper")).pixmap(24), 2, 21));
+            m_canvas.setCursor(QCursor(originalIcon(QStringLiteral("eyedropper")).pixmap(24), 2, 21));
         });
     }
     const Fill& f = o->style().fill;

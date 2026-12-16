@@ -1,0 +1,731 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Speisekarten/Speisekarte-Wochenspezial.vte",
+  "sourceHash": "4b687edd32088662",
+  "language": "it",
+  "title": {
+    "source": "Speisekarte Wochenspezial",
+    "translation": "Menu – Speciale della settimana"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeichen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 26 pt #FFCE5A"
+      ],
+      "source": [
+        "BL"
+      ],
+      "translation": [
+        "BT"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 24 pt #372B5C"
+      ],
+      "source": [
+        "Bistro Linde"
+      ],
+      "translation": [
+        "Bistrò Tiglio"
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt Sperrung 40 #2B2440"
+      ],
+      "source": [
+        "hausgemacht seit 1998"
+      ],
+      "translation": [
+        "fatto in casa dal 1998"
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Diese Woche",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 20 pt #FFFFFF"
+      ],
+      "source": [
+        "Diese Woche"
+      ],
+      "translation": [
+        "Questa settimana"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Spezial",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 60 pt #FFCE5A"
+      ],
+      "source": [
+        "Spezial"
+      ],
+      "translation": [
+        "Speciale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tagesmenü",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 20 pt #FFFFFF"
+      ],
+      "source": [
+        "Tagesmenü"
+      ],
+      "translation": [
+        "Menu del giorno"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Plakette 30% Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 4.8 pt fett Sperrung 60 #372B5C"
+      ],
+      "source": [
+        "RABATT"
+      ],
+      "translation": [
+        "SCONTO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Plakette 35% Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 4.8 pt fett Sperrung 60 #8556F0"
+      ],
+      "source": [
+        "RABATT"
+      ],
+      "translation": [
+        "SCONTO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 19 pt #FFFFFF"
+      ],
+      "source": [
+        "Crêpes Orange"
+      ],
+      "translation": [
+        "Crêpes all’arancia"
+      ],
+      "align": "right",
+      "scale": 0.9
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Dünne Crêpes mit Orangen,"
+      ],
+      "translation": [
+        "Crêpes sottili all’arancia"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/108/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Beeren und Puderzucker,"
+      ],
+      "translation": [
+        "con frutti di bosco"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/108/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt #FFFFFF"
+      ],
+      "source": [
+        "frisch vom Herd."
+      ],
+      "translation": [
+        "e zucchero a velo."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 1 Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12 pt fett #FFCE5A"
+      ],
+      "source": [
+        "CHF 14.50"
+      ],
+      "translation": [
+        "CHF 14.50"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 19 pt #8556F0"
+      ],
+      "source": [
+        "Pasta Pomodoro"
+      ],
+      "translation": [
+        "Pasta al pomodoro"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt #2B2440"
+      ],
+      "source": [
+        "Spaghetti mit Tomaten,"
+      ],
+      "translation": [
+        "Spaghetti con pomodorini,"
+      ]
+    },
+    {
+      "key": "text/111/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt #2B2440"
+      ],
+      "source": [
+        "Basilikum und Burrata,"
+      ],
+      "translation": [
+        "basilico e burrata,"
+      ]
+    },
+    {
+      "key": "text/111/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7.5 pt #2B2440"
+      ],
+      "source": [
+        "nach Grossmutters Art."
+      ],
+      "translation": [
+        "come li faceva la nonna."
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gericht 2 Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 12 pt fett #8556F0"
+      ],
+      "source": [
+        "CHF 18.90"
+      ],
+      "translation": [
+        "CHF 18.90"
+      ]
+    },
+    {
+      "key": "qr/115/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "QR-Code Reservation",
+      "info": "QR-Code (url): url",
+      "source": "https://bistro-linde.ch/reservieren",
+      "translation": "https://bistro-tiglio.ch/prenotare"
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Reservieren Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 9 pt fett #FFCE5A"
+      ],
+      "source": [
+        "Jetzt reservieren"
+      ],
+      "translation": [
+        "Prenotazioni"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Reservieren Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Tel. 052 555 34 56"
+      ],
+      "translation": [
+        "Tel. 091 555 34 56"
+      ]
+    },
+    {
+      "key": "text/117/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Reservieren Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7 pt #FFFFFF"
+      ],
+      "source": [
+        "bistro-linde.ch"
+      ],
+      "translation": [
+        "bistro-tiglio.ch"
+      ]
+    },
+    {
+      "key": "text/117/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Reservieren Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7 pt #FFFFFF"
+      ],
+      "source": [
+        "Lindenplatz 5 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Piazza del Tiglio 5 · 6900 Lugano"
+      ]
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt fett #372B5C"
+      ],
+      "source": [
+        "Montag bis Samstag · 11 bis 22 Uhr"
+      ],
+      "translation": [
+        "Da lunedì a sabato · dalle 11 alle 22"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Streifengrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifengrund",
+      "translation": "Sfondo a righe",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Streifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifen",
+      "translation": "Righe",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fläche rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche rechts",
+      "translation": "Pannello destro",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreis gross",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis gross",
+      "translation": "Cerchio grande",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis klein",
+      "translation": "Cerchio piccolo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Teller Crêpes",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Crêpes",
+      "translation": "Piatto crêpes",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Teller Crêpes Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Crêpes Rahmen",
+      "translation": "Cornice piatto crêpes",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Teller Pasta",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Pasta",
+      "translation": "Piatto pasta",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Teller Pasta Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Pasta Rahmen",
+      "translation": "Cornice piatto pasta",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Monogramma",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeichen Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Text",
+      "translation": "Testo monogramma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Dicitura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Diese Woche",
+      "kind": "name",
+      "page": 1,
+      "source": "Diese Woche",
+      "translation": "Questa settimana",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spezial",
+      "kind": "name",
+      "page": 1,
+      "source": "Spezial",
+      "translation": "Speciale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tagesmenü",
+      "kind": "name",
+      "page": 1,
+      "source": "Tagesmenü",
+      "translation": "Menu del giorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette 30%",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 30%",
+      "translation": "Bollino 30%",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Plakette 30% Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 30% Wert",
+      "translation": "Valore bollino 30%",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette 30% Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 30% Text",
+      "translation": "Testo bollino 30%",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette 35%",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 35%",
+      "translation": "Bollino 35%",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Plakette 35% Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 35% Wert",
+      "translation": "Valore bollino 35%",
+      "info": "Text"
+    },
+    {
+      "key": "name/Plakette 35% Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette 35% Text",
+      "translation": "Testo bollino 35%",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gericht 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Gericht 1",
+      "translation": "Piatto 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gericht 1 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Gericht 1 Text",
+      "translation": "Testo piatto 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gericht 1 Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Gericht 1 Preis",
+      "translation": "Prezzo piatto 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gericht 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Gericht 2",
+      "translation": "Piatto 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gericht 2 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Gericht 2 Text",
+      "translation": "Testo piatto 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gericht 2 Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Gericht 2 Preis",
+      "translation": "Prezzo piatto 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Reservieren",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Reservieren",
+      "translation": "Riquadro prenotazioni",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Reservation",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code Reservation",
+      "translation": "Codice QR prenotazione",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Reservieren Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Reservieren Titel",
+      "translation": "Titolo prenotazioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Reservieren Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Reservieren Text",
+      "translation": "Testo prenotazioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Orari",
+      "info": "Text"
+    }
+  ]
+}

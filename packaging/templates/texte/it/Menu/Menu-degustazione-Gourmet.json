@@ -1,0 +1,969 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Speisekarten/Degustationsmenue-Gourmet.vte",
+ "sourceHash": "a5ec362fefea5c5b",
+ "language": "it",
+ "title": {
+  "source": "Degustationsmenü Gourmet",
+  "translation": "Menu degustazione – Gourmet"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Poiret One 10 pt Sperrung 360 #1d1b18"
+   ],
+   "source": [
+    "SILBERWEIDE"
+   ],
+   "translation": [
+    "SALICE D’ARGENTO"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Poiret One 19 pt #1d1b18"
+   ],
+   "source": [
+    "Degustationsmenü"
+   ],
+   "translation": [
+    "Menu degustazione"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Sieben Gänge · Winter [YYYY]"
+   ],
+   "translation": [
+    "Sette portate · Inverno [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "RANDEN"
+   ],
+   "translation": [
+    "BARBABIETOLA"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Ziegenfrischkäse · Meerrettich · Roggen"
+   ],
+   "translation": [
+    "caprino fresco · rafano · segale"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "SAIBLING"
+   ],
+   "translation": [
+    "SALMERINO"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "geräuchert · Gurke · Dill · Buttermilch"
+   ],
+   "translation": [
+    "affumicato · cetriolo · aneto · latticello"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "TOPINAMBUR"
+   ],
+   "translation": [
+    "TOPINAMBUR"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Velouté · Haselnuss · Wintertrüffel"
+   ],
+   "translation": [
+    "vellutata · nocciola · tartufo invernale"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "ZANDER"
+   ],
+   "translation": [
+    "LUCIOPERCA"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Lauch · Beurre blanc · Kerbel"
+   ],
+   "translation": [
+    "porro · beurre blanc · cerfoglio"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "KALBSRÜCKEN"
+   ],
+   "translation": [
+    "SELLA DI VITELLO"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Sellerie · Morcheln · Madeirajus"
+   ],
+   "translation": [
+    "sedano rapa · spugnole · jus al Madera"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "ROHMILCHKÄSE"
+   ],
+   "translation": [
+    "FORMAGGI A LATTE CRUDO"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "vom Wagen · Birnenbrot · Feigensenf"
+   ],
+   "translation": [
+    "dal carrello · pane alle pere · mostarda di fichi"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gang",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9 pt Sperrung 180 #1d1b18"
+   ],
+   "source": [
+    "SCHOKOLADE"
+   ],
+   "translation": [
+    "CIOCCOLATO"
+   ],
+   "style": "Gang"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zutaten",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Quitte · Tonkabohne · Sauerrahm"
+   ],
+   "translation": [
+    "mela cotogna · fava tonka · panna acida"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Gruss",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 8 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Wir wünschen Ihnen einen genussvollen Abend."
+   ],
+   "translation": [
+    "Vi auguriamo una piacevole serata."
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel Wein",
+   "info": "Grafiktext",
+   "runs": [
+    "Poiret One 15 pt #1d1b18"
+   ],
+   "source": [
+    "Weinbegleitung"
+   ],
+   "translation": [
+    "Abbinamento vini"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Einleitung Wein",
+   "info": "Mengentext 61×12 mm",
+   "runs": [
+    "Spectral 8.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Zu fünf Gängen je ein Glas, ausgewählt von unserer Sommelière."
+   ],
+   "translation": [
+    "Un calice per cinque delle portate, scelto dalla nostra sommelier."
+   ],
+   "style": "Einleitung"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Begleitung zu",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt kursiv #b08d57"
+   ],
+   "source": [
+    "zum Saibling"
+   ],
+   "translation": [
+    "con il salmerino"
+   ],
+   "style": "Begleitung zu"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Wein",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9.5 pt #1d1b18"
+   ],
+   "source": [
+    "Chasselas · Waadt"
+   ],
+   "translation": [
+    "Chasselas · Vaud"
+   ],
+   "style": "Wein"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Begleitung zu",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt kursiv #b08d57"
+   ],
+   "source": [
+    "zur Topinambur"
+   ],
+   "translation": [
+    "con il topinambur"
+   ],
+   "style": "Begleitung zu"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Wein",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9.5 pt #1d1b18"
+   ],
+   "source": [
+    "Petite Arvine · Wallis"
+   ],
+   "translation": [
+    "Petite Arvine · Vallese"
+   ],
+   "style": "Wein"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Begleitung zu",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt kursiv #b08d57"
+   ],
+   "source": [
+    "zum Zander"
+   ],
+   "translation": [
+    "con il lucioperca"
+   ],
+   "style": "Begleitung zu"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Wein",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9.5 pt #1d1b18"
+   ],
+   "source": [
+    "Pinot Blanc · Graubünden"
+   ],
+   "translation": [
+    "Pinot bianco · Grigioni"
+   ],
+   "style": "Wein"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Begleitung zu",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt kursiv #b08d57"
+   ],
+   "source": [
+    "zum Kalbsrücken"
+   ],
+   "translation": [
+    "con la sella di vitello"
+   ],
+   "style": "Begleitung zu"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Wein",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9.5 pt #1d1b18"
+   ],
+   "source": [
+    "Pinot Noir · Neuenburg"
+   ],
+   "translation": [
+    "Pinot nero · Neuchâtel"
+   ],
+   "style": "Wein"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Begleitung zu",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt kursiv #b08d57"
+   ],
+   "source": [
+    "zur Schokolade"
+   ],
+   "translation": [
+    "con il cioccolato"
+   ],
+   "style": "Begleitung zu"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Wein",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 9.5 pt #1d1b18"
+   ],
+   "source": [
+    "Malvoisie flétrie · Wallis"
+   ],
+   "translation": [
+    "Malvoisie flétrie · Vallese"
+   ],
+   "style": "Wein"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preise",
+   "info": "Mengentext 65×27 mm",
+   "runs": [
+    "Spectral 9 pt #1d1b18"
+   ],
+   "source": [
+    "Menü in sieben Gängen\tCHF 168.–"
+   ],
+   "translation": [
+    "Menu di sette portate\tCHF 168.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/62/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preise",
+   "info": "Mengentext 65×27 mm",
+   "runs": [
+    "Spectral 9 pt #1d1b18"
+   ],
+   "source": [
+    "Menü in fünf Gängen\tCHF 138.–"
+   ],
+   "translation": [
+    "Menu di cinque portate\tCHF 138.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/62/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preise",
+   "info": "Mengentext 65×27 mm",
+   "runs": [
+    "Spectral 9 pt #1d1b18"
+   ],
+   "source": [
+    "Weinbegleitung\tCHF 95.–"
+   ],
+   "translation": [
+    "Abbinamento vini\tCHF 95.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/62/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preise",
+   "info": "Mengentext 65×27 mm",
+   "runs": [
+    "Spectral 9 pt #1d1b18"
+   ],
+   "source": [
+    "Alkoholfreie Begleitung\tCHF 58.–"
+   ],
+   "translation": [
+    "Abbinamento analcolico\tCHF 58.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis",
+   "info": "Mengentext 67×15 mm",
+   "runs": [
+    "Spectral 7.5 pt kursiv #6f6a62"
+   ],
+   "source": [
+    "Das Menü in fünf Gängen ohne Topinambur und Käse. Bitte informieren Sie uns über Allergien und Unverträglichkeiten. Preise inkl. MWST."
+   ],
+   "translation": [
+    "Il menu di cinque portate senza topinambur e formaggi. Segnalateci allergie e intolleranze. Prezzi IVA inclusa."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Poiret One 10 pt Sperrung 80 #1d1b18"
+   ],
+   "source": [
+    "Restaurant Silberweide"
+   ],
+   "translation": [
+    "Ristorante Salice d’Argento"
+   ]
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt #6f6a62"
+   ],
+   "source": [
+    "Seestrasse 41 · 8805 Richterswil · 044 555 18 40"
+   ],
+   "translation": [
+    "Lungolago 41 · 6612 Ascona · 091 555 18 40"
+   ]
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Webadresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Spectral 7.5 pt #b08d57"
+   ],
+   "source": [
+    "silberweide.ch"
+   ],
+   "translation": [
+    "salice-argento.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Linien",
+   "kind": "name",
+   "page": 1,
+   "source": "Linien",
+   "translation": "Linee",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen",
+   "translation": "Cornice dorata",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Linea decorativa",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Linie links",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie links",
+   "translation": "Linea sinistra",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Rombo",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Linie rechts",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie rechts",
+   "translation": "Linea destra",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Goldpunkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldpunkt",
+   "translation": "Punto dorato",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Restaurant",
+   "kind": "name",
+   "page": 1,
+   "source": "Restaurant",
+   "translation": "Ristorante",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gang",
+   "kind": "name",
+   "page": 1,
+   "source": "Gang",
+   "translation": "Portata",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Zutaten",
+   "kind": "name",
+   "page": 1,
+   "source": "Zutaten",
+   "translation": "Ingredienti",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 1,
+   "source": "Gruss",
+   "translation": "Saluto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Titel Wein",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Wein",
+   "translation": "Titolo vini",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einleitung Wein",
+   "kind": "name",
+   "page": 2,
+   "source": "Einleitung Wein",
+   "translation": "Introduzione vini",
+   "info": "Text"
+  },
+  {
+   "key": "name/Begleitung zu",
+   "kind": "name",
+   "page": 2,
+   "source": "Begleitung zu",
+   "translation": "Abbinamento per",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Wein",
+   "kind": "name",
+   "page": 2,
+   "source": "Wein",
+   "translation": "Vino",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Preise",
+   "kind": "name",
+   "page": 2,
+   "source": "Preise",
+   "translation": "Prezzi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 2,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Webadresse",
+   "kind": "name",
+   "page": 2,
+   "source": "Webadresse",
+   "translation": "Indirizzo web",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Gang",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gang",
+   "translation": "Portata"
+  },
+  {
+   "key": "style/paragraph/Zutaten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zutaten",
+   "translation": "Ingredienti"
+  },
+  {
+   "key": "style/paragraph/Begleitung zu",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Begleitung zu",
+   "translation": "Abbinamento per"
+  },
+  {
+   "key": "style/paragraph/Wein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wein",
+   "translation": "Vino"
+  },
+  {
+   "key": "style/paragraph/Preiszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Preiszeile",
+   "translation": "Riga prezzo"
+  },
+  {
+   "key": "style/paragraph/Einleitung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Einleitung",
+   "translation": "Introduzione"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Nota"
+  }
+ ]
+}

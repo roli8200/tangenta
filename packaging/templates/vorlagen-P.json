@@ -1,0 +1,369 @@
+[
+ {
+  "datei": "de/Social-Media/Reel-Titelbilder-Rezepte.vte",
+  "titel_de": "Instagram-Reel-Titelbilder – Rezepte",
+  "titel_en": "Instagram Reel covers – Recipes",
+  "titel_fr": "Couvertures de Reels Instagram – Recettes",
+  "titel_it": "Copertine Reel Instagram – Ricette",
+  "dateien": {
+   "en": "en/Social-Media/Instagram-Reel-Covers-Recipes.vte",
+   "fr": "fr/Réseaux-sociaux/Couvertures-Reels-Instagram-Recettes.vte",
+   "it": "it/Social-media/Copertine-Reel-Instagram-Ricette.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1080 × 1920 px (285,75 × 508 mm)",
+  "seiten": 3,
+  "schriften": [
+   "Lobster",
+   "Quicksand"
+  ],
+  "bilder": [
+   {
+    "datei": "p01_risotto.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Top-down overhead food photograph of a creamy spring vegetable risotto with green peas, asparagus tips, thin zucchini slices and fresh basil leaves in a wide rustic off-white ceramic bowl, shaved parmesan, on a light cream linen tablecloth, a wooden spoon and a few cherry tomatoes on the vine beside it, soft natural daylight, fresh and appetizing, vertical composition: the bowl sits slightly above the center, calm empty linen in the lower third of the picture. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p01_waehe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Top-down overhead food photograph of a round Swiss plum tart: halved dark purple plums arranged in tight concentric circles on a thin golden shortcrust, lightly dusted with cinnamon sugar, on cream baking paper on a pale wooden table, a few fresh plums and a small bowl of whipped cream beside it, soft natural daylight, vertical composition: the tart sits slightly above the center, calm empty table in the lower third of the picture. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p01_bircher.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Top-down overhead food photograph of a Swiss Bircher muesli bowl: creamy soaked oats with grated apple and yoghurt, topped with fresh raspberries, blueberries, thin apple slices, chopped hazelnuts and a drizzle of honey, in a white ceramic bowl on a light linen cloth, a vintage spoon and a halved red apple beside it, soft morning daylight, vertical composition: the bowl sits slightly above the center, calm empty linen in the lower third of the picture. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «Instagram Reels / Reel Cover», eigene Gestaltung",
+  "plan_id": "P01"
+ },
+ {
+  "datei": "de/Social-Media/Highlight-Cover-Boutique.vte",
+  "titel_de": "Instagram-Highlight-Cover – Boutique",
+  "titel_en": "Instagram highlight covers – Boutique",
+  "titel_fr": "Couvertures Highlights Instagram – Boutique",
+  "titel_it": "Copertine Highlights Instagram – Boutique",
+  "dateien": {
+   "en": "en/Social-Media/Instagram-Highlight-Covers-Boutique.vte",
+   "fr": "fr/Réseaux-sociaux/Couvertures-Highlights-Instagram-Boutique.vte",
+   "it": "it/Social-media/Copertine-Highlights-Instagram-Boutique.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1080 × 1920 px (285,75 × 508 mm)",
+  "seiten": 6,
+  "schriften": [
+   "Cormorant Garamond",
+   "Jost"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista «Instagram Highlight Cover», eigene Gestaltung",
+  "plan_id": "P02"
+ },
+ {
+  "datei": "de/Social-Media/Pinterest-Pin-Anleitung.vte",
+  "titel_de": "Pinterest-Pin – Anleitung Kräutertöpfe",
+  "titel_en": "Pinterest pin – Herb pot tutorial",
+  "titel_fr": "Épingle Pinterest – Tuto pots à herbes",
+  "titel_it": "Pin Pinterest – Tutorial vasi per erbe",
+  "dateien": {
+   "en": "en/Social-Media/Pinterest-Pin-Herb-Pot-Tutorial.vte",
+   "fr": "fr/Réseaux-sociaux/Epingle-Pinterest-Tuto-Pots-a-herbes.vte",
+   "it": "it/Social-media/Pin-Pinterest-Tutorial-Vasi-per-erbe.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1000 × 1500 px (264,58 × 396,88 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Architects Daughter",
+   "Work Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "p03_toepfe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Bright photograph of three small hand-painted terracotta flower pots with simple modern patterns (white dots, sage green stripes, small leaf motifs) planted with fresh basil, rosemary and thyme, standing on a white wooden table by a window, two paint brushes and small jars of paint beside them, soft natural daylight, airy handmade craft feeling, pots in the lower two thirds. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p03_schritte.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «A clean 2 by 2 grid of four separate photographs with thin white gutters between them, each showing one step of painting terracotta flower pots on a white table, only hands visible, no faces: top left hands wiping a plain terracotta pot with a damp sponge; top right a hand painting the pot with a white base coat using a wide brush; bottom right a hand painting small sage green leaves with a fine brush on the white pot; bottom left hands planting a basil seedling with soil into the finished painted pot. Bright natural daylight, consistent warm style, terracotta, sage green and white. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «Pinterest-Grafiken», eigene Gestaltung",
+  "plan_id": "P03"
+ },
+ {
+  "datei": "de/Social-Media/Facebook-Veranstaltung-Turnier.vte",
+  "titel_de": "Facebook-Veranstaltungsbild – Unihockey-Turnier",
+  "titel_en": "Facebook event cover – Floorball tournament",
+  "titel_fr": "Couverture d’événement Facebook – Tournoi d’unihockey",
+  "titel_it": "Copertina evento Facebook – Torneo di unihockey",
+  "dateien": {
+   "en": "en/Social-Media/Facebook-Event-Cover-Floorball-Tournament.vte",
+   "fr": "fr/Réseaux-sociaux/Couverture-Facebook-Tournoi-Unihockey.vte",
+   "it": "it/Social-media/Copertina-Facebook-Torneo-Unihockey.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1920 × 1005 px (508 × 265,91 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Barlow Semi Condensed",
+   "Chakra Petch"
+  ],
+  "bilder": [
+   {
+    "datei": "p04_unihockey.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Dynamic low-angle sports photograph of a floorball stick with a dark blade and a white perforated plastic floorball on a blue indoor sports hall floor with white court lines, strong motion blur suggesting a fast shot, dramatic arena lighting, shallow depth of field, stick and ball on the right half, dark blurred hall background on the left. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «Facebook Event Cover», eigene Gestaltung",
+  "plan_id": "P04"
+ },
+ {
+  "datei": "de/Social-Media/YouTube-Kanalbild-Musik.vte",
+  "titel_de": "YouTube-Kanalbild – Musik",
+  "titel_en": "YouTube channel art – Music",
+  "titel_fr": "Bannière de chaîne YouTube – Musique",
+  "titel_it": "Immagine del canale YouTube – Musica",
+  "dateien": {
+   "en": "en/Social-Media/YouTube-Channel-Art-Music.vte",
+   "fr": "fr/Réseaux-sociaux/Banniere-chaine-YouTube-Musique.vte",
+   "it": "it/Social-media/Immagine-canale-YouTube-Musica.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "2560 × 1440 px (677,33 × 381 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Figtree",
+   "Gravitas One"
+  ],
+  "bilder": [
+   {
+    "datei": "p05_klavier.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Atmospheric photograph of a black grand piano alone on an empty dark theatre stage, a single warm amber spotlight cone from above lighting the piano, light haze in the air, deep violet and dark indigo shadows, wide cinematic composition, piano slightly right of center, lots of dark empty space on the left and at the top. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «YouTube-Kanalgrafik», eigene Gestaltung",
+  "plan_id": "P05"
+ },
+ {
+  "datei": "de/Social-Media/YouTube-Vorschaubild-Technik.vte",
+  "titel_de": "YouTube-Vorschaubild – Technik-Test",
+  "titel_en": "YouTube thumbnail – Tech review",
+  "titel_fr": "Miniature YouTube – Test high-tech",
+  "titel_it": "Miniatura YouTube – Test tecnologico",
+  "dateien": {
+   "en": "en/Social-Media/YouTube-Thumbnail-Tech-Review.vte",
+   "fr": "fr/Réseaux-sociaux/Miniature-YouTube-Test-high-tech.vte",
+   "it": "it/Social-media/Miniatura-YouTube-Test-tecnologico.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1280 × 720 px (338,67 × 190,5 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Archivo Black",
+   "Bebas Neue"
+  ],
+  "bilder": [
+   {
+    "datei": "p06_kopfhoerer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Studio product photograph of modern over-ear wireless headphones in matte black with brushed graphite details and soft cushions, three-quarter view, centered, isolated on a pure white seamless background, crisp studio lighting, generic design without any brand. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p06_ohrhoerer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Studio product photograph of a pair of matte black wireless in-ear earbuds next to their open matte black charging case, three-quarter view, centered, isolated on a pure white seamless background, crisp studio lighting, generic design without any brand. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista/Canva «YouTube Thumbnails», eigene Gestaltung",
+  "plan_id": "P06"
+ },
+ {
+  "datei": "de/Social-Media/Streaming-Bildschirme-Retro.vte",
+  "titel_de": "Streaming-Bildschirme – Start, Pause, Ende",
+  "titel_en": "Streaming screens – Starting, break, ending",
+  "titel_fr": "Écrans de stream – Début, pause, fin",
+  "titel_it": "Schermate di streaming – Inizio, pausa, fine",
+  "dateien": {
+   "en": "en/Social-Media/Streaming-Screens-Retro.vte",
+   "fr": "fr/Réseaux-sociaux/Ecrans-de-stream-Retro.vte",
+   "it": "it/Social-media/Schermate-streaming-Retro.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1920 × 1080 px (508 × 285,75 mm)",
+  "seiten": 3,
+  "schriften": [
+   "Press Start 2P",
+   "VT323"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista «Twitch-Banner», eigene Gestaltung",
+  "plan_id": "P07"
+ },
+ {
+  "datei": "de/Social-Media/LinkedIn-Karussell-Tipps.vte",
+  "titel_de": "LinkedIn-Karussell – 3 Tipps für Offerten",
+  "titel_en": "LinkedIn carousel – 3 tips for proposals",
+  "titel_fr": "Carrousel LinkedIn – 3 conseils pour les offres",
+  "titel_it": "Carosello LinkedIn – 3 consigli per le offerte",
+  "dateien": {
+   "en": "en/Social-Media/LinkedIn-Carousel-Proposal-Tips.vte",
+   "fr": "fr/Réseaux-sociaux/Carrousel-LinkedIn-Conseils-offres.vte",
+   "it": "it/Social-media/Carosello-LinkedIn-Consigli-offerte.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1080 × 1350 px (285,75 × 357,19 mm)",
+  "seiten": 5,
+  "schriften": [
+   "Manrope",
+   "Noto Serif"
+  ],
+  "bilder": [
+   {
+    "datei": "p08_beraterin.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Professional portrait photograph of an invented friendly confident woman in her mid forties, a business consultant, shoulder-length dark brown hair, wearing a navy blazer over a cream top, warm natural smile, head and shoulders, looking at the camera, bright modern office softly blurred behind her, natural window light, editorial style. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «LinkedIn Post» (Karussell), eigene Gestaltung",
+  "plan_id": "P08"
+ },
+ {
+  "datei": "de/Social-Media/Gewinnspiel-Beitrag.vte",
+  "titel_de": "Gewinnspiel-Beitrag – Ankündigung und Gewinner",
+  "titel_en": "Giveaway post – Announcement and winner",
+  "titel_fr": "Publication concours – Annonce et gagnant",
+  "titel_it": "Post concorso – Annuncio e vincitore",
+  "dateien": {
+   "en": "en/Social-Media/Giveaway-Post.vte",
+   "fr": "fr/Réseaux-sociaux/Publication-concours.vte",
+   "it": "it/Social-media/Post-concorso.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1080 × 1350 px (285,75 × 357,19 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Cabin",
+   "Luckiest Guy"
+  ],
+  "bilder": [
+   {
+    "datei": "p09_geschenk.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Product photograph of a gift box wrapped in glossy hot pink paper with a wide orange satin ribbon and a big bow, lid slightly lifted with violet tissue paper peeking out, centered, isolated on a pure white seamless background, soft studio light. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista/Canva «Instagram Posts» (Gewinnspiel), eigene Gestaltung",
+  "plan_id": "P09"
+ },
+ {
+  "datei": "de/Social-Media/Stellenangebot-Beitrag-Baeckerei.vte",
+  "titel_de": "Stellenangebot-Beitrag – Bäckerei",
+  "titel_en": "Job post – Bakery",
+  "titel_fr": "Publication offre d’emploi – Boulangerie",
+  "titel_it": "Post offerta di lavoro – Panetteria",
+  "dateien": {
+   "en": "en/Social-Media/Job-Post-Bakery.vte",
+   "fr": "fr/Réseaux-sociaux/Publication-offre-emploi-Boulangerie.vte",
+   "it": "it/Social-media/Post-offerta-lavoro-Panetteria.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1080 × 1350 px (285,75 × 357,19 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Abril Fatface",
+   "Hind"
+  ],
+  "bilder": [
+   {
+    "datei": "p10_teig.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm photograph in an artisan bakery: close-up of a baker's floury hands shaping a round bread dough on a wooden workbench dusted with flour, in the softly blurred background wooden shelves with golden crusty bread loaves and braided loaves, warm early morning light, no faces visible, vertical composition. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p10_brote.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Overhead photograph of freshly baked artisan breads on a floured dark wooden board: crusty round sourdough loaves with scoring, a braided golden butter loaf, small rolls and a few wheat ears, warm light, rustic and appetizing. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva «Instagram Posts Stellenanzeige», eigene Gestaltung",
+  "plan_id": "P10"
+ },
+ {
+  "datei": "de/Social-Media/Videokonferenz-Hintergrund.vte",
+  "titel_de": "Videokonferenz-Hintergrund – zwei Varianten",
+  "titel_en": "Video call background – Two variants",
+  "titel_fr": "Arrière-plan de visioconférence – Deux variantes",
+  "titel_it": "Sfondo per videoconferenze – Due varianti",
+  "dateien": {
+   "en": "en/Social-Media/Video-Call-Background.vte",
+   "fr": "fr/Réseaux-sociaux/Arriere-plan-visioconference.vte",
+   "it": "it/Social-media/Sfondo-videoconferenza.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "1920 × 1080 px (508 × 285,75 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Sansation"
+  ],
+  "bilder": [
+   {
+    "datei": "p11_buero.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Softly blurred photograph of a bright modern Scandinavian office interior with many green plants, light oak wood shelves with books with plain spines, white walls and large windows, strong bokeh, completely out of focus, calm sage green and warm wood tones, no people, the center of the picture calm and even. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «Zoom-Hintergrund», eigene Gestaltung",
+  "plan_id": "P11"
+ },
+ {
+  "datei": "de/Social-Media/E-Mail-Newsletter-Onlineshop.vte",
+  "titel_de": "E-Mail-Newsletter – Onlineshop Teehaus",
+  "titel_en": "E-mail newsletter – Tea shop",
+  "titel_fr": "Newsletter e-mail – Boutique de thé en ligne",
+  "titel_it": "Newsletter e-mail – Negozio online di tè",
+  "dateien": {
+   "en": "en/Social-Media/E-mail-Newsletter-Tea-Shop.vte",
+   "fr": "fr/Réseaux-sociaux/Newsletter-e-mail-Boutique-de-the.vte",
+   "it": "it/Social-media/Newsletter-e-mail-Negozio-di-te.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "600 × 2400 px (158,75 × 635 mm)",
+  "seiten": 1,
+  "schriften": [
+   "Libre Caslon Text",
+   "Mulish"
+  ],
+  "bilder": [
+   {
+    "datei": "p12_tee.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Elegant photograph of a white porcelain teapot and two small handleless porcelain cups with pale green tea on a sage green linen tablecloth, a few loose tea leaves and a small sprig of fresh mint, soft natural daylight, three-quarter top view, calm minimal composition with space around. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p12_dosen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Product photograph of four tea tins standing in a row with equal spacing, each a plain cylindrical tin with lid in a different matte color: sage green, black, porcelain white and dusty rose, completely without labels or prints, on a seamless very light warm grey background, soft shadows, front view. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «Newsletter/E-Mail-Header», eigene Gestaltung",
+  "plan_id": "P12"
+ },
+ {
+  "datei": "de/Social-Media/Produktbilder-Onlineshop.vte",
+  "titel_de": "Produktbilder für den Onlineshop – Trinkflasche",
+  "titel_en": "Online shop product images – Drinking bottle",
+  "titel_fr": "Images produit pour boutique en ligne – Gourde",
+  "titel_it": "Immagini prodotto per negozio online – Borraccia",
+  "dateien": {
+   "en": "en/Social-Media/Online-Shop-Product-Images-Bottle.vte",
+   "fr": "fr/Réseaux-sociaux/Images-produit-boutique-en-ligne-Gourde.vte",
+   "it": "it/Social-media/Immagini-prodotto-negozio-online-Borraccia.vte"
+  },
+  "kategorie": "Social-Media",
+  "format": "2000 × 2000 px (529,17 × 529,17 mm)",
+  "seiten": 3,
+  "schriften": [
+   "Encode Sans"
+  ],
+  "bilder": [
+   {
+    "datei": "p13_flasche.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Studio product photograph of a stainless steel insulated drinking bottle with a brushed metal finish and a glacier blue powder-coated middle band, a brushed steel screw cap with a small carry loop, standing upright, centered, isolated on a pure white seamless background, soft natural shadow on the ground, high-end e-commerce product shot, generic design without any brand. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "p13_see.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Outdoor photograph of a stainless steel drinking bottle with a glacier blue band in the side pocket of a grey hiking backpack lying on a flat rock at the shore of a clear turquoise alpine lake, mountains and blue sky in the background, sunny summer day, shallow depth of field, backpack in the lower half. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista «Product Images/Marketplace», eigene Gestaltung",
+  "plan_id": "P13"
+ }
+]

@@ -22,7 +22,18 @@ Après une recherche dans plusieurs archives, vous pouvez restreindre l'affichag
 ### Consulter les résultats
 
 - Un clic sur une vignette affiche en dessous le titre, l'archive, l'**Auteur**, la **Licence**, la taille et les conditions de licence, ainsi qu'un lien **Page chez le fournisseur**.
-- Un double-clic ouvre une vue agrandie. Utilisez **◀** et **▶** pour feuilleter, **Ouvrir dans le navigateur** affiche la page chez le fournisseur, **Insérer** insère l'image, et `Esc` ou **Fermer** ferme la vue.
+- Un double-clic ouvre une vue agrandie, voir ci-dessous.
+
+### Vue agrandie {#dlg-image-viewer}
+
+Un double-clic sur une vignette ouvre l'image dans une fenêtre distincte ; l'image s'adapte à la taille de la fenêtre. En dessous figurent les mêmes indications que sous les vignettes (titre, archive, auteur, licence).
+
+| Bouton | Effet |
+|---|---|
+| **◀**, **▶** | résultat précédent ou suivant (également avec les touches fléchées gauche et droite) |
+| **Ouvrir dans le navigateur** | affiche la page de l'image chez le fournisseur |
+| **Insérer** | insère l'image dans le document, comme **Insérer** dans la recherche d'images |
+| **Fermer** | ferme la vue (également `Esc`) |
 
 ### Insertion et résolution
 

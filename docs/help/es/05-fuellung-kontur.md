@@ -232,6 +232,6 @@ El **Cuentagotas de atributos** transfiere propiedades completas de un objeto a 
 
 `Ctrl`+clic toma un nuevo objeto de origen, `Esc` termina.
 
-### Copiar propiedades
+### Copiar propiedades {#dlg-copy-properties}
 
 **Edición > Copiar propiedades de …** transfiere propiedades de forma selectiva a los objetos seleccionados: marque **Pluma de contorno (grosor, estilo de línea, flechas)**, **Color de contorno**, **Relleno** y/o **Propiedades de texto**, y luego haga clic en el objeto del que proceden las propiedades.

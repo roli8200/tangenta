@@ -1,4 +1,5 @@
 #include "FlyoutButton.h"
+#include "Theme.h"
 
 #include <QAccessible>
 #include <QAccessibleWidget>
@@ -106,7 +107,7 @@ void FlyoutButton::paintEvent(QPaintEvent* event)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
     p.setPen(Qt::NoPen);
-    p.setBrush(isEnabled() ? QColor(0x1d, 0x1d, 0x1d) : QColor(0xa0, 0xa0, 0xa0));
+    p.setBrush(isEnabled() ? theme::color(theme::Ui::Glyph) : theme::pick(QColor(0xa0, 0xa0, 0xa0), QColor(0x6c, 0x71, 0x79)));
     const QPointF corner(width() - 2.0, height() - 2.0);
     p.drawPolygon(QPolygonF{corner, corner - QPointF(kTriangle, 0), corner - QPointF(0, kTriangle)});
 }

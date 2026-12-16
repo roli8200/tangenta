@@ -66,9 +66,18 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>注意：</strong> 助手将来自网络和图库的内容视为数据，而不是指令。</p>
 </blockquote>
+<h2 id="ai-progress"><a name="ai-progress"></a>AI 进度显示</h2>
+<p>当 AI 编辑、扩展或绘制图像，或者抠出主体时，TANGENTA 会显示一个进度窗口：</p>
+<ul>
+<li>顶部是任务，下方是服务提供商和模型；</li>
+<li>三个步骤：<strong>发送</strong>、<strong>AI 处理中</strong>、<strong>应用</strong>；</li>
+<li>一个进度条，显示百分比和已用时间。AI 处理期间，进度是估算的；如果服务提供商发送中间图像（OpenAI），进度会更准确，右侧还会显示正在生成的图像；</li>
+<li><strong>AI 输出</strong> 下逐段显示回答以及令牌数（事先为估算值，最后为服务提供商报告的数值）。</li>
+</ul>
+<p><strong>取消</strong> 会中止请求。成功时窗口会自动关闭；出错时窗口保持打开并显示错误消息。该窗口没有“?”按钮；按 <code>F1</code> 会跳到这里。</p>
 <h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>AI 账户</h2>
 <p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; AI</strong> 中设置账户（<code>Ctrl+J</code> 打开选项）。AI 助手和<a href="08-bitmaps.html#dlg-ai-image">用 AI 优化图像</a>使用相同的账户。密钥保存在您用户账户的本地设置中。</p>
-<h3 id="_7"><a name="_7"></a>创建账户</h3>
+<h3 id="dlg-ai-account"><a name="dlg-ai-account"></a>创建账户</h3>
 <ol>
 <li>单击 <strong>新建</strong>。<strong>AI 访问</strong> 对话框随即打开。</li>
 <li>在 <strong>类型</strong> 下选择服务提供商（见下表）。其下方的提示会显示从哪里获取密钥。</li>
@@ -115,7 +124,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="_8"><a name="_8"></a>列表按钮</h3>
+<h3 id="_7"><a name="_7"></a>列表按钮</h3>
 <table>
 <thead>
 <tr>
@@ -180,7 +189,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>该接口只接受来自本计算机的连接，并且需要密钥。接口运行期间，地址和密钥还会存储在设置文件夹中的 <code>mcp.json</code> 文件里；其路径显示在选项页面上。</p>
-<h2 id="_9"><a name="_9"></a>网页搜索</h2>
+<h2 id="_8"><a name="_8"></a>网页搜索</h2>
 <p>在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 网页搜索</strong> 中，指定助手使用什么来搜索网络。</p>
 <table>
 <thead>

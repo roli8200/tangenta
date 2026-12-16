@@ -50,6 +50,8 @@ public:
 
     bool loadFile(const QString& path);
     void setData(const merge::Data& data);
+    // Name des Dokuments für den Vorschlag beim Speichern als PDF (wie Speichern unter, ohne Endung)
+    void setDocumentName(const QString& name) { m_documentName = name; }
     const merge::Data& data() const { return m_data; }
     // Vorschau: Datensatz 1..n auf der Zeichenfläche
     void preview(int record);
@@ -71,6 +73,7 @@ private:
     QTableWidget* m_table = nullptr;
     QSpinBox* m_record = nullptr;
     QLineEdit* m_range = nullptr;
+    QString m_documentName;
 };
 
 } // namespace vek

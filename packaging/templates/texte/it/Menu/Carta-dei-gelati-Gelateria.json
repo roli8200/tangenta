@@ -1,0 +1,1109 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Speisekarten/Glacekarte-Gelateria.vte",
+ "sourceHash": "2150d5c888745bc3",
+ "language": "it",
+ "title": {
+  "source": "Glacekarte Gelateria",
+  "translation": "Carta dei gelati – Gelateria"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Pacifico 38 pt #d6536d"
+   ],
+   "source": [
+    "Gelateria Mirella"
+   ],
+   "translation": [
+    "Gelateria Mirella"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 11 pt #5a3a2a"
+   ],
+   "source": [
+    "Hausgemachte Glace seit 1958 · jeden Tag frisch"
+   ],
+   "translation": [
+    "Gelato artigianale dal 1958 · fresco ogni giorno"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Pacifico 19 pt #d6536d"
+   ],
+   "source": [
+    "Unsere Sorten"
+   ],
+   "translation": [
+    "I nostri gusti"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Pistazie"
+   ],
+   "translation": [
+    "Pistacchio"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Erdbeere"
+   ],
+   "translation": [
+    "Fragola"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Vanille"
+   ],
+   "translation": [
+    "Vaniglia"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Schokolade"
+   ],
+   "translation": [
+    "Cioccolato"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Stracciatella"
+   ],
+   "translation": [
+    "Stracciatella"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Zitrone"
+   ],
+   "translation": [
+    "Limone"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Haselnuss"
+   ],
+   "translation": [
+    "Nocciola"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Mango"
+   ],
+   "translation": [
+    "Mango"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Himbeer-Sorbet"
+   ],
+   "translation": [
+    "Sorbetto lampone"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Caramel"
+   ],
+   "translation": [
+    "Caramello"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Heidelbeer-Joghurt"
+   ],
+   "translation": [
+    "Yogurt mirtillo"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Kokos"
+   ],
+   "translation": [
+    "Cocco"
+   ],
+   "style": "Sorte"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Pacifico 19 pt #d6536d"
+   ],
+   "source": [
+    "Im Becher oder Cornet"
+   ],
+   "translation": [
+    "In coppetta o nel cono"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Becherpreise",
+   "info": "Mengentext 76×46 mm",
+   "runs": [
+    "Varela Round 10 pt #5a3a2a"
+   ],
+   "source": [
+    "1 Kugel\t4.20"
+   ],
+   "translation": [
+    "1 pallina\t4.20"
+   ],
+   "style": "Becherpreis",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/100/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Becherpreise",
+   "info": "Mengentext 76×46 mm",
+   "runs": [
+    "Varela Round 10 pt #5a3a2a"
+   ],
+   "source": [
+    "2 Kugeln\t7.50"
+   ],
+   "translation": [
+    "2 palline\t7.50"
+   ],
+   "style": "Becherpreis",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/100/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Becherpreise",
+   "info": "Mengentext 76×46 mm",
+   "runs": [
+    "Varela Round 10 pt #5a3a2a"
+   ],
+   "source": [
+    "3 Kugeln\t10.20"
+   ],
+   "translation": [
+    "3 palline\t10.20"
+   ],
+   "style": "Becherpreis",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/100/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Becherpreise",
+   "info": "Mengentext 76×46 mm",
+   "runs": [
+    "Varela Round 10 pt #5a3a2a"
+   ],
+   "source": [
+    "Cornet statt Becher\t+ 0.50"
+   ],
+   "translation": [
+    "Cono invece della coppetta\t+ 0.50"
+   ],
+   "style": "Becherpreis",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/100/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Becherpreise",
+   "info": "Mengentext 76×46 mm",
+   "runs": [
+    "Varela Round 10 pt #5a3a2a"
+   ],
+   "source": [
+    "Schlagrahm\t+ 1.00"
+   ],
+   "translation": [
+    "Panna montata\t+ 1.00"
+   ],
+   "style": "Becherpreis",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/100/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Becherpreise",
+   "info": "Mengentext 76×46 mm",
+   "runs": [
+    "Varela Round 10 pt #5a3a2a"
+   ],
+   "source": [
+    "Warme Schokoladensauce\t+ 1.50"
+   ],
+   "translation": [
+    "Salsa calda al cioccolato\t+ 1.50"
+   ],
+   "style": "Becherpreis",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8 pt #5a3a2a"
+   ],
+   "source": [
+    "Alle Preise in CHF · auch zum Mitnehmen"
+   ],
+   "translation": [
+    "Tutti i prezzi in CHF · anche da asporto"
+   ]
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Pacifico 19 pt #d6536d"
+   ],
+   "source": [
+    "Coupes"
+   ],
+   "translation": [
+    "Coppe"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 10.5 pt #d6536d",
+    "Varela Round 10.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Coupe Dänemark",
+    "\t11.50"
+   ],
+   "translation": [
+    "Coppa Danimarca",
+    "\t11.50"
+   ],
+   "style": "Coupe",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/103/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 8.2 pt #5a3a2a"
+   ],
+   "source": [
+    "Vanilleglace, warme Schokoladensauce, Schlagrahm"
+   ],
+   "translation": [
+    "Gelato alla vaniglia, salsa calda al cioccolato, panna"
+   ],
+   "style": "Coupe Text"
+  },
+  {
+   "key": "text/103/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 10.5 pt #d6536d",
+    "Varela Round 10.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Coupe Romanoff",
+    "\t12.50"
+   ],
+   "translation": [
+    "Coppa Romanoff",
+    "\t12.50"
+   ],
+   "style": "Coupe",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/103/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 8.2 pt #5a3a2a"
+   ],
+   "source": [
+    "Vanilleglace, marinierte Erdbeeren, Schlagrahm"
+   ],
+   "translation": [
+    "Gelato alla vaniglia, fragole marinate, panna"
+   ],
+   "style": "Coupe Text"
+  },
+  {
+   "key": "text/103/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 10.5 pt #d6536d",
+    "Varela Round 10.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Pistazientraum",
+    "\t12.80"
+   ],
+   "translation": [
+    "Sogno al pistacchio",
+    "\t12.80"
+   ],
+   "style": "Coupe",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/103/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 8.2 pt #5a3a2a"
+   ],
+   "source": [
+    "Pistazienglace, Pistaziensauce, Rahm, Krokant"
+   ],
+   "translation": [
+    "Gelato al pistacchio, salsa al pistacchio, croccante"
+   ],
+   "style": "Coupe Text"
+  },
+  {
+   "key": "text/103/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 10.5 pt #d6536d",
+    "Varela Round 10.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Bananensplit",
+    "\t12.90"
+   ],
+   "translation": [
+    "Banana split",
+    "\t12.90"
+   ],
+   "style": "Coupe",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/103/7",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 8.2 pt #5a3a2a"
+   ],
+   "source": [
+    "Banane, drei Kugeln, Schokoladensauce, Rahm"
+   ],
+   "translation": [
+    "Banana, tre palline, salsa al cioccolato, panna"
+   ],
+   "style": "Coupe Text"
+  },
+  {
+   "key": "text/103/8",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 10.5 pt #d6536d",
+    "Varela Round 10.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Eiskaffee",
+    "\t9.80"
+   ],
+   "translation": [
+    "Caffè freddo",
+    "\t9.80"
+   ],
+   "style": "Coupe",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/103/9",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 8.2 pt #5a3a2a"
+   ],
+   "source": [
+    "Mokkaglace, kalter Kaffee, Schlagrahm"
+   ],
+   "translation": [
+    "Gelato al moka, caffè freddo, panna montata"
+   ],
+   "style": "Coupe Text"
+  },
+  {
+   "key": "text/103/10",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 10.5 pt #d6536d",
+    "Varela Round 10.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Kinder-Coupe",
+    "\t7.50"
+   ],
+   "translation": [
+    "Coppa bambini",
+    "\t7.50"
+   ],
+   "style": "Coupe",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/103/11",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Coupes",
+   "info": "Mengentext 86×62 mm",
+   "runs": [
+    "Varela Round 8.2 pt #5a3a2a"
+   ],
+   "source": [
+    "Zwei Kugeln, bunte Streusel und eine Waffel"
+   ],
+   "translation": [
+    "Due palline, codette colorate e una cialda"
+   ],
+   "style": "Coupe Text"
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Öffnungszeiten",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 9.5 pt #d6536d"
+   ],
+   "source": [
+    "März bis Oktober täglich 11–22 Uhr"
+   ],
+   "translation": [
+    "Da marzo a ottobre, tutti i giorni dalle 11 alle 22"
+   ]
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Glacekarte",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 8.5 pt #5a3a2a"
+   ],
+   "source": [
+    "Quaistrasse 7 · 8590 Romanshorn · 071 555 47 10 · gelateria-mirella.ch"
+   ],
+   "translation": [
+    "Lungolago 7 · 6600 Locarno · 091 555 47 10 · gelateria-mirella.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Glacekarte",
+   "kind": "name",
+   "page": 1,
+   "source": "Glacekarte",
+   "translation": "Carta dei gelati",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund vanille",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund vanille",
+   "translation": "Sfondo vaniglia",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Immagine",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Coupe im Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Coupe im Bogen",
+   "translation": "Immagine coppa nell’arco",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Rahmen Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Bild",
+   "translation": "Cornice immagine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bild Coupe",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Coupe",
+   "translation": "Immagine coppa",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Forme",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Markise",
+   "kind": "name",
+   "page": 1,
+   "source": "Markise",
+   "translation": "Tenda",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Striscia",
+   "info": "Rechteck (15×)"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Festone",
+   "info": "Kurve (15×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kugel Pistazie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Pistazie",
+   "translation": "Pallina pistacchio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel",
+   "translation": "Pallina",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Glanz",
+   "kind": "name",
+   "page": 1,
+   "source": "Glanz",
+   "translation": "Riflesso",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Kugel Erdbeere",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Erdbeere",
+   "translation": "Pallina fragola",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Vanille",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Vanille",
+   "translation": "Pallina vaniglia",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Schokolade",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Schokolade",
+   "translation": "Pallina cioccolato",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Stracciatella",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Stracciatella",
+   "translation": "Pallina stracciatella",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schokostück",
+   "kind": "name",
+   "page": 1,
+   "source": "Schokostück",
+   "translation": "Scaglia di cioccolato",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Kugel Zitrone",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Zitrone",
+   "translation": "Pallina limone",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Haselnuss",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Haselnuss",
+   "translation": "Pallina nocciola",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Mango",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Mango",
+   "translation": "Pallina mango",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Himbeer-Sorbet",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Himbeer-Sorbet",
+   "translation": "Pallina sorbetto lampone",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Caramel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Caramel",
+   "translation": "Pallina caramello",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Heidelbeer-Joghurt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Heidelbeer-Joghurt",
+   "translation": "Pallina yogurt mirtillo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kugel Kokos",
+   "kind": "name",
+   "page": 1,
+   "source": "Kugel Kokos",
+   "translation": "Pallina cocco",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bogenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenlinie",
+   "translation": "Linea dell’arco",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Waffelmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Waffelmuster",
+   "translation": "Motivo cialda",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Waffel",
+   "kind": "name",
+   "page": 1,
+   "source": "Waffel",
+   "translation": "Cialda",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Waffelrille",
+   "kind": "name",
+   "page": 1,
+   "source": "Waffelrille",
+   "translation": "Scanalatura",
+   "info": "Kurve (72×)"
+  },
+  {
+   "key": "name/Schild",
+   "kind": "name",
+   "page": 1,
+   "source": "Schild",
+   "translation": "Insegna",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Sorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte",
+   "translation": "Gusto",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Becherpreise",
+   "kind": "name",
+   "page": 1,
+   "source": "Becherpreise",
+   "translation": "Prezzi coppette",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Coupes",
+   "kind": "name",
+   "page": 1,
+   "source": "Coupes",
+   "translation": "Coppe",
+   "info": "Text"
+  },
+  {
+   "key": "name/Öffnungszeiten",
+   "kind": "name",
+   "page": 1,
+   "source": "Öffnungszeiten",
+   "translation": "Orari di apertura",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Sorte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte",
+   "translation": "Gusto"
+  },
+  {
+   "key": "style/paragraph/Becherpreis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Becherpreis",
+   "translation": "Prezzo coppetta"
+  },
+  {
+   "key": "style/paragraph/Coupe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Coupe",
+   "translation": "Coppa"
+  },
+  {
+   "key": "style/paragraph/Coupe Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Coupe Text",
+   "translation": "Testo coppa"
+  }
+ ]
+}

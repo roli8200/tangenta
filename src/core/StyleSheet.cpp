@@ -136,7 +136,39 @@ void StyleSheet::applyCharacter(CharFormat& f, const QString& styleName) const
     if (const CharacterStyle* s = character(name)) {
         f = s->chars;
         f.style = name;
+        resolveColor(f);
     }
+}
+
+bool StyleSheet::resolveColor(CharFormat& f) const
+{
+    const ColorStyle* c = color(f.colorStyle);
+    if (!c || f.color == c->color)
+        return false;
+    f.color = c->color;
+    return true;
+}
+
+bool StyleSheet::syncColors()
+{
+    bool changed = false;
+    for (ParagraphStyle& p : paragraphs)
+        changed = resolveColor(p.chars) || changed;
+    for (CharacterStyle& c : characters)
+        changed = resolveColor(c.chars) || changed;
+    return changed;
+}
+
+void StyleSheet::renameColorReferences(const QString& from, const QString& to)
+{
+    auto fix = [&](CharFormat& f) {
+        if (!from.isEmpty() && f.colorStyle == from)
+            f.colorStyle = to;
+    };
+    for (ParagraphStyle& p : paragraphs)
+        fix(p.chars);
+    for (CharacterStyle& c : characters)
+        fix(c.chars);
 }
 
 void StyleSheet::applyParagraph(TextParagraph& p, const QString& styleName) const
@@ -169,6 +201,7 @@ void StyleSheet::applyParagraph(TextParagraph& p, const QString& styleName) cons
         } else {
             r.format = s->chars;
             r.format.style.clear();
+            resolveColor(r.format);
         }
     }
 }
@@ -196,8 +229,10 @@ bool StyleSheet::restyle(DrawObject& object) const
             if (paragraph(p.style)) {
                 applyParagraph(p, p.style);
             } else {
-                for (TextRun& r : p.runs)
+                for (TextRun& r : p.runs) {
                     applyCharacter(r.format, r.format.style);
+                    resolveColor(r.format); // Textfarbe mit Farbstil, auch ohne Absatz- oder Zeichenstil
+                }
             }
         });
     }
@@ -221,6 +256,21 @@ bool StyleSheet::renameReferences(DrawObject& object, const QString& kind, const
         if (object.strokeColorStyle() == from) {
             object.setStrokeColorStyle(to);
             changed = true;
+        }
+        // Textfarben mit diesem Farbstil
+        if (auto* text = dynamic_cast<TextObject*>(&object)) {
+            bool hit = false;
+            for (const TextParagraph& p : text->paragraphs())
+                for (const TextRun& r : p.runs)
+                    hit = hit || r.format.colorStyle == from;
+            if (hit) {
+                text->applyToParagraphs([&](TextParagraph& p) {
+                    for (TextRun& r : p.runs)
+                        if (r.format.colorStyle == from)
+                            r.format.colorStyle = to;
+                });
+                changed = true;
+            }
         }
     }
     if (auto* text = dynamic_cast<TextObject*>(&object); text && (kind == QLatin1String("paragraph") || kind == QLatin1String("character"))) {

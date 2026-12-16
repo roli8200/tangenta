@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Paso a paso</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="paso-a-paso"><a name="paso-a-paso"></a>Paso a paso</h1>
+<p>Algunas tareas requieren varios comandos en el orden correcto: imprimir un cuadernillo, crear un PDF para la imprenta, publicar un documento en varios idiomas. Este capítulo le guía por estos procedimientos de principio a fin. Cada procedimiento indica el objetivo, los pasos con los comandos de menú exactos y los errores habituales; las secciones enlazadas explican los ajustes en detalle.</p>
+<h2 id="workflows"><a name="workflows"></a>Resumen</h2>
+<table>
+<thead>
+<tr>
+<th>Quiere …</th>
+<th>Procedimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>imprimir un documento en su impresora</td>
+<td><a href="#workflow-print">Imprimir en su propia impresora</a></td>
+</tr>
+<tr>
+<td>enviar un PDF a una imprenta</td>
+<td><a href="#workflow-print-pdf">PDF listo para la imprenta</a></td>
+</tr>
+<tr>
+<td>distribuir páginas en hojas más grandes para imprimirlas</td>
+<td><a href="#workflow-imposition">Imposición: qué disposición para qué</a></td>
+</tr>
+<tr>
+<td>imprimir un cuadernillo grapado o un folleto</td>
+<td><a href="#workflow-booklet">Cuadernillo con grapado a caballete</a></td>
+</tr>
+<tr>
+<td>colocar ocho páginas en una hoja y plegarla</td>
+<td><a href="#workflow-signature">Pliego de 8 páginas</a></td>
+</tr>
+<tr>
+<td>imprimir tarjetas de visita o etiquetas</td>
+<td><a href="#workflow-step-repeat">Tarjetas de visita y etiquetas en una hoja</a></td>
+</tr>
+<tr>
+<td>publicar un documento en varios idiomas</td>
+<td><a href="#workflow-languages">Documentos multilingües</a></td>
+</tr>
+<tr>
+<td>imprimir cartas, tarjetas o rótulos con nombres variables</td>
+<td><a href="#workflow-print-merge">Combinar correspondencia</a></td>
+</tr>
+<tr>
+<td>crear una plantilla para usted o para la empresa</td>
+<td><a href="#workflow-template">Crear y compartir una plantilla</a></td>
+</tr>
+<tr>
+<td>diseñar un libro, un informe o una revista</td>
+<td><a href="#workflow-book">Libros y documentos largos</a></td>
+</tr>
+<tr>
+<td>quitar el fondo de una foto</td>
+<td><a href="#workflow-cutout">Recortar una imagen</a></td>
+</tr>
+<tr>
+<td>convertir en vectores un logotipo escaneado</td>
+<td><a href="#workflow-trace">Vectorizar un logotipo o un boceto</a></td>
+</tr>
+<tr>
+<td>reunir todos los archivos para la imprenta o para colegas</td>
+<td><a href="#workflow-collect">Recopilar archivos para entregarlos</a></td>
+</tr>
+<tr>
+<td>crear imágenes para un sitio web o para las redes sociales</td>
+<td><a href="#workflow-web">Exportar para la web y las redes sociales</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-print"><a name="workflow-print"></a>Imprimir en su propia impresora</h2>
+<p>Quiere imprimir un documento en la impresora de su oficina o de su casa, entero o solo algunas páginas, a una o a dos caras.</p>
+<ol>
+<li>Revise las páginas con <strong>Archivo &gt; Vista previa de impresión …</strong>. La vista previa muestra cada página tal como quedará en el papel.</li>
+<li>Elija <strong>Archivo &gt; Imprimir …</strong> (<code>Ctrl+P</code>). Se abre el cuadro de diálogo de impresión de su sistema.</li>
+<li>Elija la impresora y, en el intervalo de páginas, <strong>todas las páginas</strong>, la <strong>página actual</strong> o un intervalo de … a ….</li>
+<li><strong>A doble cara:</strong> active la impresión a doble cara en la configuración de la impresora (en el cuadro de diálogo de impresión, normalmente en «Propiedades» o «Preferencias»). Para páginas en vertical, voltee por el borde largo; para páginas en horizontal, por el borde corto.</li>
+<li>Haga clic en <strong>Imprimir</strong>.</li>
+</ol>
+<p><strong>Papel y tamaño de página:</strong> sin más ajustes, TANGENTA centra cada página en el papel y la reduce si no cabe; nunca la amplía. Si el papel debe seguir el tamaño de página (por ejemplo, páginas A3 en una impresora A3), active la opción <strong>La impresora puede ajustar los tamaños de página del documento</strong> en <strong>Herramientas &gt; Opciones … &gt; Global &gt; Imprimir &gt; Compatibilidad del controlador</strong>. Si normalmente solo quiere imprimir la página actual, marque <strong>Imprimir solo la página actual de forma predeterminada</strong> en <strong>Global &gt; Imprimir</strong>.</p>
+<p><strong>Colores:</strong> TANGENTA pasa los colores del documento (RGB) al controlador de la impresora; los ajustes de color, como el modo de ahorro o la escala de grises, se configuran en el controlador. Los colores luminosos de la pantalla suelen verse más apagados en papel.</p>
+<p><strong>Etiquetas y tarjetas plegadas:</strong> si en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Etiqueta</strong> hay elegida una hoja de etiquetas, cada página va a la siguiente etiqueta. Un diseño de <strong>Documento &gt; Diseño</strong> (<strong>Libro</strong>, <strong>Folleto</strong>, <strong>Tarjeta de mesa</strong>, <strong>Plegado lateral</strong>, <strong>Plegado superior</strong>, <strong>Plegado paralelo</strong>) reparte varias páginas en una hoja. Consulte <a href="12-dateien.html#labels">Etiquetas</a>.</p>
+<p>Más información: <a href="12-dateien.html#dlg-print">Imprimir</a>.</p>
+<h2 id="workflow-print-pdf"><a name="workflow-print-pdf"></a>PDF listo para la imprenta</h2>
+<p>Quiere encargar la impresión profesional de un cartel, un folleto o un calendario. Las imprentas suelen pedir un PDF en el <strong>formato final más sangrado</strong>: lo que debe llegar hasta el borde se imprime unos milímetros más grande por todos los lados y después se corta. Así no queda ningún filete blanco en el borde.</p>
+<p><strong>Preparar el documento</strong></p>
+<ol>
+<li>Cree el documento directamente en el <strong>formato final</strong> (por ejemplo, A4 u 85 x 55 mm), con <strong>Archivo &gt; Nuevo</strong> o en la barra de propiedades sin ningún objeto seleccionado.</li>
+<li>Pregunte a la imprenta por el <strong>sangrado</strong> (a menudo 2 o 3 mm). Introdúzcalo en <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Tamaño de página</strong>, en <strong>Sangrado:</strong>, y active <strong>Mostrar área de sangrado</strong>: una línea roja discontinua muestra ahora hasta dónde deben sobrepasar el borde de la página las imágenes y las superficies.</li>
+<li>Arrastre las imágenes de fondo y las superficies de color que deben llegar hasta el borde <strong>hasta la línea discontinua</strong>. Los textos y los logotipos importantes, en cambio, deben quedar a unos milímetros del borde de la página.</li>
+<li>Compruebe las imágenes: para la impresión necesitan unos 300 ppp en el tamaño impreso. Una imagen muy ampliada se ve borrosa.</li>
+</ol>
+<p><strong>Escribir el PDF</strong></p>
+<p>Hay dos maneras; pregunte a la imprenta qué necesita.</p>
+<ul>
+<li><strong>Formato final + sangrado</strong> (imposición; en CMYK o como PDF/X si hace falta):<ol>
+<li>Abra <strong>Archivo &gt; Imposición …</strong> y, en <strong>Disposición:</strong>, elija <strong>Preparar para imprenta (formato final + sangrado)</strong>.</li>
+<li>Ajuste el <strong>Sangrado:</strong> (sugerencia: 2 mm) y deje <strong>Tamaño:</strong> en <strong>Tamaño original (100 %)</strong> si el documento está creado en el formato final.</li>
+<li>Deje activada <strong>Completar el sangrado que falta (reflejar el borde de la página)</strong>: donde una imagen o una superficie termina exactamente en el borde de la página, TANGENTA refleja el borde exterior en el sangrado.</li>
+<li><strong>Guardar como PDF …</strong>; el nombre propuesto es «… – listo-para-imprimir.pdf». Cada página se convierte en una hoja de PDF propia con el formato final (TrimBox) y el sangrado (BleedBox), sin marcas de corte. Si la imprenta pide CMYK o PDF/X, elija en la ventana de guardar <strong>Preimpresión</strong> o <strong>PDF/X-3</strong> en <strong>Valor preest. de PDF:</strong>; <strong>Configuración …</strong> abre el resto de la configuración de PDF.</li>
+</ol>
+</li>
+<li><strong>CMYK o PDF/X</strong> (si la imprenta lo pide expresamente):<ol>
+<li><strong>Archivo &gt; Compartir como PDF …</strong>, en <strong>Valor preest. de PDF:</strong> elija <strong>Preimpresión</strong>, <strong>PDF/X-1a</strong> o <strong>PDF/X-3</strong> y abra <strong>Configuración …</strong>.</li>
+<li>Pestaña <strong>Preimpresión</strong>: active <strong>Límite de sangrado:</strong> e introduzca el sangrado; <strong>Marcas de corte</strong> y las demás <strong>Marcas de impresora</strong>, solo si la imprenta las quiere.</li>
+<li>Pestaña <strong>Color</strong>: <strong>Generar colores como:</strong> <strong>CMYK</strong>.</li>
+<li>Pestaña <strong>Objetos</strong>: deje activada <strong>Incrustar fuentes en el documento</strong> (o <strong>Exportar todo el texto como curvas</strong> si la imprenta no quiere fuentes).</li>
+<li>Última pestaña (<strong>Sin problemas</strong> o <strong>Problemas</strong>): la comprobación previa indica, por ejemplo, imágenes de menos de 150 ppp, líneas finísimas de menos de 0.1 mm, la conversión de RGB a CMYK o que falta Ghostscript. Corrija lo que pueda corregir y haga clic en <strong>OK</strong>.</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>Atención:</strong> CMYK, PDF/X, los marcadores y las contraseñas requieren Ghostscript. Si falta, TANGENTA escribe igualmente el PDF, pero sin esas partes; la comprobación previa se lo indica de antemano.</p>
+</blockquote>
+<p><strong>Comprobar antes de enviar</strong></p>
+<ul>
+<li>Abra el PDF en un programa de PDF y revise cada página: ¿llegan las imágenes hasta el sangrado? ¿Hay algo importante demasiado cerca del borde?</li>
+<li>¿Son correctos el número de páginas y el orden? Las imprentas quieren páginas individuales, no un cuadernillo ya impuesto, salvo que se acuerde otra cosa.</li>
+<li>Si más adelante vuelve a necesitar el archivo abierto o si otra persona va a seguir trabajando con él, reúna todo en una carpeta con <a href="#workflow-collect">Recopilar archivos para entregarlos</a>.</li>
+</ul>
+<p>Más información: <a href="12-dateien.html#print-ready">Preparar para la impresión</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>.</p>
+<h2 id="workflow-imposition"><a name="workflow-imposition"></a>Imposición: qué disposición para qué</h2>
+<p>Imponer significa distribuir las páginas en hojas de impresión más grandes de modo que, después de imprimir, plegar y cortar, se obtenga el producto deseado. Todo se hace en <strong>Archivo &gt; Imposición …</strong>; el documento en sí no cambia.</p>
+<table>
+<thead>
+<tr>
+<th>Disposición</th>
+<th>Para qué</th>
+<th>Procedimiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preparar para imprenta (formato final + sangrado)</strong></td>
+<td>PDF para la imprenta, cada página por separado</td>
+<td><a href="#workflow-print-pdf">PDF listo para la imprenta</a></td>
+</tr>
+<tr>
+<td><strong>Cuadernillo – encuadernación a caballete (2 páginas por cara del pliego)</strong></td>
+<td>cuadernillo, folleto, programa de mano: colocar las hojas unas dentro de otras, plegarlas por el centro y graparlas</td>
+<td><a href="#workflow-booklet">Cuadernillo</a></td>
+</tr>
+<tr>
+<td><strong>Pliego de 8 páginas – plegado en cruz (4 páginas por cara del pliego)</strong></td>
+<td>formatos pequeños (A6 a partir de A4, A5 a partir de A3): una hoja se pliega dos veces</td>
+<td><a href="#workflow-signature">Pliego</a></td>
+</tr>
+<tr>
+<td><strong>Varias por pliego (páginas en orden)</strong></td>
+<td>varias páginas distintas en una hoja, p. ej. cuatro tarjetas A6 en A4</td>
+<td>elegir columnas y filas, imprimir, cortar</td>
+</tr>
+<tr>
+<td><strong>Repetir el diseño (p. ej., tarjetas de visita)</strong></td>
+<td>la misma página tantas veces como quepa en una hoja</td>
+<td><a href="#workflow-step-repeat">Tarjetas de visita</a></td>
+</tr>
+<tr>
+<td><strong>Páginas individuales (con sangrado y marcas)</strong></td>
+<td>cada página en una hoja más grande con marcas de corte, para cortarla uno mismo</td>
+<td>elegir un papel más grande que la página</td>
+</tr>
+</tbody>
+</table>
+<p>Para todas las disposiciones:</p>
+<ol>
+<li><strong>Papel:</strong> el formato de hoja de la impresora (por ejemplo, <strong>A4</strong> o <strong>SRA3</strong>). TANGENTA elige por sí mismo la orientación vertical u horizontal.</li>
+<li><strong>Páginas:</strong> de … <strong>a</strong> …: qué páginas del documento.</li>
+<li><strong>Tamaño:</strong> <strong>Tamaño original (100 %)</strong>, <strong>Ajustar al papel</strong>, un formato de destino como <strong>A A5 (148 x 210 mm)</strong> o <strong>Personalizado</strong>. Si las páginas no caben, TANGENTA ofrece un botón para reducirlas.</li>
+<li>La vista previa de la derecha muestra cada hoja; <strong>Atrás</strong> y <strong>Siguiente</strong> (o <code>Page Up</code>/<code>Page Down</code>) pasan de una a otra, en las disposiciones a doble cara con anverso y reverso. Debajo se indica cuántas hojas resultan y cómo terminarlas.</li>
+<li><strong>Imprimir …</strong> envía las hojas a la impresora; <strong>Guardar como PDF …</strong> las escribe en un archivo.</li>
+</ol>
+<blockquote>
+<p><strong>Consejo:</strong> Imprima una hoja de prueba en papel normal, pliéguela y compruebe el orden y la posición antes de imprimir toda la tirada.</p>
+</blockquote>
+<p>Más información: <a href="12-dateien.html#dlg-imposition">Imposición</a>.</p>
+<h2 id="workflow-booklet"><a name="workflow-booklet"></a>Cuadernillo con grapado a caballete</h2>
+<p>Quiere imprimir un cuadernillo grapado, por ejemplo un programa de mano A5 en papel A4: cuatro páginas por hoja, las hojas colocadas unas dentro de otras, plegadas por el centro y grapadas.</p>
+<ol>
+<li><strong>Número de páginas:</strong> un cuadernillo tiene siempre un múltiplo de 4 páginas (4, 8, 12 …), porque cada hoja lleva cuatro páginas. Si faltan páginas, TANGENTA añade páginas en blanco al final; es mejor que planifique usted mismo dónde deben ir las páginas en blanco (por ejemplo, en el interior de la cubierta).</li>
+<li><strong>Formato:</strong> cree las páginas en el formato final, aquí A5. Un documento A4 ya terminado también se puede reducir (paso 5). Con la <a href="11-seiten-ebenen.html#book-view">vista de libro</a> ve las dobles páginas como en el cuadernillo terminado.</li>
+<li>Abra <strong>Archivo &gt; Imposición …</strong> y, en <strong>Disposición:</strong>, elija <strong>Cuadernillo – encuadernación a caballete (2 páginas por cara del pliego)</strong>.</li>
+<li><strong>Papel:</strong> <strong>A4 (210 x 297 mm)</strong>. TANGENTA coloca las dos páginas A5 una junto a otra en A4 horizontal.</li>
+<li><strong>Tamaño:</strong> <strong>Tamaño original (100 %)</strong> para páginas A5; para páginas A4, elija <strong>A A5 (148 x 210 mm)</strong>.</li>
+<li><strong>Volteo dúplex:</strong> <strong>por el borde corto</strong>: así voltea la impresora una hoja A4 horizontal en la impresión a doble cara. TANGENTA configura la impresora en consecuencia al imprimir.</li>
+<li><strong>Compensación de lomo:</strong> en los cuadernillos gruesos (muchas hojas o papel grueso), las hojas interiores sobresalen hacia fuera después de plegarlas. Una compensación de lomo de unas décimas de milímetro desplaza hacia el lomo las páginas de las hojas interiores. En los cuadernillos delgados se deja en 0.</li>
+<li>Revise en la vista previa el anverso y el reverso de cada hoja. Debajo de la vista previa aparece, por ejemplo, «2 pliegos, a doble cara» y las instrucciones para juntarlos.</li>
+<li><strong>Imprimir …</strong> (a doble cara) o <strong>Guardar como PDF …</strong>.</li>
+<li>Después de imprimir, <strong>coloque las hojas unas dentro de otras en el orden de impresión</strong>, pliéguelas por el centro y grápelas en el pliegue.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Si su impresora no puede imprimir a doble cara, guarde las hojas como PDF. En el PDF, cada anverso va seguido de su reverso; desde un programa de PDF, imprima primero las páginas impares, vuelva a colocar la pila dada la vuelta e imprima las pares. Pruebe primero a dar la vuelta con una sola hoja.</p>
+<p><strong>Consejo:</strong> A una imprenta no le envíe un cuadernillo impuesto, sino un <a href="#workflow-print-pdf">PDF listo para la imprenta</a> con páginas individuales; la imposición la hace la imprenta.</p>
+</blockquote>
+<h2 id="workflow-signature"><a name="workflow-signature"></a>Pliego de 8 páginas</h2>
+<p>Quiere imprimir páginas pequeñas de forma económica, por ejemplo un librito A6 en A4 o un cuadernillo A5 en A3: una hoja lleva cuatro páginas en cada cara y se pliega dos veces (plegado en cruz).</p>
+<ol>
+<li>Cree el documento en el formato final; el número de páginas es un múltiplo de 8 (TANGENTA completa con páginas en blanco las que falten).</li>
+<li><strong>Archivo &gt; Imposición …</strong>, <strong>Disposición:</strong> <strong>Pliego de 8 páginas – plegado en cruz (4 páginas por cara del pliego)</strong>, <strong>Papel:</strong> por ejemplo <strong>A4 (210 x 297 mm)</strong> para páginas A6.</li>
+<li><strong>Pliegos:</strong> <strong>intercalados (grapado a caballete)</strong> si se insertan varios pliegos unos dentro de otros y se grapan, o <strong>apilados (encuadernación en rústica)</strong> si se apilan y se encuadernan.</li>
+<li><strong>Espaciado:</strong> en el pliego es el corte de cabeza, que se elimina después de plegar.</li>
+<li><strong>Volteo dúplex:</strong> según cómo voltee la hoja su impresora; <strong>Compensación de lomo</strong> como en el cuadernillo.</li>
+<li><strong>Imprimir …</strong> o <strong>Guardar como PDF …</strong>.</li>
+<li>Pliegue cada hoja primero a lo ancho (cabezas una sobre otra) y después a lo largo. Según lo elegido, inserte varios pliegos unos dentro de otros y grápelos, o apílelos en orden y encuadérnelos; después, corte por la cabeza y por el borde delantero.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Algunas páginas aparecen cabeza abajo en la hoja; es correcto. No cambie la rotación; compruebe el orden con una hoja de prueba plegada.</p>
+</blockquote>
+<h2 id="workflow-step-repeat"><a name="workflow-step-repeat"></a>Tarjetas de visita y etiquetas en una hoja</h2>
+<p>Quiere imprimir varias veces en una hoja una tarjeta de visita, un identificador con nombre o una etiqueta.</p>
+<p><strong>En papel normal o cartulina, y cortar después</strong></p>
+<ol>
+<li>Cree el documento en el formato final, por ejemplo 85 x 55 mm. Para un reverso, cree una segunda página.</li>
+<li><strong>Archivo &gt; Imposición …</strong>, <strong>Disposición:</strong> <strong>Repetir el diseño (p. ej., tarjetas de visita)</strong>.</li>
+<li><strong>Papel:</strong> por ejemplo <strong>A4 (210 x 297 mm)</strong> o <strong>SRA3</strong>. <strong>Columnas / filas:</strong> con <strong>auto</strong>, TANGENTA coloca tantas tarjetas como sea posible; si no, introduzca usted el número.</li>
+<li><strong>Espaciado:</strong> entre las tarjetas; <strong>Sangrado:</strong> si la tarjeta tiene color hasta el borde.</li>
+<li><strong>Marcas:</strong> las <strong>Marcas de corte</strong> indican dónde se corta.</li>
+<li>Cada página llena una hoja propia: la hoja 1 es el anverso y la hoja 2, el reverso. Imprima el reverso en la cara posterior de la misma hoja y compruebe primero la posición con una impresión de prueba a contraluz.</li>
+<li><strong>Imprimir …</strong> o <strong>Guardar como PDF …</strong> y, después, corte por las marcas de corte.</li>
+</ol>
+<p><strong>En una hoja de etiquetas</strong></p>
+<ol>
+<li>En <strong>Herramientas &gt; Opciones … &gt; Documento &gt; Etiqueta</strong>, elija <strong>Etiquetas</strong> y, en la lista <strong>Tipos de etiqueta</strong>, su hoja; si no está, introduzca las medidas con <strong>Personalizar etiqueta …</strong>. Con <strong>OK</strong>, las páginas adquieren el tamaño de una etiqueta.</li>
+<li>Diseñe una página por etiqueta. Si todas las etiquetas deben ser iguales, duplique la página terminada (<strong>Diseño &gt; Duplicar página …</strong>) hasta llenar la hoja.</li>
+<li><strong>Archivo &gt; Imprimir …</strong>: cada página va a la siguiente etiqueta de la hoja.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Imprima primero en papel normal y colóquelo a contraluz sobre una hoja de etiquetas. Si la impresora imprime desplazado, corrija <strong>Margen izquierdo (mm):</strong> y <strong>Margen superior (mm):</strong> en <strong>Personalizar etiqueta …</strong>.</p>
+</blockquote>
+<p>Más información: <a href="12-dateien.html#labels">Etiquetas</a>, <a href="12-dateien.html#dlg-imposition">Imposición</a>.</p>
+<h2 id="workflow-languages"><a name="workflow-languages"></a>Documentos multilingües</h2>
+<p>Quiere publicar un folleto, una carta de menú o unas instrucciones en varios idiomas, con una maquetación común y un PDF por idioma.</p>
+<ol>
+<li><strong>Terminar el original:</strong> diseñe primero el documento completo en el idioma original. Los estilos de párrafo y los marcos de texto enlazados ayudan, porque los textos traducidos suelen ser más largos.</li>
+<li><strong>Añadir un idioma:</strong> <strong>Diseño &gt; Idiomas &gt; Nuevo idioma …</strong>. La primera vez, elija en <strong>Idioma del documento:</strong> el idioma del original y, después, en <strong>Nuevo idioma:</strong>, el idioma de destino.</li>
+<li><strong>Traducir:</strong> con <strong>Traducir ahora todas las páginas con IA</strong>, TANGENTA traduce de inmediato todas las páginas; para ello hace falta un acceso a IA en <strong>Herramientas &gt; Opciones … &gt; Global &gt; IA</strong>. Sin la marca se crean copias del original, que puede traducir usted mismo o más tarde con <strong>Traducir página</strong> o <strong>Traducir todas las páginas</strong> (en la barra de idiomas sobre la regla o en <strong>Diseño &gt; Idiomas</strong>).</li>
+<li><strong>Comprobar:</strong> cambie de idioma con las pestañas de la barra de idiomas. Un punto verde significa traducida; gris, todavía sin traducir; naranja, desactualizada. <strong>Idiomas lado a lado</strong> muestra el original y la traducción uno junto a otro. Fíjese en los marcos de texto desbordados, la separación silábica y los saltos de línea; corrija directamente en la página del idioma correspondiente.</li>
+<li><strong>Cambios posteriores:</strong> si después cambia el original, la traducción se marca como desactualizada y los puntos modificados aparecen enmarcados. <strong>Traducir los cambios</strong> toma solo esos puntos; sus correcciones en la traducción se mantienen.</li>
+<li><strong>Publicar:</strong> en los documentos multilingües, <strong>Archivo &gt; Compartir como PDF …</strong> pregunta: <strong>Todos los idiomas (un PDF cada uno)</strong> escribe, por ejemplo, <code>brochure-de-CH.pdf</code> y <code>brochure-en-US.pdf</code>; <strong>Solo …</strong>, solo el idioma mostrado. La impresión y la exportación usan el idioma mostrado.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Las páginas nuevas, eliminadas y movidas se aplican a todos los idiomas, al igual que la página maestra y el tamaño de página. Por eso, deje terminada la estructura de páginas antes de traducir.</p>
+<p><strong>Consejo:</strong> Pida a alguien que conozca bien el idioma que revise la traducción de la IA, sobre todo en los textos publicitarios y los términos técnicos.</p>
+</blockquote>
+<p>Más información: <a href="11-seiten-ebenen.html#languages">Documentos multilingües</a>.</p>
+<h2 id="workflow-print-merge"><a name="workflow-print-merge"></a>Combinar correspondencia</h2>
+<p>Quiere imprimir el mismo documento varias veces con datos variables, por ejemplo invitaciones con nombre, identificadores con nombre o vales numerados.</p>
+<ol>
+<li><strong>Preparar los datos:</strong> cree una tabla en una hoja de cálculo: en la primera fila, los nombres de campo (por ejemplo, Nombre, Apellido, Empresa) y, debajo, un registro por fila. Guárdela como <strong>archivo CSV</strong>.</li>
+<li><strong>Insertar marcadores:</strong> escriba en los textos del documento los nombres de campo entre llaves, por ejemplo «Estimado {Nombre} {Apellido}». La escritura debe coincidir exactamente con la primera fila de la tabla.</li>
+<li>Abra <strong>Archivo &gt; Combinar correspondencia …</strong> y elija <strong>Abrir tabla de datos …</strong>.</li>
+<li><strong>Comprobar:</strong> el cuadro de diálogo enumera los marcadores del documento e indica los que no tienen columna. Con <strong>Vista previa del registro:</strong> o un clic en la tabla, ve un registro en el área de dibujo; fíjese en los nombres largos que no caben en el marco. <strong>Mostrar marcadores</strong> vuelve a mostrar los campos.</li>
+<li><strong>Selección:</strong> en <strong>Registros:</strong> puede limitar la salida si es necesario, por ejemplo «1-3, 7»; vacío significa todos.</li>
+<li><strong>Salida:</strong> <strong>Guardar como PDF …</strong> escribe todos los registros en un PDF (cada registro con todas las páginas); <strong>Imprimir …</strong> los envía a la impresora.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> La combinación de correspondencia imprime cada página en una hoja propia. Para varios identificadores en una hoja, guarde los registros como PDF e imprímalo con varias páginas por hoja desde un programa de PDF, o diseñe los identificadores con <a href="12-dateien.html#labels">Etiquetas</a>.</p>
+</blockquote>
+<p>Más información: <a href="12-dateien.html#dlg-print-merge">Combinar correspondencia</a>.</p>
+<h2 id="workflow-template"><a name="workflow-template"></a>Crear y compartir una plantilla</h2>
+<p>Quiere usar una y otra vez un papel con membrete, un folleto o una factura, para usted o para toda la empresa.</p>
+<ol>
+<li><strong>Diseñar:</strong> cree el documento tal como debe empezar cada documento nuevo: tamaño de página, página maestra (logotipo, pie de página), estilos, textos de ejemplo.</li>
+<li><strong>Campos de fecha:</strong> donde deba aparecer la fecha actual, escriba campos entre corchetes, por ejemplo «Berna, [D] de [MMM] de [YYYY]». TANGENTA inserta la fecha de hoy al abrir la plantilla.</li>
+<li><strong>Guardar:</strong> <strong>Archivo &gt; Guardar como plantilla …</strong> propone su carpeta de plantillas propia. Si coloca la plantilla en una subcarpeta, aparece en el cuadro de diálogo de plantillas en esa categoría (por ejemplo, «Cartas»). TANGENTA guarda también una imagen de vista previa de la primera página; el documento abierto conserva su nombre.</li>
+<li><strong>Probar:</strong> <strong>Archivo &gt; Nuevo desde plantilla …</strong> abre el cuadro de diálogo de plantillas. Un doble clic crea un documento nuevo sin título; la plantilla no cambia.</li>
+<li><strong>Para toda la empresa:</strong> copie el archivo <code>.vte</code> en la <strong>carpeta global de plantillas</strong> (la carpeta indicada en <strong>Herramientas &gt; Opciones … &gt; Global &gt; Plantillas</strong>; en Windows, de forma predeterminada <code>C:\ProgramData\Tangenta\Vorlagen</code>; allí solo los administradores tienen permiso de escritura). Si su cuenta puede escribir allí, el cuadro de diálogo de guardar de <strong>Guardar como plantilla …</strong> indica la carpeta en su título y usted guarda directamente en ella. En su lugar, el departamento de TI puede establecer una carpeta de red para todos los equipos; consulte <a href="12-dateien.html#template-folders">Carpetas de plantillas</a>.</li>
+<li><strong>Idiomas:</strong> en la carpeta global hay carpetas de idioma para las plantillas incluidas (<code>de</code>, <code>en</code>, <code>fr</code>, <code>it</code>); una subcarpeta dentro de ellas solo aparece con ese idioma de la interfaz. Una carpeta de categoría situada directamente en la carpeta de plantillas aparece con todos los idiomas.</li>
+<li><strong>Modificar:</strong> cree un documento a partir de la plantilla, ajústelo y guárdelo con <strong>Guardar como plantilla …</strong> con el mismo nombre.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Un documento creado a partir de una plantilla es un documento nuevo. Por eso, <strong>Archivo &gt; Guardar</strong> pide un nombre y escribe un archivo <code>.vek</code> normal; la plantilla en sí solo cambia con <strong>Guardar como plantilla …</strong>.</p>
+</blockquote>
+<p>Más información: <a href="12-dateien.html#templates">Plantillas</a>.</p>
+<h2 id="workflow-book"><a name="workflow-book"></a>Libros y documentos largos</h2>
+<p>Quiere diseñar un informe, una revista o un libro con muchas páginas, con números de página, encabezados e índice.</p>
+<ol>
+<li><strong>Crear:</strong> <strong>Archivo &gt; Nuevo</strong> con el cuadro de diálogo «Crear un documento nuevo» (si es necesario, active «Mostrar el cuadro de diálogo 'Nuevo documento'» en <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; General</strong>): formato de página, <strong>Número de páginas:</strong> y <strong>Vista de páginas:</strong> <strong>Vista de libro (libro, folleto)</strong>. Para un cuadernillo grapado, elija un número de páginas divisible por 4.</li>
+<li><strong>Estilos:</strong> en la ventana acoplable <strong>Estilos</strong> (<strong>Ventana &gt; Ventanas acoplables &gt; Estilos</strong>), cree estilos de párrafo, por ejemplo «Título 1», «Título 2» y «Texto principal». Quien usa estilos puede cambiar después todo el diseño en un solo lugar.</li>
+<li><strong>Página maestra:</strong> coloque en la página lo que debe aparecer en cada página (encabezado, logotipo, marco) y muévalo a la página maestra con <strong>Organizar &gt; Mover a página maestra</strong>.</li>
+<li><strong>Números de página:</strong> <strong>Diseño &gt; Insertar número de página &gt; En todas las páginas</strong> coloca un número de página correlativo. Un titulillo (el título del capítulo actual) se coloca como variable en la página maestra con <strong>Texto &gt; Insertar</strong>.</li>
+<li><strong>Texto continuo:</strong> los textos largos fluyen de página en página por marcos de texto de párrafo enlazados (véase <a href="06-text.html">Enlazar marcos de texto de párrafo</a>); una <strong>cuadrícula de línea base</strong> mantiene a la misma altura las líneas de columnas contiguas.</li>
+<li><strong>Índice:</strong> en la página deseada, elija <strong>Diseño &gt; Índice …</strong>, marque los estilos de párrafo de los títulos y elija los niveles. Los números de página se mantienen actualizados por sí solos; después de cambiar títulos, <strong>Diseño &gt; Actualizar índices</strong> recoge los textos nuevos.</li>
+<li><strong>Referencias:</strong> «véase la página 12» se inserta con <strong>Texto &gt; Insertar &gt; Referencia cruzada …</strong>; el número de página sigue al destino.</li>
+<li><strong>Revisar:</strong> <strong>Ver &gt; Vista de libro</strong> muestra las dobles páginas como en el libro impreso, y la <a href="06-text.html#dlg-spell">revisión ortográfica</a> revisa todo el documento.</li>
+<li><strong>Publicar:</strong> como <a href="#workflow-print-pdf">PDF listo para la imprenta</a> o, si lo imprime usted mismo, como <a href="#workflow-booklet">cuadernillo</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Consejo:</strong> En la vista de libro, los objetos pueden sobrepasar el lomo (el centro), por ejemplo una imagen que ocupa dos páginas. Si un texto cruza el lomo, deje un pequeño espacio en el centro.</p>
+</blockquote>
+<p>Más información: <a href="11-seiten-ebenen.html#book-view">Vista de libro</a>, <a href="11-seiten-ebenen.html#text-variables">Variables de texto</a>, <a href="11-seiten-ebenen.html#toc">Índice</a>, <a href="06-text.html#docker-styles">Estilos</a>.</p>
+<h2 id="workflow-cutout"><a name="workflow-cutout"></a>Recortar una imagen</h2>
+<p>Quiere separar de una foto a una persona o un objeto para que desaparezca el fondo, por ejemplo para un folleto.</p>
+<ol>
+<li>Seleccione la imagen y abra <strong>Mapas de bits &gt; Asistente de recorte …</strong>.</li>
+<li><strong>Con IA:</strong> elija arriba el <strong>Método</strong> (<strong>Local, al píxel (sin conexión)</strong> en su equipo, o mediante OpenAI) y haga clic en <strong>Recortar con IA</strong>. La primera vez que recorta en local, TANGENTA descarga el modelo una sola vez.</li>
+<li><strong>Comprobar:</strong> en <strong>Fondo</strong>, cambie entre un fondo claro y uno oscuro y acérquese a los bordes con el zoom. El pelo y los bordes finos muestran mejor los errores sobre <strong>Negro</strong> y <strong>Blanco</strong>.</li>
+<li><strong>Retocar:</strong> si falta algo o ha quedado fondo, pinte con <strong>Dibujar borde</strong> una franja sobre el borde, quite lo que sobra con el <strong>Borrador</strong> y vuelva a rellenar con <strong>Relleno</strong>. Sin IA se procede igual: una franja sobre todo el borde, rellenar el interior, <strong>Vista previa</strong>.</li>
+<li><strong>Bordes:</strong> <strong>Eliminar halo de color</strong> contra los restos del fondo anterior en el pelo, <strong>Desplazar borde</strong> contra los halos claros u oscuros.</li>
+<li><strong>Resultado:</strong> <strong>Recorte</strong> sustituye la imagen por el motivo; <strong>Recorte e imagen original</strong> coloca el motivo sobre la foto sin cambios. <strong>OK</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Si el borde pintado tiene un hueco, <strong>Relleno</strong> rellena casi toda la imagen. Deshaga el paso (<code>Ctrl+Z</code>), cierre el hueco y vuelva a rellenar.</p>
+</blockquote>
+<p>Más información: <a href="08-bitmaps.html#dlg-cutout-assistant">Asistente de recorte</a>.</p>
+<h2 id="workflow-trace"><a name="workflow-trace"></a>Vectorizar un logotipo o un boceto</h2>
+<p>Tiene un logotipo solo como imagen (escaneado, foto, archivo PNG pequeño) o un boceto a mano y quiere convertirlo en vectores que se puedan ampliar y editar a voluntad.</p>
+<ol>
+<li><strong>Importe la imagen</strong> (<strong>Archivo &gt; Importar …</strong>) y selecciónela. Cuanto más grande y limpio sea el escaneado, mejor será el resultado; una hoja escaneada torcida se endereza antes con <strong>Mapas de bits &gt; Enderezar imagen …</strong>.</li>
+<li><strong>Superficies (logotipo):</strong> <strong>Mapas de bits &gt; Calco de contorno &gt; Logotipo …</strong> (para detalles finos, <strong>Logotipo detallado …</strong>). En el cuadro de diálogo <strong>SuperTrace</strong>:<ul>
+<li>Active <strong>Quitar fondo</strong> para que el fondo blanco no se convierta en una superficie.</li>
+<li>Con <strong>Detalle</strong> y <strong>Suavizado</strong>, busque el equilibrio entre precisión y formas tranquilas; en la pestaña <strong>Colores</strong>, ajuste el <strong>Número de colores</strong> a los colores del logotipo y una los colores parecidos con <strong>Fusionar</strong>.</li>
+<li><strong>Agrupar objetos por color</strong> facilita cambiar los colores más adelante.</li>
+<li><strong>OK</strong> crea las curvas como grupo.</li>
+</ul>
+</li>
+<li><strong>Líneas (boceto, plano, firma):</strong> <strong>Mapas de bits &gt; Vectorizar por línea central …</strong> convierte los trazos en líneas abiertas con la anchura de trazo medida; en el cuadro de diálogo <strong>SuperTrace</strong> también existe para ello el <strong>Tipo de calco</strong> <strong>Línea central (trazos)</strong>.</li>
+<li><strong>Rápido, sin cuadro de diálogo:</strong> <strong>Mapas de bits &gt; Calco rápido</strong> usa el valor preestablecido de <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; SuperTrace</strong>.</li>
+<li><strong>Retocar:</strong> coloque el resultado junto al original y compárelos. Las curvas individuales se editan con la herramienta <a href="04-objekte.html">Forma</a>; elimine la imagen si ya no la necesita (o active <strong>Eliminar imagen original</strong> en el cuadro de diálogo).</li>
+</ol>
+<blockquote>
+<p><strong>Consejo:</strong> Para plotters de corte y láseres, elija como <strong>Tipo de calco</strong> <strong>Líneas de contorno (solo contornos)</strong>.</p>
+</blockquote>
+<p>Más información: <a href="08-bitmaps.html#dlg-trace">SuperTrace</a>, <a href="08-bitmaps.html#trace-centerline">Vectorizar por línea central</a>.</p>
+<h2 id="workflow-collect"><a name="workflow-collect"></a>Recopilar archivos para entregarlos</h2>
+<p>Quiere pasar un documento a una imprenta, a una agencia o a otro equipo, con todo lo que necesita.</p>
+<ol>
+<li>Guarde el documento.</li>
+<li>Elija <strong>Archivo &gt; Recopilar para salida …</strong> y una carpeta de destino. TANGENTA crea en ella la carpeta «‹Nombre› – Salida».</li>
+<li>Esta contiene: una copia del documento (<code>.vek</code>), un PDF de todas las páginas, las carpetas «Fuentes» (todos los archivos de fuente utilizados) e «Imágenes» (las imágenes en su forma original), la carpeta «Documentos vinculados» si hay páginas colocadas y el informe «Info-salida.txt».</li>
+<li>Lea el mensaje final: indica las fuentes cuyo archivo no se ha encontrado y las imágenes de baja resolución (menos de 200 ppp). Sustituya esas imágenes o aclárelo con el destinatario.</li>
+<li>Comprima la carpeta (por ejemplo, como ZIP) y envíela.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong> Compruebe la licencia de las fuentes antes de pasar a otros sus archivos de fuente. A menudo basta un PDF sin archivos de fuente: en el <a href="#workflow-print-pdf">PDF listo para la imprenta</a>, las fuentes están incrustadas.</p>
+</blockquote>
+<p>Más información: <a href="12-dateien.html#collect-output">Recopilar para salida</a>.</p>
+<h2 id="workflow-web"><a name="workflow-web"></a>Exportar para la web y las redes sociales</h2>
+<p>Quiere crear un gráfico, una publicación o un banner como imagen para un sitio web o para las redes sociales.</p>
+<ol>
+<li><strong>Crear el formato:</strong> cree la página con la relación de aspecto que pide la plataforma, por ejemplo cuadrada para una imagen de 1080 x 1080 píxeles. En la barra de propiedades (sin nada seleccionado), en <strong>Unidades:</strong> también se puede elegir <strong>Píxeles</strong>.</li>
+<li><strong>Diseñar:</strong> mantenga los textos importantes algo alejados del borde; algunas plataformas recortan los bordes o colocan botones encima.</li>
+<li><strong>Exportar:</strong> <strong>Archivo &gt; Exportar …</strong> (<code>Ctrl+E</code>), elija el tipo de archivo:<ul>
+<li><strong>PNG</strong> para gráficos, logotipos y textos, también con <strong>Fondo transparente</strong>;</li>
+<li><strong>JPEG</strong> para fotos, <strong>Calidad</strong> entre el 80 y el 90 %;</li>
+<li><strong>WebP</strong> para sitios web (archivos pequeños, también con transparencia);</li>
+<li><strong>SVG</strong> para logotipos y símbolos de sitios web que deben escalarse con nitidez.</li>
+</ul>
+</li>
+<li>En el cuadro de diálogo <strong>Exportar – …</strong>, introduzca en <strong>Anchura</strong> el número de píxeles pedido; <strong>Altura</strong> y <strong>Resolución</strong> se ajustan y la relación de aspecto se mantiene. <strong>Solo objetos seleccionados</strong> genera solo la selección, por ejemplo un único logotipo.</li>
+<li><strong>Modo de color:</strong> <strong>Color RGB (24 bits)</strong> para pantallas.</li>
+</ol>
+<blockquote>
+<p><strong>Consejo:</strong> <strong>Archivo &gt; Publicar en la web: HTML …</strong> escribe varias páginas como un pequeño sitio web.</p>
+</blockquote>
+<p>Más información: <a href="12-dateien.html#dlg-export">Exportar</a>.</p>
+<h2 id="workflow-more"><a name="workflow-more"></a>Otros procedimientos</h2>
+<ul>
+<li><strong>Crear una factura QR:</strong> cómo crear una factura con parte de pago QR suiza y vincularla con una tabla se describe en <a href="07-effekte.html#dlg-qrbill">Factura QR suiza</a>.</li>
+<li><strong>CI y proyectos:</strong> cómo definir los colores, las fuentes y los logotipos de una empresa como CI y usarlos en los documentos se describe en el capítulo <a href="17-ci-projekte.html">Proyectos CI</a>.</li>
+</ul>
+</body></html>

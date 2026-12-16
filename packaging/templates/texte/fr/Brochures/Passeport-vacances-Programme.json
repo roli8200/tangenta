@@ -1,0 +1,1858 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Ferienpass-Programm.vte",
+  "sourceHash": "097c7dda01b2d48e",
+  "language": "fr",
+  "title": {
+    "source": "Ferienpass-Programm",
+    "translation": "Passeport vacances – Programme"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Gemeinden",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8 pt fett #1C7FB6"
+      ],
+      "source": [
+        "Mattwil · Rietbach · Seeberg"
+      ],
+      "translation": [
+        "Champvert · Les Rives · Montlac"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 54 pt #F27A2E"
+      ],
+      "source": [
+        "Ferienpass"
+      ],
+      "translation": [
+        "Passeport vacances"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 18 pt #1C7FB6"
+      ],
+      "source": [
+        "Sommer [YYYY] · 6. Juli bis 7. August"
+      ],
+      "translation": [
+        "Été [YYYY] · du 6 juillet au 7 août"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Einleitung",
+      "info": "Mengentext 178×16 mm",
+      "runs": [
+        "Figtree 11 pt #22313F"
+      ],
+      "source": [
+        "Fünf Wochen voller Abenteuer: Über 40 Kurse warten auf Kinder vom Kindergarten bis zur 6. Klasse – vom Floss bauen über Zirkus bis zur Backstube."
+      ],
+      "translation": [
+        "Cinq semaines d’aventures : plus de 40 cours attendent les enfants de la 1P à la 8P – du radeau au cirque en passant par la boulangerie."
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Titel Schritte",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 16 pt #22313F"
+      ],
+      "source": [
+        "So funktioniert's"
+      ],
+      "translation": [
+        "Comment ça marche"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Schritt 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt fett #22313F"
+      ],
+      "source": [
+        "Wünschen"
+      ],
+      "translation": [
+        "Choisir"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Schritt 1 Text",
+      "info": "Mengentext 37×18 mm",
+      "runs": [
+        "Figtree 8.6 pt #62707D"
+      ],
+      "source": [
+        "Bis zu sechs Wunschkurse auf der Wunschliste ankreuzen und abgeben."
+      ],
+      "translation": [
+        "Cocher jusqu’à six cours sur la liste de vœux et la remettre."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Schritt 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt fett #22313F"
+      ],
+      "source": [
+        "Zuteilen"
+      ],
+      "translation": [
+        "Répartir"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Schritt 2 Text",
+      "info": "Mengentext 37×18 mm",
+      "runs": [
+        "Figtree 8.6 pt #62707D"
+      ],
+      "source": [
+        "Wir verteilen die Plätze fair. Am 15. Juni kommt die Bestätigung."
+      ],
+      "translation": [
+        "Nous répartissons les places équitablement. Confirmation le 15 juin."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Schritt 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 11 pt fett #22313F"
+      ],
+      "source": [
+        "Losfahren"
+      ],
+      "translation": [
+        "C’est parti"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Schritt 3 Text",
+      "info": "Mengentext 37×18 mm",
+      "runs": [
+        "Figtree 8.6 pt #62707D"
+      ],
+      "source": [
+        "Ferienpass abholen und im Sommer gratis Bus und Badi geniessen."
+      ],
+      "translation": [
+        "Retirer son passeport, puis bus et piscine gratuits tout l’été."
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Titel Für wen?",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.5 pt fett Sperrung 80 #F27A2E"
+      ],
+      "source": [
+        "FÜR WEN?"
+      ],
+      "translation": [
+        "POUR QUI ?"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Wert Für wen?",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 12.5 pt #22313F"
+      ],
+      "source": [
+        "KG bis 6. Klasse"
+      ],
+      "translation": [
+        "De la 1P à la 8P"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Zusatz Für wen?",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.2 pt #62707D"
+      ],
+      "source": [
+        "aus den drei Gemeinden"
+      ],
+      "translation": [
+        "des trois communes"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Titel Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.5 pt fett Sperrung 80 #1C7FB6"
+      ],
+      "source": [
+        "PREIS"
+      ],
+      "translation": [
+        "PRIX"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Wert Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 12.5 pt #22313F"
+      ],
+      "source": [
+        "Fr. 35.– pro Kind"
+      ],
+      "translation": [
+        "Fr. 35.– par enfant"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Zusatz Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.2 pt #62707D"
+      ],
+      "source": [
+        "Geschwister Fr. 25.–"
+      ],
+      "translation": [
+        "Frères et sœurs Fr. 25.–"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Titel Anmeldeschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.5 pt fett Sperrung 80 #4FAE4A"
+      ],
+      "source": [
+        "ANMELDESCHLUSS"
+      ],
+      "translation": [
+        "DÉLAI D’INSCRIPTION"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Wert Anmeldeschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 12.5 pt #22313F"
+      ],
+      "source": [
+        "31. Mai"
+      ],
+      "translation": [
+        "31 mai"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Kachel Zusatz Anmeldeschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.2 pt #62707D"
+      ],
+      "source": [
+        "Wunschliste auf Seite 2"
+      ],
+      "translation": [
+        "Liste de vœux en page 2"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelseite",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.8 pt #62707D"
+      ],
+      "source": [
+        "Ferienpass-Team · Schulstrasse 3 · 9512 Mattwil · 071 555 70 22 · www.ferienpass-mattwil.ch"
+      ],
+      "translation": [
+        "Équipe Passeport vacances · Rue du Collège 3 · 1499 Champvert · 021 555 70 22 · www.pv-champvert.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Titel Programm",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 26 pt #FFFFFF"
+      ],
+      "source": [
+        "Kursprogramm"
+      ],
+      "translation": [
+        "Programme des cours"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Legende Text Natur",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Natur"
+      ],
+      "translation": [
+        "Nature"
+      ],
+      "scale": 0.92
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Legende Text Sport",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Sport"
+      ],
+      "translation": [
+        "Sport"
+      ],
+      "scale": 0.92
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Legende Text Kreativ",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kreativ"
+      ],
+      "translation": [
+        "Créatif"
+      ],
+      "scale": 0.92
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Legende Text Entdecken",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Entdecken"
+      ],
+      "translation": [
+        "Découverte"
+      ],
+      "scale": 0.92
+    },
+    {
+      "key": "cell/54/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle A1",
+      "source": "Nr.",
+      "translation": "N°"
+    },
+    {
+      "key": "cell/54/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B1",
+      "source": "Kurs",
+      "translation": "Cours"
+    },
+    {
+      "key": "cell/54/0/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C1",
+      "source": "Datum",
+      "translation": "Date"
+    },
+    {
+      "key": "cell/54/0/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D1",
+      "source": "Zeit",
+      "translation": "Heure"
+    },
+    {
+      "key": "cell/54/0/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E1",
+      "source": "Für",
+      "translation": "Degrés"
+    },
+    {
+      "key": "cell/54/0/5",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle F1",
+      "source": "Plätze",
+      "translation": "Places"
+    },
+    {
+      "key": "cell/54/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B2",
+      "source": "Floss bauen am Rietbach",
+      "translation": "Construire un radeau aux Rives"
+    },
+    {
+      "key": "cell/54/1/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C2",
+      "source": "7.7.",
+      "translation": "7.7."
+    },
+    {
+      "key": "cell/54/1/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D2",
+      "source": "09–16 Uhr",
+      "translation": "9h–16h"
+    },
+    {
+      "key": "cell/54/1/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E2",
+      "source": "3.–6. Kl.",
+      "translation": "5P–8P"
+    },
+    {
+      "key": "cell/54/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B3",
+      "source": "Zirkusschule Manege frei",
+      "translation": "École de cirque : En piste !"
+    },
+    {
+      "key": "cell/54/2/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C3",
+      "source": "8.–10.7.",
+      "translation": "8–10.7."
+    },
+    {
+      "key": "cell/54/2/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D3",
+      "source": "13.30–16.30",
+      "translation": "13h30–16h30"
+    },
+    {
+      "key": "cell/54/2/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E3",
+      "source": "1.–4. Kl.",
+      "translation": "3P–6P"
+    },
+    {
+      "key": "cell/54/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B4",
+      "source": "Zu Besuch bei der Feuerwehr",
+      "translation": "Visite chez les pompiers"
+    },
+    {
+      "key": "cell/54/3/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C4",
+      "source": "9.7.",
+      "translation": "9.7."
+    },
+    {
+      "key": "cell/54/3/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D4",
+      "source": "14–16 Uhr",
+      "translation": "14h–16h"
+    },
+    {
+      "key": "cell/54/3/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E4",
+      "source": "KG–3. Kl.",
+      "translation": "1P–5P"
+    },
+    {
+      "key": "cell/54/4/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B5",
+      "source": "Schnuppern im Kletterzentrum",
+      "translation": "Initiation à l’escalade"
+    },
+    {
+      "key": "cell/54/4/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C5",
+      "source": "13.7.",
+      "translation": "13.7."
+    },
+    {
+      "key": "cell/54/4/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D5",
+      "source": "10–12 Uhr",
+      "translation": "10h–12h"
+    },
+    {
+      "key": "cell/54/4/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E5",
+      "source": "4.–6. Kl.",
+      "translation": "6P–8P"
+    },
+    {
+      "key": "cell/54/5/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B6",
+      "source": "Backstube: Zopf und Grittibänz",
+      "translation": "Boulangerie : tresse et bonshommes"
+    },
+    {
+      "key": "cell/54/5/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C6",
+      "source": "14.7.",
+      "translation": "14.7."
+    },
+    {
+      "key": "cell/54/5/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D6",
+      "source": "09–11.30",
+      "translation": "9h–11h30"
+    },
+    {
+      "key": "cell/54/5/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E6",
+      "source": "KG–2. Kl.",
+      "translation": "1P–4P"
+    },
+    {
+      "key": "cell/54/6/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B7",
+      "source": "Bienen und Imkerei",
+      "translation": "Abeilles et apiculture"
+    },
+    {
+      "key": "cell/54/6/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C7",
+      "source": "15.7.",
+      "translation": "15.7."
+    },
+    {
+      "key": "cell/54/6/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D7",
+      "source": "14–16.30",
+      "translation": "14h–16h30"
+    },
+    {
+      "key": "cell/54/6/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E7",
+      "source": "2.–5. Kl.",
+      "translation": "4P–7P"
+    },
+    {
+      "key": "cell/54/7/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B8",
+      "source": "Stand-up-Paddle auf dem See",
+      "translation": "Stand up paddle sur le lac"
+    },
+    {
+      "key": "cell/54/7/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C8",
+      "source": "20.7.",
+      "translation": "20.7."
+    },
+    {
+      "key": "cell/54/7/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D8",
+      "source": "09–12 Uhr",
+      "translation": "9h–12h"
+    },
+    {
+      "key": "cell/54/7/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E8",
+      "source": "4.–6. Kl.",
+      "translation": "6P–8P"
+    },
+    {
+      "key": "cell/54/8/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B9",
+      "source": "Sternwarte: Nacht der Planeten",
+      "translation": "Observatoire : la nuit des planètes"
+    },
+    {
+      "key": "cell/54/8/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C9",
+      "source": "22.7.",
+      "translation": "22.7."
+    },
+    {
+      "key": "cell/54/8/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D9",
+      "source": "20–22.30",
+      "translation": "20h–22h30"
+    },
+    {
+      "key": "cell/54/8/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E9",
+      "source": "3.–6. Kl.",
+      "translation": "5P–8P"
+    },
+    {
+      "key": "cell/54/9/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B10",
+      "source": "Trickfilm mit dem Tablet",
+      "translation": "Film d’animation sur tablette"
+    },
+    {
+      "key": "cell/54/9/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C10",
+      "source": "27.–28.7.",
+      "translation": "27–28.7."
+    },
+    {
+      "key": "cell/54/9/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D10",
+      "source": "09–12 Uhr",
+      "translation": "9h–12h"
+    },
+    {
+      "key": "cell/54/9/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E10",
+      "source": "4.–6. Kl.",
+      "translation": "6P–8P"
+    },
+    {
+      "key": "cell/54/10/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B11",
+      "source": "Waldtag mit Feuer und Znüni",
+      "translation": "Journée en forêt, feu et goûter"
+    },
+    {
+      "key": "cell/54/10/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C11",
+      "source": "29.7.",
+      "translation": "29.7."
+    },
+    {
+      "key": "cell/54/10/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D11",
+      "source": "09–15 Uhr",
+      "translation": "9h–15h"
+    },
+    {
+      "key": "cell/54/10/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E11",
+      "source": "KG–2. Kl.",
+      "translation": "1P–4P"
+    },
+    {
+      "key": "cell/54/11/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B12",
+      "source": "Unihockey-Plauschturnier",
+      "translation": "Tournoi amical d’unihockey"
+    },
+    {
+      "key": "cell/54/11/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C12",
+      "source": "3.8.",
+      "translation": "3.8."
+    },
+    {
+      "key": "cell/54/11/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D12",
+      "source": "13–17 Uhr",
+      "translation": "13h–17h"
+    },
+    {
+      "key": "cell/54/11/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E12",
+      "source": "1.–6. Kl.",
+      "translation": "3P–8P"
+    },
+    {
+      "key": "cell/54/12/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle B13",
+      "source": "Bauernhof: Ein Tag im Stall",
+      "translation": "À la ferme : un jour à l’étable"
+    },
+    {
+      "key": "cell/54/12/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle C13",
+      "source": "5.8.",
+      "translation": "5.8."
+    },
+    {
+      "key": "cell/54/12/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle D13",
+      "source": "08–14 Uhr",
+      "translation": "8h–14h"
+    },
+    {
+      "key": "cell/54/12/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Kurstabelle",
+      "info": "Tabellenzelle E13",
+      "source": "1.–4. Kl.",
+      "translation": "3P–6P"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Hinweis Kurse",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.5 pt #62707D"
+      ],
+      "source": [
+        "Alle Kurse finden bei jedem Wetter statt. Treffpunkt und Material stehen in der Bestätigung."
+      ],
+      "translation": [
+        "Tous les cours ont lieu par tous les temps. Lieu de rendez-vous et matériel figurent dans la confirmation."
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Titel Wunschliste",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 17 pt #F27A2E"
+      ],
+      "source": [
+        "Meine Wunschliste"
+      ],
+      "translation": [
+        "Ma liste de vœux"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Wunschliste Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.6 pt #22313F"
+      ],
+      "source": [
+        "Bis 31. Mai abgeben: im Schulhaus-Briefkasten oder per Mail an anmeldung@ferienpass-mattwil.ch"
+      ],
+      "translation": [
+        "À remettre d’ici au 31 mai : dans la boîte aux lettres de l’école ou par e-mail à inscription@pv-champvert.ch"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Feld Vorname, Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.2 pt #62707D"
+      ],
+      "source": [
+        "Vorname, Name"
+      ],
+      "translation": [
+        "Prénom, nom"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Feld Klasse",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.2 pt #62707D"
+      ],
+      "source": [
+        "Klasse"
+      ],
+      "translation": [
+        "Degré"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Feld Jahrgang",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.2 pt #62707D"
+      ],
+      "source": [
+        "Jahrgang"
+      ],
+      "translation": [
+        "Année de naissance"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Feld Telefon Eltern",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.2 pt #62707D"
+      ],
+      "source": [
+        "Telefon Eltern"
+      ],
+      "translation": [
+        "Téléphone des parents"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Feld E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.2 pt #62707D"
+      ],
+      "source": [
+        "E-Mail"
+      ],
+      "translation": [
+        "E-mail"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Wunschkurse Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 9 pt fett #22313F"
+      ],
+      "source": [
+        "Meine Wunschkurse (Nummer eintragen, 1 = grösster Wunsch):"
+      ],
+      "translation": [
+        "Mes cours préférés (inscrire le numéro, 1 = premier choix) :"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Einverständnis Fotos",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 8.2 pt #22313F"
+      ],
+      "source": [
+        "Fotos meines Kindes dürfen auf der Ferienpass-Website erscheinen."
+      ],
+      "translation": [
+        "Les photos de mon enfant peuvent paraître sur le site du Passeport vacances."
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kursprogramm",
+      "object": "Seitenfuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 7.5 pt #62707D"
+      ],
+      "source": [
+        "Ferienpass Sommer [YYYY] · Seite 2"
+      ],
+      "translation": [
+        "Passeport vacances été [YYYY] · page 2"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titelseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelseite",
+      "translation": "Couverture",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Titelbild Sommer",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Sommer",
+      "translation": "Image de couverture été",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Welle Sonne",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle Sonne",
+      "translation": "Vague soleil",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Welle Weiss",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle Weiss",
+      "translation": "Vague blanche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Etikett Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Fläche",
+      "translation": "Fond étiquette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gemeinden",
+      "kind": "name",
+      "page": 1,
+      "source": "Gemeinden",
+      "translation": "Communes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Schritte",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Schritte",
+      "translation": "Titre étapes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Drei Schritte",
+      "kind": "name",
+      "page": 1,
+      "source": "Drei Schritte",
+      "translation": "Trois étapes",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schritt 1 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 1 Kreis",
+      "translation": "Cercle étape 1",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 1 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 1 Nr",
+      "translation": "N° étape 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 1 Titel",
+      "translation": "Titre étape 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 1 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 1 Text",
+      "translation": "Texte étape 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 2 Kreis",
+      "translation": "Cercle étape 2",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 2 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 2 Nr",
+      "translation": "N° étape 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 2 Titel",
+      "translation": "Titre étape 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 2 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 2 Text",
+      "translation": "Texte étape 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 3 Kreis",
+      "translation": "Cercle étape 3",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritt 3 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 3 Nr",
+      "translation": "N° étape 3",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 3 Titel",
+      "translation": "Titre étape 3",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritt 3 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt 3 Text",
+      "translation": "Texte étape 3",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Für wen?",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Für wen?",
+      "translation": "Tuile pour qui",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Titel Für wen?",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Für wen?",
+      "translation": "Titre tuile pour qui",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Für wen?",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Für wen?",
+      "translation": "Valeur tuile pour qui",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Für wen?",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Für wen?",
+      "translation": "Complément tuile pour qui",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Preis",
+      "translation": "Tuile prix",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Titel Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Preis",
+      "translation": "Titre tuile prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Preis",
+      "translation": "Valeur tuile prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Preis",
+      "translation": "Complément tuile prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Anmeldeschluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Anmeldeschluss",
+      "translation": "Tuile délai",
+      "info": "Gruppe, Rechteck (2×)"
+    },
+    {
+      "key": "name/Kachel Titel Anmeldeschluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel Anmeldeschluss",
+      "translation": "Titre tuile délai",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Wert Anmeldeschluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Wert Anmeldeschluss",
+      "translation": "Valeur tuile délai",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel Zusatz Anmeldeschluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Zusatz Anmeldeschluss",
+      "translation": "Complément tuile délai",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kursprogramm",
+      "kind": "name",
+      "page": 2,
+      "source": "Kursprogramm",
+      "translation": "Programme des cours",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfband",
+      "translation": "Bandeau d’en-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Programm",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Programm",
+      "translation": "Titre programme",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Natur",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Natur",
+      "translation": "Légende nature",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text Natur",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Text Natur",
+      "translation": "Texte légende nature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Sport",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Sport",
+      "translation": "Légende sport",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text Sport",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Text Sport",
+      "translation": "Texte légende sport",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Kreativ",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Kreativ",
+      "translation": "Légende créatif",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text Kreativ",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Text Kreativ",
+      "translation": "Texte légende créatif",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Entdecken",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Entdecken",
+      "translation": "Légende découverte",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text Entdecken",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Text Entdecken",
+      "translation": "Texte légende découverte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurstabelle",
+      "kind": "name",
+      "page": 2,
+      "source": "Kurstabelle",
+      "translation": "Tableau des cours",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Hinweis Kurse",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Kurse",
+      "translation": "Remarque cours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wunschliste Fläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunschliste Fläche",
+      "translation": "Fond liste de vœux",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Wunschliste",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Wunschliste",
+      "translation": "Titre liste de vœux",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wunschliste Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunschliste Hinweis",
+      "translation": "Remarque liste de vœux",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Vorname, Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Vorname, Name",
+      "translation": "Ligne prénom, nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Vorname, Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Vorname, Name",
+      "translation": "Champ prénom, nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Klasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Klasse",
+      "translation": "Ligne degré",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Klasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Klasse",
+      "translation": "Champ degré",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Jahrgang",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Jahrgang",
+      "translation": "Ligne année de naissance",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Jahrgang",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Jahrgang",
+      "translation": "Champ année de naissance",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Telefon Eltern",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Telefon Eltern",
+      "translation": "Ligne téléphone parents",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld Telefon Eltern",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Telefon Eltern",
+      "translation": "Champ téléphone parents",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie E-Mail",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie E-Mail",
+      "translation": "Ligne e-mail",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Feld E-Mail",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld E-Mail",
+      "translation": "Champ e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wunschkurse Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunschkurse Text",
+      "translation": "Texte cours préférés",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wunsch 1 Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 1 Marke",
+      "translation": "Pastille choix 1",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Wunsch {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Wunsch {}",
+      "translation": "Choix {}",
+      "info": "Namensmuster für 6 Objekte (Wunsch 1 … Wunsch 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wunsch 1 Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 1 Feld",
+      "translation": "Champ choix 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wunsch 2 Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 2 Marke",
+      "translation": "Pastille choix 2",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Wunsch 2 Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 2 Feld",
+      "translation": "Champ choix 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wunsch 3 Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 3 Marke",
+      "translation": "Pastille choix 3",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Wunsch 3 Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 3 Feld",
+      "translation": "Champ choix 3",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wunsch 4 Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 4 Marke",
+      "translation": "Pastille choix 4",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Wunsch 4 Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 4 Feld",
+      "translation": "Champ choix 4",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wunsch 5 Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 5 Marke",
+      "translation": "Pastille choix 5",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Wunsch 5 Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 5 Feld",
+      "translation": "Champ choix 5",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wunsch 6 Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 6 Marke",
+      "translation": "Pastille choix 6",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Wunsch 6 Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Wunsch 6 Feld",
+      "translation": "Champ choix 6",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kästchen Fotos",
+      "kind": "name",
+      "page": 2,
+      "source": "Kästchen Fotos",
+      "translation": "Case photos",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Einverständnis Fotos",
+      "kind": "name",
+      "page": 2,
+      "source": "Einverständnis Fotos",
+      "translation": "Consentement photos",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenfuss",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenfuss",
+      "translation": "Pied de page",
+      "info": "Text"
+    }
+  ]
+}

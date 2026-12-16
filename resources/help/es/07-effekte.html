@@ -15,7 +15,7 @@ a { color: #1f5fae; }
 </style></head>
 <body>
 <h1 id="efectos"><a name="efectos"></a>Efectos</h1>
-<p>Los efectos cambian el aspecto de los objetos sin destruir los objetos en sí: mezclas, siluetas, sombras, extrusiones, envolturas, transparencia, lentes y mucho más. La mayoría de los efectos siguen siendo ajustables hasta que los separa o los convierte. Este capítulo describe todos los efectos, SuperClip, los símbolos y clones, y los códigos QR.</p>
+<p>Los efectos cambian el aspecto de los objetos sin destruir los objetos en sí: mezclas, siluetas, sombras, extrusiones, envolturas, transparencia, lentes y mucho más. La mayoría de los efectos siguen siendo ajustables hasta que los separa o los convierte. Este capítulo describe todos los efectos, SuperClip, los símbolos y clones, así como los códigos QR, los códigos de barras y la factura QR suiza.</p>
 <h2 id="vista-general"><a name="vista-general"></a>Vista general</h2>
 <p>Puede acceder a los efectos desde el menú <strong>Efectos</strong> y desde el menú desplegable de las herramientas interactivas en la caja de herramientas (consulte <a href="03-werkzeuge.html#tool-effects">Herramientas</a>). La barra de propiedades muestra los ajustes de cada efecto.</p>
 <table>
@@ -51,6 +51,11 @@ a { color: #1f5fae; }
 <td>Extrusión</td>
 <td><strong>Efectos &gt; Extrusión</strong></td>
 <td></td>
+</tr>
+<tr>
+<td>3D real</td>
+<td><strong>Efectos &gt; 3D &gt; Convertir a 3D</strong></td>
+<td><code>Ctrl+Alt+3</code></td>
 </tr>
 <tr>
 <td>Distorsión</td>
@@ -197,9 +202,11 @@ a { color: #1f5fae; }
 <h2 id="sombra-y-sombra-interior"><a name="sombra-y-sombra-interior"></a>Sombra y sombra interior</h2>
 <p>La herramienta <strong>Sombra</strong> (en el menú desplegable de las herramientas interactivas) coloca una sombra suave debajo del objeto o dentro del objeto.</p>
 <ol>
-<li>Elija la herramienta y arrastre sobre el objeto.
-   - Arrastre desde el centro: una sombra plana, desplazada en la dirección del arrastre.
-   - Arrastre desde el borde inferior o superior: una sombra en perspectiva que parece proyectada sobre el suelo.</li>
+<li>Elija la herramienta y arrastre sobre el objeto.<ul>
+<li>Arrastre desde el centro: una sombra plana, desplazada en la dirección del arrastre.</li>
+<li>Arrastre desde el borde inferior o superior: una sombra en perspectiva que parece proyectada sobre el suelo.</li>
+</ul>
+</li>
 <li>Arrastre el tirador final para cambiar la sombra. El pequeño control deslizante de la línea establece la opacidad.</li>
 </ol>
 <p>Ajustes en la barra de propiedades:</p>
@@ -261,7 +268,7 @@ a { color: #1f5fae; }
 <li>Arrastre el tirador final para cambiar la dirección y la profundidad.</li>
 </ol>
 <p>En la barra de propiedades: <strong>Profundidad de la sombra de bloque</strong>, <strong>Dirección de la sombra de bloque</strong>, <strong>Color de la sombra de bloque</strong>, <strong>Expandir sombra de bloque</strong>, <strong>Simplificar: omitir la parte bajo el objeto</strong>, <strong>Eliminar huecos</strong>, <strong>Incluir el contorno del objeto</strong>, <strong>Separar sombra de bloque (Ctrl+K)</strong> y <strong>Borrar sombra de bloque</strong>.</p>
-<h2 id="envoltura"><a name="envoltura"></a>Envoltura</h2>
+<h2 id="docker-envelope"><a name="docker-envelope"></a>Envoltura</h2>
 <p>Una envoltura coloca un marco deformable alrededor del objeto; el objeto se adapta a la forma del marco. El texto sigue siendo editable como texto.</p>
 <ol>
 <li>Seleccione el objeto y elija <strong>Efectos &gt; Envoltura</strong> (<code>Ctrl+F7</code>). Se abre la ventana acoplable <strong>Envoltura</strong>.</li>
@@ -325,6 +332,838 @@ a { color: #1f5fae; }
 <li><strong>Z:</strong> rotación en el plano</li>
 </ul>
 <p><strong>Restablecer rotación</strong> pone todos los ángulos a 0.</p>
+<h2 id="docker-3d"><a name="docker-3d"></a>3D real</h2>
+<p>El 3D real convierte objetos vectoriales en cuerpos en el espacio que un trazador de rayos (raytracer) calcula con luz, material, sombras y reflejos (en la tarjeta gráfica o, si no, en la CPU).</p>
+<ul>
+<li><strong>Efectos &gt; 3D &gt; Convertir a 3D</strong> (<code>Ctrl+Alt+3</code>) convierte la selección en un objeto 3D; cada objeto (un grupo como un todo) se convierte en un cuerpo de la misma escena. <strong>Convertir a 3D por separado</strong> crea un objeto 3D propio para cada objeto, y <strong>Deshacer 3D</strong> restablece los objetos originales.</li>
+<li><strong>Insertar cuerpo básico</strong> (esfera, cubo, cilindro, cono, toro, cápsula), <strong>Importar modelo 3D (OBJ, STL)</strong>, <strong>Insertar llama</strong> y <strong>Llamas desde el cuerpo</strong> se encuentran en el mismo menú.</li>
+<li>Con la herramienta <strong>Girar en 3D</strong>, gire la escena y los cuerpos con el ratón y arrastre las luces como soles sobre el círculo.</li>
+</ul>
+<p>En la ventana acoplable <strong>3D</strong> se ajusta todo: <strong>Forma</strong> (profundidad, inflar, cuerpo de revolución, bisel, láminas, posición), <strong>Material</strong> (biblioteca, superficie, patrón), <strong>Luz</strong> y <strong>Escena</strong> (cámara, entorno, sombra sobre la página, calidad, impresión y exportación). Cada cambio es un paso de deshacer. Todos los campos se describen en la sección <a href="#docker-3d-settings">Ventana acoplable 3D</a>.</p>
+<h3 id="docker-3d-settings"><a name="docker-3d-settings"></a>Ventana acoplable 3D</h3>
+<p>La ventana acoplable se abre con <strong>Efectos &gt; 3D &gt; Ventana acoplable 3D</strong> o <strong>Ventana &gt; Ventanas acoplables &gt; 3D</strong>; tras <strong>Efectos &gt; 3D &gt; Convertir a 3D</strong> (<code>Ctrl+Alt+3</code>), <strong>Insertar cuerpo básico</strong>, <strong>Insertar llama</strong> e <strong>Importar modelo 3D (OBJ, STL) …</strong> aparece sola. Muestra los ajustes del objeto 3D seleccionado. Cada cambio actúa de inmediato y es un paso de deshacer propio. En los campos numéricos también puede calcular, p. ej. <code>120/4</code>.</p>
+<p><strong>Parte superior de la ventana acoplable</strong></p>
+<ul>
+<li>Título: el nombre del objeto 3D (si no, «Objeto 3D»). Si no hay ningún objeto 3D seleccionado, aquí aparece «Ningún objeto 3D seleccionado» con un aviso, y las pestañas quedan ocultas.</li>
+<li><strong>Convertir a 3D</strong>: la selección se convierte en un objeto 3D; cada objeto (un grupo como un todo) pasa a ser un cuerpo de la misma escena. El botón solo aparece si la selección contiene objetos que todavía no son 3D.</li>
+<li><strong>Por separado</strong>: cada objeto seleccionado se convierte en su propio objeto 3D. Solo aparece si hay varios objetos seleccionados.</li>
+<li><strong>Deshacer 3D</strong>: vuelve a los objetos a partir de los que se creó el objeto 3D. Si desde entonces se ha movido, girado o escalado, eso se aplica también a los objetos de partida. Solo aparece en objetos 3D convertidos; los cuerpos básicos, las llamas y los modelos no tienen objetos de partida.</li>
+<li>
+<p><strong>Cuerpo:</strong> elige a qué cuerpos se aplican los campos que afectan a un cuerpo (pestaña <strong>Forma</strong> sin el grupo <strong>Escena completa</strong>, pestaña <strong>Material</strong>):</p>
+<ul>
+<li><strong>Todos los cuerpos</strong> (con un solo cuerpo, la entrada se llama <strong>Objeto completo</strong>)</li>
+<li>un cuerpo concreto, p. ej. <strong>Cuerpo 2</strong> o <strong>Cuerpo 2: Llama</strong>; los cuerpos combinados llevan el añadido «(soldado)», «(recorta)» o «(intersección)»</li>
+</ul>
+<p>Los campos muestran los valores del cuerpo elegido o del primero; un cambio se aplica a todos los cuerpos elegidos. Los campos que no corresponden al tipo de cuerpo quedan ocultos, igual que los grupos sin ningún campo aplicable.
+- Línea de estado abajo del todo: «Renderizando …», luego «Renderizando: … de … muestras» y al final «Renderizado con …: … muestras, … s» con el método de cálculo (p. ej. CPU o Vulkan) y, si lo hay, un mensaje de error.</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>Consejo:</strong> Una llama sobre un objeto 3D (<strong>Insertar llama</strong> con un objeto 3D seleccionado, <strong>Llamas desde el cuerpo</strong>) es un cuerpo propio de la escena. Elíjalo en <strong>Cuerpo:</strong> para que aparezca el grupo <strong>Fuego</strong>.</p>
+</blockquote>
+<p><strong>Pestaña Forma</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Rango (valor predeterminado)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grupo «Forma»</strong></td>
+<td>Forma del cuerpo</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td>Cómo se convierte el contorno en un cuerpo: <strong>Extruir</strong> lo estira en línea recta hacia el fondo, <strong>Inflar</strong> abomba la superficie hacia delante, <strong>Cuerpo de revolución</strong> gira el contorno alrededor de un eje vertical. Solo en cuerpos creados a partir de objetos vectoriales.</td>
+<td>Extruir, Inflar, Cuerpo de revolución (Extruir)</td>
+</tr>
+<tr>
+<td><strong>Cuerpo básico:</strong></td>
+<td>Forma del cuerpo básico. Solo en cuerpos básicos.</td>
+<td>Esfera, Cubo, Cilindro, Cono, Toro, Cápsula (tal como se insertó)</td>
+</tr>
+<tr>
+<td><strong>Profundidad:</strong></td>
+<td>Extruir: profundidad del cuerpo. Inflar: altura de la curvatura. Llamas desde un cuerpo: profundidad de la superficie de la que salen las llamas.</td>
+<td>0,1 a 2000 mm (al convertir, el 20 % del lado menor de la selección, de 1 a 40 mm)</td>
+</tr>
+<tr>
+<td><strong>Alcance de la curvatura hacia dentro:</strong></td>
+<td>Solo con Inflar: hasta dónde llega la curvatura desde el borde hacia dentro, en % de la forma.</td>
+<td>1 a 100 % (100 %)</td>
+</tr>
+<tr>
+<td><strong>Curvado por delante y por detrás</strong></td>
+<td>Solo con Inflar: también se abomba la parte trasera.</td>
+<td>activado/desactivado (desactivado)</td>
+</tr>
+<tr>
+<td><strong>Eje de rotación:</strong></td>
+<td>Solo con Cuerpo de revolución: posición del eje a lo ancho del contorno, 0 % = borde izquierdo, 100 % = borde derecho.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Anchura:</strong></td>
+<td>Solo en cuerpos básicos: anchura; en la esfera, el cilindro, el cono y la cápsula, el diámetro; en el toro, el diámetro exterior.</td>
+<td>0,1 a 5000 mm (40 mm)</td>
+</tr>
+<tr>
+<td><strong>Altura:</strong></td>
+<td>Cuerpos básicos excepto esfera y toro: altura.</td>
+<td>0,1 a 5000 mm (40 mm)</td>
+</tr>
+<tr>
+<td><strong>Profundidad:</strong></td>
+<td>Solo en el cubo y el toro: en el cubo, la profundidad; en el toro, el grosor del tubo.</td>
+<td>0,1 a 5000 mm (cubo 40 mm, toro 12 mm)</td>
+</tr>
+<tr>
+<td><strong>Redondear bordes:</strong></td>
+<td>Solo en el cubo y el cilindro: radio de los bordes redondeados; actúa como máximo hasta la mitad de la dimensión más pequeña.</td>
+<td>0 a 1000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Radio superior:</strong></td>
+<td>Solo en el cono: radio superior en % del radio de la base; 0 % = en punta, 100 % = tan ancho como abajo.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Escala:</strong></td>
+<td>Solo en modelos 3D (OBJ, STL): tamaño del modelo.</td>
+<td>1 a 10000 % (100 %)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Fuego»</strong></td>
+<td>Solo en llamas. Las partículas ascienden desde la fuente, se arremolinan, se enfrían y se convierten en humo.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Altura de las llamas:</strong></td>
+<td>Hasta esta altura suben las llamas.</td>
+<td>0,5 a 5000 mm (cuatro veces la anchura de la fuente; insertada sola, 24 mm; llamas desde el cuerpo: el 70 % de la altura del contorno)</td>
+</tr>
+<tr>
+<td><strong>Anchura de la fuente:</strong></td>
+<td>Diámetro del disco horizontal del que salen las llamas (como una mecha). Solo en llamas insertadas, no en llamas desde un cuerpo.</td>
+<td>0,1 a 5000 mm (insertada sola, 6 mm; sobre un objeto 3D, el 30 % de la dimensión más estrecha (anchura o profundidad) del cuerpo más alto, de 1 a 60 mm)</td>
+</tr>
+<tr>
+<td><strong>Turbulencia:</strong></td>
+<td>Cuánto se arremolinan las llamas.</td>
+<td>0 a 100 % (30 %; llamas desde el cuerpo, 45 %)</td>
+</tr>
+<tr>
+<td><strong>Temperatura:</strong></td>
+<td>Temperatura en la parte más caliente; de ella sale el color. Más caliente = más claro y más blanco. Valores orientativos: brasas 1000 K, fuego de leña 1400 K, vela 1900 K, llama de gas 2200 K.</td>
+<td>800 a 12000 K (1900 K; llamas desde el cuerpo, 1500 K)</td>
+</tr>
+<tr>
+<td><strong>Brillo:</strong></td>
+<td>Luminosidad de las llamas.</td>
+<td>0 a 1000 % (100 %)</td>
+</tr>
+<tr>
+<td><strong>Humo:</strong></td>
+<td>Humo sobre las llamas.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Valor aleatorio:</strong></td>
+<td>Otro valor da otra llama.</td>
+<td>1 a 99999 (1)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Combinación»</strong></td>
+<td>Solo si en <strong>Cuerpo:</strong> está elegido un cuerpo concreto a partir del segundo; no en modelos ni llamas. <strong>Organizar &gt; Dar forma</strong> (Soldar, Recortar, Intersección) crea estas combinaciones cuando se aplica a objetos 3D.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Con los cuerpos anteriores:</strong></td>
+<td>Cómo actúa el cuerpo sobre lo que forman los cuerpos anteriores desde el último cuerpo independiente: <strong>Independiente</strong> (está por sí solo), <strong>Soldado</strong> (se funde con ellos), <strong>Recorta</strong> (recorta su forma de ellos), <strong>Intersección</strong> (solo queda lo común). Al recortar y en la intersección, el cuerpo es una herramienta y él mismo es invisible.</td>
+<td>Independiente, Soldado, Recorta, Intersección (Independiente)</td>
+</tr>
+<tr>
+<td><strong>Transición suave:</strong></td>
+<td>Transición suave entre los cuerpos combinados a lo largo de esta anchura; 0 = borde nítido. No con <strong>Independiente</strong>.</td>
+<td>0 a 1000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Cortar en láminas»</strong></td>
+<td>No en modelos ni llamas.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Láminas:</strong></td>
+<td>Corta el cuerpo en este número de láminas horizontales.</td>
+<td>1 a 64 (1 = <strong>ninguna</strong>)</td>
+</tr>
+<tr>
+<td><strong>Junta:</strong></td>
+<td>Separación entre las láminas. A partir de 2 láminas.</td>
+<td>0 a 1000 mm (2 mm)</td>
+</tr>
+<tr>
+<td><strong>Giro por lámina:</strong></td>
+<td>Cada lámina está girada esta cantidad más alrededor de la vertical. A partir de 2 láminas.</td>
+<td>−180 a 180° (0°)</td>
+</tr>
+<tr>
+<td><strong>Colores:</strong></td>
+<td><strong>Todas iguales</strong>, <strong>Arcoíris</strong> (a partir del color base) o <strong>Más oscuras hacia abajo</strong>. A partir de 2 láminas.</td>
+<td>Todas iguales, Arcoíris, Más oscuras hacia abajo (Todas iguales)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Bisel»</strong></td>
+<td>Solo con el tipo <strong>Extruir</strong>.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Bisel:</strong></td>
+<td>Forma del borde delantero.</td>
+<td>Ninguno, Plano, Redondo, Cóncavo (Ninguno)</td>
+</tr>
+<tr>
+<td><strong>Anchura:</strong></td>
+<td>Hasta dónde entra el bisel en la superficie. No con <strong>Ninguno</strong>.</td>
+<td>0 a 500 mm (1 mm)</td>
+</tr>
+<tr>
+<td><strong>Profundidad:</strong></td>
+<td>Hasta dónde llega el bisel en profundidad. No con <strong>Ninguno</strong>.</td>
+<td>0 a 500 mm (1 mm)</td>
+</tr>
+<tr>
+<td><strong>Biselar igual por detrás</strong></td>
+<td>También el borde trasero recibe el mismo bisel. No con <strong>Ninguno</strong>.</td>
+<td>activado/desactivado (desactivado)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Posición del cuerpo»</strong></td>
+<td>Se aplica a los cuerpos elegidos en <strong>Cuerpo:</strong>.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Rotación x:</strong></td>
+<td>Gira el cuerpo alrededor de su propio centro; los valores positivos inclinan el borde superior hacia atrás.</td>
+<td>−360 a 360° (0°)</td>
+</tr>
+<tr>
+<td><strong>Rotación y:</strong></td>
+<td>Los valores positivos giran el lado derecho hacia atrás.</td>
+<td>−360 a 360° (0°)</td>
+</tr>
+<tr>
+<td><strong>Rotación z:</strong></td>
+<td>Gira en el plano; los valores positivos, en el sentido de las agujas del reloj.</td>
+<td>−360 a 360° (0°)</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento x:</strong></td>
+<td>Desplaza el cuerpo; positivo = hacia la derecha.</td>
+<td>−10000 a 10000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento y:</strong></td>
+<td>Positivo = hacia abajo, como en la página.</td>
+<td>−10000 a 10000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento z:</strong></td>
+<td>Positivo = hacia la cámara.</td>
+<td>−10000 a 10000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Proyecta sombra</strong></td>
+<td>El cuerpo proyecta sombra.</td>
+<td>activado/desactivado (activado)</td>
+</tr>
+<tr>
+<td><strong>Recibe sombra</strong></td>
+<td>Sobre el cuerpo aparecen sombras.</td>
+<td>activado/desactivado (activado)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Escena completa»</strong></td>
+<td>Se aplica siempre a todo el objeto 3D.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Rotación x:</strong></td>
+<td>Gira toda la escena alrededor de su centro, con las direcciones de arriba.</td>
+<td>−360 a 360° (0°; cuerpos básicos excepto la esfera, −20°)</td>
+</tr>
+<tr>
+<td><strong>Rotación y:</strong></td>
+<td>como arriba</td>
+<td>−360 a 360° (0°; cuerpos básicos excepto la esfera, 30°)</td>
+</tr>
+<tr>
+<td><strong>Rotación z:</strong></td>
+<td>como arriba</td>
+<td>−360 a 360° (0°)</td>
+</tr>
+<tr>
+<td><strong>Los cuerpos proyectan sombras unos sobre otros</strong></td>
+<td>Los cuerpos se sombrean entre sí. Solo con varios cuerpos.</td>
+<td>activado/desactivado (activado)</td>
+</tr>
+</tbody>
+</table>
+<p>Debajo de la pestaña aparece el aviso: con la herramienta <strong>Girar en 3D</strong> (<strong>Efectos &gt; 3D &gt; Girar en 3D</strong>) gira la escena y los cuerpos directamente con el ratón.</p>
+<p><strong>Pestaña Material</strong></p>
+<p>Los campos se aplican a las partes de los cuerpos elegidos en <strong>Cuerpo:</strong> y <strong>Parte:</strong>. Una parte tiene forma y material propios: en un grupo, cada objeto es una parte; en un texto, cada color; en los modelos 3D, cada grupo de materiales.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Rango (valor predeterminado)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parte:</strong></td>
+<td><strong>Todas las partes</strong> o una parte concreta (<strong>Parte 1</strong>, <strong>Parte 2</strong> … o su nombre). Solo se puede elegir si en <strong>Cuerpo:</strong> está elegido un cuerpo concreto con varias partes.</td>
+<td>(Todas las partes)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Biblioteca»</strong></td>
+<td>Materiales listos: calculados (nítidos a cualquier tamaño, vista previa como esfera calculada) y materiales fotográficos.</td>
+<td></td>
+</tr>
+<tr>
+<td>Categoría (lista desplegable)</td>
+<td>Muestra solo una categoría, p. ej. Madera, Piedra, Pared, Suelo, Metal, Tela y cuero, Plástico y pintura, Naturaleza, Otros.</td>
+<td><strong>Todos</strong> y las categorías existentes (Todos)</td>
+</tr>
+<tr>
+<td>Campo de búsqueda <strong>Buscar</strong></td>
+<td>Filtra por nombre, identificador y origen; si hay varias palabras, deben aparecer todas.</td>
+<td>(vacío)</td>
+</tr>
+<tr>
+<td>Lista</td>
+<td>Un clic aplica el material a las partes elegidas y sustituye todo su material. El tamaño del patrón se rige por el cuerpo: en los materiales fotográficos, el 60 % de su dimensión mayor (de 5 a 2000 mm); los patrones calculados, en proporción. Menú contextual: <strong>Aplicar</strong>, <strong>Quitar de la biblioteca</strong> (solo los descargados), origen. La información sobre herramientas indica el origen y la licencia.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Más materiales …</strong></td>
+<td>Abre el cuadro de diálogo <strong>Descargar materiales</strong> (ambientCG, Poly Haven).</td>
+<td></td>
+</tr>
+<tr>
+<td>Nota de origen</td>
+<td>Materiales fotográficos y HDRI de ambientCG y Poly Haven, de uso libre (CC0); los enlaces abren los sitios web.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Grupo «Superficie»</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>Color base; un clic abre la selección de color. Si da al objeto 3D un color de relleno nuevo, todas las partes reciben ese color.</td>
+<td>muestra de color (al convertir, el color de relleno; sin relleno, el color del contorno; imágenes, blanco; cuerpos básicos #c83c28, un rojo)</td>
+</tr>
+<tr>
+<td><strong>Color propio para laterales y bisel</strong></td>
+<td>Los laterales y el bisel reciben un color propio; al activarlo, una versión algo más oscura del color.</td>
+<td>activado/desactivado (desactivado; imágenes convertidas, activado)</td>
+</tr>
+<tr>
+<td><strong>Color lateral:</strong></td>
+<td>Color de los laterales y del bisel. Solo si el campo de arriba está activado.</td>
+<td>muestra de color (imágenes convertidas #ebebeb, gris claro)</td>
+</tr>
+<tr>
+<td><strong>Brillos especulares:</strong></td>
+<td>Intensidad de los puntos de brillo.</td>
+<td>0 a 100 % (60 % al convertir y en cuerpos básicos; imágenes, 30 %)</td>
+</tr>
+<tr>
+<td><strong>Rugosidad:</strong></td>
+<td>0 % = liso; más alto = más mate. En la biblioteca, p. ej., Cromo 2 %, Mármol blanco 6 %, Hormigón 85 %.</td>
+<td>0 a 100 % (20 %)</td>
+</tr>
+<tr>
+<td><strong>Metal:</strong></td>
+<td>100 % = metal; el color es entonces el color del reflejo (cromo, oro, cobre).</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Reflexión:</strong></td>
+<td>Reflejo nítido en la superficie; en la biblioteca, p. ej., Jade 5 %, Mármol blanco 8 %.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Transparencia (vidrio):</strong></td>
+<td>Hace la parte transparente como el vidrio; Vidrio transparente 95 %, Diamante 100 %.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Índice de refracción:</strong></td>
+<td>Cuánto refracta la luz el material transparente: agua 1,33, vidrio 1,5, cristal 1,6, diamante 2,42. Solo con <strong>Transparencia</strong> mayor que 0.</td>
+<td>1,00 a 3,00 (1,50)</td>
+</tr>
+<tr>
+<td><strong>Translucidez:</strong></td>
+<td>La luz penetra y se dispersa en el interior, como en el mármol, la cera, el jade o la piel; Cera de vela 85 %, Jade 80 %.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Penetración de la luz:</strong></td>
+<td>Hasta dónde llega por término medio la luz en el interior. Solo con <strong>Translucidez</strong> mayor que 0.</td>
+<td>0,05 a 500 mm (3 mm)</td>
+</tr>
+<tr>
+<td><strong>Emisión:</strong></td>
+<td>La parte emite luz propia.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Cepillado (brillo direccional):</strong></td>
+<td>Brillo en estrías como en el metal cepillado; las estrías van en la dirección x del cuerpo.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Dispersión del color (fuego):</strong></td>
+<td>Descompone la luz en colores dentro del material transparente, el «fuego» de un diamante; 100 % equivale a una diferencia del índice de refracción entre azul y rojo de 0,1. Diamante 44 %, Cristal 15 %. Solo con <strong>Transparencia</strong> mayor que 0.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Patrón»</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Patrón:</strong></td>
+<td>Imagen o patrón calculado sobre la superficie: Ninguno, Imagen, Cuadros, Rayas, Madera, Mármol, Ruido, Cepillado, Granito, Hormigón, Ladrillos, Azulejos, Hexágonos, Terrazo, Corcho, Cuero, Tejido, Carbono, Martillado, Óxido, Purpurina metálica, Tablones, Chapa estriada, Revoque, Camuflaje, Puntos, Ondas, Nubes, Lava, Escamas, Espiga, Trenzado de mimbre, Chapa perforada, Malaquita.</td>
+<td>34 entradas (Ninguno; imágenes convertidas: Imagen)</td>
+</tr>
+<tr>
+<td><strong>Proyección:</strong></td>
+<td>Cómo llega el patrón al cuerpo: <strong>Plana</strong> (en el plano de la página; una imagen convertida queda como antes), <strong>Cubo</strong>, <strong>Cilindro</strong>, <strong>Esfera</strong>, <strong>UV (modelo)</strong> (coordenadas de imagen de un modelo 3D). Si elige un patrón calculado, <strong>UV (modelo)</strong> cambia a <strong>Cubo</strong>. No con <strong>Ninguno</strong>.</td>
+<td>Plana, Cubo, Cilindro, Esfera, UV (modelo) (Plana; desde la biblioteca, Cubo)</td>
+</tr>
+<tr>
+<td><strong>Tamaño:</strong></td>
+<td>Tamaño de una repetición del patrón. No con <strong>Ninguno</strong>.</td>
+<td>0,1 a 10000 mm (10 mm; desde la biblioteca, según el tamaño del cuerpo)</td>
+</tr>
+<tr>
+<td><strong>Color 2:</strong></td>
+<td>Segundo color del patrón calculado. Solo en patrones calculados (no <strong>Ninguno</strong> ni <strong>Imagen</strong>).</td>
+<td>muestra de color (#3c3c3c)</td>
+</tr>
+<tr>
+<td><strong>Color 3:</strong></td>
+<td>Tercer color del patrón calculado; no todos los patrones lo usan. Solo en patrones calculados.</td>
+<td>muestra de color (#141414)</td>
+</tr>
+<tr>
+<td><strong>Relieve:</strong></td>
+<td>El patrón se ve en relieve. Solo en patrones calculados.</td>
+<td>0 a 100 % (0 %; Roble de la biblioteca, 15 %)</td>
+</tr>
+<tr>
+<td><strong>Profundidad de la textura:</strong></td>
+<td>Intensidad de la textura de la superficie. Solo en materiales fotográficos con mapa de normales.</td>
+<td>0 a 400 % (100 %)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pestaña Luz</strong></p>
+<p>Arriba del todo está la lista de luces, cada fila con una muestra de color y, p. ej., «Luz 1: Sol, 135°, altura 50°, 90 %» (tipo, dirección, altura, intensidad). El tipo es <strong>Sol</strong>, <strong>Luz puntual</strong>, <strong>Foco</strong>, <strong>Tubo</strong> o <strong>Panel</strong>. Un clic elige la luz para los campos de debajo. Una escena nueva tiene dos luces: una luz principal (Sol, dirección 135°, altura 50°, intensidad 90 %, proyecta sombra) y una luz de relleno (dirección −40°, altura 25°, intensidad 35 %, sin sombra).</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Rango (valor predeterminado)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Añadir luz</strong></td>
+<td>Añade una luz y la elige: Sol, dirección 45°, altura 35°, intensidad 50 %.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Quitar</strong></td>
+<td>Quita la luz elegida.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Grupo «Luz seleccionada»</strong></td>
+<td>Solo si hay una luz elegida.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Tipo de luz:</strong></td>
+<td>Plantilla para la luz elegida (véase más abajo); ajusta el tipo, el tamaño, la distancia, la temperatura de color y la intensidad, y las plantillas de sol, además, el cielo. Después, la selección vuelve a <strong>Elegir plantilla …</strong>.</td>
+<td>Elegir plantilla …, Foco de estudio, Softbox, Tubo de neón, Luz LED indirecta, Bombilla, Luz solar directa, Luz solar nublada, Sol tras la niebla, Luz de la mañana, Luz del atardecer</td>
+</tr>
+<tr>
+<td><strong>Dirección:</strong></td>
+<td>De dónde viene la luz: 0° = desde la derecha, y luego en sentido contrario a las agujas del reloj.</td>
+<td>−360 a 360° (135°)</td>
+</tr>
+<tr>
+<td><strong>Altura:</strong></td>
+<td>0° = rasante, 90° = desde delante.</td>
+<td>0 a 90° (50°)</td>
+</tr>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td><strong>Sol o luz puntual</strong>, <strong>Tubo</strong> (tubo de neón) o <strong>Panel</strong> (softbox, luz LED indirecta). El tubo y el panel están a la distancia indicada del centro de la escena y orientados hacia él. Al cambiar a tubo o panel, una distancia 0 se convierte en 500 mm; un tubo cuyo diámetro superaría la mitad de su longitud recibe 600 × 26 mm.</td>
+<td>Sol o luz puntual, Tubo, Panel (Sol o luz puntual)</td>
+</tr>
+<tr>
+<td><strong>Distancia:</strong></td>
+<td>Distancia al centro de la escena. 0 = <strong>infinito (sol)</strong>. Una luz puntual con distancia es una esfera luminosa (bombilla). La intensidad vale para el centro de la escena: más lejos = allí igual de clara, pero con luz más paralela y sombras más duras. Tubo y panel, como mínimo 10 mm.</td>
+<td>0 a 1000000 mm (0 = infinito)</td>
+</tr>
+<tr>
+<td><strong>Diámetro:</strong></td>
+<td>Luz puntual con distancia: diámetro de la esfera luminosa.</td>
+<td>1 a 100000 mm (60 mm)</td>
+</tr>
+<tr>
+<td><strong>Longitud:</strong></td>
+<td>Solo en el tubo: longitud.</td>
+<td>1 a 100000 mm (véase <strong>Tipo:</strong>, normalmente 600 mm)</td>
+</tr>
+<tr>
+<td><strong>Diámetro:</strong></td>
+<td>Solo en el tubo: diámetro.</td>
+<td>1 a 10000 mm (véase <strong>Tipo:</strong>, normalmente 26 mm)</td>
+</tr>
+<tr>
+<td><strong>Anchura:</strong></td>
+<td>Solo en el panel: anchura.</td>
+<td>1 a 100000 mm (60 mm)</td>
+</tr>
+<tr>
+<td><strong>Altura del panel:</strong></td>
+<td>Solo en el panel: altura.</td>
+<td>1 a 100000 mm (60 mm)</td>
+</tr>
+<tr>
+<td><strong>Cono de luz:</strong></td>
+<td>Luz puntual con distancia: ángulo de apertura; por encima de 0 se convierte en un foco.</td>
+<td>0 a 179° (0 = <strong>en todas direcciones</strong>)</td>
+</tr>
+<tr>
+<td><strong>Suavidad del borde del cono:</strong></td>
+<td>En qué % del cono se desvanece la luz. Solo con <strong>Cono de luz</strong> mayor que 0.</td>
+<td>1 a 100 % (30 %)</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>Color de la luz.</td>
+<td>muestra de color (#ffffff, blanco)</td>
+</tr>
+<tr>
+<td><strong>Temperatura de color:</strong></td>
+<td>Color de la luz en kelvin, además del color; 0 = <strong>desactivada (solo color)</strong>, los valores por debajo de 1000 K pasan a 1000 K. Valores orientativos: luz de vela 1900 K, bombilla 2700 K, halógena 3200 K, neón 4000 K, sol de mediodía 5500 K, cielo cubierto 6500 K.</td>
+<td>0 a 20000 K, en pasos de 100 K (desactivada)</td>
+</tr>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>Brillo de la luz en el centro de la escena.</td>
+<td>0 a 400 % (90 %)</td>
+</tr>
+<tr>
+<td><strong>Proyecta sombra</strong></td>
+<td>La luz proyecta sombra.</td>
+<td>activado/desactivado (activado)</td>
+</tr>
+<tr>
+<td><strong>Tamaño del sol:</strong></td>
+<td>Solo en el sol (luz puntual sin distancia): tamaño del disco solar; más grande = sombras más suaves.</td>
+<td>0 a 100 % (25 %)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Luz ambiental»</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Aclarado:</strong></td>
+<td>Cuánto aclara la escena la luz del entorno (estudio fotográfico o cielo).</td>
+<td>0 a 100 % (18 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Las plantillas de <strong>Tipo de luz:</strong> ponen el color en blanco y activan <strong>Proyecta sombra</strong>, y además:</p>
+<ul>
+<li>Lámparas:<ul>
+<li><strong>Foco de estudio</strong>: luz puntual, distancia 700 mm, diámetro 80 mm, cono de luz 35°, borde 35 %, 5600 K, intensidad 110 %</li>
+<li><strong>Softbox</strong>: panel de 500 × 500 mm, distancia 600 mm, 5600 K, intensidad 95 %</li>
+<li><strong>Tubo de neón</strong>: tubo de 600 mm de longitud y 26 mm de diámetro, distancia 350 mm, 4300 K, intensidad 80 %</li>
+<li><strong>Luz LED indirecta</strong>: panel de 1000 × 160 mm, distancia 450 mm, 3200 K, intensidad 70 %</li>
+<li><strong>Bombilla</strong>: luz puntual, distancia 400 mm, diámetro 60 mm, 2700 K, intensidad 85 %</li>
+</ul>
+</li>
+<li>Soles (ponen además el entorno en <strong>Cielo (posición del sol)</strong> y quitan un HDRI):<ul>
+<li><strong>Luz solar directa</strong>: tamaño del sol 2 %, 5500 K, intensidad 120 %; bruma 2,5, nubosidad 0 %</li>
+<li><strong>Luz solar nublada</strong>: tamaño 100 %, 6500 K, intensidad 35 %; bruma 6, nubosidad 85 %</li>
+<li><strong>Sol tras la niebla</strong>: tamaño 40 %, 5000 K, intensidad 60 %; bruma 9, nubosidad 45 %</li>
+<li><strong>Luz de la mañana</strong>: baja desde la izquierda (dirección 165°, altura 30°), tamaño 4 %, 3600 K, intensidad 100 %; bruma 3, nubosidad 0 %</li>
+<li><strong>Luz del atardecer</strong>: baja desde la derecha (dirección 15°, altura 25°), tamaño 5 %, 2600 K, intensidad 90 %; bruma 4,5, nubosidad 5 %</li>
+</ul>
+</li>
+</ul>
+<p>Debajo de la pestaña aparece el aviso: con la herramienta <strong>Girar en 3D</strong> arrastra las luces como soles sobre el círculo; con la tecla <code>Shift</code> pulsada cambia su distancia (del todo hacia fuera = infinitamente lejos, como el sol).</p>
+<p><strong>Pestaña Escena</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Rango (valor predeterminado)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grupo «Cámara»</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Distancia:</strong></td>
+<td>Distancia de la cámara al objetivo; más cerca = más perspectiva. No con proyección paralela.</td>
+<td>10 a 100000 mm (800 mm)</td>
+</tr>
+<tr>
+<td><strong>Giro:</strong></td>
+<td>Mueve la cámara lateralmente alrededor del objetivo; positivo = cámara hacia la derecha.</td>
+<td>−180 a 180° (0°)</td>
+</tr>
+<tr>
+<td><strong>Inclinación:</strong></td>
+<td>Cámara arriba y abajo; positivo = cámara hacia arriba.</td>
+<td>−89 a 89° (0°)</td>
+</tr>
+<tr>
+<td><strong>Proyección paralela (sin punto de fuga)</strong></td>
+<td>Imagen sin punto de fuga: los bordes paralelos siguen siendo paralelos.</td>
+<td>activado/desactivado (desactivado)</td>
+</tr>
+<tr>
+<td><strong>Apertura (profundidad de campo):</strong></td>
+<td>Diámetro de la apertura; por encima de 0 solo el plano de enfoque está nítido, delante y detrás se desenfoca. No con proyección paralela.</td>
+<td>0 a 200 mm (0 = sin profundidad de campo)</td>
+</tr>
+<tr>
+<td><strong>Plano de enfoque:</strong></td>
+<td>Posición del plano nítido delante (−) o detrás (+) del objetivo. Solo con <strong>Apertura</strong> mayor que 0.</td>
+<td>−5000 a 5000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Resplandor:</strong></td>
+<td>Las zonas claras irradian hacia su entorno.</td>
+<td>0 a 200 % (20 %)</td>
+</tr>
+<tr>
+<td><strong>Filtro de estrellas:</strong></td>
+<td>Rayos en forma de estrella sobre los puntos de brillo.</td>
+<td>0 a 200 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Entorno»</strong></td>
+<td>Lo que se refleja en la escena y la ilumina desde todas partes.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sin HDRI (estudio fotográfico o cielo)</strong></td>
+<td>Botón: quita el HDRI; en lugar de una foto del entorno, un estudio fotográfico calculado con softboxes o un cielo según la posición del sol.</td>
+<td></td>
+</tr>
+<tr>
+<td>Categoría, campo de búsqueda <strong>Buscar</strong>, lista</td>
+<td>Entornos HDRI (fotos panorámicas completas); selección y búsqueda como en la pestaña <strong>Material</strong>, categorías p. ej. Estudio, Exterior, Interior. Un clic establece el HDRI; se refleja e ilumina la escena.</td>
+<td>(sin HDRI)</td>
+</tr>
+<tr>
+<td><strong>Más HDRIs …</strong></td>
+<td>Abre el cuadro de diálogo <strong>Descargar entornos HDRI</strong> (Poly Haven).</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Rotación:</strong></td>
+<td>Gira el HDRI alrededor de la vertical a la página. Solo con HDRI.</td>
+<td>−360 a 360° (0°)</td>
+</tr>
+<tr>
+<td><strong>Intensidad:</strong></td>
+<td>Brillo del HDRI. Solo con HDRI.</td>
+<td>0 a 1000 % (100 %)</td>
+</tr>
+<tr>
+<td><strong>Sin HDRI:</strong></td>
+<td><strong>Estudio fotográfico</strong> o <strong>Cielo (posición del sol)</strong>; la posición del sol la da el primer sol de la lista de luces. Solo sin HDRI.</td>
+<td>Estudio fotográfico, Cielo (posición del sol) (Estudio fotográfico)</td>
+</tr>
+<tr>
+<td><strong>Bruma:</strong></td>
+<td>Solo con el cielo: 2 = despejado, 10 = brumoso.</td>
+<td>2,0 a 10,0 (3,0)</td>
+</tr>
+<tr>
+<td><strong>Nubosidad:</strong></td>
+<td>Solo con el cielo.</td>
+<td>0 a 100 % (0 %)</td>
+</tr>
+<tr>
+<td><strong>Paredes:</strong></td>
+<td>Solo con el estudio fotográfico: color de las paredes.</td>
+<td>muestra de color (#70747e, gris)</td>
+</tr>
+<tr>
+<td><strong>Suelo:</strong></td>
+<td>Solo con el estudio fotográfico: color del suelo.</td>
+<td>muestra de color (#e2e5ec, gris claro)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Página»</strong></td>
+<td>La página está como un suelo bajo el punto más bajo de los cuerpos.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Proyectar sombra sobre la página</strong></td>
+<td>Los cuerpos proyectan una sombra sobre la página.</td>
+<td>activado/desactivado (activado)</td>
+</tr>
+<tr>
+<td><strong>Opacidad:</strong></td>
+<td>Opacidad de esta sombra. Solo si el campo de arriba está activado.</td>
+<td>0 a 100 % (55 %)</td>
+</tr>
+<tr>
+<td><strong>Distancia a la página:</strong></td>
+<td>La página está tantos mm por debajo del punto más bajo. Solo si <strong>Proyectar sombra sobre la página</strong> está activado.</td>
+<td>0 a 1000 mm (0 mm)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Renderizado»</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Calidad:</strong></td>
+<td><strong>Borrador</strong>: 1 muestra por píxel, 3 rebotes de luz, sin oclusión ambiental. <strong>Normal</strong>: 16 muestras, 6 rebotes de luz. <strong>Alta</strong>: 64 muestras, 10 rebotes de luz. En la vista, TANGENTA calcula cuatro veces más muestras y va afinando la imagen paso a paso.</td>
+<td>Borrador, Normal, Alta (Normal)</td>
+</tr>
+<tr>
+<td><strong>Grupo «Impresión y exportación»</strong></td>
+<td>Consulte también <a href="#print-3d">3D en impresión y exportación</a>.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Salida:</strong></td>
+<td><strong>Ráster de alta resolución</strong>: la imagen calculada con la resolución de salida. <strong>Vectorial simplificado</strong>: superficies planas sombreadas según la luz en lugar de una imagen, la sombra en escalones; solo para escenas opacas y sin reflejos, sin vidrio, fuego ni profundidad de campo; si no, se emite la imagen.</td>
+<td>Ráster de alta resolución, Vectorial simplificado (Ráster de alta resolución)</td>
+</tr>
+<tr>
+<td><strong>Resolución máxima:</strong></td>
+<td>PDF, SVG y EPS calculan la imagen 3D con esta resolución; las impresoras y las imágenes con menos dpi, con la suya. Con 600 dpi ya no se ven píxeles en la impresión. Solo con <strong>Ráster de alta resolución</strong>.</td>
+<td>72 a 2400 dpi, en pasos de 100 (600 dpi)</td>
+</tr>
+<tr>
+<td><strong>Muestras:</strong></td>
+<td>Muestras por píxel para impresión y exportación; más = sombras suaves y vidrio más limpios, pero más lento. 0 = <strong>según la calidad</strong>. Solo con <strong>Ráster de alta resolución</strong>.</td>
+<td>0 a 4096, en pasos de 16 (según la calidad)</td>
+</tr>
+<tr>
+<td><strong>Bordes como trazado vectorial (nítidos con cualquier ampliación)</strong></td>
+<td>En PDF, SVG y en la impresión, los cuerpos se recortan con su contorno como trazado vectorial; la sombra sobre la página y el resplandor siguen siendo suaves. Solo con <strong>Ráster de alta resolución</strong>.</td>
+<td>activado/desactivado (activado)</td>
+</tr>
+</tbody>
+</table>
+<p>Debajo de la pestaña aparece el aviso: el método de cálculo (tarjeta gráfica o CPU) se elige en <strong>Herramientas &gt; Opciones &gt; Global &gt; 3D</strong>.</p>
+<p>Más información: <a href="#print-3d">3D en impresión y exportación</a>, <a href="#dlg-material-download">Descargar materiales y entornos</a>, <a href="#docker-3d">3D real</a>.</p>
+<h3 id="dlg-material-download"><a name="dlg-material-download"></a>Descargar materiales y entornos</h3>
+<p>En la biblioteca de materiales de la ventana acoplable <strong>3D</strong>, <strong>Más materiales …</strong> o <strong>Más HDRIs …</strong> (en los entornos) obtienen superficies adicionales de Internet. El cuadro de diálogo se llama <strong>Descargar materiales</strong> o <strong>Descargar entornos HDRI</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Origen:</strong></td>
+<td><strong>ambientCG</strong> (solo materiales) o <strong>Poly Haven</strong>; todo el contenido es de uso libre (CC0)</td>
+</tr>
+<tr>
+<td>Campo de búsqueda y <strong>Buscar</strong></td>
+<td>término de búsqueda en inglés, p. ej. wood, marble, metal o studio, sunset, forest</td>
+</tr>
+<tr>
+<td>Lista</td>
+<td>los resultados con miniatura; marque uno o varios</td>
+</tr>
+<tr>
+<td><strong>Cargar más</strong></td>
+<td>obtiene más resultados</td>
+</tr>
+<tr>
+<td><strong>Resolución:</strong></td>
+<td><strong>1K</strong>, <strong>2K</strong> o <strong>4K</strong>: 1K basta para la mayoría de los objetos de la página; 4K, para superficies grandes en impresión</td>
+</tr>
+<tr>
+<td><strong>Descargar</strong></td>
+<td>descarga las entradas marcadas y las guarda en la biblioteca</td>
+</tr>
+</tbody>
+</table>
+<p>Una barra muestra el progreso y debajo aparece el resultado. En el menú contextual de la biblioteca, <strong>Quitar de la biblioteca</strong> vuelve a quitar una entrada descargada; el origen figura en la información sobre herramientas.</p>
+<h3 id="print-3d"><a name="print-3d"></a>3D en impresión y exportación</h3>
+<p>En la pantalla, el objeto 3D se ve con la resolución de la pantalla. Al imprimir y al exportar como PDF, SVG, EPS o imagen, TANGENTA lo vuelve a calcular con la finura que necesita la salida: en la impresión no se ven píxeles.</p>
+<ul>
+<li><strong>PDF, SVG y EPS</strong> reciben la imagen con la <strong>resolución máxima</strong> de la escena (predeterminada: 600 dpi). Las <strong>impresoras</strong> y las <strong>imágenes</strong> (PNG, JPEG, TIFF …) reciben su propia resolución, como máximo la de la escena.</li>
+<li><strong>Bordes como trazado vectorial</strong>: en PDF, SVG, EPS y en la impresión, los cuerpos se recortan con su contorno como trazado vectorial. Por eso el borde frente a la página se mantiene nítido con cualquier ampliación. La sombra sobre la página, el resplandor y las llamas no forman parte del contorno: siguen siendo suaves y no se recortan. Con profundidad de campo (apertura), los bordes están desenfocados a propósito; en ese caso no hay recorte.</li>
+<li>Las imágenes grandes se calculan en mosaicos y se escriben en el PDF como varias imágenes; así la memoria de trabajo sigue siendo reducida, incluso con 1200 dpi o más. Los objetos muy grandes se limitan a 400 megapíxeles como máximo.</li>
+<li>Durante el cálculo, una ventana muestra el progreso; <strong>Cancelar</strong> termina la impresión o la exportación sin escribir un archivo a medias.</li>
+<li>El resultado se recuerda: una segunda exportación de la misma escena con la misma resolución no vuelve a calcular.</li>
+</ul>
+<p>Encontrará los ajustes en la ventana acoplable <strong>3D</strong>, pestaña <strong>Escena</strong>, grupo <strong>Impresión y exportación</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Salida</strong></td>
+<td><strong>Ráster de alta resolución</strong>: la imagen calculada como se describe arriba. <strong>Vectorial simplificado</strong>: solo superficies vectoriales, véase más abajo</td>
+</tr>
+<tr>
+<td><strong>Resolución máxima</strong></td>
+<td>resolución de la imagen 3D en PDF, SVG y EPS, límite superior para impresoras e imágenes (de 72 a 2400 dpi)</td>
+</tr>
+<tr>
+<td><strong>Muestras</strong></td>
+<td>muestras por píxel para impresión y exportación; <strong>según la calidad</strong> usa el nivel de calidad de la escena. Más muestras suavizan las sombras difusas y el vidrio, pero tardan más.</td>
+</tr>
+<tr>
+<td><strong>Bordes como trazado vectorial</strong></td>
+<td>recortar los cuerpos con su contorno (desactivado: la imagen 3D se emite sin cambios)</td>
+</tr>
+</tbody>
+</table>
+<p>Consejo: para carteles e impresiones grandes suelen bastar 600 dpi; el borde nítido viene del trazado vectorial, no de la resolución.</p>
+<p><strong>Vectorial simplificado</strong> emite el objeto 3D sin ninguna imagen: los cuerpos se descomponen en superficies de igual orientación, cada superficie se sombrea con un solo color según las luces de la escena y las superficies vecinas del mismo color se agrupan. Así, cada lado plano se convierte en una superficie y las curvaturas, en bandas. La sombra sobre la página se convierte en tres niveles semitransparentes. Esto es adecuado para plóteres de corte, serigrafía, logotipos y archivos que deben ser pequeños. Faltan los reflejos, los brillos especulares, el detalle de los patrones y las sombras que los cuerpos proyectan unos sobre otros. Las escenas con vidrio, reflejos, fuego o profundidad de campo no se pueden emitir como vectores; se siguen emitiendo como imagen. En la pantalla se mantiene la vista calculada.</p>
 <h2 id="perspectiva"><a name="perspectiva"></a>Perspectiva</h2>
 <p><strong>Efectos &gt; Añadir perspectiva</strong> coloca un cuadrilátero con cuatro tiradores de esquina sobre el objeto seleccionado. Arrastre las esquinas para distorsionar el objeto en perspectiva, p. ej. para que parezca apoyado sobre una superficie inclinada. En el proceso, el objeto se convierte en curvas. <code>Esc</code> termina la herramienta.</p>
 <p><a href="https://www.youtube.com/watch?v=pBJzuD48PWU">Vídeo: Rótulo 3D estriado hecho de líneas: perspectiva, distorsión, mezcla</a></p>
@@ -417,7 +1256,7 @@ a { color: #1f5fae; }
 <li><strong>Inmovilizada</strong>: lo que la lente muestra en ese momento se convierte en objetos independientes que puede mover.</li>
 <li><strong>Punto de vista</strong>: la lente muestra lo que hay alrededor de este punto (<strong>X:</strong>, <strong>Y:</strong>) en lugar de lo que hay directamente debajo.</li>
 </ul>
-<h2 id="bisel"><a name="bisel"></a>Bisel</h2>
+<h2 id="dlg-bevel"><a name="dlg-bevel"></a>Bisel</h2>
 <p><strong>Efectos &gt; Bisel …</strong> da a la superficie seleccionada un borde iluminado en relieve.</p>
 <table>
 <thead>
@@ -743,6 +1582,232 @@ convertirla en curva.</p>
 <li>Code 128 admite letras, cifras y signos de puntuación (sin diéresis); los contenidos formados solo por cifras con una longitud par se codifican de forma especialmente compacta.</li>
 <li>Las barras usan el color de relleno del objeto. Al escalar cambian la anchura y la altura de los módulos; para la impresión, la anchura de módulo de EAN no debería ser inferior a 0.26 mm (tamaño estándar 0.33 mm).</li>
 </ul>
-<h2 id="fotomosaico-y-puntillismo"><a name="fotomosaico-y-puntillismo"></a>Fotomosaico y puntillismo</h2>
-<p><strong>Efectos &gt; Fotomosaico …</strong> reconstruye una imagen seleccionada a partir de las imágenes de una carpeta, y <strong>Efectos &gt; Puntillismo …</strong> la reconstruye como una cuadrícula vectorial de círculos, cuadrados o una segunda forma seleccionada. Los efectos de <strong>Efectos &gt; Ajustar</strong> y <strong>Efectos &gt; Corrección</strong> actúan sobre imágenes. El capítulo <a href="08-bitmaps.html">Mapas de bits</a> describe ambos.</p>
+<h2 id="dlg-qrbill"><a name="dlg-qrbill"></a>Factura QR suiza</h2>
+<p><strong>Edición &gt; Factura QR suiza …</strong> coloca la parte de pago con el resguardo en el borde inferior de la página: 210 × 105 mm, resguardo de 62 mm, parte de pago de 148 mm, Swiss QR Code de 46 × 46 mm con la cruz suiza, tamaños de letra y títulos exactamente según las especificaciones de SIX (Implementation Guidelines 2.4, Style Guide 1.1). Todo es vectorial: el código QR se mantiene nítido al imprimir y en el PDF los textos son texto real que se puede buscar. Un doble clic en la factura QR o <strong>Editar factura QR …</strong> en la barra de propiedades vuelve a abrir el cuadro de diálogo.</p>
+<table>
+<thead>
+<tr>
+<th>Pestaña</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Beneficiario</strong></td>
+<td>interruptor <strong>Beneficiario de las opciones</strong> con los botones <strong>Introducir en las opciones …</strong>, <strong>Tomar de las opciones</strong> y <strong>Guardar en las opciones</strong> (véase más abajo); grupo <strong>Cuenta y dirección</strong>: <strong>IBAN:</strong> (IBAN o QR-IBAN de Suiza o Liechtenstein), nombre, calle y número, código postal y localidad, país, tal como figura la cuenta en el banco</td>
+</tr>
+<tr>
+<td><strong>Pagador</strong></td>
+<td>grupo <strong>Pagadero por</strong>: dirección del pagador; si se deja vacía, se obtiene un campo para rellenar a mano</td>
+</tr>
+<tr>
+<td><strong>Importe y referencia</strong></td>
+<td>grupo <strong>Importe y moneda</strong>: <strong>Moneda:</strong> CHF o EUR, <strong>Importe:</strong> (déjelo vacío si el pagador lo introduce él mismo); grupo <strong>Referencia</strong>: <strong>Tipo de referencia:</strong> y <strong>Referencia:</strong></td>
+</tr>
+<tr>
+<td><strong>Mensaje</strong></td>
+<td><strong>Mensaje:</strong> (p. ej. el número de factura), <strong>Info. factura:</strong> (información de facturación para la contabilidad, empieza por <code>//</code>); grupo <strong>Procedimientos alternativos</strong>: hasta dos (p. ej. eBill)</td>
+</tr>
+<tr>
+<td><strong>Apariencia</strong></td>
+<td><strong>Idioma:</strong>, <strong>Fuente:</strong> (Arial, Helvetica, Frutiger o Liberation Sans), <strong>Líneas de separación:</strong>, fondo blanco</td>
+</tr>
+</tbody>
+</table>
+<p>A la derecha, el cuadro de diálogo muestra la vista previa de la parte de pago y, debajo, lo que todavía falta o no es correcto. Cada campo se comprueba ya mientras escribe: un campo incorrecto o que falta tiene un marco rojo y, al final, un signo rojo cuya información sobre herramientas indica el motivo; un IBAN válido recibe una marca de verificación verde. Si la factura QR es válida, el cuadro de diálogo indica la versión y el tamaño del código QR.</p>
+<h3 id="beneficiario-de-las-opciones"><a name="beneficiario-de-las-opciones"></a>Beneficiario de las opciones</h3>
+<p>Lo mejor es introducir una sola vez la cuenta y la dirección de su empresa en <strong>Herramientas &gt; Opciones &gt; Global &gt; Factura QR</strong> (véase <a href="13-anpassen.html#dlg-options-qrbill">Opciones</a>). Una factura QR con <strong>Beneficiario de las opciones</strong> muestra e imprime entonces esos datos; en el cuadro de diálogo, los campos aparecen en azul y bloqueados. Si cambia las opciones más adelante (dirección nueva, otra cuenta), todas esas facturas QR se actualizan de inmediato.</p>
+<ul>
+<li>Las facturas QR recién insertadas tienen el interruptor activado en cuanto hay una cuenta o una dirección en las opciones. La plantilla de factura incluida también usa los datos de las opciones.</li>
+<li>Si las opciones están vacías, la factura QR muestra en lugar del código QR «Falta el beneficiario – Herramientas › Opciones › Global › Factura QR». La barra de estado indica lo mismo después de abrir el documento y mientras la factura QR está seleccionada. En el cuadro de diálogo, <strong>Introducir en las opciones …</strong> abre directamente la página correcta; después, el cuadro de diálogo muestra los datos nuevos.</li>
+<li>Las imágenes de vista previa de las plantillas incluidas se generan sin sus datos: en el lugar del código QR aparece una <strong>Muestra</strong> gris.</li>
+<li><strong>Tomar de las opciones</strong> inserta los datos de las opciones como datos fijos de esta factura QR concreta. El interruptor sigue desactivado y los cambios posteriores en las opciones no se aplican a ella.</li>
+<li><strong>Guardar en las opciones</strong> guarda la cuenta y la dirección de esta factura QR en las opciones y activa el interruptor. El botón queda en gris mientras el interruptor está activado, mientras los datos estén incompletos o no sean válidos («Introduzca primero datos válidos») y cuando exactamente estos datos ya figuran en las opciones («Las opciones ya contienen estos datos»); la información sobre herramientas del botón indica en cada caso el motivo. Del mismo modo, <strong>Tomar de las opciones</strong> queda en gris mientras no haya nada en las opciones.</li>
+<li>Desactivar el interruptor: la factura QR vuelve a usar sus propios datos; si no tenía, los de las opciones se quedan como propios. El interruptor también está en la barra de propiedades.</li>
+</ul>
+<p><strong>Compartir documentos:</strong> al guardar, TANGENTA escribe en el archivo una copia de los datos utilizados; el PDF y la impresión los contienen de todos modos, tanto en la parte de pago como en el código QR. Si alguien abre el archivo <code>.vek</code> en otro equipo, se aplica lo siguiente:</p>
+<table>
+<thead>
+<tr>
+<th>En el otro equipo</th>
+<th>La factura QR muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>interruptor activado, hay datos en las opciones</td>
+<td>los datos de las opciones de <strong>ese</strong> equipo, que tienen prioridad</td>
+</tr>
+<tr>
+<td>interruptor activado, las opciones están vacías</td>
+<td>la copia guardada con el documento, es decir, la misma factura que en el remitente</td>
+</tr>
+<tr>
+<td>interruptor desactivado</td>
+<td>siempre los datos propios de la factura QR; las opciones no cuentan</td>
+</tr>
+</tbody>
+</table>
+<p>Si una factura debe quedarse exactamente igual en el destinatario (por ejemplo, para una contabilidad que también emite facturas QR), desactive <strong>Beneficiario de las opciones</strong> antes de compartirla.</p>
+<h3 id="dlg-qrbill-cell"><a name="dlg-qrbill-cell"></a>Importe desde una tabla</h3>
+<p>Junto a cada campo hay un símbolo de tabla (<strong>Desde tabla …</strong>). Abre una vista general de las tablas del documento; haga clic en la celda cuyo valor debe pasar a la factura QR. Para el importe ya está elegido el último número de la columna derecha, normalmente el total. El campo muestra entonces en azul de qué tabla y celda procede el valor.</p>
+<p>El cuadro de diálogo <strong>Valor desde tabla</strong> muestra arriba, en <strong>Tabla:</strong>, las tablas del documento y, debajo, las celdas de la tabla elegida. Haga clic en la celda; debajo de la tabla aparecen su dirección y su valor, por ejemplo «Celda D7: …». <strong>OK</strong> o un doble clic la acepta. Si el documento no contiene ninguna tabla, el cuadro de diálogo lo indica y <strong>OK</strong> queda en gris.</p>
+<p>Si después cambia una cantidad o un precio en la tabla, la tabla vuelve a calcular el total, y el importe y el código QR se actualizan de inmediato. El símbolo junto a un campo vinculado deshace de nuevo el vínculo. Si se elimina la tabla, la factura QR muestra un aviso en lugar del código QR.</p>
+<h3 id="combinar-correspondencia-y-campos-de-fecha"><a name="combinar-correspondencia-y-campos-de-fecha"></a>Combinar correspondencia y campos de fecha</h3>
+<p>Todos los campos pueden contener campos de combinación como <code>{Nombre}</code> o <code>{Importe}</code>. <strong>Archivo &gt; Combinar correspondencia …</strong> inserta los valores de cada registro: así cada factura obtiene su propio código QR con el importe y el pagador correctos. Sin registro, la factura QR muestra qué campos aún no tienen valor. TANGENTA rellena los campos de fecha como <code>[YY][MM][DD]</code> al abrir una plantilla, también en la factura QR.</p>
+<h3 id="reglas-que-comprueba-tangenta"><a name="reglas-que-comprueba-tangenta"></a>Reglas que comprueba TANGENTA</h3>
+<ul>
+<li>El IBAN debe empezar por CH o LI, tener 21 caracteres y el dígito de control correcto.</li>
+<li>Un <strong>QR-IBAN</strong> (entidad 30000–31999) solo funciona con la <strong>referencia QR</strong> (QRR, 27 cifras con dígito de control) y solo en CHF. Un IBAN normal funciona con la <strong>Creditor Reference</strong> (SCOR, empieza por RF) o <strong>sin referencia</strong> (NON). <strong>Añadir dígito de control</strong> completa un número de factura hasta formar una referencia válida.</li>
+<li>Las direcciones son estructuradas: el nombre, el código postal, la localidad y el país son obligatorios (nombre como máximo 70 caracteres, localidad como máximo 35).</li>
+<li>Mensaje e información de facturación juntos, como máximo 140 caracteres; se admiten letras latinas con acentos, cifras y los signos de puntuación habituales, pero no las comillas tipográficas ni las rayas.</li>
+<li>El importe está entre 0.01 y 999 999 999.99; 0.00 solo junto con el mensaje «DO NOT USE FOR PAYMENT».</li>
+</ul>
+<p>Una factura QR no válida muestra en lugar del código QR un marco rojo con los motivos, tanto en pantalla como en la impresión. <strong>Compartir como PDF</strong> la indica como problema en la comprobación previa, al igual que una factura QR escalada: debe imprimirse a tamaño original.</p>
+<h3 id="apariencia"><a name="apariencia"></a>Apariencia</h3>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Idioma:</strong></td>
+<td><strong>Idioma de la página</strong> adopta el idioma del documento o de la versión de idioma de la página (si no, el de la interfaz); o fijo alemán, francés, italiano, inglés, romanche</td>
+</tr>
+<tr>
+<td><strong>Líneas de separación:</strong></td>
+<td><strong>Sin líneas de separación</strong> para papel preperforado; <strong>con tijeras</strong> o <strong>con la indicación «Separar antes de pagar»</strong> si la factura se envía como PDF</td>
+</tr>
+<tr>
+<td><strong>Fondo blanco</strong></td>
+<td>tapa los colores y las imágenes que hay debajo de la parte de pago</td>
+</tr>
+</tbody>
+</table>
+<p>El idioma, la moneda, las líneas de separación, la fuente y el fondo también se pueden cambiar directamente en la barra de propiedades, al igual que un importe fijo.</p>
+<blockquote>
+<p><strong>Consejo:</strong> La plantilla incluida <strong>Invoice and quotation (Swiss QR bill)</strong> (Archivo &gt; Nuevo desde plantilla …, categoría Office) contiene una factura QR cuyo importe está vinculado al total de la tabla de posiciones. La cuenta y la dirección proceden de las opciones; el pagador es un ejemplo.</p>
+</blockquote>
+<h3 id="qrbill-steps"><a name="qrbill-steps"></a>Paso a paso: factura con parte de pago QR</h3>
+<ol>
+<li><strong>Rellenar las opciones:</strong> <strong>Herramientas &gt; Opciones …</strong>, página <strong>Global &gt; Factura QR</strong>. Introduzca la cuenta (IBAN o QR-IBAN), el nombre, la calle, el número, el código postal, la localidad y el país, exactamente como figura la cuenta en el banco. TANGENTA comprueba cada campo de inmediato; «✔ Completo y válido» significa que todo es correcto. Guarde con <strong>OK</strong>. Solo hace falta hacerlo una vez.</li>
+<li><strong>Elegir la plantilla:</strong> <strong>Archivo &gt; Nuevo desde plantilla …</strong>, categoría <strong>Office</strong>, plantilla <strong>Invoice and quotation (Swiss QR bill)</strong>. La parte de pago, abajo en la factura, ya muestra su cuenta y su dirección. El membrete, la línea del remitente y el pie de página son texto normal: sustituya allí el ejemplo por sus datos.</li>
+<li><strong>Pagador e importe:</strong> un doble clic en la parte de pago abre el cuadro de diálogo. En la pestaña <strong>Pagador</strong>, introduzca la dirección del cliente y, en <strong>Mensaje</strong>, el número de factura. El importe está vinculado al total de la tabla de posiciones: si cambia cantidades o precios en la tabla, el importe y el código QR se actualizan. Con un QR-IBAN, elija en <strong>Importe y referencia</strong> el tipo de referencia <strong>Referencia QR</strong> y convierta el número de factura en una referencia válida con <strong>Añadir dígito de control</strong>.</li>
+<li><strong>Comprobar:</strong> debajo de la vista previa debe aparecer «La factura QR es válida». Los campos rojos y el signo rojo al final del campo indican lo que todavía falta o no es correcto.</li>
+<li><strong>PDF o impresión:</strong> <strong>Archivo &gt; Compartir como PDF …</strong> para enviarla por correo electrónico, <strong>Archivo &gt; Imprimir …</strong> para papel. La comprobación previa avisa de una factura QR no válida o escalada.</li>
+</ol>
+<blockquote>
+<p><strong>Atención:</strong></p>
+<ul>
+<li><strong>Perforación:</strong> para papel preperforado, elija en <strong>Apariencia</strong> «Sin líneas de separación». En los PDF y en las impresiones en papel normal, las líneas de separación son necesarias («con tijeras» o «con indicación») para que el pagador pueda separar limpiamente la parte de pago.</li>
+<li><strong>Papel e impresora:</strong> imprima siempre a tamaño original (100 %, no «Ajustar a la página») en papel A4 blanco; la parte de pago está en el borde inferior de la página y no se debe desplazar ni escalar.</li>
+<li><strong>QR-IBAN solo con referencia QR:</strong> un QR-IBAN (entidad 30000–31999) solo funciona con la referencia QR y solo en CHF; un IBAN normal, con la Creditor Reference o sin referencia.</li>
+</ul>
+</blockquote>
+<h2 id="dlg-mosaic"><a name="dlg-mosaic"></a>Fotomosaico y puntillismo</h2>
+<p><strong>Efectos &gt; Fotomosaico …</strong> reconstruye una imagen seleccionada a partir de las imágenes de una carpeta, y <strong>Efectos &gt; Puntillismo …</strong> la reconstruye como una cuadrícula vectorial de círculos, cuadrados o una segunda forma seleccionada. Los efectos de <strong>Efectos &gt; Ajustar</strong> y <strong>Efectos &gt; Corrección</strong> actúan sobre imágenes; los describe el capítulo <a href="08-bitmaps.html#dlg-color-corrections">Mapas de bits</a>.</p>
+<h3 id="dlg-photo-mosaic"><a name="dlg-photo-mosaic"></a>Fotomosaico</h3>
+<p><strong>Efectos &gt; Fotomosaico …</strong> (con una imagen seleccionada):</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Biblioteca de imágenes:</strong></td>
+<td>carpeta con las imágenes para las teselas (<strong>Examinar …</strong>); debajo se indica cuántas imágenes se han encontrado</td>
+</tr>
+<tr>
+<td><strong>Columnas:</strong>, <strong>Filas:</strong></td>
+<td>número de teselas; <strong>Automático</strong> en las filas da celdas cuadradas a partir de la relación de aspecto</td>
+</tr>
+<tr>
+<td><strong>Ajuste de color:</strong></td>
+<td>acerca las teselas al color del original</td>
+</tr>
+<tr>
+<td><strong>Repeticiones:</strong></td>
+<td>cuántas veces como máximo aparece la misma imagen (<strong>Ilimitadas</strong> = sin límite)</td>
+</tr>
+<tr>
+<td><strong>Sin imágenes iguales contiguas</strong></td>
+<td>evita que teselas iguales queden una junto a otra</td>
+</tr>
+<tr>
+<td><strong>Salida:</strong></td>
+<td><strong>Grupo de imágenes</strong> (cada tesela es una imagen propia) o <strong>Imagen única</strong></td>
+</tr>
+<tr>
+<td><strong>Resolución de mosaico:</strong></td>
+<td>anchura de una tesela en píxeles</td>
+</tr>
+<tr>
+<td><strong>Reemplazar original</strong></td>
+<td>la imagen de partida se sustituye por el mosaico</td>
+</tr>
+</tbody>
+</table>
+<p>La vista previa muestra el mosaico; crece con la ventana. Cuantas más imágenes y de colores más variados contenga la carpeta, mejor se ajusta el mosaico al original.</p>
+<h3 id="dlg-pointillize"><a name="dlg-pointillize"></a>Puntillismo</h3>
+<p><strong>Efectos &gt; Puntillismo …</strong> (con una imagen seleccionada; para <strong>Forma personalizada</strong>, además un segundo objeto):</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Forma:</strong></td>
+<td><strong>Círculo</strong>, <strong>Cuadrado</strong> o <strong>Forma personalizada</strong> (seleccione un segundo objeto junto con la imagen; se usa su forma)</td>
+</tr>
+<tr>
+<td><strong>Método:</strong></td>
+<td><strong>Color</strong>, <strong>Tamaño según el brillo</strong> o <strong>Color y tamaño</strong></td>
+</tr>
+<tr>
+<td><strong>Separación de cuadrícula:</strong></td>
+<td>distancia entre los puntos de la cuadrícula (densidad)</td>
+</tr>
+<tr>
+<td><strong>Escala:</strong>, <strong>Tamaño mínimo:</strong></td>
+<td>tamaño de las formas en % de la separación de cuadrícula, o la forma más pequeña en la modulación de tamaño</td>
+</tr>
+<tr>
+<td><strong>Ángulo de cuadrícula:</strong>, <strong>Rotación de las formas:</strong></td>
+<td>ángulo de la cuadrícula y de cada una de las formas</td>
+</tr>
+<tr>
+<td><strong>Desplazamiento aleatorio:</strong></td>
+<td>desplazamiento aleatorio de los puntos en % de la separación de cuadrícula</td>
+</tr>
+<tr>
+<td><strong>Limitar colores:</strong></td>
+<td>número de colores (<strong>Todos</strong> = sin límite)</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color de las formas con el método <strong>Tamaño según el brillo</strong></td>
+</tr>
+<tr>
+<td><strong>Formas grandes en zonas claras</strong></td>
+<td>invierte la modulación de tamaño (no con el método <strong>Color</strong>)</td>
+</tr>
+<tr>
+<td><strong>Resultado:</strong></td>
+<td><strong>Objetos individuales</strong>, <strong>Un grupo por color</strong> o <strong>Un objeto por color</strong></td>
+</tr>
+<tr>
+<td><strong>Conservar original</strong></td>
+<td>la imagen queda debajo de la cuadrícula</td>
+</tr>
+</tbody>
+</table>
 </body></html>

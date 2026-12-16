@@ -1,6 +1,7 @@
 #include "HelpWindow.h"
 
 #include "Language.h"
+#include "Theme.h"
 
 #include <QApplication>
 #include <QFile>
@@ -34,6 +35,32 @@ QString pageOf(const QUrl& url)
         name.chop(5);
     return name;
 }
+
+// Hilfeseiten bringen ihr Stylesheet mit hellen Farben mit (tools/build-help.py). Im dunklen Farbschema werden
+// diese Farben beim Laden ersetzt; Bilder bleiben, wie sie sind.
+class HelpBrowser final : public QTextBrowser {
+public:
+    using QTextBrowser::QTextBrowser;
+
+    QVariant loadResource(int type, const QUrl& name) override
+    {
+        QVariant data = QTextBrowser::loadResource(type, name);
+        if (type != QTextDocument::HtmlResource || !theme::isDark())
+            return data;
+        static const std::pair<const char*, const char*> kColors[] = {
+            {"#1d1d1d", "#e3e5e8"}, // Text
+            {"#1f2d3a", "#cfe0f5"}, // Überschriften
+            {"#f2f3f5", "#33363b"}, // Code
+            {"#e4ecf6", "#2f3a4a"}, // Tabellenkopf
+            {"#fff6e5", "#3d3426"}, // Hinweis
+            {"#1f5fae", "#8ab8f0"}, // Links
+        };
+        QString html = data.typeId() == QMetaType::QByteArray ? QString::fromUtf8(data.toByteArray()) : data.toString();
+        for (const auto& [light, dark] : kColors)
+            html.replace(QLatin1String(light), QLatin1String(dark), Qt::CaseInsensitive);
+        return html;
+    }
+};
 
 } // namespace
 
@@ -101,8 +128,13 @@ HelpWindow::HelpWindow(QWidget* parent) : QWidget(parent, Qt::Window)
     QToolButton* home = button(tr("Startseite"), tr("Zur Übersicht der Hilfe"));
     bar->addStretch(1);
     mainLayout->addLayout(bar);
-    m_browser = new QTextBrowser(main);
+    m_browser = new HelpBrowser(main);
     m_browser->setObjectName(QStringLiteral("helpBrowser"));
+    // Nach einem Wechsel des Farbschemas die Seite mit den passenden Farben neu laden
+    connect(theme::notifier(), &theme::Notifier::changed, m_browser, [this] {
+        if (!m_browser->source().isEmpty())
+            m_browser->reload();
+    });
     m_browser->setOpenExternalLinks(true);
     m_browser->setSearchPaths({m_base});
     mainLayout->addWidget(m_browser, 1);

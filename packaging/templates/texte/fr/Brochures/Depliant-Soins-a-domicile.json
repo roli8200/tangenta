@@ -1,0 +1,1140 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Infoflyer-Spitex.vte",
+  "sourceHash": "eda56a84d48c494d",
+  "language": "fr",
+  "title": {
+    "source": "Infoflyer Spitex",
+    "translation": "Dépliant – Soins à domicile"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Organisation",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Spitex Seewilen-Rietbach"
+      ],
+      "translation": [
+        "Soins à domicile Bellerive"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Organisation Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #E5CFDD"
+      ],
+      "source": [
+        "Hilfe und Pflege zu Hause"
+      ],
+      "translation": [
+        "Aide et soins chez vous"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 30 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Zuhause"
+      ],
+      "translation": [
+        "Chez vous,"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 30 pt fett kursiv #D9A441"
+      ],
+      "source": [
+        "gut umsorgt."
+      ],
+      "translation": [
+        "en bonnes mains."
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Untertitel",
+      "info": "Mengentext 120.5×16 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Pflege, Hauswirtschaft und Betreuung – damit Sie so lange wie möglich in den eigenen vier Wänden leben können."
+      ],
+      "translation": [
+        "Soins, aide au ménage et accompagnement – pour que vous puissiez vivre chez vous le plus longtemps possible."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Überschrift Kosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 17 pt fett #5E2A54"
+      ],
+      "source": [
+        "Wer bezahlt?"
+      ],
+      "translation": [
+        "Qui paie ?"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Kosten",
+      "info": "Mengentext 120.5×40 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Ärztlich verordnete Pflege übernimmt die Grundversicherung Ihrer Krankenkasse. Gemeinde und Kanton tragen einen Teil der Kosten; eine Patientenbeteiligung ist möglich."
+      ],
+      "translation": [
+        "Les soins prescrits par un médecin sont pris en charge par l’assurance de base de votre caisse maladie. La commune et le canton assument une partie des coûts ; une participation du patient est possible."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Text Kosten",
+      "info": "Mengentext 120.5×40 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Hauswirtschaft und Betreuung verrechnen wir nach unserem Tarif. Wir beraten Sie gerne – auch zu Beiträgen von Zusatzversicherungen."
+      ],
+      "translation": [
+        "L’aide au ménage et l’accompagnement sont facturés selon notre tarif. Nous vous conseillons volontiers – aussi sur les prestations des assurances complémentaires."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Überschrift Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 17 pt fett #5E2A54"
+      ],
+      "source": [
+        "So erreichen Sie uns"
+      ],
+      "translation": [
+        "Pour nous joindre"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 20 pt fett #5E2A54"
+      ],
+      "source": [
+        "044 555 64 00"
+      ],
+      "translation": [
+        "021 555 64 00"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Kontakt",
+      "info": "Mengentext 86×36 mm",
+      "runs": [
+        "Noticia Text 10.5 pt #2A2229"
+      ],
+      "source": [
+        "Mo–Fr 8.00–12.00 und 13.30–17.00 Uhr"
+      ],
+      "translation": [
+        "Lu–ve 8 h – 12 h et 13 h 30 – 17 h"
+      ]
+    },
+    {
+      "key": "text/20/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Kontakt",
+      "info": "Mengentext 86×36 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Ausserhalb dieser Zeiten: Combox, wir rufen zurück"
+      ],
+      "translation": [
+        "Hors de ces heures : répondeur, nous rappelons"
+      ]
+    },
+    {
+      "key": "text/20/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Kontakt",
+      "info": "Mengentext 86×36 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt fett #2A2229"
+      ],
+      "source": [
+        "Spitex Seewilen-Rietbach"
+      ],
+      "translation": [
+        "Soins à domicile Bellerive"
+      ]
+    },
+    {
+      "key": "text/20/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Kontakt",
+      "info": "Mengentext 86×36 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Dorfstrasse 33 · 8999 Seewilen"
+      ],
+      "translation": [
+        "Rue du Village 33 · 1999 Bellerive"
+      ]
+    },
+    {
+      "key": "text/20/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Kontakt",
+      "info": "Mengentext 86×36 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "info@spitex-seewilen.ch"
+      ],
+      "translation": [
+        "info@soins-bellerive.ch"
+      ]
+    },
+    {
+      "key": "qr/22/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://spitex-seewilen.ch",
+      "translation": "https://soins-bellerive.ch"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Aussenseite",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8 pt #6A5F68"
+      ],
+      "source": [
+        "spitex-seewilen.ch"
+      ],
+      "translation": [
+        "soins-bellerive.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Überschrift Leistungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 17 pt fett #5E2A54"
+      ],
+      "source": [
+        "Unsere Leistungen"
+      ],
+      "translation": [
+        "Nos prestations"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Auftrag",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6A5F68"
+      ],
+      "source": [
+        "Im Auftrag der Gemeinden Seewilen, Rietbach und Oberau"
+      ],
+      "translation": [
+        "Sur mandat des communes de Bellerive, Montet et Cudrefin"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Pflege",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Pflege"
+      ],
+      "translation": [
+        "Soins"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text Pflege",
+      "info": "Mengentext 96.5×28 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Grundpflege wie Hilfe beim Waschen und Anziehen, Behandlungspflege nach ärztlicher Verordnung, Medikamente richten."
+      ],
+      "translation": [
+        "Soins de base comme l’aide à la toilette et à l’habillage, soins sur prescription médicale, préparation des médicaments."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Hauswirtschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Hauswirtschaft"
+      ],
+      "translation": [
+        "Aide au ménage"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text Hauswirtschaft",
+      "info": "Mengentext 96.5×28 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Einkaufen, Wäsche, Reinigung und Mahlzeiten – damit der Alltag zu Hause gelingt."
+      ],
+      "translation": [
+        "Courses, lessive, nettoyage et repas – pour que le quotidien à la maison se passe bien."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Betreuung und Entlastung",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Betreuung und Entlastung"
+      ],
+      "translation": [
+        "Accompagnement et relève"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text Betreuung und Entlastung",
+      "info": "Mengentext 96.5×28 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Begleitung, Gesellschaft und Zeit für Angehörige, die sich eine Pause gönnen möchten."
+      ],
+      "translation": [
+        "Présence, compagnie et du temps pour les proches qui souhaitent souffler un peu."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Titel Beratung",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Beratung"
+      ],
+      "translation": [
+        "Conseil"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text Beratung",
+      "info": "Mengentext 96.5×28 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Gespräche zu Hilfsmitteln, Sicherheit in der Wohnung und weiteren Angeboten in der Region."
+      ],
+      "translation": [
+        "Entretiens sur les moyens auxiliaires, la sécurité à la maison et les autres offres de la région."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Überschrift Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Noticia Text 17 pt fett #5E2A54"
+      ],
+      "source": [
+        "So kommen wir zu Ihnen"
+      ],
+      "translation": [
+        "Comment nous venons chez vous"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Anmelden"
+      ],
+      "translation": [
+        "Nous appeler"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Text 1",
+      "info": "Mengentext 103.5×15 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Rufen Sie uns an – Sie selbst, Angehörige, Ihre Hausärztin oder das Spital."
+      ],
+      "translation": [
+        "Appelez-nous – vous-même, un proche, votre médecin ou l’hôpital."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Abklären"
+      ],
+      "translation": [
+        "Évaluer"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Text 2",
+      "info": "Mengentext 103.5×15 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Wir besuchen Sie zu Hause und klären gemeinsam, welche Hilfe nötig ist."
+      ],
+      "translation": [
+        "Nous vous rendons visite et évaluons ensemble l’aide nécessaire."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2A2229"
+      ],
+      "source": [
+        "Loslegen"
+      ],
+      "translation": [
+        "Démarrer"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Schritt Text 3",
+      "info": "Mengentext 103.5×15 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6A5F68"
+      ],
+      "source": [
+        "Ihr Einsatzplan steht – ein kleines, festes Team kommt zu Ihnen."
+      ],
+      "translation": [
+        "Votre plan d’intervention est prêt – une petite équipe fixe vient chez vous."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Hinweis Text",
+      "info": "Mengentext 106.5×18 mm",
+      "runs": [
+        "Noticia Text 12.5 pt fett #5E2A54"
+      ],
+      "source": [
+        "An 365 Tagen im Jahr für Sie da"
+      ],
+      "translation": [
+        "À vos côtés 365 jours par an"
+      ]
+    },
+    {
+      "key": "text/74/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Hinweis Text",
+      "info": "Mengentext 106.5×18 mm",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #2A2229"
+      ],
+      "source": [
+        "Einsätze von 7 bis 22 Uhr – auch an Wochenenden und Feiertagen."
+      ],
+      "translation": [
+        "Interventions de 7 h à 22 h – y compris le week-end et les jours fériés."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Aussenseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Aussenseite",
+      "translation": "Extérieur",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bild Hände",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Hände",
+      "translation": "Image mains",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelfläche",
+      "translation": "Zone de titre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Logo Haus",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Haus",
+      "translation": "Logo maison",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Herz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Herz",
+      "translation": "Logo cœur",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Organisation",
+      "kind": "name",
+      "page": 1,
+      "source": "Organisation",
+      "translation": "Organisation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Organisation Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Organisation Zusatz",
+      "translation": "Organisation accroche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Überschrift Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Kosten",
+      "translation": "Titre coûts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Kosten",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Kosten",
+      "translation": "Texte coûts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Unterwegs",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Unterwegs",
+      "translation": "Image en route",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bildrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrahmen",
+      "translation": "Cadre image",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bild Einsatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Einsatz",
+      "translation": "Image intervention",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Überschrift Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Kontakt",
+      "translation": "Titre contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Feld",
+      "translation": "Zone QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code",
+      "translation": "Code QR",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Site web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Innenseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Innenseite",
+      "translation": "Intérieur",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Fläche links",
+      "kind": "name",
+      "page": 2,
+      "source": "Fläche links",
+      "translation": "Zone gauche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Überschrift Leistungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Überschrift Leistungen",
+      "translation": "Titre prestations",
+      "info": "Text"
+    },
+    {
+      "key": "name/Auftrag",
+      "kind": "name",
+      "page": 2,
+      "source": "Auftrag",
+      "translation": "Mandat",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol pflege",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol pflege",
+      "translation": "Icône soins",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Symbol Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol Kreis",
+      "translation": "Cercle icône",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Kreuz senkrecht",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreuz senkrecht",
+      "translation": "Croix verticale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreuz waagrecht",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreuz waagrecht",
+      "translation": "Croix horizontale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Pflege",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Pflege",
+      "translation": "Titre soins",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Pflege",
+      "kind": "name",
+      "page": 2,
+      "source": "Text Pflege",
+      "translation": "Texte soins",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol haus",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol haus",
+      "translation": "Icône maison",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Haus",
+      "kind": "name",
+      "page": 2,
+      "source": "Haus",
+      "translation": "Maison",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tür",
+      "kind": "name",
+      "page": 2,
+      "source": "Tür",
+      "translation": "Porte",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Hauswirtschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Hauswirtschaft",
+      "translation": "Titre ménage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Hauswirtschaft",
+      "kind": "name",
+      "page": 2,
+      "source": "Text Hauswirtschaft",
+      "translation": "Texte ménage",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol herz",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol herz",
+      "translation": "Icône cœur",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Herz",
+      "kind": "name",
+      "page": 2,
+      "source": "Herz",
+      "translation": "Cœur",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel Betreuung und Entlastung",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Betreuung und Entlastung",
+      "translation": "Titre accompagnement",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Betreuung und Entlastung",
+      "kind": "name",
+      "page": 2,
+      "source": "Text Betreuung und Entlastung",
+      "translation": "Texte accompagnement",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol rede",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol rede",
+      "translation": "Icône parole",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Sprechblase",
+      "kind": "name",
+      "page": 2,
+      "source": "Sprechblase",
+      "translation": "Bulle",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sprechblase Spitze",
+      "kind": "name",
+      "page": 2,
+      "source": "Sprechblase Spitze",
+      "translation": "Pointe de bulle",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 2,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Titel Beratung",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Beratung",
+      "translation": "Titre conseil",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text Beratung",
+      "kind": "name",
+      "page": 2,
+      "source": "Text Beratung",
+      "translation": "Texte conseil",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Medikamente",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Medikamente",
+      "translation": "Image médicaments",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Überschrift Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Überschrift Ablauf",
+      "translation": "Titre déroulement",
+      "info": "Text"
+    },
+    {
+      "key": "names/Schritt Kreis {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt Kreis {}",
+      "translation": "Cercle étape {}",
+      "info": "Namensmuster für 3 Objekte (Schritt Kreis 1 … Schritt Kreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt Nummer {}",
+      "translation": "Numéro étape {}",
+      "info": "Namensmuster für 3 Objekte (Schritt Nummer 1 … Schritt Nummer 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt Titel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt Titel {}",
+      "translation": "Titre étape {}",
+      "info": "Namensmuster für 3 Objekte (Schritt Titel 1 … Schritt Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Schritt Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Schritt Text {}",
+      "translation": "Texte étape {}",
+      "info": "Namensmuster für 3 Objekte (Schritt Text 1 … Schritt Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Hinweis Feld",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Feld",
+      "translation": "Encadré",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Akzent",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Akzent",
+      "translation": "Accent encadré",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Text",
+      "translation": "Texte encadré",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Überschrift",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Überschrift",
+      "translation": "Titre"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    }
+  ]
+}

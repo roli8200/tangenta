@@ -1,0 +1,409 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Urkunde-Sporttag.vte",
+  "sourceHash": "dfba43e81596ad4c",
+  "language": "fr",
+  "title": {
+    "source": "Urkunde Sporttag",
+    "translation": "Diplôme – Journée sportive"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Anlass",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 9 pt Sperrung 380 #1F2F4D"
+      ],
+      "source": [
+        "JUGENDSPORTTAG SONNENBERG [YYYY]"
+      ],
+      "translation": [
+        "JOURNÉE SPORTIVE DES JEUNES [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond SemiBold 58 pt Sperrung 160 #1F2F4D"
+      ],
+      "source": [
+        "URKUNDE"
+      ],
+      "translation": [
+        "DIPLÔME"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 16 pt kursiv #6E6A62"
+      ],
+      "source": [
+        "Diese Urkunde erhält"
+      ],
+      "translation": [
+        "Ce diplôme est décerné à"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Great Vibes 44 pt #1F2F4D"
+      ],
+      "source": [
+        "Lena Mustermann"
+      ],
+      "translation": [
+        "Léa Rochat"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Leistung 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond Medium 17 pt #2B2B2B"
+      ],
+      "source": [
+        "für den ersten Rang im 80-Meter-Lauf"
+      ],
+      "translation": [
+        "pour la première place au 80 mètres"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Leistung 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 14 pt #6E6A62"
+      ],
+      "source": [
+        "Kategorie Mädchen U12 · Zeit 11,84 Sekunden"
+      ],
+      "translation": [
+        "Catégorie filles U12 · Temps 11,84 secondes"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Rang-Wort",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat SemiBold 5.5 pt Sperrung 300 #1F2F4D"
+      ],
+      "source": [
+        "RANG"
+      ],
+      "translation": [
+        "RANG"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Ort Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Cormorant Garamond 14 pt #2B2B2B"
+      ],
+      "source": [
+        "Sonnenberg, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Mont-Soleil, le [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Label Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat Medium 6 pt Sperrung 200 #6E6A62"
+      ],
+      "source": [
+        "ORT, DATUM"
+      ],
+      "translation": [
+        "LIEU, DATE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Urkunde",
+      "object": "Label Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat Medium 6 pt Sperrung 200 #6E6A62"
+      ],
+      "source": [
+        "FÜR DAS ORGANISATIONSKOMITEE"
+      ],
+      "translation": [
+        "POUR LE COMITÉ D’ORGANISATION"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Urkunde",
+      "kind": "name",
+      "page": 1,
+      "source": "Urkunde",
+      "translation": "Diplôme",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen aussen",
+      "translation": "Cadre extérieur",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen innen",
+      "translation": "Cadre intérieur",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Ecke {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Ecke {}",
+      "translation": "Coin {}",
+      "info": "Namensmuster für 4 Objekte (Ecke 1 … Ecke 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Anlass",
+      "kind": "name",
+      "page": 1,
+      "source": "Anlass",
+      "translation": "Événement",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie links",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie links",
+      "translation": "Filet gauche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zierraute",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierraute",
+      "translation": "Losange",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zierlinie rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie rechts",
+      "translation": "Filet droit",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Namenslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Namenslinie",
+      "translation": "Ligne nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung 1",
+      "translation": "Performance 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung 2",
+      "translation": "Performance 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lorbeerkranz",
+      "kind": "name",
+      "page": 1,
+      "source": "Lorbeerkranz",
+      "translation": "Couronne de laurier",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Rang",
+      "kind": "name",
+      "page": 1,
+      "source": "Rang",
+      "translation": "Rang",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rang-Wort",
+      "kind": "name",
+      "page": 1,
+      "source": "Rang-Wort",
+      "translation": "Mot rang",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Datum",
+      "translation": "Lieu date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Datum",
+      "translation": "Ligne date",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Label Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Datum",
+      "translation": "Libellé date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Unterschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Unterschrift",
+      "translation": "Ligne signature",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Label Unterschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Unterschrift",
+      "translation": "Libellé signature",
+      "info": "Text"
+    }
+  ]
+}

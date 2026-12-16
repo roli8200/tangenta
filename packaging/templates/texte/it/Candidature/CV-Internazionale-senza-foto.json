@@ -1,0 +1,975 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Lebenslauf-International.vte",
+ "sourceHash": "3d57078e8502f74e",
+ "language": "it",
+ "title": {
+  "source": "Lebenslauf international ohne Foto",
+  "translation": "Curriculum vitae – Internazionale senza foto"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 28 pt fett #141414"
+   ],
+   "source": [
+    "Sarah Brunner"
+   ],
+   "translation": [
+    "Sara Lepori"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Beruf",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 12.5 pt #0f7b5f"
+   ],
+   "source": [
+    "Senior Data Analyst"
+   ],
+   "translation": [
+    "Analista di dati senior"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Kontakt",
+   "info": "Mengentext 170×12 mm",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "8048 Seeberg, Schweiz · +41 79 482 15 63 · sarah.brunner@beispielpost.ch · sarahbrunner.ch"
+   ],
+   "translation": [
+    "6900 Lugano, Svizzera · +41 79 482 15 63 · sara.lepori@esempio-posta.ch · saralepori.ch"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.6 pt fett Sperrung 140 #0f7b5f"
+   ],
+   "source": [
+    "PROFIL"
+   ],
+   "translation": [
+    "PROFILO"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Profiltext",
+   "info": "Mengentext 170×19.7545 mm",
+   "runs": [
+    "TeX Gyre Heros 9.4 pt #141414"
+   ],
+   "source": [
+    "Datenanalystin mit sieben Jahren Erfahrung in Handel und Versicherung. Ich mache aus Rohdaten verständliche Entscheidungsgrundlagen, baue Dashboards für Geschäftsleitungen und arbeite eng mit Fachabteilungen und Entwicklung zusammen."
+   ],
+   "translation": [
+    "Analista di dati con sette anni di esperienza nel commercio e nelle assicurazioni. Trasformo dati grezzi in basi decisionali chiare, realizzo dashboard per le direzioni e collaboro da vicino con i reparti e lo sviluppo."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.6 pt fett Sperrung 140 #0f7b5f"
+   ],
+   "source": [
+    "BERUFSERFAHRUNG"
+   ],
+   "translation": [
+    "ESPERIENZA PROFESSIONALE"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 10.5 pt fett #141414"
+   ],
+   "source": [
+    "Senior Data Analyst"
+   ],
+   "translation": [
+    "Analista di dati senior"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "01/2022 – heute"
+   ],
+   "translation": [
+    "01/2022 – oggi"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Versicherung Lindenhof AG"
+   ],
+   "translation": [
+    "Assicurazioni Al Tiglio SA"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "Zürich, Schweiz"
+   ],
+   "translation": [
+    "Lugano, Svizzera"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Aufzählung",
+   "info": "Mengentext 170×19.6489 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Aufbau einer Plattform für Kennzahlen mit 40 Dashboards für sechs Abteilungen"
+   ],
+   "translation": [
+    "Piattaforma di indicatori con 40 dashboard per sei reparti"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/17/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Aufzählung",
+   "info": "Mengentext 170×19.6489 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Prognosemodell für Schadenfälle, Treffergenauigkeit um 18 Prozent verbessert"
+   ],
+   "translation": [
+    "Modello di previsione dei sinistri, precisione migliorata del 18 per cento"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/17/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Aufzählung",
+   "info": "Mengentext 170×19.6489 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Fachliche Führung von drei Analysten, Schulungen für Fachabteilungen"
+   ],
+   "translation": [
+    "Guida tecnica di tre analisti, formazioni per i reparti"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 10.5 pt fett #141414"
+   ],
+   "source": [
+    "Data Analyst"
+   ],
+   "translation": [
+    "Analista di dati"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "04/2018 – 12/2021"
+   ],
+   "translation": [
+    "04/2018 – 12/2021"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Kornfeld Handel AG"
+   ],
+   "translation": [
+    "Campograno Commercio SA"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "Aarbrugg, Schweiz"
+   ],
+   "translation": [
+    "Bellinzona, Svizzera"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Aufzählung",
+   "info": "Mengentext 170×14.6485 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Auswertungen zu Sortiment und Preisen für 120 Filialen"
+   ],
+   "translation": [
+    "Analisi di assortimento e prezzi per 120 filiali"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/23/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Aufzählung",
+   "info": "Mengentext 170×14.6485 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Automatisierte Wochenberichte, die zwei Arbeitstage pro Monat sparen"
+   ],
+   "translation": [
+    "Rapporti settimanali automatizzati che fanno risparmiare due giorni al mese"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 10.5 pt fett #141414"
+   ],
+   "source": [
+    "Junior Analyst (Praktikum)"
+   ],
+   "translation": [
+    "Analista junior (stage)"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "09/2017 – 03/2018"
+   ],
+   "translation": [
+    "09/2017 – 03/2018"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Northbridge Retail Insights"
+   ],
+   "translation": [
+    "Northbridge Retail Insights"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "London, Vereinigtes Königreich"
+   ],
+   "translation": [
+    "Londra, Regno Unito"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Aufzählung",
+   "info": "Mengentext 170×9.64805 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Marktanalysen und Kundenbefragungen für Handelsunternehmen"
+   ],
+   "translation": [
+    "Analisi di mercato e sondaggi tra i clienti per aziende commerciali"
+   ],
+   "style": "Aufzählung"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.6 pt fett Sperrung 140 #0f7b5f"
+   ],
+   "source": [
+    "AUSBILDUNG"
+   ],
+   "translation": [
+    "FORMAZIONE"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 10.5 pt fett #141414"
+   ],
+   "source": [
+    "MSc Statistik"
+   ],
+   "translation": [
+    "Master in statistica"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "2015 – 2017"
+   ],
+   "translation": [
+    "2015 – 2017"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Universität Mittelland"
+   ],
+   "translation": [
+    "Università del Mittelland"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "Bern, Schweiz"
+   ],
+   "translation": [
+    "Lugano, Svizzera"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Station",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 10.5 pt fett #141414"
+   ],
+   "source": [
+    "BSc Wirtschaftsinformatik"
+   ],
+   "translation": [
+    "Bachelor in informatica di gestione"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "2012 – 2015"
+   ],
+   "translation": [
+    "2012 – 2015"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.4 pt kursiv #141414"
+   ],
+   "source": [
+    "Fachhochschule Rietwil"
+   ],
+   "translation": [
+    "Scuola universitaria professionale di Manno"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Ort",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9 pt #55595e"
+   ],
+   "source": [
+    "Rietwil, Schweiz"
+   ],
+   "translation": [
+    "Manno, Svizzera"
+   ],
+   "style": "Ort Zeit"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.6 pt fett Sperrung 140 #0f7b5f"
+   ],
+   "source": [
+    "SKILLS"
+   ],
+   "translation": [
+    "COMPETENZE"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Skills",
+   "info": "Mengentext 170×26 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt fett #141414",
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Analyse: ",
+    "SQL, Python, R, Statistik, Prognosemodelle"
+   ],
+   "translation": [
+    "Analisi: ",
+    "SQL, Python, R, statistica, modelli previsionali"
+   ],
+   "style": "Skill"
+  },
+  {
+   "key": "text/45/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Skills",
+   "info": "Mengentext 170×26 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt fett #141414",
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Visualisierung: ",
+    "Dashboards, Berichte, Datenstorytelling"
+   ],
+   "translation": [
+    "Visualizzazione: ",
+    "dashboard, rapporti, data storytelling"
+   ],
+   "style": "Skill"
+  },
+  {
+   "key": "text/45/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Skills",
+   "info": "Mengentext 170×26 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt fett #141414",
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Methoden: ",
+    "A/B-Tests, Datenqualität, agile Projektarbeit"
+   ],
+   "translation": [
+    "Metodi: ",
+    "test A/B, qualità dei dati, lavoro di progetto agile"
+   ],
+   "style": "Skill"
+  },
+  {
+   "key": "text/45/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Skills",
+   "info": "Mengentext 170×26 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt fett #141414",
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "Sprachen: ",
+    "Deutsch (Muttersprache), Englisch (C2), Französisch (B2)"
+   ],
+   "translation": [
+    "Lingue: ",
+    "italiano (madrelingua), inglese (C2), tedesco (B2)"
+   ],
+   "style": "Skill"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "TeX Gyre Heros 9.6 pt fett Sperrung 140 #0f7b5f"
+   ],
+   "source": [
+    "ZERTIFIKATE"
+   ],
+   "translation": [
+    "CERTIFICATI"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zertifikate",
+   "info": "Mengentext 170×14 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #55595e",
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "2023  ",
+    "Zertifikat Cloud-Datenplattformen (Associate)"
+   ],
+   "translation": [
+    "2023  ",
+    "Certificato piattaforme dati cloud (associate)"
+   ],
+   "style": "Skill"
+  },
+  {
+   "key": "text/48/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zertifikate",
+   "info": "Mengentext 170×14 mm",
+   "runs": [
+    "TeX Gyre Heros 9.2 pt #55595e",
+    "TeX Gyre Heros 9.2 pt #141414"
+   ],
+   "source": [
+    "2021  ",
+    "Scrum Product Owner, Stufe 1"
+   ],
+   "translation": [
+    "2021  ",
+    "Scrum Product Owner, livello 1"
+   ],
+   "style": "Skill"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lebenslauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebenslauf",
+   "translation": "CV",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Intestazione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Beruf",
+   "translation": "Professione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Linea intestazione",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Linea",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Profiltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Profiltext",
+   "translation": "Testo profilo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Station",
+   "kind": "name",
+   "page": 1,
+   "source": "Station",
+   "translation": "Posizione",
+   "info": "Gruppe, Text (10×)"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Periodo",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Azienda",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Ort",
+   "kind": "name",
+   "page": 1,
+   "source": "Ort",
+   "translation": "Luogo",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Aufzählung",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufzählung",
+   "translation": "Elenco puntato",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Skills",
+   "kind": "name",
+   "page": 1,
+   "source": "Skills",
+   "translation": "Competenze",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zertifikate",
+   "kind": "name",
+   "page": 1,
+   "source": "Zertifikate",
+   "translation": "Certificati",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Abschnittstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnittstitel",
+   "translation": "Titolo sezione"
+  },
+  {
+   "key": "style/paragraph/Station",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Station",
+   "translation": "Posizione"
+  },
+  {
+   "key": "style/paragraph/Ort Zeit",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ort Zeit",
+   "translation": "Luogo e periodo"
+  },
+  {
+   "key": "style/paragraph/Firma",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Firma",
+   "translation": "Azienda"
+  },
+  {
+   "key": "style/paragraph/Aufzählung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Aufzählung",
+   "translation": "Elenco puntato"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Skill",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Skill",
+   "translation": "Competenza"
+  }
+ ]
+}

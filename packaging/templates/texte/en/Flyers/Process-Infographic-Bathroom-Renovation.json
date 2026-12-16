@@ -1,0 +1,768 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Prozess-Infografik-Badumbau.vte",
+ "sourceHash": "3e061239eaed8911",
+ "language": "en",
+ "title": {
+  "source": "Ablauf in fünf Schritten (Prozess-Infografik)",
+  "translation": "Five-step process infographic"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Etikett Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "BADUMBAU IN 5 SCHRITTEN"
+   ],
+   "translation": [
+    "NEW BATHROOM IN 5 STEPS"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 28 pt fett #173b39"
+   ],
+   "source": [
+    "So läuft Ihr Badumbau ab"
+   ],
+   "translation": [
+    "How your bathroom renovation works"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 10.5 pt #5a6968"
+   ],
+   "source": [
+    "Vom ersten Gespräch bis zum fertigen Bad – geplant, terminiert und aus einer Hand."
+   ],
+   "translation": [
+    "From the first meeting to your finished bathroom – planned, scheduled and from a single source."
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 13 pt fett #173b39"
+   ],
+   "source": [
+    "Beratung vor Ort"
+   ],
+   "translation": [
+    "On-site consultation"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritttext",
+   "info": "Mengentext 115×12 mm",
+   "runs": [
+    "Red Hat Display 9.5 pt #5a6968"
+   ],
+   "source": [
+    "Wir sehen uns Ihr Bad an, hören Ihre Wünsche und messen alles aus – kostenlos und unverbindlich."
+   ],
+   "translation": [
+    "We look at your bathroom, listen to your wishes and take all the measurements – free and without obligation."
+   ],
+   "style": "Schritttext"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Dauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 60 #f2705e"
+   ],
+   "source": [
+    "DAUER: ETWA 1 STUNDE"
+   ],
+   "translation": [
+    "DURATION: ABOUT 1 HOUR"
+   ],
+   "style": "Dauer"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 13 pt fett #173b39"
+   ],
+   "source": [
+    "Planung und 3D-Ansicht"
+   ],
+   "translation": [
+    "Planning and 3D view"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritttext",
+   "info": "Mengentext 115×12 mm",
+   "runs": [
+    "Red Hat Display 9.5 pt #5a6968"
+   ],
+   "source": [
+    "Sie erhalten Varianten für Dusche, Wanne und Möbel und sehen Ihr neues Bad schon vorab in 3D."
+   ],
+   "translation": [
+    "You receive options for shower, bath and furniture and can see your new bathroom in 3D in advance."
+   ],
+   "style": "Schritttext"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Dauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 60 #f2705e"
+   ],
+   "source": [
+    "DAUER: 1 BIS 2 WOCHEN"
+   ],
+   "translation": [
+    "DURATION: 1 TO 2 WEEKS"
+   ],
+   "style": "Dauer"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 13 pt fett #173b39"
+   ],
+   "source": [
+    "Offerte mit Fixpreis"
+   ],
+   "translation": [
+    "Fixed-price quotation"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritttext",
+   "info": "Mengentext 115×12 mm",
+   "runs": [
+    "Red Hat Display 9.5 pt #5a6968"
+   ],
+   "source": [
+    "Arbeiten, Material und Entsorgung stehen in einer klaren Offerte. Was wir zusagen, gilt."
+   ],
+   "translation": [
+    "Work, materials and disposal are set out in one clear quotation. What we promise, we keep."
+   ],
+   "style": "Schritttext"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Dauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 60 #f2705e"
+   ],
+   "source": [
+    "DAUER: INNERT 5 ARBEITSTAGEN"
+   ],
+   "translation": [
+    "DURATION: WITHIN 5 WORKING DAYS"
+   ],
+   "style": "Dauer"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 13 pt fett #173b39"
+   ],
+   "source": [
+    "Umbau aus einer Hand"
+   ],
+   "translation": [
+    "One team for everything"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritttext",
+   "info": "Mengentext 115×12 mm",
+   "runs": [
+    "Red Hat Display 9.5 pt #5a6968"
+   ],
+   "source": [
+    "Sanitär, Platten, Elektro und Malerarbeiten laufen abgestimmt – mit einer festen Ansprechperson für Sie."
+   ],
+   "translation": [
+    "Plumbing, tiling, electrics and painting are coordinated – with one fixed contact person for you."
+   ],
+   "style": "Schritttext"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Dauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 60 #f2705e"
+   ],
+   "source": [
+    "DAUER: ETWA 3 WOCHEN"
+   ],
+   "translation": [
+    "DURATION: ABOUT 3 WEEKS"
+   ],
+   "style": "Dauer"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 13 pt fett #173b39"
+   ],
+   "source": [
+    "Übergabe mit Garantie"
+   ],
+   "translation": [
+    "Handover with guarantee"
+   ],
+   "style": "Schritt"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Schritttext",
+   "info": "Mengentext 115×12 mm",
+   "runs": [
+    "Red Hat Display 9.5 pt #5a6968"
+   ],
+   "source": [
+    "Gemeinsame Abnahme, Schlussreinigung inklusive. Auf alle Arbeiten geben wir fünf Jahre Garantie."
+   ],
+   "translation": [
+    "Joint inspection, final cleaning included. All our work comes with a five-year guarantee."
+   ],
+   "style": "Schritttext"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Dauer",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 8.5 pt fett Sperrung 60 #f2705e"
+   ],
+   "source": [
+    "DAUER: 1 TAG"
+   ],
+   "translation": [
+    "DURATION: 1 DAY"
+   ],
+   "style": "Dauer"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Aufruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 15 pt fett #ffffff"
+   ],
+   "source": [
+    "Jetzt Beratung vereinbaren"
+   ],
+   "translation": [
+    "Book your consultation now"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 9 pt #ffffff"
+   ],
+   "source": [
+    "Badwerk Zollinger AG · Seestrasse 41 · 3600 Thun"
+   ],
+   "translation": [
+    "Badwerk Zollinger AG · Seestrasse 41 · 3600 Thun"
+   ]
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 9 pt fett #ffffff"
+   ],
+   "source": [
+    "033 555 48 20 · info@badwerk-zollinger.ch"
+   ],
+   "translation": [
+    "033 555 48 20 · info@badwerk-zollinger.ch"
+   ]
+  },
+  {
+   "key": "qr/80/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Prozess",
+   "object": "QR-Code Beratung",
+   "info": "QR-Code (url): url",
+   "source": "https://badwerk-zollinger.ch/beratung",
+   "translation": "https://badwerk-zollinger.ch/beratung"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Prozess",
+   "kind": "name",
+   "page": 1,
+   "source": "Prozess",
+   "translation": "Process",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Bad",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Bad",
+   "translation": "Bathroom image",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Etikett",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett",
+   "translation": "Tag",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Etikett Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett Text",
+   "translation": "Tag text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ablauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Ablauf",
+   "translation": "Process",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Weg",
+   "kind": "name",
+   "page": 1,
+   "source": "Weg",
+   "translation": "Path",
+   "info": "Kurve"
+  },
+  {
+   "key": "names/Station {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Station {}",
+   "translation": "Station {}",
+   "info": "Namensmuster für 5 Objekte (Station 1 … Station 5); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Station",
+   "kind": "name",
+   "page": 1,
+   "source": "Station",
+   "translation": "Station",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "name/Symbol",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol",
+   "translation": "Icon",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Sprechblase",
+   "kind": "name",
+   "page": 1,
+   "source": "Sprechblase",
+   "translation": "Speech bubble",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Sprechblase Ecke",
+   "kind": "name",
+   "page": 1,
+   "source": "Sprechblase Ecke",
+   "translation": "Speech bubble tail",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Dot",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Nummer Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer Kreis",
+   "translation": "Number circle",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Number",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Grundriss",
+   "kind": "name",
+   "page": 1,
+   "source": "Grundriss",
+   "translation": "Floor plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Wand",
+   "kind": "name",
+   "page": 1,
+   "source": "Wand",
+   "translation": "Wall",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Türbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Türbogen",
+   "translation": "Door swing",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Dusche",
+   "kind": "name",
+   "page": 1,
+   "source": "Dusche",
+   "translation": "Shower",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Sheet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile",
+   "translation": "Line",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 1,
+   "source": "Haken",
+   "translation": "Tick",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Platten",
+   "kind": "name",
+   "page": 1,
+   "source": "Platten",
+   "translation": "Tiles",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fuge",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuge",
+   "translation": "Joint",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Platte",
+   "kind": "name",
+   "page": 1,
+   "source": "Platte",
+   "translation": "Tile",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schlüsselring",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlüsselring",
+   "translation": "Key ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Schaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Schaft",
+   "translation": "Shaft",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bart",
+   "kind": "name",
+   "page": 1,
+   "source": "Bart",
+   "translation": "Bit",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Texts",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schritt",
+   "kind": "name",
+   "page": 1,
+   "source": "Schritt",
+   "translation": "Step",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Schritttext",
+   "kind": "name",
+   "page": 1,
+   "source": "Schritttext",
+   "translation": "Step text",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Dauer",
+   "kind": "name",
+   "page": 1,
+   "source": "Dauer",
+   "translation": "Duration",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Ebene, Text (2×)"
+  },
+  {
+   "key": "name/Kontaktleiste",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontaktleiste",
+   "translation": "Contact bar",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Aufruf",
+   "kind": "name",
+   "page": 1,
+   "source": "Aufruf",
+   "translation": "Call to action",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Address",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "QR Hintergrund",
+   "translation": "QR background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/QR-Code Beratung",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code Beratung",
+   "translation": "QR code consultation",
+   "info": "QR-Code"
+  },
+  {
+   "key": "style/paragraph/Schritt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt",
+   "translation": "Step"
+  },
+  {
+   "key": "style/paragraph/Schritttext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritttext",
+   "translation": "Step text"
+  },
+  {
+   "key": "style/paragraph/Dauer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Dauer",
+   "translation": "Duration"
+  }
+ ]
+}

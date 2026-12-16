@@ -1,0 +1,380 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Malvorlagen-Bauernhof.vte",
+ "sourceHash": "cd6389c59ffb7dc4",
+ "language": "it",
+ "title": {
+  "source": "Malvorlagen – Bauernhof",
+  "translation": "Disegni da colorare – La fattoria"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Die Kuh",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 22 pt fett #000000"
+   ],
+   "source": [
+    "Die Kuh"
+   ],
+   "translation": [
+    "La mucca"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Die Kuh",
+   "object": "Feld Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 13 pt #555555"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nome"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Die Kuh",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 8 pt #555555"
+   ],
+   "source": [
+    "Malvorlagen Bauernhof · Bild 1 von 4"
+   ],
+   "translation": [
+    "Disegni da colorare La fattoria · Immagine 1 di 4"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Der Traktor",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 22 pt fett #000000"
+   ],
+   "source": [
+    "Der Traktor"
+   ],
+   "translation": [
+    "Il trattore"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Der Traktor",
+   "object": "Feld Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 13 pt #555555"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nome"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Der Traktor",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 8 pt #555555"
+   ],
+   "source": [
+    "Malvorlagen Bauernhof · Bild 2 von 4"
+   ],
+   "translation": [
+    "Disegni da colorare La fattoria · Immagine 2 di 4"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Die Hühner",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 22 pt fett #000000"
+   ],
+   "source": [
+    "Die Hühner"
+   ],
+   "translation": [
+    "Le galline"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Die Hühner",
+   "object": "Feld Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 13 pt #555555"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nome"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Die Hühner",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 8 pt #555555"
+   ],
+   "source": [
+    "Malvorlagen Bauernhof · Bild 3 von 4"
+   ],
+   "translation": [
+    "Disegni da colorare La fattoria · Immagine 3 di 4"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Die Scheune",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 22 pt fett #000000"
+   ],
+   "source": [
+    "Die Scheune"
+   ],
+   "translation": [
+    "Il fienile"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Die Scheune",
+   "object": "Feld Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 13 pt #555555"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Nome"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "Die Scheune",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 8 pt #555555"
+   ],
+   "source": [
+    "Malvorlagen Bauernhof · Bild 4 von 4"
+   ],
+   "translation": [
+    "Disegni da colorare La fattoria · Immagine 4 di 4"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Die Kuh",
+   "kind": "name",
+   "page": 1,
+   "source": "Die Kuh",
+   "translation": "La mucca",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ausmalbild",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausmalbild",
+   "translation": "Disegno",
+   "info": "Ebene, SuperClip (8×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Cornice",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Ausmalbild Kuh",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausmalbild Kuh",
+   "translation": "Disegno mucca",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bildrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildrand",
+   "translation": "Bordo immagine",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene (4×)"
+  },
+  {
+   "key": "name/Bildtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildtitel",
+   "translation": "Titolo immagine",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Stella",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Feld Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Name",
+   "translation": "Campo nome",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Riga per scrivere",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Piè di pagina",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Der Traktor",
+   "kind": "name",
+   "page": 2,
+   "source": "Der Traktor",
+   "translation": "Il trattore",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ausmalbild Traktor",
+   "kind": "name",
+   "page": 2,
+   "source": "Ausmalbild Traktor",
+   "translation": "Disegno trattore",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Die Hühner",
+   "kind": "name",
+   "page": 3,
+   "source": "Die Hühner",
+   "translation": "Le galline",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ausmalbild Hühner",
+   "kind": "name",
+   "page": 3,
+   "source": "Ausmalbild Hühner",
+   "translation": "Disegno galline",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Die Scheune",
+   "kind": "name",
+   "page": 4,
+   "source": "Die Scheune",
+   "translation": "Il fienile",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ausmalbild Scheune",
+   "kind": "name",
+   "page": 4,
+   "source": "Ausmalbild Scheune",
+   "translation": "Disegno fienile",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Bildtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildtitel",
+   "translation": "Titolo immagine"
+  }
+ ]
+}

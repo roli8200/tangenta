@@ -26,6 +26,39 @@ I comandi per le pagine si trovano nel menu **Layout**, nel menu contestuale di 
 
 Il modo più rapido per riordinare le pagine è trascinare una scheda di pagina in una nuova posizione.
 
+### Inserire pagine {#dlg-insert-pages}
+
+**Layout > Inserisci pagina** (anche **Inserisci pagine …** nel menu contestuale di una scheda di pagina o nella finestra mobile Pagine):
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Numero di pagine:** | quante pagine vuote (da 1 a 999) | 1 |
+| **Inserisci:** | **Prima** oppure **Dopo** | Dopo |
+| **Pagina:** | prima o dopo quale pagina | quella corrente |
+
+In un documento multilingue le nuove pagine vengono create in tutte le lingue.
+
+### Duplicare una pagina {#dlg-duplicate-page}
+
+**Layout > Duplica pagina …** copia la pagina corrente:
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Inserisci nuova pagina:** | **Prima della pagina selezionata** oppure **Dopo la pagina selezionata** | Dopo |
+| **Copia solo i livelli** | una pagina vuota con gli stessi livelli | |
+| **Copia livelli e contenuto** | una copia completa con tutti gli oggetti | attivato |
+
+### Spostare una pagina {#dlg-move-page}
+
+**Layout > Sposta pagina …** sposta una pagina in un'altra posizione:
+
+| Campo | Effetto | Predefinito |
+|---|---|---|
+| **Pagina:** | quale pagina (numero) | quella corrente |
+| **Nuova posizione:** | in quale posizione va; le altre scalano di conseguenza | quella corrente |
+
+Si fa prima trascinando la scheda di pagina o la miniatura nella finestra mobile Pagine nella nuova posizione.
+
 > **Suggerimento:** Se si è eliminata una pagina per errore, **Modifica > Annulla** la riporta indietro.
 
 ### Dimensioni della pagina
@@ -35,7 +68,7 @@ Quando non è selezionato nulla, la barra delle proprietà dello strumento Punta
 | Campo | Effetto |
 |---|---|
 | **Formato carta** | un formato standard come A4, oppure **Personalizzato** |
-| **Larghezza pagina**, **Altezza pagina** | dimensioni personalizzate |
+| **Larghezza pagina**, **Altezza pagina** | dimensioni personalizzate; la pagina si ingrandisce o si riduce allo stesso modo su tutti i lati, il contenuto resta al centro |
 | **Verticale**, **Orizzontale** | orientamento |
 | **Tutte le pagine** / **Pagina corrente** | se le dimensioni valgono per tutte le pagine o solo per quella corrente |
 | **Unità:** | unità di misura per i righelli e per tutti i campi numerici |
@@ -79,6 +112,8 @@ La disposizione si imposta nella finestra mobile **Pagine** sotto l'icona a ingr
 
 ## Vista libro {#book-view}
 
+> **Procedure:** passo dopo passo in [Libri e documenti lunghi](18-ablaeufe.md#workflow-book) e [Opuscolo con punto metallico](18-ablaeufe.md#workflow-booklet).
+
 **Visualizza > Vista libro** mostra il documento come un opuscolo appoggiato davanti a sé sul tavolo. All'inizio si vede solo la copertina; il bordo a destra mostra le pagine che seguono. Dopo di che due pagine sono sempre aperte una accanto all'altra: 2 e 3, 4 e 5 … L'ultima pagina (quarta di copertina) è da sola a sinistra.
 
 - **Sfogliare:** fare clic sull'orecchia in basso a destra; si solleva quando il mouse vi passa sopra. Il foglio gira attorno al dorso, poi davanti a sé si trova la doppia pagina successiva. L'orecchia in basso a sinistra torna indietro. Anche `Page Down` e `Page Up` sfogliano le pagine.
@@ -99,14 +134,18 @@ La pagina master contiene tutto ciò che deve comparire su **ogni** pagina, come
 
 Quando è selezionato un oggetto della pagina master, la barra di stato mostra il suffisso "(pagina master)". Nella [Gestione oggetti](#docker-objects) la pagina master si trova in cima.
 
+Una pagina di questo o di un altro documento si può anche collocare come oggetto collegato su un'altra pagina, ad esempio un annuncio in una rivista o un volantino rimpicciolito in una panoramica: vedere [Colloca pagina](12-dateien.md#dlg-place-page).
+
 ## Documenti multilingue {#languages}
+
+> **Procedura:** passo dopo passo in [Documenti multilingue](18-ablaeufe.md#workflow-languages).
 
 Un documento può esistere in più lingue, ad esempio un opuscolo in tedesco, inglese e francese. Ogni pagina esiste allora in ogni lingua come pagina a sé: testi, immagini e impaginazione si possono modificare liberamente per ogni lingua, la struttura delle pagine resta comune.
 
-### Aggiungere una lingua
+### Aggiungere una lingua {#dlg-new-language}
 
-1. Scegliere **Layout > Lingue > Nuova lingua …**.
-2. La prima volta, scegliere la lingua del documento (ad esempio "Deutsch (Schweiz)"), poi la nuova lingua.
+1. Scegliere **Layout > Lingue > Nuova lingua …** (oppure «+» nella barra delle lingue). In alto la finestra di dialogo **Nuova lingua** spiega: ogni pagina viene creata come copia nella nuova lingua; testi, immagini e impaginazione si possono poi modificare liberamente per ogni lingua, le nuove pagine esistono automaticamente in tutte le lingue.
+2. **Lingua del documento:** la prima volta si sceglie la lingua in cui è scritto il documento (ad esempio «Deutsch (Schweiz)»); in seguito viene solo indicata. **Nuova lingua:** scegliere la lingua di destinazione; l'elenco propone una lingua che nel documento non esiste ancora.
 3. Con **Traduci subito tutte le pagine con l’IA**, TANGENTA traduce tutte le pagine con l'accesso IA di **Strumenti > Opzioni > Globale > IA** (vedere [IA](09-ki.md)). Senza questa opzione, ogni pagina viene creata come copia; la si traduce in seguito pagina per pagina o a mano.
 
 ### Cambiare lingua
@@ -175,7 +214,17 @@ La **Gestione oggetti** (**Finestra > Finestre mobili > Gestione oggetti**) most
 - I gruppi si possono espandere ("Gruppo di 3 oggetti").
 - Gli oggetti con un nome personalizzato compaiono con quel nome. Il nome si assegna nella finestra mobile [Proprietà oggetto](05-fuellung-kontur.md#docker-properties).
 - I livelli nascosti compaiono in grigio, il livello attivo in grassetto.
-- La barra sopra l'albero contiene i comandi per i [livelli](#layers).
+- La barra sopra l'albero contiene i comandi per i [livelli](#layers):
+
+| Pulsante | Effetto |
+|---|---|
+| **Nuovo livello** | crea un nuovo livello sopra quello attivo |
+| **Nuovo livello master (su tutte le pagine)** | crea un livello della pagina master; il suo contenuto compare su tutte le pagine |
+| **Elimina livello** | rimuove il livello insieme al suo contenuto (l'ultimo livello di una pagina rimane) |
+| **Sposta livello in su**, **Sposta livello in giù** | modificano l'ordine dei livelli |
+| **Sposta la selezione sul livello attivo** | mette gli oggetti selezionati nel livello attivo |
+
+A destra di ogni livello tre icone commutano tra **Visibile**/**Nascosto**, **Viene stampato ed esportato**/**Non viene stampato** e **Modificabile**/**Bloccato**. Un clic sul nome rende un livello il livello attivo (i nuovi oggetti finiscono lì), un doppio clic rinomina livelli e oggetti.
 
 Fare clic su una voce per selezionare l'oggetto; usare `Ctrl`+clic o `Shift`+clic per selezionarne più di uno. Se l'oggetto si trova su un'altra pagina, TANGENTA passa a quella pagina. Viceversa, la Gestione oggetti evidenzia sempre ciò che si seleziona nell'area di disegno: utile per trovare un oggetto nascosto.
 
@@ -205,12 +254,23 @@ data, nome file e testatina creano un nuovo testo in basso al centro della pagin
 | **Data (oggi)** | la data odierna durante la visualizzazione, la stampa e l'esportazione |
 | **Nome file** | il nome del file senza estensione |
 | **Nota a piè di pagina …** | una nota a piè di pagina: un numero in apice nel testo (numerato in tutto il documento) e, in fondo alla cornice di testo paragrafo, una breve linea e il testo della nota in dimensione più piccola; il testo sopra si sposta verso l'alto di conseguenza. Per modificarla, eliminare la nota e inserirla di nuovo. |
-| **Riferimento incrociato …** | un riferimento a un paragrafo con uno stile di paragrafo (ad es. un titolo): "vedere pagina 12", solo il numero di pagina, il testo della destinazione oppure "‹Testo›, pagina 12". Pagina e testo restano aggiornati anche se la destinazione si sposta o viene rinominata; se la destinazione manca, compare "??". |
+| **Riferimento incrociato …** | un riferimento a un paragrafo con uno stile di paragrafo (ad es. un titolo), vedere [Riferimento incrociato](#dlg-cross-reference) |
 
 Durante la modifica una variabile appare come etichetta, ad es. "‹Testatina: Titolo 1›", altrimenti come il suo valore. Una testatina
 appartiene di solito alla pagina master (intestazione): ogni pagina mostra allora il capitolo in cui si trova, e si aggiorna subito quando
 si modifica un titolo. A differenza dei campi data nei modelli ([DD], [MMM] …), che vengono compilati una sola volta all'apertura del
 modello, le variabili di testo restano attive. Vengono mantenute quando una pagina viene tradotta.
+
+### Riferimento incrociato {#dlg-cross-reference}
+
+**Testo > Inserisci > Riferimento incrociato …** (durante la digitazione anche nel menu contestuale) inserisce nella posizione del cursore un riferimento a un altro paragrafo. La finestra di dialogo **Riferimento incrociato** elenca le destinazioni possibili: tutti i paragrafi con uno stile di paragrafo, ad esempio i titoli, ciascuno come «p. 3 · Titolo 1 · Come arrivare» (pagina, stile, testo).
+
+| Campo | Effetto |
+|---|---|
+| Elenco | la destinazione; un doppio clic la applica subito |
+| **Forma:** | **vedi pagina 12**, **Numero di pagina: 12** (solo il numero), **Testo della destinazione** oppure **«Testo», pagina 12** |
+
+Pagina e testo restano aggiornati anche se la destinazione si sposta o viene rinominata; se la destinazione manca, compare «??». Se non c'è nessun paragrafo con uno stile di paragrafo, **OK** è grigio: creare prima i titoli con uno [stile di paragrafo](06-text.md#docker-styles).
 
 ## Indice {#toc}
 
@@ -271,7 +331,7 @@ Nella pagina principale **Linee guida** si impostano **Mostra linee guida**, **A
 
 [Video: Creare la copertina di un libro con una forma a goccia – Riempimento intelligente e linee guida](https://www.youtube.com/watch?v=mnA88k2pVYM)
 
-## Griglia
+## Griglia {#grid}
 
 La griglia del documento è una griglia regolare sopra la pagina.
 
@@ -289,7 +349,7 @@ Impostazioni sotto **Strumenti > Opzioni … > Documento > Griglia**:
 
 Nella stessa pagina si impostano la [Griglia delle linee di base](06-text.md#baseline-grid) per il testo paragrafo e la **Griglia pixel**. La griglia pixel compare solo con un ingrandimento dell'800% o superiore; **Aggancia ai pixel** fa agganciare gli oggetti a pixel interi.
 
-## Righelli
+## Righelli {#rulers}
 
 **Visualizza > Righelli** mostra e nasconde i righelli in alto e a sinistra. Mostrano le misure nell'unità del documento e la posizione del mouse.
 
@@ -310,3 +370,7 @@ Sotto **Strumenti > Opzioni … > Documento > Righelli**:
 | **Scala del disegno** – **1 mm sulla pagina corrisponde a (mm):** | per i disegni in scala: con 100, i righelli e la barra di stato mostrano le dimensioni reali per 1:100 |
 
 Quando si modifica il testo paragrafo, si impostano le tabulazioni nel righello superiore; vedere [Testo](06-text.md).
+
+### Calibrare i righelli {#dlg-calibrate-rulers}
+
+Perché lo zoom al 100 % corrisponda alle dimensioni reali, confrontare una volta il righello sullo schermo con un righello reale: **Strumenti > Opzioni … > Area di lavoro > Casella degli strumenti > Zoom/Panoramica**, pulsante **Calibra righelli …**. Tenere un righello contro lo schermo e impostare la dimensione in percentuale in modo che i centimetri del righello disegnato coincidano con quelli del righello reale. **OK** applica il valore; vale per tutti i documenti.

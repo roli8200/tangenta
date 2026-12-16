@@ -1,4 +1,5 @@
 #include "RemoteDocument.h"
+#include "Theme.h"
 
 #include <QAuthenticator>
 #include <QCheckBox>
@@ -156,6 +157,7 @@ void RemoteDocument::onAuthentication(QNetworkReply* reply, QAuthenticator* auth
         return;
     // Anmeldedialog
     QDialog dialog(m_ui);
+    dialog.setObjectName(QStringLiteral("remoteLoginDialog"));
     dialog.setWindowTitle(tr("Anmelden"));
     dialog.setMinimumWidth(420);
     auto* layout = new QVBoxLayout(&dialog);
@@ -166,7 +168,7 @@ void RemoteDocument::onAuthentication(QNetworkReply* reply, QAuthenticator* auth
     layout->addWidget(text);
     if (m_authAttempts > 1) {
         auto* wrong = new QLabel(tr("Benutzer oder Passwort war falsch."), &dialog);
-        wrong->setStyleSheet(QStringLiteral("color: #b00020;"));
+        wrong->setStyleSheet(QStringLiteral("color: %1;").arg(theme::pick(QColor(0xb0, 0x00, 0x20), theme::color(theme::Ui::Error)).name()));
         layout->addWidget(wrong);
     }
     auto* form = new QFormLayout;
@@ -181,7 +183,7 @@ void RemoteDocument::onAuthentication(QNetworkReply* reply, QAuthenticator* auth
     auto* hint = new QLabel(tr("Beim ThurWiki: Ihr Benutzername und ein App-Passwort aus Ihrem Profil (nicht Ihr Kontopasswort)."),
                             &dialog);
     hint->setWordWrap(true);
-    hint->setStyleSheet(QStringLiteral("color: palette(mid);"));
+    hint->setStyleSheet(theme::hintStyle());
     layout->addWidget(hint);
     auto* remember = new QCheckBox(tr("Anmeldung auf diesem Computer merken"), &dialog);
     remember->setChecked(true);

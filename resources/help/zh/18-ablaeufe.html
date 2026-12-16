@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>分步指南</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="_1"><a name="_1"></a>分步指南</h1>
+<p>有些任务需要按正确的顺序执行多个命令：打印小册子、为印刷厂制作 PDF、以多种语言发布文档。本章从头到尾引导您完成这些操作流程。每个操作流程都会说明目标、带有确切菜单命令的步骤以及常见错误；各项设置的详细说明请参见链接的章节。</p>
+<h2 id="workflows"><a name="workflows"></a>概览</h2>
+<table>
+<thead>
+<tr>
+<th>您想要 …</th>
+<th>操作流程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在自己的打印机上输出文档</td>
+<td><a href="#workflow-print">在自己的打印机上打印</a></td>
+</tr>
+<tr>
+<td>将 PDF 发送给印刷厂</td>
+<td><a href="#workflow-print-pdf">为印刷厂制作可印刷的 PDF</a></td>
+</tr>
+<tr>
+<td>将页面分布到较大的纸张上以便印刷</td>
+<td><a href="#workflow-imposition">拼版：哪种版式适合什么用途</a></td>
+</tr>
+<tr>
+<td>打印装订好的小册子或宣传册</td>
+<td><a href="#workflow-booklet">骑马钉小册子</a></td>
+</tr>
+<tr>
+<td>将八个页面放到一张纸上并折叠</td>
+<td><a href="#workflow-signature">8 页折手</a></td>
+</tr>
+<tr>
+<td>打印名片或标签</td>
+<td><a href="#workflow-step-repeat">在一张纸上排列名片和标签</a></td>
+</tr>
+<tr>
+<td>以多种语言发布文档</td>
+<td><a href="#workflow-languages">多语言文档</a></td>
+</tr>
+<tr>
+<td>打印带有不同姓名的信函、卡片或名牌</td>
+<td><a href="#workflow-print-merge">套打</a></td>
+</tr>
+<tr>
+<td>为自己或公司创建模板</td>
+<td><a href="#workflow-template">创建和分发模板</a></td>
+</tr>
+<tr>
+<td>设计书籍、报告或杂志</td>
+<td><a href="#workflow-book">书籍和长文档</a></td>
+</tr>
+<tr>
+<td>去除照片的背景</td>
+<td><a href="#workflow-cutout">图像抠图</a></td>
+</tr>
+<tr>
+<td>将扫描的徽标转换为矢量</td>
+<td><a href="#workflow-trace">描摹徽标或草图</a></td>
+</tr>
+<tr>
+<td>为印刷厂或同事汇集所有文件</td>
+<td><a href="#workflow-collect">收集要转交的文件</a></td>
+</tr>
+<tr>
+<td>为网站或社交媒体生成图像</td>
+<td><a href="#workflow-web">导出用于网页和社交媒体</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-print"><a name="workflow-print"></a>在自己的打印机上打印</h2>
+<p>您想在办公室或家用打印机上输出文档，可以是整个文档或个别页面，单面或双面。</p>
+<ol>
+<li>使用 <strong>文件 &gt; 打印预览…</strong> 检查页面。预览按每个页面印到纸上的样子显示。</li>
+<li>选择 <strong>文件 &gt; 打印…</strong>（<code>Ctrl+P</code>）。系统的打印对话框随即打开。</li>
+<li>选择打印机，并在页面范围下选择 <strong>所有页面</strong>、<strong>当前页面</strong> 或从 … 到 … 的范围。</li>
+<li><strong>双面：</strong> 在打印机设置中打开双面打印（在打印对话框中通常位于“属性”或“首选项”下）。纵向页面沿长边翻转，横向页面沿短边翻转。</li>
+<li>单击 <strong>打印</strong>。</li>
+</ol>
+<p><strong>纸张和页面大小：</strong> 不做其他设置时，TANGENTA 会将每个页面居中放在纸上，如果放不下则缩小；从不放大。如果纸张应跟随页面大小（例如在 A3 打印机上打印 A3 页面），请在 <strong>工具 &gt; 选项… &gt; 全局 &gt; 打印 &gt; 驱动程序兼容性</strong> 下打开 <strong>打印机可以调整文档页面大小</strong> 选项。如果您通常只打印当前页面，请在 <strong>全局 &gt; 打印</strong> 下勾选 <strong>默认只打印当前页</strong>。</p>
+<p><strong>颜色：</strong> TANGENTA 将文档的颜色（RGB）传给打印机驱动程序；节省模式或灰度等颜色调整请在驱动程序中设置。屏幕上鲜艳的颜色印在纸上往往显得较暗淡。</p>
+<p><strong>标签和折叠卡片：</strong> 如果在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标签</strong> 下选择了标签纸，每个页面会依次放到下一个标签上。在 <strong>文档 &gt; 布局</strong> 下选择的布局（<strong>书籍</strong>、<strong>小册子</strong>、<strong>帐篷卡</strong>、<strong>侧折</strong>、<strong>顶折</strong>、<strong>平行折</strong>）会将多个页面分布到一张纸上。参见<a href="12-dateien.html#labels">标签</a>。</p>
+<p>更多信息：<a href="12-dateien.html#dlg-print">打印</a>。</p>
+<h2 id="workflow-print-pdf"><a name="workflow-print-pdf"></a>为印刷厂制作可印刷的 PDF</h2>
+<p>您想请专业印刷厂印刷海报、传单或日历。印刷厂通常要求提供 <strong>成品尺寸加出血</strong> 的 PDF：需要延伸到边缘的内容四周要多印几毫米，印刷后再裁掉。这样边缘就不会露出白边。</p>
+<p><strong>在文档中准备</strong></p>
+<ol>
+<li>直接以 <strong>成品尺寸</strong> 创建文档（例如 A4 或 85 x 55 mm），可使用 <strong>文件 &gt; 新建</strong>，或在未选择任何对象时在属性栏中设置。</li>
+<li>向印刷厂询问 <strong>出血</strong>（通常为 2 或 3 mm）。在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 页面尺寸</strong> 下的 <strong>出血：</strong> 中填入该值，并打开 <strong>显示出血区域</strong>：现在一条红色虚线会显示图像和区域必须超出页面边缘多远。</li>
+<li>将需要延伸到边缘的背景图像和色块 <strong>拉到红色虚线处</strong>。重要的文本和徽标则应与页面边缘保持几毫米的距离。</li>
+<li>检查图像：印刷时，图像在印刷尺寸下需要约 300 dpi。大幅放大的图像会变得模糊。</li>
+</ol>
+<p><strong>写入 PDF</strong></p>
+<p>有两种方法；请询问印刷厂要求哪一种。</p>
+<ul>
+<li><strong>成品尺寸 + 出血</strong>（拼版；如有需要，也可输出 CMYK 或 PDF/X）：<ol>
+<li>打开 <strong>文件 &gt; 拼版…</strong>，在 <strong>版式：</strong> 下选择 <strong>准备印刷（成品尺寸 + 出血）</strong>。</li>
+<li>设置 <strong>出血：</strong>（建议 2 mm）；如果文档以成品尺寸创建，<strong>大小：</strong> 保持 <strong>原始大小 (100 %)</strong>。</li>
+<li>保持 <strong>补全缺失的出血（镜像页面边缘）</strong> 处于打开状态：如果图像或区域正好在页面边缘结束，TANGENTA 会将最外侧的边缘镜像到出血区域中。</li>
+<li><strong>另存为 PDF…</strong>；建议的名称为“… – 印刷版.pdf”。每个页面都会成为单独的 PDF 页面，带有成品尺寸（TrimBox）和出血（BleedBox），没有裁切标记。如果印刷厂要求 CMYK 或 PDF/X，请在保存窗口的 <strong>PDF 预设：</strong> 下选择 <strong>印前</strong> 或 <strong>PDF/X-3</strong>；<strong>设置…</strong> 打开其余的 PDF 设置。</li>
+</ol>
+</li>
+<li><strong>CMYK 或 PDF/X</strong>（如果印刷厂明确要求）：<ol>
+<li><strong>文件 &gt; 共享为 PDF…</strong>，在 <strong>PDF 预设：</strong> 下选择 <strong>印前</strong>、<strong>PDF/X-1a</strong> 或 <strong>PDF/X-3</strong>，然后打开 <strong>设置…</strong>。</li>
+<li><strong>印前</strong> 选项卡：打开 <strong>出血限制：</strong> 并填入出血值；只有在印刷厂需要时才打开 <strong>裁切标记</strong> 和其他 <strong>打印标记</strong>。</li>
+<li><strong>颜色</strong> 选项卡：<strong>颜色输出为：</strong> <strong>CMYK</strong>。</li>
+<li><strong>对象</strong> 选项卡：保持 <strong>在文档中嵌入字体</strong> 处于打开状态（如果印刷厂不要字体，则选择 <strong>将所有文本导出为曲线</strong>）。</li>
+<li>最后一个选项卡（<strong>无问题</strong> 或 <strong>问题</strong>）：印前检查会报告诸如低于 150 dpi 的图像、细于 0.1 mm 的发丝线、从 RGB 到 CMYK 的转换或缺少 Ghostscript 等情况。修正能修正的问题，然后单击 <strong>确定</strong>。</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>注意：</strong> CMYK、PDF/X、书签和密码需要 Ghostscript。如果缺少 Ghostscript，TANGENTA 仍会写入 PDF，但不包含这些部分；印前检查会事先告知。</p>
+</blockquote>
+<p><strong>发送前检查</strong></p>
+<ul>
+<li>在 PDF 程序中打开 PDF，检查每个页面：图像是否延伸到出血区域？是否有重要内容离边缘太近？</li>
+<li>页数和顺序是否正确？除非另有约定，印刷厂需要的是单页，而不是已拼版的小册子。</li>
+<li>如果您以后还需要使用打开的文件，或者由其他人继续处理，请使用<a href="#workflow-collect">收集要转交的文件</a>将所有内容放到一个文件夹中。</li>
+</ul>
+<p>更多信息：<a href="12-dateien.html#print-ready">准备印刷</a>、<a href="12-dateien.html#dlg-pdf">PDF</a>。</p>
+<h2 id="workflow-imposition"><a name="workflow-imposition"></a>拼版：哪种版式适合什么用途</h2>
+<p>拼版是指将页面分布到较大的印张上，使得在印刷、折叠和裁切后得到所需的成品。所有操作都在 <strong>文件 &gt; 拼版…</strong> 中完成；文档本身保持不变。</p>
+<table>
+<thead>
+<tr>
+<th>版式</th>
+<th>用途</th>
+<th>操作流程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>准备印刷（成品尺寸 + 出血）</strong></td>
+<td>给印刷厂的 PDF，每个页面单独一页</td>
+<td><a href="#workflow-print-pdf">可印刷的 PDF</a></td>
+</tr>
+<tr>
+<td><strong>小册子 – 骑马钉（每个印张面 2 页）</strong></td>
+<td>小册子、宣传册、节目单：将印张套叠在一起，从中间折叠并装订</td>
+<td><a href="#workflow-booklet">小册子</a></td>
+</tr>
+<tr>
+<td><strong>8 页折手 – 十字折（每个印张面 4 页）</strong></td>
+<td>小开本（用 A4 印 A6，用 A3 印 A5）：一张印张折叠两次</td>
+<td><a href="#workflow-signature">折手</a></td>
+</tr>
+<tr>
+<td><strong>多页拼版（按页面顺序）</strong></td>
+<td>将多个不同的页面放在一张印张上，例如在 A4 上放四张 A6 卡片</td>
+<td>选择列和行，打印，裁切</td>
+</tr>
+<tr>
+<td><strong>重复版面（如名片）</strong></td>
+<td>在一张印张上尽可能多次放置同一页面</td>
+<td><a href="#workflow-step-repeat">名片</a></td>
+</tr>
+<tr>
+<td><strong>单页（含出血和标记）</strong></td>
+<td>将每个页面放在一张更大的纸上，带裁切标记，以便自行裁切</td>
+<td>选择比页面大的纸张</td>
+</tr>
+</tbody>
+</table>
+<p>适用于所有版式：</p>
+<ol>
+<li><strong>纸张：</strong> 打印机中的纸张格式（例如 <strong>A4</strong> 或 <strong>SRA3</strong>）。纵向或横向由 TANGENTA 自行选择。</li>
+<li><strong>页面：</strong> 从 … <strong>到</strong> … – 文档的哪些页面。</li>
+<li><strong>大小：</strong> <strong>原始大小 (100 %)</strong>、<strong>适合纸张</strong>、<strong>缩放到 A5 (148 x 210 mm)</strong> 之类的目标格式或 <strong>自定义</strong>。如果页面放不下，TANGENTA 会提供一个缩小按钮。</li>
+<li>右侧的预览显示每张印张；<strong>上一页</strong> 和 <strong>下一页</strong>（或 <code>Page Up</code>/<code>Page Down</code>）用于翻页，对于双面版式会显示正面和背面。下方显示会产生多少张印张以及如何进一步加工。</li>
+<li><strong>打印…</strong> 将印张发送到打印机，<strong>另存为 PDF…</strong> 将其写入文件。</li>
+</ol>
+<blockquote>
+<p><strong>提示：</strong> 在印刷全部数量之前，先在普通纸上试印一张印张，将其折叠，并检查顺序和位置。</p>
+</blockquote>
+<p>更多信息：<a href="12-dateien.html#dlg-imposition">拼版</a>。</p>
+<h2 id="workflow-booklet"><a name="workflow-booklet"></a>骑马钉小册子</h2>
+<p>您想打印一本装订好的小册子，例如在 A4 纸上打印 A5 节目单：每张纸上有四个页面，将纸张套叠在一起，从中间折叠并装订。</p>
+<ol>
+<li><strong>页数：</strong> 小册子的页数始终是 4 的倍数（4、8、12 …），因为每张纸承载四个页面。如果页数不足，TANGENTA 会在末尾补充空白页；最好自己规划空白页的位置（例如封面内侧）。</li>
+<li><strong>格式：</strong> 以成品尺寸（此处为 A5）创建页面。已经完成的 A4 文档也可以缩小（第 5 步）。使用<a href="11-seiten-ebenen.html#book-view">书本视图</a>可以像在成品小册子中一样查看对开页。</li>
+<li>打开 <strong>文件 &gt; 拼版…</strong>，在 <strong>版式：</strong> 下选择 <strong>小册子 – 骑马钉（每个印张面 2 页）</strong>。</li>
+<li><strong>纸张：</strong> <strong>A4 (210 x 297 mm)</strong>。TANGENTA 将两个 A5 页面并排放在横向 A4 上。</li>
+<li><strong>大小：</strong> A5 页面使用 <strong>原始大小 (100 %)</strong>；A4 页面请选择 <strong>缩放到 A5 (148 x 210 mm)</strong>。</li>
+<li><strong>双面翻转：</strong> <strong>沿短边</strong> – 双面打印横向 A4 时，打印机就是这样翻转纸张的。打印时，TANGENTA 会相应地设置打印机。</li>
+<li><strong>爬移：</strong> 对于较厚的小册子（纸张多或纸张厚），折叠后内侧的纸张会向外推出。几十分之一毫米的爬移会将内侧印张的页面向书脊方向移动。对于较薄的小册子，保持为 0。</li>
+<li>在预览中检查每张印张的正面和背面。预览下方会显示例如“2 张印张，双面”以及配页说明。</li>
+<li><strong>打印…</strong>（双面）或 <strong>另存为 PDF…</strong>。</li>
+<li>打印后，<strong>按打印的顺序将印张套叠在一起</strong>，从中间折叠，并在折缝处装订。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 如果您的打印机不能双面打印，请将印张另存为 PDF。在 PDF 中，每个正面后面紧跟其背面；请先在 PDF 程序中打印奇数页，将纸叠翻面后重新放入，再打印偶数页。请先用一张印张试验翻面方式。</p>
+<p><strong>提示：</strong> 交给印刷厂时，不要发送已拼版的小册子，而应发送包含单页的<a href="#workflow-print-pdf">可印刷的 PDF</a>；拼版由印刷厂完成。</p>
+</blockquote>
+<h2 id="workflow-signature"><a name="workflow-signature"></a>8 页折手</h2>
+<p>您想经济地打印小页面，例如在 A4 上打印 A6 小册子，或在 A3 上打印 A5 小册子：一张印张的每一面承载四个页面，并折叠两次（十字折）。</p>
+<ol>
+<li>以成品尺寸创建文档；页数为 8 的倍数（缺少的页面由 TANGENTA 用空白页补足）。</li>
+<li><strong>文件 &gt; 拼版…</strong>，<strong>版式：</strong> <strong>8 页折手 – 十字折（每个印张面 4 页）</strong>，<strong>纸张：</strong> 例如 A6 页面使用 <strong>A4 (210 x 297 mm)</strong>。</li>
+<li><strong>折手：</strong> 如果将多个折手套在一起并骑马钉装订，选择 <strong>套叠（骑马钉）</strong>；如果将它们叠放后装订，选择 <strong>叠放（胶装）</strong>。</li>
+<li><strong>间距：</strong> 对于折手，是指折叠后裁掉的天头裁切量。</li>
+<li><strong>双面翻转：</strong> 与打印机翻转纸张的方式一致；<strong>爬移</strong> 与小册子相同。</li>
+<li><strong>打印…</strong> 或 <strong>另存为 PDF…</strong>。</li>
+<li>每张印张先横向对折（页头对页头），再纵向对折。根据所选方式，将多个折手套在一起并装订，或按顺序叠放并装订，然后裁切天头和切口。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 有些页面在印张上是倒置的；这是正确的。不要更改旋转方向，而是用一张折好的试印张检查顺序。</p>
+</blockquote>
+<h2 id="workflow-step-repeat"><a name="workflow-step-repeat"></a>在一张纸上排列名片和标签</h2>
+<p>您想将名片、名牌或标签多次打印到一张纸上。</p>
+<p><strong>打印到普通纸张或卡纸上，然后裁切</strong></p>
+<ol>
+<li>以成品尺寸创建文档，例如 85 x 55 mm。如需背面，请创建第二个页面。</li>
+<li><strong>文件 &gt; 拼版…</strong>，<strong>版式：</strong> <strong>重复版面（如名片）</strong>。</li>
+<li><strong>纸张：</strong> 例如 <strong>A4 (210 x 297 mm)</strong> 或 <strong>SRA3</strong>。<strong>列 / 行：</strong> 设为 <strong>自动</strong> 时，TANGENTA 会尽可能多地放置名片；否则请自行输入数量。</li>
+<li><strong>间距：</strong> 名片之间的距离；如果名片的颜色一直延伸到边缘，请设置 <strong>出血：</strong>。</li>
+<li><strong>标记：</strong> <strong>裁切标记</strong> 显示裁切位置。</li>
+<li>每个页面占用单独的一张印张：印张 1 是正面，印张 2 是背面。将背面打印在同一张纸的背面，并先通过试印对着光检查位置。</li>
+<li><strong>打印…</strong> 或 <strong>另存为 PDF…</strong>，然后沿裁切标记裁切。</li>
+</ol>
+<p><strong>打印到标签纸上</strong></p>
+<ol>
+<li>在 <strong>工具 &gt; 选项… &gt; 文档 &gt; 标签</strong> 下选择 <strong>标签</strong>，并在 <strong>标签类型</strong> 列表中选择您的标签纸；如果没有，请使用 <strong>自定义标签…</strong> 输入尺寸。单击 <strong>确定</strong> 后，页面会变得与一个标签一样大。</li>
+<li>为每个标签设计一个页面。如果所有标签都相同，请再制已完成的页面（<strong>布局 &gt; 再制页面…</strong>），直到排满一张标签纸。</li>
+<li><strong>文件 &gt; 打印…</strong>：每个页面依次放到标签纸上的下一个标签上。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 先打印到普通纸上，然后将其叠在标签纸上对着光检查。如果打印机打印有偏移，请在 <strong>自定义标签…</strong> 下修正 <strong>左边距 (mm)：</strong> 和 <strong>上边距 (mm)：</strong>。</p>
+</blockquote>
+<p>更多信息：<a href="12-dateien.html#labels">标签</a>、<a href="12-dateien.html#dlg-imposition">拼版</a>。</p>
+<h2 id="workflow-languages"><a name="workflow-languages"></a>多语言文档</h2>
+<p>您想以多种语言发布宣传册、菜单或说明书，使用共同的布局，并为每种语言生成一个 PDF。</p>
+<ol>
+<li><strong>完成原文设计：</strong> 先用原文语言完整设计文档。段落样式和链接的文本框会有所帮助，因为译文通常更长。</li>
+<li><strong>添加语言：</strong> <strong>布局 &gt; 语言 &gt; 新建语言…</strong>。第一次时，在 <strong>文档语言：</strong> 下选择原文的语言，然后在 <strong>新语言：</strong> 下选择目标语言。</li>
+<li><strong>让 AI 翻译：</strong> 选择 <strong>立即用 AI 翻译所有页面</strong> 时，TANGENTA 会立即翻译所有页面；为此需要在 <strong>工具 &gt; 选项… &gt; 全局 &gt; AI</strong> 下设置 AI 账户。不勾选时，会创建原文的副本，您可以自己翻译，或稍后使用 <strong>翻译页面</strong> 或 <strong>翻译所有页面</strong>（位于标尺上方的语言栏中或 <strong>布局 &gt; 语言</strong> 下）进行翻译。</li>
+<li><strong>检查：</strong> 使用语言栏的选项卡在各语言之间切换。绿色圆点表示已翻译，灰色表示尚未翻译，橙色表示已过时。<strong>语言并排</strong> 将原文和译文并排显示。注意溢出的文本框、断字和换行；请直接在相应语言的页面上修正。</li>
+<li><strong>以后更改：</strong> 如果之后更改了原文，译文会被标记为已过时，更改的位置会加框。<strong>翻译更改</strong> 只接收这些位置；您在译文中所做的修改会保留。</li>
+<li><strong>输出：</strong> 对于多语言文档，<strong>文件 &gt; 共享为 PDF…</strong> 会询问：<strong>所有语言（每种一个 PDF）</strong> 会写入例如 <code>prospekt-de-CH.pdf</code> 和 <code>prospekt-en-US.pdf</code>，<strong>仅 …</strong> 只写入当前显示的语言。打印和导出使用当前显示的语言。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 新建、删除和移动的页面适用于所有语言，主页面和页面大小也是如此。因此，请在翻译之前完成页面结构。</p>
+<p><strong>提示：</strong> 请让熟悉该语言的人校对 AI 翻译，尤其是广告文字和专业术语。</p>
+</blockquote>
+<p>更多信息：<a href="11-seiten-ebenen.html#languages">多语言文档</a>。</p>
+<h2 id="workflow-print-merge"><a name="workflow-print-merge"></a>套打</h2>
+<p>您想多次打印同一个文档，每次使用不同的信息，例如带姓名的请柬、名牌或带编号的代金券。</p>
+<ol>
+<li><strong>准备数据：</strong> 在电子表格程序中创建一个表格：第一行是字段名（例如 FirstName、Name、Company），下面每一行是一条记录。将其另存为 <strong>CSV 文件</strong>。</li>
+<li><strong>设置占位符：</strong> 在文档的文本中用花括号写入字段名，例如“亲爱的 {FirstName} {Name}”。写法必须与表格的第一行完全一致。</li>
+<li>打开 <strong>文件 &gt; 套打…</strong>，然后选择 <strong>打开数据表…</strong>。</li>
+<li><strong>检查：</strong> 对话框列出文档中的占位符，并报告没有对应列的占位符。使用 <strong>预览记录：</strong> 或在表格中单击，绘图区会显示一条记录；请注意放不进文本框的长名字。<strong>显示占位符</strong> 会再次显示字段。</li>
+<li><strong>选择：</strong> 如有需要，在 <strong>记录：</strong> 下限制范围，例如“1-3, 7”；留空表示全部。</li>
+<li><strong>输出：</strong> <strong>另存为 PDF…</strong> 将所有记录写入一个 PDF（每条记录包含所有页面），<strong>打印…</strong> 将它们发送到打印机。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 套打会将每个页面输出到单独的一张纸上。如果要在一张纸上打印多个名牌，请将记录另存为 PDF，然后在 PDF 程序中以每张纸多页的方式打印，或者使用<a href="12-dateien.html#labels">标签</a>设计名牌。</p>
+</blockquote>
+<p>更多信息：<a href="12-dateien.html#dlg-print-merge">套打</a>。</p>
+<h2 id="workflow-template"><a name="workflow-template"></a>创建和分发模板</h2>
+<p>您想反复使用信纸、传单或账单，供自己使用或供公司所有人使用。</p>
+<ol>
+<li><strong>设计：</strong> 按照每个新文档开始时应有的样子创建文档：页面大小、主页面（徽标、页脚）、样式、占位文本。</li>
+<li><strong>日期字段：</strong> 在需要显示当前日期的位置，用方括号写入字段，例如“Bern, [D]. [MMM] [YYYY]”。TANGENTA 在打开模板时会填入当天的日期。</li>
+<li><strong>保存：</strong> <strong>文件 &gt; 另存为模板 …</strong> 会建议使用您自己的模板文件夹。如果将模板放在子文件夹中，它会出现在模板对话框中该类别下（例如“信函”）。TANGENTA 会同时保存第一页的预览图像；打开的文档保留其名称。</li>
+<li><strong>试用：</strong> <strong>文件 &gt; 从模板新建 …</strong> 打开模板对话框。双击会创建一个新的未命名文档；模板保持不变。</li>
+<li><strong>供公司所有人使用：</strong> 将 <code>.vte</code> 文件复制到 <strong>全局模板文件夹</strong>（<strong>工具 &gt; 选项… &gt; 全局 &gt; 模板</strong> 下的文件夹，在 Windows 上默认为 <code>C:\ProgramData\Tangenta\Vorlagen</code>；只有管理员才有写入权限）。如果您的账户可以在那里写入，<strong>另存为模板 …</strong> 的保存对话框会在标题中显示该文件夹，您可以直接保存到其中。IT 部门也可以改为给所有计算机指定一个网络文件夹，参见<a href="12-dateien.html#template-folders">模板文件夹</a>。</li>
+<li><strong>语言：</strong> 在全局文件夹中，附带的模板有语言文件夹（<code>de</code>、<code>en</code>、<code>fr</code>、<code>it</code>）；其中的子文件夹只在该界面语言下显示。直接位于模板文件夹中的类别文件夹在所有语言下都会显示。</li>
+<li><strong>更改：</strong> 用模板创建一个文档，进行修改，然后使用 <strong>另存为模板 …</strong> 以相同的名称保存。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 由模板创建的文档是一个新文档。因此 <strong>文件 &gt; 保存</strong> 会询问名称并写入普通的 <code>.vek</code> 文件；模板本身只有通过 <strong>另存为模板 …</strong> 才会更改。</p>
+</blockquote>
+<p>更多信息：<a href="12-dateien.html#templates">模板</a>。</p>
+<h2 id="workflow-book"><a name="workflow-book"></a>书籍和长文档</h2>
+<p>您想设计一份包含许多页面的报告、杂志或书籍，带有页码、页眉和目录。</p>
+<ol>
+<li><strong>创建：</strong> 通过“创建新文档”对话框使用 <strong>文件 &gt; 新建</strong>（如有必要，请在 <strong>工具 &gt; 选项… &gt; 工作区 &gt; 常规</strong> 下打开“显示「新建文档」对话框”）：页面格式、<strong>页数：</strong> 以及 <strong>页面视图：</strong> <strong>书本视图（书籍、小册子）</strong>。对于骑马钉小册子，请选择能被 4 整除的页数。</li>
+<li><strong>样式：</strong> 在 <strong>样式</strong> 泊坞窗（<strong>窗口 &gt; 泊坞窗 &gt; 样式</strong>）中创建段落样式，例如“标题 1”、“标题 2”和“正文”。使用样式的人以后只需在一个位置就能更改整个设计。</li>
+<li><strong>主页面：</strong> 需要出现在每个页面上的内容（页眉、徽标、边框），先放在页面上，然后使用 <strong>对象 &gt; 移动到主页面</strong> 移到主页面上。</li>
+<li><strong>页码：</strong> <strong>布局 &gt; 插入页码 &gt; 所有页面</strong> 插入连续页码。页眉标题（当前章节标题）可通过 <strong>文本 &gt; 插入</strong> 作为变量放到主页面上。</li>
+<li><strong>正文：</strong> 长文本通过链接的段落文本框逐页流动（参见<a href="06-text.html">链接段落文本框</a>）；<strong>基线网格</strong> 使相邻栏的行保持在同一高度。</li>
+<li><strong>目录：</strong> 在所需页面上选择 <strong>布局 &gt; 目录 …</strong>，勾选标题的段落样式并选择级别。页码会自动保持最新；标题更改后，<strong>布局 &gt; 更新所有目录</strong> 会获取新的文本。</li>
+<li><strong>引用：</strong> “见第 12 页”可使用 <strong>文本 &gt; 插入 &gt; 交叉引用 …</strong> 插入；页码会跟随目标。</li>
+<li><strong>检查：</strong> <strong>视图 &gt; 书本视图</strong> 像在印好的书中一样显示对开页，<a href="06-text.html#dlg-spell">拼写检查</a>会检查整个文档。</li>
+<li><strong>输出：</strong> 作为<a href="#workflow-print-pdf">可印刷的 PDF</a>交给印刷厂，或自己打印成<a href="#workflow-booklet">小册子</a>。</li>
+</ol>
+<blockquote>
+<p><strong>提示：</strong> 在书本视图中，对象可以跨越装订线（中间），例如一张横跨两页的图像。如果文本跨越装订线，请在中间留出一小段空隙。</p>
+</blockquote>
+<p>更多信息：<a href="11-seiten-ebenen.html#book-view">书本视图</a>、<a href="11-seiten-ebenen.html#text-variables">文本变量</a>、<a href="11-seiten-ebenen.html#toc">目录</a>、<a href="06-text.html#docker-styles">样式</a>。</p>
+<h2 id="workflow-cutout"><a name="workflow-cutout"></a>图像抠图</h2>
+<p>您想从照片中分离出人物或物体，去掉背景，例如用于传单。</p>
+<ol>
+<li>选择图像，然后打开 <strong>位图 &gt; 抠图助手…</strong>。</li>
+<li><strong>使用 AI：</strong> 在顶部选择 <strong>方法</strong>（在您的计算机上使用 <strong>本地，像素级精确（离线）</strong>，或通过 OpenAI），然后单击 <strong>用 AI 抠图</strong>。第一次在本地抠图时，TANGENTA 会一次性下载模型。</li>
+<li><strong>检查：</strong> 在 <strong>背景</strong> 下切换亮背景和暗背景，并放大查看边缘。头发和细边缘的错误在 <strong>黑</strong> 和 <strong>白</strong> 背景上最容易看出。</li>
+<li><strong>修正：</strong> 如果缺少某些部分或残留了背景，请用 <strong>绘制边缘</strong> 在边缘上涂一条带，用 <strong>橡皮擦</strong> 擦除多余部分，再用 <strong>填充</strong> 重新填充。不使用 AI 时也按同样方法操作：在整个边缘上涂带，填充内部，然后单击 <strong>预览</strong>。</li>
+<li><strong>边缘：</strong> <strong>去除色边</strong> 可去除头发中旧背景的残留，<strong>移动边缘</strong> 可消除亮色或暗色的边。</li>
+<li><strong>结果：</strong> <strong>抠图区域</strong> 用主体替换图像，<strong>抠图区域与原图</strong> 将主体放在未更改的照片上方。单击 <strong>确定</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 如果绘制的边缘有缺口，<strong>填充</strong> 几乎会填满整幅图像。请撤销这一步（<code>Ctrl+Z</code>），补上缺口，然后重新填充。</p>
+</blockquote>
+<p>更多信息：<a href="08-bitmaps.html#dlg-cutout-assistant">抠图助手</a>。</p>
+<h2 id="workflow-trace"><a name="workflow-trace"></a>描摹徽标或草图</h2>
+<p>您只有图像形式的徽标（扫描件、照片、小 PNG 文件）或手绘草图，想将其转换为可以任意放大和编辑的矢量。</p>
+<ol>
+<li><strong>导入图像</strong>（<strong>文件 &gt; 导入…</strong>）并选中它。扫描件越大、越清晰，结果越好；扫描歪了的纸张请先使用 <strong>位图 &gt; 矫正图像…</strong> 摆正。</li>
+<li><strong>区域（徽标）：</strong> <strong>位图 &gt; 轮廓描摹 &gt; 徽标 …</strong>（细节较多时使用 <strong>详细徽标 …</strong>）。在 <strong>SuperTrace</strong> 对话框中：<ul>
+<li>打开 <strong>移除背景</strong>，以免白色背景变成一个区域。</li>
+<li>使用 <strong>细节</strong> 和 <strong>平滑</strong> 在精确与平稳之间权衡；在 <strong>颜色</strong> 选项卡中，将 <strong>颜色数</strong> 设为徽标的颜色数，并 <strong>合并</strong> 相近的颜色。</li>
+<li><strong>按颜色分组对象</strong> 便于以后重新着色。</li>
+<li><strong>确定</strong> 将曲线创建为一个组合。</li>
+</ul>
+</li>
+<li><strong>线条（草图、平面图、签名）：</strong> <strong>位图 &gt; 中心线描摹…</strong> 将笔画转换为具有测得笔画宽度的开放线条；在 <strong>SuperTrace</strong> 对话框中也有相应的 <strong>描摹类型</strong> <strong>中心线（笔画）</strong>。</li>
+<li><strong>快速、不打开对话框：</strong> <strong>位图 &gt; 快速描摹</strong> 使用 <strong>工具 &gt; 选项… &gt; 工作区 &gt; SuperTrace</strong> 中的预设。</li>
+<li><strong>后期处理：</strong> 将结果移到原图旁边进行比较。用<a href="04-objekte.html">形状</a>工具编辑个别曲线；如果不再需要图像，请将其删除（或在对话框中打开 <strong>删除原始图像</strong>）。</li>
+</ol>
+<blockquote>
+<p><strong>提示：</strong> 对于刻字机和激光切割机，请将 <strong>描摹类型</strong> 选为 <strong>轮廓线（仅轮廓）</strong>。</p>
+</blockquote>
+<p>更多信息：<a href="08-bitmaps.html#dlg-trace">SuperTrace</a>、<a href="08-bitmaps.html#trace-centerline">中心线描摹</a>。</p>
+<h2 id="workflow-collect"><a name="workflow-collect"></a>收集要转交的文件</h2>
+<p>您想将文档连同所有相关内容交给印刷厂、代理机构或另一台计算机。</p>
+<ol>
+<li>保存文档。</li>
+<li>选择 <strong>文件 &gt; 收集输出…</strong> 和一个目标文件夹。TANGENTA 会在其中创建文件夹“‹名称› – 输出”。</li>
+<li>其中包含：文档的副本（<code>.vek</code>）、包含所有页面的 PDF、文件夹“字体”（所有使用的字体文件）和“图像”（原始形式的图像）、有置入页面时的“链接的文档”，以及报告“输出信息.txt”。</li>
+<li>阅读最后显示的消息：它会列出找不到文件的字体和低分辨率（低于 200 dpi）的图像。请替换这些图像，或与接收方商定。</li>
+<li>将文件夹打包（例如打包为 ZIP）并发送。</li>
+</ol>
+<blockquote>
+<p><strong>注意：</strong> 在转交字体文件之前，请检查字体的许可证。通常一个不含字体文件的 PDF 就足够了：<a href="#workflow-print-pdf">可印刷的 PDF</a> 中已嵌入字体。</p>
+</blockquote>
+<p>更多信息：<a href="12-dateien.html#collect-output">收集输出</a>。</p>
+<h2 id="workflow-web"><a name="workflow-web"></a>导出用于网页和社交媒体</h2>
+<p>您想将图形、帖子或横幅生成为图像，用于网站或社交媒体。</p>
+<ol>
+<li><strong>创建格式：</strong> 按平台要求的宽高比创建页面，例如 1080 x 1080 像素的图像使用正方形。在属性栏中（未选择任何内容时），也可以在 <strong>单位：</strong> 下选择 <strong>像素</strong>。</li>
+<li><strong>设计：</strong> 重要的文本应与边缘保持一定距离；有些平台会裁掉边缘或在上面覆盖按钮。</li>
+<li><strong>导出：</strong> <strong>文件 &gt; 导出…</strong>（<code>Ctrl+E</code>），选择文件类型：<ul>
+<li><strong>PNG</strong> 用于图形、徽标和文本，也可以使用 <strong>透明背景</strong>；</li>
+<li><strong>JPEG</strong> 用于照片，<strong>质量</strong> 约 80–90 %；</li>
+<li><strong>WebP</strong> 用于网站（文件小，也支持透明）；</li>
+<li><strong>SVG</strong> 用于网站上需要清晰缩放的徽标和图标。</li>
+</ul>
+</li>
+<li>在 <strong>导出 – …</strong> 对话框中，在 <strong>宽度</strong> 下输入要求的像素数；<strong>高度</strong> 和 <strong>分辨率</strong> 会随之调整，宽高比保持不变。<strong>仅选定对象</strong> 只输出所选内容，例如单个徽标。</li>
+<li><strong>颜色模式：</strong> 屏幕使用 <strong>RGB 颜色（24 位）</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>提示：</strong> <strong>文件 &gt; 发布到 Web：HTML…</strong> 可将多个页面写成一个小型网站。</p>
+</blockquote>
+<p>更多信息：<a href="12-dateien.html#dlg-export">导出</a>。</p>
+<h2 id="workflow-more"><a name="workflow-more"></a>更多操作流程</h2>
+<ul>
+<li><strong>创建 QR 账单：</strong> 如何创建带瑞士 QR 付款部分的账单并将其与表格关联，请参见<a href="07-effekte.html#dlg-qrbill">瑞士 QR 账单</a>。</li>
+<li><strong>CI 和项目：</strong> 如何将公司的颜色、字体和徽标创建为 CI 并在文档中使用，请参见<a href="17-ci-projekte.html">CI 项目</a>一章。</li>
+</ul>
+</body></html>

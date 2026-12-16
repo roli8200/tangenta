@@ -48,19 +48,20 @@
         <Page Name="Install">
             <Label X="24" Y="108" Width="-24" Height="26" FontId="Title" DisablePrefix="yes">#(loc.LicenseHeader)</Label>
             <Label X="24" Y="135" Width="-24" Height="32" FontId="Muted" DisablePrefix="yes">#(loc.LicenseIntro)</Label>
-            <Richedit Name="EulaRichedit" X="24" Y="169" Width="-24" Height="124" TabStop="yes" FontId="Body" HexStyle="800000" />
+            <Richedit Name="EulaRichedit" X="24" Y="169" Width="-24" Height="106" TabStop="yes" FontId="Body" HexStyle="800000" />
 
-            <Label X="24" Y="305" Width="-24" Height="18" FontId="Strong" DisablePrefix="yes">#(loc.FolderLabel)</Label>
-            <Editbox Name="InstallFolder" X="24" Y="326" Width="-124" Height="26" TabStop="yes" FontId="Body" FileSystemAutoComplete="yes" />
-            <Button Name="BrowseButton" X="-24" Y="325" Width="92" Height="28" TabStop="yes" FontId="Body">
+            <Label X="24" Y="287" Width="-24" Height="18" FontId="Strong" DisablePrefix="yes">#(loc.FolderLabel)</Label>
+            <Editbox Name="InstallFolder" X="24" Y="308" Width="-124" Height="26" TabStop="yes" FontId="Body" FileSystemAutoComplete="yes" />
+            <Button Name="BrowseButton" X="-24" Y="307" Width="92" Height="28" TabStop="yes" FontId="Body">
                 <Text>#(loc.BrowseButton)</Text>
                 <BrowseDirectoryAction VariableName="InstallFolder" />
             </Button>
 
-            <Label X="24" Y="364" Width="-24" Height="18" FontId="Strong" DisablePrefix="yes">#(loc.ModelsLabel)</Label>
-            <Checkbox Name="InstallDrawingModels" X="24" Y="385" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.DrawingModelsCheckbox)</Checkbox>
-            <Checkbox Name="InstallMattingModel" X="24" Y="406" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.MattingModelCheckbox)</Checkbox>
-            <Checkbox Name="DesktopShortcut" X="24" Y="431" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.DesktopCheckbox)</Checkbox>
+            <Label X="24" Y="346" Width="-24" Height="18" FontId="Strong" DisablePrefix="yes">#(loc.ModelsLabel)</Label>
+            <Checkbox Name="InstallDrawingModels" X="24" Y="367" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.DrawingModelsCheckbox)</Checkbox>
+            <Checkbox Name="InstallMattingModel" X="24" Y="388" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.MattingModelCheckbox)</Checkbox>
+            <Checkbox Name="InstallUpscaleModels" X="24" Y="409" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.UpscaleModelsCheckbox)</Checkbox>
+            <Checkbox Name="DesktopShortcut" X="24" Y="434" Width="-24" Height="20" TabStop="yes" FontId="Body">#(loc.DesktopCheckbox)</Checkbox>
 
             <Button Name="InstallButton" X="-128" Y="-14" Width="124" Height="32" TabStop="yes" FontId="Primary">
                 <Text>#(loc.InstallButton)</Text>
@@ -86,7 +87,7 @@
                 <ProgressbarImage ImageId="Progress" />
             </Progressbar>
             <Label X="24" Y="202" Width="-24" Height="48" FontId="Muted" DisablePrefix="yes"
-                   VisibleCondition="WixBundleAction = 6 AND (InstallDrawingModels = 1 OR InstallMattingModel = 1)">#(loc.ProgressModelsNote)</Label>
+                   VisibleCondition="WixBundleAction = 6 AND (InstallDrawingModels = 1 OR InstallMattingModel = 1 OR InstallUpscaleModels = 1)">#(loc.ProgressModelsNote)</Label>
             <Button Name="ProgressCancelButton" X="-24" Y="-14" Width="96" Height="32" TabStop="yes" FontId="Body">#(loc.CancelButton)</Button>
         </Page>
 

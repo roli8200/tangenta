@@ -396,10 +396,15 @@ QImage halftone(const QImage& in, double cell)
         for (double x = 0; x < w; x += c) {
             const auto px = b.sample(x + c / 2, y + c / 2);
             const float a = std::max(px[3], 1e-6f);
-            const double dark = 1.0 - luminance({px[0] / a, px[1] / a, px[2] / a, 1}) * (px[3] > 0 ? 1 : 0);
+            // durchsichtig: kein Punkt (früher deckend schwarz)
+            const double dark = px[3] > 0 ? 1.0 - luminance({px[0] / a, px[1] / a, px[2] / a, 1}) : 0.0;
             const double r = c / 2.0 * std::sqrt(std::clamp(dark, 0.0, 1.0)) * 1.4142;
-            p.drawEllipse(QPointF(x + c / 2, y + c / 2), r, r);
+            if (r > 0)
+                p.drawEllipse(QPointF(x + c / 2, y + c / 2), r, r);
         }
+    // Deckkraft der Vorlage je Pixel übernehmen: durchsichtige Stellen bleiben durchsichtig
+    p.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+    p.drawImage(0, 0, in);
     p.end();
     return out;
 }

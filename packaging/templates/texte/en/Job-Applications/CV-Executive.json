@@ -1,0 +1,1688 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Lebenslauf-Kader.vte",
+ "sourceHash": "be64cd8944881d60",
+ "language": "en",
+ "title": {
+  "source": "Lebenslauf Kader (2 Seiten)",
+  "translation": "Executive CV (2 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 300 #74777e"
+   ],
+   "source": [
+    "LEBENSLAUF"
+   ],
+   "translation": [
+    "CURRICULUM VITAE"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Serif 34 pt #2b2d31"
+   ],
+   "source": [
+    "Thomas Imhof"
+   ],
+   "translation": [
+    "Thomas Imhof"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 11.5 pt #b08d57"
+   ],
+   "source": [
+    "Leiter Operations und Mitglied der Geschäftsleitung"
+   ],
+   "translation": [
+    "Head of Operations and Member of the Executive Board"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kontakt",
+   "info": "Mengentext 118×20 mm",
+   "runs": [
+    "IBM Plex Sans 8.4 pt #74777e",
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Telefon  ",
+    "079 233 18 64"
+   ],
+   "translation": [
+    "Phone  ",
+    "079 233 18 64"
+   ]
+  },
+  {
+   "key": "text/7/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kontakt",
+   "info": "Mengentext 118×20 mm",
+   "runs": [
+    "IBM Plex Sans 8.4 pt #74777e",
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "E-Mail  ",
+    "thomas.imhof@beispielpost.ch"
+   ],
+   "translation": [
+    "E-mail  ",
+    "thomas.imhof@examplemail.ch"
+   ]
+  },
+  {
+   "key": "text/7/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kontakt",
+   "info": "Mengentext 118×20 mm",
+   "runs": [
+    "IBM Plex Sans 8.4 pt #74777e",
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Wohnort  ",
+    "8805 Seeberg · Jahrgang 1974 · verheiratet, zwei Kinder"
+   ],
+   "translation": [
+    "Residence  ",
+    "8805 Seeberg · born 1974 · married, two children"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "KURZPROFIL"
+   ],
+   "translation": [
+    "PROFILE"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kurzprofil",
+   "info": "Mengentext 162×25.9757 mm",
+   "runs": [
+    "IBM Plex Serif 12 pt kursiv #2b2d31"
+   ],
+   "source": [
+    "Seit über zwanzig Jahren führe ich Produktion, Logistik und Einkauf in der Industrie. Ich verbinde klare Ziele mit einer offenen Führungskultur, mache Abläufe einfacher und bringe Teams dazu, Verbesserungen selbst voranzutreiben."
+   ],
+   "translation": [
+    "For more than twenty years I have led production, logistics and purchasing in industry. I combine clear goals with an open leadership culture, simplify processes and encourage teams to drive improvements themselves."
+   ],
+   "style": "Kurzprofil"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kennzahl Text",
+   "info": "Mengentext 38×13 mm",
+   "runs": [
+    "IBM Plex Sans 8.6 pt #74777e"
+   ],
+   "source": [
+    "Personen im Team an drei Standorten"
+   ],
+   "translation": [
+    "people in the team at three sites"
+   ],
+   "style": "Kennzahl Text"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kennzahl Text",
+   "info": "Mengentext 38×13 mm",
+   "runs": [
+    "IBM Plex Sans 8.6 pt #74777e"
+   ],
+   "source": [
+    "Millionen Franken Umsatzverantwortung pro Jahr"
+   ],
+   "translation": [
+    "million francs of sales responsibility per year"
+   ],
+   "style": "Kennzahl Text"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kennzahl Text",
+   "info": "Mengentext 38×13 mm",
+   "runs": [
+    "IBM Plex Sans 8.6 pt #74777e"
+   ],
+   "source": [
+    "Jahre Erfahrung in Führungsfunktionen"
+   ],
+   "translation": [
+    "years of experience in management roles"
+   ],
+   "style": "Kennzahl Text"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "KERNKOMPETENZEN"
+   ],
+   "translation": [
+    "CORE SKILLS"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Strategie entwickeln und umsetzen"
+   ],
+   "translation": [
+    "Developing and implementing strategy"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Führung grosser, verteilter Teams"
+   ],
+   "translation": [
+    "Leading large, distributed teams"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Prozesse vereinfachen (Lean)"
+   ],
+   "translation": [
+    "Simplifying processes (lean)"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Lieferkette und Einkauf"
+   ],
+   "translation": [
+    "Supply chain and purchasing"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Digitalisierung der Produktion"
+   ],
+   "translation": [
+    "Digitalising production"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Budget- und Investitionsplanung"
+   ],
+   "translation": [
+    "Budget and investment planning"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Veränderungen begleiten"
+   ],
+   "translation": [
+    "Guiding change"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Kompetenz",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 9.4 pt #3a3d44"
+   ],
+   "source": [
+    "Verhandlungen mit Partnern"
+   ],
+   "translation": [
+    "Negotiating with partners"
+   ],
+   "style": "Kompetenz"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "AUSBILDUNG"
+   ],
+   "translation": [
+    "EDUCATION"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "2012 – 2014"
+   ],
+   "translation": [
+    "2012 – 2014"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Ausbildung",
+   "info": "Mengentext 122×13 mm",
+   "runs": [
+    "IBM Plex Serif 11.5 pt fett #2b2d31"
+   ],
+   "source": [
+    "Executive MBA"
+   ],
+   "translation": [
+    "Executive MBA"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/48/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Ausbildung",
+   "info": "Mengentext 122×13 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt fett #b08d57"
+   ],
+   "source": [
+    "Hochschule für Wirtschaft, Rietwil"
+   ],
+   "translation": [
+    "School of Business, Rietwil"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "1994 – 1998"
+   ],
+   "translation": [
+    "1994 – 1998"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Ausbildung",
+   "info": "Mengentext 122×13 mm",
+   "runs": [
+    "IBM Plex Serif 11.5 pt fett #2b2d31"
+   ],
+   "source": [
+    "Dipl. Maschineningenieur FH"
+   ],
+   "translation": [
+    "Mechanical Engineer, University of Applied Sciences"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/50/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Ausbildung",
+   "info": "Mengentext 122×13 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt fett #b08d57"
+   ],
+   "source": [
+    "Fachhochschule Mittelland, Aarbrugg"
+   ],
+   "translation": [
+    "Mittelland University of Applied Sciences"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 7.6 pt Sperrung 60 #74777e"
+   ],
+   "source": [
+    "Thomas Imhof · Lebenslauf"
+   ],
+   "translation": [
+    "Thomas Imhof · CV"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Profil",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 7.6 pt Sperrung 60 #74777e"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ of ⟦pages⟧"
+   ],
+   "style": "Fusszeile",
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Serif 16 pt #2b2d31"
+   ],
+   "source": [
+    "Thomas Imhof"
+   ],
+   "translation": [
+    "Thomas Imhof"
+   ]
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.2 pt fett Sperrung 300 #74777e"
+   ],
+   "source": [
+    "LEBENSLAUF"
+   ],
+   "translation": [
+    "CURRICULUM VITAE"
+   ],
+   "align": "right"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "BERUFLICHE STATIONEN"
+   ],
+   "translation": [
+    "CAREER"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "seit 2017"
+   ],
+   "translation": [
+    "since 2017"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×28.1594 mm",
+   "runs": [
+    "IBM Plex Serif 11.5 pt fett #2b2d31"
+   ],
+   "source": [
+    "Leiter Operations, Mitglied der Geschäftsleitung"
+   ],
+   "translation": [
+    "Head of Operations, Executive Board member"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×28.1594 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt fett #b08d57"
+   ],
+   "source": [
+    "Brenner Präzisionstechnik AG, Seeberg"
+   ],
+   "translation": [
+    "Brenner Precision Engineering Ltd, Seeberg"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/64/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×28.1594 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Durchlaufzeit in der Fertigung um 30 Prozent gesenkt"
+   ],
+   "translation": [
+    "Cut production lead time by 30 percent"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/64/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×28.1594 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Neues Logistikzentrum termingerecht und unter Budget eröffnet"
+   ],
+   "translation": [
+    "Opened a new logistics centre on time and under budget"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/64/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×28.1594 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Führungsprogramm für das Kader aller Standorte aufgebaut"
+   ],
+   "translation": [
+    "Set up a leadership programme for managers at all sites"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "2010 – 2017"
+   ],
+   "translation": [
+    "2010 – 2017"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×23.5846 mm",
+   "runs": [
+    "IBM Plex Serif 11.5 pt fett #2b2d31"
+   ],
+   "source": [
+    "Leiter Produktion"
+   ],
+   "translation": [
+    "Head of Production"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/67/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×23.5846 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt fett #b08d57"
+   ],
+   "source": [
+    "Kessler Antriebe AG, Aarbrugg"
+   ],
+   "translation": [
+    "Kessler Drives Ltd, Aarbrugg"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/67/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×23.5846 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Zwei Werke zusammengeführt, ohne Kündigungen"
+   ],
+   "translation": [
+    "Merged two plants without redundancies"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/67/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×23.5846 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Ausschussquote von 4,1 auf 1,3 Prozent reduziert"
+   ],
+   "translation": [
+    "Reduced the scrap rate from 4.1 to 1.3 percent"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "2004 – 2010"
+   ],
+   "translation": [
+    "2004 – 2010"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×19.0098 mm",
+   "runs": [
+    "IBM Plex Serif 11.5 pt fett #2b2d31"
+   ],
+   "source": [
+    "Leiter Einkauf und Logistik"
+   ],
+   "translation": [
+    "Head of Purchasing and Logistics"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/70/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×19.0098 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt fett #b08d57"
+   ],
+   "source": [
+    "Mittelland Komponenten AG, Rietwil"
+   ],
+   "translation": [
+    "Mittelland Components Ltd, Rietwil"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/70/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×19.0098 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Lieferantenbasis neu aufgestellt, Einkaufskosten um 12 Prozent gesenkt"
+   ],
+   "translation": [
+    "Restructured the supplier base, cut purchasing costs by 12 percent"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "1998 – 2004"
+   ],
+   "translation": [
+    "1998 – 2004"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×19.0098 mm",
+   "runs": [
+    "IBM Plex Serif 11.5 pt fett #2b2d31"
+   ],
+   "source": [
+    "Projektingenieur"
+   ],
+   "translation": [
+    "Project Engineer"
+   ],
+   "style": "Station"
+  },
+  {
+   "key": "text/73/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×19.0098 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt fett #b08d57"
+   ],
+   "source": [
+    "Brenner Präzisionstechnik AG, Seeberg"
+   ],
+   "translation": [
+    "Brenner Precision Engineering Ltd, Seeberg"
+   ],
+   "style": "Firma"
+  },
+  {
+   "key": "text/73/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Station",
+   "info": "Mengentext 122×19.0098 mm",
+   "runs": [
+    "IBM Plex Sans 9 pt #3a3d44"
+   ],
+   "source": [
+    "Einführung einer neuen Fertigungslinie für Medizintechnik"
+   ],
+   "translation": [
+    "Introduced a new production line for medical technology"
+   ],
+   "style": "Erfolg"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "MANDATE"
+   ],
+   "translation": [
+    "BOARD MEMBERSHIPS"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "seit 2020"
+   ],
+   "translation": [
+    "since 2020"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "Stiftungsrat, Stiftung Berufsbildung Seeberg"
+   ],
+   "translation": [
+    "Board of trustees, Seeberg Vocational Training Foundation"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "seit 2018"
+   ],
+   "translation": [
+    "since 2018"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "Vorstand, Industrieverband Mittelland"
+   ],
+   "translation": [
+    "Committee, Mittelland Industry Association"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "WEITERBILDUNGEN"
+   ],
+   "translation": [
+    "FURTHER TRAINING"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "2022"
+   ],
+   "translation": [
+    "2022"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "Verwaltungsrat in der Praxis, Kurs für Kaderleute"
+   ],
+   "translation": [
+    "The board of directors in practice, course for executives"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "2019"
+   ],
+   "translation": [
+    "2019"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "Lean Leadership, Programm mit Werkbesuchen"
+   ],
+   "translation": [
+    "Lean leadership, programme with plant visits"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "2016"
+   ],
+   "translation": [
+    "2016"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "Verhandlungsführung für Führungskräfte"
+   ],
+   "translation": [
+    "Negotiation skills for executives"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.6 pt fett Sperrung 240 #b08d57"
+   ],
+   "source": [
+    "SPRACHEN"
+   ],
+   "translation": [
+    "LANGUAGES"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "Deutsch"
+   ],
+   "translation": [
+    "German"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "Muttersprache"
+   ],
+   "translation": [
+    "native language"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "Englisch"
+   ],
+   "translation": [
+    "English"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "verhandlungssicher"
+   ],
+   "translation": [
+    "business fluent"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "Französisch"
+   ],
+   "translation": [
+    "French"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "sehr gut"
+   ],
+   "translation": [
+    "very good"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 8.8 pt #74777e"
+   ],
+   "source": [
+    "Italienisch"
+   ],
+   "translation": [
+    "Italian"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Eintrag",
+   "info": "Mengentext 122×8 mm",
+   "runs": [
+    "IBM Plex Sans 9.2 pt #3a3d44"
+   ],
+   "source": [
+    "gut"
+   ],
+   "translation": [
+    "good"
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 7.6 pt Sperrung 60 #74777e"
+   ],
+   "source": [
+    "Thomas Imhof · Lebenslauf"
+   ],
+   "translation": [
+    "Thomas Imhof · CV"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Stationen",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "IBM Plex Sans 7.6 pt Sperrung 60 #74777e"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ of ⟦pages⟧"
+   ],
+   "style": "Fusszeile",
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Profil",
+   "kind": "name",
+   "page": 1,
+   "source": "Profil",
+   "translation": "Profile",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Header",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Stroke",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Document type",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Funktion",
+   "kind": "name",
+   "page": 1,
+   "source": "Funktion",
+   "translation": "Function",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Porträt",
+   "kind": "name",
+   "page": 1,
+   "source": "Porträt",
+   "translation": "Portrait",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Strich Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich Foto",
+   "translation": "Photo stroke",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Line",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Kurzprofil",
+   "kind": "name",
+   "page": 1,
+   "source": "Kurzprofil",
+   "translation": "Profile",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kennzahlen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahlen",
+   "translation": "Key figures",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Kachel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kachel",
+   "translation": "Tile area",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Strich Kachel",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich Kachel",
+   "translation": "Tile stroke",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Kennzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahl",
+   "translation": "Key figure",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kennzahl Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahl Text",
+   "translation": "Key figure text",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Square",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Kompetenz",
+   "kind": "name",
+   "page": 1,
+   "source": "Kompetenz",
+   "translation": "Skill",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Period",
+   "info": "Text (15×)"
+  },
+  {
+   "key": "name/Ausbildung",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausbildung",
+   "translation": "Education",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Linie Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Fusszeile",
+   "translation": "Footer line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Page number",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Stationen",
+   "kind": "name",
+   "page": 2,
+   "source": "Stationen",
+   "translation": "Career",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Kopf Folgeseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopf Folgeseite",
+   "translation": "Header following page",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Station",
+   "kind": "name",
+   "page": 2,
+   "source": "Station",
+   "translation": "Position",
+   "info": "Gruppe, Text (8×)"
+  },
+  {
+   "key": "name/Eintrag",
+   "kind": "name",
+   "page": 2,
+   "source": "Eintrag",
+   "translation": "Entry",
+   "info": "Text (9×)"
+  },
+  {
+   "key": "style/paragraph/Abschnittstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnittstitel",
+   "translation": "Section title"
+  },
+  {
+   "key": "style/paragraph/Kurzprofil",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kurzprofil",
+   "translation": "Profile"
+  },
+  {
+   "key": "style/paragraph/Zeitraum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeitraum",
+   "translation": "Period"
+  },
+  {
+   "key": "style/paragraph/Station",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Station",
+   "translation": "Position"
+  },
+  {
+   "key": "style/paragraph/Firma",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Firma",
+   "translation": "Company"
+  },
+  {
+   "key": "style/paragraph/Erfolg",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Erfolg",
+   "translation": "Achievement"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Kompetenz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kompetenz",
+   "translation": "Skill"
+  },
+  {
+   "key": "style/paragraph/Kennzahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzahl",
+   "translation": "Key figure"
+  },
+  {
+   "key": "style/paragraph/Kennzahl Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzahl Text",
+   "translation": "Key figure text"
+  },
+  {
+   "key": "style/paragraph/Fusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fusszeile",
+   "translation": "Footer"
+  }
+ ]
+}

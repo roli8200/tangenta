@@ -54,6 +54,35 @@ a { color: #1f5fae; }
 </table>
 <p>Em <strong>Editar &gt; Selecionar tudo</strong>, há também <strong>Texto</strong> (todos os objetos de texto) e <strong>Nós</strong> (todos os nós da curva que está sendo editada com Forma). <strong>Editar &gt; Pesquisar e substituir &gt; Pesquisar objetos …</strong> seleciona objetos pelas suas propriedades.</p>
 <p>A barra de status mostra o que está selecionado. Objetos bloqueados mostram pequenos cadeados em vez de alças.</p>
+<h3 id="dlg-find-objects"><a name="dlg-find-objects"></a>Pesquisar objetos</h3>
+<p><strong>Editar &gt; Pesquisar e substituir &gt; Pesquisar objetos …</strong> seleciona todos os objetos da página que correspondem aos critérios:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td><strong>Todos os tipos</strong>, <strong>Retângulos</strong>, <strong>Elipses</strong>, <strong>Polígonos e estrelas</strong>, <strong>Curvas</strong>, <strong>Texto</strong>, <strong>Imagens</strong>, <strong>Grupos</strong>, <strong>Tabelas</strong> ou <strong>Clones e símbolos</strong></td>
+</tr>
+<tr>
+<td><strong>O nome contém:</strong></td>
+<td>somente objetos cujo nome (Gerenciador de objetos) contém esse texto; maiúsculas e minúsculas não fazem diferença</td>
+</tr>
+<tr>
+<td><strong>Mesmo preenchimento do objeto selecionado</strong></td>
+<td>somente objetos com exatamente o mesmo preenchimento do primeiro objeto selecionado</td>
+</tr>
+<tr>
+<td><strong>Mesmo contorno do objeto selecionado</strong></td>
+<td>o mesmo para cor e largura do contorno</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Selecionar</strong> substitui a seleção pelos objetos encontrados; a barra de status informa quantos objetos foram encontrados. Para as duas condições "Mesmo …", selecione antes um objeto de referência.</p>
 <h2 id="transformar"><a name="transformar"></a>Transformar</h2>
 <h3 id="mover"><a name="mover"></a>Mover</h3>
 <ul>
@@ -129,7 +158,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="duplicar"><a name="duplicar"></a>Duplicar</h3>
+<h3 id="dlg-duplicate"><a name="dlg-duplicate"></a>Duplicar</h3>
 <table>
 <thead>
 <tr>
@@ -162,6 +191,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Defina a distância de duplicação na barra de propriedades quando nada estiver selecionado (<strong>Distância de duplicação horizontal</strong>, <strong>Distância de duplicação vertical</strong>).</p>
+<p>Na caixa de diálogo <strong>Etapa e repetição</strong>, informe <strong>Número de cópias:</strong>, <strong>Deslocamento horizontal:</strong> e <strong>Deslocamento vertical:</strong>; cada cópia fica deslocada desse valor em relação à anterior. Para grades com muitas cópias (ladrilhos, padrões), também servem os <a href="07-effekte.html#dlg-tiled-clones">Clones em mosaico</a>; para cartões de visita em uma folha de impressão, a <a href="12-dateien.html#dlg-imposition">Imposição</a>.</p>
 <p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Vídeo: A ferramenta Seleção – dimensionar, espelhar, girar, inclinar, duplicar</a></p>
 <h2 id="docker-transform"><a name="docker-transform"></a>Janela de encaixe Transformações</h2>
 <p>A janela de encaixe <strong>Transformações</strong> transforma a seleção com valores exatos. Abra-a por <strong>Organizar &gt; Transformações</strong> ou diretamente com um atalho:</p>
@@ -286,11 +316,11 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>A referência é o <strong>objeto selecionado por último</strong> (na ordem em que você clicou). Se você selecionou com uma moldura, é o objeto mais acima à esquerda. Um único objeto se alinha à página.</p>
-<h3 id="caixa-de-di-logo-alinhar-e-distribuir"><a name="caixa-de-di-logo-alinhar-e-distribuir"></a>Caixa de diálogo Alinhar e distribuir</h3>
+<h3 id="dlg-align"><a name="dlg-align"></a>Caixa de diálogo Alinhar e distribuir</h3>
 <p><strong>Organizar &gt; Alinhar e distribuir &gt; Alinhar e distribuir …</strong> (<code>Ctrl+Shift+A</code>, também como botão na barra de propriedades quando vários objetos estão selecionados) abre uma janela com duas abas. Ela permanece aberta; <strong>Aplicar</strong> sempre age sobre a seleção atual.</p>
 <p><img alt="Caixa de diálogo Alinhar e distribuir, aba Alinhar" src="../img/en/dlg-align.png" width="425" /></p>
 <ul>
-<li>Aba <strong>Alinhar</strong>: <strong>Esquerda</strong>, <strong>Centro</strong> ou <strong>Direita</strong> e <strong>Topo</strong>, <strong>Meio</strong> ou <strong>Base</strong>. Em <strong>Alinhar objetos a:</strong>, escolha a referência: <strong>Objetos ativos</strong>, <strong>Borda da página</strong>, <strong>Centro da página</strong>, <strong>Grade</strong> ou <strong>Ponto especificado</strong> (com x e y em mm). O texto é alinhado pela sua caixa delimitadora.</li>
+<li>Aba <strong>Alinhar</strong>: <strong>Esquerda</strong>, <strong>Centro</strong> ou <strong>Direita</strong> e <strong>Topo</strong>, <strong>Meio</strong> ou <strong>Base</strong>. Em <strong>Alinhar objetos a:</strong>, escolha a referência: <strong>Objetos ativos</strong>, <strong>Borda da página</strong>, <strong>Centro da página</strong>, <strong>Grade</strong> ou <strong>Ponto especificado</strong> (com x e y em mm). <strong>Para texto:</strong> está em <strong>Caixa delimitadora</strong>: o texto é alinhado pela sua caixa delimitadora.</li>
 <li>Aba <strong>Distribuir</strong>: na horizontal <strong>Esquerda</strong>, <strong>Centro</strong>, <strong>Espaçamento</strong>, <strong>Direita</strong>, na vertical <strong>Topo</strong>, <strong>Meio</strong>, <strong>Espaçamento</strong>, <strong>Base</strong>. <strong>Espaçamento</strong> cria intervalos iguais entre os objetos. Em <strong>Distribuir para</strong>, escolha <strong>Extensão da seleção</strong> (entre os objetos mais externos) ou <strong>Extensão da página</strong> (por toda a página).</li>
 </ul>
 <h2 id="agrupar-e-combinar"><a name="agrupar-e-combinar"></a>Agrupar e combinar</h2>

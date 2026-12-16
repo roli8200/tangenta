@@ -1,0 +1,738 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Elektroinstallationen.vte",
+  "sourceHash": "da295df1c8c2620e",
+  "language": "fr",
+  "title": {
+    "source": "Flyer Elektriker",
+    "translation": "Flyer – Électricien"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 ExtraBold 11 pt Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "ELEKTRO FREI AG"
+      ],
+      "translation": [
+        "ÉLECTRICITÉ FAVRE SA"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Open Sans 6.8 pt #AEB8C6"
+      ],
+      "source": [
+        "Strom · Solar · Smart Home"
+      ],
+      "translation": [
+        "Électricité · Solaire · Domotique"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 ExtraBold 40 pt #FFFFFF"
+      ],
+      "source": [
+        "Strom,"
+      ],
+      "translation": [
+        "Du courant"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 ExtraBold 40 pt #FFD21F"
+      ],
+      "source": [
+        "der mitdenkt."
+      ],
+      "translation": [
+        "intelligent."
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Einleitung",
+      "info": "Mengentext 92×30 mm",
+      "runs": [
+        "Open Sans 9.4 pt #C5CEDA"
+      ],
+      "source": [
+        "Vom neuen Steckdosenkreis bis zur Solaranlage mit Ladestation: Wir planen und installieren sicher, sauber und termingerecht – seit 1987 in der Region."
+      ],
+      "translation": [
+        "Du nouveau circuit de prises à l’installation solaire avec borne de recharge : nous planifions et installons de manière sûre, propre et dans les délais – dans la région depuis 1987."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Elektroinstallationen"
+      ],
+      "translation": [
+        "Installations électriques"
+      ],
+      "style": "Kachel Titel"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Text",
+      "info": "Mengentext 61×17 mm",
+      "runs": [
+        "Open Sans 8.2 pt #C5CEDA"
+      ],
+      "source": [
+        "Neubau, Umbau, Sanierung, Sicherheitsnachweis und Kontrollen."
+      ],
+      "translation": [
+        "Construction, transformation, rénovation, rapport de sécurité et contrôles."
+      ],
+      "style": "Kachel Text"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Photovoltaik & Speicher"
+      ],
+      "translation": [
+        "Photovoltaïque et stockage"
+      ],
+      "style": "Kachel Titel"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Text",
+      "info": "Mengentext 61×17 mm",
+      "runs": [
+        "Open Sans 8.2 pt #C5CEDA"
+      ],
+      "source": [
+        "Solaranlagen mit Batterie und Eigenverbrauchsoptimierung."
+      ],
+      "translation": [
+        "Installations solaires avec batterie et optimisation de l’autoconsommation."
+      ],
+      "style": "Kachel Text"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "E-Mobilität"
+      ],
+      "translation": [
+        "Mobilité électrique"
+      ],
+      "style": "Kachel Titel"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Text",
+      "info": "Mengentext 61×17 mm",
+      "runs": [
+        "Open Sans 8.2 pt #C5CEDA"
+      ],
+      "source": [
+        "Ladestationen für Einfamilienhaus, Garage und Mehrfamilienhaus."
+      ],
+      "translation": [
+        "Bornes de recharge pour villas, garages et immeubles."
+      ],
+      "style": "Kachel Text"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 11 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Smart Home"
+      ],
+      "translation": [
+        "Domotique"
+      ],
+      "style": "Kachel Titel"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kachel Text",
+      "info": "Mengentext 61×17 mm",
+      "runs": [
+        "Open Sans 8.2 pt #C5CEDA"
+      ],
+      "source": [
+        "Licht, Storen, Heizung und Alarm – bequem per App gesteuert."
+      ],
+      "translation": [
+        "Éclairage, stores, chauffage et alarme – pilotés facilement par app."
+      ],
+      "style": "Kachel Text"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "PV Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 8 pt fett Sperrung 200 #FFD21F"
+      ],
+      "source": [
+        "BIS ZU"
+      ],
+      "translation": [
+        "JUSQU’À"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "PV Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 ExtraBold 30 pt #FFFFFF"
+      ],
+      "source": [
+        "70 %"
+      ],
+      "translation": [
+        "70 %"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "PV Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Open Sans 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Eigenverbrauch mit Solarstrom und Speicher"
+      ],
+      "translation": [
+        "d’autoconsommation avec solaire et stockage"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Pikett",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 ExtraBold 10 pt Sperrung 60 #0E1A2B"
+      ],
+      "source": [
+        "24-h-PIKETTDIENST"
+      ],
+      "translation": [
+        "SERVICE DE PIQUET 24 H/24"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Pikett Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Exo 2 ExtraBold 15 pt #0E1A2B"
+      ],
+      "source": [
+        "052 555 77 00"
+      ],
+      "translation": [
+        "032 555 77 00"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Open Sans 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Elektro Frei AG · Werkstrasse 3 · 8998 Lindenegg"
+      ],
+      "translation": [
+        "Électricité Favre SA · Rue des Ateliers 3 · 2000 Neuchâtel"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Adresse 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Open Sans 7.2 pt #AEB8C6"
+      ],
+      "source": [
+        "info@elektro-frei.ch · elektro-frei.ch · Konzessionierter Elektroinstallateur"
+      ],
+      "translation": [
+        "info@electricite-favre.ch · electricite-favre.ch · Installateur-électricien concessionné"
+      ]
+    },
+    {
+      "key": "qr/61/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "QR Webseite",
+      "info": "QR-Code (url): url",
+      "source": "https://www.elektro-frei.ch",
+      "translation": "https://www.electricite-favre.ch"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Flyer",
+      "kind": "name",
+      "page": 1,
+      "source": "Flyer",
+      "translation": "Flyer",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/elektro-verteiler",
+      "kind": "name",
+      "page": 1,
+      "source": "elektro-verteiler",
+      "translation": "tableau-electrique",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet",
+      "translation": "Emblème",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Signet Blitz",
+      "kind": "name",
+      "page": 1,
+      "source": "Signet Blitz",
+      "translation": "Éclair emblème",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nom logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Accroche logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kachel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel",
+      "translation": "Tuile",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Symbolkreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbolkreis",
+      "translation": "Cercle icône",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Blitz",
+      "kind": "name",
+      "page": 1,
+      "source": "Blitz",
+      "translation": "Éclair",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kachel Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Titel",
+      "translation": "Titre tuile",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kachel Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel Text",
+      "translation": "Texte tuile",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Symbol Sonne",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Sonne",
+      "translation": "Icône soleil",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Sonne",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonne",
+      "translation": "Soleil",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Strahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Strahl",
+      "translation": "Rayon",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Symbol Stecker",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Stecker",
+      "translation": "Icône fiche",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Stecker",
+      "kind": "name",
+      "page": 1,
+      "source": "Stecker",
+      "translation": "Fiche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stift",
+      "kind": "name",
+      "page": 1,
+      "source": "Stift",
+      "translation": "Broche",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kabel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kabel",
+      "translation": "Câble",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Symbol Smart Home",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Smart Home",
+      "translation": "Icône domotique",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Dach",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach",
+      "translation": "Toit",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Haus",
+      "kind": "name",
+      "page": 1,
+      "source": "Haus",
+      "translation": "Maison",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Point",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Welle",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle",
+      "translation": "Onde",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/elektro-pv",
+      "kind": "name",
+      "page": 1,
+      "source": "elektro-pv",
+      "translation": "electricite-pv",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung PV",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung PV",
+      "translation": "Assombrissement PV",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/PV Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "PV Kicker",
+      "translation": "Surtitre PV",
+      "info": "Text"
+    },
+    {
+      "key": "name/PV Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "PV Zahl",
+      "translation": "Chiffre PV",
+      "info": "Text"
+    },
+    {
+      "key": "name/PV Text",
+      "kind": "name",
+      "page": 1,
+      "source": "PV Text",
+      "translation": "Texte PV",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikettband",
+      "kind": "name",
+      "page": 1,
+      "source": "Pikettband",
+      "translation": "Bandeau piquet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Pikett Blitz",
+      "kind": "name",
+      "page": 1,
+      "source": "Pikett Blitz",
+      "translation": "Éclair piquet",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Pikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Pikett",
+      "translation": "Piquet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Pikett Nummer",
+      "translation": "Numéro piquet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse 2",
+      "translation": "Adresse 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Feld",
+      "translation": "Cadre QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Webseite",
+      "translation": "QR site web",
+      "info": "QR-Code"
+    },
+    {
+      "key": "style/paragraph/Kachel Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kachel Titel",
+      "translation": "Titre tuile"
+    },
+    {
+      "key": "style/paragraph/Kachel Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kachel Text",
+      "translation": "Texte tuile"
+    }
+  ]
+}

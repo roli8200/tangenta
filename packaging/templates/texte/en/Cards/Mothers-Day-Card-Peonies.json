@@ -1,0 +1,440 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Muttertagskarte-Pfingstrosen.vte",
+  "sourceHash": "d061148af84ba0a0",
+  "language": "en",
+  "title": {
+    "source": "Muttertagskarte (Postkarte)",
+    "translation": "Mother’s Day card (postcard)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Anlass",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.8 pt fett Sperrung 380 #7F9B85"
+      ],
+      "source": [
+        "ZUM MUTTERTAG"
+      ],
+      "translation": [
+        "HAPPY MOTHER’S DAY"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 46 pt #C9677A"
+      ],
+      "source": [
+        "Für dich,"
+      ],
+      "translation": [
+        "For you,"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 52 pt #C9677A"
+      ],
+      "source": [
+        "Mama"
+      ],
+      "translation": [
+        "Mum"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 8 pt kursiv #4A3F3D"
+      ],
+      "source": [
+        "Danke für alles, was du bist."
+      ],
+      "translation": [
+        "Thank you for being you."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Anrede",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 30 pt #C9677A"
+      ],
+      "source": [
+        "Liebe Mama"
+      ],
+      "translation": [
+        "Dear Mum"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Grusstext",
+      "info": "Mengentext 60×48 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt #4A3F3D"
+      ],
+      "source": [
+        "Heute sagen wir einfach einmal Danke – für deine Geduld, deine offenen Arme und die vielen kleinen Dinge, die du jeden Tag für uns tust."
+      ],
+      "translation": [
+        "Today we simply want to say thank you – for your patience, your open arms and all the little things you do for us every day."
+      ]
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Grusstext",
+      "info": "Mengentext 60×48 mm",
+      "runs": [
+        "Josefin Sans 8.2 pt fett #4A3F3D"
+      ],
+      "source": [
+        "Geniess deinen Tag!"
+      ],
+      "translation": [
+        "Enjoy your day!"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Italianno 22 pt #7F9B85"
+      ],
+      "source": [
+        "In Liebe, Lea und Noah"
+      ],
+      "translation": [
+        "With love, Lea and Noah"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Markentext",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6 pt #9A8E8A"
+      ],
+      "source": [
+        "Marke"
+      ],
+      "translation": [
+        "Stamp"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Platzhalter Vorname Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.5 pt #B9ADA9"
+      ],
+      "source": [
+        "Vorname Name"
+      ],
+      "translation": [
+        "Name"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Platzhalter Strasse Nr.",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.5 pt #B9ADA9"
+      ],
+      "source": [
+        "Strasse Nr."
+      ],
+      "translation": [
+        "Street and number"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Platzhalter PLZ Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.5 pt #B9ADA9"
+      ],
+      "source": [
+        "PLZ Ort"
+      ],
+      "translation": [
+        "Postcode and town"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.8 pt fett Sperrung 250 #C7A36B"
+      ],
+      "source": [
+        "MUTTERTAG [YYYY]"
+      ],
+      "translation": [
+        "MOTHER’S DAY [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "tracking": 140
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Hintergrundkreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrundkreis",
+      "translation": "Background circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aquarellstrauss",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarellstrauss",
+      "translation": "Watercolour bouquet",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Anlass",
+      "kind": "name",
+      "page": 1,
+      "source": "Anlass",
+      "translation": "Occasion",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeile",
+      "translation": "Tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 2,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anrede",
+      "kind": "name",
+      "page": 2,
+      "source": "Anrede",
+      "translation": "Greeting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Grusstext",
+      "kind": "name",
+      "page": 2,
+      "source": "Grusstext",
+      "translation": "Message",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift",
+      "translation": "Signature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Briefmarke",
+      "kind": "name",
+      "page": 2,
+      "source": "Briefmarke",
+      "translation": "Stamp",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Markentext",
+      "kind": "name",
+      "page": 2,
+      "source": "Markentext",
+      "translation": "Stamp text",
+      "info": "Text"
+    },
+    {
+      "key": "names/Adresszeile {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Adresszeile {}",
+      "translation": "Address line {}",
+      "info": "Namensmuster für 3 Objekte (Adresszeile 1 … Adresszeile 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Platzhalter Vorname Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter Vorname Name",
+      "translation": "Placeholder name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Platzhalter Strasse Nr.",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter Strasse Nr.",
+      "translation": "Placeholder street",
+      "info": "Text"
+    },
+    {
+      "key": "name/Platzhalter PLZ Ort",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter PLZ Ort",
+      "translation": "Placeholder town",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahr",
+      "translation": "Year",
+      "info": "Text"
+    }
+  ]
+}

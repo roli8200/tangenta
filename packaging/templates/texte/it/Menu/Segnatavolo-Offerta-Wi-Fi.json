@@ -1,0 +1,794 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Speisekarten/Tischaufsteller-Zeltkarte.vte",
+ "sourceHash": "74176d2b809bead3",
+ "language": "it",
+ "title": {
+  "source": "Tischaufsteller Aktion und WLAN",
+  "translation": "Segnatavolo – Offerta del giorno e Wi-Fi"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Preis Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9 pt fett #0b3b3e"
+   ],
+   "source": [
+    "nur"
+   ],
+   "translation": [
+    "solo"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 19 pt fett #0b3b3e"
+   ],
+   "source": [
+    "19.50"
+   ],
+   "translation": [
+    "19.50"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9.5 pt fett Sperrung 260 #f7c948"
+   ],
+   "source": [
+    "TAGESAKTION"
+   ],
+   "translation": [
+    "OFFERTA DEL GIORNO"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 27 pt fett #ffffff"
+   ],
+   "source": [
+    "Hausburger"
+   ],
+   "translation": [
+    "Burger della casa"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Beschreibung",
+   "info": "Mengentext 87×16 mm",
+   "runs": [
+    "Encode Sans 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Rindfleisch aus der Region, Bergkäse, Zwiebelkonfi, dazu Pommes und Salat"
+   ],
+   "translation": [
+    "Manzo della regione, formaggio d’alpe, composta di cipolle, patatine e insalata"
+   ],
+   "style": "Text hell"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Montag bis Freitag, 11.30–14 Uhr"
+   ],
+   "translation": [
+    "Da lunedì a venerdì, ore 11.30–14"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt #cfe3e1"
+   ],
+   "source": [
+    "Restaurant Zollhaus · Preise in CHF"
+   ],
+   "translation": [
+    "Ristorante La Dogana · Prezzi in CHF"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Preis Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9 pt fett #0b3b3e"
+   ],
+   "source": [
+    "nur"
+   ],
+   "translation": [
+    "solo"
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 19 pt fett #0b3b3e"
+   ],
+   "source": [
+    "19.50"
+   ],
+   "translation": [
+    "19.50"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9.5 pt fett Sperrung 260 #f7c948"
+   ],
+   "source": [
+    "TAGESAKTION"
+   ],
+   "translation": [
+    "OFFERTA DEL GIORNO"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 27 pt fett #ffffff"
+   ],
+   "source": [
+    "Hausburger"
+   ],
+   "translation": [
+    "Burger della casa"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Beschreibung",
+   "info": "Mengentext 87×16 mm",
+   "runs": [
+    "Encode Sans 9.5 pt #ffffff"
+   ],
+   "source": [
+    "Rindfleisch aus der Region, Bergkäse, Zwiebelkonfi, dazu Pommes und Salat"
+   ],
+   "translation": [
+    "Manzo della regione, formaggio d’alpe, composta di cipolle, patatine e insalata"
+   ],
+   "style": "Text hell"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9 pt fett #ffffff"
+   ],
+   "source": [
+    "Montag bis Freitag, 11.30–14 Uhr"
+   ],
+   "translation": [
+    "Da lunedì a venerdì, ore 11.30–14"
+   ]
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 8 pt #cfe3e1"
+   ],
+   "source": [
+    "Restaurant Zollhaus · Preise in CHF"
+   ],
+   "translation": [
+    "Ristorante La Dogana · Prezzi in CHF"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 25 pt fett #0f5257"
+   ],
+   "source": [
+    "Gratis-WLAN"
+   ],
+   "translation": [
+    "Wi-Fi gratuito"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9.5 pt #0b3b3e"
+   ],
+   "source": [
+    "QR-Code scannen und lossurfen"
+   ],
+   "translation": [
+    "Scansioni il codice QR e navighi"
+   ]
+  },
+  {
+   "key": "qr/32/password",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "QR-Code WLAN",
+   "info": "QR-Code (wifi): password",
+   "source": "Zollhaus2027",
+   "translation": "Dogana2027"
+  },
+  {
+   "key": "qr/32/ssid",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "QR-Code WLAN",
+   "info": "QR-Code (wifi): ssid",
+   "source": "Zollhaus-Gaeste",
+   "translation": "LaDogana-Ospiti"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt fett Sperrung 220 #0f5257"
+   ],
+   "source": [
+    "NETZWERK"
+   ],
+   "translation": [
+    "RETE"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Netzwerkname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11 pt fett #0b3b3e"
+   ],
+   "source": [
+    "Zollhaus-Gaeste"
+   ],
+   "translation": [
+    "LaDogana-Ospiti"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt fett Sperrung 220 #0f5257"
+   ],
+   "source": [
+    "PASSWORT"
+   ],
+   "translation": [
+    "PASSWORD"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Passwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11 pt fett #0b3b3e"
+   ],
+   "source": [
+    "Zollhaus2027"
+   ],
+   "translation": [
+    "Dogana2027"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 25 pt fett #0f5257"
+   ],
+   "source": [
+    "Gratis-WLAN"
+   ],
+   "translation": [
+    "Wi-Fi gratuito"
+   ]
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 9.5 pt #0b3b3e"
+   ],
+   "source": [
+    "QR-Code scannen und lossurfen"
+   ],
+   "translation": [
+    "Scansioni il codice QR e navighi"
+   ]
+  },
+  {
+   "key": "qr/45/password",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "QR-Code WLAN",
+   "info": "QR-Code (wifi): password",
+   "source": "Zollhaus2027",
+   "translation": "Dogana2027"
+  },
+  {
+   "key": "qr/45/ssid",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "QR-Code WLAN",
+   "info": "QR-Code (wifi): ssid",
+   "source": "Zollhaus-Gaeste",
+   "translation": "LaDogana-Ospiti"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt fett Sperrung 220 #0f5257"
+   ],
+   "source": [
+    "NETZWERK"
+   ],
+   "translation": [
+    "RETE"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Netzwerkname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11 pt fett #0b3b3e"
+   ],
+   "source": [
+    "Zollhaus-Gaeste"
+   ],
+   "translation": [
+    "LaDogana-Ospiti"
+   ]
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 7.5 pt fett Sperrung 220 #0f5257"
+   ],
+   "source": [
+    "PASSWORT"
+   ],
+   "translation": [
+    "PASSWORD"
+   ]
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Passwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 11 pt fett #0b3b3e"
+   ],
+   "source": [
+    "Zollhaus2027"
+   ],
+   "translation": [
+    "Dogana2027"
+   ]
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Hinweis Falz",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6 pt #e0007a"
+   ],
+   "source": [
+    "Falz"
+   ],
+   "translation": [
+    "Piega"
+   ]
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Zeltkarten",
+   "object": "Hinweis Schnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Encode Sans 6 pt #e0007a"
+   ],
+   "source": [
+    "Schnitt"
+   ],
+   "translation": [
+    "Taglio"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeltkarten",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltkarten",
+   "translation": "Segnatavolo",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Fläche petrol",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche petrol",
+   "translation": "Superficie petrolio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fläche gelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche gelb",
+   "translation": "Superficie gialla",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Linea",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/WLAN-Symbol",
+   "kind": "name",
+   "page": 1,
+   "source": "WLAN-Symbol",
+   "translation": "Icona Wi-Fi",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Arco",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/QR-Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Feld",
+   "translation": "Riquadro QR",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bilder",
+   "kind": "name",
+   "page": 1,
+   "source": "Bilder",
+   "translation": "Immagini",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Hausburger",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Hausburger",
+   "translation": "Immagine burger della casa",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Preiskreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preiskreis",
+   "translation": "Cerchio prezzo",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Preis Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis Zusatz",
+   "translation": "Nota prezzo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis",
+   "translation": "Prezzo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Beschreibung",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschreibung",
+   "translation": "Descrizione",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Zeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeit",
+   "translation": "Orario",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Restaurant",
+   "kind": "name",
+   "page": 1,
+   "source": "Restaurant",
+   "translation": "Ristorante",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/QR-Code WLAN",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code WLAN",
+   "translation": "Codice QR Wi-Fi",
+   "info": "QR-Code (2×)"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Etichetta campo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Netzwerkname",
+   "kind": "name",
+   "page": 1,
+   "source": "Netzwerkname",
+   "translation": "Nome della rete",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Passwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Passwort",
+   "translation": "Password",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Guide (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Linea di piega",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hinweis Falz",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Falz",
+   "translation": "Indicazione piega",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis Schnitt",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Schnitt",
+   "translation": "Indicazione taglio",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Text hell",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text hell",
+   "translation": "Testo chiaro"
+  }
+ ]
+}

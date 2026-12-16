@@ -1,0 +1,1977 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Produktdatenblatt-Buerostuhl.vte",
+  "sourceHash": "6683a0da69a4794d",
+  "language": "en",
+  "title": {
+    "source": "Produktdatenblatt Bürostuhl (2 Seiten)",
+    "translation": "Product data sheet, office chair (2 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Marke",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 12 pt fett Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "SITZWERK"
+      ],
+      "translation": [
+        "SITZWERK"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Kopf rechts",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7.5 pt Sperrung 40 #AEB4BF"
+      ],
+      "source": [
+        "PRODUKTDATENBLATT  ·  ART. 7100"
+      ],
+      "translation": [
+        "PRODUCT DATA SHEET  ·  ITEM 7100"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 8 pt fett Sperrung 80 #2F6BFF"
+      ],
+      "source": [
+        "BÜROSTUHL / NETZRÜCKEN"
+      ],
+      "translation": [
+        "OFFICE CHAIR / MESH BACK"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Produktname",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 40 pt fett #16181C"
+      ],
+      "source": [
+        "ErgoLine 7"
+      ],
+      "translation": [
+        "ErgoLine 7"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Kurzbeschreibung",
+      "info": "Mengentext 80×40 mm",
+      "runs": [
+        "Archivo 11.5 pt #2A2E35"
+      ],
+      "source": [
+        "Der Arbeitsstuhl für lange Tage: atmungsaktiver Netzrücken, Synchronmechanik und 4D-Armlehnen – in zehn Sekunden auf jeden Körper eingestellt."
+      ],
+      "translation": [
+        "The work chair for long days: breathable mesh back, synchronous mechanism and 4D armrests – adjusted to any body in ten seconds."
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Synchronmechanik",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "Synchronmechanik"
+      ],
+      "translation": [
+        "Synchronous mechanism"
+      ]
+    },
+    {
+      "key": "text/12/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Synchronmechanik",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 8.8 pt #6B7280"
+      ],
+      "source": [
+        "Sitz und Rücken bewegen sich im Verhältnis 1:3 mit, fünffach arretierbar."
+      ],
+      "translation": [
+        "Seat and back move together at a ratio of 1:3, lockable in five positions."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Lordosenstütze",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "Lordosenstütze"
+      ],
+      "translation": [
+        "Lumbar support"
+      ]
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Lordosenstütze",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 8.8 pt #6B7280"
+      ],
+      "source": [
+        "Höhen- und tiefenverstellbar, stützt den unteren Rücken gezielt."
+      ],
+      "translation": [
+        "Adjustable in height and depth, specifically supports the lower back."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal 4D-Armlehnen",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "4D-Armlehnen"
+      ],
+      "translation": [
+        "4D armrests"
+      ]
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal 4D-Armlehnen",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 8.8 pt #6B7280"
+      ],
+      "source": [
+        "Höhe, Breite, Tiefe und Winkel – passend zu Tisch und Tastatur."
+      ],
+      "translation": [
+        "Height, width, depth and angle – to suit desk and keyboard."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Netz «AirFlex»",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "Netz «AirFlex»"
+      ],
+      "translation": [
+        "“AirFlex” mesh"
+      ]
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Netz «AirFlex»",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 8.8 pt #6B7280"
+      ],
+      "source": [
+        "Elastisch und atmungsaktiv, kein Schwitzen auch im Sommer."
+      ],
+      "translation": [
+        "Elastic and breathable – no sweating, even in summer."
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Kopfstütze",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "Kopfstütze"
+      ],
+      "translation": [
+        "Headrest"
+      ]
+    },
+    {
+      "key": "text/20/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Merkmal Kopfstütze",
+      "info": "Mengentext 72×16 mm",
+      "runs": [
+        "Archivo 8.8 pt #6B7280"
+      ],
+      "source": [
+        "Abnehmbar, in Höhe und Neigung verstellbar."
+      ],
+      "translation": [
+        "Removable, adjustable in height and tilt."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Wert Sitzhöhe",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 24 pt fett #16181C"
+      ],
+      "source": [
+        "42–53"
+      ],
+      "translation": [
+        "42–53"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Einheit Sitzhöhe",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 9 pt fett #2F6BFF"
+      ],
+      "source": [
+        "cm"
+      ],
+      "translation": [
+        "cm"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Label Sitzhöhe",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt Sperrung 80 #6B7280"
+      ],
+      "source": [
+        "SITZHÖHE"
+      ],
+      "translation": [
+        "SEAT HEIGHT"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Einheit Belastbarkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 9 pt fett #2F6BFF"
+      ],
+      "source": [
+        "kg"
+      ],
+      "translation": [
+        "kg"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Label Belastbarkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt Sperrung 80 #6B7280"
+      ],
+      "source": [
+        "BELASTBARKEIT"
+      ],
+      "translation": [
+        "MAX. LOAD"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Wert Gewicht",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 24 pt fett #16181C"
+      ],
+      "source": [
+        "19,5"
+      ],
+      "translation": [
+        "19.5"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Einheit Gewicht",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 9 pt fett #2F6BFF"
+      ],
+      "source": [
+        "kg"
+      ],
+      "translation": [
+        "kg"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Label Gewicht",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt Sperrung 80 #6B7280"
+      ],
+      "source": [
+        "GEWICHT"
+      ],
+      "translation": [
+        "WEIGHT"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Einheit Garantie",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 9 pt fett #2F6BFF"
+      ],
+      "source": [
+        "Jahre"
+      ],
+      "translation": [
+        "years"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Label Garantie",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt Sperrung 80 #6B7280"
+      ],
+      "source": [
+        "GARANTIE"
+      ],
+      "translation": [
+        "WARRANTY"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Einsatzbereich",
+      "info": "Mengentext 120×36 mm",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "Einsatzbereich"
+      ],
+      "translation": [
+        "Area of use"
+      ]
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Einsatzbereich",
+      "info": "Mengentext 120×36 mm",
+      "runs": [
+        "Archivo 9 pt #2A2E35"
+      ],
+      "source": [
+        "Büro- und Bildschirmarbeitsplätze, Homeoffice, Leitstellen im Mehrschichtbetrieb (bis 8 h/Tag geprüft). Geeignet für Körpergrössen von 155 bis 200 cm."
+      ],
+      "translation": [
+        "Office and computer workstations, home office, control rooms with shift work (tested for up to 8 h/day). Suitable for body heights from 155 to 200 cm."
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Fuss Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt #6B7280"
+      ],
+      "source": [
+        "Sitzwerk AG · Werkstrasse 9 · 6340 Baar · 041 761 90 40 · www.sitzwerk.ch"
+      ],
+      "translation": [
+        "Sitzwerk Ltd · Werkstrasse 9 · 6340 Baar · +41 41 761 90 40 · www.sitzwerk.ch"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Produkt",
+      "object": "Fuss Stand",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 6.5 pt #6B7280"
+      ],
+      "source": [
+        "Stand [MM]/[YYYY] · Änderungen vorbehalten · 1/2"
+      ],
+      "translation": [
+        "As of [MM]/[YYYY] · Subject to change · 1/2"
+      ],
+      "placeholders": [
+        "[MM]",
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Marke",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 12 pt fett Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "SITZWERK"
+      ],
+      "translation": [
+        "SITZWERK"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Kopf rechts",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7.5 pt Sperrung 40 #AEB4BF"
+      ],
+      "source": [
+        "ERGOLINE 7  ·  TECHNISCHE DATEN"
+      ],
+      "translation": [
+        "ERGOLINE 7  ·  TECHNICAL DATA"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Titel Daten",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 20 pt fett #16181C"
+      ],
+      "source": [
+        "Technische Daten"
+      ],
+      "translation": [
+        "Technical data"
+      ]
+    },
+    {
+      "key": "cell/50/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A1",
+      "source": "Merkmal",
+      "translation": "Feature"
+    },
+    {
+      "key": "cell/50/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B1",
+      "source": "Wert",
+      "translation": "Value"
+    },
+    {
+      "key": "cell/50/1/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A2",
+      "source": "Sitzhöhe",
+      "translation": "Seat height"
+    },
+    {
+      "key": "cell/50/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B2",
+      "source": "42–53 cm (Gasfeder Klasse 4)",
+      "translation": "42–53 cm (class 4 gas lift)"
+    },
+    {
+      "key": "cell/50/2/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A3",
+      "source": "Sitzbreite / -tiefe",
+      "translation": "Seat width / depth"
+    },
+    {
+      "key": "cell/50/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B3",
+      "source": "50 cm / 44–50 cm (Sitztiefenverstellung)",
+      "translation": "50 cm / 44–50 cm (seat depth adjustment)"
+    },
+    {
+      "key": "cell/50/3/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A4",
+      "source": "Rückenhöhe",
+      "translation": "Backrest height"
+    },
+    {
+      "key": "cell/50/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B4",
+      "source": "60 cm, Kopfstütze +14 cm",
+      "translation": "60 cm, headrest +14 cm"
+    },
+    {
+      "key": "cell/50/4/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A5",
+      "source": "Mechanik",
+      "translation": "Mechanism"
+    },
+    {
+      "key": "cell/50/4/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B5",
+      "source": "Synchron 1:3, 5 Positionen, Gewichtseinstellung",
+      "translation": "Synchronous 1:3, 5 positions, weight adjustment"
+    },
+    {
+      "key": "cell/50/5/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A6",
+      "source": "Armlehnen",
+      "translation": "Armrests"
+    },
+    {
+      "key": "cell/50/5/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B6",
+      "source": "4D, Auflage PU soft-touch",
+      "translation": "4D, soft-touch PU pads"
+    },
+    {
+      "key": "cell/50/6/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A7",
+      "source": "Fusskreuz",
+      "translation": "Base"
+    },
+    {
+      "key": "cell/50/6/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B7",
+      "source": "Aluminium poliert oder graphit, Ø 70 cm",
+      "translation": "Polished or graphite aluminium, Ø 70 cm"
+    },
+    {
+      "key": "cell/50/7/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A8",
+      "source": "Rollen",
+      "translation": "Castors"
+    },
+    {
+      "key": "cell/50/7/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B8",
+      "source": "Ø 65 mm, harte Rollen für Teppich, weiche für Hartboden",
+      "translation": "Ø 65 mm, hard castors for carpet, soft for hard floors"
+    },
+    {
+      "key": "cell/50/8/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A9",
+      "source": "Bezug",
+      "translation": "Upholstery"
+    },
+    {
+      "key": "cell/50/8/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B9",
+      "source": "Netz AirFlex (Polyester), Sitzpolster Wollstoff (recycelt)",
+      "translation": "AirFlex mesh (polyester), seat cushion in wool fabric (recycled)"
+    },
+    {
+      "key": "cell/50/9/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A10",
+      "source": "Belastbarkeit",
+      "translation": "Max. load"
+    },
+    {
+      "key": "cell/50/9/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B10",
+      "source": "150 kg (EN 1335, 8 h)",
+      "translation": "150 kg (EN 1335, 8 h)"
+    },
+    {
+      "key": "cell/50/10/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A11",
+      "source": "Gewicht / Verpackung",
+      "translation": "Weight / packaging"
+    },
+    {
+      "key": "cell/50/10/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B11",
+      "source": "19,5 kg / 72 × 66 × 52 cm",
+      "translation": "19.5 kg / 72 × 66 × 52 cm"
+    },
+    {
+      "key": "cell/50/11/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle A12",
+      "source": "Recyclinganteil",
+      "translation": "Recycled content"
+    },
+    {
+      "key": "cell/50/11/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Tabelle technische Daten",
+      "info": "Tabellenzelle B12",
+      "source": "38 % (Aluminium, Kunststoff)",
+      "translation": "38% (aluminium, plastic)"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Titel Abmessungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 14 pt fett #16181C"
+      ],
+      "source": [
+        "Abmessungen"
+      ],
+      "translation": [
+        "Dimensions"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Sitzhöhe Mass",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt #2F6BFF"
+      ],
+      "source": [
+        "42–53"
+      ],
+      "translation": [
+        "42–53"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Gesamthöhe Mass",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt #2F6BFF"
+      ],
+      "source": [
+        "118–132"
+      ],
+      "translation": [
+        "118–132"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Sitztiefe Mass",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 7 pt #2F6BFF"
+      ],
+      "source": [
+        "Sitztiefe 44–50"
+      ],
+      "translation": [
+        "Seat depth 44–50"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Massangabe",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 6.5 pt #6B7280"
+      ],
+      "source": [
+        "Masse in cm"
+      ],
+      "translation": [
+        "Dimensions in cm"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Titel Ausführungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 14 pt fett #16181C"
+      ],
+      "source": [
+        "Ausführungen"
+      ],
+      "translation": [
+        "Versions"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Artikel 7100-SW",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 8 pt fett #16181C"
+      ],
+      "source": [
+        "7100-SW"
+      ],
+      "translation": [
+        "7100-SW"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Beschreibung 7100-SW",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt #6B7280"
+      ],
+      "source": [
+        "Netz schwarz, Fusskreuz graphit"
+      ],
+      "translation": [
+        "Black mesh, graphite base"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Artikel 7100-GR",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 8 pt fett #16181C"
+      ],
+      "source": [
+        "7100-GR"
+      ],
+      "translation": [
+        "7100-GR"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Beschreibung 7100-GR",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt #6B7280"
+      ],
+      "source": [
+        "Netz grau, Fusskreuz poliert"
+      ],
+      "translation": [
+        "Grey mesh, polished base"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Artikel 7100-BL",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 8 pt fett #16181C"
+      ],
+      "source": [
+        "7100-BL"
+      ],
+      "translation": [
+        "7100-BL"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Beschreibung 7100-BL",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt #6B7280"
+      ],
+      "source": [
+        "Netz nachtblau, Fusskreuz graphit"
+      ],
+      "translation": [
+        "Midnight blue mesh, graphite base"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Artikel 7100-SA",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 8 pt fett #16181C"
+      ],
+      "source": [
+        "7100-SA"
+      ],
+      "translation": [
+        "7100-SA"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Beschreibung 7100-SA",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7.5 pt #6B7280"
+      ],
+      "source": [
+        "Netz sand, Fusskreuz poliert"
+      ],
+      "translation": [
+        "Sand mesh, polished base"
+      ]
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Titel Zubehör",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 10 pt fett #16181C"
+      ],
+      "source": [
+        "Zubehör"
+      ],
+      "translation": [
+        "Accessories"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Zubehör Liste",
+      "info": "Mengentext 72×24 mm",
+      "runs": [
+        "Archivo 8 pt #2A2E35"
+      ],
+      "source": [
+        "7190  Fussring für Stehpulte"
+      ],
+      "translation": [
+        "7190  Foot ring for standing desks"
+      ]
+    },
+    {
+      "key": "text/89/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Zubehör Liste",
+      "info": "Mengentext 72×24 mm",
+      "runs": [
+        "Archivo 8 pt #2A2E35"
+      ],
+      "source": [
+        "7191  Bodenschutzmatte transparent"
+      ],
+      "translation": [
+        "7191  Transparent floor protection mat"
+      ]
+    },
+    {
+      "key": "text/89/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Zubehör Liste",
+      "info": "Mengentext 72×24 mm",
+      "runs": [
+        "Archivo 8 pt #2A2E35"
+      ],
+      "source": [
+        "7192  Kleiderbügel für Rückenlehne"
+      ],
+      "translation": [
+        "7192  Coat hanger for backrest"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Siegel Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 5.5 pt #2A2E35"
+      ],
+      "source": [
+        "EN 1335"
+      ],
+      "translation": [
+        "EN 1335"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Siegel Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 5.5 pt #2A2E35"
+      ],
+      "source": [
+        "GS geprüft"
+      ],
+      "translation": [
+        "GS tested"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Siegel Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 5.5 pt #2A2E35"
+      ],
+      "source": [
+        "Blauer Engel*"
+      ],
+      "translation": [
+        "Blue Angel*"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Siegel Text 4",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 5.5 pt #2A2E35"
+      ],
+      "source": [
+        "Made in CH"
+      ],
+      "translation": [
+        "Made in CH"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Beratung",
+      "info": "Mengentext 46×20 mm",
+      "runs": [
+        "Archivo 9 pt fett #16181C"
+      ],
+      "source": [
+        "Beratung & Muster"
+      ],
+      "translation": [
+        "Advice & samples"
+      ]
+    },
+    {
+      "key": "text/103/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Beratung",
+      "info": "Mengentext 46×20 mm",
+      "runs": [
+        "Archivo 8 pt #2A2E35"
+      ],
+      "source": [
+        "Probesitzen im Showroom Baar oder 14 Tage Teststellung im Betrieb."
+      ],
+      "translation": [
+        "Try it in our Baar showroom or test it for 14 days at your company."
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Hinweis Zertifikate",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 6.5 pt kursiv #6B7280"
+      ],
+      "source": [
+        "* Platzhalter: nur angeben, wenn das Produkt tatsächlich zertifiziert ist."
+      ],
+      "translation": [
+        "* Placeholder: only state this if the product is actually certified."
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Fuss Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo 7 pt #6B7280"
+      ],
+      "source": [
+        "Sitzwerk AG · Werkstrasse 9 · 6340 Baar · 041 761 90 40 · www.sitzwerk.ch"
+      ],
+      "translation": [
+        "Sitzwerk Ltd · Werkstrasse 9 · 6340 Baar · +41 41 761 90 40 · www.sitzwerk.ch"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Technische Daten",
+      "object": "Fuss Stand",
+      "info": "Grafiktext",
+      "runs": [
+        "JetBrains Mono 6.5 pt #6B7280"
+      ],
+      "source": [
+        "Stand [MM]/[YYYY] · Änderungen vorbehalten · 2/2"
+      ],
+      "translation": [
+        "As of [MM]/[YYYY] · Subject to change · 2/2"
+      ],
+      "placeholders": [
+        "[MM]",
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Produkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Produkt",
+      "translation": "Product",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Header band",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Logo mark",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke",
+      "translation": "Brand",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Kopf rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopf rechts",
+      "translation": "Header right",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Produktbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Produktbild",
+      "translation": "Product image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kategorie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie",
+      "translation": "Category",
+      "info": "Text"
+    },
+    {
+      "key": "name/Produktname",
+      "kind": "name",
+      "page": 1,
+      "source": "Produktname",
+      "translation": "Product name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurzbeschreibung",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurzbeschreibung",
+      "translation": "Short description",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Synchronmechanik",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Synchronmechanik",
+      "translation": "Bullet Synchronous mechanism",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Merkmal Synchronmechanik",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmal Synchronmechanik",
+      "translation": "Feature Synchronous mechanism",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Lordosenstütze",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Lordosenstütze",
+      "translation": "Bullet Lumbar support",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Merkmal Lordosenstütze",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmal Lordosenstütze",
+      "translation": "Feature Lumbar support",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt 4D-Armlehnen",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt 4D-Armlehnen",
+      "translation": "Bullet 4D armrests",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Merkmal 4D-Armlehnen",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmal 4D-Armlehnen",
+      "translation": "Feature 4D armrests",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Netz «AirFlex»",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Netz «AirFlex»",
+      "translation": "Bullet “AirFlex” mesh",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Merkmal Netz «AirFlex»",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmal Netz «AirFlex»",
+      "translation": "Feature “AirFlex” mesh",
+      "info": "Text"
+    },
+    {
+      "key": "name/Punkt Kopfstütze",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt Kopfstütze",
+      "translation": "Bullet Headrest",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Merkmal Kopfstütze",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmal Kopfstütze",
+      "translation": "Feature Headrest",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennwerte Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Kennwerte Grund",
+      "translation": "Key data background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Sitzhöhe",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Sitzhöhe",
+      "translation": "Value seat height",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einheit Sitzhöhe",
+      "kind": "name",
+      "page": 1,
+      "source": "Einheit Sitzhöhe",
+      "translation": "Unit seat height",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Sitzhöhe",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Sitzhöhe",
+      "translation": "Label seat height",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Belastbarkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Belastbarkeit",
+      "translation": "Value max. load",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einheit Belastbarkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Einheit Belastbarkeit",
+      "translation": "Unit max. load",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Belastbarkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Belastbarkeit",
+      "translation": "Label max. load",
+      "info": "Text"
+    },
+    {
+      "key": "names/Trenner {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Trenner {}",
+      "translation": "Separator {}",
+      "info": "Namensmuster für 3 Objekte (Trenner 1 … Trenner 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wert Gewicht",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Gewicht",
+      "translation": "Value weight",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einheit Gewicht",
+      "kind": "name",
+      "page": 1,
+      "source": "Einheit Gewicht",
+      "translation": "Unit weight",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Gewicht",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Gewicht",
+      "translation": "Label weight",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Garantie",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Garantie",
+      "translation": "Value warranty",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einheit Garantie",
+      "kind": "name",
+      "page": 1,
+      "source": "Einheit Garantie",
+      "translation": "Unit warranty",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Garantie",
+      "kind": "name",
+      "page": 1,
+      "source": "Label Garantie",
+      "translation": "Label warranty",
+      "info": "Text"
+    },
+    {
+      "key": "name/Detailbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Detailbild",
+      "translation": "Detail image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Einsatzbereich",
+      "kind": "name",
+      "page": 1,
+      "source": "Einsatzbereich",
+      "translation": "Area of use",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusslinie",
+      "translation": "Footer line",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Fuss Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Kontakt",
+      "translation": "Footer contact",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Fuss Stand",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss Stand",
+      "translation": "Footer version",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Technische Daten",
+      "kind": "name",
+      "page": 2,
+      "source": "Technische Daten",
+      "translation": "Technical data",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Daten",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Daten",
+      "translation": "Data title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tabelle technische Daten",
+      "kind": "name",
+      "page": 2,
+      "source": "Tabelle technische Daten",
+      "translation": "Technical data table",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Titel Abmessungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Abmessungen",
+      "translation": "Dimensions title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massskizze",
+      "kind": "name",
+      "page": 2,
+      "source": "Massskizze",
+      "translation": "Dimension sketch",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Boden",
+      "kind": "name",
+      "page": 2,
+      "source": "Boden",
+      "translation": "Floor",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusskreuz",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusskreuz",
+      "translation": "Base",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Rolle",
+      "kind": "name",
+      "page": 2,
+      "source": "Rolle",
+      "translation": "Castor",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Gasfeder",
+      "kind": "name",
+      "page": 2,
+      "source": "Gasfeder",
+      "translation": "Gas lift",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sitz",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitz",
+      "translation": "Seat",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rücken",
+      "kind": "name",
+      "page": 2,
+      "source": "Rücken",
+      "translation": "Back",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kopfstütze",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfstütze",
+      "translation": "Headrest",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Armlehne",
+      "kind": "name",
+      "page": 2,
+      "source": "Armlehne",
+      "translation": "Armrest",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Armlehne Träger",
+      "kind": "name",
+      "page": 2,
+      "source": "Armlehne Träger",
+      "translation": "Armrest support",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sitzhöhe Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitzhöhe Linie",
+      "translation": "Seat height line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sitzhöhe Kante oben",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitzhöhe Kante oben",
+      "translation": "Seat height edge top",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sitzhöhe Kante unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitzhöhe Kante unten",
+      "translation": "Seat height edge bottom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sitzhöhe Mass",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitzhöhe Mass",
+      "translation": "Seat height dimension",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gesamthöhe Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Gesamthöhe Linie",
+      "translation": "Overall height line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gesamthöhe Kante oben",
+      "kind": "name",
+      "page": 2,
+      "source": "Gesamthöhe Kante oben",
+      "translation": "Overall height edge top",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gesamthöhe Kante unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Gesamthöhe Kante unten",
+      "translation": "Overall height edge bottom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Gesamthöhe Mass",
+      "kind": "name",
+      "page": 2,
+      "source": "Gesamthöhe Mass",
+      "translation": "Overall height dimension",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Sitztiefe Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitztiefe Linie",
+      "translation": "Seat depth line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Sitztiefe Mass",
+      "kind": "name",
+      "page": 2,
+      "source": "Sitztiefe Mass",
+      "translation": "Seat depth dimension",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massangabe",
+      "kind": "name",
+      "page": 2,
+      "source": "Massangabe",
+      "translation": "Dimension note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Ausführungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Ausführungen",
+      "translation": "Versions title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe 7100-SW",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbe 7100-SW",
+      "translation": "Colour 7100-SW",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Artikel 7100-SW",
+      "kind": "name",
+      "page": 2,
+      "source": "Artikel 7100-SW",
+      "translation": "Item 7100-SW",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung 7100-SW",
+      "kind": "name",
+      "page": 2,
+      "source": "Beschreibung 7100-SW",
+      "translation": "Description 7100-SW",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe 7100-GR",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbe 7100-GR",
+      "translation": "Colour 7100-GR",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Artikel 7100-GR",
+      "kind": "name",
+      "page": 2,
+      "source": "Artikel 7100-GR",
+      "translation": "Item 7100-GR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung 7100-GR",
+      "kind": "name",
+      "page": 2,
+      "source": "Beschreibung 7100-GR",
+      "translation": "Description 7100-GR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe 7100-BL",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbe 7100-BL",
+      "translation": "Colour 7100-BL",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Artikel 7100-BL",
+      "kind": "name",
+      "page": 2,
+      "source": "Artikel 7100-BL",
+      "translation": "Item 7100-BL",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung 7100-BL",
+      "kind": "name",
+      "page": 2,
+      "source": "Beschreibung 7100-BL",
+      "translation": "Description 7100-BL",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbe 7100-SA",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbe 7100-SA",
+      "translation": "Colour 7100-SA",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Artikel 7100-SA",
+      "kind": "name",
+      "page": 2,
+      "source": "Artikel 7100-SA",
+      "translation": "Item 7100-SA",
+      "info": "Text"
+    },
+    {
+      "key": "name/Beschreibung 7100-SA",
+      "kind": "name",
+      "page": 2,
+      "source": "Beschreibung 7100-SA",
+      "translation": "Description 7100-SA",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Zubehör",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Zubehör",
+      "translation": "Accessories title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zubehör Liste",
+      "kind": "name",
+      "page": 2,
+      "source": "Zubehör Liste",
+      "translation": "Accessories list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zertifikate Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Zertifikate Grund",
+      "translation": "Certificates background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Siegel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Siegel {}",
+      "translation": "Seal {}",
+      "info": "Namensmuster für 4 Objekte (Siegel 1 … Siegel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Haken {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Haken {}",
+      "translation": "Tick {}",
+      "info": "Namensmuster für 4 Objekte (Haken 1 … Haken 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Siegel Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Siegel Text {}",
+      "translation": "Seal text {}",
+      "info": "Namensmuster für 4 Objekte (Siegel Text 1 … Siegel Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Beratung",
+      "kind": "name",
+      "page": 2,
+      "source": "Beratung",
+      "translation": "Advice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Zertifikate",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Zertifikate",
+      "translation": "Certificates note",
+      "info": "Text"
+    }
+  ]
+}

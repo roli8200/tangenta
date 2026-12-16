@@ -1,0 +1,381 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Zahlenposter-1-bis-10.vte",
+  "sourceHash": "02427670fb58aa67",
+  "language": "en",
+  "title": {
+    "source": "Zahlenposter 1 bis 10",
+    "translation": "Numbers poster 1 to 10"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 44 pt fett #2A2F45"
+      ],
+      "source": [
+        "Zahlen von 1 bis 10"
+      ],
+      "translation": [
+        "Numbers 1 to 10"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 15 pt #3AA0D8"
+      ],
+      "source": [
+        "zählen · zeigen · schreiben"
+      ],
+      "translation": [
+        "count · show · write"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "eins"
+      ],
+      "translation": [
+        "one"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "zwei"
+      ],
+      "translation": [
+        "two"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "drei"
+      ],
+      "translation": [
+        "three"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "vier"
+      ],
+      "translation": [
+        "four"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "fünf"
+      ],
+      "translation": [
+        "five"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "sechs"
+      ],
+      "translation": [
+        "six"
+      ]
+    },
+    {
+      "key": "text/161/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "sieben"
+      ],
+      "translation": [
+        "seven"
+      ]
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "acht"
+      ],
+      "translation": [
+        "eight"
+      ]
+    },
+    {
+      "key": "text/221/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "neun"
+      ],
+      "translation": [
+        "nine"
+      ]
+    },
+    {
+      "key": "text/254/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Zahlwort",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 19 pt #2A2F45"
+      ],
+      "source": [
+        "zehn"
+      ],
+      "translation": [
+        "ten"
+      ]
+    },
+    {
+      "key": "text/286/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zahlenposter",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 9 pt #6B7085"
+      ],
+      "source": [
+        "Kindergarten Wiesenweg · Lernposter Zahlen"
+      ],
+      "translation": [
+        "Meadow Lane Kindergarten · Numbers learning poster"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zahlenposter",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahlenposter",
+      "translation": "Numbers poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Regenbogenstreifen {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Regenbogenstreifen {}",
+      "translation": "Rainbow stripe {}",
+      "info": "Namensmuster für 10 Objekte (Regenbogenstreifen 1 … Regenbogenstreifen 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Raupe",
+      "kind": "name",
+      "page": 1,
+      "source": "Raupe",
+      "translation": "Caterpillar",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Zahl {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zahl {}",
+      "translation": "Number {}",
+      "info": "Namensmuster für 10 Objekte (Zahl 1 … Zahl 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kachel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kachel",
+      "translation": "Tile",
+      "info": "Rechteck (10×)"
+    },
+    {
+      "key": "name/Zahlkreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahlkreis",
+      "translation": "Number circle",
+      "info": "Ellipse (10×)"
+    },
+    {
+      "key": "name/Ziffer",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziffer",
+      "translation": "Digit",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Zahlwort",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahlwort",
+      "translation": "Number word",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld",
+      "translation": "Box",
+      "info": "Rechteck (100×)"
+    },
+    {
+      "key": "name/Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkt",
+      "translation": "Dot",
+      "info": "Ellipse (55×)"
+    },
+    {
+      "key": "names/Zählbild {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zählbild {}",
+      "translation": "Counting picture {}",
+      "info": "Namensmuster für 55 Objekte (Zählbild 1 … Zählbild 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text"
+    }
+  ]
+}

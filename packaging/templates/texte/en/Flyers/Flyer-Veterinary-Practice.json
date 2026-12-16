@@ -1,0 +1,804 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Tierarztpraxis.vte",
+  "sourceHash": "948a39759760c51f",
+  "language": "en",
+  "title": {
+    "source": "Flyer Tierarztpraxis",
+    "translation": "Veterinary practice flyer"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Praxisname",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 14 pt #22474F"
+      ],
+      "source": [
+        "Tierarztpraxis Birkenhof"
+      ],
+      "translation": [
+        "Birkenhof Veterinary Practice"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Praxis Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8.5 pt #5F7175"
+      ],
+      "source": [
+        "Kleintiere · Seewilen"
+      ],
+      "translation": [
+        "Small animals · Seewilen"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 30 pt #22474F"
+      ],
+      "source": [
+        "Mit Herz und"
+      ],
+      "translation": [
+        "With heart and"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 30 pt #22474F"
+      ],
+      "source": [
+        "Erfahrung –"
+      ],
+      "translation": [
+        "experience –"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 30 pt #F08A4B"
+      ],
+      "source": [
+        "für Ihr Tier."
+      ],
+      "translation": [
+        "for your pet."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Lead",
+      "info": "Mengentext 70×22 mm",
+      "runs": [
+        "Cabin 10 pt #1E2E31"
+      ],
+      "source": [
+        "Für Hunde, Katzen und Heimtiere: mit Zeit für Ihre Fragen und viel Ruhe für Ihr Tier."
+      ],
+      "translation": [
+        "For dogs, cats and small pets: with time for your questions and plenty of calm for your animal."
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel Leistungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 17 pt #22474F"
+      ],
+      "source": [
+        "Unsere Leistungen"
+      ],
+      "translation": [
+        "Our services"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Vorsorge und Impfungen",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Patua One 11.5 pt #22474F"
+      ],
+      "source": [
+        "Vorsorge und Impfungen"
+      ],
+      "translation": [
+        "Prevention and vaccinations"
+      ],
+      "style": "Leistung"
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Vorsorge und Impfungen",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Cabin 8.8 pt #5F7175"
+      ],
+      "source": [
+        "Gesundheitscheck, Impfplan, Parasitenschutz und Chip."
+      ],
+      "translation": [
+        "Health check, vaccination plan, parasite control and microchip."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Zahnpflege",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Patua One 11.5 pt #22474F"
+      ],
+      "source": [
+        "Zahnpflege"
+      ],
+      "translation": [
+        "Dental care"
+      ],
+      "style": "Leistung"
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Zahnpflege",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Cabin 8.8 pt #5F7175"
+      ],
+      "source": [
+        "Kontrolle, Zahnsteinentfernung und Tipps für zu Hause."
+      ],
+      "translation": [
+        "Check-ups, tartar removal and tips for home care."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Chirurgie",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Patua One 11.5 pt #22474F"
+      ],
+      "source": [
+        "Chirurgie"
+      ],
+      "translation": [
+        "Surgery"
+      ],
+      "style": "Leistung"
+    },
+    {
+      "key": "text/43/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Chirurgie",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Cabin 8.8 pt #5F7175"
+      ],
+      "source": [
+        "Kastrationen und Weichteiloperationen in eigener Praxis."
+      ],
+      "translation": [
+        "Neutering and soft-tissue surgery in our own practice."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Labor und Röntgen",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Patua One 11.5 pt #22474F"
+      ],
+      "source": [
+        "Labor und Röntgen"
+      ],
+      "translation": [
+        "Lab and X-ray"
+      ],
+      "style": "Leistung"
+    },
+    {
+      "key": "text/51/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Labor und Röntgen",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Cabin 8.8 pt #5F7175"
+      ],
+      "source": [
+        "Blutuntersuchungen, Ultraschall und digitales Röntgen."
+      ],
+      "translation": [
+        "Blood tests, ultrasound and digital X-rays."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Ernährung",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Patua One 11.5 pt #22474F"
+      ],
+      "source": [
+        "Ernährung"
+      ],
+      "translation": [
+        "Nutrition"
+      ],
+      "style": "Leistung"
+    },
+    {
+      "key": "text/59/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Ernährung",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Cabin 8.8 pt #5F7175"
+      ],
+      "source": [
+        "Beratung zu Futter und Gewicht – für jedes Lebensalter."
+      ],
+      "translation": [
+        "Advice on food and weight – for every stage of life."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Heimtiere",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Patua One 11.5 pt #22474F"
+      ],
+      "source": [
+        "Heimtiere"
+      ],
+      "translation": [
+        "Small pets"
+      ],
+      "style": "Leistung"
+    },
+    {
+      "key": "text/67/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Leistung Heimtiere",
+      "info": "Mengentext 41.8333×30 mm",
+      "runs": [
+        "Cabin 8.8 pt #5F7175"
+      ],
+      "source": [
+        "Kaninchen, Meerschweinchen und andere kleine Mitbewohner."
+      ],
+      "translation": [
+        "Rabbits, guinea pigs and other small companions."
+      ],
+      "style": "Leistung Text"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Angebot Text",
+      "info": "Mengentext 74×24 mm",
+      "runs": [
+        "Patua One 13 pt #FFFFFF"
+      ],
+      "source": [
+        "Neu in der Familie?"
+      ],
+      "translation": [
+        "New to the family?"
+      ]
+    },
+    {
+      "key": "text/69/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Angebot Text",
+      "info": "Mengentext 74×24 mm",
+      "runs": [
+        "Cabin 9 pt #FFFFFF"
+      ],
+      "source": [
+        "Welpen- und Kätzchen-Sprechstunde: Die erste Beratung ist kostenlos."
+      ],
+      "translation": [
+        "Puppy and kitten consultation: the first visit is free of charge."
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Notfall Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.5 pt fett Sperrung 220 #F08A4B"
+      ],
+      "source": [
+        "NOTFALL"
+      ],
+      "translation": [
+        "EMERGENCY"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Notfall Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 17 pt #22474F"
+      ],
+      "source": [
+        "0900 555 24 24"
+      ],
+      "translation": [
+        "0900 555 24 24"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Notfall Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 8 pt #5F7175"
+      ],
+      "source": [
+        "Rund um die Uhr, CHF 2.50/Min. ab Festnetz"
+      ],
+      "translation": [
+        "Around the clock, CHF 2.50/min. from a landline"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Mo–Fr 8.00–12.00 und 14.00–18.30 · Sa 9.00–12.00"
+      ],
+      "translation": [
+        "Mon–Fri 8:00–12:00 and 14:00–18:30 · Sat 9:00–12:00"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 9 pt #B7D3CF"
+      ],
+      "source": [
+        "Birkenweg 2 · 8999 Seewilen · 044 555 80 60 · tierarzt-birkenhof.ch"
+      ],
+      "translation": [
+        "Birkenweg 2 · 8999 Seewilen · 044 555 80 60 · birkenhof-vet.ch"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Impf-Erinnerung",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 7.8 pt #B7D3CF"
+      ],
+      "source": [
+        "Wir erinnern Sie gerne per SMS an die nächste Impfung – fragen Sie am Empfang."
+      ],
+      "translation": [
+        "We are happy to remind you of the next vaccination by text message – just ask at reception."
+      ]
+    },
+    {
+      "key": "qr/79/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://tierarzt-birkenhof.ch/termin",
+      "translation": "https://birkenhof-vet.ch/appointment"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Flyer",
+      "kind": "name",
+      "page": 1,
+      "source": "Flyer",
+      "translation": "Flyer",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fläche Bild",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche Bild",
+      "translation": "Image area",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hund und Katze",
+      "kind": "name",
+      "page": 1,
+      "source": "Hund und Katze",
+      "translation": "Dog and cat",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Welle",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle",
+      "translation": "Wave",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bildmarke Pfote",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildmarke Pfote",
+      "translation": "Paw logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Ballen",
+      "kind": "name",
+      "page": 1,
+      "source": "Ballen",
+      "translation": "Pad",
+      "info": "Ellipse (7×)"
+    },
+    {
+      "key": "name/Zehe",
+      "kind": "name",
+      "page": 1,
+      "source": "Zehe",
+      "translation": "Toe",
+      "info": "Ellipse (28×)"
+    },
+    {
+      "key": "name/Praxisname",
+      "kind": "name",
+      "page": 1,
+      "source": "Praxisname",
+      "translation": "Practice name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Praxis Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Praxis Zusatz",
+      "translation": "Practice tagline",
+      "info": "Text"
+    },
+    {
+      "key": "names/Titel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Titel {}",
+      "translation": "Title {}",
+      "info": "Namensmuster für 3 Objekte (Titel 1 … Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Lead",
+      "kind": "name",
+      "page": 1,
+      "source": "Lead",
+      "translation": "Lead",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Leistungen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Leistungen",
+      "translation": "Services title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Kreis",
+      "translation": "Icon circle",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Symbol Pfote",
+      "kind": "name",
+      "page": 1,
+      "source": "Symbol Pfote",
+      "translation": "Paw icon",
+      "info": "Gruppe (6×)"
+    },
+    {
+      "key": "name/Leistung Vorsorge und Impfungen",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung Vorsorge und Impfungen",
+      "translation": "Service prevention and vaccinations",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung Zahnpflege",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung Zahnpflege",
+      "translation": "Service dental care",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung Chirurgie",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung Chirurgie",
+      "translation": "Service surgery",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung Labor und Röntgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung Labor und Röntgen",
+      "translation": "Service lab and X-ray",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung Ernährung",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung Ernährung",
+      "translation": "Service nutrition",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leistung Heimtiere",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung Heimtiere",
+      "translation": "Service small pets",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angebot Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot Feld",
+      "translation": "Offer box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Angebot Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebot Text",
+      "translation": "Offer text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfall Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Feld",
+      "translation": "Emergency box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notfall Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Label",
+      "translation": "Emergency label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfall Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Nummer",
+      "translation": "Emergency number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfall Info",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Info",
+      "translation": "Emergency info",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Opening hours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "name/Impf-Erinnerung",
+      "kind": "name",
+      "page": 1,
+      "source": "Impf-Erinnerung",
+      "translation": "Vaccination reminder",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Feld",
+      "translation": "QR box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code",
+      "translation": "QR code",
+      "info": "QR-Code"
+    },
+    {
+      "key": "style/paragraph/Leistung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung",
+      "translation": "Service"
+    },
+    {
+      "key": "style/paragraph/Leistung Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Leistung Text",
+      "translation": "Service text"
+    }
+  ]
+}

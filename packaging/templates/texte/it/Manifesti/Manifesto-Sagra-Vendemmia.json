@@ -1,0 +1,766 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Chilbi-Erntedank.vte",
+  "sourceHash": "b37e347f93948245",
+  "language": "it",
+  "title": {
+    "source": "Plakat Chilbi und Erntedank",
+    "translation": "Manifesto – Sagra della vendemmia"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 17 pt fett Sperrung 380 #F2C14E"
+      ],
+      "source": [
+        "ERNTEDANK · MARKT · LUNAPARK"
+      ],
+      "translation": [
+        "VENDEMMIA · MERCATO · GIOSTRE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 150 pt #FCEFD4"
+      ],
+      "source": [
+        "Chilbi"
+      ],
+      "translation": [
+        "Sagra"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort gross",
+      "info": "Grafiktext",
+      "runs": [
+        "Rye 34 pt Sperrung 500 #F2C14E"
+      ],
+      "source": [
+        "TALWIL"
+      ],
+      "translation": [
+        "RONCHETTO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 26 pt fett Sperrung 120 #FCEFD4"
+      ],
+      "source": [
+        "FREITAG 24. BIS SONNTAG 26. SEPTEMBER"
+      ],
+      "translation": [
+        "DA VENERDÌ 24 A DOMENICA 26 SETTEMBRE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag FREITAG",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 18 pt fett Sperrung 200 #F2C14E"
+      ],
+      "source": [
+        "FREITAG"
+      ],
+      "translation": [
+        "VENERDÌ"
+      ],
+      "style": "Tagestitel"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 18.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "18.00"
+      ],
+      "translation": [
+        "18.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Eröffnung mit Fassanstich",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Eröffnung mit Fassanstich"
+      ],
+      "translation": [
+        "Apertura con spillatura"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 19.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "19.00"
+      ],
+      "translation": [
+        "19.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lunapark und Bahnen",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Lunapark und Bahnen"
+      ],
+      "translation": [
+        "Luna park e giostre"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 21.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "21.00"
+      ],
+      "translation": [
+        "21.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ländlerabend im Festzelt",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Ländlerabend im Festzelt"
+      ],
+      "translation": [
+        "Serata popolare al tendone"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag SAMSTAG",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 18 pt fett Sperrung 200 #F2C14E"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SABATO"
+      ],
+      "style": "Tagestitel"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 10.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "10.00"
+      ],
+      "translation": [
+        "10.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Markt mit 60 Ständen",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Markt mit 60 Ständen"
+      ],
+      "translation": [
+        "Mercato con 60 bancarelle"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "14.00"
+      ],
+      "translation": [
+        "14.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Kinderprogramm",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Kinderprogramm"
+      ],
+      "translation": [
+        "Programma per bambini"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 20.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "20.00"
+      ],
+      "translation": [
+        "20.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Chilbi-Tanz mit DJ Kari",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Chilbi-Tanz mit DJ Kari"
+      ],
+      "translation": [
+        "Gran ballo con DJ Nico"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Tag SONNTAG",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 18 pt fett Sperrung 200 #F2C14E"
+      ],
+      "source": [
+        "SONNTAG"
+      ],
+      "translation": [
+        "DOMENICA"
+      ],
+      "style": "Tagestitel"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 10.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "10.00"
+      ],
+      "translation": [
+        "10.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Erntedank-Gottesdienst",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Erntedank-Gottesdienst"
+      ],
+      "translation": [
+        "Messa del ringraziamento"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "14.00"
+      ],
+      "translation": [
+        "14.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Umzug mit geschmückten Wagen",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Umzug mit geschmückten Wagen"
+      ],
+      "translation": [
+        "Corteo dei carri fioriti"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 16.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt fett #F2C14E"
+      ],
+      "source": [
+        "16.00"
+      ],
+      "translation": [
+        "16.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Verlosung Lebkuchenherzen",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 14 pt #FCEFD4"
+      ],
+      "source": [
+        "Verlosung Lebkuchenherzen"
+      ],
+      "translation": [
+        "Lotteria con ricchi premi"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #A9C3C2"
+      ],
+      "source": [
+        "Festgelände Allmend · Gratisbus ab Bahnhof · Chilbikomitee Talwil · chilbi-talwil.ch"
+      ],
+      "translation": [
+        "Prato della fiera · Bus gratuito dalla stazione · Comitato della sagra · sagra-ronchetto.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Manifesto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Illustration Chilbi",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Chilbi",
+      "translation": "Illustrazione sagra",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf unten",
+      "translation": "Sfumatura in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Sfumatura in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen aussen",
+      "translation": "Cornice esterna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen innen",
+      "translation": "Cornice interna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Riga di testa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern links",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern links",
+      "translation": "Stella sinistra",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Stern rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern rechts",
+      "translation": "Stella destra",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort gross",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort gross",
+      "translation": "Luogo grande",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag FREITAG",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag FREITAG",
+      "translation": "Giorno VENERDÌ",
+      "info": "Text"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zeit {}",
+      "translation": "Ora {}",
+      "info": "Namensmuster für 9 Objekte (Zeit 18.00 … Zeit 16.00); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Eröffnung mit Fassanstich",
+      "kind": "name",
+      "page": 1,
+      "source": "Eröffnung mit Fassanstich",
+      "translation": "Apertura con spillatura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lunapark und Bahnen",
+      "kind": "name",
+      "page": 1,
+      "source": "Lunapark und Bahnen",
+      "translation": "Luna park e giostre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ländlerabend im Festzelt",
+      "kind": "name",
+      "page": 1,
+      "source": "Ländlerabend im Festzelt",
+      "translation": "Serata popolare al tendone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag SAMSTAG",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag SAMSTAG",
+      "translation": "Giorno SABATO",
+      "info": "Text"
+    },
+    {
+      "key": "name/Markt mit 60 Ständen",
+      "kind": "name",
+      "page": 1,
+      "source": "Markt mit 60 Ständen",
+      "translation": "Mercato con 60 bancarelle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kinderprogramm",
+      "kind": "name",
+      "page": 1,
+      "source": "Kinderprogramm",
+      "translation": "Programma per bambini",
+      "info": "Text"
+    },
+    {
+      "key": "name/Chilbi-Tanz mit DJ Kari",
+      "kind": "name",
+      "page": 1,
+      "source": "Chilbi-Tanz mit DJ Kari",
+      "translation": "Gran ballo con DJ Nico",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner 1",
+      "translation": "Separatore 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tag SONNTAG",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag SONNTAG",
+      "translation": "Giorno DOMENICA",
+      "info": "Text"
+    },
+    {
+      "key": "name/Erntedank-Gottesdienst",
+      "kind": "name",
+      "page": 1,
+      "source": "Erntedank-Gottesdienst",
+      "translation": "Messa del ringraziamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Umzug mit geschmückten Wagen",
+      "kind": "name",
+      "page": 1,
+      "source": "Umzug mit geschmückten Wagen",
+      "translation": "Corteo dei carri fioriti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verlosung Lebkuchenherzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlosung Lebkuchenherzen",
+      "translation": "Lotteria con ricchi premi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner 2",
+      "translation": "Separatore 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusslinie",
+      "translation": "Linea a piè di pagina",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Tagestitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tagestitel",
+      "translation": "Titolo giorno"
+    },
+    {
+      "key": "style/paragraph/Programm Zeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Zeit",
+      "translation": "Programma ora"
+    },
+    {
+      "key": "style/paragraph/Programm Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Text",
+      "translation": "Programma testo"
+    }
+  ]
+}

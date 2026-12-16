@@ -49,7 +49,7 @@ public:
     void unpolish(QWidget* widget) override;
 
     // Markierter Text gut lesbar, unabhängig vom Systemstil: kräftiges Blau mit weisser Schrift, im inaktiven
-    // Fenster helles Blau mit dunkler Schrift. Gibt zurück, ob etwas geändert wurde.
+    // Fenster helles Blau mit dunkler Schrift (im dunklen Farbschema gedämpft). Gibt zurück, ob etwas geändert wurde.
     static bool fixSelection(QPalette& palette);
 
     // Breite der Kästchenspalte in solchen Menüs

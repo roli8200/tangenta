@@ -1,0 +1,1733 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Etiketten/Preisschilder-Dorfladen.vte",
+  "sourceHash": "5a87c876f99c9642",
+  "language": "fr",
+  "title": {
+    "source": "Preisschilder Dorfladen",
+    "translation": "Étiquettes de prix – Épicerie de village"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/2/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Bogentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #22262B"
+      ],
+      "source": [
+        "Regaletiketten Dorfladen Vierlinden"
+      ],
+      "translation": [
+        "Étiquettes de rayon – Épicerie des Quatre Tilleuls"
+      ]
+    },
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Bogenhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt #6B7177"
+      ],
+      "source": [
+        "Bogen A4 · 8 Schilder 95 × 64 mm · an den Linien schneiden"
+      ],
+      "translation": [
+        "Feuille A4 · 8 étiquettes 95 × 64 mm · découper le long des lignes"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "GEMÜSE"
+      ],
+      "translation": [
+        "LÉGUMES"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Rüebli Bundware"
+      ],
+      "translation": [
+        "Carottes en botte"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Hof Sonnmatt, Talwiese"
+      ],
+      "translation": [
+        "Ferme du Clos-Soleil, Prélaz"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #22262B"
+      ],
+      "source": [
+        "2.90"
+      ],
+      "translation": [
+        "2.90"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #22262B"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro Bund"
+      ],
+      "translation": [
+        "la botte"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "ca. 500 g · 100 g = –.58"
+      ],
+      "translation": [
+        "env. 500 g · 100 g = –.58"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Badge Text",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7.5 pt fett Sperrung 80 #3F7D3A"
+      ],
+      "source": [
+        "REGIONAL"
+      ],
+      "translation": [
+        "RÉGIONAL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "KÄSE"
+      ],
+      "translation": [
+        "FROMAGE"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Bergkäse rezent"
+      ],
+      "translation": [
+        "Fromage de montagne corsé"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Alpkäserei Hinterberg, 9 Monate gereift"
+      ],
+      "translation": [
+        "Alpage des Combes, affiné 9 mois"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #22262B"
+      ],
+      "source": [
+        "4.20"
+      ],
+      "translation": [
+        "4.20"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #22262B"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro 100 g"
+      ],
+      "translation": [
+        "les 100 g"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "1 kg = 42.00"
+      ],
+      "translation": [
+        "1 kg = 42.00"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Badge Text",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7.5 pt fett Sperrung 80 #D9A21B"
+      ],
+      "source": [
+        "BIO"
+      ],
+      "translation": [
+        "BIO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "BROT"
+      ],
+      "translation": [
+        "PAIN"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Dinkel-Ruchbrot"
+      ],
+      "translation": [
+        "Pain bis à l’épeautre"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Backstube Vierlinden, täglich frisch"
+      ],
+      "translation": [
+        "Boulangerie des Quatre Tilleuls, frais du jour"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #22262B"
+      ],
+      "source": [
+        "5.40"
+      ],
+      "translation": [
+        "5.40"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #22262B"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro Stück 500 g"
+      ],
+      "translation": [
+        "la pièce de 500 g"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "100 g = 1.08"
+      ],
+      "translation": [
+        "100 g = 1.08"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Badge Text",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7.5 pt fett Sperrung 80 #9A5B2E"
+      ],
+      "source": [
+        "HAUSGEMACHT"
+      ],
+      "translation": [
+        "FAIT MAISON"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "AKTION · FLEISCH"
+      ],
+      "translation": [
+        "ACTION · VIANDE"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Bauernbratwurst"
+      ],
+      "translation": [
+        "Saucisse de campagne"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Metzgerei Brunnenhof, Schweizer Fleisch"
+      ],
+      "translation": [
+        "Boucherie de la Fontaine, viande suisse"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #D7262E"
+      ],
+      "source": [
+        "3.60"
+      ],
+      "translation": [
+        "3.60"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #D7262E"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro Stück 130 g"
+      ],
+      "translation": [
+        "la pièce de 130 g"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "100 g = 2.77"
+      ],
+      "translation": [
+        "100 g = 2.77"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "statt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt #6B7177"
+      ],
+      "source": [
+        "statt"
+      ],
+      "translation": [
+        "au lieu de"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Alter Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 15 pt fett #6B7177"
+      ],
+      "source": [
+        "4.50"
+      ],
+      "translation": [
+        "4.50"
+      ]
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "GETRÄNKE"
+      ],
+      "translation": [
+        "BOISSONS"
+      ]
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Süssmost naturtrüb"
+      ],
+      "translation": [
+        "Jus de pomme non filtré"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Mosterei am Bach, 100 % Apfel"
+      ],
+      "translation": [
+        "Pressoir du Ruisseau, 100 % pomme"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #22262B"
+      ],
+      "source": [
+        "3.20"
+      ],
+      "translation": [
+        "3.20"
+      ]
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #22262B"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro Flasche 1 l"
+      ],
+      "translation": [
+        "la bouteille de 1 l"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "1 l = 3.20 · zzgl. Depot –.30"
+      ],
+      "translation": [
+        "1 l = 3.20 · plus consigne –.30"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Badge Text",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7.5 pt fett Sperrung 80 #2C5D8A"
+      ],
+      "source": [
+        "REGIONAL"
+      ],
+      "translation": [
+        "RÉGIONAL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "VORRAT"
+      ],
+      "translation": [
+        "ÉPICERIE"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Blütenhonig cremig"
+      ],
+      "translation": [
+        "Miel de fleurs crémeux"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Imkerei Lindengut, Talwiese"
+      ],
+      "translation": [
+        "Rucher des Tilleuls, Prélaz"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #22262B"
+      ],
+      "source": [
+        "12.80"
+      ],
+      "translation": [
+        "12.80"
+      ]
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #22262B"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro Glas 500 g"
+      ],
+      "translation": [
+        "le pot de 500 g"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "100 g = 2.56"
+      ],
+      "translation": [
+        "100 g = 2.56"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "AKTION · GEMÜSE"
+      ],
+      "translation": [
+        "ACTION · PRIMEURS"
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Äpfel Gala"
+      ],
+      "translation": [
+        "Pommes Gala"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Obsthof Rainacker, Klasse I"
+      ],
+      "translation": [
+        "Verger du Rain, classe I"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #D7262E"
+      ],
+      "source": [
+        "3.95"
+      ],
+      "translation": [
+        "3.95"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #D7262E"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro kg"
+      ],
+      "translation": [
+        "le kg"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "100 g = –.40"
+      ],
+      "translation": [
+        "100 g = –.40"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "statt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt #6B7177"
+      ],
+      "source": [
+        "statt"
+      ],
+      "translation": [
+        "au lieu de"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Alter Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 15 pt fett #6B7177"
+      ],
+      "source": [
+        "4.90"
+      ],
+      "translation": [
+        "4.90"
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9.5 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "VORRAT"
+      ],
+      "translation": [
+        "ÉPICERIE"
+      ]
+    },
+    {
+      "key": "text/114/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Laden",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "DORFLADEN VIERLINDEN"
+      ],
+      "translation": [
+        "ÉPICERIE DES QUATRE TILLEULS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/115/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Produkt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 17 pt fett #22262B"
+      ],
+      "source": [
+        "Hörnli Hartweizen"
+      ],
+      "translation": [
+        "Cornettes au blé dur"
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Herkunft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.2 pt #6B7177"
+      ],
+      "source": [
+        "Mühle Talwiese, 100 % Schweizer Getreide"
+      ],
+      "translation": [
+        "Moulin de Prélaz, 100 % céréales suisses"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 46 pt fett #22262B"
+      ],
+      "source": [
+        "2.80"
+      ],
+      "translation": [
+        "2.80"
+      ]
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Währung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 9 pt fett #22262B"
+      ],
+      "source": [
+        "CHF"
+      ],
+      "translation": [
+        "CHF"
+      ]
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.8 pt #22262B"
+      ],
+      "source": [
+        "pro Beutel 500 g"
+      ],
+      "translation": [
+        "le sachet de 500 g"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6 pt #6B7177"
+      ],
+      "source": [
+        "Grundpreis"
+      ],
+      "translation": [
+        "Prix de base"
+      ]
+    },
+    {
+      "key": "text/122/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Grundpreis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7 pt fett #22262B"
+      ],
+      "source": [
+        "100 g = –.56"
+      ],
+      "translation": [
+        "100 g = –.56"
+      ]
+    },
+    {
+      "key": "text/124/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Badge Text",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 7.5 pt fett Sperrung 80 #5E4B8B"
+      ],
+      "source": [
+        "BIO"
+      ],
+      "translation": [
+        "BIO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 6.5 pt #6B7177"
+      ],
+      "source": [
+        "Preise inkl. MwSt. · Preisstand [DD].[MM].[YYYY] · Texte, Preise und Farben frei anpassbar"
+      ],
+      "translation": [
+        "Prix TVA incluse · état au [DD].[MM].[YYYY] · textes, prix et couleurs librement modifiables"
+      ],
+      "placeholders": [
+        "[DD]",
+        "[MM]",
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Bogentitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogentitel",
+      "translation": "Titre de la planche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bogenhinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenhinweis",
+      "translation": "Remarque planche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schild Rüebli Bundware",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Rüebli Bundware",
+      "translation": "Étiquette Carottes en botte",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Grund",
+      "translation": "Fond",
+      "info": "Rechteck (8×)"
+    },
+    {
+      "key": "name/Kategorieband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorieband",
+      "translation": "Bandeau catégorie",
+      "info": "Rechteck (8×)"
+    },
+    {
+      "key": "name/Kategorie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie",
+      "translation": "Catégorie",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Laden",
+      "kind": "name",
+      "page": 1,
+      "source": "Laden",
+      "translation": "Magasin",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Produkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Produkt",
+      "translation": "Produit",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Herkunft",
+      "kind": "name",
+      "page": 1,
+      "source": "Herkunft",
+      "translation": "Provenance",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Prix",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Währung",
+      "kind": "name",
+      "page": 1,
+      "source": "Währung",
+      "translation": "Monnaie",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Einheit",
+      "kind": "name",
+      "page": 1,
+      "source": "Einheit",
+      "translation": "Unité",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve (8×)"
+    },
+    {
+      "key": "name/Grundpreis Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Grundpreis Titel",
+      "translation": "Titre prix de base",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Grundpreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Grundpreis",
+      "translation": "Prix de base",
+      "info": "Text (8×)"
+    },
+    {
+      "key": "name/Badge",
+      "kind": "name",
+      "page": 1,
+      "source": "Badge",
+      "translation": "Pastille",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Badge Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Badge Text",
+      "translation": "Texte pastille",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Schild Bergkäse rezent",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Bergkäse rezent",
+      "translation": "Étiquette Fromage de montagne corsé",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schild Dinkel-Ruchbrot",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Dinkel-Ruchbrot",
+      "translation": "Étiquette Pain bis à l'épeautre",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schild Bauernbratwurst",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Bauernbratwurst",
+      "translation": "Étiquette Saucisse de campagne",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Preisfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Preisfeld",
+      "translation": "Encadré prix",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/statt",
+      "kind": "name",
+      "page": 1,
+      "source": "statt",
+      "translation": "Au lieu de",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Alter Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Alter Preis",
+      "translation": "Ancien prix",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Streichung",
+      "kind": "name",
+      "page": 1,
+      "source": "Streichung",
+      "translation": "Biffure",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Schild Süssmost naturtrüb",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Süssmost naturtrüb",
+      "translation": "Étiquette Jus de pomme non filtré",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schild Blütenhonig cremig",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Blütenhonig cremig",
+      "translation": "Étiquette Miel de fleurs crémeux",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schild Äpfel Gala",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Äpfel Gala",
+      "translation": "Étiquette Pommes Gala",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schild Hörnli Hartweizen",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Hörnli Hartweizen",
+      "translation": "Étiquette Cornettes au blé dur",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schnittlinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinien",
+      "translation": "Lignes de coupe",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text"
+    }
+  ]
+}

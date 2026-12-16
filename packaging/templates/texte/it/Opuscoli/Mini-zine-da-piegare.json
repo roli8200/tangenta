@@ -1,0 +1,1576 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Mini-Zine-Faltheft.vte",
+ "sourceHash": "bd9e81c9fa3cf7e9",
+ "language": "it",
+ "title": {
+  "source": "Mini-Zine zum Falten",
+  "translation": "Mini-zine da piegare (8 pagine da un foglio)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Titel",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Anton 19 pt #2b59c3"
+   ],
+   "source": [
+    "RAUS AUFS"
+   ],
+   "translation": [
+    "TUTTI"
+   ],
+   "style": "Titel Heft"
+  },
+  {
+   "key": "text/3/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Titel",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Anton 19 pt #ff5c8a"
+   ],
+   "source": [
+    "VELO!"
+   ],
+   "translation": [
+    "IN SELLA!"
+   ],
+   "style": "Titel Heft rosa"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 61.25×8 mm",
+   "runs": [
+    "Space Mono 5.8 pt #1e2a55"
+   ],
+   "source": [
+    "4 Touren rund um den See · Zine Nr. 3"
+   ],
+   "translation": [
+    "4 giri attorno al lago · Zine n. 3"
+   ],
+   "style": "Klein"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Seitentitel",
+   "info": "Mengentext 39.25×16 mm",
+   "runs": [
+    "Anton 20 pt #2b59c3"
+   ],
+   "source": [
+    "Hallo!"
+   ],
+   "translation": [
+    "Ciao!"
+   ],
+   "style": "Seitentitel"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Einleitung",
+   "info": "Mengentext 61.25×50 mm",
+   "runs": [
+    "Space Mono 6.6 pt #1e2a55"
+   ],
+   "source": [
+    "Dieses Heft passt in jede Trikottasche. Darin: vier Halbtagestouren zwischen 18 und 42 km, alle mit Badestelle, Beizli und Bahnhof in der Nähe – falls die Beine streiken."
+   ],
+   "translation": [
+    "Questo libretto sta in ogni tasca della maglia. Dentro: quattro giri di mezza giornata tra 18 e 42 km, tutti con un posto per il bagno, un grotto e una stazione vicino – se le gambe cedono."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/8/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Einleitung",
+   "info": "Mengentext 61.25×50 mm",
+   "runs": [
+    "Space Mono 6.6 pt #1e2a55"
+   ],
+   "source": [
+    "Gefahren wird ohne Hetze. Wer zuerst oben ist, wartet und geniesst die Aussicht."
+   ],
+   "translation": [
+    "Si pedala senza fretta. Chi arriva in cima per primo aspetta e si gode il panorama."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Gruss",
+   "info": "Mengentext 61.25×10 mm",
+   "runs": [
+    "Space Mono 6.6 pt fett #ff5c8a"
+   ],
+   "source": [
+    "— Euer Velotreff Uferweg"
+   ],
+   "translation": [
+    "— Il vostro Velo Club Lungolago"
+   ],
+   "style": "Gruss"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "SEEUFER-RUNDE"
+   ],
+   "translation": [
+    "GIRO DELLE RIVE"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "18 km · 120 Hm · leicht"
+   ],
+   "translation": [
+    "18 km · 120 m di salita · facile"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Badestelle"
+   ],
+   "translation": [
+    "Spiaggia"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Strandbad"
+   ],
+   "translation": [
+    "Lido"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Flach am Wasser entlang, durch zwei Fischerdörfer und das Schilfgebiet. Badestelle beim Bootssteg, Glace im Strandbad."
+   ],
+   "translation": [
+    "In piano lungo l’acqua, attraverso due villaggi di pescatori e il canneto. Bagno al pontile, gelato al lido."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "ÜBER DEN HÜGELZUG"
+   ],
+   "translation": [
+    "SULLA COLLINA"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "31 km · 420 Hm · mittel"
+   ],
+   "translation": [
+    "31 km · 420 m di salita · medio"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Aussichtsturm"
+   ],
+   "translation": [
+    "Torre panoramica"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Waldhütte"
+   ],
+   "translation": [
+    "Capanna nel bosco"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Ein kräftiger Anstieg durch den Wald, oben Aussicht bis zu den Alpen. Rast beim Aussichtsturm, dann eine lange Abfahrt zum See."
+   ],
+   "translation": [
+    "Una salita impegnativa nel bosco, in cima vista fino alle Alpi. Sosta alla torre panoramica, poi una lunga discesa verso il lago."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "ZUM MOORWEIHER"
+   ],
+   "translation": [
+    "ALLO STAGNO"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "24 km · 150 Hm · leicht"
+   ],
+   "translation": [
+    "24 km · 150 m di salita · facile"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Vogelturm"
+   ],
+   "translation": [
+    "Osservatorio"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Steg"
+   ],
+   "translation": [
+    "Pontile"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Auf ruhigen Flurwegen ins Naturschutzgebiet. Vögel beobachten, Füsse ins Wasser und mit Rückenwind zurück."
+   ],
+   "translation": [
+    "Su tranquille strade di campagna fino alla riserva naturale. Uccelli, piedi in acqua e ritorno col vento a favore."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "OBSTGARTEN-SCHLAUFE"
+   ],
+   "translation": [
+    "ANELLO DEI FRUTTETI"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "42 km · 380 Hm · mittel"
+   ],
+   "translation": [
+    "42 km · 380 m di salita · medio"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Hofladen"
+   ],
+   "translation": [
+    "Fattoria"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Brunnen"
+   ],
+   "translation": [
+    "Fontana"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Durch Weiler und Obstgärten, Halt im Hofladen für Süssmost und Käse. Am schönsten im September."
+   ],
+   "translation": [
+    "Tra frazioni e frutteti, sosta in fattoria per succo di mela e formaggio. Più bello a settembre."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Seitentitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 15 pt #2b59c3"
+   ],
+   "source": [
+    "WAS MIT MUSS"
+   ],
+   "translation": [
+    "DA PORTARE"
+   ],
+   "style": "Seitentitel klein"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Flickzeug und Pumpe"
+   ],
+   "translation": [
+    "Kit riparazione e pompa"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Trinkflasche"
+   ],
+   "translation": [
+    "Borraccia"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Regenjacke"
+   ],
+   "translation": [
+    "Giacca antipioggia"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Znüni und Früchte"
+   ],
+   "translation": [
+    "Spuntino e frutta"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Velolicht"
+   ],
+   "translation": [
+    "Luci per la bici"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Badetuch"
+   ],
+   "translation": [
+    "Asciugamano"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Velokarte"
+   ],
+   "translation": [
+    "Cartina ciclabile"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Gute Laune"
+   ],
+   "translation": [
+    "Buonumore"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Schlusstitel",
+   "info": "Mengentext 61.25×14 mm",
+   "runs": [
+    "Anton 17 pt #ff5c8a"
+   ],
+   "source": [
+    "GUTE FAHRT!"
+   ],
+   "translation": [
+    "BUONA PEDALATA!"
+   ],
+   "style": "Seitentitel rosa"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Impressum",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Space Mono 5.8 pt #1e2a55"
+   ],
+   "source": [
+    "Velotreff Uferweg · Treffpunkt jeden Samstag, 9 Uhr, beim Bootshaus."
+   ],
+   "translation": [
+    "Velo Club Lungolago · Ritrovo ogni sabato alle 9 alla rimessa delle barche."
+   ],
+   "style": "Impressum"
+  },
+  {
+   "key": "text/98/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Impressum",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Space Mono 5.8 pt #1e2a55"
+   ],
+   "source": [
+    "velotreff-uferweg.ch · Zum Kopieren und Weitergeben."
+   ],
+   "translation": [
+    "veloclub-lungolago.ch · Da copiare e passare ad altri."
+   ],
+   "style": "Impressum"
+  },
+  {
+   "key": "qr/99/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "QR-Code",
+   "info": "QR-Code (url): url",
+   "source": "https://velotreff-uferweg.ch/touren",
+   "translation": "https://veloclub-lungolago.ch/giri"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "QR-Hinweis",
+   "info": "Mengentext 46.25×9 mm",
+   "runs": [
+    "Space Mono 5.4 pt #2b59c3"
+   ],
+   "source": [
+    "Alle Touren als GPS-Datei"
+   ],
+   "translation": [
+    "Tutti i giri in formato GPS"
+   ],
+   "style": "QR-Hinweis"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Anleitung Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Anton 26 pt #2b59c3"
+   ],
+   "source": [
+    "SO FALTEST DU DEIN ZINE"
+   ],
+   "translation": [
+    "COME PIEGARE LA TUA ZINE"
+   ]
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Anleitung Einleitung",
+   "info": "Mengentext 200×10 mm",
+   "runs": [
+    "Space Mono 8 pt #1e2a55"
+   ],
+   "source": [
+    "Seite 1 auf A4 drucken (quer, Grösse 100 %). Du brauchst eine Schere und fünf Minuten."
+   ],
+   "translation": [
+    "Stampa la pagina 1 su A4 (orizzontale, scala 100 %). Ti servono le forbici e cinque minuti."
+   ],
+   "style": "Anleitung Text"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 1",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Bogen quer hinlegen, Bilder nach oben. Längs in der Mitte falten und wieder öffnen."
+   ],
+   "translation": [
+    "Metti il foglio in orizzontale, immagini verso l’alto. Piegalo a metà per il lungo e riaprilo."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 2",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Quer in der Mitte falten, dann beide Enden zum Mittelfalz: acht Felder. Wieder öffnen."
+   ],
+   "translation": [
+    "Piegalo a metà per il largo, poi porta le due estremità alla piega centrale: otto riquadri. Riaprilo."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 3",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Quer zur Hälfte falten und vom Falz aus entlang der gestrichelten Linie bis zum nächsten Falz schneiden."
+   ],
+   "translation": [
+    "Piegalo a metà per il largo e taglia dalla piega lungo la linea tratteggiata fino alla piega successiva."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 4",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Öffnen und wieder längs falten, die Bilder aussen."
+   ],
+   "translation": [
+    "Riaprilo e piegalo di nuovo per il lungo, immagini all’esterno."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 5",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Die Enden zusammenschieben: Der Schlitz öffnet sich zu einem Kreuz."
+   ],
+   "translation": [
+    "Spingi le estremità l’una verso l’altra: il taglio si apre a croce."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 6",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Alle Seiten um den Umschlag legen. Fertig ist dein Heft!"
+   ],
+   "translation": [
+    "Piega tutte le pagine attorno alla copertina. Il tuo libretto è pronto!"
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 7.2 pt #5b3f9e"
+   ],
+   "source": [
+    "Tipp: Mit dickerem Papier (100 g/m²) wird das Heft stabiler."
+   ],
+   "translation": [
+    "Consiglio: con carta più spessa (100 g/m²) il libretto è più robusto."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Druckbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Druckbogen",
+   "translation": "Foglio di stampa",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Heftseiten",
+   "kind": "name",
+   "page": 1,
+   "source": "Heftseiten",
+   "translation": "Pagine del libretto",
+   "info": "Ebene"
+  },
+  {
+   "key": "names/Heftseite {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Heftseite {}",
+   "translation": "Pagina del libretto {}",
+   "info": "Namensmuster für 8 Objekte (Heftseite 1 … Heftseite 8); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Titelbild Velostrasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelbild Velostrasse",
+   "translation": "Immagine di copertina strada",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Sole",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Seitentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitentitel",
+   "translation": "Titolo di pagina",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einleitung",
+   "translation": "Introduzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 1,
+   "source": "Gruss",
+   "translation": "Saluto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numero di pagina",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Tournummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Tournummer",
+   "translation": "Numero del giro",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Tourtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tourtitel",
+   "translation": "Titolo del giro",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kennzahlen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahlen",
+   "translation": "Dati principali",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kartenfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Kartenfeld",
+   "translation": "Area mappa",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/See",
+   "kind": "name",
+   "page": 1,
+   "source": "See",
+   "translation": "Lago",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Route",
+   "kind": "name",
+   "page": 1,
+   "source": "Route",
+   "translation": "Percorso",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Halt",
+   "kind": "name",
+   "page": 1,
+   "source": "Halt",
+   "translation": "Sosta",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Halt Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Halt Name",
+   "translation": "Nome sosta",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Start",
+   "kind": "name",
+   "page": 1,
+   "source": "Start",
+   "translation": "Partenza",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Start innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Start innen",
+   "translation": "Partenza interno",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Höhenprofil",
+   "kind": "name",
+   "page": 1,
+   "source": "Höhenprofil",
+   "translation": "Profilo altimetrico",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Tourtext",
+   "kind": "name",
+   "page": 1,
+   "source": "Tourtext",
+   "translation": "Testo del giro",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Casella",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Packliste",
+   "kind": "name",
+   "page": 1,
+   "source": "Packliste",
+   "translation": "Lista da portare",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Bild Picknick",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Picknick",
+   "translation": "Immagine picnic",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Velo am See",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Velo am See",
+   "translation": "Immagine bici sul lago",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Schlusstitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlusstitel",
+   "translation": "Titolo finale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Impressum",
+   "kind": "name",
+   "page": 1,
+   "source": "Impressum",
+   "translation": "Colophon",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code",
+   "translation": "Codice QR",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR-Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Hinweis",
+   "translation": "Nota QR",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Ebene, Kurve (2×)"
+  },
+  {
+   "key": "name/Schere",
+   "kind": "name",
+   "page": 1,
+   "source": "Schere",
+   "translation": "Forbici",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Anello",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Klinge",
+   "kind": "name",
+   "page": 1,
+   "source": "Klinge",
+   "translation": "Lama",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Linee guida (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Linea di piega",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Bogenrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenrand",
+   "translation": "Bordo del foglio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Faltanleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Faltanleitung",
+   "translation": "Istruzioni di piegatura",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 2,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Anleitung Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung Titel",
+   "translation": "Titolo istruzioni",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anleitung Einleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung Einleitung",
+   "translation": "Introduzione istruzioni",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrittnummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Schrittnummer",
+   "translation": "Numero del passo",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Schrittnummer Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Schrittnummer Text",
+   "translation": "Testo numero del passo",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "names/Skizze {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Skizze {}",
+   "translation": "Schizzo {}",
+   "info": "Namensmuster für 6 Objekte (Skizze 1 … Skizze 6); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bogen",
+   "translation": "Foglio",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Falz",
+   "kind": "name",
+   "page": 2,
+   "source": "Falz",
+   "translation": "Piega",
+   "info": "Kurve (9×)"
+  },
+  {
+   "key": "name/Pfeil",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeil",
+   "translation": "Freccia",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeilspitze",
+   "translation": "Punta della freccia",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "names/Schritt {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Schritt {}",
+   "translation": "Passo {}",
+   "info": "Namensmuster für 6 Objekte (Schritt 1 … Schritt 6); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Falzkante",
+   "kind": "name",
+   "page": 2,
+   "source": "Falzkante",
+   "translation": "Bordo piegato",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schnitt",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnitt",
+   "translation": "Taglio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Schlitz",
+   "kind": "name",
+   "page": 2,
+   "source": "Schlitz",
+   "translation": "Fessura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kreuz",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreuz",
+   "translation": "Croce",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeil links",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeil links",
+   "translation": "Freccia sinistra",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeil rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeil rechts",
+   "translation": "Freccia destra",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Heft hinten",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft hinten",
+   "translation": "Libretto dietro",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft",
+   "translation": "Libretto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft Bild",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft Bild",
+   "translation": "Immagine libretto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft Titel",
+   "translation": "Titolo libretto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft Zeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft Zeile",
+   "translation": "Riga libretto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tipp",
+   "kind": "name",
+   "page": 2,
+   "source": "Tipp",
+   "translation": "Consiglio",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Titel Heft",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel Heft",
+   "translation": "Titolo libretto"
+  },
+  {
+   "key": "style/paragraph/Titel Heft rosa",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel Heft rosa",
+   "translation": "Titolo libretto rosa"
+  },
+  {
+   "key": "style/paragraph/Klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Klein",
+   "translation": "Piccolo"
+  },
+  {
+   "key": "style/paragraph/Seitentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel",
+   "translation": "Titolo di pagina"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Testo"
+  },
+  {
+   "key": "style/paragraph/Gruss",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gruss",
+   "translation": "Saluto"
+  },
+  {
+   "key": "style/paragraph/Tournummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tournummer",
+   "translation": "Numero del giro"
+  },
+  {
+   "key": "style/paragraph/Tourtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tourtitel",
+   "translation": "Titolo del giro"
+  },
+  {
+   "key": "style/paragraph/Kennzahlen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzahlen",
+   "translation": "Dati principali"
+  },
+  {
+   "key": "style/paragraph/Tourtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tourtext",
+   "translation": "Testo del giro"
+  },
+  {
+   "key": "style/paragraph/Seitentitel klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel klein",
+   "translation": "Titolo di pagina piccolo"
+  },
+  {
+   "key": "style/paragraph/Liste",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Liste",
+   "translation": "Elenco"
+  },
+  {
+   "key": "style/paragraph/Seitentitel rosa",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel rosa",
+   "translation": "Titolo di pagina rosa"
+  },
+  {
+   "key": "style/paragraph/Impressum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Impressum",
+   "translation": "Colophon"
+  },
+  {
+   "key": "style/paragraph/QR-Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "QR-Hinweis",
+   "translation": "Nota QR"
+  },
+  {
+   "key": "style/paragraph/Anleitung Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Anleitung Text",
+   "translation": "Testo istruzioni"
+  },
+  {
+   "key": "style/paragraph/Schrittnummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schrittnummer",
+   "translation": "Numero del passo"
+  },
+  {
+   "key": "style/paragraph/Schritt Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Text",
+   "translation": "Testo del passo"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl",
+   "translation": "Numero di pagina"
+  },
+  {
+   "key": "style/paragraph/Halt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Halt",
+   "translation": "Sosta"
+  },
+  {
+   "key": "style/paragraph/Halt rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Halt rechts",
+   "translation": "Sosta a destra"
+  },
+  {
+   "key": "style/paragraph/Halt Mitte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Halt Mitte",
+   "translation": "Sosta al centro"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl 2",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl 2",
+   "translation": "Numero di pagina 2"
+  }
+ ]
+}

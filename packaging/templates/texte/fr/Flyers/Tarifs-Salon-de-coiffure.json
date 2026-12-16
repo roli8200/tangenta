@@ -1,0 +1,713 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Preisliste-Coiffeur.vte",
+  "sourceHash": "b51a5f05ab86b046",
+  "language": "fr",
+  "title": {
+    "source": "Preisliste Coiffeur / Salon",
+    "translation": "Tarifs – Salon de coiffure"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Termin Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost SemiBold 7.5 pt Sperrung 250 #FFFFFF"
+      ],
+      "source": [
+        "TERMIN BUCHEN"
+      ],
+      "translation": [
+        "RENDEZ-VOUS"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Termin Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Bodoni Moda 15 pt #FFFFFF"
+      ],
+      "source": [
+        "031 742 18 56"
+      ],
+      "translation": [
+        "027 555 18 56"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Termin online",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 7.5 pt #FFFFFF"
+      ],
+      "source": [
+        "oder online auf"
+      ],
+      "translation": [
+        "ou en ligne sur"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Termin Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost SemiBold 8 pt #FFFFFF"
+      ],
+      "source": [
+        "haarwerk-lindenhof.ch"
+      ],
+      "translation": [
+        "latelier-coiffure.ch"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Salon",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost SemiBold 8.5 pt Sperrung 380 #A95C43"
+      ],
+      "source": [
+        "HAARWERK LINDENHOF"
+      ],
+      "translation": [
+        "L’ATELIER COIFFURE"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bodoni Moda 44 pt kursiv #2A2523"
+      ],
+      "source": [
+        "Preisliste"
+      ],
+      "translation": [
+        "Tarifs"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Gültigkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 8.5 pt #7C736C"
+      ],
+      "source": [
+        "Gültig ab 1. Januar [YYYY]"
+      ],
+      "translation": [
+        "Valable dès le 1er janvier [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Bodoni Moda 15 pt kursiv #A95C43"
+      ],
+      "source": [
+        "Damen"
+      ],
+      "translation": [
+        "Femmes"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Waschen, Schneiden, Föhnen\tab 89.–"
+      ],
+      "translation": [
+        "Shampooing, coupe, brushing\tdès 89.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Waschen, Föhnen oder Glätten\tab 52.–"
+      ],
+      "translation": [
+        "Shampooing, brushing ou lissage\tdès 52.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Hochsteckfrisur\tab 95.–"
+      ],
+      "translation": [
+        "Chignon\tdès 95.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Pflegeritual mit Kopfmassage\t28.–"
+      ],
+      "translation": [
+        "Rituel de soin et massage crânien\t28.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Bodoni Moda 15 pt kursiv #A95C43"
+      ],
+      "source": [
+        "Herren"
+      ],
+      "translation": [
+        "Hommes"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/13/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Waschen, Schneiden, Styling\t58.–"
+      ],
+      "translation": [
+        "Shampooing, coupe, coiffage\t58.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Maschinenschnitt\t36.–"
+      ],
+      "translation": [
+        "Coupe à la tondeuse\t36.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Bart trimmen und pflegen\t24.–"
+      ],
+      "translation": [
+        "Taille et soin de la barbe\t24.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Bodoni Moda 15 pt kursiv #A95C43"
+      ],
+      "source": [
+        "Farbe"
+      ],
+      "translation": [
+        "Couleur"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/13/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Ansatzfarbe\tab 72.–"
+      ],
+      "translation": [
+        "Coloration des racines\tdès 72.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/11",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Ganzfarbe\tab 96.–"
+      ],
+      "translation": [
+        "Coloration complète\tdès 96.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/12",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Strähnen, Balayage\tab 130.–"
+      ],
+      "translation": [
+        "Mèches, balayage\tdès 130.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/13",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Glanztönung\t45.–"
+      ],
+      "translation": [
+        "Patine brillance\t45.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/14",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Bodoni Moda 15 pt kursiv #A95C43"
+      ],
+      "source": [
+        "Kinder bis 12 Jahre"
+      ],
+      "translation": [
+        "Enfants jusqu’à 12 ans"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/13/15",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Schneiden\t32.–"
+      ],
+      "translation": [
+        "Coupe\t32.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/16",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 10 pt #2A2523"
+      ],
+      "source": [
+        "Schneiden mit Waschen und Föhnen\t42.–"
+      ],
+      "translation": [
+        "Coupe avec shampooing et brushing\t42.–"
+      ],
+      "style": "Preiszeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/17",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Preise",
+      "info": "Mengentext 108×192 mm",
+      "runs": [
+        "Jost 7.5 pt kursiv #7C736C"
+      ],
+      "source": [
+        "Alle Preise in Franken inkl. MWST. Preise für Farbe je nach Haarlänge."
+      ],
+      "translation": [
+        "Tous les prix en francs, TVA incluse. Prix des colorations selon la longueur des cheveux."
+      ],
+      "style": "Hinweis"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Adresse",
+      "info": "Mengentext 54×12 mm",
+      "runs": [
+        "Jost 7.5 pt #2A2523"
+      ],
+      "source": [
+        "Lindenhofgasse 3"
+      ],
+      "translation": [
+        "Rue du Grand-Pont 3"
+      ]
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Adresse",
+      "info": "Mengentext 54×12 mm",
+      "runs": [
+        "Jost 7.5 pt #2A2523"
+      ],
+      "source": [
+        "3999 Bergmatt"
+      ],
+      "translation": [
+        "1950 Sion"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Öffnungszeiten",
+      "info": "Mengentext 54×12 mm",
+      "runs": [
+        "Jost 7.5 pt #2A2523"
+      ],
+      "source": [
+        "Di–Fr 8.30–18.30 Uhr"
+      ],
+      "translation": [
+        "ma–ve 8 h 30–18 h 30"
+      ]
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Preisliste",
+      "object": "Öffnungszeiten",
+      "info": "Mengentext 54×12 mm",
+      "runs": [
+        "Jost 7.5 pt #2A2523"
+      ],
+      "source": [
+        "Sa 8.00–15.00 Uhr"
+      ],
+      "translation": [
+        "sa 8 h–15 h"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Preisliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Preisliste",
+      "translation": "Tarifs",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Salon",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Salon",
+      "translation": "Photo salon",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Termin-Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin-Kasten",
+      "translation": "Encadré rendez-vous",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Termin Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Titel",
+      "translation": "Titre rendez-vous",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Telefon",
+      "translation": "Téléphone rendez-vous",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin online",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin online",
+      "translation": "Rendez-vous en ligne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Web",
+      "translation": "Site rendez-vous",
+      "info": "Text"
+    },
+    {
+      "key": "name/Salon",
+      "kind": "name",
+      "page": 1,
+      "source": "Salon",
+      "translation": "Salon",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gültigkeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Gültigkeit",
+      "translation": "Validité",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie oben",
+      "translation": "Ligne haut",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Preise",
+      "kind": "name",
+      "page": 1,
+      "source": "Preise",
+      "translation": "Prix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie unten",
+      "translation": "Ligne bas",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Horaires",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kategorie",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kategorie",
+      "translation": "Catégorie"
+    },
+    {
+      "key": "style/paragraph/Preiszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Preiszeile",
+      "translation": "Ligne de prix"
+    },
+    {
+      "key": "style/paragraph/Hinweis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Hinweis",
+      "translation": "Remarque"
+    }
+  ]
+}

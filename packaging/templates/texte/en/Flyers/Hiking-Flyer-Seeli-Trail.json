@@ -1,0 +1,1622 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Wanderflyer-Seeli-Weg.vte",
+  "sourceHash": "d64915d890757c88",
+  "language": "en",
+  "title": {
+    "source": "Wanderflyer mit Routenskizze",
+    "translation": "Hiking flyer with route map"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.5 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "ARVENAU TOURISMUS"
+      ],
+      "translation": [
+        "ARVENAU TOURISM"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Ziel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.5 pt fett #1E2624"
+      ],
+      "source": [
+        "Alp Grüebli"
+      ],
+      "translation": [
+        "Alp Grüebli"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.5 pt fett #1E2624"
+      ],
+      "source": [
+        "1 h 20"
+      ],
+      "translation": [
+        "1 h 20"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Ziel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.5 pt fett #1E2624"
+      ],
+      "source": [
+        "Arvenseeli"
+      ],
+      "translation": [
+        "Arvenseeli"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.5 pt fett #1E2624"
+      ],
+      "source": [
+        "2 h 05"
+      ],
+      "translation": [
+        "2 h 05"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Ziel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.5 pt fett #1E2624"
+      ],
+      "source": [
+        "Arvenau"
+      ],
+      "translation": [
+        "Arvenau"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zeit 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 9.5 pt fett #1E2624"
+      ],
+      "source": [
+        "3 h 15"
+      ],
+      "translation": [
+        "3 h 15"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Schild Art",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6 pt #1E2624"
+      ],
+      "source": [
+        "Wanderweg"
+      ],
+      "translation": [
+        "Hiking trail"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 11 pt fett Sperrung 60 #F4C300"
+      ],
+      "source": [
+        "Rundwanderung"
+      ],
+      "translation": [
+        "Circular hike"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 34 pt #FFFFFF"
+      ],
+      "source": [
+        "Seeli-Weg"
+      ],
+      "translation": [
+        "Seeli Trail"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Lead",
+      "info": "Mengentext 124×16 mm",
+      "runs": [
+        "Ubuntu 8.6 pt #DDE7E2"
+      ],
+      "source": [
+        "Vom Dorf über blühende Alpweiden zum stillen Arvenseeli und über das Chänzeli zurück – eine aussichtsreiche Runde für Familien und Geniesser."
+      ],
+      "translation": [
+        "From the village across flowering alpine pastures to the quiet Arvenseeli and back via the Chänzeli – a scenic loop for families and nature lovers."
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wert Strecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 14 pt #F4C300"
+      ],
+      "source": [
+        "9,8 km"
+      ],
+      "translation": [
+        "9.8 km"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bezeichnung Strecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #BFD1CA"
+      ],
+      "source": [
+        "Strecke"
+      ],
+      "translation": [
+        "Distance"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wert Auf- und Abstieg",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 14 pt #F4C300"
+      ],
+      "source": [
+        "620 m"
+      ],
+      "translation": [
+        "620 m"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bezeichnung Auf- und Abstieg",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #BFD1CA"
+      ],
+      "source": [
+        "Auf- und Abstieg"
+      ],
+      "translation": [
+        "Ascent and descent"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wert Wanderzeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 14 pt #F4C300"
+      ],
+      "source": [
+        "3 h 15"
+      ],
+      "translation": [
+        "3 h 15"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bezeichnung Wanderzeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #BFD1CA"
+      ],
+      "source": [
+        "Wanderzeit"
+      ],
+      "translation": [
+        "Walking time"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wert Bergwanderweg",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 14 pt #F4C300"
+      ],
+      "source": [
+        "T2"
+      ],
+      "translation": [
+        "T2"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Bezeichnung Bergwanderweg",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #BFD1CA"
+      ],
+      "source": [
+        "Bergwanderweg"
+      ],
+      "translation": [
+        "Mountain trail"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fuss 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Route, GPX-Track und Fahrplan:"
+      ],
+      "translation": [
+        "Route, GPX track and timetable:"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Fuss 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.5 pt #CFE0D9"
+      ],
+      "source": [
+        "arvenau-tourismus.ch/seeliweg · 033 555 18 90"
+      ],
+      "translation": [
+        "arvenau-tourism.ch/seeli-trail · 033 555 18 90"
+      ]
+    },
+    {
+      "key": "qr/34/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "QR Route",
+      "info": "QR-Code (url): url",
+      "source": "https://arvenau-tourismus.ch/seeliweg",
+      "translation": "https://arvenau-tourism.ch/seeli-trail"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Skizze Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 17 pt #1D3B33"
+      ],
+      "source": [
+        "Routenskizze"
+      ],
+      "translation": [
+        "Route map"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Skizze Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 7.5 pt #5D6662"
+      ],
+      "source": [
+        "Seeli-Weg · Rundwanderung"
+      ],
+      "translation": [
+        "Seeli Trail · circular hike"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "See Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6 pt kursiv #3E6E80"
+      ],
+      "source": [
+        "Arvenseeli"
+      ],
+      "translation": [
+        "Arvenseeli"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Dorf Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt fett #1E2624"
+      ],
+      "source": [
+        "Arvenau"
+      ],
+      "translation": [
+        "Arvenau"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Name Alp",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6 pt #1E2624"
+      ],
+      "source": [
+        "Alp Grüebli"
+      ],
+      "translation": [
+        "Alp Grüebli"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Name Chänzeli",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6 pt #1E2624"
+      ],
+      "source": [
+        "Chänzeli"
+      ],
+      "translation": [
+        "Chänzeli"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Nord",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt fett #1E2624"
+      ],
+      "source": [
+        "N"
+      ],
+      "translation": [
+        "N"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Massstab Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5.5 pt #1E2624"
+      ],
+      "source": [
+        "500 m"
+      ],
+      "translation": [
+        "500 m"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Hinweis Skizze",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt kursiv #5D6662"
+      ],
+      "source": [
+        "Skizze ohne Gewähr"
+      ],
+      "translation": [
+        "Sketch map, no guarantee"
+      ]
+    },
+    {
+      "key": "text/89/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Legende 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #5D6662"
+      ],
+      "source": [
+        "Seeli-Weg"
+      ],
+      "translation": [
+        "Seeli Trail"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Legende 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #5D6662"
+      ],
+      "source": [
+        "Wegpunkt"
+      ],
+      "translation": [
+        "Waypoint"
+      ]
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Legende 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #5D6662"
+      ],
+      "source": [
+        "See"
+      ],
+      "translation": [
+        "Lake"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Legende 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 6.5 pt #5D6662"
+      ],
+      "source": [
+        "Wald"
+      ],
+      "translation": [
+        "Forest"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Profil Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 11 pt #1D3B33"
+      ],
+      "source": [
+        "Höhenprofil"
+      ],
+      "translation": [
+        "Elevation profile"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Höhe 1200",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "1200"
+      ],
+      "translation": [
+        "1200"
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Höhe 1400",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "1400"
+      ],
+      "translation": [
+        "1400"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Höhe 1600",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "1600"
+      ],
+      "translation": [
+        "1600"
+      ]
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "km 0",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "0 km"
+      ],
+      "translation": [
+        "0 km"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "km 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "2 km"
+      ],
+      "translation": [
+        "2 km"
+      ]
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "km 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "4 km"
+      ],
+      "translation": [
+        "4 km"
+      ]
+    },
+    {
+      "key": "text/119/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "km 6",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "6 km"
+      ],
+      "translation": [
+        "6 km"
+      ]
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "km 8",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "8 km"
+      ],
+      "translation": [
+        "8 km"
+      ]
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "km 9.8",
+      "info": "Grafiktext",
+      "runs": [
+        "Ubuntu 5 pt #5D6662"
+      ],
+      "source": [
+        "9,8 km"
+      ],
+      "translation": [
+        "9.8 km"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/123/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Patua One 11 pt #1D3B33"
+      ],
+      "source": [
+        "Wegpunkte"
+      ],
+      "translation": [
+        "Waypoints"
+      ]
+    },
+    {
+      "key": "cell/124/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle B1",
+      "source": "Arvenau, Dorfplatz",
+      "translation": "Arvenau, village square"
+    },
+    {
+      "key": "cell/124/0/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle C1",
+      "source": "1180 m",
+      "translation": "1180 m"
+    },
+    {
+      "key": "cell/124/0/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle D1",
+      "source": "0:00",
+      "translation": "0:00"
+    },
+    {
+      "key": "cell/124/0/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle E1",
+      "source": "Bus, Parkplatz",
+      "translation": "Bus, car park"
+    },
+    {
+      "key": "cell/124/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle B2",
+      "source": "Alp Grüebli",
+      "translation": "Alp Grüebli"
+    },
+    {
+      "key": "cell/124/1/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle C2",
+      "source": "1520 m",
+      "translation": "1520 m"
+    },
+    {
+      "key": "cell/124/1/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle D2",
+      "source": "1:20",
+      "translation": "1:20"
+    },
+    {
+      "key": "cell/124/1/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle E2",
+      "source": "Alpbeizli, Käse",
+      "translation": "Alpine café, cheese"
+    },
+    {
+      "key": "cell/124/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle B3",
+      "source": "Arvenseeli",
+      "translation": "Arvenseeli"
+    },
+    {
+      "key": "cell/124/2/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle C3",
+      "source": "1745 m",
+      "translation": "1745 m"
+    },
+    {
+      "key": "cell/124/2/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle D3",
+      "source": "2:05",
+      "translation": "2:05"
+    },
+    {
+      "key": "cell/124/2/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle E3",
+      "source": "Rastplatz, Feuerstelle",
+      "translation": "Rest area, fire pit"
+    },
+    {
+      "key": "cell/124/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle B4",
+      "source": "Chänzeli",
+      "translation": "Chänzeli"
+    },
+    {
+      "key": "cell/124/3/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle C4",
+      "source": "1690 m",
+      "translation": "1690 m"
+    },
+    {
+      "key": "cell/124/3/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle D4",
+      "source": "2:30",
+      "translation": "2:30"
+    },
+    {
+      "key": "cell/124/3/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle E4",
+      "source": "Aussichtspunkt",
+      "translation": "Viewpoint"
+    },
+    {
+      "key": "cell/124/4/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle B5",
+      "source": "Arvenau, Dorfplatz",
+      "translation": "Arvenau, village square"
+    },
+    {
+      "key": "cell/124/4/2",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle C5",
+      "source": "1180 m",
+      "translation": "1180 m"
+    },
+    {
+      "key": "cell/124/4/3",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle D5",
+      "source": "3:15",
+      "translation": "3:15"
+    },
+    {
+      "key": "cell/124/4/4",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wegpunkt Tabelle",
+      "info": "Tabellenzelle E5",
+      "source": "Ziel",
+      "translation": "Finish"
+    },
+    {
+      "key": "text/129/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Hinweis Text",
+      "info": "Mengentext 112×8 mm",
+      "runs": [
+        "Ubuntu 6.8 pt fett #1E2624",
+        "Ubuntu 6.8 pt #1E2624"
+      ],
+      "source": [
+        "Gute Schuhe, Regenschutz und Getränke mitnehmen. ",
+        "Alpbeizli Grüebli Juni bis September offen. Notruf 144."
+      ],
+      "translation": [
+        "Bring good shoes, rain gear and drinks. ",
+        "The Grüebli alpine café is open from June to September. Emergency 144."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Bergsee",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Bergsee",
+      "translation": "Mountain lake photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Sender",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wegweiser",
+      "kind": "name",
+      "page": 1,
+      "source": "Wegweiser",
+      "translation": "Signpost",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schild",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild",
+      "translation": "Sign",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Ziel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Ziel {}",
+      "translation": "Destination {}",
+      "info": "Namensmuster für 3 Objekte (Ziel 1 … Ziel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zeit {}",
+      "translation": "Time {}",
+      "info": "Namensmuster für 3 Objekte (Zeit 1 … Zeit 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Schild Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Fuss",
+      "translation": "Sign plate",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schild Art",
+      "kind": "name",
+      "page": 1,
+      "source": "Schild Art",
+      "translation": "Sign type",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lead",
+      "kind": "name",
+      "page": 1,
+      "source": "Lead",
+      "translation": "Lead",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Strecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Strecke",
+      "translation": "Value distance",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Strecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Bezeichnung Strecke",
+      "translation": "Label distance",
+      "info": "Text"
+    },
+    {
+      "key": "names/Trenner {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Trenner {}",
+      "translation": "Divider {}",
+      "info": "Namensmuster für 3 Objekte (Trenner 1 … Trenner 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wert Auf- und Abstieg",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Auf- und Abstieg",
+      "translation": "Value ascent and descent",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Auf- und Abstieg",
+      "kind": "name",
+      "page": 1,
+      "source": "Bezeichnung Auf- und Abstieg",
+      "translation": "Label ascent and descent",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Wanderzeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Wanderzeit",
+      "translation": "Value walking time",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Wanderzeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Bezeichnung Wanderzeit",
+      "translation": "Label walking time",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Bergwanderweg",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Bergwanderweg",
+      "translation": "Value mountain trail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Bergwanderweg",
+      "kind": "name",
+      "page": 1,
+      "source": "Bezeichnung Bergwanderweg",
+      "translation": "Label mountain trail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fuss 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss 1",
+      "translation": "Footer 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss 2",
+      "translation": "Footer 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Route",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Route",
+      "translation": "QR route",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Skizze Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Skizze Titel",
+      "translation": "Map title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Skizze Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Skizze Untertitel",
+      "translation": "Map subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Routenskizze",
+      "kind": "name",
+      "page": 2,
+      "source": "Routenskizze",
+      "translation": "Route map",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte Grund",
+      "translation": "Map background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Höhenlinie {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Höhenlinie {}",
+      "translation": "Contour line {}",
+      "info": "Namensmuster für 10 Objekte (Höhenlinie 1-1 … Höhenlinie 2-5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Arvenseeli",
+      "kind": "name",
+      "page": 2,
+      "source": "Arvenseeli",
+      "translation": "Arvenseeli",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/See Name",
+      "kind": "name",
+      "page": 2,
+      "source": "See Name",
+      "translation": "Lake name",
+      "info": "Text"
+    },
+    {
+      "key": "names/Wald {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Wald {}",
+      "translation": "Forest {}",
+      "info": "Namensmuster für 11 Objekte (Wald 1 … Wald 11); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Haus {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Haus {}",
+      "translation": "House {}",
+      "info": "Namensmuster für 5 Objekte (Haus 1 … Haus 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Dorf Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Dorf Name",
+      "translation": "Village name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Route Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Route Grund",
+      "translation": "Route base",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Route",
+      "kind": "name",
+      "page": 2,
+      "source": "Route",
+      "translation": "Route",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Wegpunkt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Wegpunkt {}",
+      "translation": "Waypoint {}",
+      "info": "Namensmuster für 4 Objekte (Wegpunkt 1 … Wegpunkt 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Nummer {}",
+      "translation": "Number {}",
+      "info": "Namensmuster für 4 Objekte (Nummer 1 … Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Name Alp",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Alp",
+      "translation": "Alp name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Chänzeli",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Chänzeli",
+      "translation": "Chänzeli name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nordpfeil",
+      "kind": "name",
+      "page": 2,
+      "source": "Nordpfeil",
+      "translation": "North arrow",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Nord",
+      "kind": "name",
+      "page": 2,
+      "source": "Nord",
+      "translation": "North",
+      "info": "Text"
+    },
+    {
+      "key": "name/Massstab",
+      "kind": "name",
+      "page": 2,
+      "source": "Massstab",
+      "translation": "Scale bar",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Massstab Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Massstab Text",
+      "translation": "Scale text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Skizze",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Skizze",
+      "translation": "Map note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Route",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Route",
+      "translation": "Legend route",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Legende {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Legende {}",
+      "translation": "Legend {}",
+      "info": "Namensmuster für 4 Objekte (Legende 1 … Legende 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Legende Punkt",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Punkt",
+      "translation": "Legend point",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende See",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende See",
+      "translation": "Legend lake",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Wald",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende Wald",
+      "translation": "Legend forest",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Profil Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Profil Titel",
+      "translation": "Profile title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Höhenprofil",
+      "kind": "name",
+      "page": 2,
+      "source": "Höhenprofil",
+      "translation": "Elevation profile",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Profil Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Profil Grund",
+      "translation": "Profile background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Raster {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Raster {}",
+      "translation": "Grid {}",
+      "info": "Namensmuster für 3 Objekte (Raster 1200 … Raster 1600); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Höhe {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Höhe {}",
+      "translation": "Altitude {}",
+      "info": "Namensmuster für 3 Objekte (Höhe 1200 … Höhe 1600); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Profil Fläche",
+      "kind": "name",
+      "page": 2,
+      "source": "Profil Fläche",
+      "translation": "Profile area",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Profil Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Profil Linie",
+      "translation": "Profile line",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Profil Punkt {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Profil Punkt {}",
+      "translation": "Profile point {}",
+      "info": "Namensmuster für 5 Objekte (Profil Punkt 1 … Profil Punkt 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Profil Nr {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Profil Nr {}",
+      "translation": "Profile no {}",
+      "info": "Namensmuster für 5 Objekte (Profil Nr 1 … Profil Nr 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/km {}",
+      "kind": "names",
+      "page": 2,
+      "source": "km {}",
+      "translation": "km {}",
+      "info": "Namensmuster für 6 Objekte (km 0 … km 9.8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wegpunkte Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Wegpunkte Titel",
+      "translation": "Waypoints title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wegpunkt Tabelle",
+      "kind": "name",
+      "page": 2,
+      "source": "Wegpunkt Tabelle",
+      "translation": "Waypoint table",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Hinweis Kasten",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Kasten",
+      "translation": "Note box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Symbol Uhr",
+      "kind": "name",
+      "page": 2,
+      "source": "Symbol Uhr",
+      "translation": "Clock icon",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Uhr Ring",
+      "kind": "name",
+      "page": 2,
+      "source": "Uhr Ring",
+      "translation": "Clock ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeiger",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiger",
+      "translation": "Hands",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Hinweis Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis Text",
+      "translation": "Note text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Hinweis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Hinweis",
+      "translation": "Note"
+    }
+  ]
+}

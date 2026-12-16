@@ -1,0 +1,1033 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Haushalt/Putzplan-WG.vte",
+  "sourceHash": "c6cbcc34d850d77b",
+  "language": "en",
+  "title": {
+    "source": "Putzplan für WG und Familie",
+    "translation": "Cleaning schedule (shared flat / family)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 34 pt fett #33403F"
+      ],
+      "source": [
+        "Putzplan"
+      ],
+      "translation": [
+        "Cleaning schedule"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt #7D8A88"
+      ],
+      "source": [
+        "WG Lindenhof  ·  Woche vom ____________ bis ____________"
+      ],
+      "translation": [
+        "Lindenhof flatshare  ·  Week from ____________ to ____________"
+      ]
+    },
+    {
+      "key": "cell/6/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A1",
+      "source": "Bereich",
+      "translation": "Area"
+    },
+    {
+      "key": "cell/6/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B1",
+      "source": "Aufgabe",
+      "translation": "Task"
+    },
+    {
+      "key": "cell/6/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C1",
+      "source": "Wie oft",
+      "translation": "How often"
+    },
+    {
+      "key": "cell/6/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D1",
+      "source": "Wer",
+      "translation": "Who"
+    },
+    {
+      "key": "cell/6/0/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E1",
+      "source": "Mo",
+      "translation": "Mon"
+    },
+    {
+      "key": "cell/6/0/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F1",
+      "source": "Di",
+      "translation": "Tue"
+    },
+    {
+      "key": "cell/6/0/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G1",
+      "source": "Mi",
+      "translation": "Wed"
+    },
+    {
+      "key": "cell/6/0/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H1",
+      "source": "Do",
+      "translation": "Thu"
+    },
+    {
+      "key": "cell/6/0/8",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle I1",
+      "source": "Fr",
+      "translation": "Fri"
+    },
+    {
+      "key": "cell/6/0/9",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle J1",
+      "source": "Sa",
+      "translation": "Sat"
+    },
+    {
+      "key": "cell/6/0/10",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle K1",
+      "source": "So",
+      "translation": "Sun"
+    },
+    {
+      "key": "cell/6/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A2",
+      "source": "Küche",
+      "translation": "Kitchen"
+    },
+    {
+      "key": "cell/6/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B2",
+      "source": "Abwaschen, Ablagen abwischen",
+      "translation": "Wash up, wipe counters"
+    },
+    {
+      "key": "cell/6/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C2",
+      "source": "täglich",
+      "translation": "daily"
+    },
+    {
+      "key": "cell/6/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D2",
+      "source": "alle",
+      "translation": "all"
+    },
+    {
+      "key": "cell/6/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B3",
+      "source": "Herd, Spüle und Fronten reinigen",
+      "translation": "Clean hob, sink and fronts"
+    },
+    {
+      "key": "cell/6/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C3",
+      "source": "2× pro Woche",
+      "translation": "twice a week"
+    },
+    {
+      "key": "cell/6/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D3",
+      "source": "Lea",
+      "translation": "Lea"
+    },
+    {
+      "key": "cell/6/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A4",
+      "source": "Bad",
+      "translation": "Bathroom"
+    },
+    {
+      "key": "cell/6/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B4",
+      "source": "WC und Lavabo putzen",
+      "translation": "Clean toilet and washbasin"
+    },
+    {
+      "key": "cell/6/3/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C4",
+      "source": "2× pro Woche",
+      "translation": "twice a week"
+    },
+    {
+      "key": "cell/6/3/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D4",
+      "source": "Jonas",
+      "translation": "Jonas"
+    },
+    {
+      "key": "cell/6/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B5",
+      "source": "Dusche, Spiegel, Handtücher wechseln",
+      "translation": "Shower, mirror, change towels"
+    },
+    {
+      "key": "cell/6/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C5",
+      "source": "wöchentlich",
+      "translation": "weekly"
+    },
+    {
+      "key": "cell/6/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D5",
+      "source": "Jonas",
+      "translation": "Jonas"
+    },
+    {
+      "key": "cell/6/5/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A6",
+      "source": "Wohnen",
+      "translation": "Living"
+    },
+    {
+      "key": "cell/6/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B6",
+      "source": "Staubsaugen in allen Räumen",
+      "translation": "Vacuum all rooms"
+    },
+    {
+      "key": "cell/6/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C6",
+      "source": "wöchentlich",
+      "translation": "weekly"
+    },
+    {
+      "key": "cell/6/5/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D6",
+      "source": "Mira",
+      "translation": "Mira"
+    },
+    {
+      "key": "cell/6/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B7",
+      "source": "Böden feucht wischen",
+      "translation": "Mop the floors"
+    },
+    {
+      "key": "cell/6/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C7",
+      "source": "wöchentlich",
+      "translation": "weekly"
+    },
+    {
+      "key": "cell/6/6/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D7",
+      "source": "Mira",
+      "translation": "Mira"
+    },
+    {
+      "key": "cell/6/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B8",
+      "source": "Abstauben, Pflanzen giessen",
+      "translation": "Dust, water the plants"
+    },
+    {
+      "key": "cell/6/7/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C8",
+      "source": "wöchentlich",
+      "translation": "weekly"
+    },
+    {
+      "key": "cell/6/7/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D8",
+      "source": "Tim",
+      "translation": "Tim"
+    },
+    {
+      "key": "cell/6/8/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A9",
+      "source": "Allgemein",
+      "translation": "General"
+    },
+    {
+      "key": "cell/6/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B9",
+      "source": "Kehricht und Kompost rausstellen",
+      "translation": "Put out rubbish and compost"
+    },
+    {
+      "key": "cell/6/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C9",
+      "source": "Di + Fr",
+      "translation": "Tue + Fri"
+    },
+    {
+      "key": "cell/6/8/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D9",
+      "source": "Tim",
+      "translation": "Tim"
+    },
+    {
+      "key": "cell/6/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B10",
+      "source": "Altpapier, Glas, PET entsorgen",
+      "translation": "Recycle paper, glass, PET"
+    },
+    {
+      "key": "cell/6/9/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C10",
+      "source": "alle 2 Wochen",
+      "translation": "every 2 weeks"
+    },
+    {
+      "key": "cell/6/9/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D10",
+      "source": "Lea",
+      "translation": "Lea"
+    },
+    {
+      "key": "cell/6/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B11",
+      "source": "Einkaufsliste und Vorräte prüfen",
+      "translation": "Check shopping list and supplies"
+    },
+    {
+      "key": "cell/6/10/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C11",
+      "source": "wöchentlich",
+      "translation": "weekly"
+    },
+    {
+      "key": "cell/6/10/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D11",
+      "source": "alle",
+      "translation": "all"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #33403F"
+      ],
+      "source": [
+        "Wer ist dran? – Rotation über vier Wochen"
+      ],
+      "translation": [
+        "Whose turn is it? – Four-week rotation"
+      ]
+    },
+    {
+      "key": "cell/8/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle B1",
+      "source": "Küche",
+      "translation": "Kitchen"
+    },
+    {
+      "key": "cell/8/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle C1",
+      "source": "Bad",
+      "translation": "Bathroom"
+    },
+    {
+      "key": "cell/8/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle D1",
+      "source": "Wohnen",
+      "translation": "Living"
+    },
+    {
+      "key": "cell/8/0/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle E1",
+      "source": "Allgemein",
+      "translation": "General"
+    },
+    {
+      "key": "cell/8/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle A2",
+      "source": "Woche 1",
+      "translation": "Week 1"
+    },
+    {
+      "key": "cell/8/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle B2",
+      "source": "Lea",
+      "translation": "Lea"
+    },
+    {
+      "key": "cell/8/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle C2",
+      "source": "Jonas",
+      "translation": "Jonas"
+    },
+    {
+      "key": "cell/8/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle D2",
+      "source": "Mira",
+      "translation": "Mira"
+    },
+    {
+      "key": "cell/8/1/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle E2",
+      "source": "Tim",
+      "translation": "Tim"
+    },
+    {
+      "key": "cell/8/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle A3",
+      "source": "Woche 2",
+      "translation": "Week 2"
+    },
+    {
+      "key": "cell/8/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle B3",
+      "source": "Jonas",
+      "translation": "Jonas"
+    },
+    {
+      "key": "cell/8/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle C3",
+      "source": "Mira",
+      "translation": "Mira"
+    },
+    {
+      "key": "cell/8/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle D3",
+      "source": "Tim",
+      "translation": "Tim"
+    },
+    {
+      "key": "cell/8/2/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle E3",
+      "source": "Lea",
+      "translation": "Lea"
+    },
+    {
+      "key": "cell/8/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle A4",
+      "source": "Woche 3",
+      "translation": "Week 3"
+    },
+    {
+      "key": "cell/8/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle B4",
+      "source": "Mira",
+      "translation": "Mira"
+    },
+    {
+      "key": "cell/8/3/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle C4",
+      "source": "Tim",
+      "translation": "Tim"
+    },
+    {
+      "key": "cell/8/3/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle D4",
+      "source": "Lea",
+      "translation": "Lea"
+    },
+    {
+      "key": "cell/8/3/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle E4",
+      "source": "Jonas",
+      "translation": "Jonas"
+    },
+    {
+      "key": "cell/8/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle A5",
+      "source": "Woche 4",
+      "translation": "Week 4"
+    },
+    {
+      "key": "cell/8/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle B5",
+      "source": "Tim",
+      "translation": "Tim"
+    },
+    {
+      "key": "cell/8/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle C5",
+      "source": "Lea",
+      "translation": "Lea"
+    },
+    {
+      "key": "cell/8/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle D5",
+      "source": "Jonas",
+      "translation": "Jonas"
+    },
+    {
+      "key": "cell/8/4/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Rotation",
+      "info": "Tabellenzelle E5",
+      "source": "Mira",
+      "translation": "Mira"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Monatlich Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Comfortaa 11 pt fett #33403F"
+      ],
+      "source": [
+        "Einmal im Monat"
+      ],
+      "translation": [
+        "Once a month"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Kühlschrank ausräumen und auswischen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.8 pt #33403F"
+      ],
+      "source": [
+        "Kühlschrank ausräumen und auswischen"
+      ],
+      "translation": [
+        "Empty and wipe out the fridge"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Backofen und Mikrowelle reinigen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.8 pt #33403F"
+      ],
+      "source": [
+        "Backofen und Mikrowelle reinigen"
+      ],
+      "translation": [
+        "Clean oven and microwave"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Bettwäsche wechseln, Matratzen lüften",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.8 pt #33403F"
+      ],
+      "source": [
+        "Bettwäsche wechseln, Matratzen lüften"
+      ],
+      "translation": [
+        "Change bedding, air mattresses"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Fenster und Storen putzen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.8 pt #33403F"
+      ],
+      "source": [
+        "Fenster und Storen putzen"
+      ],
+      "translation": [
+        "Clean windows and blinds"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Entkalken: Wasserkocher, Duschkopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.8 pt #33403F"
+      ],
+      "source": [
+        "Entkalken: Wasserkocher, Duschkopf"
+      ],
+      "translation": [
+        "Descale kettle and shower head"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Putzplan",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt #7D8A88"
+      ],
+      "source": [
+        "Erledigt? Einfach abhaken. Wer tauscht, trägt es selbst ein – und der Wochenplan hängt am Kühlschrank."
+      ],
+      "translation": [
+        "Done? Just tick it off. If you swap, write it in yourself – and the weekly plan goes on the fridge."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Putzplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Putzplan",
+      "translation": "Cleaning schedule",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aquarell Putzutensilien",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell Putzutensilien",
+      "translation": "Watercolour cleaning supplies",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wochenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochenplan",
+      "translation": "Weekly plan",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Rotation Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Rotation Titel",
+      "translation": "Rotation title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rotation",
+      "kind": "name",
+      "page": 1,
+      "source": "Rotation",
+      "translation": "Rotation",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Monatlich Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Monatlich Kasten",
+      "translation": "Monthly box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Monatlich Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Monatlich Titel",
+      "translation": "Monthly title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen",
+      "translation": "Checkbox",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Kühlschrank ausräumen und auswischen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kühlschrank ausräumen und auswischen",
+      "translation": "Empty and wipe out the fridge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Backofen und Mikrowelle reinigen",
+      "kind": "name",
+      "page": 1,
+      "source": "Backofen und Mikrowelle reinigen",
+      "translation": "Clean oven and microwave",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bettwäsche wechseln, Matratzen lüften",
+      "kind": "name",
+      "page": 1,
+      "source": "Bettwäsche wechseln, Matratzen lüften",
+      "translation": "Change bedding, air mattresses",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fenster und Storen putzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Fenster und Storen putzen",
+      "translation": "Clean windows and blinds",
+      "info": "Text"
+    },
+    {
+      "key": "name/Entkalken: Wasserkocher, Duschkopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Entkalken: Wasserkocher, Duschkopf",
+      "translation": "Descale kettle and shower head",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    }
+  ]
+}

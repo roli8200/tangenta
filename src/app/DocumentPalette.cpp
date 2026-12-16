@@ -1,6 +1,9 @@
 #include "DocumentPalette.h"
+#include "Editor.h"
+#include "Theme.h"
 
 #include "ColorDialog.h"
+#include "CiCascade.h"
 #include "ColorPalette.h"
 #include "Document.h"
 #include "DrawObject.h"
@@ -63,11 +66,14 @@ QList<Color> DocumentPalette::colorsOf(const QList<const DrawObject*>& objects)
     };
     for (const DrawObject* o : objects) {
         const Style& st = o->style();
-        if (st.fill.type == Fill::Type::Solid)
-            add(st.fill.color);
-        else if (st.fill.isGradient())
-            for (const GradientStop& s : st.fill.stops)
-                add(s.color);
+        // Nur sichtbare Füllungen: bei Text mit eigenen Zeichenfarben (oder leerem Text) wirkt sie nicht
+        if (ci::fillVisible(*o)) {
+            if (st.fill.type == Fill::Type::Solid)
+                add(st.fill.color);
+            else if (st.fill.isGradient())
+                for (const GradientStop& s : st.fill.stops)
+                    add(s.color);
+        }
         if (st.stroke)
             add(*st.stroke);
         if (const auto* t = dynamic_cast<const TextObject*>(o))
@@ -142,6 +148,20 @@ void DocumentPalette::newColor()
         addOwnColor(*c);
 }
 
+void DocumentPalette::setLockedColors(const QList<std::pair<Color, QString>>& locked)
+{
+    m_locked = locked;
+    update();
+}
+
+QString DocumentPalette::lockedBy(const Color& color) const
+{
+    for (const auto& [c, by] : m_locked)
+        if (c.r == color.r && c.g == color.g && c.b == color.b)
+            return by;
+    return {};
+}
+
 QMenu* DocumentPalette::contextMenu(int index)
 {
     auto* menu = new QMenu(this);
@@ -161,7 +181,7 @@ QMenu* DocumentPalette::contextMenu(int index)
     if (index >= 1 && index <= m_own.size()) {
         menu->addSeparator();
         const int at = index;
-        menu->addAction(icon(QStringLiteral("color-models")), tr("Farbe &bearbeiten …"), this, [this, at] {
+        QAction* edit = menu->addAction(icon(QStringLiteral("color-models")), tr("Farbe &bearbeiten …"), this, [this, at] {
             if (at > m_own.size())
                 return;
             if (const std::optional<Color> c = ColorDialog::getColor(this, tr("Farbe der Dokumentpalette"), m_own[at - 1])) {
@@ -170,7 +190,15 @@ QMenu* DocumentPalette::contextMenu(int index)
                 emit ownColorsChanged(own);
             }
         });
-        menu->addAction(icon(QStringLiteral("fx-clear")), tr("Aus der Palette &entfernen"), this, [this, at] { removeOwnColor(at); });
+        QAction* remove = menu->addAction(icon(QStringLiteral("fx-clear")), tr("Aus der Palette &entfernen"), this, [this, at] { removeOwnColor(at); });
+        // Durch das CI gesperrte Farbe (ROKA 07.12.2026): ausgegraut mit dem Grund
+        if (const QString by = lockedBy(m_own[at - 1]); !by.isEmpty()) {
+            menu->setToolTipsVisible(true);
+            for (QAction* a : {edit, remove}) {
+                a->setEnabled(false);
+                a->setToolTip(Editor::ciLockedText(by));
+            }
+        }
     } else if (index > m_own.size()) {
         menu->addSeparator();
         const Color c = *colorAt(index);
@@ -228,19 +256,25 @@ void DocumentPalette::paintEvent(QPaintEvent*)
     // «+»: neue Farbe
     const QRectF add = QRectF(addButton()).adjusted(0.5, 0.5, -0.5, -0.5);
     if (m_hoverAdd) {
-        p.setPen(QColor(0x7f, 0xb0, 0xe0));
-        p.setBrush(QColor(0xe8, 0xf1, 0xfb));
+        p.setPen(theme::pick(QColor(0x7f, 0xb0, 0xe0), theme::color(theme::Ui::HoverBorder)));
+        p.setBrush(theme::pick(QColor(0xe8, 0xf1, 0xfb), theme::color(theme::Ui::Hover)));
         p.drawRoundedRect(add, 3, 3);
     }
-    p.setPen(QPen(QColor(87, 87, 87), 1.6));
+    p.setPen(QPen(theme::pick(QColor(87, 87, 87), QColor(0xc8, 0xcc, 0xd2)), 1.6));
     const QPointF c = add.center();
     p.drawLine(QPointF(c.x() - 4.5, c.y()), QPointF(c.x() + 4.5, c.y()));
     p.drawLine(QPointF(c.x(), c.y() - 4.5), QPointF(c.x(), c.y() + 4.5));
     p.setRenderHint(QPainter::Antialiasing, false);
     paintSwatch(p, cellRect(0), std::nullopt, m_hover == 0);
     const int last = std::min(count() - 1, m_first + visibleCount());
-    for (int i = m_first + 1; i <= last; ++i)
+    for (int i = m_first + 1; i <= last; ++i) {
         paintSwatch(p, cellRect(i), colorAt(i), m_hover == i);
+        // Schloss an gesperrten CI-Farben
+        if (i <= int(m_own.size()) && !lockedBy(m_own[i - 1]).isEmpty()) {
+            const QRect r = cellRect(i);
+            p.drawPixmap(QRect(r.right() - 7, r.bottom() - 7, 8, 8), icon(QStringLiteral("lock")).pixmap(16, 16));
+        }
+    }
     // Trennstrich zwischen eigenen und vorkommenden Farben
     if (!m_own.isEmpty() && !m_used.isEmpty() && m_first < int(m_own.size()) && int(m_own.size()) + 1 <= last) {
         const int x = cellRect(int(m_own.size()) + 1).left() - GroupGap / 2 - 1;

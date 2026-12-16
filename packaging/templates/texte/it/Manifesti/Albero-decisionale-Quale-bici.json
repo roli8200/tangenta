@@ -1,0 +1,918 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Entscheidungsbaum-Velo.vte",
+ "sourceHash": "c72c72d03362917a",
+ "language": "it",
+ "title": {
+  "source": "Entscheidungsbaum «Welches Velo passt zu dir?»",
+  "translation": "Albero decisionale – Quale bici fa per te?"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Titel Schatten",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 60 pt #f47c20"
+   ],
+   "source": [
+    "Welches Velo passt zu dir?"
+   ],
+   "translation": [
+    "Quale bici fa per te?"
+   ]
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 60 pt #2364aa"
+   ],
+   "source": [
+    "Welches Velo passt zu dir?"
+   ],
+   "translation": [
+    "Quale bici fa per te?"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 12 pt #1b2f4f"
+   ],
+   "source": [
+    "Folge den Pfeilen – in wenigen Fragen zu deinem Traumvelo."
+   ],
+   "translation": [
+    "Segui le frecce – poche domande per trovare la bici dei tuoi sogni."
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Start",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 13 pt #ffffff"
+   ],
+   "source": [
+    "START"
+   ],
+   "translation": [
+    "VIA!"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Frage",
+   "info": "Mengentext 50×16 mm",
+   "runs": [
+    "Rubik 11 pt fett #ffffff"
+   ],
+   "source": [
+    "Fährst du vor allem in der Stadt?"
+   ],
+   "translation": [
+    "Pedali soprattutto in città?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Frage",
+   "info": "Mengentext 50×16 mm",
+   "runs": [
+    "Rubik 11 pt fett #ffffff"
+   ],
+   "source": [
+    "Soll es auch bergauf mühelos gehen?"
+   ],
+   "translation": [
+    "Vuoi salire senza fatica?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Frage",
+   "info": "Mengentext 50×16 mm",
+   "runs": [
+    "Rubik 11 pt fett #ffffff"
+   ],
+   "source": [
+    "Transportierst du Kinder oder Einkäufe?"
+   ],
+   "translation": [
+    "Trasporti bambini o la spesa?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Frage",
+   "info": "Mengentext 50×16 mm",
+   "runs": [
+    "Rubik 11 pt fett #ffffff"
+   ],
+   "source": [
+    "Zieht es dich ins Gelände?"
+   ],
+   "translation": [
+    "Ti piace andare fuori strada?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Frage",
+   "info": "Mengentext 50×16 mm",
+   "runs": [
+    "Rubik 11 pt fett #ffffff"
+   ],
+   "source": [
+    "Lieber Waldtrails als Schotterwege?"
+   ],
+   "translation": [
+    "Meglio sentieri nel bosco che strade sterrate?"
+   ],
+   "style": "Frage"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "JA"
+   ],
+   "translation": [
+    "SÌ"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "NEIN"
+   ],
+   "translation": [
+    "NO"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "JA"
+   ],
+   "translation": [
+    "SÌ"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "NEIN"
+   ],
+   "translation": [
+    "NO"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "JA"
+   ],
+   "translation": [
+    "SÌ"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "NEIN"
+   ],
+   "translation": [
+    "NO"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "JA"
+   ],
+   "translation": [
+    "SÌ"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "NEIN"
+   ],
+   "translation": [
+    "NO"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "JA"
+   ],
+   "translation": [
+    "SÌ"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Antwort",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 12 pt #ffffff"
+   ],
+   "source": [
+    "NEIN"
+   ],
+   "translation": [
+    "NO"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 17 pt #2364aa"
+   ],
+   "source": [
+    "CARGO-VELO"
+   ],
+   "translation": [
+    "BICI CARGO"
+   ],
+   "style": "Ergebnis"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnistext",
+   "info": "Mengentext 34.3×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #1b2f4f"
+   ],
+   "source": [
+    "Für Kinder, Einkäufe und Gepäck – mit Motor auch bergauf."
+   ],
+   "translation": [
+    "Per bambini, spesa e bagagli – con motore anche in salita."
+   ],
+   "style": "Ergebnistext"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 17 pt #2364aa"
+   ],
+   "source": [
+    "E-BIKE"
+   ],
+   "translation": [
+    "E-BIKE"
+   ],
+   "style": "Ergebnis"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnistext",
+   "info": "Mengentext 34.3×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #1b2f4f"
+   ],
+   "source": [
+    "Rückenwind auf Knopfdruck für Arbeitsweg und Hügel."
+   ],
+   "translation": [
+    "Una spinta elettrica per il lavoro e le salite."
+   ],
+   "style": "Ergebnistext"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 17 pt #2364aa"
+   ],
+   "source": [
+    "CITYBIKE"
+   ],
+   "translation": [
+    "CITY BIKE"
+   ],
+   "style": "Ergebnis"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnistext",
+   "info": "Mengentext 34.3×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #1b2f4f"
+   ],
+   "source": [
+    "Aufrecht, bequem und robust für den Alltag in der Stadt."
+   ],
+   "translation": [
+    "Comoda, dritta e robusta per la città di tutti i giorni."
+   ],
+   "style": "Ergebnistext"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 17 pt #2364aa"
+   ],
+   "source": [
+    "MOUNTAINBIKE"
+   ],
+   "translation": [
+    "MOUNTAIN BIKE"
+   ],
+   "style": "Ergebnis"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnistext",
+   "info": "Mengentext 34.3×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #1b2f4f"
+   ],
+   "source": [
+    "Federung und grobe Reifen für Trails im Wald."
+   ],
+   "translation": [
+    "Sospensioni e gomme tassellate per i sentieri nel bosco."
+   ],
+   "style": "Ergebnistext"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 17 pt #2364aa"
+   ],
+   "source": [
+    "GRAVELBIKE"
+   ],
+   "translation": [
+    "GRAVEL BIKE"
+   ],
+   "style": "Ergebnis"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnistext",
+   "info": "Mengentext 34.3×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #1b2f4f"
+   ],
+   "source": [
+    "Schnell auf Asphalt und Schotter, ideal für lange Touren."
+   ],
+   "translation": [
+    "Veloce su asfalto e sterrato, ideale per lunghi giri."
+   ],
+   "style": "Ergebnistext"
+  },
+  {
+   "key": "text/103/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnis",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 17 pt #2364aa"
+   ],
+   "source": [
+    "RENNVELO"
+   ],
+   "translation": [
+    "BICI DA CORSA"
+   ],
+   "style": "Ergebnis"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Ergebnistext",
+   "info": "Mengentext 34.3×22 mm",
+   "runs": [
+    "Rubik 8.5 pt #1b2f4f"
+   ],
+   "source": [
+    "Leicht und flink für Training und schnelle Runden."
+   ],
+   "translation": [
+    "Leggera e scattante per allenamenti e giri veloci."
+   ],
+   "style": "Ergebnistext"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 11 pt fett #1b2f4f"
+   ],
+   "source": [
+    "Noch unsicher? Wir beraten dich gerne und du darfst jedes Velo Probe fahren."
+   ],
+   "translation": [
+    "Ancora indeciso? Ti consigliamo volentieri e puoi provare ogni bici."
+   ]
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Fuss Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bangers 22 pt #fff3df"
+   ],
+   "source": [
+    "Velo Brunner · Probefahrt jederzeit!"
+   ],
+   "translation": [
+    "Cicli Gianola · Prova gratuita in ogni momento!"
+   ]
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Entscheidungsbaum",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10 pt #ffffff"
+   ],
+   "source": [
+    "Bahnhofstrasse 9 · 8400 Winterthur · 052 555 63 10 · velo-brunner.ch"
+   ],
+   "translation": [
+    "Via Stazione 9 · 6500 Bellinzona · 091 555 63 10 · cicli-gianola.ch"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Entscheidungsbaum",
+   "kind": "name",
+   "page": 1,
+   "source": "Entscheidungsbaum",
+   "translation": "Albero decisionale",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Carta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Linien",
+   "kind": "name",
+   "page": 1,
+   "source": "Linien",
+   "translation": "Linee",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Pfeil",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil",
+   "translation": "Freccia",
+   "info": "Kurve (21×)"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeilspitze",
+   "translation": "Punta freccia",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Kästen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästen",
+   "translation": "Riquadri",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Start Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Start Kreis",
+   "translation": "Cerchio partenza",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Kasten Schatten",
+   "kind": "name",
+   "page": 1,
+   "source": "Kasten Schatten",
+   "translation": "Ombra riquadro",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Fragekasten",
+   "kind": "name",
+   "page": 1,
+   "source": "Fragekasten",
+   "translation": "Riquadro domanda",
+   "info": "Rechteck (5×)"
+  },
+  {
+   "key": "name/Antwort Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Antwort Fläche",
+   "translation": "Pastiglia risposta",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Karte Schatten",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte Schatten",
+   "translation": "Ombra scheda",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Ergebniskarte",
+   "kind": "name",
+   "page": 1,
+   "source": "Ergebniskarte",
+   "translation": "Scheda risultato",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Bild Cargo-Velo",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Cargo-Velo",
+   "translation": "Immagine bici cargo",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild E-Bike",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild E-Bike",
+   "translation": "Immagine e-bike",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Citybike",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Citybike",
+   "translation": "Immagine city bike",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Mountainbike",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Mountainbike",
+   "translation": "Immagine mountain bike",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Gravelbike",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Gravelbike",
+   "translation": "Immagine gravel bike",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Rennvelo",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Rennvelo",
+   "translation": "Immagine bici da corsa",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Testi",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel Schatten",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Schatten",
+   "translation": "Ombra titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Start",
+   "kind": "name",
+   "page": 1,
+   "source": "Start",
+   "translation": "Partenza",
+   "info": "Text"
+  },
+  {
+   "key": "name/Frage",
+   "kind": "name",
+   "page": 1,
+   "source": "Frage",
+   "translation": "Domanda",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Antwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Antwort",
+   "translation": "Risposta",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Ergebnis",
+   "kind": "name",
+   "page": 1,
+   "source": "Ergebnis",
+   "translation": "Risultato",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Ergebnistext",
+   "kind": "name",
+   "page": 1,
+   "source": "Ergebnistext",
+   "translation": "Testo risultato",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussband",
+   "translation": "Fascia piè di pagina",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Fuss Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuss Titel",
+   "translation": "Titolo piè di pagina",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Frage",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Frage",
+   "translation": "Domanda"
+  },
+  {
+   "key": "style/paragraph/Ergebnis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ergebnis",
+   "translation": "Risultato"
+  },
+  {
+   "key": "style/paragraph/Ergebnistext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ergebnistext",
+   "translation": "Testo risultato"
+  },
+  {
+   "key": "style/paragraph/Antwort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Antwort",
+   "translation": "Risposta"
+  }
+ ]
+}

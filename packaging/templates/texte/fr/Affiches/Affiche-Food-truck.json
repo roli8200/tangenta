@@ -1,0 +1,919 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Foodtruck.vte",
+  "sourceHash": "6f8516f777bf433c",
+  "language": "fr",
+  "title": {
+    "source": "Plakat Food-Truck",
+    "translation": "Affiche – Food truck"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 12 pt fett Sperrung 300 #1D2B4A"
+      ],
+      "source": [
+        "DER BURGER-TRUCK AUS DEM SEETAL"
+      ],
+      "translation": [
+        "LE BURGER TRUCK DE LA RIVIERA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 66 pt #1D2B4A"
+      ],
+      "source": [
+        "SMASH & ROLL"
+      ],
+      "translation": [
+        "SMASH & ROLL"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Slogan",
+      "info": "Grafiktext",
+      "runs": [
+        "Permanent Marker 20 pt #E8483A"
+      ],
+      "source": [
+        "Burger auf Rädern – frisch gesmasht, direkt vom Grill"
+      ],
+      "translation": [
+        "Burgers sur roues – smashés minute, direct du gril"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sticker 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #1D2B4A"
+      ],
+      "source": [
+        "NEU"
+      ],
+      "translation": [
+        "NOUVEAU"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sticker 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Permanent Marker 9.5 pt #1D2B4A"
+      ],
+      "source": [
+        "Raclette-"
+      ],
+      "translation": [
+        "Burger"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Sticker 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Permanent Marker 9.5 pt #1D2B4A"
+      ],
+      "source": [
+        "Burger"
+      ],
+      "translation": [
+        "raclette"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Standorte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 17 pt #F4C542"
+      ],
+      "source": [
+        "WO STEHEN WIR?"
+      ],
+      "translation": [
+        "OÙ NOUS TROUVER ?"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #1D2B4A"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "LU"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Bahnhofplatz Seewil"
+      ],
+      "translation": [
+        "Place de la Gare, Bellerive"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #B8C3D9"
+      ],
+      "source": [
+        "11 – 14 Uhr"
+      ],
+      "translation": [
+        "11 h – 14 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #1D2B4A"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "MA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Gewerbepark Riedmatt"
+      ],
+      "translation": [
+        "Zone artisanale des Prés"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #B8C3D9"
+      ],
+      "source": [
+        "11 – 14 Uhr"
+      ],
+      "translation": [
+        "11 h – 14 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #1D2B4A"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "ME"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Schulhausplatz Talwiese"
+      ],
+      "translation": [
+        "Place du collège, Valmont"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #B8C3D9"
+      ],
+      "source": [
+        "11 – 14 Uhr"
+      ],
+      "translation": [
+        "11 h – 14 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #1D2B4A"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "JE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Seepromenade Oberdorf"
+      ],
+      "translation": [
+        "Quai du Lac, Clarens"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #B8C3D9"
+      ],
+      "source": [
+        "17 – 21 Uhr"
+      ],
+      "translation": [
+        "17 h – 21 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #FFFFFF"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "VE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Feierabendmarkt Bernau"
+      ],
+      "translation": [
+        "Marché du soir, Corsier"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #B8C3D9"
+      ],
+      "source": [
+        "16 – 22 Uhr"
+      ],
+      "translation": [
+        "16 h – 22 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Tag Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 10 pt #1D2B4A"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Hofladen Rainacker"
+      ],
+      "translation": [
+        "Ferme du Grand-Champ"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt #B8C3D9"
+      ],
+      "source": [
+        "10 – 16 Uhr"
+      ],
+      "translation": [
+        "10 h – 16 h"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Menü Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 17 pt #F4C542"
+      ],
+      "source": [
+        "BESTSELLER"
+      ],
+      "translation": [
+        "TOP VENTES"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Classic Smash"
+      ],
+      "translation": [
+        "Classic Smash"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 10 pt #B8C3D9"
+      ],
+      "source": [
+        "doppelt, Cheddar, Pickles"
+      ],
+      "translation": [
+        "double, cheddar, cornichons"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 12 pt #F4C542"
+      ],
+      "source": [
+        "16.–"
+      ],
+      "translation": [
+        "16.–"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Raclette-Burger"
+      ],
+      "translation": [
+        "Burger raclette"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 10 pt #B8C3D9"
+      ],
+      "source": [
+        "Raclettekäse, Zwiebeln"
+      ],
+      "translation": [
+        "fromage à raclette, oignons"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 12 pt #F4C542"
+      ],
+      "source": [
+        "18.–"
+      ],
+      "translation": [
+        "18.–"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Veggie Roll"
+      ],
+      "translation": [
+        "Veggie Roll"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 10 pt #B8C3D9"
+      ],
+      "source": [
+        "Linsen-Patty, Avocado"
+      ],
+      "translation": [
+        "galette de lentilles, avocat"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Bungee 12 pt #F4C542"
+      ],
+      "source": [
+        "16.–"
+      ],
+      "translation": [
+        "16.–"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Süsskartoffel-Pommes"
+      ],
+      "translation": [
+        "Frites de patate douce"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Burger Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 10 pt #B8C3D9"
+      ],
+      "source": [
+        "mit Dip"
+      ],
+      "translation": [
+        "avec sauce"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Vorbestellen: 079 555 62 18 · smash-and-roll.ch · auch für Firmenanlässe"
+      ],
+      "translation": [
+        "Commandes : 079 555 62 18 · smash-and-roll.ch · aussi pour entreprises"
+      ]
+    },
+    {
+      "key": "qr/57/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "QR-Code Standorte",
+      "info": "QR-Code (url): url",
+      "source": "https://smash-and-roll.ch/standorte",
+      "translation": "https://smash-and-roll.ch/emplacements"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Illustration Food-Truck",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Food-Truck",
+      "translation": "Illustration food truck",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachzeile",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Slogan",
+      "kind": "name",
+      "page": 1,
+      "source": "Slogan",
+      "translation": "Slogan",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fläche unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche unten",
+      "translation": "Zone du bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Burger",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Burger",
+      "translation": "Photo burger",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Bild Burger Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Burger Rahmen",
+      "translation": "Cadre photo burger",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Sticker",
+      "kind": "name",
+      "page": 1,
+      "source": "Sticker",
+      "translation": "Pastille",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Sticker 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Sticker 1",
+      "translation": "Pastille 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sticker 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Sticker 2",
+      "translation": "Pastille 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Standorte Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Standorte Titel",
+      "translation": "Titre emplacements",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag",
+      "translation": "Étiquette jour",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Tag Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag Text",
+      "translation": "Texte jour",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Lieu",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Horaire",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Menü Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Menü Titel",
+      "translation": "Titre menu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Burger",
+      "kind": "name",
+      "page": 1,
+      "source": "Burger",
+      "translation": "Burger",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Burger Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Burger Text",
+      "translation": "Texte burger",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Burger Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Burger Preis",
+      "translation": "Prix burger",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Bandeau",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Standorte",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code Standorte",
+      "translation": "Code QR emplacements",
+      "info": "QR-Code"
+    }
+  ]
+}

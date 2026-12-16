@@ -1,0 +1,898 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Etiketten/Geschenkanhaenger.vte",
+  "sourceHash": "ab7ab95fe5f06a5b",
+  "language": "fr",
+  "title": {
+    "source": "Geschenkanhänger (10 Motive)",
+    "translation": "Étiquettes cadeaux (10 motifs)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #3E3226"
+      ],
+      "source": [
+        "Für dich"
+      ],
+      "translation": [
+        "Pour toi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #5C4A36"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #5C4A36"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #E1C27A"
+      ],
+      "source": [
+        "Frohe Weihnachten"
+      ],
+      "translation": [
+        "Joyeux Noël"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #C9CFDB"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #C9CFDB"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #9E3F4F"
+      ],
+      "source": [
+        "Alles Liebe"
+      ],
+      "translation": [
+        "Avec amour"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #8A5A60"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #8A5A60"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 22.5 pt #5A4C8C"
+      ],
+      "source": [
+        "Danke von Herzen"
+      ],
+      "translation": [
+        "Mille mercis"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #6E6880"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #6E6880"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #F2E6CF"
+      ],
+      "source": [
+        "Fröhliche Festtage"
+      ],
+      "translation": [
+        "Joyeuses fêtes"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #C6D3C8"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #C6D3C8"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #B5561E"
+      ],
+      "source": [
+        "Hausgemacht"
+      ],
+      "translation": [
+        "Fait maison"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "INHALT",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.5 pt fett Sperrung 200 #7A5B45"
+      ],
+      "source": [
+        "INHALT"
+      ],
+      "translation": [
+        "PARFUM"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "DATUM",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.5 pt fett Sperrung 200 #7A5B45"
+      ],
+      "source": [
+        "DATUM"
+      ],
+      "translation": [
+        "DATE"
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Inhalt Beispiel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 13 pt #B5561E"
+      ],
+      "source": [
+        "Quitten-Gelee"
+      ],
+      "translation": [
+        "Gelée de coings"
+      ]
+    },
+    {
+      "key": "text/190/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #FFFFFF"
+      ],
+      "source": [
+        "Für dich"
+      ],
+      "translation": [
+        "Pour toi"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/191/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #F6D5D5"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/193/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #F6D5D5"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/242/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #1E6B5C"
+      ],
+      "source": [
+        "Hoch sollst du leben!"
+      ],
+      "translation": [
+        "Joyeux anniversaire !"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/243/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #3F6E64"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/245/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #3F6E64"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/252/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 23.5 pt #8C2630"
+      ],
+      "source": [
+        "Winterliche Grüsse"
+      ],
+      "translation": [
+        "Pensées hivernales"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/253/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #5C4A36"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/255/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #5C4A36"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/295/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Cookie 24 pt #C2414B"
+      ],
+      "source": [
+        "Herzlichen Glückwunsch"
+      ],
+      "translation": [
+        "Félicitations"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/296/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "FÜR",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #6E6E6E"
+      ],
+      "source": [
+        "FÜR"
+      ],
+      "translation": [
+        "POUR"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/298/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "VON",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 5.8 pt fett Sperrung 200 #6E6E6E"
+      ],
+      "source": [
+        "VON"
+      ],
+      "translation": [
+        "DE"
+      ],
+      "tracking": 120
+    },
+    {
+      "key": "text/301/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Anhängerbogen",
+      "object": "Anleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 6.5 pt #8C877F"
+      ],
+      "source": [
+        "Auf Karton drucken, ausschneiden, lochen und mit Schnur oder Bändeli ans Geschenk binden."
+      ],
+      "translation": [
+        "Imprimer sur du carton, découper, perforer et attacher au cadeau avec une ficelle ou un ruban."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Anhängerbogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhängerbogen",
+      "translation": "Planche d'étiquettes cadeaux",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anhänger 1 Für dich",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 1 Für dich",
+      "translation": "Étiquette 1 Pour toi",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schnittkontur",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittkontur",
+      "translation": "Contour de découpe",
+      "info": "Kurve (10×)"
+    },
+    {
+      "key": "name/Anhänger",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger",
+      "translation": "Étiquette",
+      "info": "Kurve (10×)"
+    },
+    {
+      "key": "name/Loch",
+      "kind": "name",
+      "page": 1,
+      "source": "Loch",
+      "translation": "Trou",
+      "info": "Ellipse (10×)"
+    },
+    {
+      "key": "name/Aquarell",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell",
+      "translation": "Aquarelle",
+      "info": "Bild (6×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text (10×)"
+    },
+    {
+      "key": "name/FÜR",
+      "kind": "name",
+      "page": 1,
+      "source": "FÜR",
+      "translation": "POUR",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Linie FÜR",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie FÜR",
+      "translation": "Ligne POUR",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/VON",
+      "kind": "name",
+      "page": 1,
+      "source": "VON",
+      "translation": "DE",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Linie VON",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie VON",
+      "translation": "Ligne DE",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/Anhänger 2 Frohe Weihnachten",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 2 Frohe Weihnachten",
+      "translation": "Étiquette 2 Joyeux Noël",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Anhänger mit Muster",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger mit Muster",
+      "translation": "Étiquette à motif",
+      "info": "SuperClip (4×)"
+    },
+    {
+      "key": "name/Sternchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Sternchen",
+      "translation": "Petite étoile",
+      "info": "Kurve (26×)"
+    },
+    {
+      "key": "name/Funkeln",
+      "kind": "name",
+      "page": 1,
+      "source": "Funkeln",
+      "translation": "Scintillement",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Textfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Textfläche",
+      "translation": "Zone de texte",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Anhänger 3 Alles Liebe",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 3 Alles Liebe",
+      "translation": "Étiquette 3 Avec amour",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Anhänger 4 Danke von Herzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 4 Danke von Herzen",
+      "translation": "Étiquette 4 Mille mercis",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Rand",
+      "kind": "name",
+      "page": 1,
+      "source": "Rand",
+      "translation": "Bordure",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Anhänger 5 Fröhliche Festtage",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 5 Fröhliche Festtage",
+      "translation": "Étiquette 5 Joyeuses fêtes",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Anhänger 6 Hausgemacht",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 6 Hausgemacht",
+      "translation": "Étiquette 6 Fait maison",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/INHALT",
+      "kind": "name",
+      "page": 1,
+      "source": "INHALT",
+      "translation": "PARFUM",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie INHALT",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie INHALT",
+      "translation": "Ligne PARFUM",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/DATUM",
+      "kind": "name",
+      "page": 1,
+      "source": "DATUM",
+      "translation": "DATE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie DATUM",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie DATUM",
+      "translation": "Ligne DATE",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Inhalt Beispiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Inhalt Beispiel",
+      "translation": "Exemple parfum",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum Beispiel",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Beispiel",
+      "translation": "Exemple date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anhänger 7 Für dich",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 7 Für dich",
+      "translation": "Étiquette 7 Pour toi",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Tupfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Tupfen",
+      "translation": "Pois",
+      "info": "Ellipse (84×)"
+    },
+    {
+      "key": "name/Anhänger 8 Hoch sollst du leben!",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 8 Hoch sollst du leben!",
+      "translation": "Étiquette 8 Joyeux anniversaire !",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Konfetti",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti",
+      "translation": "Confettis",
+      "info": "Rechteck, Ellipse (40×)"
+    },
+    {
+      "key": "name/Anhänger 9 Winterliche Grüsse",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 9 Winterliche Grüsse",
+      "translation": "Étiquette 9 Pensées hivernales",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Anhänger 10 Herzlichen Glückwunsch",
+      "kind": "name",
+      "page": 1,
+      "source": "Anhänger 10 Herzlichen Glückwunsch",
+      "translation": "Étiquette 10 Félicitations",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Streifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifen",
+      "translation": "Rayures",
+      "info": "Kurve (30×)"
+    },
+    {
+      "key": "name/Anleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Anleitung",
+      "translation": "Mode d'emploi",
+      "info": "Text"
+    }
+  ]
+}

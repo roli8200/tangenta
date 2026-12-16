@@ -1,4 +1,5 @@
 #include "ViewportDialog.h"
+#include "Theme.h"
 
 #include "Canvas.h"
 #include "TableFormula.h"
@@ -46,6 +47,7 @@ SheetPreview::SheetPreview(QWidget* parent) : QAbstractScrollArea(parent)
     setMouseTracking(true);
     viewport()->setMouseTracking(true);
     setMinimumHeight(180);
+    setProperty("documentPreview", true);
     m_autoScroll.setInterval(40);
     connect(&m_autoScroll, &QTimer::timeout, this, [this] {
         if (m_drag == Drag::None) {
@@ -215,6 +217,7 @@ QPoint SheetPreview::pointOf(int row, int column)
 void SheetPreview::paintEvent(QPaintEvent*)
 {
     QPainter p(viewport());
+    // Tabelle wie auf der Seite (Dokumentvorschau): bleibt im dunklen Farbschema hell
     p.fillRect(viewport()->rect(), Qt::white);
     if (!m_render || m_x.size() < 2)
         return;
@@ -670,6 +673,7 @@ QString ViewportPicker::summary() const
 bool editTableWindow(QWidget* parent, TableObject& table)
 {
     QDialog dialog(parent);
+    dialog.setObjectName(QStringLiteral("tableWindowDialog"));
     dialog.setWindowTitle(QObject::tr("Ausschnitt festlegen"));
     dialog.resize(820, 600);
     auto* layout = new QVBoxLayout(&dialog);

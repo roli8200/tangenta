@@ -1,0 +1,623 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Magazin-Titelseite.vte",
+ "sourceHash": "7024267fb2bb1397",
+ "language": "en",
+ "title": {
+  "source": "Magazin-Titelseite",
+  "translation": "Magazine cover"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Unterzeile Kopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.2 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "DAS MAGAZIN FÜR NATUR, STIL UND GUTES LEBEN"
+   ],
+   "translation": [
+    "THE MAGAZINE FOR NATURE, STYLE AND GOOD LIVING"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Kopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Six Caps 340 pt Sperrung 137 #ffffff"
+   ],
+   "source": [
+    "SELVA"
+   ],
+   "translation": [
+    "SELVA"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Ausgabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.2 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "NR. 10 · OKTOBER [YYYY]"
+   ],
+   "translation": [
+    "NO. 10 · OCTOBER [YYYY]"
+   ],
+   "style": "Ausgabe",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.2 pt fett Sperrung 160 #ffffff"
+   ],
+   "source": [
+    "CHF 12.80 · EUR 11.50"
+   ],
+   "translation": [
+    "CHF 12.80 · EUR 11.50"
+   ],
+   "style": "Ausgabe rechts"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Kennwort",
+   "info": "Mengentext 56.2×5 mm",
+   "runs": [
+    "Public Sans 6.8 pt fett Sperrung 190 #ffffff"
+   ],
+   "source": [
+    "WANDERN"
+   ],
+   "translation": [
+    "HIKING"
+   ],
+   "style": "Kennwort"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Titelzeile",
+   "info": "Mengentext 60×22 mm",
+   "runs": [
+    "Public Sans 12.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Sechs Routen durch den Herbstwald"
+   ],
+   "translation": [
+    "Six routes through the autumn forest"
+   ],
+   "style": "Coverzeile"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Kennwort",
+   "info": "Mengentext 56.2×5 mm",
+   "runs": [
+    "Public Sans 6.8 pt fett Sperrung 190 #ffffff"
+   ],
+   "source": [
+    "MODE"
+   ],
+   "translation": [
+    "FASHION"
+   ],
+   "style": "Kennwort"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Titelzeile",
+   "info": "Mengentext 60×22 mm",
+   "runs": [
+    "Public Sans 12.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Mäntel, die ein Leben lang halten"
+   ],
+   "translation": [
+    "Coats that last a lifetime"
+   ],
+   "style": "Coverzeile"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Kennwort",
+   "info": "Mengentext 56.2×5 mm",
+   "runs": [
+    "Public Sans 6.8 pt fett Sperrung 190 #ffffff"
+   ],
+   "source": [
+    "REPORTAGE"
+   ],
+   "translation": [
+    "FEATURE"
+   ],
+   "style": "Kennwort rechts"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Titelzeile",
+   "info": "Mengentext 60×22 mm",
+   "runs": [
+    "Public Sans 12.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Ein Sommer auf der Alp"
+   ],
+   "translation": [
+    "A summer in the high pastures"
+   ],
+   "style": "Coverzeile rechts"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Kennwort",
+   "info": "Mengentext 56.2×5 mm",
+   "runs": [
+    "Public Sans 6.8 pt fett Sperrung 190 #ffffff"
+   ],
+   "source": [
+    "KÜCHE"
+   ],
+   "translation": [
+    "COOKING"
+   ],
+   "style": "Kennwort rechts"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Titelzeile",
+   "info": "Mengentext 60×22 mm",
+   "runs": [
+    "Public Sans 12.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Kürbis, Kastanien, Pilze: 12 Rezepte für kühle Abende"
+   ],
+   "translation": [
+    "Pumpkin and chestnuts: 12 cosy recipes"
+   ],
+   "style": "Coverzeile rechts"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Hauptzeile",
+   "info": "Mengentext 70×74 mm",
+   "runs": [
+    "Six Caps 88 pt Sperrung 40 #ffffff"
+   ],
+   "source": [
+    "GOLDENE"
+   ],
+   "translation": [
+    "GOLDEN"
+   ],
+   "style": "Hauptzeile"
+  },
+  {
+   "key": "text/26/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Hauptzeile",
+   "info": "Mengentext 70×74 mm",
+   "runs": [
+    "Six Caps 88 pt Sperrung 40 #f3e6d3"
+   ],
+   "source": [
+    "TAGE"
+   ],
+   "translation": [
+    "DAYS"
+   ],
+   "style": "Hauptzeile"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Unterzeile Hauptzeile",
+   "info": "Mengentext 66×20 mm",
+   "runs": [
+    "Public Sans 9.6 pt #ffffff"
+   ],
+   "source": [
+    "Warum uns der Herbst so guttut – und wie man ihn draussen am schönsten erlebt."
+   ],
+   "translation": [
+    "Why autumn does us so much good – and how to enjoy it outdoors at its best."
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Störer Text",
+   "info": "Mengentext 26×18 mm",
+   "runs": [
+    "Public Sans 6.4 pt fett Sperrung 200 #ffffff"
+   ],
+   "source": [
+    "EXTRA"
+   ],
+   "translation": [
+    "EXTRA"
+   ],
+   "style": "Störer klein"
+  },
+  {
+   "key": "text/29/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Störer Text",
+   "info": "Mengentext 26×18 mm",
+   "runs": [
+    "Public Sans 7.4 pt fett #ffffff"
+   ],
+   "source": [
+    "Wanderkarte zum Herausnehmen"
+   ],
+   "translation": [
+    "Pull-out hiking map"
+   ],
+   "style": "Störer"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Titelseite",
+   "object": "Strichcode-Ziffern",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 5.4 pt Sperrung 60 #141210"
+   ],
+   "source": [
+    "9 771234 567003"
+   ],
+   "translation": [
+    "9 771234 567003"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titelseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelseite",
+   "translation": "Cover page",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titelbild Herbstwald",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelbild Herbstwald",
+   "translation": "Cover photo autumn forest",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Verlauf oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf oben",
+   "translation": "Gradient top",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Verlauf unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf unten",
+   "translation": "Gradient bottom",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Text",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Unterzeile Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile Kopf",
+   "translation": "Tagline",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Masthead",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Ausgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Ausgabe",
+   "translation": "Issue rule",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Ausgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Ausgabe",
+   "translation": "Issue",
+   "info": "Text"
+  },
+  {
+   "key": "name/Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Preis",
+   "translation": "Price",
+   "info": "Text"
+  },
+  {
+   "key": "names/Coverzeile {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Coverzeile {}",
+   "translation": "Cover line {}",
+   "info": "Namensmuster für 4 Objekte (Coverzeile 1 … Coverzeile 4); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Quadrat",
+   "kind": "name",
+   "page": 1,
+   "source": "Quadrat",
+   "translation": "Square",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Kennwort",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennwort",
+   "translation": "Kicker",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Titelzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelzeile",
+   "translation": "Headline",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Hauptzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptzeile",
+   "translation": "Main cover line",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile Hauptzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile Hauptzeile",
+   "translation": "Main line subline",
+   "info": "Text"
+  },
+  {
+   "key": "name/Störer",
+   "kind": "name",
+   "page": 1,
+   "source": "Störer",
+   "translation": "Badge",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Störer Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Störer Kreis",
+   "translation": "Badge circle",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Störer Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Störer Text",
+   "translation": "Badge text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strichcode (Muster)",
+   "kind": "name",
+   "page": 1,
+   "source": "Strichcode (Muster)",
+   "translation": "Barcode (sample)",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Strichcode-Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Strichcode-Feld",
+   "translation": "Barcode field",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Strichcode",
+   "kind": "name",
+   "page": 1,
+   "source": "Strichcode",
+   "translation": "Barcode",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Bar",
+   "info": "Rechteck (27×)"
+  },
+  {
+   "key": "name/Strichcode-Ziffern",
+   "kind": "name",
+   "page": 1,
+   "source": "Strichcode-Ziffern",
+   "translation": "Barcode digits",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kennwort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennwort",
+   "translation": "Kicker"
+  },
+  {
+   "key": "style/paragraph/Kennwort rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennwort rechts",
+   "translation": "Kicker right"
+  },
+  {
+   "key": "style/paragraph/Coverzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Coverzeile",
+   "translation": "Cover line"
+  },
+  {
+   "key": "style/paragraph/Coverzeile rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Coverzeile rechts",
+   "translation": "Cover line right"
+  },
+  {
+   "key": "style/paragraph/Ausgabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ausgabe",
+   "translation": "Issue"
+  },
+  {
+   "key": "style/paragraph/Ausgabe rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ausgabe rechts",
+   "translation": "Issue right"
+  },
+  {
+   "key": "style/paragraph/Hauptzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hauptzeile",
+   "translation": "Main cover line"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Subline"
+  },
+  {
+   "key": "style/paragraph/Störer klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Störer klein",
+   "translation": "Badge small"
+  },
+  {
+   "key": "style/paragraph/Störer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Störer",
+   "translation": "Badge"
+  }
+ ]
+}

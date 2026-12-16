@@ -1,0 +1,381 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/YouTube-Vorschaubild-Technik.vte",
+  "sourceHash": "608837d16177ab2e",
+  "language": "it",
+  "title": {
+    "source": "YouTube-Vorschaubild – Technik-Test",
+    "translation": "Miniatura YouTube – Test tecnologico"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Test",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 30 pt Sperrung 60 #ffe600"
+      ],
+      "source": [
+        "KOPFHÖRER IM TEST"
+      ],
+      "translation": [
+        "CUFFIE ALLA PROVA"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Test",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 126 pt #111111"
+      ],
+      "source": [
+        "30 TAGE"
+      ],
+      "translation": [
+        "30 GIORNI"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Test",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 126 pt #ff2e2e"
+      ],
+      "source": [
+        "GETESTET"
+      ],
+      "translation": [
+        "DI PROVA"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Variante Test",
+      "object": "Bewertung",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 75 pt #ffe600"
+      ],
+      "source": [
+        "9/10"
+      ],
+      "translation": [
+        "9/10"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Vergleich",
+      "object": "Bezeichnung links",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 78 pt #111111"
+      ],
+      "source": [
+        "OVER-EAR"
+      ],
+      "translation": [
+        "CUFFIE"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Vergleich",
+      "object": "Bezeichnung rechts",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 78 pt #ffffff"
+      ],
+      "source": [
+        "IN-EAR"
+      ],
+      "translation": [
+        "AURICOLARI"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Vergleich",
+      "object": "VS",
+      "info": "Grafiktext",
+      "runs": [
+        "Archivo Black 64.5 pt #ffe600"
+      ],
+      "source": [
+        "VS"
+      ],
+      "translation": [
+        "VS"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Variante Vergleich",
+      "object": "Frage",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 75 pt #ffffff"
+      ],
+      "source": [
+        "WELCHER GEWINNT?"
+      ],
+      "translation": [
+        "QUALE VINCE?"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Variante Test",
+      "kind": "name",
+      "page": 1,
+      "source": "Variante Test",
+      "translation": "Variante test",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kreis hell",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis hell",
+      "translation": "Cerchio chiaro",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Linie",
+      "translation": "Contorno del cerchio",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Foto Kopfhörer",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Kopfhörer",
+      "translation": "Foto cuffie",
+      "info": "Bild (2×)"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Etichetta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Testo etichetta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 2",
+      "translation": "Titolo riga 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bewertung Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Bewertung Feld",
+      "translation": "Riquadro voto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bewertung",
+      "kind": "name",
+      "page": 1,
+      "source": "Bewertung",
+      "translation": "Voto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Markierung",
+      "kind": "name",
+      "page": 1,
+      "source": "Markierung",
+      "translation": "Evidenziazione",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Pfeil",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeil",
+      "translation": "Freccia",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Pfeil Schaft",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeil Schaft",
+      "translation": "Asta della freccia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Pfeil Spitze",
+      "kind": "name",
+      "page": 1,
+      "source": "Pfeil Spitze",
+      "translation": "Punta della freccia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Variante Vergleich",
+      "kind": "name",
+      "page": 2,
+      "source": "Variante Vergleich",
+      "translation": "Variante confronto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Fläche links",
+      "kind": "name",
+      "page": 2,
+      "source": "Fläche links",
+      "translation": "Campitura sinistra",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Trennstreifen",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennstreifen",
+      "translation": "Striscia divisoria",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto Ohrhörer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Ohrhörer",
+      "translation": "Foto auricolari",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bezeichnung links",
+      "kind": "name",
+      "page": 2,
+      "source": "Bezeichnung links",
+      "translation": "Etichetta sinistra",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung rechts",
+      "kind": "name",
+      "page": 2,
+      "source": "Bezeichnung rechts",
+      "translation": "Etichetta destra",
+      "info": "Text"
+    },
+    {
+      "key": "name/VS Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "VS Kreis",
+      "translation": "Cerchio VS",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/VS Ring",
+      "kind": "name",
+      "page": 2,
+      "source": "VS Ring",
+      "translation": "Anello VS",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/VS",
+      "kind": "name",
+      "page": 2,
+      "source": "VS",
+      "translation": "VS",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Frage",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Frage",
+      "translation": "Riquadro domanda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Frage",
+      "kind": "name",
+      "page": 2,
+      "source": "Frage",
+      "translation": "Domanda",
+      "info": "Text"
+    }
+  ]
+}

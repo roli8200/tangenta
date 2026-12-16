@@ -1,6 +1,6 @@
 [
  {
-  "datei": "Plakate/Baustellentafel-Wohnueberbauung.vte",
+  "datei": "de/Plakate/Baustellentafel-Wohnueberbauung.vte",
   "titel_de": "Baustellentafel Wohnüberbauung",
   "titel_en": "Construction site board",
   "kategorie": "Plakate",
@@ -20,7 +20,7 @@
   "quelle": "Vorbild: Bautafel mit Visualisierung und Beteiligten (Baureklame-Richtlinien Kt. Bern), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Flyer-Gartenbau-DIN-lang.vte",
+  "datei": "de/Flyer/Flyer-Gartenbau-DIN-lang.vte",
   "titel_de": "Flyer Garten- und Landschaftsbau",
   "titel_en": "Landscaping flyer",
   "kategorie": "Flyer",
@@ -45,10 +45,10 @@
   "quelle": "Vorbild: Landschaftsbau-Flyer (Canva/Vista), eigene Gestaltung"
  },
  {
-  "datei": "Broschueren/Broschuere-Schreinerei.vte",
+  "datei": "de/Broschüren/Broschuere-Schreinerei.vte",
   "titel_de": "Broschüre Schreinerei (4 Seiten)",
   "titel_en": "Carpentry brochure (4 pages)",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "A4 hoch, 4 Seiten",
   "seiten": 4,
   "schriften": [
@@ -80,10 +80,10 @@
   "quelle": "Vorbild: Firmenbroschüre Handwerksbetrieb, eigene Gestaltung"
  },
  {
-  "datei": "Broschueren/Expose-Doppeleinfamilienhaus.vte",
+  "datei": "de/Broschüren/Expose-Doppeleinfamilienhaus.vte",
   "titel_de": "Immobilien-Exposé (4 Seiten)",
   "titel_en": "Real estate exposé (4 pages)",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "A4 hoch, 4 Seiten",
   "seiten": 4,
   "schriften": [
@@ -115,7 +115,7 @@
   "quelle": "Vorbild: Verkaufsdokumentation/Exposé (Deckblatt, Objektdaten, Grundrisse, Lage), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Aushang-Wohnung-zu-vermieten.vte",
+  "datei": "de/Flyer/Aushang-Wohnung-zu-vermieten.vte",
   "titel_de": "Aushang Wohnung zu vermieten (mit Abreisszetteln)",
   "titel_en": "Apartment for rent notice with tear-off tabs",
   "kategorie": "Flyer",
@@ -139,10 +139,10 @@
   "quelle": "Vorbild: Wohnungsaushang mit Abreisszetteln, eigene Gestaltung"
  },
  {
-  "datei": "Buero/Aushang-Hausverwaltung-Mitteilung.vte",
+  "datei": "de/Büro/Aushang-Hausverwaltung-Mitteilung.vte",
   "titel_de": "Aushang Hausverwaltung (Mitteilung)",
   "titel_en": "Property management notice",
-  "kategorie": "Buero",
+  "kategorie": "Büro",
   "format": "A4 hoch",
   "seiten": 1,
   "schriften": [
@@ -159,7 +159,7 @@
   "quelle": "Vorbild: Mieter-Aushang zu angekündigten Arbeiten (Haufe-Musteraushang), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Flyer-Autogarage-Service.vte",
+  "datei": "de/Flyer/Flyer-Autogarage-Service.vte",
   "titel_de": "Flyer Autogarage (Winter-Check, Preise)",
   "titel_en": "Car garage service flyer",
   "kategorie": "Flyer",
@@ -184,7 +184,7 @@
   "quelle": "Vorbild: Werkstatt-Aktionsflyer Reifenwechsel/Winter-Check, eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Flyer-Elektroinstallationen.vte",
+  "datei": "de/Flyer/Flyer-Elektroinstallationen.vte",
   "titel_de": "Flyer Elektriker",
   "titel_en": "Electrician flyer",
   "kategorie": "Flyer",
@@ -209,7 +209,7 @@
   "quelle": "Vorbild: Elektroinstallateur-Flyer (Installationen, PV, E-Mobilität, Smart Home), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Schaufensterplakat-Schluesselservice.vte",
+  "datei": "de/Plakate/Schaufensterplakat-Schluesselservice.vte",
   "titel_de": "Schaufensterplakat Gewerbe",
   "titel_en": "Shop window poster",
   "kategorie": "Plakate",
@@ -229,7 +229,7 @@
   "quelle": "Vorbild: Schaufensterplakat Kleingewerbe mit Preisliste, eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Farbkarte-Malerei.vte",
+  "datei": "de/Flyer/Farbkarte-Malerei.vte",
   "titel_de": "Farbkarte Malerei",
   "titel_en": "Painter's colour card",
   "kategorie": "Flyer",
@@ -254,10 +254,10 @@
   "quelle": "Vorbild: Farbkollektion/Farbfächer der Farbenhersteller, eigene Farbtöne und Gestaltung"
  },
  {
-  "datei": "Buero/Regierapport-und-Rechnung-Sanitaer.vte",
+  "datei": "de/Büro/Regierapport-und-Rechnung-Sanitaer.vte",
   "titel_de": "Regierapport und Rechnung (Handwerk)",
   "titel_en": "Work report and invoice (trades)",
-  "kategorie": "Buero",
+  "kategorie": "Büro",
   "format": "A4 hoch, 2 Seiten",
   "seiten": 2,
   "schriften": [
@@ -268,7 +268,7 @@
   "quelle": "Vorbild: Regierapport/Rapportzettel und Handwerkerrechnung (Arbeit/Material getrennt), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Fahrzeugbeschriftung-Spenglerei.vte",
+  "datei": "de/Plakate/Fahrzeugbeschriftung-Spenglerei.vte",
   "titel_de": "Fahrzeugbeschriftung (Entwurf mit Ansichten)",
   "titel_en": "Vehicle lettering proof (views)",
   "kategorie": "Plakate",

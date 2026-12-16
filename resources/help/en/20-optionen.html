@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Options in Detail</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="options-in-detail"><a name="options-in-detail"></a>Options in Detail</h1>
+<p>This chapter describes every page of the Options dialog: all fields, what they do, and which values are preset. For a short overview of the dialog, see <a href="13-anpassen.html#dlg-options">The Options dialog</a>.</p>
+<ul>
+<li>Open <strong>Tools &gt; Options …</strong> (<code>Ctrl+J</code>). Some places open the options directly on the matching page, for example <strong>View &gt; Snap To &gt; Settings …</strong>.</li>
+<li>On the left is the tree with the areas <strong>Workspace</strong>, <strong>Document</strong>, and <strong>Global</strong>; on the right, the selected page. An entry without its own page (for example <strong>Text</strong> or <strong>Toolbox</strong>) shows its first subpage.</li>
+<li><code>F1</code>, the "?" button at the top right, and <strong>Help</strong> at the bottom open the help at the section of the page currently shown.</li>
+<li>Changes only take effect with <strong>OK</strong>; <strong>Cancel</strong> discards them. Exceptions are buttons that perform an action themselves, such as <strong>Add Page Frame</strong> or the buttons for custom toolbars.</li>
+<li>Grayed-out fields belong to features that TANGENTA does not have yet; their tooltip reads "Coming in a later version of TANGENTA". In the tables, they are marked "(no function yet)", as are the few usable fields that do not have any effect yet.</li>
+<li>The "Default" column gives the value after a new installation or in a new document.</li>
+</ul>
+<h2 id="workspace"><a name="workspace"></a>Workspace</h2>
+<p>These settings apply to your work with TANGENTA, regardless of the document. They are saved for your user.</p>
+<h3 id="opt-ws-general"><a name="opt-ws-general"></a>General</h3>
+<p>Here you set how TANGENTA starts, how many steps it can undo, and what the interface looks like.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Startup</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>On TANGENTA startup:</strong></td>
+<td><strong>Welcome Screen</strong> and <strong>Nothing</strong>: start page without a document (New, Open, recently opened files); <strong>New Document</strong>: an empty document; <strong>New Document from Template</strong>: the template dialog; <strong>Open Document</strong>: the Open dialog; <strong>Open Last Edited Document</strong>: the most recently used file, if it still exists</td>
+<td>New Document</td>
+</tr>
+<tr>
+<td><strong>Show 'New Document' dialog box</strong></td>
+<td><strong>File &gt; New</strong> shows the "Create a New Document" dialog with format and page count, as does startup with "New Document"; when off, an A4 document with one page is created right away</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Check for new versions at startup</strong></td>
+<td>after startup, queries GitHub for the latest release (only the public release list, without any information about you) and reports a newer version</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Undo levels</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Regular:</strong></td>
+<td>how many steps <strong>Edit &gt; Undo</strong> can go back (1–99999)</td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>Bitmap effects:</strong></td>
+<td>(no function yet)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>User interface</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Language:</strong></td>
+<td><strong>Same as system</strong>, Deutsch, English, Français, Italiano, Español, Português, or 简体中文; the same choice as under <strong>View &gt; Language</strong>. The language takes effect the next time you start the program.</td>
+<td>Same as system</td>
+</tr>
+<tr>
+<td><strong>Color scheme:</strong></td>
+<td><strong>Same as system</strong>, <strong>Light</strong>, or <strong>Dark</strong>; changes immediately with <strong>OK</strong>, without a restart</td>
+<td>Light</td>
+</tr>
+<tr>
+<td><strong>Center dialog boxes when displayed</strong></td>
+<td>on: dialogs open centered over the main window; off: each dialog opens where you last moved it</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show titles on floating dockers</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Auto-execute single-item pop-up menus</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Enable sounds</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="01-erste-schritte.html#first-start">The first start</a>, <a href="01-erste-schritte.html#dlg-new-document">Creating a new document</a>, <a href="13-anpassen.html#color-scheme">Color scheme: light or dark</a>.</p>
+<h3 id="opt-ws-display"><a name="opt-ws-display"></a>Display</h3>
+<p>Settings for the on-screen display and the mouse wheel.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proof colors by default</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Other controls</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Interruptible refresh</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Manual refresh</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Use offscreen image</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Auto-panning</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show tooltips</strong></td>
+<td>shows the tooltips when the mouse is over a button or field; when off, none appear</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show node tracking</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Show PostScript fills in enhanced view</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Antialiased bitmaps in Enhanced view</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Hide bounding box for curve tools</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Highlight outline of selected objects</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Full-Screen Preview</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Draft view</strong> / <strong>Enhanced view</strong></td>
+<td>(no function yet)</td>
+<td>Enhanced view</td>
+</tr>
+<tr>
+<td><strong>Show page border</strong></td>
+<td>draws a frame around the page on screen; the same setting as under <strong>Document &gt; Page Size</strong>, it belongs to the document</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Preview fountain steps:</strong></td>
+<td>(no function yet)</td>
+<td>256</td>
+</tr>
+<tr>
+<td><strong>Default mouse wheel action:</strong></td>
+<td><strong>Zoom</strong>: the mouse wheel zooms in or out around the mouse position; <strong>Scroll</strong>: the mouse wheel scrolls the view vertically. With <code>Ctrl</code>, the wheel always scrolls horizontally; with <code>Shift</code>, vertically.</td>
+<td>Zoom</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="02-oberflaeche.html">The User Interface</a> and <a href="#opt-tool-zoom">Zoom/Pan</a>.</p>
+<h3 id="opt-ws-edit"><a name="opt-ws-edit"></a>Edit</h3>
+<p>General settings for editing objects.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Constrain angle:</strong></td>
+<td>step in which the angle snaps when you rotate or skew with the Pick tool while holding down the constrain key (classic <code>Ctrl</code>, see <a href="#opt-tool-pick">Pick Tool</a>); likewise when dragging interactive fills and effects with <code>Ctrl</code> (1–90 degrees)</td>
+<td>15.0 degrees</td>
+</tr>
+<tr>
+<td><strong>Drawing precision:</strong></td>
+<td>(no function yet; the status bar shows coordinates with 3 decimal places)</td>
+<td>3 decimal places</td>
+</tr>
+<tr>
+<td><strong>Min. extrude facet size:</strong></td>
+<td>(no function yet)</td>
+<td>1.00 mm</td>
+</tr>
+<tr>
+<td><strong>Node size:</strong></td>
+<td><strong>Small</strong>, <strong>Medium</strong>, or <strong>Large</strong> (no function yet)</td>
+<td>Small</td>
+</tr>
+<tr>
+<td><strong>Save facet size with document</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Double-click to edit bitmaps</strong></td>
+<td>on: double-clicking an image opens the <a href="08-bitmaps.html#dlg-image-adjust">Image Adjustment Editor</a>; off: double-clicking only selects</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show curve direction while editing</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>SuperClip frame</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Auto-center new SuperClip frame contents:</strong></td>
+<td>what happens to objects you place in a SuperClip frame: <strong>When contents lie completely outside the frame</strong> – only then are they moved to the center of the frame; <strong>Always</strong> – always to the center; <strong>Never</strong> – the contents keep their position</td>
+<td>When contents lie completely outside the frame</td>
+</tr>
+</tbody>
+</table>
+<p>More information: SuperClip in the chapter <a href="07-effekte.html">Effects</a>.</p>
+<h3 id="opt-ws-snap"><a name="opt-ws-snap"></a>Snap to Objects</h3>
+<p>How points snap to other objects and to the page when drawing, moving, and scaling. <strong>View &gt; Snap To &gt; Settings …</strong> opens this page directly.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Snap to Objects (Alt+Z)</strong></td>
+<td>snapping to objects on or off, like <strong>View &gt; Snap To &gt; Objects</strong> (<code>Alt+Z</code>)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Snap radius:</strong></td>
+<td>capture range in screen pixels (1–50): this is how close a point must come for it to snap</td>
+<td>10 pixels</td>
+</tr>
+<tr>
+<td><strong>Show snap location marks</strong></td>
+<td>shows a small square at the snap point</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Screen tip</strong></td>
+<td>writes next to the snap point what the point snaps to</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Snap to page</strong></td>
+<td>snapping to the page, like <strong>View &gt; Snap To &gt; Page</strong></td>
+<td>off</td>
+</tr>
+<tr>
+<td>List of snap modes</td>
+<td>checkmarks determine what points snap to. <strong>Node</strong>, <strong>Edge</strong>, and <strong>Center</strong> can be turned on and off. <strong>Intersection</strong>, <strong>Midpoint</strong>, <strong>Quadrant</strong>, <strong>Tangent</strong>, and <strong>Perpendicular</strong> are grayed out (no function yet). <strong>Text baseline</strong> is grayed out but works: when you move text, the start and end of its baselines snap.</td>
+<td>all on</td>
+</tr>
+<tr>
+<td><strong>Select All</strong> / <strong>Deselect All</strong></td>
+<td>sets or removes all checkmarks in the list</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="04-objekte.html#snapping">Snapping</a>.</p>
+<h3 id="opt-ws-dynamic-guides"><a name="opt-ws-dynamic-guides"></a>Dynamic Guides</h3>
+<p>Dynamic guides are temporary guidelines that appear at fixed angles from the nodes and centers of other objects while you draw and move.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable Dynamic Guides (Alt+Shift+D)</strong></td>
+<td>on or off, like <strong>View &gt; Snap To &gt; Dynamic Guides</strong></td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Snap to tick marks</strong></td>
+<td>along a dynamic guide, the point snaps in steps of <strong>Tick spacing:</strong></td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Angle screen tip</strong></td>
+<td>the hint at the snap point gives the angle of the guide</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Tick spacing:</strong></td>
+<td>step size along the guide (0.1–100 mm)</td>
+<td>2.5 mm</td>
+</tr>
+<tr>
+<td><strong>Distance screen tip</strong></td>
+<td>the hint gives the distance from the starting point in mm</td>
+<td>on</td>
+</tr>
+<tr>
+<td>List of angles</td>
+<td>checkmarks determine at which angles guides appear: 0°, 30°, 45°, 60°, 90°, 120°, 135°, 150°</td>
+<td>0°, 45°, 90°, 135°</td>
+</tr>
+<tr>
+<td><strong>Extend along segment</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="04-objekte.html#snapping">Snapping</a>, <a href="11-seiten-ebenen.html#guides">Guidelines</a>.</p>
+<h3 id="opt-ws-alignment-guides"><a name="opt-ws-alignment-guides"></a>Alignment Guides</h3>
+<p>Alignment guides appear while you move an object as soon as edges or centers of the dragged object line up with those of other objects.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alignment guides on (Alt+Shift+A)</strong></td>
+<td>on or off, like <strong>View &gt; Snap To &gt; Alignment Guides</strong></td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color of the lines; a click opens the color picker</td>
+<td>Magenta (#ff00ff)</td>
+</tr>
+<tr>
+<td><strong>Show alignment guides for:</strong></td>
+<td><strong>Bounding box of a group</strong>: a group counts as a whole; <strong>Individual objects in a group</strong>: each object in a group provides its own lines</td>
+<td>Bounding box of a group</td>
+</tr>
+<tr>
+<td><strong>Edge-to-center alignment</strong></td>
+<td>the centers of the objects also provide lines, not just their edges</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Use margins as alignment guides</strong></td>
+<td>additional lines at the distance <strong>Margin:</strong> outside the object edges</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Margin:</strong></td>
+<td>distance of these margin lines from the object edges (0–100 mm)</td>
+<td>5.0 mm</td>
+</tr>
+<tr>
+<td><strong>Show for:</strong></td>
+<td><strong>Margins only</strong>: only the margin lines; <strong>Margins and object</strong>: margin lines and object edges</td>
+<td>Margins and object</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="04-objekte.html#snapping">Snapping</a>.</p>
+<h3 id="opt-ws-warnings"><a name="opt-ws-warnings"></a>Warnings</h3>
+<p>Intended for turning individual warning messages on and off. The list is grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show warnings for:</strong> (list with checkboxes)</td>
+<td>Entries: Applying transparency to a spot color, Pattern fill not in RGB mode, Duotone bitmaps, Applying lens effects, Distortion too complex, Soft mask, Effects on text with graphics, Pasting and importing text, Importing facing pages, Target file format supports only single pages, Changing existing guidelines (no function yet)</td>
+<td>all on</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-ws-scripts"><a name="opt-ws-scripts"></a>Scripts</h3>
+<p>The page is titled "Scripts (JavaScript)" and sets where your scripts are located and how long a script may run.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Script folder:</strong></td>
+<td>folder with your scripts. Empty = <code>Skripte</code> folder in the program data folder; the exact path is shown below the field.</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Abort script after:</strong></td>
+<td>time limit for one script run (1–3600 seconds)</td>
+<td>30 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Scripts are JavaScript (ECMAScript 7) and work with the document through the <code>tg</code> object. Each run is one undo step; if an error occurs, the document remains unchanged. Scripts have no access to files or the network. More information: <a href="14-skripte.html#docker-script">Scripts docker</a>.</p>
+<h3 id="opt-ws-save"><a name="opt-ws-save"></a>Save</h3>
+<p>Automatic backup and backup copy on save.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto-backup</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Back up automatically</strong></td>
+<td>regularly saves modified documents as <code>AutoBackup_of_&lt;name&gt;.vek</code></td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>every (minutes):</strong></td>
+<td>interval between backups: 1, 2, 5, 10, 15, 20, 30, 45, or 60 minutes</td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>Default folder:</strong></td>
+<td>where the backups go: <strong>User's temporary folder</strong> or <strong>Specific folder</strong> (from the <strong>Folder:</strong> field); if this folder does not exist, TANGENTA uses the temporary folder</td>
+<td>User's temporary folder</td>
+</tr>
+<tr>
+<td><strong>Folder:</strong></td>
+<td>folder for <strong>Specific folder</strong></td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Browse …</strong></td>
+<td>chooses the folder and sets <strong>Default folder:</strong> to <strong>Specific folder</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Saving text to an earlier version</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Preserve text appearance</strong> / <strong>Keep text editable</strong></td>
+<td>(no function yet)</td>
+<td>Preserve text appearance</td>
+</tr>
+<tr>
+<td><strong>Ask before saving</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Make backup copy on save</strong></td>
+<td>before overwriting, puts the previous version as <code>Backup_of_&lt;file name&gt;</code> in the same folder</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>More information: section "Backup copies" in the chapter <a href="01-erste-schritte.html">Getting Started</a>.</p>
+<h3 id="opt-ws-supertrace"><a name="opt-ws-supertrace"></a>SuperTrace</h3>
+<p>Settings for tracing images.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quick Trace:</strong></td>
+<td>image type for <strong>Bitmaps &gt; Quick Trace</strong> (without a dialog): <strong>Last used</strong> takes the image type last selected in the SuperTrace dialog (initially Logo); the fixed choices are <strong>Line Art</strong>, <strong>Logo</strong>, <strong>Detailed Logo</strong>, <strong>Clipart</strong>, <strong>Low-Quality Image</strong>, and <strong>High-Quality Image</strong></td>
+<td>Last used</td>
+</tr>
+<tr>
+<td><strong>Performance (better performance … higher quality):</strong></td>
+<td>slider 0–100: TANGENTA reduces the image before tracing so that its longer side measures at most 400 (slider all the way to the left) to 1600 pixels (all the way to the right). Left is faster, right is more accurate. Applies to Quick Trace and to the SuperTrace dialog.</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Color merging:</strong></td>
+<td>which color <strong>Merge</strong> on the <strong>Colors</strong> tab of the SuperTrace dialog produces: <strong>Average color merging</strong> (mean of the colors, weighted by number of pixels) or <strong>Merge with first selected color</strong></td>
+<td>Average color merging</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="08-bitmaps.html#dlg-trace">SuperTrace and Quick Trace</a>, <a href="18-ablaeufe.html#workflow-trace">Tracing a logo or sketch</a>.</p>
+<h3 id="opt-ws-plugins"><a name="opt-ws-plugins"></a>Plug-ins</h3>
+<p>Intended for folders with extensions. The whole page is grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plug-in folder:</strong> (list)</td>
+<td>(no function yet)</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Add …</strong> / <strong>Remove</strong></td>
+<td>(no function yet)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-text-frames"><a name="opt-text-frames"></a>Text &gt; Paragraph Text Frames</h3>
+<p>How paragraph text frames appear on screen.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show text frame linking</strong></td>
+<td>for linked paragraph text frames, shows the connection from frame to frame</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show text frames</strong></td>
+<td>shows the frame of paragraph text as a dashed line, on screen only; red if the text does not fit into the (last) frame</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Expand and shrink paragraph text frames to fit text</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>When editing, apply paragraph frame formatting to:</strong></td>
+<td><strong>all linked frames</strong>, <strong>selected frames only</strong>, or <strong>selected and subsequent frames</strong> (no function yet)</td>
+<td>selected and subsequent frames</td>
+</tr>
+<tr>
+<td><strong>Make all new paragraph text frames web-compatible</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>More information: paragraph text in the chapter <a href="06-text.html">Text</a>.</p>
+<h3 id="opt-text-fonts"><a name="opt-text-fonts"></a>Text &gt; Fonts</h3>
+<p>Which fonts the font list shows, and how.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Font list content</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Show TrueType fonts</strong></td>
+<td>the list contains the scalable outline fonts (TrueType and OpenType)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show TrueType symbols</strong></td>
+<td>the list also contains symbol fonts</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show Type 1 fonts</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show Type 1 symbols</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Show only document fonts</strong></td>
+<td>the list shows only the fonts that already occur in the texts and tables of the document</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Flyout with font sample next to the font list</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Flyout with available font styles</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Use the font to display the font name</strong></td>
+<td>the list shows each font name in its own font</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Number of recently used fonts:</strong></td>
+<td>this many recently used fonts appear at the top of the list (0–20)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Font matching:</strong></td>
+<td><strong>Don't use font catalog</strong> or <strong>Use font catalog when opening</strong> (no function yet)</td>
+<td>Use font catalog when opening</td>
+</tr>
+<tr>
+<td><strong>PANOSE Font Matching …</strong></td>
+<td>(no function yet)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> If the document is linked to a CI that does not allow other fonts, the list shows only the fonts of the CI, regardless of these settings (see <a href="17-ci-projekte.html#ci-rules">Locks and rules</a>).</p>
+</blockquote>
+<h3 id="opt-text-spelling"><a name="opt-text-spelling"></a>Text &gt; Spell Check</h3>
+<p>How TANGENTA shows spelling errors and makes suggestions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Perform automatic spell checking</strong></td>
+<td>underlines unknown words in red while you edit</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Error visibility:</strong></td>
+<td><strong>Show errors in all text frames</strong>: also in the other texts; <strong>Show errors in the selected text frame only</strong>: only in the text you are currently editing</td>
+<td>Show errors in the selected text frame only</td>
+</tr>
+<tr>
+<td><strong>Show (spelling suggestions):</strong></td>
+<td>maximum number of suggestions in the context menu and in the Spell Check dialog (1–50)</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Add corrections to QuickCorrect</strong></td>
+<td>when you choose a suggestion in the context menu, the correction is added to the QuickCorrect <strong>Replacement text:</strong> as an entry <code>wrong=right</code></td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Show ignored errors</strong></td>
+<td>words you skipped with <strong>Ignore All</strong> remain underlined in gray</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>The dictionary follows the language under <a href="#opt-text-quickcorrect">Text &gt; QuickCorrect</a>. Right-clicking a word underlined in red shows suggestions; <strong>Text &gt; Spell Check …</strong> (<code>Ctrl+F12</code>) checks the whole document. More information: <a href="06-text.html#dlg-spell">Checking spelling</a>.</p>
+<h3 id="opt-text-quickcorrect"><a name="opt-text-quickcorrect"></a>Text &gt; QuickCorrect</h3>
+<p>QuickCorrect improves text as you type.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capitalize first letter of sentences</strong></td>
+<td>capitalizes the first letter after the end of a sentence</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Correct two initial, consecutive capitals</strong></td>
+<td>"TAngenta" becomes "Tangenta"</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Capitalize names of days</strong></td>
+<td>days of the week start with a capital letter</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Hyperlink automatically</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Language:</strong></td>
+<td><strong>German (Switzerland)</strong>, <strong>German (Germany)</strong>, <strong>English</strong>, or <strong>French</strong>; also determines the spell check dictionary</td>
+<td>German (Switzerland)</td>
+</tr>
+<tr>
+<td><strong>Change straight quotes to typographic quotes</strong></td>
+<td>as you type, replaces straight quotes with the characters from the four fields below</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Use straight quotes after numbers</strong></td>
+<td>keeps quotes straight directly after digits (inch and minute marks)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Single: Open</strong></td>
+<td>character for the opening single quote</td>
+<td>‹</td>
+</tr>
+<tr>
+<td><strong>Single: Close</strong></td>
+<td>character for the closing single quote</td>
+<td>›</td>
+</tr>
+<tr>
+<td><strong>Double: Open</strong></td>
+<td>character for the opening double quote</td>
+<td>«</td>
+</tr>
+<tr>
+<td><strong>Double: Close</strong></td>
+<td>character for the closing double quote</td>
+<td>»</td>
+</tr>
+<tr>
+<td><strong>Replace text while typing</strong></td>
+<td>as you type, replaces abbreviations according to the <strong>Replacement text:</strong> list</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Replacement text:</strong></td>
+<td>entries of the form <code>old=new</code>, separated by semicolons or new lines, e.g. <code>eg=e.g.;br=Best regards</code></td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<p>More information: QuickCorrect in the chapter <a href="06-text.html">Text</a>.</p>
+<h3 id="opt-tool-dimension"><a name="opt-tool-dimension"></a>Toolbox &gt; Dimension</h3>
+<p>Defaults for the dimension text of new dimensions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style:</strong></td>
+<td><strong>Decimal</strong> or <strong>Fractional</strong></td>
+<td>Decimal</td>
+</tr>
+<tr>
+<td><strong>Precision:</strong></td>
+<td>decimal places of the value: <code>0</code>, <code>0.0</code>, <code>0.00</code>, or <code>0.000</code></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Units:</strong></td>
+<td>unit of the value: mm, cm, m, in, pt, px, pc, km, or ft</td>
+<td>mm</td>
+</tr>
+<tr>
+<td><strong>Prefix:</strong></td>
+<td>text before the value</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Suffix:</strong></td>
+<td>text after the value</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<p>The font and outline of the dimension come from the defaults for artistic text and for outlines. The drawing scale under <strong>Document &gt; Rulers</strong> also applies to the value. More information: <a href="03-werkzeuge.html#tool-dimension">Dimension</a>, <a href="11-seiten-ebenen.html#rulers">Rulers</a>.</p>
+<h3 id="opt-tool-shape-recognition"><a name="opt-tool-shape-recognition"></a>Toolbox &gt; Shape Recognition</h3>
+<p>Setting for Smart Drawing (<code>Shift+S</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delay:</strong></td>
+<td>slider 0.10–10.00 seconds: this is how long you can keep drawing after releasing before the shape is recognized</td>
+<td>1.00 second</td>
+</tr>
+</tbody>
+</table>
+<p>More information: Smart Drawing under <a href="03-werkzeuge.html#tool-curve">Drawing curves</a>.</p>
+<h3 id="opt-tool-freehand"><a name="opt-tool-freehand"></a>Toolbox &gt; Freehand/Bézier</h3>
+<p>How a freehand stroke becomes a curve. The pixel values are screen pixels.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Freehand smoothing:</strong></td>
+<td>slider 0–100: how strongly the stroke is smoothed; more smoothing gives fewer nodes</td>
+<td>50</td>
+</tr>
+<tr>
+<td><strong>Corner threshold:</strong></td>
+<td>from which bend a corner remains (1–10 pixels); smaller values give more corners</td>
+<td>5 pixels</td>
+</tr>
+<tr>
+<td><strong>Straight line threshold:</strong></td>
+<td>how far the curve may deviate from the drawn stroke (1–10 pixels)</td>
+<td>5 pixels</td>
+</tr>
+<tr>
+<td><strong>Auto-join:</strong></td>
+<td>if a stroke ends this close to its start or, when you continue a curve, to the curve's other end, the curve is closed (0–20 pixels)</td>
+<td>5 pixels</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-curve">Drawing curves</a>.</p>
+<h3 id="opt-tool-pick"><a name="opt-tool-pick"></a>Toolbox &gt; Pick Tool</h3>
+<p>Behavior of the Pick tool.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cross hair cursor</strong></td>
+<td>shows a dotted cross hair across the whole drawing area at the mouse position</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Treat all objects as filled</strong></td>
+<td>a click inside also selects objects without a fill</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Moving and transforming</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Redraw complex objects</strong></td>
+<td>when dragging, the object itself appears at the new position after the <strong>Delay:</strong>; before that, and without this option, only a blue outline</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Delay:</strong></td>
+<td>waiting time for this (0–10 seconds)</td>
+<td>0.5 seconds</td>
+</tr>
+<tr>
+<td><strong>Ctrl and Shift keys</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Classic: Ctrl = constrain, Shift = change from the center</strong></td>
+<td><code>Ctrl</code> constrains (move only horizontally or vertically, angle in steps of the <a href="#opt-ws-edit">constrain angle</a>), <code>Shift</code> changes from the center; <code>Ctrl</code>+click selects an object within a group</td>
+<td>selected</td>
+</tr>
+<tr>
+<td><strong>Windows standard: Ctrl = duplicate/keep original, Shift = constrain</strong></td>
+<td><code>Ctrl</code> on release drops a copy and leaves the original in place, <code>Shift</code> constrains, <code>Alt</code> changes from the center</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-pick">Pick</a>.</p>
+<h3 id="opt-tool-ellipse"><a name="opt-tool-ellipse"></a>Toolbox &gt; Ellipse Tool</h3>
+<p>Defaults for new ellipses. The property bar sets the same values for the Ellipse tool.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ellipse</strong> / <strong>Pie</strong> / <strong>Arc</strong></td>
+<td>type of the new ellipse: closed ellipse, pie, or open arc</td>
+<td>Ellipse</td>
+</tr>
+<tr>
+<td><strong>Starting angle:</strong></td>
+<td>start of pie and arc (−360 to 360 degrees)</td>
+<td>0.0 degrees</td>
+</tr>
+<tr>
+<td><strong>Ending angle:</strong></td>
+<td>end of pie and arc (−360 to 360 degrees)</td>
+<td>270.0 degrees</td>
+</tr>
+<tr>
+<td><strong>Counterclockwise</strong> / <strong>Clockwise</strong></td>
+<td>direction from the starting to the ending angle</td>
+<td>Counterclockwise</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-ellipse">Ellipse</a>.</p>
+<h3 id="opt-tool-eraser"><a name="opt-tool-eraser"></a>Toolbox &gt; Eraser Tool</h3>
+<p>Defaults for the Eraser tool.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thickness:</strong></td>
+<td>width of the eraser tip (0.01–100 mm)</td>
+<td>1.00 mm</td>
+</tr>
+<tr>
+<td><strong>Automatically reduce nodes of resulting objects</strong></td>
+<td>the edges of the erased objects get fewer nodes; when off, they follow the track more closely</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-crop">Crop, Knife, Eraser</a>.</p>
+<h3 id="opt-tool-rectangle"><a name="opt-tool-rectangle"></a>Toolbox &gt; Rectangle Tool</h3>
+<p>Defaults for new rectangles.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corner type:</strong></td>
+<td><strong>Round</strong>, <strong>Scalloped</strong>, or <strong>Chamfer</strong></td>
+<td>Round</td>
+</tr>
+<tr>
+<td><strong>Rectangle corners:</strong></td>
+<td>corner radius for all four corners (0–1000 mm)</td>
+<td>0.0 mm</td>
+</tr>
+<tr>
+<td><strong>Scale corners</strong></td>
+<td>when you resize a rectangle, the corners grow or shrink with it; when off, they keep their radius. Applies to all rectangles.</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-rectangle">Rectangle</a>.</p>
+<h3 id="opt-tool-table"><a name="opt-tool-table"></a>Toolbox &gt; Table Tool</h3>
+<p>Defaults for new tables and for the Tab key in tables.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rows:</strong></td>
+<td>rows of a new table (1–99)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Columns:</strong></td>
+<td>columns of a new table (1–99)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>When editing a table, the Tab key can be used to:</strong></td>
+<td><strong>Insert a tab character into the text</strong> or <strong>Move to the next cell</strong></td>
+<td>Move to the next cell</td>
+</tr>
+<tr>
+<td><strong>Tab order:</strong></td>
+<td><strong>Left to right, top to bottom</strong> or <strong>Right to left, top to bottom</strong></td>
+<td>Left to right, top to bottom</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-table">Table</a>.</p>
+<h3 id="opt-tool-connector"><a name="opt-tool-connector"></a>Toolbox &gt; Connector Tool</h3>
+<p>Defaults for connector lines.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Use geometric anchor points as snap points</strong></td>
+<td>the ends of a connector line snap not only to the corners, side midpoints, and center of an object, but also to its nodes</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Line distance from objects:</strong></td>
+<td>distance of the line from the connected objects for new connectors (0–100 mm); can be changed individually in the property bar</td>
+<td>8.0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-connector">Connector</a>.</p>
+<h3 id="opt-tool-mesh"><a name="opt-tool-mesh"></a>Toolbox &gt; Mesh Fill</h3>
+<p>Default for the mesh that is created when you click into an object with the Mesh Fill tool.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Number of columns:</strong></td>
+<td>columns of the mesh (1–50)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Number of rows:</strong></td>
+<td>rows of the mesh (1–50)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-mesh">Mesh Fill</a>.</p>
+<h3 id="opt-tool-knife"><a name="opt-tool-knife"></a>Toolbox &gt; Knife</h3>
+<p>What happens to the parts that the knife cuts off.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Leave as one object</strong></td>
+<td>the two parts remain one object (one curve); when off, two objects are created</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Automatically close object</strong></td>
+<td>the parts become closed shapes; when off, they remain open curves without a cut edge</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-crop">Crop, Knife, Eraser</a>.</p>
+<h3 id="opt-tool-graph-paper"><a name="opt-tool-graph-paper"></a>Toolbox &gt; Graph Paper</h3>
+<p>Default for the Graph Paper tool; it creates a group of equally sized rectangles.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Number of cells (width):</strong></td>
+<td>cells side by side (1–99)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Number of cells (height):</strong></td>
+<td>cells one below the other (1–99)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-polygon">Polygon, Star, Spiral, Graph Paper</a>.</p>
+<h3 id="opt-tool-spiral"><a name="opt-tool-spiral"></a>Toolbox &gt; Spiral</h3>
+<p>Defaults for new spirals; the property bar sets the same values.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Symmetrical</strong> / <strong>Logarithmic</strong></td>
+<td><strong>Symmetrical</strong>: evenly spaced turns; <strong>Logarithmic</strong>: the turns get wider toward the outside</td>
+<td>Symmetrical</td>
+</tr>
+<tr>
+<td><strong>Number of revolutions:</strong></td>
+<td>turns of the spiral (1–100)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Expansion:</strong></td>
+<td>slider 1–100, only for logarithmic spirals: the higher the value, the faster the turns get wider</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="03-werkzeuge.html#tool-polygon">Polygon, Star, Spiral, Graph Paper</a>.</p>
+<h3 id="opt-tool-angular-dimension"><a name="opt-tool-angular-dimension"></a>Toolbox &gt; Angular Dimension</h3>
+<p>Defaults for the dimension text of new angular dimensions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precision:</strong></td>
+<td>decimal places: <code>0</code>, <code>0.0</code>, <code>0.00</code>, or <code>0.000</code></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Units:</strong></td>
+<td><strong>°</strong> (degrees), <strong>Radians</strong>, or <strong>Gradians</strong></td>
+<td>°</td>
+</tr>
+<tr>
+<td><strong>Prefix:</strong></td>
+<td>text before the value</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Suffix:</strong></td>
+<td>text after the value</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<p>As with <a href="#opt-tool-dimension">Dimension</a>, the font and outline come from the defaults for artistic text and outlines. More information: <a href="03-werkzeuge.html#tool-dimension">Dimension</a>.</p>
+<h3 id="opt-tool-zoom"><a name="opt-tool-zoom"></a>Toolbox &gt; Zoom/Pan</h3>
+<p>Right mouse button, 100% zoom level, and mouse wheel.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Right mouse button for Zoom tool:</strong></td>
+<td>right-click with the Zoom tool: <strong>Zoom out</strong> (half the magnification) or <strong>Context menu</strong></td>
+<td>Zoom out</td>
+</tr>
+<tr>
+<td><strong>Right mouse button for the 'Pan' tool:</strong></td>
+<td>the same for the Pan tool: <strong>Zoom out</strong> or <strong>Context menu</strong></td>
+<td>Zoom out</td>
+</tr>
+<tr>
+<td><strong>Zoom relative to 1:1</strong></td>
+<td>100% shows the page at actual size, calculated from the pixel density of the screen; when off, 100% corresponds to a resolution of 96 dpi</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Center the mouse when zooming with the mouse wheel</strong></td>
+<td>after each zoom step with the mouse wheel, the spot under the mouse moves to the center of the window</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Calibrate Rulers …</strong></td>
+<td>opens a dialog with a ruler from 0 to 10 cm. Hold a real ruler against the screen and set the size (10–400%) so that the centimeters match. After <strong>OK</strong> in both dialogs, the value applies to all documents.</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="11-seiten-ebenen.html#rulers">Calibrating the rulers</a>, <a href="03-werkzeuge.html#tool-zoom">Zoom and Pan</a>.</p>
+<h3 id="opt-palette"><a name="opt-palette"></a>Customization &gt; Color Palette</h3>
+<p>Intended for the display of the color palette. The whole page is grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automatically update document palette</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Maximum number of palette rows when docked:</strong></td>
+<td>(no function yet)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Wide borders</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Large swatches</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Show 'No Color' well</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Right mouse button:</strong></td>
+<td><strong>Context menu</strong> or <strong>Set outline color</strong> (no function yet)</td>
+<td>Set outline color</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-application"><a name="opt-application"></a>Customization &gt; Application</h3>
+<p>Intended for a transparent user interface. The whole page is grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Make user interface transparent</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Command Bars</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Dockers</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>User interface with color information</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Transparency level:</strong></td>
+<td>(no function yet)</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other pages of the Workspace area</strong> are described in detail in other chapters:</p>
+<ul>
+<li><strong>Customization &gt; Command Bars</strong>: <a href="13-anpassen.html#dlg-customize-toolbars">Custom toolbars</a></li>
+<li><strong>Customization &gt; Commands</strong>: <a href="13-anpassen.html#dlg-shortcuts">Changing shortcuts</a></li>
+</ul>
+<h2 id="document"><a name="document"></a>Document</h2>
+<p>These settings belong to the current document and are saved with it; another document has its own values.</p>
+<h3 id="opt-doc-general"><a name="opt-doc-general"></a>General</h3>
+<p>Basic settings, view mode, and duplicate distance of the document.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic settings</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Fill open curves</strong></td>
+<td>open curves also show their fill; when off, TANGENTA fills only the closed parts of a curve</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Automatically convert all bitmaps for bitmap effects</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>View mode:</strong></td>
+<td><strong>Draft</strong>, <strong>Enhanced</strong>, <strong>Simple Wireframe</strong>, <strong>Wireframe</strong>, <strong>Normal</strong>, or <strong>Pixels</strong>, like the view modes in the <strong>View</strong> menu; printing and exporting always use full quality</td>
+<td>Enhanced</td>
+</tr>
+<tr>
+<td><strong>Duplicate distance</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Horizontal:</strong> / <strong>Vertical:</strong></td>
+<td>offset of duplicates and clones from the original (−1000 to 1000 mm); the same value as in the property bar when nothing is selected</td>
+<td>5.00 mm / 5.00 mm</td>
+</tr>
+<tr>
+<td><strong>Colors</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Default color mode:</strong></td>
+<td><strong>RGB</strong> or <strong>CMYK</strong> (no function yet)</td>
+<td>RGB</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA works in RGB; color images are processed internally with 16 bits per channel. For more about the view modes, see the chapter <a href="02-oberflaeche.html">The User Interface</a>.</p>
+<h3 id="opt-doc-page-size"><a name="opt-doc-page-size"></a>Page Size</h3>
+<p>Size, orientation, resolution, and bleed of the pages.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Size and orientation</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Size:</strong></td>
+<td><strong>Custom</strong>, <strong>A3</strong>, <strong>A4</strong>, <strong>A5</strong>, <strong>A6</strong>, <strong>Letter</strong>, or <strong>Legal</strong>; a format sets width and height and keeps portrait or landscape orientation</td>
+<td>format of the current page</td>
+</tr>
+<tr>
+<td><strong>Width:</strong> / <strong>Height:</strong></td>
+<td>dimensions of the page (1–10000 mm); if they do not match any format, <strong>Size:</strong> shows <strong>Custom</strong></td>
+<td>dimensions of the current page</td>
+</tr>
+<tr>
+<td><strong>Portrait</strong> / <strong>Landscape</strong></td>
+<td>swaps width and height if necessary</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Apply size to current page only</strong></td>
+<td>the new size applies only to the current page; without the checkmark, to all pages</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Show page border</strong></td>
+<td>draws a frame around the page on screen</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Add Page Frame</strong></td>
+<td>immediately (not only with <strong>OK</strong>) creates a rectangle that is exactly as large as the current page and lies on it</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Resolution</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Rendering resolution:</strong></td>
+<td>resolution for bitmap export and for raw images without their own resolution (72–2400 DPI); also the default for <strong>Convert to Bitmap</strong></td>
+<td>300 DPI</td>
+</tr>
+<tr>
+<td><strong>Bleed</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Bleed:</strong></td>
+<td>width of the bleed around the page (0–100 mm); applies to the display below and to the guideline preset <strong>Bleed area</strong></td>
+<td>0.0 mm</td>
+</tr>
+<tr>
+<td><strong>Show bleed area</strong></td>
+<td>shows the bleed on screen as a dashed red line around the page</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="11-seiten-ebenen.html#pages">Pages</a>, <a href="18-ablaeufe.html#workflow-print-pdf">Print-ready PDF for the print shop</a>.</p>
+<h3 id="opt-doc-layout"><a name="opt-doc-layout"></a>Layout</h3>
+<p>How the pages are placed on the sheets, how facing pages appear, and how the multi-page view arranges the pages.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Layout:</strong></td>
+<td><strong>Full Page</strong> (one page per sheet), <strong>Book</strong> and <strong>Booklet</strong> (2 pages side by side), <strong>Tent Card</strong> (2 one above the other), <strong>Side-Fold</strong> and <strong>Top-Fold</strong> (4 each), <strong>Parallel Fold</strong> (3 side by side). Below it are the width and height of a page and how many pages go on one sheet, next to it a preview of the sheet. With <strong>OK</strong>, each page becomes as large as one cell of the sheet; when printing, TANGENTA distributes the pages across the sheets.</td>
+<td>Full Page</td>
+</tr>
+<tr>
+<td><strong>Facing pages</strong></td>
+<td>shows the partner page next to the current page, on screen only; a click on the second page makes it the current page</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Book: output objects across the gutter on both pages</strong></td>
+<td>objects that extend across the gutter also appear on the neighboring page, in the PDF and in print</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Start on:</strong></td>
+<td>how the facing pages are divided: <strong>Right Side</strong> – page 1 stands alone on the right, followed by 2 and 3, 4 and 5 …; <strong>Left Side</strong> – 1 and 2, 3 and 4 …</td>
+<td>Right Side</td>
+</tr>
+<tr>
+<td><strong>Multi-Page View</strong> (group)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Show all pages at once</strong></td>
+<td>turns on the multi-page view, like <strong>View &gt; Multi-Page View</strong></td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Arrangement:</strong></td>
+<td><strong>Grid</strong>, <strong>Horizontal</strong>, or <strong>Vertical</strong></td>
+<td>Grid</td>
+</tr>
+<tr>
+<td><strong>Columns:</strong></td>
+<td>pages per row in the grid (1–50)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Spacing between pages:</strong></td>
+<td>space between the pages (0–1000 mm)</td>
+<td>40.0 mm</td>
+</tr>
+</tbody>
+</table>
+<p>More information: multi-page view in the chapter <a href="11-seiten-ebenen.html">Pages, Layers, and Guides</a>, <a href="11-seiten-ebenen.html#book-view">Book view</a>, <a href="12-dateien.html#dlg-print">Printing</a>, <a href="18-ablaeufe.html#workflow-booklet">Saddle-stitched booklet</a>.</p>
+<h3 id="opt-doc-background"><a name="opt-doc-background"></a>Background</h3>
+<p>A color or an image as the background of all pages.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No background</strong> / <strong>Solid</strong> / <strong>Bitmap</strong></td>
+<td>type of background: none (the page stays white), a color, or an image</td>
+<td>No background</td>
+</tr>
+<tr>
+<td><strong>Color:</strong></td>
+<td>color for <strong>Solid</strong>; a click opens the color picker</td>
+<td>White (#ffffff)</td>
+</tr>
+<tr>
+<td><strong>Bitmap:</strong></td>
+<td>shows the selected image file, "(embedded)" if the image is stored in the document</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Browse …</strong></td>
+<td>chooses an image (PNG, JPEG, TIFF, BMP, WebP) and switches to <strong>Bitmap</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Source:</strong></td>
+<td><strong>Linked</strong>: the document remembers the path of the image file; <strong>Embedded</strong>: the image goes into the document with <strong>OK</strong> and is saved with it</td>
+<td>Embedded</td>
+</tr>
+<tr>
+<td><strong>Custom size (otherwise default size, tiled)</strong></td>
+<td>the image is tiled at the size <strong>H:</strong> × <strong>V:</strong>; without the checkmark, at its default size (according to the resolution of the image file, 96 dpi if none is specified)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>H:</strong> / <strong>V:</strong></td>
+<td>width and height of one tile (0–10000 mm)</td>
+<td>0.0 mm</td>
+</tr>
+<tr>
+<td><strong>Maintain aspect ratio</strong></td>
+<td>with <strong>Custom size</strong>: <strong>V:</strong> follows <strong>H:</strong> in the aspect ratio of the image file (V is then display only), the image is not distorted</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Print and export background</strong></td>
+<td>the background also appears in print and on export; when off, only on screen</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides"><a name="opt-doc-guides"></a>Guidelines</h3>
+<p>The <strong>Guidelines</strong> page turns the guidelines on and off and sets their colors. The subpages contain the lists of individual guidelines.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show guidelines</strong></td>
+<td>like <strong>View &gt; Guidelines</strong></td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Snap to guidelines</strong></td>
+<td>like <strong>View &gt; Snap To &gt; Guidelines</strong></td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Default guideline color:</strong></td>
+<td>color of the guidelines</td>
+<td>Blue (#0000ff)</td>
+</tr>
+<tr>
+<td><strong>Default color for preset guidelines:</strong></td>
+<td>color of the guidelines from <a href="#opt-doc-guides-presets">Presets</a></td>
+<td>Green (#008000)</td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="11-seiten-ebenen.html#guides">Guidelines</a>.</p>
+<h3 id="opt-doc-guides-horizontal"><a name="opt-doc-guides-horizontal"></a>Guidelines &gt; Horizontal</h3>
+<p>Create, move, and delete horizontal guidelines numerically. Changes to the list take effect with <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position field</td>
+<td>position of the guideline in mm, measured from the top edge of the page</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>This page only</strong></td>
+<td>the guideline applies only to the current page, otherwise to all pages; the list then shows "(this page only)"</td>
+<td>off</td>
+</tr>
+<tr>
+<td>List</td>
+<td>all horizontal guidelines; a click on an entry copies its values into the fields</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Add</strong></td>
+<td>creates a guideline with the values entered</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Move</strong></td>
+<td>gives the selected guideline the values entered</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>removes the selected guideline</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Delete All</strong></td>
+<td>removes all horizontal guidelines</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Show guidelines</strong> / <strong>Snap to guidelines</strong></td>
+<td>as on the <a href="#opt-doc-guides">Guidelines</a> page</td>
+<td>on / off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides-vertical"><a name="opt-doc-guides-vertical"></a>Guidelines &gt; Vertical</h3>
+<p>Create, move, and delete vertical guidelines numerically. Changes to the list take effect with <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position field</td>
+<td>position of the guideline in mm, measured from the left edge of the page</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>This page only</strong></td>
+<td>the guideline applies only to the current page, otherwise to all pages; the list then shows "(this page only)"</td>
+<td>off</td>
+</tr>
+<tr>
+<td>List</td>
+<td>all vertical guidelines; a click on an entry copies its values into the fields</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Add</strong></td>
+<td>creates a guideline with the values entered</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Move</strong></td>
+<td>gives the selected guideline the values entered</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>removes the selected guideline</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Delete All</strong></td>
+<td>removes all vertical guidelines</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Show guidelines</strong> / <strong>Snap to guidelines</strong></td>
+<td>as on the <a href="#opt-doc-guides">Guidelines</a> page</td>
+<td>on / off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-guides-slanted"><a name="opt-doc-guides-slanted"></a>Guidelines &gt; Guidelines (slanted)</h3>
+<p>The <strong>Guidelines</strong> subpage contains the slanted guidelines. Changes to the list take effect with <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>X:</strong> / <strong>Y:</strong></td>
+<td>a point through which the guideline runs, in mm from the left or top edge of the page</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Angle:</strong></td>
+<td>angle of the guideline (−360 to 360 degrees, counterclockwise)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>This page only</strong></td>
+<td>the guideline applies only to the current page, otherwise to all pages</td>
+<td>off</td>
+</tr>
+<tr>
+<td>List</td>
+<td>all slanted guidelines as "(x, y) angle°"; a click on an entry copies its values into the fields</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Add</strong>, <strong>Move</strong>, <strong>Delete</strong>, <strong>Delete All</strong></td>
+<td>as for <a href="#opt-doc-guides-horizontal">Horizontal</a>; <strong>Delete All</strong> removes all slanted guidelines</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A guideline that lies horizontally or vertically appears in the <strong>Horizontal</strong> or <strong>Vertical</strong> list.</p>
+<h3 id="opt-doc-guides-presets"><a name="opt-doc-guides-presets"></a>Guidelines &gt; Presets</h3>
+<p>Ready-made sets of guidelines for margins, columns, and grids.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard presets</strong> / <strong>User-defined presets</strong></td>
+<td>whether the sets from the list apply or the values of the <strong>Custom</strong> group</td>
+<td>Standard presets</td>
+</tr>
+<tr>
+<td>List with checkboxes</td>
+<td><strong>One-centimeter margins</strong>: 10 mm inside each page edge; <strong>Bleed area</strong>: at the bleed distance outside the page (3.175 mm without bleed); <strong>Page borders</strong>: on the page edges; <strong>Printable area</strong>: 4.233 mm inside the page edges; <strong>Three-column newsletter</strong>: 12.7 mm margin and three columns with 6.35 mm spacing; <strong>Basic grid</strong>: every 25.4 mm in both directions; <strong>Origin of the grid (upper left corner)</strong>: one vertical and one horizontal guideline through the upper left corner of the page. With <strong>User-defined presets</strong>, only the <strong>Basic grid</strong> checkmark counts.</td>
+<td>all off</td>
+</tr>
+<tr>
+<td><strong>Custom</strong> (group)</td>
+<td>applies with <strong>User-defined presets</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Margins:</strong></td>
+<td>guidelines at this distance inside the page edges (0 = none)</td>
+<td>12.70 mm</td>
+</tr>
+<tr>
+<td><strong>Columns:</strong></td>
+<td>divides the area between the margins into this many columns (1–50)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Gutter width:</strong></td>
+<td>spacing between the columns</td>
+<td>5.00 mm</td>
+</tr>
+<tr>
+<td><strong>Horizontal grid (with 'Basic grid'):</strong></td>
+<td>only if <strong>Basic grid</strong> is checked: spacing of the vertical grid lines</td>
+<td>25.40 mm</td>
+</tr>
+<tr>
+<td><strong>Vertical grid:</strong></td>
+<td>also only with <strong>Basic grid</strong>: spacing of the horizontal grid lines</td>
+<td>25.40 mm</td>
+</tr>
+<tr>
+<td><strong>Apply Preset</strong></td>
+<td>inserts the guidelines of the selected preset into the lists, using the values on this page; they are created with <strong>OK</strong>, <strong>Cancel</strong> discards them</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-doc-save"><a name="opt-doc-save"></a>Save</h3>
+<p>Intended for optimizing the saved file. All fields are grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save presentation exchange (CMX)</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>File optimization:</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Use bitmap compression</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Use graphic object compression</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Fill patterns:</strong></td>
+<td><strong>Save fill patterns with file</strong> or <strong>Rebuild fill patterns when opening the file</strong> (no function yet)</td>
+<td>Save fill patterns with file</td>
+</tr>
+<tr>
+<td><strong>Blends and extrusions:</strong></td>
+<td><strong>Save with the file</strong> or <strong>Rebuild when opening the file</strong> (no function yet)</td>
+<td>Rebuild when opening the file</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA files (<code>.vek</code>) are ZIP archives; images are stored in them unchanged.</p>
+<h3 id="opt-doc-html"><a name="opt-doc-html"></a>HTML Export</h3>
+<p>Intended for <strong>File &gt; Publish to the Web: HTML …</strong>. All fields are grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Position tolerance:</strong></td>
+<td>(no function yet)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Image white space:</strong></td>
+<td>(no function yet)</td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Position white space:</strong></td>
+<td>(no function yet)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Image map: client</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Image map: server</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>NCSA</strong> / <strong>CERN</strong></td>
+<td>(no function yet)</td>
+<td>NCSA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other pages of the Document area</strong> are described in detail in other chapters:</p>
+<ul>
+<li><strong>Label</strong>: <a href="12-dateien.html#labels">Labels</a></li>
+<li><strong>Grid</strong>: <a href="11-seiten-ebenen.html#grid">Grid</a></li>
+<li><strong>Rulers</strong>: <a href="11-seiten-ebenen.html#rulers">Rulers</a></li>
+</ul>
+<h2 id="global"><a name="global"></a>Global</h2>
+<p>Settings for the entire program. They are saved for your user.</p>
+<h3 id="opt-print"><a name="opt-print"></a>Print</h3>
+<p>Defaults for <strong>File &gt; Print …</strong> and <strong>File &gt; Print Preview …</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Default print style:</strong></td>
+<td>currently only one entry: <strong>TANGENTA Default</strong></td>
+<td>TANGENTA Default</td>
+</tr>
+<tr>
+<td><strong>Print only the current page by default</strong></td>
+<td>the Print dialog selects the current page from the start, and the print preview shows only the current page</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>Labels (<strong>Document &gt; Label</strong>) and layouts such as <strong>Book</strong> are distributed across the sheets when printing. More information: <a href="12-dateien.html#dlg-print">Printing</a>, <a href="18-ablaeufe.html#workflow-print">Printing on your own printer</a>.</p>
+<h3 id="opt-print-driver"><a name="opt-print-driver"></a>Print &gt; Driver Compatibility</h3>
+<p>How the sheet is placed on the printer's paper.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All text as graphics</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Use software clipping for fills</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Output bitmaps in 64 KB chunks</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Send Bézier curves and lines to the driver</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Send bands to driver</strong></td>
+<td>(no function yet)</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Printer can adjust document page sizes</strong></td>
+<td>TANGENTA sets the printer's paper to the size of the sheet; when off, it centers the sheet on the selected paper and reduces it if necessary</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>Text is always printed as curves; the other switches concern old Windows printer drivers and have no effect in TANGENTA.</p>
+<h3 id="opt-bitmap-effects"><a name="opt-bitmap-effects"></a>Bitmap Effects</h3>
+<p>Defaults for the preview dialogs under <strong>Effects &gt; Adjust</strong> and <strong>Effects &gt; Correction</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preview mode when opening:</strong></td>
+<td>what the preview starts with: <strong>Full Screen</strong> and <strong>Result Only</strong> show the result, <strong>Before/After</strong> the original on the left and the result on the right, <strong>Last used</strong> the view you last chose in one of these dialogs</td>
+<td>Last used</td>
+</tr>
+<tr>
+<td><strong>Show last used values in the input fields</strong></td>
+<td>the sliders of a dialog start with the values you last applied there with <strong>OK</strong></td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p>In each dialog, you can switch the preview below the image. More information: section "Preview dialogs" in the chapter <a href="08-bitmaps.html">Bitmaps</a>.</p>
+<h3 id="opt-filters"><a name="opt-filters"></a>Filters</h3>
+<p>Overview of the formats TANGENTA can import.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reset</strong></td>
+<td>(no function yet)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA can import all Qt image formats (PNG, JPEG, 16-bit TIFF, WebP, GIF, BMP …) and camera raw data (NEF, CR2, CR3, ARW, DNG, RAF, ORF …). More information: <a href="12-dateien.html#formats">File formats</a>.</p>
+<h3 id="opt-associate"><a name="opt-associate"></a>Filters &gt; Associate</h3>
+<p>Which file types are associated with TANGENTA on Windows.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List with checkboxes: <strong>VEK (TANGENTA)</strong>, <strong>SVG (Scalable Vector Graphics)</strong>, <strong>NEF (Nikon raw data)</strong>, <strong>PNG</strong></td>
+<td>If you change the checkmarks, TANGENTA registers the file types anew with <strong>OK</strong>. VEK files then open in TANGENTA with a double-click; the other types appear in Explorer under "Open with" without replacing the current default program.</td>
+<td>VEK only</td>
+</tr>
+</tbody>
+</table>
+<p>On macOS and Linux, the list is grayed out: there, the application bundle or the desktop file (<code>tangenta.desktop</code>) assigns the file types; on macOS, you choose other programs in the Finder under <strong>Get Info &gt; Open with</strong>.</p>
+<h3 id="opt-color"><a name="opt-color"></a>Color</h3>
+<p>Intended for spot colors. All fields are grayed out.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Default spot color palette:</strong></td>
+<td>(no function yet)</td>
+<td>None (RGB only)</td>
+</tr>
+<tr>
+<td><strong>PANTONE colors:</strong></td>
+<td>(no function yet)</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Show 'Select Color Palette' dialog box</strong></td>
+<td>(no function yet)</td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<h3 id="opt-image-search"><a name="opt-image-search"></a>Image Search</h3>
+<p>API keys for the image search archives. Wikimedia Commons, Openverse, and Icons8 (small PNG) work without a key. An empty field means that the archive is not queried. The keys stay local in your user's settings and are hidden even while you type; the tooltip of a field tells you where to get the key.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Icons8:</strong></td>
+<td>key from developers.icons8.com; with it, icons are available as SVG instead of only small PNG</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Magnific / Flaticon:</strong></td>
+<td>key from magnific.com/developers/dashboard; Flaticon uses the same key. Magnific bills the API separately from the subscription.</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Pixabay:</strong></td>
+<td>key from your Pixabay account under "Documentation → API"</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Unsplash:</strong></td>
+<td>"Access Key" of an application from unsplash.com/oauth/applications</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Pexels:</strong></td>
+<td>key from pexels.com/api</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Adobe Stock:</strong></td>
+<td>key from the Adobe Developer Console; only watermarked previews</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Getty Images:</strong></td>
+<td>key from developers.gettyimages.com; only watermarked previews</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>iStock:</strong></td>
+<td>its own key, interface like Getty; only watermarked previews</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Test</strong> (next to each field)</td>
+<td>checks the key in the field, even if it has not been saved yet, with a small test search, without downloading anything; the result appears below with ✔ or ✘</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="10-bildersuche.html#dlg-image-search">Image Search</a>.</p>
+<h3 id="opt-3d"><a name="opt-3d"></a>3D</h3>
+<p>What the ray tracer uses to compute 3D objects.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compute with:</strong></td>
+<td><strong>Automatic</strong> takes the fastest method that runs on this computer; the fixed choices are <strong>CUDA</strong> (NVIDIA), <strong>Vulkan</strong>, <strong>Direct3D 11</strong>, <strong>OpenGL</strong>, <strong>Metal</strong>, and <strong>CPU</strong>. The CPU always works and computes the same image, only more slowly.</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td><strong>Check graphics cards</strong></td>
+<td>shows below which compute methods TANGENTA finds on this computer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="07-effekte.html#docker-3d">True 3D</a>.</p>
+<h3 id="opt-web-search"><a name="opt-web-search"></a>Web Search</h3>
+<p>What the AI Assistant uses to search the web.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Search service:</strong></td>
+<td><strong>SearXNG (own server)</strong>, a free metasearch engine on your own server, or <strong>Brave Search API</strong>, a service with its own key</td>
+<td>SearXNG (own server)</td>
+</tr>
+<tr>
+<td><strong>SearXNG address:</strong></td>
+<td>address of your SearXNG server; in its <code>settings.yml</code>, the entry <code>json</code> must be listed under <code>search &gt; formats</code></td>
+<td><code>http://127.0.0.1:8888</code></td>
+</tr>
+<tr>
+<td><strong>SearXNG key (if required):</strong></td>
+<td>only needed if your server requires one; hidden</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Brave key:</strong></td>
+<td>key from api-dashboard.search.brave.com (with a free quota); hidden</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>checks the selected search service with the values in the dialog, even if they have not been saved yet; the result appears below with ✔ or ✘</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>More information: <a href="09-ki.html#docker-ai">AI Assistant</a>.</p>
+<p><strong>Other pages of the Global area</strong> are described in detail in other chapters:</p>
+<ul>
+<li><strong>Templates</strong>: <a href="12-dateien.html#template-folders">Template folders</a></li>
+<li><strong>QR-bill</strong>: <a href="13-anpassen.html#dlg-options-qrbill">QR-bill</a></li>
+<li><strong>AI</strong>: <a href="09-ki.html#dlg-ai-accounts">AI accounts</a></li>
+<li><strong>MCP</strong>: <a href="09-ki.html#dlg-mcp">MCP interface for external programs</a></li>
+</ul>
+</body></html>

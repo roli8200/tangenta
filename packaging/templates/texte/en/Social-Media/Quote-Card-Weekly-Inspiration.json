@@ -1,0 +1,222 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Zitatkarte-Wochenimpuls.vte",
+  "sourceHash": "73faeff48afc61b5",
+  "language": "en",
+  "title": {
+    "source": "Zitatkarte Wochenimpuls",
+    "translation": "Quote card for social media"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zitat",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Sacramento 57 pt #6F7550"
+      ],
+      "source": [
+        "Wochenimpuls"
+      ],
+      "translation": [
+        "Weekly inspiration"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zitat",
+      "object": "Zitat",
+      "info": "Mengentext 222.25×87.3125 mm",
+      "runs": [
+        "Cormorant Garamond Medium 49.5 pt kursiv #3A3631"
+      ],
+      "source": [
+        "Nicht jeder Tag ist gut."
+      ],
+      "translation": [
+        "Not every day is good,"
+      ]
+    },
+    {
+      "key": "text/7/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zitat",
+      "object": "Zitat",
+      "info": "Mengentext 222.25×87.3125 mm",
+      "runs": [
+        "Cormorant Garamond Medium 49.5 pt kursiv #3A3631"
+      ],
+      "source": [
+        "Aber in jedem Tag steckt"
+      ],
+      "translation": [
+        "but there is something"
+      ]
+    },
+    {
+      "key": "text/7/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zitat",
+      "object": "Zitat",
+      "info": "Mengentext 222.25×87.3125 mm",
+      "runs": [
+        "Cormorant Garamond Medium 49.5 pt kursiv #6F7550"
+      ],
+      "source": [
+        "etwas Gutes."
+      ],
+      "translation": [
+        "good in every day."
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zitat",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter Medium 15 pt Sperrung 280 #3A3631"
+      ],
+      "source": [
+        "PRAXIS ATEMRAUM  ·  KÖRPER & GEIST"
+      ],
+      "translation": [
+        "STUDIO BREATHE  ·  BODY & MIND"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zitat",
+      "object": "Profilname",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter Medium 16.5 pt #3A3631"
+      ],
+      "source": [
+        "@praxis.atemraum"
+      ],
+      "translation": [
+        "@studio.breathe"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 1,
+      "source": "Zitat",
+      "translation": "Quote",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Foto Blattschatten",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Blattschatten",
+      "translation": "Leaf shadow photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Aufhellung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufhellung oben",
+      "translation": "Top highlight",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Aufhellung unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufhellung unten",
+      "translation": "Bottom highlight",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik",
+      "translation": "Section",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Anführungszeichen",
+      "translation": "Quotation mark",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Rule",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Brand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Profilfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Profilfeld",
+      "translation": "Profile box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Profilname",
+      "kind": "name",
+      "page": 1,
+      "source": "Profilname",
+      "translation": "Profile name",
+      "info": "Text"
+    }
+  ]
+}

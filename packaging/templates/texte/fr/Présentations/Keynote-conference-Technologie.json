@@ -1,0 +1,969 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Keynote-Technologie.vte",
+  "sourceHash": "e2e837dcee621835",
+  "language": "fr",
+  "title": {
+    "source": "Konferenz-Keynote – Technologie (6 Folien)",
+    "translation": "Keynote de conférence – technologie (6 diapositives)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 10 pt fett Sperrung 300 #00d1ff"
+      ],
+      "source": [
+        "INFRA SUMMIT [YYYY]"
+      ],
+      "translation": [
+        "INFRA SUMMIT [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 125×60 mm",
+      "runs": [
+        "Oxanium 48 pt fett #ffffff"
+      ],
+      "source": [
+        "Licht statt Kupfer"
+      ],
+      "translation": [
+        "La lumière, pas le cuivre"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 160×16 mm",
+      "runs": [
+        "Inter 17 pt #9aa4b8"
+      ],
+      "source": [
+        "Das Netz der nächsten zehn Jahre"
+      ],
+      "translation": [
+        "Le réseau des dix prochaines années"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Referentin",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 12 pt fett #ffffff"
+      ],
+      "source": [
+        "Dr. Mira Kessler"
+      ],
+      "translation": [
+        "Dre Mira Favre"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 10.5 pt #9aa4b8"
+      ],
+      "source": [
+        "CTO, Glasnetz AG"
+      ],
+      "translation": [
+        "CTO, Fibrelac SA"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zitat",
+      "object": "Zitat",
+      "info": "Mengentext 250×70 mm",
+      "runs": [
+        "Oxanium 34 pt fett #ffffff"
+      ],
+      "source": [
+        "Die beste Leitung ist die, über die niemand mehr nachdenkt."
+      ],
+      "translation": [
+        "La meilleure ligne est celle à laquelle plus personne ne pense."
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zitat",
+      "object": "Quelle",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 12 pt #9aa4b8"
+      ],
+      "source": [
+        "Grundsatz unseres Betriebsteams"
+      ],
+      "translation": [
+        "Devise de notre équipe d’exploitation"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Zitat",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 8 pt Sperrung 200 #9aa4b8"
+      ],
+      "source": [
+        "INFRA SUMMIT [YYYY]  ·  WINTERTHUR"
+      ],
+      "translation": [
+        "INFRA SUMMIT [YYYY]  ·  LAUSANNE"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zahl",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 10 pt fett Sperrung 300 #00d1ff"
+      ],
+      "source": [
+        "VERFÜGBARKEIT"
+      ],
+      "translation": [
+        "DISPONIBILITÉ"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zahl",
+      "object": "Grosse Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 120 pt fett #ffffff"
+      ],
+      "source": [
+        "99,999 %"
+      ],
+      "translation": [
+        "99,999 %"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zahl",
+      "object": "Erklärung",
+      "info": "Mengentext 200×24 mm",
+      "runs": [
+        "Inter 15 pt #9aa4b8"
+      ],
+      "source": [
+        "Weniger als sechs Minuten Ausfall im ganzen Jahr – in jedem Quartier, das wir anschliessen."
+      ],
+      "translation": [
+        "Moins de six minutes de panne sur toute l’année – dans chaque quartier que nous raccordons."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Zahl",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 8 pt Sperrung 200 #9aa4b8"
+      ],
+      "source": [
+        "INFRA SUMMIT [YYYY]  ·  WINTERTHUR"
+      ],
+      "translation": [
+        "INFRA SUMMIT [YYYY]  ·  LAUSANNE"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Bild und Text",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 10 pt fett Sperrung 300 #00d1ff"
+      ],
+      "source": [
+        "NÄHER AM KUNDEN"
+      ],
+      "translation": [
+        "PLUS PRÈS DES CLIENTS"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Bild und Text",
+      "object": "Folientitel",
+      "info": "Mengentext 130×44 mm",
+      "runs": [
+        "Oxanium 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Rechenzentren rücken in die Region."
+      ],
+      "translation": [
+        "Les centres de données se rapprochent des régions."
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Bild und Text",
+      "object": "Text",
+      "info": "Mengentext 120×44 mm",
+      "runs": [
+        "Inter 13 pt #9aa4b8"
+      ],
+      "source": [
+        "Kleine, gut gekühlte Standorte in jeder Region verkürzen die Wege der Daten – und halten sie in der Schweiz."
+      ],
+      "translation": [
+        "De petits sites bien refroidis dans chaque région raccourcissent le trajet des données – et les gardent en Suisse."
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Bild und Text",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 8 pt Sperrung 200 #9aa4b8"
+      ],
+      "source": [
+        "INFRA SUMMIT [YYYY]  ·  WINTERTHUR"
+      ],
+      "translation": [
+        "INFRA SUMMIT [YYYY]  ·  LAUSANNE"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 10 pt fett Sperrung 300 #00d1ff"
+      ],
+      "source": [
+        "ZEITLEISTE"
+      ],
+      "translation": [
+        "CHRONOLOGIE"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Folientitel",
+      "info": "Mengentext 280×20 mm",
+      "runs": [
+        "Oxanium 28 pt fett #ffffff"
+      ],
+      "source": [
+        "Vom Kupferdraht zum Lichtnetz"
+      ],
+      "translation": [
+        "Du fil de cuivre au réseau de lumière"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Jahr 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 20 pt fett #ffffff"
+      ],
+      "source": [
+        "2012"
+      ],
+      "translation": [
+        "2012"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Etappe 1",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "Erste Glasfaser in den Städten"
+      ],
+      "translation": [
+        "Première fibre dans les villes"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Jahr 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 20 pt fett #ffffff"
+      ],
+      "source": [
+        "2018"
+      ],
+      "translation": [
+        "2018"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Etappe 2",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "Jedes zweite Haus angeschlossen"
+      ],
+      "translation": [
+        "Un logement sur deux raccordé"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Jahr 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 20 pt fett #ffffff"
+      ],
+      "source": [
+        "2024"
+      ],
+      "translation": [
+        "2024"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Etappe 3",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Inter 11 pt #ffffff"
+      ],
+      "source": [
+        "Kupfernetz wird abgebaut"
+      ],
+      "translation": [
+        "Démantèlement du réseau cuivre"
+      ]
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Jahr 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 20 pt fett #9aa4b8"
+      ],
+      "source": [
+        "2027"
+      ],
+      "translation": [
+        "2027"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Etappe 4",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Inter 11 pt #9aa4b8"
+      ],
+      "source": [
+        "Regionale Rechenzentren"
+      ],
+      "translation": [
+        "Centres de données régionaux"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Jahr 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 20 pt fett #9aa4b8"
+      ],
+      "source": [
+        "2030"
+      ],
+      "translation": [
+        "2030"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Etappe 5",
+      "info": "Mengentext 56×22 mm",
+      "runs": [
+        "Inter 11 pt #9aa4b8"
+      ],
+      "source": [
+        "10 Gbit/s für alle"
+      ],
+      "translation": [
+        "10 Gbit/s pour tous"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Heute",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 8 pt fett Sperrung 200 #00d1ff"
+      ],
+      "source": [
+        "HEUTE"
+      ],
+      "translation": [
+        "AUJOURD’HUI"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Zeitleiste",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 8 pt Sperrung 200 #9aa4b8"
+      ],
+      "source": [
+        "INFRA SUMMIT [YYYY]  ·  WINTERTHUR"
+      ],
+      "translation": [
+        "INFRA SUMMIT [YYYY]  ·  LAUSANNE"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Danke",
+      "info": "Grafiktext",
+      "runs": [
+        "Oxanium 90 pt fett #ffffff"
+      ],
+      "source": [
+        "Danke."
+      ],
+      "translation": [
+        "Merci."
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Kontakt Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 13 pt fett #ffffff"
+      ],
+      "source": [
+        "Dr. Mira Kessler · CTO, Glasnetz AG"
+      ],
+      "translation": [
+        "Dre Mira Favre · CTO, Fibrelac SA"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Kontakt E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 12 pt #9aa4b8"
+      ],
+      "source": [
+        "mira.kessler@glasnetz.ch"
+      ],
+      "translation": [
+        "mira.favre@fibrelac.ch"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Kontakt Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 12 pt #9aa4b8"
+      ],
+      "source": [
+        "www.glasnetz.ch/summit"
+      ],
+      "translation": [
+        "www.fibrelac.ch/summit"
+      ]
+    },
+    {
+      "key": "qr/78/url",
+      "kind": "code",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "QR-Code Folien",
+      "info": "QR-Code (url): url",
+      "source": "https://www.glasnetz.ch/summit",
+      "translation": "https://www.fibrelac.ch/summit"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter 10 pt #9aa4b8"
+      ],
+      "source": [
+        "Folien zum Herunterladen"
+      ],
+      "translation": [
+        "Télécharger les diapositives"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Titelbild Glasfaser",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Glasfaser",
+      "translation": "Image de titre fibre",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Fondu",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verlaufsbalken",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlaufsbalken",
+      "translation": "Barre en dégradé",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Referentin",
+      "kind": "name",
+      "page": 1,
+      "source": "Referentin",
+      "translation": "Oratrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Funktion",
+      "translation": "Fonction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat",
+      "translation": "Citation",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Lichtschein",
+      "kind": "name",
+      "page": 2,
+      "source": "Lichtschein",
+      "translation": "Halo",
+      "info": "SuperClip, Ellipse (2×)"
+    },
+    {
+      "key": "name/Rahmen Lichtschein",
+      "kind": "name",
+      "page": 2,
+      "source": "Rahmen Lichtschein",
+      "translation": "Cadre Halo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 2,
+      "source": "Anführungszeichen",
+      "translation": "Guillemet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Quelle",
+      "kind": "name",
+      "page": 2,
+      "source": "Quelle",
+      "translation": "Source",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numéro de diapositive",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Zahl",
+      "kind": "name",
+      "page": 3,
+      "source": "Zahl",
+      "translation": "Chiffre",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Grosse Zahl",
+      "kind": "name",
+      "page": 3,
+      "source": "Grosse Zahl",
+      "translation": "Grand chiffre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Erklärung",
+      "kind": "name",
+      "page": 3,
+      "source": "Erklärung",
+      "translation": "Explication",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild und Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild und Text",
+      "translation": "Image et texte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Rechenzentrum",
+      "kind": "name",
+      "page": 4,
+      "source": "Bild Rechenzentrum",
+      "translation": "Image centre de données",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 4,
+      "source": "Folientitel",
+      "translation": "Titre de diapositive",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitleiste",
+      "kind": "name",
+      "page": 5,
+      "source": "Zeitleiste",
+      "translation": "Chronologie",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Zeitachse",
+      "kind": "name",
+      "page": 5,
+      "source": "Zeitachse",
+      "translation": "Axe du temps",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeitachse Fortschritt",
+      "kind": "name",
+      "page": 5,
+      "source": "Zeitachse Fortschritt",
+      "translation": "Avancement de l’axe",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Punkt {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Punkt {}",
+      "translation": "Point {}",
+      "info": "Namensmuster für 5 Objekte (Punkt 1 … Punkt 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Jahr {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Jahr {}",
+      "translation": "Année {}",
+      "info": "Namensmuster für 5 Objekte (Jahr 1 … Jahr 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Etappe {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Etappe {}",
+      "translation": "Étape {}",
+      "info": "Namensmuster für 5 Objekte (Etappe 1 … Etappe 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Heute",
+      "kind": "name",
+      "page": 5,
+      "source": "Heute",
+      "translation": "Aujourd’hui",
+      "info": "Text"
+    },
+    {
+      "key": "name/Heute Linie",
+      "kind": "name",
+      "page": 5,
+      "source": "Heute Linie",
+      "translation": "Ligne aujourd’hui",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Danke",
+      "kind": "name",
+      "page": 6,
+      "source": "Danke",
+      "translation": "Merci",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Bild Glasfaser",
+      "kind": "name",
+      "page": 6,
+      "source": "Bild Glasfaser",
+      "translation": "Image fibre",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kontakt Name",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt Name",
+      "translation": "Nom du contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt E-Mail",
+      "translation": "E-mail du contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt Web",
+      "translation": "Web du contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 6,
+      "source": "QR Grund",
+      "translation": "Fond QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Folien",
+      "kind": "name",
+      "page": 6,
+      "source": "QR-Code Folien",
+      "translation": "Code QR diapositives",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 6,
+      "source": "QR Text",
+      "translation": "Texte QR",
+      "info": "Text"
+    }
+  ]
+}

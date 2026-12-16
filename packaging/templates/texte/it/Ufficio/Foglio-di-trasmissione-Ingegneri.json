@@ -1,0 +1,596 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Kurzbrief-Ingenieurbuero.vte",
+ "sourceHash": "3c158a350d9b6009",
+ "language": "it",
+ "title": {
+  "source": "Kurzbrief mit Ankreuzfeldern",
+  "translation": "Foglio di trasmissione – Caselle da spuntare"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Firma",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 11.5 pt fett #1f2b38"
+   ],
+   "source": [
+    "Brändli Ingenieure AG"
+   ],
+   "translation": [
+    "Pedrini Ingegneri SA"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Firmenzusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7.2 pt #6b7785"
+   ],
+   "source": [
+    "Tragwerksplanung · Brückenbau · Bauleitung"
+   ],
+   "translation": [
+    "Strutture · Ponti · Direzione lavori"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7.2 pt #1f2b38"
+   ],
+   "source": [
+    "Werkstrasse 14 · 8500 Frauenfeld"
+   ],
+   "translation": [
+    "Via Industria 14 · 6500 Bellinzona"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7.2 pt #1f2b38"
+   ],
+   "source": [
+    "052 555 47 10 · info@braendli-ing.ch"
+   ],
+   "translation": [
+    "091 555 47 10 · info@pedrini-ing.ch"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 17 pt fett #2e5a87"
+   ],
+   "source": [
+    "Kurzbrief"
+   ],
+   "translation": [
+    "Foglio di trasmissione"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Bezeichnung An",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt fett Sperrung 80 #6b7785"
+   ],
+   "source": [
+    "AN"
+   ],
+   "translation": [
+    "A"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Bezeichnung Beilagen",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt fett Sperrung 80 #6b7785"
+   ],
+   "source": [
+    "BEILAGEN"
+   ],
+   "translation": [
+    "ALLEGATI"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Bezeichnung Ankreuzfelder",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt fett Sperrung 80 #6b7785"
+   ],
+   "source": [
+    "WIR SENDEN IHNEN"
+   ],
+   "translation": [
+    "VI TRASMETTIAMO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "zur Kenntnisnahme"
+   ],
+   "translation": [
+    "per conoscenza"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "zur Unterschrift"
+   ],
+   "translation": [
+    "per firma"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "zur Prüfung und Stellungnahme"
+   ],
+   "translation": [
+    "per esame e parere"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "mit der Bitte um Rücksprache"
+   ],
+   "translation": [
+    "per discussione"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "mit der Bitte um Rückruf"
+   ],
+   "translation": [
+    "vogliate richiamarci"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "wie besprochen"
+   ],
+   "translation": [
+    "come concordato"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "zu Ihren Akten"
+   ],
+   "translation": [
+    "per i vostri atti"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Ankreuztext",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 8.5 pt #1f2b38"
+   ],
+   "source": [
+    "mit Dank zurück"
+   ],
+   "translation": [
+    "restituito con ringraziamenti"
+   ],
+   "style": "Ankreuztext"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Bezeichnung Bemerkungen",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt fett Sperrung 80 #6b7785"
+   ],
+   "source": [
+    "BEMERKUNGEN"
+   ],
+   "translation": [
+    "OSSERVAZIONI"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Bezeichnung Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt fett Sperrung 80 #6b7785"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATA"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kurzbrief",
+   "object": "Bezeichnung Visum",
+   "info": "Grafiktext",
+   "runs": [
+    "Roboto 7 pt fett Sperrung 80 #6b7785"
+   ],
+   "source": [
+    "VISUM"
+   ],
+   "translation": [
+    "VISTO"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kurzbrief",
+   "kind": "name",
+   "page": 1,
+   "source": "Kurzbrief",
+   "translation": "Foglio di trasmissione",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Signet",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet",
+   "translation": "Simbolo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Signetfläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Signetfläche",
+   "translation": "Fondo simbolo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Untergurt",
+   "kind": "name",
+   "page": 1,
+   "source": "Untergurt",
+   "translation": "Corrente inferiore",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Obergurt",
+   "kind": "name",
+   "page": 1,
+   "source": "Obergurt",
+   "translation": "Corrente superiore",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Diagonalen",
+   "kind": "name",
+   "page": 1,
+   "source": "Diagonalen",
+   "translation": "Diagonali",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Firma",
+   "kind": "name",
+   "page": 1,
+   "source": "Firma",
+   "translation": "Ditta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Firmenzusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Firmenzusatz",
+   "translation": "Attività",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filetto intestazione",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Empfängerfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Empfängerfeld",
+   "translation": "Campo destinatario",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bezeichnung An",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung An",
+   "translation": "Etichetta destinatario",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Riga di scrittura",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Bezeichnung Beilagen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung Beilagen",
+   "translation": "Etichetta allegati",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schreiblinie Beilagen",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie Beilagen",
+   "translation": "Riga allegati",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bezeichnung Ankreuzfelder",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung Ankreuzfelder",
+   "translation": "Etichetta caselle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ankreuzfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Ankreuzfeld",
+   "translation": "Casella",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Ankreuztext",
+   "kind": "name",
+   "page": 1,
+   "source": "Ankreuztext",
+   "translation": "Testo casella",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Bezeichnung Bemerkungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung Bemerkungen",
+   "translation": "Etichetta osservazioni",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bemerkungslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bemerkungslinie",
+   "translation": "Riga osservazioni",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Bezeichnung Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung Datum",
+   "translation": "Etichetta data",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datumslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Datumslinie",
+   "translation": "Riga data",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Bezeichnung Visum",
+   "kind": "name",
+   "page": 1,
+   "source": "Bezeichnung Visum",
+   "translation": "Etichetta visto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Visumslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Visumslinie",
+   "translation": "Riga visto",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Feldbezeichnung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldbezeichnung",
+   "translation": "Etichetta campo"
+  },
+  {
+   "key": "style/paragraph/Ankreuztext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ankreuztext",
+   "translation": "Testo casella"
+  }
+ ]
+}

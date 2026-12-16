@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BaselineGrid.h"
+#include "Output3D.h"
 #include "Scene3D.h"
 #include "TextFlow.h"
 #include "Editor.h"
@@ -400,6 +401,15 @@ private:
     // Schatten, hintere Extrusionsflächen und hintere Konturstufen eines Objekts
     void paintUnderlay(QPainter& p, const DrawObject& o) const;
     mutable int m_warp = 0;                        // gedrehte Extrusion: Maler projektiv verzerrt
+    // Platzierte Seite: Objekte der Quellseite unter der Transformation des Objekts, am Rahmen beschnitten (Maler
+    // verzerrt wie bei der gedrehten Extrusion), dazu am Bildschirm Warnzeichen (Datei fehlt, Selbstbezug).
+    // wireframe: nur Umrisse (Ansicht Drahtmodell)
+    void paintPlacedPage(QPainter& p, const PlacedPageObject& o, bool wireframe = false, bool simple = false) const;
+    void paintPlacedWarning(QPainter& p, const PlacedPageObject& o, const QString& text, bool error) const;
+    // Dokumente, deren platzierte Seiten gerade gezeichnet werden (verschachtelt), und die gezeigten Seiten (Schutz
+    // gegen Selbstbezug)
+    mutable QList<placed::Context> m_placedContext;
+    mutable QList<std::pair<const Document*, const Page*>> m_placedStack;
     mutable const DrawObject* m_noInner = nullptr; // Innenschatten dieses Objekts auslassen
 public:
 private:
@@ -548,6 +558,12 @@ public:
     const d3::Scene* preview3D(NodeId id) const;
     // Rechnet gerade ein 3D-Objekt der Ansicht (Fortschritt für die Statusleiste); done/total Abtastwerte
     bool rendering3D(int* done = nullptr, int* total = nullptr) const;
+    // Druck und Export: alle 3D-Objekte der Seiten (Dokumentindizes) vorab in Ausgabeauflösung rechnen, mit Fortschritt
+    // und «Abbrechen». pxPerMm = Auflösung des Geräts. false = abgebrochen oder Fehler (error: Meldung)
+    bool prepare3DOutput(const QList<int>& pages, double pxPerMm, output3d::Device device, QString* error = nullptr) const;
+    // Was ein 3D-Objekt in der Ausgabe rechnen lässt (pageScale = Massstab des Objekts auf der Seite, zoom = Bildpunkte
+    // des Geräts je mm der Seite)
+    output3d::Job outputJob3D(const Object3D& o, double pageScale, double zoom, output3d::Device device) const;
 private:
     void paint3D(QPainter& p, const Object3D& o) const;
     QHash<NodeId, d3::Scene> m_3dPreview;
@@ -559,7 +575,10 @@ private:
         QImage image;
         QByteArray key;
     };
+    Backdrop3D backdrop3D(const Object3D& o, const QRectF& area, double r, bool output) const;
+    QByteArray sceneKey3D(const Object3D& o, const d3::Scene& scene, bool preview) const;
     mutable QHash<NodeId, Backdrop3D> m_3dBackdrop;
+    mutable QHash<NodeId, Backdrop3D> m_3dBackdropOut; // Ausgabe: feiner
     mutable QHash<NodeId, std::pair<int, int>> m_3dProgress;
     mutable QHash<NodeId, QByteArray> m_3dSceneKeys; // Szenen-Hash bis zur nächsten Dokumentänderung
 };

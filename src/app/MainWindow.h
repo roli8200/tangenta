@@ -3,11 +3,14 @@
 #include "Editor.h"
 
 #include "PdfSettings.h"
+#include "Project.h"
 
 #include <optional>
 
+#include <QHash>
 #include <QMainWindow>
 #include <QPointer>
+#include <QStringList>
 
 #include <functional>
 #include <memory>
@@ -36,6 +39,8 @@ struct TableRange {
 };
 
 class BusySpinner;
+class CiNoticeBar;
+class ProjectDocker;
 class BusyStripe;
 class Canvas;
 class LanguageBar;
@@ -81,11 +86,22 @@ public:
     // Hilfe (F1): Kennung der Stelle, die zum Fenster mit dem Fokus passt (Dialog, Andockfenster, Werkzeug)
     QString helpTopic() const;
     void showHelp(const QString& topic);
+    // Kennung des Dialogs bzw. Andockfensters, zu dem widget gehört («?»-Knopf); found = false: keine eigene
+    static QString windowHelpTopic(const QWidget* widget, bool* found = nullptr);
+    // Die Tabellen dazu: Dialogklasse (ad-hoc-Dialoge: objectName) bzw. Name des Andockfensters -> Kennung
+    static const QHash<QString, QString>& dialogHelpTopics();
+    static const QHash<QString, QString>& dockerHelpTopics();
+    // Seiten des Optionen-Dialogs (Teile des Pfads wie in OptionsDialog, je übersetzt) -> Kennung; Lookup mit dem
+    // übersetzten Pfad (OptionsDialog::currentPagePath), leer = unbekannt
+    static const QList<std::pair<QStringList, QString>>& optionPageHelpTopics();
+    static QString optionPageHelpTopic(const QString& translatedPath);
     // Neues Dokument mit Seitengrösse/Seitenzahl (Dialog "Neues Dokument erstellen" je nach Option)
     // multiPageView: Mehrseitenansicht (Dialog "Neues Dokument")
     void createDocument(const QSizeF& pageSize, int pages, bool multiPageView = false, bool bookView = false);
     // Bitmaps > Bild mit KI erweitern …
     void expandImageWithAi();
+    // Bitmaps > Auflösung mit KI erhöhen … (QAction «bitmapUpscale»)
+    void upscaleImagesWithAi();
     // Bitmaps > Künstlerische Striche > Mit KI zeichnen lassen …
     void drawWithAi();
     // Kontextmenü einer Seite (Register, Seitenname in der Mehrseitenansicht)
@@ -94,11 +110,34 @@ public:
     // Name des aktiven Dokuments ohne Endung für Titel, Speichern und Export: Dateiname, bei einem geöffneten
     // Fremdformat (PDF, SVG …) dessen Name, sonst «Unbenannt»
     QString documentBaseName() const;
+    // Vorschlag für Exporte (PDF, Exportieren, HTML): Name wie beim Speichern; im Projekt der Ordner «Ausgabe», sonst
+    // der zuletzt verwendete Exportordner bzw. der Ordner der Zeichnung
+    QString suggestedExportPath(const QString& suffix) const;
     // Vorlagen (.vte): neues Dokument aus einer Vorlage (Dateiwahl im Vorlagenordner); Dokument als Vorlage speichern
     // (eine Kopie: das Dokument selbst behält Namen und Zustand)
     void newFromTemplate();
     bool saveAsTemplate(const QString& path = QString());
     static QString templateFolder();
+
+    // --- Projekte und CI (ROKA 07.12.2026, MainWindowCi.cpp) ---------------------------------------------------------
+    // Projekt öffnen (project.json oder Ordner) bzw. anlegen; das Andockfenster Projekt/CI zeigt es
+    bool openProject(const QString& path);
+    bool createProject(const QString& location, const QString& name, const QString& customerCi);
+    void closeProject();
+    const std::optional<project::Project>& currentProject() const { return m_project; }
+    // Aktives Dokument mit einem CI-Paket verknüpfen und das CI übernehmen; false mit Meldung bei Fehler
+    bool linkCi(const QString& packagePath, bool quiet = false);
+    // Verknüpftes CI des aktiven Dokuments neu lesen: neuerer Stand → Hinweisleiste «CI aktualisiert – übernehmen?»;
+    // liefert die Änderungen (leer = aktuell oder kein CI)
+    QList<ci::Change> checkCiUpdate();
+    // Den neueren Stand übernehmen (ein Rückgängig-Schritt)
+    bool applyCiUpdate();
+    void showCiCheck();
+    void showCiEditor(const QString& path = {});
+    // Vor dem PDF-Export: Verstösse gegen das CI? true = weiter exportieren
+    bool confirmCiBeforeExport();
+    CiNoticeBar* ciNoticeBar() const { return m_ciNotice; }
+    ProjectDocker* projectDocker() const { return m_projectDocker; }
 
 protected:
     void closeEvent(QCloseEvent* e) override;
@@ -151,6 +190,11 @@ private:
     void importSpreadsheet(const QString& path);
     void watchTableLinks();
     void refreshTableLink(const QString& path);
+    // Datei > Seite platzieren …: Dialog, dann das verknüpfte Objekt; Quelldateien beobachten (neu laden bei Änderung)
+    void placePage();
+    void watchPlacedPages();
+    // Quelle bearbeiten (Doppelklick): dieses Dokument = zur Seite springen, andere Datei = öffnen
+    void editPlacedPageSource(NodeId id);
     void import3DModels();
     // Zwischenablage: eigenes Format plus SVG, PNG/Bitmap und Text für andere Programme
     void copyToClipboard(bool cut);
@@ -169,6 +213,13 @@ private:
     // QR-Code: neu auf die Seitenmitte bzw. bestehenden im Dialog bearbeiten
     void insertQrCode();
     void editQrCode(NodeId id);
+    // Schweizer QR-Rechnung: neu an den unteren Seitenrand bzw. bestehende im Dialog bearbeiten
+    void insertQrBill();
+    void editQrBill(NodeId id);
+    // Extras › Optionen auf der Seite Global > QR-Rechnung, modal über parent
+    void openQrBillOptions(QWidget* parent);
+    // Doppelklick auf QR-Code oder QR-Rechnung
+    void editObject(NodeId id);
     void blendAlongPath();
     class AlignDialog* m_alignDialog = nullptr;
     class TransformDocker* m_transformDocker = nullptr;
@@ -205,6 +256,8 @@ private:
     void tableCommand(const QString& label, const std::function<void(class TableObject&, const struct TableRange&)>& fn);
     void bevelDialog();
     class ScriptDocker* m_scriptDocker = nullptr;
+    // «?»-Knöpfe in Dialogen und Andockfenstern
+    class HelpButtons* m_helpButtons = nullptr;
     QDockWidget* m_scriptDock = nullptr;
     QDockWidget* m_aiDock = nullptr;
     class AiPanel* m_aiPanel = nullptr;
@@ -234,6 +287,23 @@ public:
     BitmapEffectsDocker* bitmapEffectsDocker() const { return m_fxDocker; }
     MediaDocker* mediaDocker() const { return m_mediaDocker; }
 private:
+    void createCiMenus(QMenu* file, QAction* before, QMenu* layout);
+    void setupCi();
+    // Neues Dokument (auch aus Vorlage) im offenen Projekt: Projekt-CI übernehmen
+    void applyProjectCi();
+    void refreshCiNotice();
+public:
+    // «Rösterei Talwind (Kunde), Version 1 → 2» je geändertem CI der Kette
+    static QStringList ciChangedLevels(const ci::Link& link, const ci::Resolved& resolved);
+private:
+    std::optional<project::Project> m_project;
+    ci::Resolved m_projectCi;
+    ProjectDocker* m_projectDocker = nullptr;
+    QDockWidget* m_projectDock = nullptr;
+    CiNoticeBar* m_ciNotice = nullptr;
+    QPointer<class CiCheckDialog> m_ciCheck; // CI-Prüfung aus dem Menü (nicht modal)
+    // Je Dokument: neuerer, noch nicht übernommener CI-Stand (Paketpfad und Ergebnis)
+    QHash<const Document*, std::pair<QString, ci::Resolved>> m_ciPending;
     void rememberLastFile(const QString& path);
     void forgetRecentFile(const QString& path);
 public:
@@ -394,6 +464,7 @@ private:
     QList<QAction*> m_fillActions;
     QList<QAction*> m_outlineActions;
     QFileSystemWatcher* m_linkWatcher = nullptr;
+    QFileSystemWatcher* m_placedWatcher = nullptr;
 };
 
 } // namespace vek

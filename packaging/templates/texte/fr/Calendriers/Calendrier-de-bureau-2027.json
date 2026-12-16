@@ -1,0 +1,2726 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Kalender/Tischkalender-2027.vte",
+ "sourceHash": "db9750689e875a78",
+ "language": "fr",
+ "title": {
+  "source": "Tischkalender 2027 (13 Blätter)",
+  "translation": "Calendrier de bureau 2027 (13 feuillets)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 34 pt fett Sperrung 40 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 17 pt fett #2e2b28"
+   ],
+   "source": [
+    "Tischkalender"
+   ],
+   "translation": [
+    "Calendrier de bureau"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 10 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Ein Jahr in Aquarellen aus der Schweiz"
+   ],
+   "translation": [
+    "Une année d’aquarelles de Suisse"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #3f6e9a"
+   ],
+   "source": [
+    "Januar"
+   ],
+   "translation": [
+    "Janvier"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Verschneiter Bergwald"
+   ],
+   "translation": [
+    "Forêt de montagne enneigée"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #3f6e9a"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Januar",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #557a99"
+   ],
+   "source": [
+    "Februar"
+   ],
+   "translation": [
+    "Février"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Schneeglöckchen"
+   ],
+   "translation": [
+    "Perce-neige"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #557a99"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 3,
+   "pageName": "Februar",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #7a56a0"
+   ],
+   "source": [
+    "März"
+   ],
+   "translation": [
+    "Mars"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Krokuswiese im Tauwetter"
+   ],
+   "translation": [
+    "Prairie de crocus au dégel"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #7a56a0"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 4,
+   "pageName": "März",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #b9506f"
+   ],
+   "source": [
+    "April"
+   ],
+   "translation": [
+    "Avril"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/205/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/206/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Kirschblüte"
+   ],
+   "translation": [
+    "Cerisiers en fleurs"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/207/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/208/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/209/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/211/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/212/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/213/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #b9506f"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/256/0",
+   "kind": "text",
+   "page": 5,
+   "pageName": "April",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/263/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #a88412"
+   ],
+   "source": [
+    "Mai"
+   ],
+   "translation": [
+    "Mai"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/264/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/265/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Löwenzahnwiese"
+   ],
+   "translation": [
+    "Prairie de pissenlits"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/266/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/267/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/268/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/269/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/270/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/271/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/272/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #a88412"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/318/0",
+   "kind": "text",
+   "page": 6,
+   "pageName": "Mai",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/325/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #b23f6e"
+   ],
+   "source": [
+    "Juni"
+   ],
+   "translation": [
+    "Juin"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/326/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/327/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Alpenrosen am Bergsee"
+   ],
+   "translation": [
+    "Roses des Alpes au bord du lac"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/328/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/329/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/330/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/331/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/332/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/333/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/334/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #b23f6e"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/377/0",
+   "kind": "text",
+   "page": 7,
+   "pageName": "Juni",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/384/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #6f7f27"
+   ],
+   "source": [
+    "Juli"
+   ],
+   "translation": [
+    "Juillet"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/385/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/386/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Heuernte"
+   ],
+   "translation": [
+    "Fenaison"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/387/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/388/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/389/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/390/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/391/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/392/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/393/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #6f7f27"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/437/0",
+   "kind": "text",
+   "page": 8,
+   "pageName": "Juli",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/444/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #23708f"
+   ],
+   "source": [
+    "August"
+   ],
+   "translation": [
+    "Août"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/445/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/446/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Sommer am See"
+   ],
+   "translation": [
+    "L’été au bord du lac"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/447/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/448/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/449/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/450/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/451/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/452/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/453/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #23708f"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/499/0",
+   "kind": "text",
+   "page": 9,
+   "pageName": "August",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/506/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #773a5c"
+   ],
+   "source": [
+    "September"
+   ],
+   "translation": [
+    "Septembre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/507/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/508/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Weinlese über dem See"
+   ],
+   "translation": [
+    "Vendanges au-dessus du lac"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/509/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/510/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/511/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/512/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/513/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/514/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/515/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #773a5c"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/558/0",
+   "kind": "text",
+   "page": 10,
+   "pageName": "September",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/565/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #b4601b"
+   ],
+   "source": [
+    "Oktober"
+   ],
+   "translation": [
+    "Octobre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/566/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/567/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Herbstwald"
+   ],
+   "translation": [
+    "Forêt en automne"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/568/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/569/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/570/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/571/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/572/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/573/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/574/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #b4601b"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/619/0",
+   "kind": "text",
+   "page": 11,
+   "pageName": "Oktober",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/626/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #66617d"
+   ],
+   "source": [
+    "November"
+   ],
+   "translation": [
+    "Novembre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/627/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/628/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Nebelmeer"
+   ],
+   "translation": [
+    "Mer de brouillard"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/629/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/630/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/631/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/632/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/633/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/634/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/635/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #66617d"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/678/0",
+   "kind": "text",
+   "page": 12,
+   "pageName": "November",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "text/685/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Monat",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 21 pt fett #384a78"
+   ],
+   "source": [
+    "Dezember"
+   ],
+   "translation": [
+    "Décembre"
+   ],
+   "style": "Monat"
+  },
+  {
+   "key": "text/686/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Jahr",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 11 pt fett Sperrung 160 #2e2b28"
+   ],
+   "source": [
+    "2027"
+   ],
+   "translation": [
+    "2027"
+   ]
+  },
+  {
+   "key": "text/687/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Bildtitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Literata 9 pt kursiv #8a847d"
+   ],
+   "source": [
+    "Winterabend im Dorf"
+   ],
+   "translation": [
+    "Soir d’hiver au village"
+   ],
+   "style": "Bildtitel"
+  },
+  {
+   "key": "text/688/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MO"
+   ],
+   "translation": [
+    "LU"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/689/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DI"
+   ],
+   "translation": [
+    "MA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/690/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "MI"
+   ],
+   "translation": [
+    "ME"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/691/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "DO"
+   ],
+   "translation": [
+    "JE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/692/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "FR"
+   ],
+   "translation": [
+    "VE"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/693/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #8a847d"
+   ],
+   "source": [
+    "SA"
+   ],
+   "translation": [
+    "SA"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/694/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 7 pt fett Sperrung 120 #384a78"
+   ],
+   "source": [
+    "SO"
+   ],
+   "translation": [
+    "DI"
+   ],
+   "style": "Wochentag"
+  },
+  {
+   "key": "text/738/0",
+   "kind": "text",
+   "page": 13,
+   "pageName": "Dezember",
+   "object": "Hinweis Bindung",
+   "info": "Grafiktext",
+   "runs": [
+    "Hind 6.5 pt #e07a5f"
+   ],
+   "source": [
+    "Spiralbindung – Bereich frei lassen"
+   ],
+   "translation": [
+    "Reliure spirale – laisser cette zone libre"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Deckblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckblatt",
+   "translation": "Couverture",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (13×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (13×)"
+  },
+  {
+   "key": "name/Illustration",
+   "kind": "name",
+   "page": 1,
+   "source": "Illustration",
+   "translation": "Illustration",
+   "info": "Bild (13×)"
+  },
+  {
+   "key": "name/Jahr",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahr",
+   "translation": "Année",
+   "info": "Text (13×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Monat",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Monat",
+   "translation": "Couleur du mois",
+   "info": "Rechteck (24×)"
+  },
+  {
+   "key": "name/Hilfslinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien",
+   "translation": "Repères",
+   "info": "Ebene (13×)"
+  },
+  {
+   "key": "name/Linie Bindung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Bindung",
+   "translation": "Ligne de reliure",
+   "info": "Kurve (13×)"
+  },
+  {
+   "key": "name/Hinweis Bindung",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bindung",
+   "translation": "Indication reliure",
+   "info": "Text (13×)"
+  },
+  {
+   "key": "name/Januar",
+   "kind": "name",
+   "page": 2,
+   "source": "Januar",
+   "translation": "Janvier",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Monat",
+   "kind": "name",
+   "page": 2,
+   "source": "Monat",
+   "translation": "Mois",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Bildtitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildtitel",
+   "translation": "Titre de l’image",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Wochentage",
+   "kind": "name",
+   "page": 2,
+   "source": "Wochentage",
+   "translation": "Jours de la semaine",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Wochentag",
+   "kind": "name",
+   "page": 2,
+   "source": "Wochentag",
+   "translation": "Jour de la semaine",
+   "info": "Text (84×)"
+  },
+  {
+   "key": "name/Linie Kopf",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Kopf",
+   "translation": "Ligne d’en-tête",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Tage",
+   "kind": "name",
+   "page": 2,
+   "source": "Tage",
+   "translation": "Jours",
+   "info": "Gruppe (12×)"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 2,
+   "source": "Tag",
+   "translation": "Jour",
+   "info": "Text (365×)"
+  },
+  {
+   "key": "name/Kreis Sonntag",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreis Sonntag",
+   "translation": "Cercle dimanche",
+   "info": "Ellipse (52×)"
+  },
+  {
+   "key": "name/Linie Woche",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Woche",
+   "translation": "Ligne semaine",
+   "info": "Kurve (49×)"
+  },
+  {
+   "key": "name/Februar",
+   "kind": "name",
+   "page": 3,
+   "source": "Februar",
+   "translation": "Février",
+   "info": "Seite"
+  },
+  {
+   "key": "name/März",
+   "kind": "name",
+   "page": 4,
+   "source": "März",
+   "translation": "Mars",
+   "info": "Seite"
+  },
+  {
+   "key": "name/April",
+   "kind": "name",
+   "page": 5,
+   "source": "April",
+   "translation": "Avril",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Mai",
+   "kind": "name",
+   "page": 6,
+   "source": "Mai",
+   "translation": "Mai",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Juni",
+   "kind": "name",
+   "page": 7,
+   "source": "Juni",
+   "translation": "Juin",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Juli",
+   "kind": "name",
+   "page": 8,
+   "source": "Juli",
+   "translation": "Juillet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/August",
+   "kind": "name",
+   "page": 9,
+   "source": "August",
+   "translation": "Août",
+   "info": "Seite"
+  },
+  {
+   "key": "name/September",
+   "kind": "name",
+   "page": 10,
+   "source": "September",
+   "translation": "Septembre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Oktober",
+   "kind": "name",
+   "page": 11,
+   "source": "Oktober",
+   "translation": "Octobre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/November",
+   "kind": "name",
+   "page": 12,
+   "source": "November",
+   "translation": "Novembre",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Dezember",
+   "kind": "name",
+   "page": 13,
+   "source": "Dezember",
+   "translation": "Décembre",
+   "info": "Seite"
+  },
+  {
+   "key": "style/paragraph/Monat",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Monat",
+   "translation": "Mois"
+  },
+  {
+   "key": "style/paragraph/Bildtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildtitel",
+   "translation": "Titre de l’image"
+  },
+  {
+   "key": "style/paragraph/Wochentag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wochentag",
+   "translation": "Jour de la semaine"
+  }
+ ]
+}

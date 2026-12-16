@@ -1,0 +1,510 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Save-the-Date-Hochzeit.vte",
+  "sourceHash": "c7a71879d9cb839c",
+  "language": "it",
+  "title": {
+    "source": "Save the Date Hochzeit",
+    "translation": "Salva la data – Matrimonio"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 7.5 pt fett Sperrung 420 #2E3A44"
+      ],
+      "source": [
+        "SAVE THE DATE"
+      ],
+      "translation": [
+        "SALVA LA DATA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Namen",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 46 pt #2E3A44"
+      ],
+      "source": [
+        "Lea & Marco"
+      ],
+      "translation": [
+        "Lea & Marco"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 10.5 pt fett Sperrung 180 #2E3A44"
+      ],
+      "source": [
+        "18 · 09 · 2027"
+      ],
+      "translation": [
+        "18 · 09 · 2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.5 pt Sperrung 400 #2E3A44"
+      ],
+      "source": [
+        "SEEWIL"
+      ],
+      "translation": [
+        "CAPOLAGO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 34 pt #B4683F"
+      ],
+      "source": [
+        "Wir heiraten!"
+      ],
+      "translation": [
+        "Ci sposiamo!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Text",
+      "info": "Mengentext 79×22 mm",
+      "runs": [
+        "Josefin Sans 7.4 pt #33363A"
+      ],
+      "source": [
+        "Haltet euch diesen Tag frei: Wir geben uns am See das Jawort und möchten diesen Moment mit euch feiern. Die Einladung mit allen Einzelheiten folgt."
+      ],
+      "translation": [
+        "Tenete libera questa data: ci diremo sì in riva al lago e vogliamo festeggiare questo momento con voi. Seguirà l’invito con tutti i dettagli."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Monat",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 7.2 pt fett Sperrung 300 #2E3A44"
+      ],
+      "source": [
+        "SEPTEMBER 2027"
+      ],
+      "translation": [
+        "SETTEMBRE 2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "MO"
+      ],
+      "translation": [
+        "LU"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "MA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "ME"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "GI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "VE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 5.6 pt fett Sperrung 80 #7A7770"
+      ],
+      "source": [
+        "SO"
+      ],
+      "translation": [
+        "DO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.6 pt #2E3A44"
+      ],
+      "source": [
+        "Bootshaus am Weiher · Seestrasse 41 · 8739 Seewil"
+      ],
+      "translation": [
+        "Darsena del Lago · Riva Lago 41 · 6825 Capolago"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Ablauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 6.6 pt #7A7770"
+      ],
+      "source": [
+        "Trauung um 15 Uhr, anschliessend Fest bis in die Nacht"
+      ],
+      "translation": [
+        "Cerimonia alle 15, poi festa fino a notte fonda"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Allura 20 pt #2E3A44"
+      ],
+      "source": [
+        "Lea & Marco"
+      ],
+      "translation": [
+        "Lea & Marco"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Fronte",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Foto Bootshaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Bootshaus",
+      "translation": "Foto darsena",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Namen",
+      "kind": "name",
+      "page": 1,
+      "source": "Namen",
+      "translation": "Nomi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie links",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie links",
+      "translation": "Linea sinistra",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Linie rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie rechts",
+      "translation": "Linea destra",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 2,
+      "source": "Papier",
+      "translation": "Carta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat",
+      "kind": "name",
+      "page": 2,
+      "source": "Monat",
+      "translation": "Mese",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wochentag",
+      "kind": "name",
+      "page": 2,
+      "source": "Wochentag",
+      "translation": "Giorno settimana",
+      "info": "Text (7×)"
+    },
+    {
+      "key": "name/Kalenderlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Kalenderlinie",
+      "translation": "Linea calendario",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 2,
+      "source": "Tag",
+      "translation": "Giorno",
+      "info": "Text (29×)"
+    },
+    {
+      "key": "name/Markierung Hochzeitstag",
+      "kind": "name",
+      "page": 2,
+      "source": "Markierung Hochzeitstag",
+      "translation": "Segno giorno nozze",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tag 18",
+      "kind": "name",
+      "page": 2,
+      "source": "Tag 18",
+      "translation": "Giorno 18",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ablauf",
+      "kind": "name",
+      "page": 2,
+      "source": "Ablauf",
+      "translation": "Programma",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift",
+      "translation": "Firma",
+      "info": "Text"
+    }
+  ]
+}

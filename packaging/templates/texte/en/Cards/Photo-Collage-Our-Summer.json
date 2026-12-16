@@ -1,0 +1,473 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Fotocollage-Sommer.vte",
+  "sourceHash": "db2567d89941e1b1",
+  "language": "en",
+  "title": {
+    "source": "Fotocollage Sommer",
+    "translation": "Photo collage “Our summer”"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Nothing You Could Do 34 pt #26323A"
+      ],
+      "source": [
+        "Unser Sommer [YYYY]"
+      ],
+      "translation": [
+        "Our summer [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Untertitel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7 pt fett Sperrung 300 #E0684B"
+      ],
+      "source": [
+        "FERIEN AM SEE"
+      ],
+      "translation": [
+        "BY THE LAKE"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Untertitel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7 pt fett Sperrung 300 #7C8388"
+      ],
+      "source": [
+        "UND IN DEN BERGEN"
+      ],
+      "translation": [
+        "AND IN THE MOUNTAINS"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Seebad",
+      "info": "Mengentext 16.6793×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "SEEBAD"
+      ],
+      "translation": [
+        "BEACH"
+      ],
+      "style": "Bildlegende",
+      "tracking": 240
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Hüttentag",
+      "info": "Mengentext 22.7256×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "HÜTTENTAG"
+      ],
+      "translation": [
+        "CHALET DAY"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Glace-Pause",
+      "info": "Mengentext 25.7601×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "GLACE-PAUSE"
+      ],
+      "translation": [
+        "GELATO BREAK"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Lagerfeuer",
+      "info": "Mengentext 23.7845×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "LAGERFEUER"
+      ],
+      "translation": [
+        "BY THE FIRE"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Velotour",
+      "info": "Mengentext 20.6936×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "VELOTOUR"
+      ],
+      "translation": [
+        "BIKE RIDE"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Picknick",
+      "info": "Mengentext 19.4406×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "PICKNICK"
+      ],
+      "translation": [
+        "PICNIC"
+      ],
+      "style": "Bildlegende",
+      "tracking": 300
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Legende Abendrot",
+      "info": "Mengentext 20.863×5.5 mm",
+      "runs": [
+        "Manrope 6.4 pt fett Sperrung 180 #26323A"
+      ],
+      "source": [
+        "ABENDROT"
+      ],
+      "translation": [
+        "SUNDOWN"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Fotocollage",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Nothing You Could Do 12 pt #7C8388"
+      ],
+      "source": [
+        "Familie Baumann · Juli [YYYY]"
+      ],
+      "translation": [
+        "The Miller family · July [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Fotocollage",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotocollage",
+      "translation": "Photo collage",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Paper",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel 1",
+      "translation": "Subtitle 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel 2",
+      "translation": "Subtitle 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto Seebad",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Seebad",
+      "translation": "Photo Beach",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Seebad",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Seebad",
+      "translation": "Label Beach",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Seebad",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Seebad",
+      "translation": "Caption Beach",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Hüttentag",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Hüttentag",
+      "translation": "Photo Chalet day",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Hüttentag",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Hüttentag",
+      "translation": "Label Chalet day",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Hüttentag",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Hüttentag",
+      "translation": "Caption Chalet day",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Glace-Pause",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Glace-Pause",
+      "translation": "Photo Gelato break",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Glace-Pause",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Glace-Pause",
+      "translation": "Label Gelato break",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Glace-Pause",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Glace-Pause",
+      "translation": "Caption Gelato break",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Lagerfeuer",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Lagerfeuer",
+      "translation": "Photo By the fire",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Lagerfeuer",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Lagerfeuer",
+      "translation": "Label By the fire",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Lagerfeuer",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Lagerfeuer",
+      "translation": "Caption By the fire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Velotour",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Velotour",
+      "translation": "Photo Bike ride",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Velotour",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Velotour",
+      "translation": "Label Bike ride",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Velotour",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Velotour",
+      "translation": "Caption Bike ride",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Picknick",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Picknick",
+      "translation": "Photo Picnic",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Picknick",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Picknick",
+      "translation": "Label Picnic",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Picknick",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Picknick",
+      "translation": "Caption Picnic",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Abendrot",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Abendrot",
+      "translation": "Photo Sundown",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett Abendrot",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Abendrot",
+      "translation": "Label Sundown",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Abendrot",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Abendrot",
+      "translation": "Caption Sundown",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Footer",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Bildlegende",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Bildlegende",
+      "translation": "Caption"
+    }
+  ]
+}

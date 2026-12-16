@@ -162,6 +162,23 @@ Resetting only the shortcuts is easier: **Tools > Options > Workspace > Customiz
 
 On Windows, you associate the file types under **Tools > Options > Global > Filters > Associate**. Checking "VEK (TANGENTA)" makes TANGENTA the default program for `.vek` files. SVG, NEF, and PNG appear in Explorer under "Open with" without replacing the existing default program. On macOS and Linux, the application bundle or the desktop file assigns the file types.
 
+### Explorer does not show a preview of .vek files?
+
+On Windows, the setup sets up thumbnails and the preview pane (`Alt+P` in Explorer) for `.vek` drawings and `.vte` templates. Both show the preview image that TANGENTA writes into the file when saving. Files without a preview image, such as those created by scripts, show "No preview saved" in the preview pane; open them once in TANGENTA and save them.
+
+### Which command-line options are there?
+
+`tangenta --help` prints the options without opening a window:
+
+| Call | Effect |
+|---|---|
+| `tangenta file …` | opens the files (also `tangenta:` links) |
+| `tangenta --mcp` or `--mcp=PORT` | turns on the [MCP interface](09-ki.md#dlg-mcp) |
+| `tangenta --template-refresh …` | tool for templates: recalculate the preview image, write a report; without a window |
+| `tangenta --install-fonts`, `--remove-fonts`, `--apply-fonts` | install or remove fonts (for the setup) |
+
+TANGENTA reports an unknown option and exits instead of treating it as a file name.
+
 ### Can I open CorelDRAW files?
 
 Yes. **File > Open …** reads CDR and CMX files as editable curves and text. See [Files](12-dateien.md#cdr).

@@ -1,0 +1,936 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Arbeitsblatt-Igel.vte",
+  "sourceHash": "661e784824ff413d",
+  "language": "it",
+  "title": {
+    "source": "Arbeitsblatt Primarschule (Igel)",
+    "translation": "Scheda di lavoro scuola elementare (riccio)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Fach",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6E675F"
+      ],
+      "source": [
+        "NMG · Tiere im Herbst · 3./4. Klasse"
+      ],
+      "translation": [
+        "Ambiente · Gli animali in autunno · 3ª/4ª elementare"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6E675F"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nome"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6E675F"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Data"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 32 pt #E07A2F"
+      ],
+      "source": [
+        "Der Igel"
+      ],
+      "translation": [
+        "Il riccio"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lesetext",
+      "info": "Mengentext 108×58 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #2E2A26"
+      ],
+      "source": [
+        "Der Igel ist ein kleines Säugetier. Auf seinem Rücken trägt er etwa 7000 Stacheln. Wenn er Angst hat, rollt er sich zu einer stacheligen Kugel zusammen. Tagsüber schläft der Igel in einem Versteck. Erst in der Dämmerung und nachts geht er auf Futtersuche. Er frisst vor allem Käfer, Regenwürmer, Raupen und Schnecken. Im Herbst frisst er sich ein dickes Fettpolster an. Von November bis März hält er in einem Laubhaufen Winterschlaf."
+      ],
+      "translation": [
+        "Il riccio è un piccolo mammifero. Sulla schiena ha circa 7000 aculei. Quando ha paura, si chiude a palla. Di giorno il riccio dorme in un nascondiglio. Solo al tramonto e di notte va in cerca di cibo. Mangia soprattutto scarabei, lombrichi, bruchi e lumache. In autunno mangia molto e fa una scorta di grasso. Da novembre a marzo va in letargo in un mucchio di foglie."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Aufgabe 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2E2A26"
+      ],
+      "source": [
+        "Setze die richtigen Wörter ein."
+      ],
+      "translation": [
+        "Inserisci le parole giuste."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Stacheln",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Stacheln"
+      ],
+      "translation": [
+        "aculei"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort nachts",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "nachts"
+      ],
+      "translation": [
+        "di notte"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Fettpolster",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Fettpolster"
+      ],
+      "translation": [
+        "grasso"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Laubhaufen",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Laubhaufen"
+      ],
+      "translation": [
+        "mucchio di foglie"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Käfer",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Käfer"
+      ],
+      "translation": [
+        "scarabei"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Der Igel hat etwa 7000 ______________ auf dem Rücken."
+      ],
+      "translation": [
+        "Il riccio ha circa 7000 ______________ sulla schiena."
+      ]
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Er sucht ______________ nach Futter."
+      ],
+      "translation": [
+        "Va in cerca di cibo ______________."
+      ]
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Am liebsten frisst er ______________ und Regenwürmer."
+      ],
+      "translation": [
+        "Mangia volentieri ______________ e lombrichi."
+      ]
+    },
+    {
+      "key": "text/21/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Im Herbst frisst er sich ein dickes ______________ an."
+      ],
+      "translation": [
+        "In autunno fa una scorta di ______________."
+      ]
+    },
+    {
+      "key": "text/21/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Den Winter verschläft er in einem ______________."
+      ],
+      "translation": [
+        "Passa l’inverno in un ______________."
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Aufgabe 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2E2A26"
+      ],
+      "source": [
+        "Richtig oder falsch? Kreuze an."
+      ],
+      "translation": [
+        "Vero o falso? Fai una crocetta."
+      ]
+    },
+    {
+      "key": "cell/25/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A1",
+      "source": "Aussage",
+      "translation": "Affermazione"
+    },
+    {
+      "key": "cell/25/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle B1",
+      "source": "richtig",
+      "translation": "vero"
+    },
+    {
+      "key": "cell/25/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle C1",
+      "source": "falsch",
+      "translation": "falso"
+    },
+    {
+      "key": "cell/25/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A2",
+      "source": "Der Igel schläft im Winter.",
+      "translation": "Il riccio dorme d’inverno."
+    },
+    {
+      "key": "cell/25/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A3",
+      "source": "Igel trinken gerne Milch.",
+      "translation": "Ai ricci piace bere il latte."
+    },
+    {
+      "key": "cell/25/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A4",
+      "source": "Der Igel ist am Tag unterwegs.",
+      "translation": "Il riccio va in giro di giorno."
+    },
+    {
+      "key": "cell/25/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A5",
+      "source": "Igel rollen sich bei Gefahr zusammen.",
+      "translation": "In caso di pericolo i ricci si chiudono a palla."
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Aufgabe 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2E2A26"
+      ],
+      "source": [
+        "Was frisst der Igel? Kreise ein."
+      ],
+      "translation": [
+        "Che cosa mangia il riccio? Cerchia."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Regenwurm",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Regenwurm"
+      ],
+      "translation": [
+        "lombrico"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Pommes",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Pommes"
+      ],
+      "translation": [
+        "patatine"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Käfer",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Käfer"
+      ],
+      "translation": [
+        "scarabeo"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Schnecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Schnecke"
+      ],
+      "translation": [
+        "lumaca"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Schokolade",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Schokolade"
+      ],
+      "translation": [
+        "cioccolato"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Raupe",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Raupe"
+      ],
+      "translation": [
+        "bruco"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Selbsteinschätzung",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6E675F"
+      ],
+      "source": [
+        "So ist es mir gegangen:"
+      ],
+      "translation": [
+        "Com’è andata?"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Schule",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8.5 pt #6E675F"
+      ],
+      "source": [
+        "Schulhaus Sonnenberg"
+      ],
+      "translation": [
+        "Scuola elementare Montesole"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Arbeitsblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Arbeitsblatt",
+      "translation": "Scheda di lavoro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Fascia di testata",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fach",
+      "kind": "name",
+      "page": 1,
+      "source": "Fach",
+      "translation": "Materia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name",
+      "translation": "Linea nome",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Datum",
+      "translation": "Linea data",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Igel",
+      "kind": "name",
+      "page": 1,
+      "source": "Igel",
+      "translation": "Riccio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Lesetext",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesetext",
+      "translation": "Testo di lettura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 1 Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 1 Marke",
+      "translation": "Esercizio 1 bollino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 1 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 1 Nr",
+      "translation": "Esercizio 1 numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 1 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 1 Titel",
+      "translation": "Esercizio 1 titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wörterkasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Wörterkasten",
+      "translation": "Riquadro parole",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wort Stacheln",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Stacheln",
+      "translation": "Parola aculei",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort nachts",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort nachts",
+      "translation": "Parola di notte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort Fettpolster",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Fettpolster",
+      "translation": "Parola grasso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort Laubhaufen",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Laubhaufen",
+      "translation": "Parola mucchio di foglie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort Käfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Käfer",
+      "translation": "Parola scarabei",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lückentext",
+      "kind": "name",
+      "page": 1,
+      "source": "Lückentext",
+      "translation": "Testo a buchi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 2 Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 2 Marke",
+      "translation": "Esercizio 2 bollino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 2 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 2 Nr",
+      "translation": "Esercizio 2 numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 2 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 2 Titel",
+      "translation": "Esercizio 2 titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Richtig falsch",
+      "kind": "name",
+      "page": 1,
+      "source": "Richtig falsch",
+      "translation": "Vero falso",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Aufgabe 3 Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 3 Marke",
+      "translation": "Esercizio 3 bollino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 3 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 3 Nr",
+      "translation": "Esercizio 3 numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 3 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 3 Titel",
+      "translation": "Esercizio 3 titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Regenwurm",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Regenwurm",
+      "translation": "Carta lombrico",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Regenwurm",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Regenwurm",
+      "translation": "Cibo lombrico",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Pommes",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Pommes",
+      "translation": "Carta patatine",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Pommes",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Pommes",
+      "translation": "Cibo patatine",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Käfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Käfer",
+      "translation": "Carta scarabeo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Käfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Käfer",
+      "translation": "Cibo scarabeo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Schnecke",
+      "translation": "Carta lumaca",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Schnecke",
+      "translation": "Cibo lumaca",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Schokolade",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Schokolade",
+      "translation": "Carta cioccolato",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Schokolade",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Schokolade",
+      "translation": "Cibo cioccolato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Raupe",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Raupe",
+      "translation": "Carta bruco",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Raupe",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Raupe",
+      "translation": "Cibo bruco",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Selbsteinschätzung",
+      "kind": "name",
+      "page": 1,
+      "source": "Selbsteinschätzung",
+      "translation": "Autovalutazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gesicht",
+      "kind": "name",
+      "page": 1,
+      "source": "Gesicht",
+      "translation": "Faccina",
+      "info": "Gruppe, Ellipse (6×)"
+    },
+    {
+      "key": "name/Auge links",
+      "kind": "name",
+      "page": 1,
+      "source": "Auge links",
+      "translation": "Occhio sinistro",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Auge rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Auge rechts",
+      "translation": "Occhio destro",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Mund",
+      "kind": "name",
+      "page": 1,
+      "source": "Mund",
+      "translation": "Bocca",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Schule",
+      "kind": "name",
+      "page": 1,
+      "source": "Schule",
+      "translation": "Scuola",
+      "info": "Text"
+    }
+  ]
+}

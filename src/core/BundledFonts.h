@@ -1,5 +1,7 @@
 #pragma once
 
+#include "BundledFontIndex.h"
+
 #include <QList>
 #include <QSet>
 #include <QString>
@@ -16,36 +18,11 @@ namespace vek::bundledfonts {
 // ROKA 06.12.). Was TANGENTA installiert hat, steht in Software\TANGENTA\InstalledFonts (HKLM bzw. HKCU); nur das
 // wird wieder entfernt (RemoveFontResource, Eintrag, Datei: still geht das über die Shell nicht). Schriften, die schon anders im System sind, bleiben unangetastet.
 
-struct Face {
-    QString family;
-    QString style;
-    QString label; // Schnitt innerhalb der Familie (z.B. «Condensed Black Italic»)
-    QString fullName;
-    QString kind; // TrueType oder OpenType (Name des Registry-Werts «<Voller Name> (<kind>)»)
-    QString file; // relativ zum Schriftenordner
-    QString license;
-    QString category;
-    qint64 bytes = 0;
-};
-
-struct Family {
-    QString name;
-    QString category;
-    QString license;
-    QList<Face> faces;
-    qint64 bytes = 0;
-};
-
 enum class Scope { Machine, User };
 
 // Ordner mit fonts-index.json; leer, wenn keine Schriften mitgeliefert sind. TANGENTA_FONTS_DIR ersetzt ihn (Tests).
+// Familien, Kategorien und FONTS=-Angaben: BundledFontIndex.h
 QString folder();
-// Familien nach Kategorie und Name sortiert; Windows-Familien wie «Barlow Black» gehören zu «Barlow» (Liste
-// fonts-approved.json im Schriftenordner, sonst der Name aus dem Index)
-QList<Family> families(const QString& folder);
-// Reihenfolge der Kategorien im Index (san, ser, dis, hand, tech, dek, hist) und ihr Schlüssel für FONTS=
-QStringList categories();
-QString categoryKey(const QString& category);
 
 enum class State {
     Missing,   // nicht installiert
@@ -75,14 +52,15 @@ using Progress = std::function<void(int, int)>;
 Result apply(const QList<Face>& install, const QList<Face>& remove, Scope scope, const QString& folder, const Progress& progress = {});
 // Alle von TANGENTA installierten Schnitte eines Bereichs entfernen (Deinstallation)
 Result removeAll(Scope scope);
-// Auswahl nach FONTS=: All, None, Default (All, solange noch nie gewählt wurde) oder Kategorien «Sans,Serif,…»
+// Auswahl nach FONTS= (familiesForSpec): All, None, Recommended, Gruppen «Sans,Serif,…», Familiennamen oder @Datei;
+// Default (und leer) = All, solange in diesem Bereich noch nie gewählt wurde
 QList<Face> select(const QList<Family>& all, const QString& spec, Scope scope);
 
 // Darf dieser Prozess für alle Benutzer installieren (Windows: erhöhte Rechte)?
 bool canInstallForAllUsers();
 
 // Befehlszeile (vor dem Aufbau der Oberfläche, auch als SYSTEM aus dem MSI):
-//   --install-fonts SPEC [--user]   still installieren (SPEC wie FONTS=)
+//   --install-fonts SPEC [--user]   still installieren (SPEC wie FONTS=, auch Familiennamen und @Datei)
 //   --remove-fonts                  alles von TANGENTA Installierte entfernen (Deinstallation)
 //   --apply-fonts DATEI             Auswahl aus dem Dialog (JSON) mit erhöhten Rechten ausführen
 // Rückgabe: Exitcode, -1 = kein Schriftenbefehl

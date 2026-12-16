@@ -218,7 +218,21 @@ Die Art wählen Sie in der Eigenschaftsleiste:
 
 Für alle Arten gibt es **Freihandglättung** und **Strichbreite** (bei der Sprühdose **Grösse der Objekte**).
 
-Die Bibliothek mit Vorschaubildern öffnen Sie unter **Fenster > Andockfenster > Künstlerische Medien**: ein Klick wendet einen Strich auf die Auswahl an, mit «Speichern» legen Sie ausgewählte Objekte als eigenen Pinselstrich oder als Sprühliste ab. `Strg+K` (**Kombination aufheben**) zerlegt einen Pinsel- oder Sprühstrich in die farbigen Teile und den Pfad.
+`Strg+K` (**Kombination aufheben**) zerlegt einen Pinsel- oder Sprühstrich in die farbigen Teile und den Pfad.
+
+### Andockfenster Künstlerische Medien {#docker-artistic}
+
+**Fenster > Andockfenster > Künstlerische Medien** zeigt die Strichbibliothek mit Vorschaubildern.
+
+| Teil | Wirkung |
+|---|---|
+| Auswahl oben | **Zuletzt verwendet**, **Voreinstellungen**, **Pinsel**, **Sprühlisten** oder **Eigene Striche** |
+| Liste | ein Klick wendet den Strich auf die ausgewählten Objekte an; die Statusleiste nennt ihn |
+| **Anwenden** | wie ein Klick auf den markierten Strich |
+| **Löschen** | löscht einen eigenen Strich aus der Bibliothek |
+| **Gewählte Objekte speichern als:** | **Pinselstrich** (die Objekte werden entlang des Pfads gestreckt) oder **Sprühliste** (die Objekte werden entlang des Pfads gesprüht), mit **Name** und **Speichern**; dafür brauchen die Objekte eine Füllung oder Kontur |
+
+Eigene Striche erscheinen danach unter **Eigene Striche** und in der Eigenschaftsleiste des Werkzeugs.
 
 ## Rechteck {#tool-rectangle}
 
@@ -279,7 +293,8 @@ Das Werkzeug **Text** (`F8`):
 ## Tabelle {#tool-table}
 
 - Ziehen Sie mit **Tabelle** eine Tabelle auf. Zeilen und Spalten kommen aus **Extras > Optionen …**, Seite **Hilfsmittel 'Tabelle'**.
-- Ein Klick in eine Zelle beginnt die Bearbeitung; tippen Sie den Text.
+- Ein Klick in eine Zelle beginnt die Bearbeitung; tippen Sie den Text. Mit dem Auswahlwerkzeug genügt ein Doppelklick in die Zelle. Die Schreibmarke steht am Ende des Inhalts, Getipptes kommt dazu.
+- `Strg+A` markiert den ganzen Inhalt der Zelle; die nächste Eingabe ersetzt ihn, `Rücktaste` oder `Entf` leert die Zelle, eine Pfeiltaste hebt die Markierung auf.
 - `Tab` springt je nach Option zur nächsten Zelle oder fügt ein Tabulatorzeichen ein, `Umschalt+Tab` springt zurück. Die Pfeiltasten wechseln die Zelle, wenn sie leer ist.
 - `Umschalt`+Klick oder Ziehen über Zellen markiert einen Bereich.
 - Eine Palettenfarbe (Linksklick) färbt den Hintergrund der aktuellen Zelle.
@@ -293,6 +308,44 @@ Kopieren Sie Zellen in Excel oder LibreOffice Calc und fügen Sie sie in TANGENT
 - **Eine Tabelle markiert:** Nur die Werte werden ab der ersten Zelle ersetzt. Schrift, Farben, Rahmen und Spaltenbreiten bleiben; fehlen Zeilen oder Spalten, kommen sie im Format der letzten dazu. So bringen Sie eine schön gestaltete Tabelle mit neuen Zahlen auf den Stand.
 - **Tabelle in Bearbeitung:** Die Werte kommen ab der aktuellen Zelle, der eingefügte Bereich ist danach markiert.
 - Eine einzelne Zelle ohne markierte Tabelle wird Text. **Bearbeiten > Inhalte einfügen …** bietet auch **Tabelle (Excel, Calc)** oder **Bild** zur Wahl.
+
+### Neue Tabelle erstellen {#dlg-new-table}
+
+**Tabelle > Neue Tabelle erstellen …** legt eine Tabelle in der Mitte der aktuellen Seite an, ohne sie aufzuziehen.
+
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Zeilen:** | Anzahl Zeilen (1 bis 200) | wie unter **Extras > Optionen … > Arbeitsbereich > Hilfsmittelpalette > Hilfsmittel 'Tabelle'** |
+| **Spalten:** | Anzahl Spalten (1 bis 200) | ebenso |
+| **Höhe:** | Höhe der ganzen Tabelle in mm; die Zeilen teilen sie gleichmässig | 60 mm |
+| **Breite:** | Breite der ganzen Tabelle in mm; die Spalten teilen sie gleichmässig | 120 mm |
+
+Die Felder rechnen (`297/2`). **OK** legt die Tabelle an, ein Rückgängig-Schritt.
+
+### Tabelle importieren {#dlg-table-import}
+
+Der Dialog **Tabelle importieren** erscheint, wenn Sie Zellen aus Excel oder Calc einfügen (`Strg+V`, nichts markiert), eine Tabellendatei mit **Tabelle > Tabelle importieren (CSV, Excel, Calc) …** wählen oder sie mit **Datei > Importieren …** öffnen. Oben steht, was eingefügt wird («… als Tabelle einfügen.»).
+
+| Feld | Wirkung |
+|---|---|
+| **Tabellenblatt:** | nur bei Dateien mit mehreren Blättern: welches Blatt |
+| **Importieren: eine Kopie der Daten, unabhängig von der Datei** | (Vorgabe) die Werte kommen einmal ins Dokument |
+| **Verknüpfen: ändert sich die Datei, übernimmt TANGENTA die Änderungen automatisch** | die Tabelle bleibt mit der Datei verbunden. Diese Wahl gibt es nur beim Import einer Datei, nicht aus der Zwischenablage |
+| **Sichtbarer Ausschnitt** | welcher Teil der Tabelle auf der Seite zu sehen ist, siehe [Ausschnitt festlegen](#dlg-table-window) |
+
+**Einfügen** legt die Tabelle an.
+
+### Ausschnitt festlegen {#dlg-table-window}
+
+Eine grosse Tabelle muss nicht ganz auf der Seite stehen: Der Ausschnitt bestimmt, welche Zeilen und Spalten sichtbar sind. Sie legen ihn beim Import fest (Bereich **Sichtbarer Ausschnitt**) oder später für eine ausgewählte Tabelle mit **Tabelle > Ausschnitt > Ausschnitt festlegen …** (auch im Kontextmenü der Tabelle). Beide zeigen dasselbe:
+
+- **Vorschau** wie in einer Tabellenkalkulation, mit Spaltenbuchstaben und Zeilennummern. Markieren Sie mit der Maus den Bereich, der sichtbar sein soll. Der Bereich ist ein Rahmen mit Griffen: an Ecken und Kanten ziehen ändert ihn, innen ziehen verschiebt ihn, ausserhalb ziehen markiert neu. Ein Klick auf Spaltenbuchstaben oder Zeilennummern wählt ganze Spalten oder Zeilen.
+- **Sichtbar von** … **bis** …: derselbe Bereich als Zelladressen, zum Beispiel `A1` bis `P34`.
+- **Alles zeigen**: die ganze Tabelle.
+- **Feste Kopfzeilen:** und **Feste Spalten links:** bleiben beim Blättern stehen (in der Vorschau blau hinterlegt), zum Beispiel die Überschriftenzeile.
+- Darunter eine Zusammenfassung, etwa «Sichtbar: Zeilen 1–20 von 300, dazu Kopfzeile 1; alle 6 Spalten.» Ist nicht alles sichtbar, blättern Sie auf der Seite mit dem Mausrad, `Umschalt`+Mausrad oder den Bildlaufleisten der Tabelle.
+
+**Übernehmen** (bzw. **Einfügen** beim Import) setzt den Ausschnitt.
 
 Im Menü **Tabelle** finden Sie **Neue Tabelle erstellen …**, **Text in Tabelle konvertieren …**, Zeilen und Spalten einfügen, auswählen und löschen, **Zeilen gleichmässig verteilen**, **Spalten gleichmässig verteilen** und **Zellen verbinden** (`Strg+M`).
 

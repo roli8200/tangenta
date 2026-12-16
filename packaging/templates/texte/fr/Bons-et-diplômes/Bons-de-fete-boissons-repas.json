@@ -1,0 +1,2535 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Gutscheine-und-Urkunden/Festbons-Getraenkebons.vte",
+ "sourceHash": "75994938231f8a2c",
+ "language": "fr",
+ "title": {
+  "source": "Festbons und Getränkebons",
+  "translation": "Bons de fête – boissons et repas"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/94/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/107/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #1e63c9"
+   ],
+   "source": [
+    "GETRÄNK"
+   ],
+   "translation": [
+    "BOISSON"
+   ],
+   "style": "Sorte Getränk"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/133/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/161/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/175/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/176/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/190/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/191/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/203/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/205/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/217/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/218/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/219/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/231/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/232/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/233/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/245/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/246/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/247/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/259/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/260/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #d93a3a"
+   ],
+   "source": [
+    "ESSEN"
+   ],
+   "translation": [
+    "REPAS"
+   ],
+   "style": "Sorte Essen"
+  },
+  {
+   "key": "text/261/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/274/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/275/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/276/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/288/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/289/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/290/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/302/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/303/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/304/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/316/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/317/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/318/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/330/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/331/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/332/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/344/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/345/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/346/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/358/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/359/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/360/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/372/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/373/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/374/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/386/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/387/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/388/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/400/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/401/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #ee7a12"
+   ],
+   "source": [
+    "KAFFEE & KUCHEN"
+   ],
+   "translation": [
+    "CAFÉ & GÂTEAU"
+   ],
+   "style": "Sorte Kaffee und Kuchen"
+  },
+  {
+   "key": "text/402/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/413/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/414/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/415/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/425/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/426/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/427/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/437/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/438/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/439/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/449/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/450/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/451/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/461/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/462/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/463/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/473/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/474/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/475/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/485/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/486/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/487/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/497/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/498/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/499/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/509/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/510/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/511/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "text/521/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Festname",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 5.4 pt fett Sperrung 90 #6b7280"
+   ],
+   "source": [
+    "QUARTIERFEST LINDENHOF"
+   ],
+   "translation": [
+    "FÊTE DES TILLEULS"
+   ],
+   "style": "Festname"
+  },
+  {
+   "key": "text/522/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Sorte",
+   "info": "Grafiktext",
+   "runs": [
+    "League Gothic 18 pt #189a55"
+   ],
+   "source": [
+    "CHF 5.–"
+   ],
+   "translation": [
+    "CHF 5.–"
+   ],
+   "style": "Sorte Wertbon"
+  },
+  {
+   "key": "text/523/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Bogen",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 6 pt fett #1e2430"
+   ],
+   "source": [
+    "Nr."
+   ],
+   "translation": [
+    "N°"
+   ],
+   "style": "Nummer"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Planche",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bons",
+   "kind": "name",
+   "page": 1,
+   "source": "Bons",
+   "translation": "Bons",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Spalte Getränk",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Getränk",
+   "translation": "Colonne boissons",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bon Getränk",
+   "kind": "name",
+   "page": 1,
+   "source": "Bon Getränk",
+   "translation": "Bon boisson",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen",
+   "translation": "Cadre",
+   "info": "Rechteck (40×)"
+  },
+  {
+   "key": "name/Abriss",
+   "kind": "name",
+   "page": 1,
+   "source": "Abriss",
+   "translation": "Talon",
+   "info": "Rechteck (40×)"
+  },
+  {
+   "key": "name/Perforation",
+   "kind": "name",
+   "page": 1,
+   "source": "Perforation",
+   "translation": "Perforation",
+   "info": "Kurve (40×)"
+  },
+  {
+   "key": "name/Symbol Getränk",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Getränk",
+   "translation": "Symbole boisson",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Glas",
+   "kind": "name",
+   "page": 1,
+   "source": "Glas",
+   "translation": "Verre",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Füllstand",
+   "kind": "name",
+   "page": 1,
+   "source": "Füllstand",
+   "translation": "Niveau",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Trinkhalm",
+   "kind": "name",
+   "page": 1,
+   "source": "Trinkhalm",
+   "translation": "Paille",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Festname",
+   "kind": "name",
+   "page": 1,
+   "source": "Festname",
+   "translation": "Nom de la fête",
+   "info": "Text (40×)"
+  },
+  {
+   "key": "name/Sorte",
+   "kind": "name",
+   "page": 1,
+   "source": "Sorte",
+   "translation": "Type de bon",
+   "info": "Text (40×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (40×)"
+  },
+  {
+   "key": "name/Nummernlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummernlinie",
+   "translation": "Ligne du numéro",
+   "info": "Kurve (40×)"
+  },
+  {
+   "key": "name/Spalte Essen",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Essen",
+   "translation": "Colonne repas",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bon Essen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bon Essen",
+   "translation": "Bon repas",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Symbol Essen",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Essen",
+   "translation": "Symbole repas",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Gabel",
+   "kind": "name",
+   "page": 1,
+   "source": "Gabel",
+   "translation": "Fourchette",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Gabelzinke",
+   "kind": "name",
+   "page": 1,
+   "source": "Gabelzinke",
+   "translation": "Dent de fourchette",
+   "info": "Rechteck (20×)"
+  },
+  {
+   "key": "name/Gabelsteg",
+   "kind": "name",
+   "page": 1,
+   "source": "Gabelsteg",
+   "translation": "Pont de fourchette",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Messer",
+   "kind": "name",
+   "page": 1,
+   "source": "Messer",
+   "translation": "Couteau",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Spalte Kaffee und Kuchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Kaffee und Kuchen",
+   "translation": "Colonne café et gâteau",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bon Kaffee und Kuchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bon Kaffee und Kuchen",
+   "translation": "Bon café et gâteau",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Symbol Kaffee und Kuchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Kaffee und Kuchen",
+   "translation": "Symbole café",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Tasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Tasse",
+   "translation": "Tasse",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Henkel",
+   "kind": "name",
+   "page": 1,
+   "source": "Henkel",
+   "translation": "Anse",
+   "info": "Ellipse (10×)"
+  },
+  {
+   "key": "name/Untertasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertasse",
+   "translation": "Soucoupe",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Dampf",
+   "kind": "name",
+   "page": 1,
+   "source": "Dampf",
+   "translation": "Vapeur",
+   "info": "Kurve (20×)"
+  },
+  {
+   "key": "name/Spalte Wertbon",
+   "kind": "name",
+   "page": 1,
+   "source": "Spalte Wertbon",
+   "translation": "Colonne bons de valeur",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Bon Wertbon",
+   "kind": "name",
+   "page": 1,
+   "source": "Bon Wertbon",
+   "translation": "Bon de valeur",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Symbol Wertbon",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Wertbon",
+   "translation": "Symbole pièce",
+   "info": "Gruppe (10×)"
+  },
+  {
+   "key": "name/Münze",
+   "kind": "name",
+   "page": 1,
+   "source": "Münze",
+   "translation": "Pièce",
+   "info": "Ellipse (10×)"
+  },
+  {
+   "key": "name/Münzrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Münzrand",
+   "translation": "Bord de la pièce",
+   "info": "Ellipse (10×)"
+  },
+  {
+   "key": "name/Wert",
+   "kind": "name",
+   "page": 1,
+   "source": "Wert",
+   "translation": "Valeur",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Schnittlinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinien (nicht drucken)",
+   "translation": "Lignes de coupe (ne pas imprimer)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Ligne de coupe",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "style/paragraph/Festname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Festname",
+   "translation": "Nom de la fête"
+  },
+  {
+   "key": "style/paragraph/Nummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Nummer",
+   "translation": "Numéro"
+  },
+  {
+   "key": "style/paragraph/Sorte Getränk",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte Getränk",
+   "translation": "Type Boisson"
+  },
+  {
+   "key": "style/paragraph/Sorte Essen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte Essen",
+   "translation": "Type Repas"
+  },
+  {
+   "key": "style/paragraph/Sorte Kaffee und Kuchen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte Kaffee und Kuchen",
+   "translation": "Type Café et gâteau"
+  },
+  {
+   "key": "style/paragraph/Sorte Wertbon",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Sorte Wertbon",
+   "translation": "Type Bon de valeur"
+  }
+ ]
+}

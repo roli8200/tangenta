@@ -26,6 +26,39 @@ Você encontra os comandos de página no menu **Layout**, no menu de contexto de
 
 A maneira mais rápida de reordenar páginas é arrastar uma aba de página para uma nova posição.
 
+### Inserir páginas {#dlg-insert-pages}
+
+**Layout > Inserir página** (também **Inserir páginas …** no menu de contexto de uma aba de página ou na janela de encaixe Páginas):
+
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Número de páginas:** | quantas páginas vazias (1 a 999) | 1 |
+| **Inserir:** | **Antes** ou **Depois** | Depois |
+| **Página:** | antes ou depois de qual página | a atual |
+
+Em um documento multilíngue, as novas páginas são criadas em todos os idiomas.
+
+### Duplicar página {#dlg-duplicate-page}
+
+**Layout > Duplicar página …** copia a página atual:
+
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Inserir nova página:** | **Antes da página selecionada** ou **Depois da página selecionada** | Depois |
+| **Copiar somente as camadas** | uma página vazia com as mesmas camadas | |
+| **Copiar camadas e conteúdo** | uma cópia completa com todos os objetos | ativado |
+
+### Mover página {#dlg-move-page}
+
+**Layout > Mover página …** coloca uma página em outra posição:
+
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Página:** | qual página (número) | a atual |
+| **Nova posição:** | para qual posição ela vai; as demais avançam ou recuam | a atual |
+
+É mais rápido arrastar a aba de página ou a miniatura na janela de encaixe Páginas para a nova posição.
+
 > **Dica:** Se você excluiu uma página por engano, **Editar > Desfazer** a traz de volta.
 
 ### Tamanho da página
@@ -35,7 +68,7 @@ Quando nada está selecionado, a barra de propriedades da ferramenta Seleção m
 | Campo | Efeito |
 |---|---|
 | **Tamanho do papel** | um tamanho padrão como A4, ou **Personalizado** |
-| **Largura da página**, **Altura da página** | dimensões personalizadas |
+| **Largura da página**, **Altura da página** | dimensões personalizadas; a página cresce ou diminui igualmente em todos os lados e o conteúdo fica no centro |
 | **Retrato**, **Paisagem** | orientação |
 | **Todas as páginas** / **Página atual** | se o tamanho vale para todas as páginas ou apenas para a atual |
 | **Unidades:** | unidade de medida das réguas e de todos os campos numéricos |
@@ -79,6 +112,8 @@ Você define a disposição na janela de encaixe **Páginas**, no ícone de engr
 
 ## Visualização de livro {#book-view}
 
+> **Procedimentos:** Passo a passo em [Livros e documentos longos](18-ablaeufe.md#workflow-book) e [Livreto com grampeamento a cavalo](18-ablaeufe.md#workflow-booklet).
+
 **Exibir > Visualização de livro** mostra o documento como um livreto sobre a mesa à sua frente. No início, você vê apenas a capa; a borda à direita mostra as páginas que ainda vêm. Depois disso, há sempre duas páginas abertas lado a lado: 2 e 3, 4 e 5 … A última página (contracapa) fica sozinha à esquerda.
 
 - **Virar as páginas:** clique na orelha no canto inferior direito; ela se levanta quando o mouse está sobre ela. A folha gira em torno da lombada e, em seguida, a próxima página dupla fica à sua frente. A orelha no canto inferior esquerdo volta as páginas. `Page Down` e `Page Up` também viram as páginas.
@@ -99,14 +134,18 @@ A página mestre contém tudo o que deve aparecer em **todas** as páginas, como
 
 Quando um objeto da página mestre está selecionado, a barra de status mostra o sufixo "(página mestre)". No [Gerenciador de objetos](#docker-objects), a página mestre fica no topo.
 
+Uma página deste ou de outro documento também pode ser colocada como objeto vinculado em outra página, por exemplo um anúncio em uma revista ou um folheto reduzido em uma visão geral: veja [Colocar página](12-dateien.md#dlg-place-page).
+
 ## Documentos multilíngues {#languages}
+
+> **Procedimento:** Passo a passo em [Documentos multilíngues](18-ablaeufe.md#workflow-languages).
 
 Um documento pode existir em vários idiomas, por exemplo um folheto em alemão, inglês e francês. Cada página existe então em cada idioma como uma página própria: textos, imagens e layout podem ser alterados livremente por idioma, e a estrutura de páginas permanece compartilhada.
 
-### Adicionando um idioma
+### Adicionando um idioma {#dlg-new-language}
 
-1. Escolha **Layout > Idiomas > Novo idioma …**.
-2. Na primeira vez, escolha o idioma do documento (por exemplo "Deutsch (Schweiz)") e, em seguida, o novo idioma.
+1. Escolha **Layout > Idiomas > Novo idioma …** (ou "+" na barra de idiomas). A caixa de diálogo **Novo idioma** explica no alto: cada página é criada como cópia no novo idioma; depois é possível alterar livremente textos, imagens e disposição por idioma, e as novas páginas existem automaticamente em todos os idiomas.
+2. **Idioma do documento:** Na primeira vez, escolha o idioma em que o documento está escrito (por exemplo "Deutsch (Schweiz)"); depois, ele só é exibido. **Novo idioma:** escolha o idioma de destino; a lista sugere um idioma que ainda não existe no documento.
 3. Com **Traduzir agora todas as páginas com IA**, o TANGENTA traduz todas as páginas usando o acesso à IA de **Ferramentas > Opções > Global > IA** (veja [IA](09-ki.md)). Sem essa opção, cada página é criada como cópia; você traduz depois página por página ou à mão.
 
 ### Alternando idiomas
@@ -175,7 +214,17 @@ O **Gerenciador de objetos** (**Janela > Janelas de encaixe > Gerenciador de obj
 - Grupos podem ser expandidos ("Grupo de 3 objetos").
 - Objetos com nome próprio aparecem com esse nome. Você atribui o nome na janela de encaixe [Propriedades do objeto](05-fuellung-kontur.md#docker-properties).
 - Camadas ocultas aparecem acinzentadas, e a camada ativa em negrito.
-- A barra acima da árvore contém os comandos para [camadas](#layers).
+- A barra acima da árvore contém os comandos para [camadas](#layers):
+
+| Botão | Efeito |
+|---|---|
+| **Nova camada** | cria uma nova camada acima da camada ativa |
+| **Nova camada mestre (em todas as páginas)** | cria uma camada da página mestre; o conteúdo dela aparece em todas as páginas |
+| **Excluir camada** | remove a camada com o seu conteúdo (a última camada de uma página permanece) |
+| **Subir camada**, **Descer camada** | alteram a ordem das camadas |
+| **Mover a seleção para a camada ativa** | coloca os objetos selecionados na camada ativa |
+
+À direita de cada camada, três símbolos alternam entre **Visível**/**Oculto**, **É impresso e exportado**/**Não é impresso** e **Editável**/**Bloqueado**. Um clique no nome torna uma camada a camada ativa (os novos objetos vão para ela); um clique duplo renomeia camadas e objetos.
 
 Clique em uma entrada para selecionar o objeto; use `Ctrl`+clique ou `Shift`+clique para selecionar vários. Se o objeto estiver em outra página, o TANGENTA muda para essa página. Inversamente, o Gerenciador de objetos sempre destaca o que você seleciona na área de desenho – útil para encontrar um objeto escondido.
 
@@ -205,12 +254,23 @@ data, nome do arquivo e cabeçalho criam um novo texto na parte inferior central
 | **Data (hoje)** | a data de hoje ao exibir, imprimir e exportar |
 | **Nome do arquivo** | o nome do arquivo sem a extensão |
 | **Nota de rodapé …** | uma nota de rodapé: um número sobrescrito no texto (numerado ao longo de todo o documento) e, na parte inferior do quadro de texto de parágrafo, um fio curto e o texto da nota em tamanho menor; o texto acima sobe de acordo. Para alterá-la, exclua a nota de rodapé e insira-a novamente. |
-| **Referência cruzada …** | uma referência a um parágrafo com um estilo de parágrafo (p. ex. um título): "veja a página 12", apenas o número de página, o texto do destino ou "‹Texto›, página 12". A página e o texto permanecem atualizados mesmo que o destino seja movido ou renomeado; se o destino estiver faltando, aparece "??". |
+| **Referência cruzada …** | uma referência a um parágrafo com um estilo de parágrafo (p. ex. um título), veja [Referência cruzada](#dlg-cross-reference) |
 
 Durante a edição, uma variável aparece como etiqueta, p. ex. "‹Cabeçalho: Título 1›"; caso contrário, aparece seu valor. Um cabeçalho
 normalmente pertence à página mestre (cabeçalho de página): cada página mostra então o capítulo em que está, e ele acompanha imediatamente quando
 você altera um título. Ao contrário dos campos de data nos modelos ([DD], [MMM] …), que são preenchidos uma única vez quando o modelo é
 aberto, as variáveis de texto permanecem dinâmicas. Elas são mantidas quando uma página é traduzida.
+
+### Referência cruzada {#dlg-cross-reference}
+
+**Texto > Inserir > Referência cruzada …** (ao digitar, também no menu de contexto) insere no cursor uma referência a outro parágrafo. A caixa de diálogo **Referência cruzada** lista os destinos possíveis: todos os parágrafos com um estilo de parágrafo, como títulos, cada um no formato "p. 3 · Título 1 · Como chegar" (página, estilo, texto).
+
+| Campo | Efeito |
+|---|---|
+| Lista | o destino; um clique duplo o adota imediatamente |
+| **Forma:** | **ver página 12**, **Número de página: 12** (só o número), **Texto do destino** ou **«Texto», página 12** |
+
+A página e o texto permanecem atualizados mesmo que o destino seja movido ou renomeado; se o destino estiver faltando, aparece "??". Se não houver nenhum parágrafo com estilo de parágrafo, **OK** fica cinza: crie primeiro títulos com um [estilo de parágrafo](06-text.md#docker-styles).
 
 ## Índice {#toc}
 
@@ -270,7 +330,7 @@ Na página **Linhas-guia** de nível superior, você define **Mostrar linhas-gui
 
 [Vídeo: Criando a capa de um livro com uma forma de gota – Preenchimento inteligente e linhas-guia](https://www.youtube.com/watch?v=mnA88k2pVYM)
 
-## Grade
+## Grade {#grid}
 
 A grade do documento é uma grade regular sobre a página.
 
@@ -288,7 +348,7 @@ Configurações em **Ferramentas > Opções … > Documento > Grade**:
 
 Na mesma página, você define a [grade de linha de base](06-text.md#baseline-grid) para o texto de parágrafo e a **Grade de pixels**. A grade de pixels só aparece a partir de 800% de ampliação; **Ajustar aos pixels** faz os objetos se ajustarem a pixels inteiros.
 
-## Réguas
+## Réguas {#rulers}
 
 **Exibir > Réguas** mostra e oculta as réguas na parte superior e à esquerda. Elas mostram as medidas na unidade do documento e a posição do mouse.
 
@@ -309,3 +369,7 @@ Em **Ferramentas > Opções … > Documento > Réguas**:
 | **Escala do desenho** – **1 mm na página equivale a (mm):** | para desenhos em escala: com 100, as réguas e a barra de status mostram as dimensões reais para 1:100 |
 
 Ao editar texto de parágrafo, você define tabulações na régua superior; veja [Texto](06-text.md).
+
+### Calibrar as réguas {#dlg-calibrate-rulers}
+
+Para que o zoom de 100 % corresponda ao tamanho real, compare uma vez a régua da tela com uma régua de verdade: **Ferramentas > Opções … > Área de trabalho > Caixa de ferramentas > Zoom/Panorâmica**, botão **Calibrar réguas …**. Encoste uma régua na tela e ajuste o tamanho em porcentagem até que os centímetros da régua desenhada coincidam com os da régua real. **OK** aplica o valor; ele vale para todos os documentos.

@@ -158,9 +158,40 @@ a { color: #1f5fae; }
 <p>只重置快捷键更简单：<strong>工具 &gt; 选项 &gt; 工作区 &gt; 自定义 &gt; 命令</strong>，“快捷键”选项卡，<strong>全部重置</strong>。</p>
 <h3 id="vek"><a name="vek"></a>双击 .vek 文件无法打开？</h3>
 <p>在 Windows 上，您可以在 <strong>工具 &gt; 选项 &gt; 全局 &gt; 过滤器 &gt; 关联</strong> 下关联文件类型。勾选“VEK (TANGENTA)”会使 TANGENTA 成为 <code>.vek</code> 文件的默认程序。SVG、NEF 和 PNG 会出现在资源管理器的“打开方式”下，而不会替换现有的默认程序。在 macOS 和 Linux 上，由应用程序包或桌面文件关联文件类型。</p>
+<h3 id="vek_1"><a name="vek_1"></a>资源管理器不显示 .vek 文件的预览？</h3>
+<p>在 Windows 上，安装程序会为 <code>.vek</code> 绘图和 <code>.vte</code> 模板设置缩略图和预览窗格（在资源管理器中按 <code>Alt+P</code>）。两者都显示 TANGENTA 在保存时写入文件的预览图像。没有预览图像的文件（例如由脚本生成的文件）在预览窗格中显示“未保存预览”；请用 TANGENTA 打开并保存一次。</p>
+<h3 id="_15"><a name="_15"></a>有哪些命令行选项？</h3>
+<p><code>tangenta --help</code> 会输出这些选项，而不打开窗口：</p>
+<table>
+<thead>
+<tr>
+<th>调用</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tangenta Datei …</code></td>
+<td>打开这些文件（也包括 <code>tangenta:</code> 链接）</td>
+</tr>
+<tr>
+<td><code>tangenta --mcp</code> 或 <code>--mcp=PORT</code></td>
+<td>启用 <a href="09-ki.html#dlg-mcp">MCP 接口</a></td>
+</tr>
+<tr>
+<td><code>tangenta --template-refresh …</code></td>
+<td>模板工具：重新计算预览图像，写入报告；不打开窗口</td>
+</tr>
+<tr>
+<td><code>tangenta --install-fonts</code>、<code>--remove-fonts</code>、<code>--apply-fonts</code></td>
+<td>安装或移除字体（供安装程序使用）</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA 会报告未知选项并退出，而不是将其当作文件名。</p>
 <h3 id="coreldraw"><a name="coreldraw"></a>可以打开 CorelDRAW 文件吗？</h3>
 <p>可以。<strong>文件 &gt; 打开…</strong> 将 CDR 和 CMX 文件读取为可编辑的曲线和文本。参见<a href="12-dateien.html#cdr">文件</a>。</p>
-<h2 id="_15"><a name="_15"></a>更多帮助</h2>
+<h2 id="_16"><a name="_16"></a>更多帮助</h2>
 <ul>
 <li>教程视频：https://tangenta.ch/tutorials.html</li>
 <li>报告错误和提出建议：https://github.com/roli8200/tangenta/issues</li>

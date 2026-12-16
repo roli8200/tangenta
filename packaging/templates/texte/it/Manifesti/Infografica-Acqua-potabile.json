@@ -1,0 +1,1564 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Infografik-Trinkwasser.vte",
+  "sourceHash": "25d231c583b030d4",
+  "language": "it",
+  "title": {
+    "source": "Infografik Trinkwasser",
+    "translation": "Infografica – Acqua potabile"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 12 pt fett Sperrung 220 #1478A8"
+      ],
+      "source": [
+        "WASSERVERSORGUNG SEEWILEN"
+      ],
+      "translation": [
+        "AZIENDA ACQUA POTABILE VALLEROSA"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 40 pt fett #0B3954"
+      ],
+      "source": [
+        "Unser Trinkwasser"
+      ],
+      "translation": [
+        "La nostra acqua potabile"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 15 pt #0B2233"
+      ],
+      "source": [
+        "Zahlen und Fakten [YYYY] – vom Quellgebiet bis zum Wasserhahn"
+      ],
+      "translation": [
+        "Cifre e fatti [YYYY] – dalla sorgente al rubinetto"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 30 pt fett #0B3954",
+        "Hind 13 pt fett #0B3954"
+      ],
+      "source": [
+        "142",
+        " Liter"
+      ],
+      "translation": [
+        "142",
+        " litri"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #5A6B78"
+      ],
+      "source": [
+        "pro Person und Tag"
+      ],
+      "translation": [
+        "per persona al giorno"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 30 pt fett #FFFFFF",
+        "Hind 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "4",
+        " Fassungen"
+      ],
+      "translation": [
+        "4",
+        " captazioni"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #FFFFFF"
+      ],
+      "source": [
+        "3 Quellen, 1 Pumpwerk"
+      ],
+      "translation": [
+        "3 sorgenti, 1 pozzo"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 30 pt fett #0B3954",
+        "Hind 13 pt fett #0B3954"
+      ],
+      "source": [
+        "38",
+        " km"
+      ],
+      "translation": [
+        "38",
+        " km"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 3 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #5A6B78"
+      ],
+      "source": [
+        "Leitungsnetz"
+      ],
+      "translation": [
+        "rete idrica"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 30 pt fett #FFFFFF",
+        "Hind 13 pt fett #FFFFFF"
+      ],
+      "source": [
+        "100",
+        " %"
+      ],
+      "translation": [
+        "100",
+        "%"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kennzahl 4 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Proben einwandfrei"
+      ],
+      "translation": [
+        "campioni conformi"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 14 pt fett #0B3954"
+      ],
+      "source": [
+        "Wofür wir Wasser brauchen"
+      ],
+      "translation": [
+        "Per cosa usiamo l’acqua"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #5A6B78"
+      ],
+      "source": [
+        "Haushalt, Liter pro Person und Tag"
+      ],
+      "translation": [
+        "Economia domestica, litri per persona al giorno"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Toilettenspülung",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Toilettenspülung"
+      ],
+      "translation": [
+        "Sciacquone"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Baden und Duschen",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Baden und Duschen"
+      ],
+      "translation": [
+        "Bagno e doccia"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Körperpflege",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Körperpflege"
+      ],
+      "translation": [
+        "Igiene personale"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Waschmaschine",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Waschmaschine"
+      ],
+      "translation": [
+        "Lavatrice"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Küche und Trinken",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Küche und Trinken"
+      ],
+      "translation": [
+        "Cucina e bevande"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Geschirr",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Geschirr"
+      ],
+      "translation": [
+        "Stoviglie"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Balken Übriges",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233"
+      ],
+      "source": [
+        "Übriges"
+      ],
+      "translation": [
+        "Altro"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Ring Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 14 pt fett #0B3954"
+      ],
+      "source": [
+        "Woher es kommt"
+      ],
+      "translation": [
+        "Da dove arriva"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Ring Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #5A6B78"
+      ],
+      "source": [
+        "Anteil an der Jahresmenge"
+      ],
+      "translation": [
+        "Quota del volume annuo"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Ring Zahl",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 14 pt fett #0B3954"
+      ],
+      "source": [
+        "64 %"
+      ],
+      "translation": [
+        "64%"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Legende Quelle Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233",
+        "Hind 10.5 pt #5A6B78"
+      ],
+      "source": [
+        "Quellen  ",
+        "64 %"
+      ],
+      "translation": [
+        "Sorgenti  ",
+        "64%"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Legende Grund Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 10.5 pt #0B2233",
+        "Hind 10.5 pt #5A6B78"
+      ],
+      "source": [
+        "Grundwasser  ",
+        "36 %"
+      ],
+      "translation": [
+        "Falda  ",
+        "36%"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Säulen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 14 pt fett #0B3954"
+      ],
+      "source": [
+        "Verbrauch pro Monat"
+      ],
+      "translation": [
+        "Consumo mensile"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Säulen Einheit",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 11 pt #5A6B78"
+      ],
+      "source": [
+        "in 1000 m³"
+      ],
+      "translation": [
+        "in 1000 m³"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Jan",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Jan"
+      ],
+      "translation": [
+        "gen"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Feb",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Feb"
+      ],
+      "translation": [
+        "feb"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Mär",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Mär"
+      ],
+      "translation": [
+        "mar"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Apr",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Apr"
+      ],
+      "translation": [
+        "apr"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Mai",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Mai"
+      ],
+      "translation": [
+        "mag"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Jun",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Jun"
+      ],
+      "translation": [
+        "giu"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Jul",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Jul"
+      ],
+      "translation": [
+        "lug"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Aug",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Aug"
+      ],
+      "translation": [
+        "ago"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Sep",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Sep"
+      ],
+      "translation": [
+        "set"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Okt",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Okt"
+      ],
+      "translation": [
+        "ott"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Nov",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Nov"
+      ],
+      "translation": [
+        "nov"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Monat Dez",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9.5 pt #5A6B78"
+      ],
+      "source": [
+        "Dez"
+      ],
+      "translation": [
+        "dic"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Tipp 1",
+      "info": "Mengentext 74×8 mm",
+      "runs": [
+        "Hind 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Duschen statt baden: spart bis 100 Liter"
+      ],
+      "translation": [
+        "Doccia anziché bagno: fino a 100 litri in meno"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Tipp 2",
+      "info": "Mengentext 74×8 mm",
+      "runs": [
+        "Hind 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Tropfende Hähne reparieren lassen"
+      ],
+      "translation": [
+        "Far riparare i rubinetti che gocciolano"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Tipp 3",
+      "info": "Mengentext 74×8 mm",
+      "runs": [
+        "Hind 10 pt #FFFFFF"
+      ],
+      "source": [
+        "Leitungswasser trinken: frisch und günstig"
+      ],
+      "translation": [
+        "Acqua del rubinetto: fresca ed economica"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infografik",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Hind 9 pt #A9C3D3"
+      ],
+      "source": [
+        "Wasserversorgung Seewilen · Werkhof, Schulstrasse 9 · 044 555 63 00 · Pikett 079 555 63 01 · wasser-seewilen.ch"
+      ],
+      "translation": [
+        "Azienda acqua potabile Vallerosa · Magazzino comunale, Via alla Scuola 9 · 091 555 63 00 · Picchetto 079 555 63 01 · acqua-vallerosa.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Infografik",
+      "kind": "name",
+      "page": 1,
+      "source": "Infografik",
+      "translation": "Infografica",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Illustration Wasserweg",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Wasserweg",
+      "translation": "Illustrazione percorso dell’acqua",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Aufhellung",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufhellung",
+      "translation": "Schiarimento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Mittente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "names/Kachel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kachel {}",
+      "translation": "Riquadro {}",
+      "info": "Namensmuster für 4 Objekte (Kachel 1 … Kachel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kennzahl {}",
+      "translation": "Cifra chiave {}",
+      "info": "Namensmuster für 4 Objekte (Kennzahl 1 … Kennzahl 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kennzahl 1 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kennzahl 1 Text",
+      "translation": "Testo cifra chiave 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl 2 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kennzahl 2 Text",
+      "translation": "Testo cifra chiave 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl 3 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kennzahl 3 Text",
+      "translation": "Testo cifra chiave 3",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl 4 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kennzahl 4 Text",
+      "translation": "Testo cifra chiave 4",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Titel",
+      "translation": "Titolo barre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Untertitel",
+      "translation": "Sottotitolo barre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Toilettenspülung",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Toilettenspülung",
+      "translation": "Barra sciacquone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Spur",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Spur",
+      "translation": "Traccia barra",
+      "info": "Rechteck (7×)"
+    },
+    {
+      "key": "name/Balken Toilettenspülung Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Toilettenspülung Wert",
+      "translation": "Barra sciacquone valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Toilettenspülung Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Toilettenspülung Zahl",
+      "translation": "Barra sciacquone numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Baden und Duschen",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Baden und Duschen",
+      "translation": "Barra bagno e doccia",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Baden und Duschen Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Baden und Duschen Wert",
+      "translation": "Barra bagno e doccia valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Baden und Duschen Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Baden und Duschen Zahl",
+      "translation": "Barra bagno e doccia numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Körperpflege",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Körperpflege",
+      "translation": "Barra igiene personale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Körperpflege Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Körperpflege Wert",
+      "translation": "Barra igiene personale valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Körperpflege Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Körperpflege Zahl",
+      "translation": "Barra igiene personale numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Waschmaschine",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Waschmaschine",
+      "translation": "Barra lavatrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Waschmaschine Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Waschmaschine Wert",
+      "translation": "Barra lavatrice valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Waschmaschine Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Waschmaschine Zahl",
+      "translation": "Barra lavatrice numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Küche und Trinken",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Küche und Trinken",
+      "translation": "Barra cucina e bevande",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Küche und Trinken Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Küche und Trinken Wert",
+      "translation": "Barra cucina e bevande valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Küche und Trinken Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Küche und Trinken Zahl",
+      "translation": "Barra cucina e bevande numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Geschirr",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Geschirr",
+      "translation": "Barra stoviglie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Geschirr Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Geschirr Wert",
+      "translation": "Barra stoviglie valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Geschirr Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Geschirr Zahl",
+      "translation": "Barra stoviglie numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Übriges",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Übriges",
+      "translation": "Barra altro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Balken Übriges Wert",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Übriges Wert",
+      "translation": "Barra altro valore",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Balken Übriges Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Balken Übriges Zahl",
+      "translation": "Barra altro numero",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring Titel",
+      "translation": "Titolo anello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring Untertitel",
+      "translation": "Sottotitolo anello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ring Quellwasser",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring Quellwasser",
+      "translation": "Anello acqua sorgiva",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ring Grundwasser",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring Grundwasser",
+      "translation": "Anello acqua di falda",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ring Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring Zahl",
+      "translation": "Numero anello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Quelle",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Quelle",
+      "translation": "Legenda sorgenti",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Quelle Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Quelle Text",
+      "translation": "Testo legenda sorgenti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Grund",
+      "translation": "Legenda falda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Grund Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Grund Text",
+      "translation": "Testo legenda falda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Säulen Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Säulen Titel",
+      "translation": "Titolo colonne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säulen Einheit",
+      "kind": "name",
+      "page": 1,
+      "source": "Säulen Einheit",
+      "translation": "Unità colonne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Jan",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Jan",
+      "translation": "Colonna gen",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Jan",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Jan",
+      "translation": "Valore gen",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Jan",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Jan",
+      "translation": "Mese gen",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Feb",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Feb",
+      "translation": "Colonna feb",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Feb",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Feb",
+      "translation": "Valore feb",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Feb",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Feb",
+      "translation": "Mese feb",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Mär",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Mär",
+      "translation": "Colonna mar",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Mär",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Mär",
+      "translation": "Valore mar",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Mär",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Mär",
+      "translation": "Mese mar",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Apr",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Apr",
+      "translation": "Colonna apr",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Apr",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Apr",
+      "translation": "Valore apr",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Apr",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Apr",
+      "translation": "Mese apr",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Mai",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Mai",
+      "translation": "Colonna mag",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Mai",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Mai",
+      "translation": "Valore mag",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Mai",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Mai",
+      "translation": "Mese mag",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Jun",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Jun",
+      "translation": "Colonna giu",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Jun",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Jun",
+      "translation": "Valore giu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Jun",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Jun",
+      "translation": "Mese giu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Jul",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Jul",
+      "translation": "Colonna lug",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Jul",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Jul",
+      "translation": "Valore lug",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Jul",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Jul",
+      "translation": "Mese lug",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Aug",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Aug",
+      "translation": "Colonna ago",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Aug",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Aug",
+      "translation": "Valore ago",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Aug",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Aug",
+      "translation": "Mese ago",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Sep",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Sep",
+      "translation": "Colonna set",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Sep",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Sep",
+      "translation": "Valore set",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Sep",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Sep",
+      "translation": "Mese set",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Okt",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Okt",
+      "translation": "Colonna ott",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Okt",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Okt",
+      "translation": "Valore ott",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Okt",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Okt",
+      "translation": "Mese ott",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Nov",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Nov",
+      "translation": "Colonna nov",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Nov",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Nov",
+      "translation": "Valore nov",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Nov",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Nov",
+      "translation": "Mese nov",
+      "info": "Text"
+    },
+    {
+      "key": "name/Säule Dez",
+      "kind": "name",
+      "page": 1,
+      "source": "Säule Dez",
+      "translation": "Colonna dic",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wert Dez",
+      "kind": "name",
+      "page": 1,
+      "source": "Wert Dez",
+      "translation": "Valore dic",
+      "info": "Text"
+    },
+    {
+      "key": "name/Monat Dez",
+      "kind": "name",
+      "page": 1,
+      "source": "Monat Dez",
+      "translation": "Mese dic",
+      "info": "Text"
+    },
+    {
+      "key": "name/Grundlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Grundlinie",
+      "translation": "Linea di base",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Fascia in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tipp 1 Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp 1 Punkt",
+      "translation": "Punto consiglio 1",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tipp 1 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp 1 Nr",
+      "translation": "Numero consiglio 1",
+      "info": "Text"
+    },
+    {
+      "key": "names/Tipp {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp {}",
+      "translation": "Consiglio {}",
+      "info": "Namensmuster für 3 Objekte (Tipp 1 … Tipp 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tipp 2 Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp 2 Punkt",
+      "translation": "Punto consiglio 2",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tipp 2 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp 2 Nr",
+      "translation": "Numero consiglio 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tipp 3 Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp 3 Punkt",
+      "translation": "Punto consiglio 3",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Tipp 3 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Tipp 3 Nr",
+      "translation": "Numero consiglio 3",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Text"
+    }
+  ]
+}

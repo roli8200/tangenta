@@ -1,0 +1,866 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Plakat-Generalversammlung.vte",
+  "sourceHash": "99c6dba1b2867505",
+  "language": "en",
+  "title": {
+    "source": "Plakat Generalversammlung",
+    "translation": "General meeting poster"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 13 pt fett Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "DORFVEREIN SEEWILEN"
+      ],
+      "translation": [
+        "SEEWILEN VILLAGE ASSOCIATION"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Verein Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 11 pt kursiv #E9E2D3"
+      ],
+      "source": [
+        "gegründet 1921 · für ein lebendiges Dorf"
+      ],
+      "translation": [
+        "founded 1921 · for a lively village"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 50 pt Sperrung 30 #E7B04B"
+      ],
+      "source": [
+        "EINLADUNG ZUR 104."
+      ],
+      "translation": [
+        "INVITATION TO THE 104TH"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 150 pt #FFFFFF"
+      ],
+      "source": [
+        "GENERAL-"
+      ],
+      "translation": [
+        "GENERAL"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 150 pt #FFFFFF"
+      ],
+      "source": [
+        "VERSAMMLUNG"
+      ],
+      "translation": [
+        "MEETING"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Wochentag",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 22 pt Sperrung 80 #16222D"
+      ],
+      "source": [
+        "FREITAG"
+      ],
+      "translation": [
+        "FRIDAY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 27 pt fett #16222D"
+      ],
+      "source": [
+        "12. März"
+      ],
+      "translation": [
+        "12 March"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 16 pt #16222D"
+      ],
+      "source": [
+        "19.30 Uhr"
+      ],
+      "translation": [
+        "7:30 pm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 20 pt Sperrung 60 #E7B04B",
+        "Source Serif 4 14 pt #FFFFFF"
+      ],
+      "source": [
+        "ORT  ",
+        "Mehrzwecksaal Seeblick, Schulstrasse 4, Seewilen"
+      ],
+      "translation": [
+        "VENUE  ",
+        "Seeblick Hall, Schulstrasse 4, Seewilen"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Türöffnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 12 pt kursiv #C9D2D9"
+      ],
+      "source": [
+        "Türöffnung 19.00 Uhr"
+      ],
+      "translation": [
+        "Doors open 7:00 pm"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktanden Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 30 pt Sperrung 40 #16222D"
+      ],
+      "source": [
+        "TRAKTANDEN"
+      ],
+      "translation": [
+        "AGENDA"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "1.",
+        "\tBegrüssung und Wahl der Stimmenzählenden"
+      ],
+      "translation": [
+        "1.",
+        "\tWelcome and election of vote counters"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "2.",
+        "\tProtokoll der 103. Generalversammlung"
+      ],
+      "translation": [
+        "2.",
+        "\tMinutes of the 103rd general meeting"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "3.",
+        "\tJahresbericht der Präsidentin"
+      ],
+      "translation": [
+        "3.",
+        "\tPresident’s annual report"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "4.",
+        "\tJahresrechnung und Bericht der Revisoren"
+      ],
+      "translation": [
+        "4.",
+        "\tAnnual accounts and auditors’ report"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "5.",
+        "\tBudget und Jahresbeitrag"
+      ],
+      "translation": [
+        "5.",
+        "\tBudget and annual membership fee"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "6.",
+        "\tWahlen: Vorstand und Revisoren"
+      ],
+      "translation": [
+        "6.",
+        "\tElections: committee and auditors"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "7.",
+        "\tJahresprogramm: Dorffest und Seeputzete"
+      ],
+      "translation": [
+        "7.",
+        "\tProgramme: village fair, lake clean-up"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "8.",
+        "\tAnträge der Mitglieder"
+      ],
+      "translation": [
+        "8.",
+        "\tMembers’ motions"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "9.",
+        "\tEhrungen"
+      ],
+      "translation": [
+        "9.",
+        "\tHonours"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Traktandenliste",
+      "info": "Mengentext 249×56 mm",
+      "runs": [
+        "League Gothic 17 pt #E7B04B",
+        "Source Serif 4 14 pt #1C2731"
+      ],
+      "source": [
+        "10.",
+        "\tVerschiedenes"
+      ],
+      "translation": [
+        "10.",
+        "\tAny other business"
+      ],
+      "style": "Traktandum",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hinweis Anträge",
+      "info": "Mengentext 112×20 mm",
+      "runs": [
+        "Source Serif 4 11.5 pt fett #16222D"
+      ],
+      "source": [
+        "Anträge"
+      ],
+      "translation": [
+        "Motions"
+      ]
+    },
+    {
+      "key": "text/32/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hinweis Anträge",
+      "info": "Mengentext 112×20 mm",
+      "runs": [
+        "Source Serif 4 11 pt #5D6A74"
+      ],
+      "source": [
+        "bis 26. Februar schriftlich an die Präsidentin, Anna Fässler, Seeweg 3, 8995 Seewilen"
+      ],
+      "translation": [
+        "in writing by 26 February to the president, Anna Fässler, Seeweg 3, 8995 Seewilen"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hinweis Apéro",
+      "info": "Mengentext 112×20 mm",
+      "runs": [
+        "Source Serif 4 11.5 pt fett #16222D"
+      ],
+      "source": [
+        "Im Anschluss"
+      ],
+      "translation": [
+        "Afterwards"
+      ]
+    },
+    {
+      "key": "text/33/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hinweis Apéro",
+      "info": "Mengentext 112×20 mm",
+      "runs": [
+        "Source Serif 4 11 pt #5D6A74"
+      ],
+      "source": [
+        "offeriert der Verein einen Apéro mit Seewiler Wein und Züpfe. Gäste willkommen!"
+      ],
+      "translation": [
+        "the association invites you to an apéro with local wine and plaited bread. Guests welcome!"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 14 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Wir freuen uns auf euch!"
+      ],
+      "translation": [
+        "We look forward to seeing you!"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Source Serif 4 10 pt #C9D2D9"
+      ],
+      "source": [
+        "Der Vorstand des Dorfvereins Seewilen"
+      ],
+      "translation": [
+        "The committee of the Seewilen Village Association"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 20 pt Sperrung 40 #E7B04B"
+      ],
+      "source": [
+        "dorfverein-seewilen.ch"
+      ],
+      "translation": [
+        "seewilen-village.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Saal",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Saal",
+      "translation": "Hall photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Vereinszeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Vereinszeichen",
+      "translation": "Club logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring",
+      "translation": "Ring",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Giebel",
+      "kind": "name",
+      "page": 1,
+      "source": "Giebel",
+      "translation": "Gable",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Haus",
+      "kind": "name",
+      "page": 1,
+      "source": "Haus",
+      "translation": "House",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Welle 1 a",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle 1 a",
+      "translation": "Wave 1 a",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Welle 1 b",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle 1 b",
+      "translation": "Wave 1 b",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Welle 2 a",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle 2 a",
+      "translation": "Wave 2 a",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Welle 2 b",
+      "kind": "name",
+      "page": 1,
+      "source": "Welle 2 b",
+      "translation": "Wave 2 b",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Club",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verein Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein Zusatz",
+      "translation": "Club tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachzeile",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Gruppe, Text (2×)"
+    },
+    {
+      "key": "name/Plakette",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette",
+      "translation": "Badge",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Plakette Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakette Ring",
+      "translation": "Badge ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Wochentag",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochentag",
+      "translation": "Weekday",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Time",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Band Ort",
+      "translation": "Venue band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Venue",
+      "info": "Text"
+    },
+    {
+      "key": "name/Türöffnung",
+      "kind": "name",
+      "page": 1,
+      "source": "Türöffnung",
+      "translation": "Doors open",
+      "info": "Text"
+    },
+    {
+      "key": "name/Traktanden Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Traktanden Titel",
+      "translation": "Agenda title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Traktanden",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Traktanden",
+      "translation": "Agenda line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Traktandenliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Traktandenliste",
+      "translation": "Agenda list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Hinweise",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Hinweise",
+      "translation": "Notes box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Anträge",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Anträge",
+      "translation": "Motions note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Apéro",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Apéro",
+      "translation": "Apéro note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruss",
+      "translation": "Greeting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Sender",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Website",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Traktandum",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Traktandum",
+      "translation": "Agenda item"
+    }
+  ]
+}

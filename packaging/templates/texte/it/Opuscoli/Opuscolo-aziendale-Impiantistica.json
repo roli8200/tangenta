@@ -1,0 +1,1828 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Firmenbroschuere-Haustechnik.vte",
+  "sourceHash": "18d385129e8361cf",
+  "language": "it",
+  "title": {
+    "source": "Firmenbroschüre Haustechnik (4 Seiten)",
+    "translation": "Opuscolo aziendale – Impiantistica (4 pagine)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 13 pt fett Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "BRUNNER"
+      ],
+      "translation": [
+        "FOLETTI"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.6 pt Sperrung 300 #F7C58F"
+      ],
+      "source": [
+        "HAUSTECHNIK AG"
+      ],
+      "translation": [
+        "IMPIANTI SA"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Ausgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "Firmenporträt [YYYY]"
+      ],
+      "translation": [
+        "Profilo aziendale [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 40 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Wärme. Wasser."
+      ],
+      "translation": [
+        "Calore. Acqua."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 40 pt fett #F29E4C"
+      ],
+      "source": [
+        "Zukunft."
+      ],
+      "translation": [
+        "Futuro."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 130×20 mm",
+      "runs": [
+        "Spectral 13 pt kursiv #E6EEF0"
+      ],
+      "source": [
+        "Heizung, Sanitär und Solartechnik aus einer Hand – seit drei Generationen für das Thurgau."
+      ],
+      "translation": [
+        "Riscaldamento, sanitari e solare da un unico partner – da tre generazioni per il Ticino."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Leistungen kurz",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "Heizung  ·  Sanitär  ·  Solar  ·  Service"
+      ],
+      "translation": [
+        "Riscaldamento  ·  Sanitari  ·  Solare  ·  Servizio"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt fett #F29E4C"
+      ],
+      "source": [
+        "www.brunner-haustechnik.ch"
+      ],
+      "translation": [
+        "www.foletti-impianti.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 11 pt fett Sperrung 300 #0B3C49"
+      ],
+      "source": [
+        "ÜBER UNS"
+      ],
+      "translation": [
+        "CHI SIAMO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Überschrift",
+      "info": "Mengentext 174×30 mm",
+      "runs": [
+        "Outfit 26 pt fett #0B3C49"
+      ],
+      "source": [
+        "Ein Familienbetrieb mit Weitblick"
+      ],
+      "translation": [
+        "Un’azienda di famiglia lungimirante"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Einleitung",
+      "info": "Mengentext 174×22 mm",
+      "runs": [
+        "Spectral 13 pt kursiv #125566"
+      ],
+      "source": [
+        "Was 1987 als Zwei-Mann-Werkstatt in Amriswil begann, ist heute ein Team aus 46 Fachleuten, das Häuser effizient heizt, Bäder neu erfindet und Dächer zu Kraftwerken macht."
+      ],
+      "translation": [
+        "Nel 1987 eravamo due artigiani a Giubiasco; oggi siamo 46 specialisti che riscaldano le case, reinventano i bagni e trasformano i tetti in centrali."
+      ],
+      "style": "Einleitung"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Unsere Haltung"
+      ],
+      "translation": [
+        "Il nostro approccio"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/26/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wir planen jede Anlage so, als wäre es unsere eigene: sauber dimensioniert, langlebig und einfach zu bedienen. Vom ersten Gespräch bis zum jährlichen Service haben Sie eine feste Ansprechperson, die Ihr Haus kennt."
+      ],
+      "translation": [
+        "Progettiamo ogni impianto come se fosse nostro: ben dimensionato, duraturo e facile da usare. Dal primo colloquio al servizio annuale ha un interlocutore fisso che conosce la Sua casa."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/26/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Unsere Monteure sind in eigenen Weiterbildungen geschult und arbeiten mit Herstellern zusammen, die wir seit Jahren kennen. So bleiben Ersatzteile verfügbar – auch in zwanzig Jahren noch."
+      ],
+      "translation": [
+        "I nostri installatori seguono formazioni interne e lavorano con produttori che conosciamo da anni. Così i pezzi di ricambio restano disponibili – anche fra vent’anni."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/26/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Energie für morgen"
+      ],
+      "translation": [
+        "Energia per il domani"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/26/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wärmepumpen, Photovoltaik und Speicher verbinden wir zu einem System, das Ihren Eigenverbrauch erhöht und die Nebenkosten senkt. Wir kümmern uns um Förderbeiträge, Bewilligungen und die Abnahme durch das Elektrizitätswerk."
+      ],
+      "translation": [
+        "Combiniamo pompe di calore, fotovoltaico e accumulo in un sistema che aumenta il Suo autoconsumo e riduce le spese. Ci occupiamo di sussidi, autorizzazioni e collaudo da parte dell’azienda elettrica."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/26/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Fliesstext Über uns",
+      "info": "Mengentext 174×82 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Ersetzen Sie bitte diesen Text durch Ihre eigene Firmengeschichte, Ihre Werte und das, was Ihren Betrieb besonders macht."
+      ],
+      "translation": [
+        "Sostituisca questo testo con la storia della Sua azienda, i Suoi valori e ciò che la rende speciale."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 1",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "JAHRE ERFAHRUNG"
+      ],
+      "translation": [
+        "ANNI DI ESPERIENZA"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 2",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "FACHLEUTE IM TEAM"
+      ],
+      "translation": [
+        "SPECIALISTI"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl 3",
+      "info": "Mengentext 39.5×14 mm",
+      "runs": [
+        "Outfit 30 pt fett #F29E4C"
+      ],
+      "source": [
+        "1200+"
+      ],
+      "translation": [
+        "1200+"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 3",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "ANLAGEN IN BETRIEB"
+      ],
+      "translation": [
+        "IMPIANTI IN FUNZIONE"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl 4",
+      "info": "Mengentext 39.5×14 mm",
+      "runs": [
+        "Outfit 30 pt fett #F29E4C"
+      ],
+      "source": [
+        "24 h"
+      ],
+      "translation": [
+        "24 h"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Über uns",
+      "object": "Kennzahl Text 4",
+      "info": "Mengentext 39.5×10 mm",
+      "runs": [
+        "Outfit 8.5 pt Sperrung 40 #5F6E73"
+      ],
+      "source": [
+        "PIKETTDIENST"
+      ],
+      "translation": [
+        "SERVIZIO DI PICCHETTO"
+      ],
+      "style": "Kennzahl Text"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9 pt fett Sperrung 300 #F29E4C"
+      ],
+      "source": [
+        "UNSERE LEISTUNGEN"
+      ],
+      "translation": [
+        "I NOSTRI SERVIZI"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Überschrift",
+      "info": "Mengentext 174×30 mm",
+      "runs": [
+        "Outfit 26 pt fett #0B3C49"
+      ],
+      "source": [
+        "Alles rund um Ihr Haus"
+      ],
+      "translation": [
+        "Tutto per la Sua casa"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Heizung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Heizung"
+      ],
+      "translation": [
+        "Riscaldamento"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/48/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Heizung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wärmepumpen, Pellet- und Fernwärmeanschlüsse, Fussbodenheizungen, hydraulischer Abgleich."
+      ],
+      "translation": [
+        "Pompe di calore, pellet e teleriscaldamento, riscaldamento a pavimento, bilanciamento idraulico."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Sanitär",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Sanitär"
+      ],
+      "translation": [
+        "Sanitari"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/52/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Sanitär",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Neubau und Umbau, Trinkwasser-Installationen, Enthärtung und Regenwassernutzung."
+      ],
+      "translation": [
+        "Nuove costruzioni e ristrutturazioni, acqua potabile, addolcimento e recupero dell’acqua piovana."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Solartechnik",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Solartechnik"
+      ],
+      "translation": [
+        "Solare"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/64/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Solartechnik",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Photovoltaik mit Speicher, Ladestation fürs Elektroauto, Eigenverbrauchsoptimierung."
+      ],
+      "translation": [
+        "Fotovoltaico con accumulo, stazione di ricarica per auto elettriche, ottimizzazione dell’autoconsumo."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Lüftung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Lüftung"
+      ],
+      "translation": [
+        "Ventilazione"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/70/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Lüftung",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Komfortlüftung mit Wärmerückgewinnung für gesundes Raumklima und weniger Energieverlust."
+      ],
+      "translation": [
+        "Ventilazione controllata con recupero di calore per un clima sano e meno dispersioni."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Badumbau",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Badumbau"
+      ],
+      "translation": [
+        "Rinnovo bagni"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/75/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Badumbau",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Planung, Koordination aller Handwerker und Umbau aus einer Hand – meist in drei Wochen."
+      ],
+      "translation": [
+        "Progettazione, coordinamento degli artigiani e lavori da un unico partner – di solito in tre settimane."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Service",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Outfit 11.5 pt fett #0B3C49"
+      ],
+      "source": [
+        "Service"
+      ],
+      "translation": [
+        "Servizio"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/80/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Leistung Service",
+      "info": "Mengentext 66×28 mm",
+      "runs": [
+        "Spectral 10 pt #1D2B30"
+      ],
+      "source": [
+        "Wartungsverträge, Fernüberwachung und 24-h-Pikett, damit es zu Hause warm bleibt."
+      ],
+      "translation": [
+        "Contratti di manutenzione, telesorveglianza e picchetto 24 ore su 24: a casa resta sempre caldo."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kundenstimme",
+      "info": "Mengentext 78×40 mm",
+      "runs": [
+        "Spectral 11.5 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Vom ersten Besuch bis zum fertigen Bad lief alles wie abgemacht. Pünktlich, sauber und mit Herz bei der Sache."
+      ],
+      "translation": [
+        "Dalla prima visita al bagno finito, tutto è andato come concordato. Puntuali, ordinati e con il cuore nel lavoro."
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Kundenstimme Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.5 pt fett #F29E4C"
+      ],
+      "source": [
+        "Familie Gubler, Romanshorn"
+      ],
+      "translation": [
+        "Famiglia Pedrazzini, Locarno"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Leistungen",
+      "object": "Hinweis",
+      "info": "Mengentext 174×16 mm",
+      "runs": [
+        "Outfit 9 pt #5F6E73"
+      ],
+      "source": [
+        "Alle Arbeiten mit Garantie und fester Ansprechperson. Offerten sind kostenlos und unverbindlich."
+      ],
+      "translation": [
+        "Tutti i lavori con garanzia e interlocutore fisso. I preventivi sono gratuiti e senza impegno."
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 13 pt fett Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "BRUNNER"
+      ],
+      "translation": [
+        "FOLETTI"
+      ]
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.6 pt Sperrung 300 #F7C58F"
+      ],
+      "source": [
+        "HAUSTECHNIK AG"
+      ],
+      "translation": [
+        "IMPIANTI SA"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 34 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Wir beraten"
+      ],
+      "translation": [
+        "La consigliamo"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 34 pt fett #F29E4C"
+      ],
+      "source": [
+        "Sie gern."
+      ],
+      "translation": [
+        "volentieri."
+      ]
+    },
+    {
+      "key": "text/101/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Einladung",
+      "info": "Mengentext 120×30 mm",
+      "runs": [
+        "Spectral 12 pt kursiv #D7E3E6"
+      ],
+      "source": [
+        "Rufen Sie an oder besuchen Sie unsere Ausstellung – wir nehmen uns Zeit für Ihr Projekt."
+      ],
+      "translation": [
+        "Ci chiami o visiti la nostra esposizione – ci prendiamo il tempo necessario per il Suo progetto."
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "INDIRIZZO"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Adresse",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Brunner Haustechnik AG"
+      ],
+      "translation": [
+        "Foletti Impianti SA"
+      ]
+    },
+    {
+      "key": "text/103/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Adresse",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Bahnhofstrasse 41"
+      ],
+      "translation": [
+        "Via Stazione 41"
+      ]
+    },
+    {
+      "key": "text/103/2",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Adresse",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "8580 Amriswil"
+      ],
+      "translation": [
+        "6512 Giubiasco"
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TELEFONO"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Telefon",
+      "info": "Mengentext 100×6 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "071 411 27 60"
+      ],
+      "translation": [
+        "091 411 27 60"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert E-Mail",
+      "info": "Mengentext 100×6 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "info@brunner-haustechnik.ch"
+      ],
+      "translation": [
+        "info@foletti-impianti.ch"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Label Ausstellung",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8 pt fett Sperrung 200 #F29E4C"
+      ],
+      "source": [
+        "AUSSTELLUNG"
+      ],
+      "translation": [
+        "ESPOSIZIONE"
+      ]
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Ausstellung",
+      "info": "Mengentext 100×12 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Mo–Fr 7.30–12.00 / 13.15–17.30"
+      ],
+      "translation": [
+        "Lu–ve 7.30–12.00 / 13.15–17.30"
+      ]
+    },
+    {
+      "key": "text/109/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Wert Ausstellung",
+      "info": "Mengentext 100×12 mm",
+      "runs": [
+        "Outfit 11 pt #FFFFFF"
+      ],
+      "source": [
+        "Sa 9.00–12.00 nach Vereinbarung"
+      ],
+      "translation": [
+        "Sa 9.00–12.00 su appuntamento"
+      ]
+    },
+    {
+      "key": "text/111/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Pikett Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 17 pt fett #0B3C49"
+      ],
+      "source": [
+        "24-h-Pikettdienst"
+      ],
+      "translation": [
+        "Picchetto 24 ore su 24"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Pikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 9.5 pt #0B3C49"
+      ],
+      "source": [
+        "Heizung ausgefallen? Wasserrohrbruch? Wir sind da."
+      ],
+      "translation": [
+        "Riscaldamento guasto? Tubo rotto? Ci siamo."
+      ]
+    },
+    {
+      "key": "text/113/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Pikett Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 20 pt fett #FFFFFF"
+      ],
+      "source": [
+        "071 411 27 99"
+      ],
+      "translation": [
+        "091 411 27 99"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "qr/115/url",
+      "kind": "code",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR-Code Webseite",
+      "info": "QR-Code (url): url",
+      "source": "https://www.brunner-haustechnik.ch",
+      "translation": "https://www.foletti-impianti.ch"
+    },
+    {
+      "key": "text/116/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Online-Offerte"
+      ],
+      "translation": [
+        "Preventivo online"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Rückseite",
+      "object": "Impressum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 7.5 pt #8FAAB1"
+      ],
+      "source": [
+        "© [YYYY] Brunner Haustechnik AG"
+      ],
+      "translation": [
+        "© [YYYY] Foletti Impianti SA"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (4×)"
+    },
+    {
+      "key": "name/Titelbild Haus",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Haus",
+      "translation": "Immagine copertina casa",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf unten",
+      "translation": "Sfumatura in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Sfumatura in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Brunner Haustechnik",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Brunner Haustechnik",
+      "translation": "Logo Foletti Impianti",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Zeichen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Kreis",
+      "translation": "Cerchio emblema",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Zeichen Tropfen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Tropfen",
+      "translation": "Goccia emblema",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nome logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Sottotitolo logo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Ausgabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausgabe",
+      "translation": "Edizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Akzentstrich",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentstrich",
+      "translation": "Tratto d’accento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 1",
+      "translation": "Riga titolo 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 2",
+      "translation": "Riga titolo 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistungen kurz",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistungen kurz",
+      "translation": "Servizi in breve",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Indirizzo web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Über uns",
+      "kind": "name",
+      "page": 2,
+      "source": "Über uns",
+      "translation": "Chi siamo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Foto Team",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Team",
+      "translation": "Foto team",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 2,
+      "source": "Etikett",
+      "translation": "Etichetta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Etikett Text",
+      "translation": "Testo etichetta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Überschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Überschrift",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fliesstext Über uns",
+      "kind": "name",
+      "page": 2,
+      "source": "Fliesstext Über uns",
+      "translation": "Testo corrente chi siamo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahlen Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Kennzahlen Grund",
+      "translation": "Sfondo cifre chiave",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl {}",
+      "translation": "Cifra chiave {}",
+      "info": "Namensmuster für 4 Objekte (Kennzahl 1 … Kennzahl 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Text {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kennzahl Text {}",
+      "translation": "Testo cifra chiave {}",
+      "info": "Namensmuster für 4 Objekte (Kennzahl Text 1 … Kennzahl Text 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Trenner {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Trenner {}",
+      "translation": "Separatore {}",
+      "info": "Namensmuster für 3 Objekte (Trenner 1 … Trenner 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Seitenzahl",
+      "translation": "Numero di pagina",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Leistungen",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistungen",
+      "translation": "Servizi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 3,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol flamme",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol flamme",
+      "translation": "Icona fiamma",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Symbol Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol Grund",
+      "translation": "Sfondo icona",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Flamme",
+      "kind": "name",
+      "page": 3,
+      "source": "Flamme",
+      "translation": "Fiamma",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung Heizung",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Heizung",
+      "translation": "Servizio riscaldamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol tropfen",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol tropfen",
+      "translation": "Icona goccia",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Tropfen",
+      "kind": "name",
+      "page": 3,
+      "source": "Tropfen",
+      "translation": "Goccia",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Leistung Sanitär",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Sanitär",
+      "translation": "Servizio sanitari",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol sonne",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol sonne",
+      "translation": "Icona sole",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Sonne",
+      "kind": "name",
+      "page": 3,
+      "source": "Sonne",
+      "translation": "Sole",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Strahl {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Strahl {}",
+      "translation": "Raggio {}",
+      "info": "Namensmuster für 8 Objekte (Strahl 1 … Strahl 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Leistung Solartechnik",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Solartechnik",
+      "translation": "Servizio solare",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol luft",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol luft",
+      "translation": "Icona aria",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Welle {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Welle {}",
+      "translation": "Onda {}",
+      "info": "Namensmuster für 3 Objekte (Welle 1 … Welle 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Leistung Lüftung",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Lüftung",
+      "translation": "Servizio ventilazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol haus",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol haus",
+      "translation": "Icona casa",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Haus",
+      "kind": "name",
+      "page": 3,
+      "source": "Haus",
+      "translation": "Casa",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Tür",
+      "kind": "name",
+      "page": 3,
+      "source": "Tür",
+      "translation": "Porta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Leistung Badumbau",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Badumbau",
+      "translation": "Servizio rinnovo bagni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Symbol werkzeug",
+      "kind": "name",
+      "page": 3,
+      "source": "Symbol werkzeug",
+      "translation": "Icona attrezzo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Schlüssel Stiel",
+      "kind": "name",
+      "page": 3,
+      "source": "Schlüssel Stiel",
+      "translation": "Manico chiave",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schlüssel Kopf",
+      "kind": "name",
+      "page": 3,
+      "source": "Schlüssel Kopf",
+      "translation": "Testa chiave",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Leistung Service",
+      "kind": "name",
+      "page": 3,
+      "source": "Leistung Service",
+      "translation": "Servizio assistenza",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Bad",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Bad",
+      "translation": "Foto bagno",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zitat Grund",
+      "kind": "name",
+      "page": 3,
+      "source": "Zitat Grund",
+      "translation": "Sfondo citazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 3,
+      "source": "Anführungszeichen",
+      "translation": "Virgolette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kundenstimme",
+      "kind": "name",
+      "page": 3,
+      "source": "Kundenstimme",
+      "translation": "Testimonianza",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kundenstimme Name",
+      "kind": "name",
+      "page": 3,
+      "source": "Kundenstimme Name",
+      "translation": "Nome testimonianza",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 3,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 4,
+      "source": "Rückseite",
+      "translation": "Retro",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Deko",
+      "kind": "name",
+      "page": 4,
+      "source": "Deko",
+      "translation": "Decorazione",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Deko Rahmen",
+      "kind": "name",
+      "page": 4,
+      "source": "Deko Rahmen",
+      "translation": "Cornice decorazione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreis Deko",
+      "kind": "name",
+      "page": 4,
+      "source": "Kreis Deko",
+      "translation": "Cerchio decorazione",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 4,
+      "source": "Titel 1",
+      "translation": "Titolo 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 4,
+      "source": "Titel 2",
+      "translation": "Titolo 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 4,
+      "source": "Einladung",
+      "translation": "Invito",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Adresse",
+      "kind": "name",
+      "page": 4,
+      "source": "Label Adresse",
+      "translation": "Etichetta indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Adresse",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Adresse",
+      "translation": "Valore indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Telefon",
+      "kind": "name",
+      "page": 4,
+      "source": "Label Telefon",
+      "translation": "Etichetta telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Telefon",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Telefon",
+      "translation": "Valore telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label E-Mail",
+      "kind": "name",
+      "page": 4,
+      "source": "Label E-Mail",
+      "translation": "Etichetta e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert E-Mail",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert E-Mail",
+      "translation": "Valore e-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Label Ausstellung",
+      "kind": "name",
+      "page": 4,
+      "source": "Label Ausstellung",
+      "translation": "Etichetta esposizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wert Ausstellung",
+      "kind": "name",
+      "page": 4,
+      "source": "Wert Ausstellung",
+      "translation": "Valore esposizione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Grund",
+      "translation": "Sfondo picchetto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Pikett Titel",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Titel",
+      "translation": "Titolo picchetto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Text",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Text",
+      "translation": "Testo picchetto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Pikett Nummer",
+      "kind": "name",
+      "page": 4,
+      "source": "Pikett Nummer",
+      "translation": "Numero picchetto",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Grund",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Grund",
+      "translation": "Sfondo QR",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code Webseite",
+      "kind": "name",
+      "page": 4,
+      "source": "QR-Code Webseite",
+      "translation": "Codice QR sito web",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 4,
+      "source": "QR Text",
+      "translation": "Testo QR",
+      "info": "Text"
+    },
+    {
+      "key": "name/Impressum",
+      "kind": "name",
+      "page": 4,
+      "source": "Impressum",
+      "translation": "Colophon",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Überschrift",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Überschrift",
+      "translation": "Titolo"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Sottotitolo"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Einleitung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Einleitung",
+      "translation": "Introduzione"
+    },
+    {
+      "key": "style/paragraph/Kennzahl",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kennzahl",
+      "translation": "Cifra chiave"
+    },
+    {
+      "key": "style/paragraph/Kennzahl Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kennzahl Text",
+      "translation": "Testo cifra chiave"
+    }
+  ]
+}

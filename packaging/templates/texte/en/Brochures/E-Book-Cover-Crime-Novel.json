@@ -1,0 +1,224 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/E-Book-Cover-Krimi.vte",
+  "sourceHash": "b357893012aba9da",
+  "language": "en",
+  "title": {
+    "source": "E-Book-Cover Kriminalroman",
+    "translation": "E-book cover for a crime novel"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umschlag",
+      "object": "Autorin",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter Medium 40.5 pt Sperrung 420 #16222E"
+      ],
+      "source": [
+        "ANNA RÜEGG"
+      ],
+      "translation": [
+        "ANNA RÜEGG"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umschlag",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bodoni Moda 247.5 pt #16222E"
+      ],
+      "source": [
+        "Nebel"
+      ],
+      "translation": [
+        "Mist"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umschlag",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Bodoni Moda 88.5 pt kursiv #16222E"
+      ],
+      "source": [
+        "über dem Untersee"
+      ],
+      "translation": [
+        "over the Untersee"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umschlag",
+      "object": "Gattung",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter SemiBold 30 pt Sperrung 380 #B3261E"
+      ],
+      "source": [
+        "KRIMINALROMAN"
+      ],
+      "translation": [
+        "CRIME NOVEL"
+      ],
+      "align": "center",
+      "tracking": 480
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Umschlag",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Inter Light 42 pt #FFFFFF"
+      ],
+      "source": [
+        "Der erste Fall für Kommissarin Lea Frei"
+      ],
+      "translation": [
+        "The first case for Inspector Lea Frei"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Umschlag",
+      "kind": "name",
+      "page": 1,
+      "source": "Umschlag",
+      "translation": "Cover",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Foto Nebelsee",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Nebelsee",
+      "translation": "Photo misty lake",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Nebel oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Nebel oben",
+      "translation": "Mist top",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abdunklung unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung unten",
+      "translation": "Shading bottom",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Autorin",
+      "kind": "name",
+      "page": 1,
+      "source": "Autorin",
+      "translation": "Author",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie links",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie links",
+      "translation": "Line left",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Linie rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie rechts",
+      "translation": "Line right",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gattung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gattung",
+      "translation": "Genre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterzeile",
+      "translation": "Subline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie unten",
+      "translation": "Line bottom",
+      "info": "Rechteck"
+    }
+  ]
+}

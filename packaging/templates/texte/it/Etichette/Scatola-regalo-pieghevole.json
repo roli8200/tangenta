@@ -1,0 +1,664 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Faltschachtel-Geschenkbox.vte",
+ "sourceHash": "cd11b8b25dc4dde5",
+ "language": "it",
+ "title": {
+  "source": "Faltschachtel Geschenkbox",
+  "translation": "Scatola regalo pieghevole"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/907/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Abwicklung",
+   "object": "Deckeltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #f4eee6"
+   ],
+   "source": [
+    "Für dich"
+   ],
+   "translation": [
+    "Per te"
+   ],
+   "style": "Deckeltext"
+  },
+  {
+   "key": "text/922/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Abwicklung",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 5 pt #e5007e"
+   ],
+   "source": [
+    "Klebelasche"
+   ],
+   "translation": [
+    "Linguetta di incollaggio"
+   ],
+   "style": "Hilfstext"
+  },
+  {
+   "key": "text/923/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Abwicklung",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 6 pt #8c877f"
+   ],
+   "source": [
+    "Geschenkbox 55 × 55 × 55 mm · Stanzkontur (Linie) und Rilllinien (gestrichelt) drucken nicht"
+   ],
+   "translation": [
+    "Scatola regalo 55 × 55 × 55 mm · contorno di fustella (linea) e cordonature (tratteggio) non si stampano"
+   ],
+   "style": "Hilfstext grau"
+  },
+  {
+   "key": "text/927/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 20 pt fett #23403f"
+   ],
+   "source": [
+    "Geschenkbox falten"
+   ],
+   "translation": [
+    "Piegare la scatola regalo"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/928/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Einleitung",
+   "info": "Mengentext 174×14 mm",
+   "runs": [
+    "Unbounded 8.4 pt #23403f"
+   ],
+   "source": [
+    "Würfel 55 × 55 × 55 mm für Schmuck, Pralinen oder einen Gutschein. Auf Karton (250–300 g/m²) drucken."
+   ],
+   "translation": [
+    "Cubo di 55 × 55 × 55 mm per gioielli, cioccolatini o un buono.\nStampare su cartoncino (250–300 g/m²)."
+   ],
+   "style": "Einleitung"
+  },
+  {
+   "key": "text/937/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Ausschneiden"
+   ],
+   "translation": [
+    "Ritagliare"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/938/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Die Abwicklung entlang der Aussenkante ausschneiden, Ecken sauber nachschneiden."
+   ],
+   "translation": [
+    "Ritagliare lo sviluppo lungo il bordo esterno e rifinire con cura gli angoli."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/947/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Vorfalzen"
+   ],
+   "translation": [
+    "Prepiegare"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/948/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Alle Rilllinien mit Lineal und stumpfem Messerrücken nachziehen und nach innen falten."
+   ],
+   "translation": [
+    "Ripassare tutte le cordonature con righello e dorso di un coltello, poi piegarle verso l’interno."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/958/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Kleben"
+   ],
+   "translation": [
+    "Incollare"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/959/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Die Klebelasche an die Innenseite der gegenüberliegenden Seitenwand kleben, gut andrücken."
+   ],
+   "translation": [
+    "Incollare la linguetta all’interno della parete opposta e premere bene."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/968/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Schliessen"
+   ],
+   "translation": [
+    "Chiudere"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/969/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Boden schliessen, Geschenk hineinlegen, Staublaschen einklappen und den Deckel einstecken."
+   ],
+   "translation": [
+    "Chiudere il fondo, inserire il regalo, ripiegare le alette e infilare il coperchio."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/970/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Hinweis",
+   "info": "Mengentext 174×12 mm",
+   "runs": [
+    "Unbounded 6.8 pt #2f6f73"
+   ],
+   "source": [
+    "Druck zu Hause: Im Objekt-Manager die Ebene «Stanzlinie (nicht drucken)» auf druckbar stellen – dann sind Schnitt- und Rilllinien sichtbar."
+   ],
+   "translation": [
+    "Stampa a casa: in Gestione oggetti rendere stampabile il livello «Fustella (non stampare)» – così le linee di taglio e di cordonatura diventano visibili."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Abwicklung",
+   "kind": "name",
+   "page": 1,
+   "source": "Abwicklung",
+   "translation": "Sviluppo",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Terrazzo",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzo",
+   "translation": "Terrazzo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Terrazzo aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzo aussen",
+   "translation": "Terrazzo esterno",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Anschnittkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Anschnittkontur",
+   "translation": "Contorno di abbondanza",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Terrazzogrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzogrund",
+   "translation": "Fondo terrazzo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Terrazzosplitter",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzosplitter",
+   "translation": "Scaglia di terrazzo",
+   "info": "Kurve (900×)"
+  },
+  {
+   "key": "name/Deckeletikett",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckeletikett",
+   "translation": "Etichetta coperchio",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Deckelring",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckelring",
+   "translation": "Anello coperchio",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Deckeltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckeltext",
+   "translation": "Testo coperchio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Cuore",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Stanzlinie (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie (nicht drucken)",
+   "translation": "Fustella (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Contorno di fustella",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rilllinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rilllinie",
+   "translation": "Cordonatura",
+   "info": "Kurve (13×)"
+  },
+  {
+   "key": "name/Hinweis Klebelasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Klebelasche",
+   "translation": "Nota linguetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Nota del foglio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Faltanleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Faltanleitung",
+   "translation": "Istruzioni di piegatura",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Anleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung",
+   "translation": "Istruzioni",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Einleitung",
+   "translation": "Introduzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bildfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildfeld",
+   "translation": "Riquadro immagine",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Nummernkreis",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummernkreis",
+   "translation": "Cerchio numero",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numero",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Abwicklung klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Abwicklung klein",
+   "translation": "Sviluppo piccolo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Scherengriff",
+   "kind": "name",
+   "page": 2,
+   "source": "Scherengriff",
+   "translation": "Impugnatura forbici",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Scherenklinge",
+   "kind": "name",
+   "page": 2,
+   "source": "Scherenklinge",
+   "translation": "Lama forbici",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schritt Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Titel",
+   "translation": "Titolo passo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Schritt Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Text",
+   "translation": "Testo passo",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Seitenwand",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenwand",
+   "translation": "Parete",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Seitenwand gefaltet",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenwand gefaltet",
+   "translation": "Parete piegata",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Faltpfeil",
+   "kind": "name",
+   "page": 2,
+   "source": "Faltpfeil",
+   "translation": "Freccia di piegatura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeilspitze",
+   "translation": "Punta della freccia",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hülse",
+   "kind": "name",
+   "page": 2,
+   "source": "Hülse",
+   "translation": "Manicotto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seite links",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite links",
+   "translation": "Lato sinistro",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Seite rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite rechts",
+   "translation": "Lato destro",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Öffnung",
+   "kind": "name",
+   "page": 2,
+   "source": "Öffnung",
+   "translation": "Apertura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Deckel offen",
+   "kind": "name",
+   "page": 2,
+   "source": "Deckel offen",
+   "translation": "Coperchio aperto",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kleber",
+   "kind": "name",
+   "page": 2,
+   "source": "Kleber",
+   "translation": "Colla",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schachtel geschlossen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schachtel geschlossen",
+   "translation": "Scatola chiusa",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 2,
+   "source": "Deckel",
+   "translation": "Coperchio",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titolo"
+  },
+  {
+   "key": "style/paragraph/Einleitung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Einleitung",
+   "translation": "Introduzione"
+  },
+  {
+   "key": "style/paragraph/Nummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Nummer",
+   "translation": "Numero"
+  },
+  {
+   "key": "style/paragraph/Schritt Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Titel",
+   "translation": "Titolo passo"
+  },
+  {
+   "key": "style/paragraph/Schritt Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Text",
+   "translation": "Testo passo"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Nota"
+  },
+  {
+   "key": "style/paragraph/Deckeltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Deckeltext",
+   "translation": "Testo coperchio"
+  },
+  {
+   "key": "style/paragraph/Hilfstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hilfstext",
+   "translation": "Testo guida"
+  },
+  {
+   "key": "style/paragraph/Hilfstext grau",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hilfstext grau",
+   "translation": "Testo guida grigio"
+  }
+ ]
+}

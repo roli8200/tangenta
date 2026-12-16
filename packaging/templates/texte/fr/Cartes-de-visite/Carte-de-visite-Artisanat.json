@@ -1,0 +1,312 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Visitenkarten/Visitenkarte-Handwerk.vte",
+  "sourceHash": "2c9442b9778e9b29",
+  "language": "fr",
+  "title": {
+    "source": "Visitenkarte Handwerk",
+    "translation": "Carte de visite – Artisanat"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)"
+  ],
+  "entries": [
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wortmarke",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow 21 pt fett #1E2127",
+        "Barlow 21 pt #7C838E"
+      ],
+      "source": [
+        "linden",
+        "holz"
+      ],
+      "translation": [
+        "bois",
+        "clair"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow 6.2 pt fett Sperrung 120 #7C838E"
+      ],
+      "source": [
+        "ZIMMEREI · HOLZBAU"
+      ],
+      "translation": [
+        "CHARPENTERIE · BOIS"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow 17 pt fett #EEF0F3"
+      ],
+      "source": [
+        "Lukas Brunner"
+      ],
+      "translation": [
+        "Luc Bovet"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow 7.4 pt #A2A8B2"
+      ],
+      "source": [
+        "Zimmermeister · Holzbau"
+      ],
+      "translation": [
+        "Maître charpentier · Construction bois"
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow 7.4 pt #A2A8B2"
+      ],
+      "source": [
+        "Planung · Ausführung"
+      ],
+      "translation": [
+        "Étude · Réalisation"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Mono 6.6 pt #D6DAE0"
+      ],
+      "source": [
+        "052 555 31 70"
+      ],
+      "translation": [
+        "021 555 31 70"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Mono 6.6 pt #D6DAE0"
+      ],
+      "source": [
+        "lukas.brunner@lindenholz.ch"
+      ],
+      "translation": [
+        "luc.bovet@boisclair.ch"
+      ]
+    },
+    {
+      "key": "text/27/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Mono 6.6 pt #D6DAE0"
+      ],
+      "source": [
+        "lindenholz.ch"
+      ],
+      "translation": [
+        "boisclair.ch"
+      ]
+    },
+    {
+      "key": "text/27/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "IBM Plex Mono 6.6 pt #D6DAE0"
+      ],
+      "source": [
+        "Werkstrasse 12 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Rue du Moulin 12 · 1999 Prélaz"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Emblème",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring",
+      "translation": "Anneau",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Dach links",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach links",
+      "translation": "Toit gauche",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Dach rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Dach rechts",
+      "translation": "Toit droit",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "names/Brett {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Brett {}",
+      "translation": "Planche {}",
+      "info": "Namensmuster für 6 Objekte (Brett 1 … Brett 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wortmarke",
+      "kind": "name",
+      "page": 1,
+      "source": "Wortmarke",
+      "translation": "Logotype",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Accroche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste",
+      "translation": "Bande",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 2,
+      "source": "Funktion",
+      "translation": "Fonction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Haarlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Haarlinie",
+      "translation": "Filet",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    }
+  ]
+}

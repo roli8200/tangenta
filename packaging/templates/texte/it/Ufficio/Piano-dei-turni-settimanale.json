@@ -1,0 +1,1148 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Büro/Dienstplan-Woche.vte",
+ "sourceHash": "8a8cea2585df3b23",
+ "language": "it",
+ "title": {
+  "source": "Dienstplan Woche",
+  "translation": "Piano dei turni settimanale"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt fett Sperrung 180 #0f5e6e"
+   ],
+   "source": [
+    "PFLEGEHEIM ROSENGARTEN · STATION B"
+   ],
+   "translation": [
+    "CASA ANZIANI IL ROSETO · REPARTO B"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 26 pt fett #1b2730"
+   ],
+   "source": [
+    "Dienstplan"
+   ],
+   "translation": [
+    "Piano dei turni"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7 pt fett Sperrung 160 #66737d"
+   ],
+   "source": [
+    "KW"
+   ],
+   "translation": [
+    "SETTIMANA"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7 pt fett Sperrung 160 #66737d"
+   ],
+   "source": [
+    "VOM"
+   ],
+   "translation": [
+    "DAL"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7 pt fett Sperrung 160 #66737d"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "AL"
+   ]
+  },
+  {
+   "key": "cell/12/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A1",
+   "source": "Name",
+   "translation": "Nome"
+  },
+  {
+   "key": "cell/12/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B1",
+   "source": "Mo",
+   "translation": "Lu"
+  },
+  {
+   "key": "cell/12/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle C1",
+   "source": "Di",
+   "translation": "Ma"
+  },
+  {
+   "key": "cell/12/0/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle D1",
+   "source": "Mi",
+   "translation": "Me"
+  },
+  {
+   "key": "cell/12/0/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle E1",
+   "source": "Do",
+   "translation": "Gi"
+  },
+  {
+   "key": "cell/12/0/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle F1",
+   "source": "Fr",
+   "translation": "Ve"
+  },
+  {
+   "key": "cell/12/0/6",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle G1",
+   "source": "Sa",
+   "translation": "Sa"
+  },
+  {
+   "key": "cell/12/0/7",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle H1",
+   "source": "So",
+   "translation": "Do"
+  },
+  {
+   "key": "cell/12/0/8",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle I1",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/0/9",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle J1",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/0/10",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle K1",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/0/11",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle L1",
+   "source": "Std.",
+   "translation": "Ore"
+  },
+  {
+   "key": "cell/12/0/12",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle M1",
+   "source": "Soll",
+   "translation": "Dovute"
+  },
+  {
+   "key": "cell/12/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A2",
+   "source": "Anna Keller",
+   "translation": "Anna Bernasconi"
+  },
+  {
+   "key": "cell/12/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B2",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle C2",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/1/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle D2",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/1/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle E2",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/1/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle F2",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/2/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A3",
+   "source": "Marco Bianchi",
+   "translation": "Marco Bianchi"
+  },
+  {
+   "key": "cell/12/2/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B3",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/2/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle C3",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/2/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle F3",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/2/6",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle G3",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/2/7",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle H3",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/3/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A4",
+   "source": "Sandra Huber",
+   "translation": "Sandra Pedrazzini"
+  },
+  {
+   "key": "cell/12/3/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B4",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/3/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle C4",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/3/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle D4",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/3/6",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle G4",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/3/7",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle H4",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/4/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A5",
+   "source": "Luca Meier",
+   "translation": "Luca Rossi"
+  },
+  {
+   "key": "cell/12/4/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle D5",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/4/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle E5",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/4/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle F5",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/5/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A6",
+   "source": "Petra Schmid",
+   "translation": "Petra Ferrari"
+  },
+  {
+   "key": "cell/12/5/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B6",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/5/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle D6",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/5/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle E6",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/5/6",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle G6",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/5/7",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle H6",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/6/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A7",
+   "source": "Jonas Frei",
+   "translation": "Giona Fontana"
+  },
+  {
+   "key": "cell/12/6/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B7",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/6/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle C7",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/6/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle E7",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/6/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle F7",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/7/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A8",
+   "source": "Elif Demir",
+   "translation": "Elif Demir"
+  },
+  {
+   "key": "cell/12/7/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle C8",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/7/6",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle G8",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/7/7",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle H8",
+   "source": "F",
+   "translation": "M"
+  },
+  {
+   "key": "cell/12/8/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A9",
+   "source": "Nina Graf",
+   "translation": "Nina Galli"
+  },
+  {
+   "key": "cell/12/8/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle B9",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/8/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle D9",
+   "source": "S",
+   "translation": "P"
+  },
+  {
+   "key": "cell/12/8/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle E9",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/8/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle F9",
+   "source": "N",
+   "translation": "N"
+  },
+  {
+   "key": "cell/12/9/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Tabelle Dienstplan",
+   "info": "Tabellenzelle A10",
+   "source": "Im Dienst",
+   "translation": "In servizio"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7.5 pt fett Sperrung 180 #0f5e6e"
+   ],
+   "source": [
+    "LEGENDE"
+   ],
+   "translation": [
+    "LEGENDA"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9.5 pt fett #e8892b"
+   ],
+   "source": [
+    "F"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Schicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9 pt fett #1b2730"
+   ],
+   "source": [
+    "Frühdienst"
+   ],
+   "translation": [
+    "Turno mattino"
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #66737d"
+   ],
+   "source": [
+    "06.30–15.00"
+   ],
+   "translation": [
+    "6.30–15.00"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9.5 pt fett #6b4fa0"
+   ],
+   "source": [
+    "S"
+   ],
+   "translation": [
+    "P"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Schicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9 pt fett #1b2730"
+   ],
+   "source": [
+    "Spätdienst"
+   ],
+   "translation": [
+    "Turno pomeriggio"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #66737d"
+   ],
+   "source": [
+    "14.30–23.00"
+   ],
+   "translation": [
+    "14.30–23.00"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9.5 pt fett #0f5e6e"
+   ],
+   "source": [
+    "N"
+   ],
+   "translation": [
+    "N"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Schicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9 pt fett #1b2730"
+   ],
+   "source": [
+    "Nachtdienst"
+   ],
+   "translation": [
+    "Turno notte"
+   ]
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #66737d"
+   ],
+   "source": [
+    "22.30–07.00"
+   ],
+   "translation": [
+    "22.30–7.00"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Schicht",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 9 pt fett #1b2730"
+   ],
+   "source": [
+    "frei"
+   ],
+   "translation": [
+    "libero"
+   ]
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Zeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #66737d"
+   ],
+   "source": [
+    "Ruhetag"
+   ],
+   "translation": [
+    "giorno di riposo"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7.5 pt fett Sperrung 180 #0f5e6e"
+   ],
+   "source": [
+    "HINWEISE"
+   ],
+   "translation": [
+    "AVVERTENZE"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #1b2730"
+   ],
+   "source": [
+    "Jeder Dienst dauert 8 Stunden plus 30 Minuten Pause."
+   ],
+   "translation": [
+    "Ogni turno dura 8 ore più 30 minuti di pausa."
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #1b2730"
+   ],
+   "source": [
+    "Tauschwünsche bis Donnerstag an die Stationsleitung."
+   ],
+   "translation": [
+    "Richieste di scambio alla capo reparto entro giovedì."
+   ]
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 8 pt #1b2730"
+   ],
+   "source": [
+    "Formeln: Stunden und Differenz rechnen von selbst."
+   ],
+   "translation": [
+    "Formule: ore e differenza si calcolano da sole."
+   ]
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Unterschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7.5 pt #66737d"
+   ],
+   "source": [
+    "Erstellt von / Datum"
+   ],
+   "translation": [
+    "Redatto da / data"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Dienstplan",
+   "object": "Unterschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Titillium Web 7.5 pt #66737d"
+   ],
+   "source": [
+    "Visum Stationsleitung"
+   ],
+   "translation": [
+    "Visto capo reparto"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Dienstplan",
+   "kind": "name",
+   "page": 1,
+   "source": "Dienstplan",
+   "translation": "Piano dei turni",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kante oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante oben",
+   "translation": "Bordo superiore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nome campo",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Linea campo",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Tabelle Dienstplan",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Dienstplan",
+   "translation": "Tabella turni",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Legende Frühdienst",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Frühdienst",
+   "translation": "Legenda turno mattino",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld Kürzel",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld Kürzel",
+   "translation": "Casella sigla",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Kürzel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kürzel",
+   "translation": "Sigla",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Schicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Schicht",
+   "translation": "Turno",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Zeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeit",
+   "translation": "Orario",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Legende Spätdienst",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Spätdienst",
+   "translation": "Legenda turno pomeriggio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Legende Nachtdienst",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende Nachtdienst",
+   "translation": "Legenda turno notte",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Legende frei",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende frei",
+   "translation": "Legenda libero",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Indicazione",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Linie Unterschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Unterschrift",
+   "translation": "Linea firma",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Unterschrift",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterschrift",
+   "translation": "Firma",
+   "info": "Text (2×)"
+  }
+ ]
+}

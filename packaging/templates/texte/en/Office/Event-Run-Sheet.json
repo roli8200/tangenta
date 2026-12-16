@@ -1,0 +1,1683 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Regieplan-Anlass.vte",
+ "sourceHash": "82b16bad548729bd",
+ "language": "en",
+ "title": {
+  "source": "Regieplan für einen Anlass",
+  "translation": "Event run sheet"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 9 pt fett Sperrung 200 #e0892e"
+   ],
+   "source": [
+    "REGIEPLAN"
+   ],
+   "translation": [
+    "RUN SHEET"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 17 pt fett #ffffff"
+   ],
+   "source": [
+    "Ablauf am Festtag"
+   ],
+   "translation": [
+    "Schedule on the day"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Anlass",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 10 pt fett #ffffff"
+   ],
+   "source": [
+    "Sommerfest am See · Samstag, 26. Juni 2027"
+   ],
+   "translation": [
+    "Lakeside summer festival · Saturday, 26 June 2027"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Version",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 9 pt #b0bec5"
+   ],
+   "source": [
+    "Seewiese Talbach · Version 3 vom 14. Juni 2027"
+   ],
+   "translation": [
+    "Lake meadow, Talbach · Version 3 of 14 June 2027"
+   ]
+  },
+  {
+   "key": "cell/8/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle A1",
+   "source": "Zeit",
+   "translation": "Time"
+  },
+  {
+   "key": "cell/8/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B1",
+   "source": "Programmpunkt",
+   "translation": "Item"
+  },
+  {
+   "key": "cell/8/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C1",
+   "source": "Ort",
+   "translation": "Location"
+  },
+  {
+   "key": "cell/8/0/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D1",
+   "source": "Verantwortlich",
+   "translation": "Responsible"
+  },
+  {
+   "key": "cell/8/0/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E1",
+   "source": "Technik",
+   "translation": "Technical"
+  },
+  {
+   "key": "cell/8/0/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F1",
+   "source": "Bemerkung",
+   "translation": "Notes"
+  },
+  {
+   "key": "cell/8/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B2",
+   "source": "Aufbau Zelt, Bühne und Festbänke",
+   "translation": "Set up tent, stage and benches"
+  },
+  {
+   "key": "cell/8/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C2",
+   "source": "Seewiese",
+   "translation": "Lake meadow"
+  },
+  {
+   "key": "cell/8/1/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D2",
+   "source": "Werkhof, Urs Kälin",
+   "translation": "Works depot, Urs Kälin"
+  },
+  {
+   "key": "cell/8/1/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E2",
+   "source": "Stromverteiler 400 V",
+   "translation": "Power distributor 400 V"
+  },
+  {
+   "key": "cell/8/1/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F2",
+   "source": "Zufahrt nur bis 10.00",
+   "translation": "Vehicle access until 10.00"
+  },
+  {
+   "key": "cell/8/2/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B3",
+   "source": "Soundcheck Musikgesellschaft",
+   "translation": "Brass band soundcheck"
+  },
+  {
+   "key": "cell/8/2/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C3",
+   "source": "Bühne",
+   "translation": "Stage"
+  },
+  {
+   "key": "cell/8/2/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D3",
+   "source": "Technik, Lara Frei",
+   "translation": "Technical, Lara Frei"
+  },
+  {
+   "key": "cell/8/2/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E3",
+   "source": "2 Funkmikrofone, Mischpult",
+   "translation": "2 radio mics, mixing desk"
+  },
+  {
+   "key": "cell/8/3/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B4",
+   "source": "Festwirtschaft öffnet",
+   "translation": "Food and drink open"
+  },
+  {
+   "key": "cell/8/3/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C4",
+   "source": "Festzelt",
+   "translation": "Marquee"
+  },
+  {
+   "key": "cell/8/3/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D4",
+   "source": "Gastro-Team, Peter Arnold",
+   "translation": "Catering, Peter Arnold"
+  },
+  {
+   "key": "cell/8/3/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E4",
+   "source": "Kühlwagen",
+   "translation": "Refrigerated trailer"
+  },
+  {
+   "key": "cell/8/3/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F4",
+   "source": "Kartenzahlung möglich",
+   "translation": "Card payment possible"
+  },
+  {
+   "key": "cell/8/4/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B5",
+   "source": "Begrüssung durch den Gemeinderat",
+   "translation": "Welcome by the council"
+  },
+  {
+   "key": "cell/8/4/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C5",
+   "source": "Bühne",
+   "translation": "Stage"
+  },
+  {
+   "key": "cell/8/4/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D5",
+   "source": "Ruth Weber",
+   "translation": "Ruth Weber"
+  },
+  {
+   "key": "cell/8/4/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E5",
+   "source": "Mikrofon 1",
+   "translation": "Microphone 1"
+  },
+  {
+   "key": "cell/8/4/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F5",
+   "source": "Rede höchstens 5 Minuten",
+   "translation": "Speech no longer than 5 minutes"
+  },
+  {
+   "key": "cell/8/5/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B6",
+   "source": "Mittagessen und Platzkonzert",
+   "translation": "Lunch and open-air concert"
+  },
+  {
+   "key": "cell/8/5/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C6",
+   "source": "Festzelt",
+   "translation": "Marquee"
+  },
+  {
+   "key": "cell/8/5/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D6",
+   "source": "Musikgesellschaft",
+   "translation": "Brass band"
+  },
+  {
+   "key": "cell/8/6/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B7",
+   "source": "Kinderprogramm mit Spielparcours",
+   "translation": "Children’s games course"
+  },
+  {
+   "key": "cell/8/6/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C7",
+   "source": "Spielwiese",
+   "translation": "Play area"
+  },
+  {
+   "key": "cell/8/6/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D7",
+   "source": "Jugendkommission, Mia Graf",
+   "translation": "Youth committee, Mia Graf"
+  },
+  {
+   "key": "cell/8/6/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F7",
+   "source": "Sanität in der Nähe",
+   "translation": "First aid close by"
+  },
+  {
+   "key": "cell/8/7/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B8",
+   "source": "Pedalo-Rennen auf dem See",
+   "translation": "Pedal boat race on the lake"
+  },
+  {
+   "key": "cell/8/7/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C8",
+   "source": "Bootssteg",
+   "translation": "Jetty"
+  },
+  {
+   "key": "cell/8/7/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D8",
+   "source": "Seerettung, Marco Huber",
+   "translation": "Lake rescue, Marco Huber"
+  },
+  {
+   "key": "cell/8/7/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E8",
+   "source": "Lautsprecher am Steg",
+   "translation": "Speaker at the jetty"
+  },
+  {
+   "key": "cell/8/7/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F8",
+   "source": "nur bei ruhigem Wetter",
+   "translation": "only in calm weather"
+  },
+  {
+   "key": "cell/8/8/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B9",
+   "source": "Ehrung der Vereine und Freiwilligen",
+   "translation": "Tribute to clubs and volunteers"
+  },
+  {
+   "key": "cell/8/8/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C9",
+   "source": "Bühne",
+   "translation": "Stage"
+  },
+  {
+   "key": "cell/8/8/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D9",
+   "source": "Gemeinderat",
+   "translation": "Council"
+  },
+  {
+   "key": "cell/8/8/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E9",
+   "source": "Beamer und Leinwand",
+   "translation": "Projector and screen"
+  },
+  {
+   "key": "cell/8/8/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F9",
+   "source": "Urkunden bereitlegen",
+   "translation": "Have certificates ready"
+  },
+  {
+   "key": "cell/8/9/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B10",
+   "source": "Apéro für Gäste und Helferteam",
+   "translation": "Drinks for guests and helpers"
+  },
+  {
+   "key": "cell/8/9/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C10",
+   "source": "Festzelt",
+   "translation": "Marquee"
+  },
+  {
+   "key": "cell/8/9/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D10",
+   "source": "Gastro-Team",
+   "translation": "Catering"
+  },
+  {
+   "key": "cell/8/9/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F10",
+   "source": "120 Gläser",
+   "translation": "120 glasses"
+  },
+  {
+   "key": "cell/8/10/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B11",
+   "source": "Abendessen",
+   "translation": "Dinner"
+  },
+  {
+   "key": "cell/8/10/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C11",
+   "source": "Festzelt",
+   "translation": "Marquee"
+  },
+  {
+   "key": "cell/8/10/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D11",
+   "source": "Gastro-Team",
+   "translation": "Catering"
+  },
+  {
+   "key": "cell/8/11/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B12",
+   "source": "Konzert «Seeblick Band»",
+   "translation": "Concert: “Seeblick Band”"
+  },
+  {
+   "key": "cell/8/11/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C12",
+   "source": "Bühne",
+   "translation": "Stage"
+  },
+  {
+   "key": "cell/8/11/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D12",
+   "source": "Technik, Lara Frei",
+   "translation": "Technical, Lara Frei"
+  },
+  {
+   "key": "cell/8/11/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E12",
+   "source": "Volle Anlage und Licht",
+   "translation": "Full PA and lighting"
+  },
+  {
+   "key": "cell/8/11/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F12",
+   "source": "Lautstärke unter 93 dB",
+   "translation": "Volume below 93 dB"
+  },
+  {
+   "key": "cell/8/12/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B13",
+   "source": "Lampions auf dem See",
+   "translation": "Lanterns on the lake"
+  },
+  {
+   "key": "cell/8/12/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C13",
+   "source": "Bootssteg",
+   "translation": "Jetty"
+  },
+  {
+   "key": "cell/8/12/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D13",
+   "source": "Seerettung",
+   "translation": "Lake rescue"
+  },
+  {
+   "key": "cell/8/12/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F13",
+   "source": "Bewilligung liegt vor",
+   "translation": "Permit granted"
+  },
+  {
+   "key": "cell/8/13/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle B14",
+   "source": "Festende, Abbau Bühne",
+   "translation": "End of festival, dismantle stage"
+  },
+  {
+   "key": "cell/8/13/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle C14",
+   "source": "Seewiese",
+   "translation": "Lake meadow"
+  },
+  {
+   "key": "cell/8/13/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle D14",
+   "source": "Werkhof",
+   "translation": "Works depot"
+  },
+  {
+   "key": "cell/8/13/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle E14",
+   "source": "Strom aus",
+   "translation": "Power off"
+  },
+  {
+   "key": "cell/8/13/5",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Tabelle Ablauf",
+   "info": "Tabellenzelle F14",
+   "source": "Nachtruhe ab 24.00",
+   "translation": "Quiet hours from 24.00"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Notfallzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 8.5 pt fett #1f2a30"
+   ],
+   "source": [
+    "Notfall: Sanität 144 · Polizei 117 · Feuerwehr 118 · Gesamtleitung 079 555 12 40"
+   ],
+   "translation": [
+    "Emergency: ambulance 144 · police 117 · fire 118 · event lead 079 555 12 40"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Ablauf",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 8.5 pt #607d8b"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ of ⟦pages⟧"
+   ],
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 9 pt fett Sperrung 200 #e0892e"
+   ],
+   "source": [
+    "REGIEPLAN"
+   ],
+   "translation": [
+    "RUN SHEET"
+   ]
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 17 pt fett #ffffff"
+   ],
+   "source": [
+    "Kontakte, Notfall und Material"
+   ],
+   "translation": [
+    "Contacts, emergencies and equipment"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Anlass",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 10 pt fett #ffffff"
+   ],
+   "source": [
+    "Sommerfest am See · Samstag, 26. Juni 2027"
+   ],
+   "translation": [
+    "Lakeside summer festival · Saturday, 26 June 2027"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Version",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 9 pt #b0bec5"
+   ],
+   "source": [
+    "Seewiese Talbach · Version 3 vom 14. Juni 2027"
+   ],
+   "translation": [
+    "Lake meadow, Talbach · Version 3 of 14 June 2027"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 13 pt fett #263238"
+   ],
+   "source": [
+    "Kontakte"
+   ],
+   "translation": [
+    "Contacts"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "cell/21/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A1",
+   "source": "Funktion",
+   "translation": "Role"
+  },
+  {
+   "key": "cell/21/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B1",
+   "source": "Name",
+   "translation": "Name"
+  },
+  {
+   "key": "cell/21/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle C1",
+   "source": "Mobile",
+   "translation": "Mobile"
+  },
+  {
+   "key": "cell/21/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D1",
+   "source": "Erreichbar",
+   "translation": "Available"
+  },
+  {
+   "key": "cell/21/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A2",
+   "source": "Gesamtleitung",
+   "translation": "Event lead"
+  },
+  {
+   "key": "cell/21/1/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B2",
+   "source": "Sandra Brühlmann",
+   "translation": "Sandra Brühlmann"
+  },
+  {
+   "key": "cell/21/1/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D2",
+   "source": "ganzer Tag",
+   "translation": "all day"
+  },
+  {
+   "key": "cell/21/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A3",
+   "source": "Stellvertretung",
+   "translation": "Deputy"
+  },
+  {
+   "key": "cell/21/2/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B3",
+   "source": "Thomas Rüegg",
+   "translation": "Thomas Rüegg"
+  },
+  {
+   "key": "cell/21/2/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D3",
+   "source": "ganzer Tag",
+   "translation": "all day"
+  },
+  {
+   "key": "cell/21/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A4",
+   "source": "Technik",
+   "translation": "Technical"
+  },
+  {
+   "key": "cell/21/3/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B4",
+   "source": "Lara Frei",
+   "translation": "Lara Frei"
+  },
+  {
+   "key": "cell/21/3/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D4",
+   "source": "ab 09.30",
+   "translation": "from 09.30"
+  },
+  {
+   "key": "cell/21/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A5",
+   "source": "Gastro-Team",
+   "translation": "Catering"
+  },
+  {
+   "key": "cell/21/4/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B5",
+   "source": "Peter Arnold",
+   "translation": "Peter Arnold"
+  },
+  {
+   "key": "cell/21/4/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D5",
+   "source": "ab 10.30",
+   "translation": "from 10.30"
+  },
+  {
+   "key": "cell/21/5/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A6",
+   "source": "Werkhof",
+   "translation": "Works depot"
+  },
+  {
+   "key": "cell/21/5/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B6",
+   "source": "Urs Kälin",
+   "translation": "Urs Kälin"
+  },
+  {
+   "key": "cell/21/5/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D6",
+   "source": "Aufbau und Abbau",
+   "translation": "Set-up and take-down"
+  },
+  {
+   "key": "cell/21/6/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A7",
+   "source": "Seerettung",
+   "translation": "Lake rescue"
+  },
+  {
+   "key": "cell/21/6/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B7",
+   "source": "Marco Huber",
+   "translation": "Marco Huber"
+  },
+  {
+   "key": "cell/21/6/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D7",
+   "source": "14.00 bis 23.00",
+   "translation": "14.00 to 23.00"
+  },
+  {
+   "key": "cell/21/7/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A8",
+   "source": "Sanität",
+   "translation": "First aid"
+  },
+  {
+   "key": "cell/21/7/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B8",
+   "source": "Samariterverein Talbach",
+   "translation": "Talbach first-aid association"
+  },
+  {
+   "key": "cell/21/7/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D8",
+   "source": "11.00 bis 24.00",
+   "translation": "11.00 to 24.00"
+  },
+  {
+   "key": "cell/21/8/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle A9",
+   "source": "Gemeinde",
+   "translation": "Municipality"
+  },
+  {
+   "key": "cell/21/8/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle B9",
+   "source": "Ruth Weber",
+   "translation": "Ruth Weber"
+  },
+  {
+   "key": "cell/21/8/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Tabelle Kontakte",
+   "info": "Tabellenzelle D9",
+   "source": "Pikett",
+   "translation": "On call"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 13 pt fett #263238"
+   ],
+   "source": [
+    "Notfall"
+   ],
+   "translation": [
+    "Emergency"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Notfall Text",
+   "info": "Mengentext 90×49 mm",
+   "runs": [
+    "Ubuntu 9 pt fett #263238",
+    "Ubuntu 9 pt #1f2a30"
+   ],
+   "source": [
+    "Sanitätsposten: ",
+    "beim Eingang Festzelt, ab 11.00 besetzt."
+   ],
+   "translation": [
+    "First-aid post: ",
+    "at the marquee entrance, staffed from 11.00."
+   ],
+   "style": "Notfalltext"
+  },
+  {
+   "key": "text/25/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Notfall Text",
+   "info": "Mengentext 90×49 mm",
+   "runs": [
+    "Ubuntu 9 pt fett #263238",
+    "Ubuntu 9 pt #1f2a30"
+   ],
+   "source": [
+    "Sammelplatz: ",
+    "Parkplatz Schulhaus, Zugang über den Seeweg."
+   ],
+   "translation": [
+    "Assembly point: ",
+    "school car park, access via the lake path."
+   ],
+   "style": "Notfalltext"
+  },
+  {
+   "key": "text/25/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Notfall Text",
+   "info": "Mengentext 90×49 mm",
+   "runs": [
+    "Ubuntu 9 pt fett #263238",
+    "Ubuntu 9 pt #1f2a30"
+   ],
+   "source": [
+    "Spital: ",
+    "Kantonsspital, mit dem Auto 25 Minuten."
+   ],
+   "translation": [
+    "Hospital: ",
+    "cantonal hospital, 25 minutes by car."
+   ],
+   "style": "Notfalltext"
+  },
+  {
+   "key": "text/25/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Notfall Text",
+   "info": "Mengentext 90×49 mm",
+   "runs": [
+    "Ubuntu 9 pt fett #263238",
+    "Ubuntu 9 pt #1f2a30"
+   ],
+   "source": [
+    "Gewitter: ",
+    "Durchsage über die Bühne, Gäste ins Schulhaus. Die Gesamtleitung entscheidet über Unterbruch oder Abbruch."
+   ],
+   "translation": [
+    "Thunderstorm: ",
+    "announcement from the stage, guests into the school. The event lead decides whether to pause or stop."
+   ],
+   "style": "Notfalltext"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 13 pt fett #263238"
+   ],
+   "source": [
+    "Material"
+   ],
+   "translation": [
+    "Equipment"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Festzelt 10 × 20 m"
+   ],
+   "translation": [
+    "Marquee 10 × 20 m"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "40 Festbankgarnituren"
+   ],
+   "translation": [
+    "40 bench sets"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Bühne 6 × 4 m"
+   ],
+   "translation": [
+    "Stage 6 × 4 m"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Stromverteiler, Kabel"
+   ],
+   "translation": [
+    "Power distributor, cables"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "8 Funkgeräte"
+   ],
+   "translation": [
+    "8 radios"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Erste-Hilfe-Koffer"
+   ],
+   "translation": [
+    "First-aid kit"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "2 Feuerlöscher"
+   ],
+   "translation": [
+    "2 fire extinguishers"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Recyclingstation"
+   ],
+   "translation": [
+    "Recycling station"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Absperrgitter Zufahrt"
+   ],
+   "translation": [
+    "Access barriers"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Material",
+   "info": "Mengentext 41.5×9.5 mm",
+   "runs": [
+    "Ubuntu 9.5 pt #1f2a30"
+   ],
+   "source": [
+    "Wegweiser Parkplatz"
+   ],
+   "translation": [
+    "Car park signs"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu 13 pt fett #263238"
+   ],
+   "source": [
+    "Notizen"
+   ],
+   "translation": [
+    "Notes"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Notfallzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 8.5 pt fett #1f2a30"
+   ],
+   "source": [
+    "Notfall: Sanität 144 · Polizei 117 · Feuerwehr 118 · Gesamtleitung 079 555 12 40"
+   ],
+   "translation": [
+    "Emergency: ambulance 144 · police 117 · fire 118 · event lead 079 555 12 40"
+   ]
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Kontakte und Material",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Ubuntu Mono 8.5 pt #607d8b"
+   ],
+   "source": [
+    "Seite ⟦page⟧ von ⟦pages⟧"
+   ],
+   "translation": [
+    "Page ⟦page⟧ of ⟦pages⟧"
+   ],
+   "placeholders": [
+    "⟦page⟧",
+    "⟦pages⟧"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Ablauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Ablauf",
+   "translation": "Schedule",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfband",
+   "translation": "Header band",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Anlass",
+   "kind": "name",
+   "page": 1,
+   "source": "Anlass",
+   "translation": "Event",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Version",
+   "kind": "name",
+   "page": 1,
+   "source": "Version",
+   "translation": "Version",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Tabelle Ablauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Ablauf",
+   "translation": "Schedule table",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Fusslinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusslinie",
+   "translation": "Footer rule",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Notfallzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Notfallzeile",
+   "translation": "Emergency line",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Page number",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kontakte und Material",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakte und Material",
+   "translation": "Contacts and equipment",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Abschnitt",
+   "kind": "name",
+   "page": 2,
+   "source": "Abschnitt",
+   "translation": "Section",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Tabelle Kontakte",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle Kontakte",
+   "translation": "Contacts table",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Notfall Fläche",
+   "kind": "name",
+   "page": 2,
+   "source": "Notfall Fläche",
+   "translation": "Emergency box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Notfall Balken",
+   "kind": "name",
+   "page": 2,
+   "source": "Notfall Balken",
+   "translation": "Emergency bar",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Notfall Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Notfall Text",
+   "translation": "Emergency text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 2,
+   "source": "Kästchen",
+   "translation": "Checkbox",
+   "info": "Rechteck (10×)"
+  },
+  {
+   "key": "name/Material",
+   "kind": "name",
+   "page": 2,
+   "source": "Material",
+   "translation": "Equipment",
+   "info": "Text (10×)"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Writing line",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "style/paragraph/Abschnitt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnitt",
+   "translation": "Section"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Liste",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Liste",
+   "translation": "List"
+  },
+  {
+   "key": "style/paragraph/Notfalltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Notfalltext",
+   "translation": "Emergency notes"
+  }
+ ]
+}

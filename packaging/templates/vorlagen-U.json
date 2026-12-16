@@ -1,0 +1,328 @@
+[
+ {
+  "plan_id": "U01",
+  "datei": "de/Verein/Bauzaunbanner-Sponsoren.vte",
+  "titel_de": "Bauzaunbanner Schwingfest mit Sponsoren",
+  "titel_en": "Construction fence banner – Swiss wrestling festival with sponsors",
+  "titel_fr": "Banderole de chantier – Fête de lutte avec sponsors",
+  "titel_it": "Striscione da cantiere – Festa di lotta con sponsor",
+  "dateien": {
+   "en": "en/Clubs/Construction-Fence-Banner-Wrestling-Sponsors.vte",
+   "fr": "fr/Associations/Banderole-de-chantier-Lutte-Sponsors.vte",
+   "it": "it/Associazioni/Striscione-da-cantiere-Lotta-Sponsor.vte"
+  },
+  "kategorie": "Verein",
+  "format": "340×173 cm quer, 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "Barlow Condensed",
+   "Ultra"
+  ],
+  "bilder": [
+   {
+    "datei": "u01_saegemehl.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Wide panoramic photograph of an empty traditional Swiss wrestling arena in the countryside on a sunny summer morning: a large round ring of fresh golden sawdust in a green meadow, surrounded by simple rows of rustic wooden spectator benches, a few tall fir trees at the sides, behind it rolling green pastures, a dark spruce forest and a majestic range of snow-capped Alps under a clear blue sky with a few soft white clouds. No people, no flags, no banners, no signs. Wide-angle, crisp, natural colours, high detail; the sawdust ring and benches fill the lower half, the mountains the middle band, open sky the upper third. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Banner, Vista Display/Print, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U02",
+  "datei": "de/Plakate/Beachflag-Velohaendler.vte",
+  "titel_de": "Beachflag – Velohändler Testtage",
+  "titel_en": "Beach flag – Bike shop test days",
+  "titel_fr": "Beach flag – Journées d’essai d’un magasin de vélos",
+  "titel_it": "Beach flag – Giornate di prova di un negozio di bici",
+  "dateien": {
+   "en": "en/Posters/Beach-Flag-Bike-Shop.vte",
+   "fr": "fr/Affiches/Beach-flag-Magasin-de-velos.vte",
+   "it": "it/Manifesti/Beach-flag-Negozio-di-biciclette.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "Segelform, Druckfläche 80×300 cm hoch, 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "Russo One"
+  ],
+  "bilder": [
+   {
+    "datei": "u02_rad.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Studio product photograph of the front wheel of a modern mountain bike seen straight from the side, the complete wheel fully visible and centered with some space around it: knobby off-road tyre with a plain unbranded sidewall, black rim with black spokes, silver disc brake rotor and the lower part of a black suspension fork, dramatic rim light from the upper left, isolated on a pure solid black background, crisp detail, no reflections on the floor. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Flaggen-Generator, Canva Print Banner, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U03",
+  "datei": "de/Plakate/Kundenstopper-Blumenladen.vte",
+  "titel_de": "Kundenstopper – Blumenladen",
+  "titel_en": "A-board poster – Flower shop",
+  "titel_fr": "Chevalet de trottoir – Fleuriste",
+  "titel_it": "Cavalletto pubblicitario – Fioraio",
+  "dateien": {
+   "en": "en/Posters/A-Board-Poster-Flower-Shop.vte",
+   "fr": "fr/Affiches/Chevalet-de-trottoir-Fleuriste.vte",
+   "it": "it/Manifesti/Cavalletto-pubblicitario-Fioraio.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A1 hoch (594×841 mm), 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "DM Serif Display",
+   "Figtree"
+  ],
+  "bilder": [
+   {
+    "datei": "u03_pfingstrosen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a lush loose bouquet of blush pink, rose pink and a few cream white peonies with fresh green leaves in a simple galvanized zinc bucket, standing on light old cobblestones directly in front of a small flower shop entrance with a sage green painted wooden door and a window with potted plants, soft diffused morning light, shallow depth of field with a softly blurred background, romantic, fresh and elegant, colours rose, sage green, cream and white. Vertical composition: the bouquet and bucket in the middle and lower part, the calm softly blurred door and wall in the upper third. No signs, no shop sign, no price tags. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Print Yard Signs, Wix Gewerbe, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U04",
+  "datei": "de/Flyer/Tuerhaenger-Umzugsfirma.vte",
+  "titel_de": "Türhänger – Umzugsfirma",
+  "titel_en": "Door hanger – Removal company",
+  "titel_fr": "Accroche-porte – Entreprise de déménagement",
+  "titel_it": "Appendiporta – Ditta di traslochi",
+  "dateien": {
+   "en": "en/Flyers/Door-Hanger-Removal-Company.vte",
+   "fr": "fr/Flyers/Accroche-porte-Demenagement.vte",
+   "it": "it/Volantini/Appendiporta-Ditta-di-traslochi.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "100×210 mm hoch, Vorder- und Rückseite, 3 mm Anschnitt, Stanzloch Ø 32 mm",
+  "seiten": 2,
+  "schriften": [
+   "Archivo",
+   "Archivo Black"
+  ],
+  "bilder": [
+   {
+    "datei": "u04_kartons.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Bright friendly photograph of a clean stairwell landing in a modern Swiss apartment building: several plain brown cardboard moving boxes neatly stacked, one open box with items wrapped in paper, a rolled rug and a green potted plant beside them, light grey stone stairs with a white metal railing and white walls, warm daylight from a tall window, optimistic and tidy, no people. The boxes are completely plain without any print, stickers or writing, the tape is plain brown. Vertical composition with the boxes in the lower half. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Print Türhänger, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U05",
+  "datei": "de/Etiketten/Wobbler-Bioladen.vte",
+  "titel_de": "Wobbler – Bioladen (4 Stück)",
+  "titel_en": "Shelf wobblers – Organic shop (4 pieces)",
+  "titel_fr": "Stop-rayons – Épicerie bio (4 pièces)",
+  "titel_it": "Wobbler da scaffale – Negozio bio (4 pezzi)",
+  "dateien": {
+   "en": "en/Labels/Shelf-Wobblers-Organic-Shop.vte",
+   "fr": "fr/Étiquettes/Stop-rayons-Epicerie-bio.vte",
+   "it": "it/Etichette/Wobbler-Negozio-bio.vte"
+  },
+  "kategorie": "Etiketten",
+  "format": "A4 hoch, 4 Wobbler Ø 95 mm mit Lasche 20×40 mm",
+  "seiten": 1,
+  "schriften": [
+   "Cabin",
+   "Covered By Your Grace"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Promote a Sale, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U06",
+  "datei": "de/Plakate/Tuerbeschriftung-Barbershop.vte",
+  "titel_de": "Glastürbeschriftung – Barbershop",
+  "titel_en": "Glass door lettering – Barbershop",
+  "titel_fr": "Vitrophanie de porte – Barbier",
+  "titel_it": "Scritta per porta a vetri – Barbiere",
+  "dateien": {
+   "en": "en/Posters/Glass-Door-Lettering-Barbershop.vte",
+   "fr": "fr/Affiches/Vitrophanie-de-porte-Barbier.vte",
+   "it": "it/Manifesti/Scritta-per-porta-a-vetri-Barbiere.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "600×900 mm hoch (Folie, plotterfähig)",
+  "seiten": 1,
+  "schriften": [
+   "Barlow Semi Condensed",
+   "Sancreek"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Wix Stil & Mode/Beauty, Schildermalerei, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U07",
+  "datei": "de/Plakate/Messewand-Solarenergie.vte",
+  "titel_de": "Messewand – Solarenergie (3 Paneele)",
+  "titel_en": "Trade fair wall – Solar energy (3 panels)",
+  "titel_fr": "Mur de salon – Énergie solaire (3 panneaux)",
+  "titel_it": "Parete fieristica – Energia solare (3 pannelli)",
+  "dateien": {
+   "en": "en/Posters/Trade-Fair-Wall-Solar-Energy.vte",
+   "fr": "fr/Affiches/Mur-de-salon-Energie-solaire.vte",
+   "it": "it/Manifesti/Parete-fieristica-Energia-solare.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "300×225 cm (3 Paneele à 100×225 cm), 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "Red Hat Display"
+  ],
+  "bilder": [
+   {
+    "datei": "u07_solardach.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Wide architectural photograph of a modern Swiss single-family house with a pitched roof completely covered with sleek black solar panels, on a green hillside above a village, sunny late morning, behind it a wide view over a lake valley to a long range of snow-capped Alps, clear deep blue sky. The house stands in the right half of the image, slightly right of center; the left third shows calm open blue sky, green meadow and distant mountains. Clean, bright, optimistic, natural colours, high detail, no people, no cars. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva Banner, Wix Nachhaltigkeit, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U08",
+  "datei": "de/Plakate/Weltformatplakat-Kampagne.vte",
+  "titel_de": "Weltformatplakat – Kampagne Sauberes Seeufer",
+  "titel_en": "World format poster – Clean lakeshore campaign",
+  "titel_fr": "Affiche format mondial – Campagne Rives propres",
+  "titel_it": "Manifesto formato mondiale – Campagna Rive pulite",
+  "dateien": {
+   "en": "en/Posters/World-Format-Poster-Clean-Lakeshore.vte",
+   "fr": "fr/Affiches/Affiche-format-mondial-Rives-propres.vte",
+   "it": "it/Manifesti/Manifesto-formato-mondiale-Rive-pulite.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "F4 Weltformat 895×1280 mm hoch, 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "TeX Gyre Heros"
+  ],
+  "bilder": [
+   {
+    "datei": "u08_seeufer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Calm fine-art photograph of a pristine lake shore at sunrise in Switzerland: smooth round grey and beige pebbles in crystal clear shallow water in the foreground, gentle ripples, soft morning mist over the still lake, distant wooded hills in pale blue, warm golden light on the pebbles, clean and untouched, no people, no boats, no litter, minimal and quiet composition, horizon in the upper third. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva/Vista Posters, International Typographic Style, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U09",
+  "datei": "de/Flyer/Flyer-Fahrschule.vte",
+  "titel_de": "Flyer – Fahrschule",
+  "titel_en": "Flyer – Driving school",
+  "titel_fr": "Flyer – Auto-école",
+  "titel_it": "Volantino – Scuola guida",
+  "dateien": {
+   "en": "en/Flyers/Flyer-Driving-School.vte",
+   "fr": "fr/Flyers/Flyer-Auto-ecole.vte",
+   "it": "it/Volantini/Volantino-Scuola-guida.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A5 hoch, Vorder- und Rückseite, 3 mm Anschnitt",
+  "seiten": 2,
+  "schriften": [
+   "Poppins"
+  ],
+  "bilder": [
+   {
+    "datei": "u09_auto.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a compact white hatchback car without any lettering, stickers or roof sign driving on a winding Swiss alpine pass road with fresh white road markings on a sunny summer day, green meadows, grey rocky mountains and a deep blue sky, seen from the side and slightly above, sharp car with slight motion blur on the road, the licence plates are not visible. The car is in the right half of the image. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "u09_fahrlehrer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Friendly professional portrait photograph of an invented Swiss driving instructor, a man around 45 with short greying hair and a warm open smile, wearing a plain dark green polo shirt without any logo, standing outdoors with a softly blurred white car and green trees behind him, natural daylight, head and shoulders, looking at the camera. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Flyer, Wix Bildung, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U10",
+  "datei": "de/Flyer/Preisliste-Fotografie.vte",
+  "titel_de": "Preisliste – Fotografie",
+  "titel_en": "Price list – Photography",
+  "titel_fr": "Liste de prix – Photographie",
+  "titel_it": "Listino prezzi – Fotografia",
+  "dateien": {
+   "en": "en/Flyers/Price-List-Photography.vte",
+   "fr": "fr/Flyers/Liste-de-prix-Photographie.vte",
+   "it": "it/Volantini/Listino-prezzi-Fotografia.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A5 hoch, Vorder- und Rückseite, 3 mm Anschnitt",
+  "seiten": 2,
+  "schriften": [
+   "Gentium Plus",
+   "Sansation"
+  ],
+  "bilder": [
+   {
+    "datei": "u10_paar.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Fine-art wedding photograph of a couple seen from behind walking hand in hand through a golden meadow at sunset, strong warm backlight and lens flare, her light dress and his dark suit as soft silhouettes, faces not visible, dreamy and elegant, muted warm beige and gold tones, lots of soft sky above them. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "u10_familie.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a family of four seen from behind sitting on a wooden jetty at a calm Swiss lake in the evening, two adults and two children, faces not visible, warm soft light, gentle reflections on the water, distant hills, muted natural beige and blue tones, timeless documentary style. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "u10_buero.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Architectural photograph of a modern office building facade with a regular grid of large windows and light concrete, a few green trees in front, soft overcast daylight, clean lines, muted neutral beige and grey tones, minimal composition, no people, no signs. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "u10_ringe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Close-up photograph of two hands, one resting gently on the other, both wearing simple gold wedding rings, the bride holding a small bouquet of white flowers, soft natural window light, shallow depth of field, muted warm beige and cream tones, elegant and intimate, no faces. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Preisliste, Wix Fotografie, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U11",
+  "datei": "de/Flyer/Flyer-Hundeschule.vte",
+  "titel_de": "Flyer – Hundeschule",
+  "titel_en": "Flyer – Dog training school",
+  "titel_fr": "Flyer – École canine",
+  "titel_it": "Volantino – Scuola cinofila",
+  "dateien": {
+   "en": "en/Flyers/Flyer-Dog-Training-School.vte",
+   "fr": "fr/Flyers/Flyer-Ecole-canine.vte",
+   "it": "it/Volantini/Volantino-Scuola-cinofila.vte"
+  },
+  "kategorie": "Flyer",
+  "format": "A5 hoch, Vorder- und Rückseite, 3 mm Anschnitt",
+  "seiten": 2,
+  "schriften": [
+   "Noto Sans",
+   "Patua One"
+  ],
+  "bilder": [
+   {
+    "datei": "u11_hund.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Joyful photograph of a young golden-brown mixed-breed dog running happily across a green summer meadow towards the camera, carrying an orange fabric training dummy in its mouth, ears flying, warm late afternoon light, softly blurred trees in the background, shallow depth of field, the dog slightly left of center. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Flyer, eigene Gestaltung"
+ },
+ {
+  "plan_id": "U12",
+  "datei": "de/Gutscheine-und-Urkunden/Gutschein-Kosmetikstudio.vte",
+  "titel_de": "Geschenkgutschein – Kosmetikstudio",
+  "titel_en": "Gift voucher – Beauty salon",
+  "titel_fr": "Bon cadeau – Institut de beauté",
+  "titel_it": "Buono regalo – Centro estetico",
+  "dateien": {
+   "en": "en/Vouchers-and-Certificates/Gift-Voucher-Beauty-Salon.vte",
+   "fr": "fr/Bons-et-diplômes/Bon-cadeau-Institut-de-beaute.vte",
+   "it": "it/Buoni-e-attestati/Buono-regalo-Centro-estetico.vte"
+  },
+  "kategorie": "Gutscheine-und-Urkunden",
+  "format": "DL quer (210×99 mm), Vorder- und Rückseite, 3 mm Anschnitt",
+  "seiten": 2,
+  "schriften": [
+   "Lato",
+   "Marck Script"
+  ],
+  "bilder": [
+   {
+    "datei": "u12_wellness.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Elegant spa still life photograph: neatly rolled soft white and champagne coloured towels, a small stack of smooth grey basalt stones, a white orchid branch, a small glass bottle of oil without label and a few petals, on a light taupe stone surface, soft diffused daylight, calm, luxurious and minimal, champagne, taupe and white tones, the arrangement on the right half, calm empty space on the left. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Geschenkgutschein, eigene Gestaltung"
+ }
+]

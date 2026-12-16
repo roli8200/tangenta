@@ -232,6 +232,6 @@ O **Conta-gotas de atributos** transfere propriedades inteiras de um objeto para
 
 `Ctrl`+clique captura um novo objeto de origem, `Esc` conclui.
 
-### Copiar propriedades
+### Copiar propriedades {#dlg-copy-properties}
 
 **Editar > Copiar propriedades de …** transfere propriedades de forma específica para os objetos selecionados: marque **Caneta de contorno (largura, estilo de linha, setas)**, **Cor do contorno**, **Preenchimento** e/ou **Propriedades do texto** e depois clique no objeto do qual vêm as propriedades.

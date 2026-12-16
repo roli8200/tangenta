@@ -60,7 +60,7 @@ PdfSettingsDialog::PdfSettingsDialog(Canvas& canvas, const QString& path, const 
     m_tabs->addTab(colorTab(), tr("Farbe"));
     m_tabs->addTab(documentTab(), tr("Dokument"));
     m_tabs->addTab(objectsTab(), tr("Objekte"));
-    m_tabs->addTab(prepressTab(), tr("Druckvorstufe"));
+    m_tabs->addTab(m_prepressTab = prepressTab(), tr("Druckvorstufe"));
     m_tabs->addTab(securityTab(), tr("Sicherheit"));
     m_tabs->addTab(preflightTab(), tr("Keine Probleme"));
     main->addWidget(m_tabs);
@@ -142,6 +142,7 @@ QWidget* PdfSettingsDialog::generalTab(const QString& path)
     pagesRow->addWidget(m_pages);
     g->addLayout(pagesRow, 1, 1);
     v->addWidget(range);
+    m_rangeGroup = range;
 
     auto* size = group(tr("Seitengrösse"), w);
     auto* sv = new QVBoxLayout(size);
@@ -150,6 +151,7 @@ QWidget* PdfSettingsDialog::generalTab(const QString& path)
     sv->addWidget(m_sizeDocument);
     sv->addWidget(m_sizeSelection);
     v->addWidget(size);
+    m_sizeGroup = size;
 
     auto* form = new QFormLayout;
     auto* presetRow = new QHBoxLayout;
@@ -528,6 +530,15 @@ QString PdfSettingsDialog::presetName() const
     return m_preset->currentText();
 }
 
+void PdfSettingsDialog::setImposition(double bleed)
+{
+    m_impositionBleed = bleed;
+    m_rangeGroup->hide();
+    m_sizeGroup->hide();
+    m_tabs->setTabVisible(m_tabs->indexOf(m_prepressTab), false);
+    updatePreflight();
+}
+
 void PdfSettingsDialog::updateEnabled()
 {
     m_pages->setEnabled(m_rangePages->isChecked());
@@ -561,7 +572,14 @@ void PdfSettingsDialog::updatePreflight()
 {
     if (m_loading || !m_issues)
         return;
-    m_found = pdfexport::preflight(m_canvas, settings());
+    PdfSettings check = settings();
+    if (m_impositionBleed) {
+        // Ausschiessen: alle Seiten, mit dem Anschnitt des Ausschiessens
+        check.range = PdfSettings::Range::Document;
+        check.bleedLimit = *m_impositionBleed > 0;
+        check.bleed = *m_impositionBleed;
+    }
+    m_found = pdfexport::preflight(m_canvas, check);
     m_issues->clear();
     for (const pdfexport::Issue& i : std::as_const(m_found)) {
         const QStyle::StandardPixmap icon = i.severity == pdfexport::Issue::Severity::Error     ? QStyle::SP_MessageBoxCritical
@@ -683,6 +701,8 @@ PdfSaveDialog::PdfSaveDialog(Canvas& canvas, const QString& suggested, QWidget* 
     connect(settingsButton, &QPushButton::clicked, this, [this] {
         const QString file = selectedFiles().value(0);
         PdfSettingsDialog dialog(m_canvas, file, m_settings, m_preset->currentText(), this);
+        if (m_impositionBleed)
+            dialog.setImposition(*m_impositionBleed);
         if (dialog.exec() == QDialog::Accepted) {
             m_settings = dialog.settings();
             const QSignalBlocker block(m_preset);

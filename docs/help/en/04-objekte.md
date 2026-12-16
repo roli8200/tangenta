@@ -19,6 +19,19 @@ Under **Edit > Select All**, there are also **Text** (all text objects) and **No
 
 The status bar shows what is selected. Locked objects show small locks instead of handles.
 
+### Finding objects {#dlg-find-objects}
+
+**Edit > Find and Replace > Find Objects …** selects all objects on the page that match the details:
+
+| Field | Effect |
+|---|---|
+| **Type:** | **All types**, **Rectangles**, **Ellipses**, **Polygons and stars**, **Curves**, **Text**, **Images**, **Groups**, **Tables** or **Clones and symbols** |
+| **Name contains:** | only objects whose name (Object Manager) contains this text; upper and lower case do not matter |
+| **Same fill as the selected object** | only objects with exactly the same fill as the object selected first |
+| **Same outline as the selected object** | the same for outline color and width |
+
+**Select** replaces the selection with the matches; the status bar reports how many objects were found. For the two "Same …" conditions, select a sample object beforehand.
+
 ## Transforming
 
 <!-- Image: selection in scale mode and in rotate/skew mode -->
@@ -70,7 +83,7 @@ Another click switches back to scaling. You can also type the angle directly int
 | `Space` while dragging | immediately stamps a copy in the current position, and you keep dragging |
 | drag with the right mouse button | when you release, a menu asks: **Move Here**, **Copy Here**, **Copy Fill Here**, **Copy Outline Here**, **Copy All Properties Here**, **SuperClip Inside** |
 
-### Duplicating
+### Duplicating {#dlg-duplicate}
 
 | Command | Key | Effect |
 |---|---|---|
@@ -80,6 +93,8 @@ Another click switches back to scaling. You can also type the angle directly int
 | **Edit > Repeat** | `Ctrl+R` | repeats the last command on the current selection |
 
 Set the duplicate distance in the property bar when nothing is selected (**Horizontal duplicate distance**, **Vertical duplicate distance**).
+
+In the **Step and Repeat** dialog, enter **Number of copies:** as well as **Horizontal offset:** and **Vertical offset:**; each copy is offset by this amount from the previous one. For grids of many copies (tiles, patterns), [tiled clones](07-effekte.md#dlg-tiled-clones) are also suitable, and for business cards on a print sheet, [imposition](12-dateien.md#dlg-imposition).
 
 [Video: The Pick tool – scale, mirror, rotate, skew, duplicate](https://www.youtube.com/watch?v=NiArYGaMrtI)
 
@@ -135,13 +150,13 @@ For the most common cases, there are commands under **Arrange > Align and Distri
 
 The reference is the **most recently selected object** (in the order in which you clicked). If you selected with a marquee, it is the top-left object. A single object aligns to the page.
 
-### Align and Distribute dialog
+### Align and Distribute dialog {#dlg-align}
 
 **Arrange > Align and Distribute > Align and Distribute …** (`Ctrl+Shift+A`, also as a button in the property bar when several objects are selected) opens a window with two tabs. It stays open; **Apply** always acts on the current selection.
 
 ![Align and Distribute dialog, Align tab](img/dlg-align.png)
 
-- **Align** tab: **Left**, **Center**, or **Right** and **Top**, **Middle**, or **Bottom**. Under **Align objects to:**, choose the reference: **Active Objects**, **Edge of Page**, **Center of Page**, **Grid**, or **Specified Point** (with x and y in mm). Text is aligned by its bounding box.
+- **Align** tab: **Left**, **Center**, or **Right** and **Top**, **Middle**, or **Bottom**. Under **Align objects to:**, choose the reference: **Active Objects**, **Edge of Page**, **Center of Page**, **Grid**, or **Specified Point** (with x and y in mm). **For text:** is set to **Bounding Box**: text is aligned by its bounding box.
 - **Distribute** tab: horizontally **Left**, **Center**, **Spacing**, **Right**, vertically **Top**, **Middle**, **Spacing**, **Bottom**. **Spacing** creates equal gaps between the objects. Under **Distribute To**, choose **Extent of Selection** (between the outermost objects) or **Extent of Page** (across the entire page).
 
 ## Grouping and combining

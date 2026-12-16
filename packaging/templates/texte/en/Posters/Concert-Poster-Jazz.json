@@ -1,0 +1,437 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Konzertplakat-Jazz.vte",
+  "sourceHash": "7d0ccacbe83459e7",
+  "language": "en",
+  "title": {
+    "source": "Konzertplakat Jazz",
+    "translation": "Jazz concert poster"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Veranstalter",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 15 pt Sperrung 350 #D9A441"
+      ],
+      "source": [
+        "JAZZKELLER SEEBURG PRÄSENTIERT"
+      ],
+      "translation": [
+        "SEEBURG JAZZ CELLAR PRESENTS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Limelight 92 pt #F3E9D2"
+      ],
+      "source": [
+        "Mira Solé"
+      ],
+      "translation": [
+        "Mira Solé"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poiret One 34 pt Sperrung 600 #D9A441"
+      ],
+      "source": [
+        "QUARTETT"
+      ],
+      "translation": [
+        "QUARTET"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Besetzung",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Light 17 pt #AFC0E6"
+      ],
+      "source": [
+        "Modern Jazz mit Saxofon, Klavier, Kontrabass und Schlagzeug"
+      ],
+      "translation": [
+        "Modern jazz with saxophone, piano, double bass and drums"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Angabe 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 14 pt Sperrung 250 #D9A441"
+      ],
+      "source": [
+        "FREITAG"
+      ],
+      "translation": [
+        "FRIDAY"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Wert 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 18 pt #F3E9D2"
+      ],
+      "source": [
+        "12. November"
+      ],
+      "translation": [
+        "12 November"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Angabe 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 14 pt Sperrung 250 #D9A441"
+      ],
+      "source": [
+        "20.30 UHR"
+      ],
+      "translation": [
+        "8:30 PM"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Wert 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 18 pt #F3E9D2"
+      ],
+      "source": [
+        "Türöffnung 19.30"
+      ],
+      "translation": [
+        "Doors open 7:30 pm"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Angabe 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 14 pt Sperrung 250 #D9A441"
+      ],
+      "source": [
+        "EINTRITT"
+      ],
+      "translation": [
+        "ADMISSION"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Wert 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 18 pt #F3E9D2"
+      ],
+      "source": [
+        "CHF 35.– / 20.–"
+      ],
+      "translation": [
+        "CHF 35.– / 20.–"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Vorverkauf",
+      "info": "Mengentext 200×20 mm",
+      "runs": [
+        "Jost Medium 13 pt #F3E9D2"
+      ],
+      "source": [
+        "Vorverkauf: www.jazzkeller-seeburg.ch"
+      ],
+      "translation": [
+        "Advance tickets: www.seeburg-jazzcellar.ch"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Vorverkauf",
+      "info": "Mengentext 200×20 mm",
+      "runs": [
+        "Jost Light 12 pt #F3E9D2"
+      ],
+      "source": [
+        "Seestrasse 18, 8599 Seeburg  ·  071 555 23 40"
+      ],
+      "translation": [
+        "Seestrasse 18, 8599 Seeburg  ·  071 555 23 40"
+      ]
+    },
+    {
+      "key": "qr/29/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://www.jazzkeller-seeburg.ch",
+      "translation": "https://www.seeburg-jazzcellar.ch"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Poster",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Bühne",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Bühne",
+      "translation": "Stage photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abdunklung oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung oben",
+      "translation": "Darkening top",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen aussen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen aussen",
+      "translation": "Outer frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen innen",
+      "translation": "Inner frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Ecke",
+      "translation": "Corner",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Veranstalter",
+      "kind": "name",
+      "page": 1,
+      "source": "Veranstalter",
+      "translation": "Organiser",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie links",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie links",
+      "translation": "Line left",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Linie rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie rechts",
+      "translation": "Line right",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Raute",
+      "kind": "name",
+      "page": 1,
+      "source": "Raute",
+      "translation": "Diamond",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Besetzung",
+      "kind": "name",
+      "page": 1,
+      "source": "Besetzung",
+      "translation": "Line-up",
+      "info": "Text"
+    },
+    {
+      "key": "names/Angabe {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Angabe {}",
+      "translation": "Label {}",
+      "info": "Namensmuster für 3 Objekte (Angabe 1 … Angabe 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Wert {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Wert {}",
+      "translation": "Value {}",
+      "info": "Namensmuster für 3 Objekte (Wert 1 … Wert 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Trenner 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner 1",
+      "translation": "Divider 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Trenner 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner 2",
+      "translation": "Divider 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vorverkauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorverkauf",
+      "translation": "Advance sales",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Feld",
+      "translation": "QR field",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 1,
+      "source": "QR-Code",
+      "translation": "QR code",
+      "info": "QR-Code"
+    }
+  ]
+}

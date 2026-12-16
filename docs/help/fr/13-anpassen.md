@@ -1,8 +1,10 @@
 # Personnaliser
 
-Vous pouvez adapter TANGENTA à votre façon de travailler : paramètres de la boîte de dialogue Options, barres d'outils personnalisées, raccourcis personnalisés, langue de l'interface et taille des icônes et des barres.
+Vous pouvez adapter TANGENTA à votre façon de travailler : paramètres de la boîte de dialogue Options, barres d'outils personnalisées, raccourcis personnalisés, langue de l'interface, jeu de couleurs clair ou sombre et taille des icônes et des barres.
 
 ## La boîte de dialogue Options {#dlg-options}
+
+Chaque page de la boîte de dialogue est décrite avec tous ses champs dans le chapitre [Options en détail](20-optionen.md) ; `F1` et **?** y mènent directement.
 
 Ouvrez **Outils > Options …** (`Ctrl+J`). À gauche se trouve une arborescence de pages ; à droite, la page sélectionnée avec un titre bleu. En bas se trouvent les boutons OK, Annuler et Aide.
 
@@ -20,7 +22,7 @@ Paramètres qui s'appliquent à votre travail avec TANGENTA, indépendamment du 
 
 | Page | Contenu |
 |---|---|
-| Général | comportement au démarrage, boîte de dialogue « Nouveau document », nombre de niveaux d'annulation, langue, centrage des boîtes de dialogue, recherche de nouvelles versions au démarrage |
+| Général | comportement au démarrage, boîte de dialogue « Nouveau document », nombre de niveaux d'annulation, langue, jeu de couleurs (clair ou sombre), centrage des boîtes de dialogue, recherche de nouvelles versions au démarrage |
 | Affichage | info-bulles, aperçu plein écran avec bord de page, action par défaut de la molette (zoom ou défilement) |
 | Édition | contrainte d'angle (15 degrés par défaut), modification des bitmaps par double-clic, comportement des nouveaux cadres SuperClip |
 | Aligner sur les objets | alignement activé ou désactivé (`Alt+Z`), rayon d'alignement, marqueurs, info-bulle à l'écran, alignement sur la page, modes d'alignement nœud, bord et centre |
@@ -46,7 +48,7 @@ Paramètres propres au document actif.
 | Général | remplir les courbes ouvertes, mode d'affichage, distance de duplication |
 | Taille de page | taille et orientation, bord de page, résolution de rendu, fond perdu |
 | Mise en page | Page entière, Livre, Brochure, Carte tente, Pli latéral ou Pli supérieur, Pli parallèle ; pages en vis-à-vis |
-| Étiquette | papier normal ou planche d'étiquettes |
+| Étiquette | papier normal ou planche d'étiquettes (voir [Étiquettes](12-dateien.md#labels)) |
 | Arrière-plan | pas d'arrière-plan, couleur unie ou bitmap |
 | Repères | afficher les repères et s'y aligner, couleurs ; sous-pages Horizontal, Vertical, Repères (inclinés) et Prédéfinitions |
 | Grille | grille du document, grille de lignes de base, grille de pixels |
@@ -64,11 +66,33 @@ Paramètres de l'ensemble du programme.
 |---|---|
 | Impression | style d'impression par défaut, impression de la page active uniquement ; sous-page Compatibilité des pilotes |
 | Effets bitmap | méthode d'aperçu des effets bitmap, dernières valeurs utilisées |
+| QR-facture | créancier (compte et adresse) pour la QR-facture suisse, monnaie et langue des nouvelles QR-factures (voir [ci-dessous](#dlg-options-qrbill)) |
 | Filtres | formats d'image pris en charge ; sous-page Associer (associer des types de fichier à TANGENTA, sous Windows) |
 | Couleur | couleurs d'accompagnement (prévu) |
 | Recherche d'images | clés API des archives d'images, avec test (voir [Recherche d'images](10-bildersuche.md)) |
 | IA | accès IA, valeur par défaut pour « peut modifier », chemin vers Claude Code (voir [Assistant IA](09-ki.md#dlg-ai-accounts)) |
 | Recherche web | le service de recherche de l'IA : SearXNG ou Brave Search |
+
+### QR-facture {#dlg-options-qrbill}
+
+La page **Global > QR-facture** contient les données qu'une QR-facture suisse requiert à votre sujet en tant que créancier. Elles s'appliquent à toute QR-facture avec **Créancier depuis les options** – celles nouvellement insérées et celles issues de modèles comme **Facture et offre (avec section paiement QR)**. Le fonctionnement de la QR-facture elle-même est décrit sous [QR-facture suisse](07-effekte.md#dlg-qrbill).
+
+| Champ | Contenu |
+|---|---|
+| **Compte (IBAN ou QR-IBAN) :** | IBAN de Suisse ou du Liechtenstein, 21 caractères ; saisi avec ou sans espaces, présenté en blocs de quatre lorsque vous quittez le champ |
+| **Nom :** | titulaire du compte (entreprise ou nom), 70 caractères au plus |
+| **Rue et numéro :** | séparés, comme l'exige la norme depuis novembre 2025 (adresse structurée) |
+| **NPA et localité :** | numéro postal sans indicatif de pays (8000, et non CH-8000), localité 35 caractères au plus |
+| **Pays :** | code à deux lettres, par exemple CH, LI ou DE (CH par défaut) |
+| **Monnaie :** | CHF ou EUR pour les QR-factures nouvellement insérées |
+| **Langue de la section paiement :** | **Langue de la page** ou une langue fixe : allemand, français, italien, anglais, romanche – pour les QR-factures nouvellement insérées |
+
+TANGENTA vérifie pendant la saisie avec les mêmes règles que la QR-facture : un champ erroné ou manquant reçoit un cadre rouge, et les raisons figurent en dessous (par exemple « Le chiffre de contrôle de l’IBAN est faux »). « ✔ Complet et valable » signifie que tout est correct. Avec une **QR-IBAN**, une remarque apparaît : les factures avec ce compte exigent une référence QR et la monnaie CHF ; les nouvelles QR-factures règlent donc d'emblée le type de référence sur la référence QR.
+
+- Les données ne s'appliquent qu'avec **OK**. Ensuite, toutes les QR-factures avec **Créancier depuis les options** suivent immédiatement, y compris dans les documents ouverts.
+- Elles restent en local, liées à votre utilisateur. Les documents enregistrés en contiennent une copie, afin qu'un autre ordinateur sans données propres affiche la même facture ; s'il a ses propres données, ce sont celles-ci qui s'appliquent.
+- Les QR-factures existantes conservent leur monnaie et leur langue ; ces deux valeurs par défaut ne s'appliquent qu'à l'insertion.
+- Le bouton **Enregistrer dans les options** de la boîte de dialogue de la QR-facture remplit également cette page.
 
 ## Barres d'outils personnalisées {#dlg-customize-toolbars}
 
@@ -152,6 +176,23 @@ TANGENTA parle Deutsch, English, Français, Italiano, Español, Português et �
 Vous trouvez le même choix sous **Outils > Options > Espace de travail > Général** dans le champ « Langue (Language) : ».
 
 > **Astuce :** La langue de la vérification orthographique en est indépendante. Elle se règle sous **Outils > Options > Espace de travail > Texte > Correction rapide** dans le champ « Langue : ».
+
+## Jeu de couleurs : clair ou sombre {#color-scheme}
+
+TANGENTA peut afficher son interface en clair (comme jusqu'ici) ou en sombre. Le mode sombre ménage les yeux quand la lumière est faible et fait mieux ressortir le dessin.
+
+1. Ouvrez **Outils > Options > Espace de travail > Général**.
+2. Dans le champ « Jeu de couleurs : », choisissez l'une des possibilités :
+
+| Entrée | Effet |
+|---|---|
+| Comme le système | suit le réglage du système d'exploitation (sous Windows : **Paramètres > Personnalisation > Couleurs > Choisir votre mode d’application par défaut**) et change avec lui lorsque vous le modifiez |
+| Clair | interface claire (par défaut) |
+| Sombre | menus, barres, menus fixes, boîtes de dialogue, aide et barres de titre sombres ; la zone autour de la page devient gris foncé |
+
+3. Cliquez sur OK. Le jeu de couleurs change immédiatement, sans redémarrage.
+
+Dans le jeu de couleurs sombre, la page et tout ce que vous dessinez gardent leurs vraies couleurs : une page blanche reste blanche, les images d'aperçu des boîtes de dialogue montrent le dessin comme sur le papier. Dans le jeu sombre, les icônes sont dessinées en clair afin de rester bien visibles sur les barres sombres. Dans les deux jeux de couleurs, le texte a assez de contraste avec son fond (au moins 4,5:1).
 
 ## Taille de l'interface
 

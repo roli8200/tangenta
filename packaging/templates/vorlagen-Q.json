@@ -1,0 +1,289 @@
+[
+ {
+  "plan_id": "Q01",
+  "datei": "de/Logos/Logo-Baeckerei-Emblem.vte",
+  "titel_de": "Logo-Entwurf Bäckerei (Emblem)",
+  "titel_en": "Bakery logo design (emblem)",
+  "titel_fr": "Projet de logo – Boulangerie (emblème)",
+  "titel_it": "Bozza di logo – Panetteria (emblema)",
+  "dateien": {
+   "en": "en/Logos/Bakery-Logo-Emblem.vte",
+   "fr": "fr/Logos/Logo-Boulangerie-Embleme.vte",
+   "it": "it/Loghi/Logo-Panetteria-Emblema.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Allura",
+   "Cabin",
+   "Zilla Slab"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Logo Maker, Canva Logos (Emblem), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q02",
+  "datei": "de/Logos/Logo-IT-Startup-Wortmarke.vte",
+  "titel_de": "Logo-Entwurf IT-Start-up (Wortmarke)",
+  "titel_en": "IT start-up logo design (wordmark)",
+  "titel_fr": "Projet de logo – Start-up informatique (logotype)",
+  "titel_it": "Bozza di logo – Start-up informatica (logotipo)",
+  "dateien": {
+   "en": "en/Logos/IT-Startup-Logo-Wordmark.vte",
+   "fr": "fr/Logos/Logo-Startup-informatique-Logotype.vte",
+   "it": "it/Loghi/Logo-Startup-informatica-Logotipo.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "IBM Plex Mono",
+   "Michroma"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Logo Maker, Wix Technologie (Wortmarke), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q03",
+  "datei": "de/Logos/Logo-Hofladen.vte",
+  "titel_de": "Logo-Entwurf Hofladen (handgemacht)",
+  "titel_en": "Farm shop logo design (hand-made)",
+  "titel_fr": "Projet de logo – Vente à la ferme (fait main)",
+  "titel_it": "Bozza di logo – Spaccio agricolo (fatto a mano)",
+  "dateien": {
+   "en": "en/Logos/Farm-Shop-Logo-Handmade.vte",
+   "fr": "fr/Logos/Logo-Vente-a-la-ferme.vte",
+   "it": "it/Loghi/Logo-Spaccio-agricolo.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Basteleur",
+   "Cabin"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Logos (Linoldruck, handgemacht), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q04",
+  "datei": "de/Logos/Logo-Kosmetikstudio-Monogramm.vte",
+  "titel_de": "Logo-Entwurf Kosmetikstudio (Monogramm)",
+  "titel_en": "Beauty salon logo design (monogram)",
+  "titel_fr": "Projet de logo – Institut de beauté (monogramme)",
+  "titel_it": "Bozza di logo – Centro estetico (monogramma)",
+  "dateien": {
+   "en": "en/Logos/Beauty-Salon-Logo-Monogram.vte",
+   "fr": "fr/Logos/Logo-Institut-de-beaute-Monogramme.vte",
+   "it": "it/Loghi/Logo-Centro-estetico-Monogramma.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Old Standard TT",
+   "Sacramento"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Logos, Wix Beauty (Monogramm), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q05",
+  "datei": "de/Logos/Logo-Sportverein-Wappen.vte",
+  "titel_de": "Logo-Entwurf Sportverein (Wappen)",
+  "titel_en": "Sports club logo design (crest)",
+  "titel_fr": "Projet de logo – Club sportif (écusson)",
+  "titel_it": "Bozza di logo – Società sportiva (stemma)",
+  "dateien": {
+   "en": "en/Logos/Sports-Club-Logo-Crest.vte",
+   "fr": "fr/Logos/Logo-Club-sportif-Ecusson.vte",
+   "it": "it/Loghi/Logo-Societa-sportiva-Stemma.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Barlow Condensed",
+   "Saira Stencil"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Logo Maker (Vereinswappen), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q06",
+  "datei": "de/Logos/Logo-Spielgruppe.vte",
+  "titel_de": "Logo-Entwurf Spielgruppe (verspielt)",
+  "titel_en": "Playgroup logo design (playful)",
+  "titel_fr": "Projet de logo – Groupe de jeux (ludique)",
+  "titel_it": "Bozza di logo – Gruppo gioco (giocoso)",
+  "dateien": {
+   "en": "en/Logos/Playgroup-Logo-Playful.vte",
+   "fr": "fr/Logos/Logo-Groupe-de-jeux.vte",
+   "it": "it/Loghi/Logo-Gruppo-gioco.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 2,
+  "schriften": [
+   "Quicksand",
+   "Sniglet"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Logos (verspielt), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q07",
+  "datei": "de/Logos/Markenhandbuch-Kurzfassung.vte",
+  "titel_de": "Markenhandbuch Kurzfassung (4 Seiten)",
+  "titel_en": "Brand guidelines, short version (4 pages)",
+  "titel_fr": "Charte graphique – Version courte (4 pages)",
+  "titel_it": "Manuale del marchio – Versione breve (4 pagine)",
+  "dateien": {
+   "en": "en/Logos/Brand-Guidelines-Short-Version.vte",
+   "fr": "fr/Logos/Charte-graphique-Version-courte.vte",
+   "it": "it/Loghi/Manuale-del-marchio-Versione-breve.vte"
+  },
+  "kategorie": "Logos",
+  "format": "A4 quer",
+  "seiten": 4,
+  "schriften": [
+   "Literata",
+   "Overpass"
+  ],
+  "bilder": [
+   {
+    "datei": "steg.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Photograph of a long weathered wooden jetty leading out onto a calm Swiss lake in the early morning, a small white sailing dinghy with a furled sail moored alongside, thin mist on the water, distant hills, soft golden light with gentle blue tones, minimal quiet composition. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "segeln.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Editorial photograph of three small white sailing dinghies with plain white sails without any numbers or insignia, sailing on a deep blue Swiss lake on a breezy sunny afternoon, seen from a slightly elevated angle, sparkling water and gentle waves, distant green wooded shore and soft hills, crisp natural light, calm open sky in the upper part. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   },
+   {
+    "datei": "tauwerk.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Close-up editorial photograph of neatly coiled navy blue and white braided sailing rope on a weathered light teak boat deck next to a polished stainless steel cleat, soft late afternoon sunlight, shallow depth of field, crisp texture detail, calm nautical mood. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Vista Build a Brand, Canva Brand Kit, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q08",
+  "datei": "de/Visitenkarten/Visitenkarte-Fotografie.vte",
+  "titel_de": "Visitenkarte Fotografie",
+  "titel_en": "Business card for a photographer",
+  "titel_fr": "Carte de visite – Photographie",
+  "titel_it": "Biglietto da visita – Fotografia",
+  "dateien": {
+   "en": "en/Business-Cards/Business-Card-Photographer.vte",
+   "fr": "fr/Cartes-de-visite/Carte-de-visite-Photographie.vte",
+   "it": "it/Biglietti-da-visita/Biglietto-da-visita-Fotografia.vte"
+  },
+  "kategorie": "Visitenkarten",
+  "format": "85 × 55 mm, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Cardo",
+   "Karla"
+  ],
+  "bilder": [
+   {
+    "datei": "nebel.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Fine-art landscape photograph of a calm Swiss lake at dawn with a soft sea of fog lying low over the water, dark forested hills rising above the fog layer, one tiny wooden rowing boat far away on the water, muted warm grey, pale peach and soft blue tones, minimal and quiet, the lower third is calm dark water with gentle reflections. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva/Vista Visitenkarten, Wix Fotografie, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q09",
+  "datei": "de/Visitenkarten/Visitenkarte-Anwaltskanzlei.vte",
+  "titel_de": "Visitenkarte Anwaltskanzlei",
+  "titel_en": "Business card for a law firm",
+  "titel_fr": "Carte de visite – Étude d’avocats",
+  "titel_it": "Biglietto da visita – Studio legale",
+  "dateien": {
+   "en": "en/Business-Cards/Business-Card-Law-Firm.vte",
+   "fr": "fr/Cartes-de-visite/Carte-de-visite-Etude-avocats.vte",
+   "it": "it/Biglietti-da-visita/Biglietto-da-visita-Studio-legale.vte"
+  },
+  "kategorie": "Visitenkarten",
+  "format": "85 × 55 mm, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Libre Caslon Text",
+   "Source Sans 3"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva/Vista Visitenkarten, Wix Unternehmensberatung, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q10",
+  "datei": "de/Visitenkarten/Visitenkarte-Blumenladen-Hochformat.vte",
+  "titel_de": "Visitenkarte Blumenladen (Hochformat)",
+  "titel_en": "Business card for a flower shop (portrait)",
+  "titel_fr": "Carte de visite – Fleuriste (format portrait)",
+  "titel_it": "Biglietto da visita – Fioraio (verticale)",
+  "dateien": {
+   "en": "en/Business-Cards/Business-Card-Flower-Shop-Portrait.vte",
+   "fr": "fr/Cartes-de-visite/Carte-de-visite-Fleuriste-Portrait.vte",
+   "it": "it/Biglietti-da-visita/Biglietto-da-visita-Fioraio-Verticale.vte"
+  },
+  "kategorie": "Visitenkarten",
+  "format": "55×85 mm hoch, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Josefin Sans",
+   "Parisienne"
+  ],
+  "bilder": [
+   {
+    "datei": "strauss.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt: Delicate loose watercolor painting of a hand-tied bouquet of garden flowers seen from the front: blush pink garden roses, pale peach ranunculus, white cosmos, silver-green eucalyptus sprigs and fine wild grasses, soft rose and eucalyptus green palette, airy transparent brush strokes, isolated on a pure white background with generous white space around, no vase. No text, no letters, no numbers, no logos, no brand names, no watermarks."
+   }
+  ],
+  "quelle": "Vorbild: Canva/Vista Visitenkarten (Hochformat), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q11",
+  "datei": "de/Visitenkarten/Visitenkarte-Coaching-quadratisch.vte",
+  "titel_de": "Visitenkarte Coaching (quadratisch)",
+  "titel_en": "Square business card for a coach",
+  "titel_fr": "Carte de visite – Coaching (carrée)",
+  "titel_it": "Biglietto da visita – Coaching (quadrato)",
+  "dateien": {
+   "en": "en/Business-Cards/Business-Card-Coaching-Square.vte",
+   "fr": "fr/Cartes-de-visite/Carte-de-visite-Coaching-carree.vte",
+   "it": "it/Biglietti-da-visita/Biglietto-da-visita-Coaching-quadrato.vte"
+  },
+  "kategorie": "Visitenkarten",
+  "format": "65×65 mm, Vorder- und Rückseite",
+  "seiten": 2,
+  "schriften": [
+   "Fraunces",
+   "Nunito"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva/Vista Visitenkarten (quadratisch), Wix Gesundheit & Wellness, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Q12",
+  "datei": "de/Büro/Kurzbrief-Ingenieurbuero.vte",
+  "titel_de": "Kurzbrief mit Ankreuzfeldern",
+  "titel_en": "Compliments slip with tick boxes",
+  "titel_fr": "Bulletin de transmission – Cases à cocher",
+  "titel_it": "Foglio di trasmissione – Caselle da spuntare",
+  "dateien": {
+   "en": "en/Office/Compliments-Slip-Engineering-Office.vte",
+   "fr": "fr/Bureau/Bulletin-de-transmission-Ingenieurs.vte",
+   "it": "it/Ufficio/Foglio-di-trasmissione-Ingegneri.vte"
+  },
+  "kategorie": "Büro",
+  "format": "A5 quer",
+  "seiten": 1,
+  "schriften": [
+   "Roboto"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Vista Briefköpfe, eigene Gestaltung"
+ }
+]

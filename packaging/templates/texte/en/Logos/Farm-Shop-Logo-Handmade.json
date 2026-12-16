@@ -1,0 +1,1941 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-Hofladen.vte",
+ "sourceHash": "e6229dcd6aca66cf",
+ "language": "en",
+ "title": {
+  "source": "Logo-Entwurf Hofladen (handgemacht)",
+  "translation": "Farm shop logo design (hand-made)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #c8412e"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "LOGO DESIGN"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 14 pt #22342a"
+   ],
+   "source": [
+    "Hofladen Sonnmatt · Familie Gerber, Riggisberg"
+   ],
+   "translation": [
+    "Sonnmatt Farm Shop · Gerber Family, Riggisberg"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #c8412e"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "PRIMARY LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 9 pt #6b6a55"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Draft 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #c8412e"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "CONCEPT"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Cabin 9 pt #22342a"
+   ],
+   "source": [
+    "Die Kuhglocke rahmt den Hof: Hügel, Felder und ein Apfel, der wie die Sonne aufgeht. Gezeichnet im Stil eines Linoldrucks, mit leicht unregelmässigen Kanten wie von Hand geschnitten."
+   ],
+   "translation": [
+    "The cowbell frames the farm: hills, fields and an apple rising like the sun. Drawn in the style of a linocut, with slightly irregular edges as if cut by hand."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/39/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Cabin 9 pt #22342a"
+   ],
+   "source": [
+    "Zwei Druckfarben auf Kraftpapier halten den Druck günstig und passen zu Holz, Jute und Karton."
+   ],
+   "translation": [
+    "Two ink colours on kraft paper keep printing affordable and suit wood, jute and cardboard."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #c8412e"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "USE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "Cabin 9 pt #22342a"
+   ],
+   "source": [
+    "Hofschild, Jutebeutel, Eierschachteln, Etiketten für Konfitüre und Sirup, Preistafeln und Website."
+   ],
+   "translation": [
+    "Farm sign, jute bags, egg boxes, labels for jam and syrup, price boards and website."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 46.9995 pt #2f4f3a"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 14.0812 pt fett Sperrung 180 #c8412e"
+   ],
+   "source": [
+    "HOFLADEN · FAMILIE GERBER"
+   ],
+   "translation": [
+    "FARM SHOP · GERBER FAMILY"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #c8412e"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COLOURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Tannengrün"
+   ],
+   "translation": [
+    "Fir green"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Tannengrün",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "HEX  #2F4F3A"
+   ],
+   "translation": [
+    "HEX  #2F4F3A"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/47/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Tannengrün",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "RGB  47  79  58"
+   ],
+   "translation": [
+    "RGB  47  79  58"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/47/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Tannengrün",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "CMYK  62  36  53  52"
+   ],
+   "translation": [
+    "CMYK  62  36  53  52"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Tomatenrot"
+   ],
+   "translation": [
+    "Tomato red"
+   ]
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Tomatenrot",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "HEX  #C8412E"
+   ],
+   "translation": [
+    "HEX  #C8412E"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/51/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Tomatenrot",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "RGB  200  65  46"
+   ],
+   "translation": [
+    "RGB  200  65  46"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/51/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Tomatenrot",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "CMYK  6  70  78  16"
+   ],
+   "translation": [
+    "CMYK  6  70  78  16"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Kraftpapier"
+   ],
+   "translation": [
+    "Kraft paper"
+   ]
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Kraftpapier",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "HEX  #C9A877"
+   ],
+   "translation": [
+    "HEX  #C9A877"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/55/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Kraftpapier",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "RGB  201  168  119"
+   ],
+   "translation": [
+    "RGB  201  168  119"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/55/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Kraftpapier",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Cabin 7.2 pt #22342a"
+   ],
+   "source": [
+    "CMYK  6  22  45  16"
+   ],
+   "translation": [
+    "CMYK  6  22  45  16"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 200 #c8412e"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "TYPEFACES"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 28 pt #22342a"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Basteleur"
+   ],
+   "translation": [
+    "Basteleur"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Wortmarke und Titel, gross gesetzt"
+   ],
+   "translation": [
+    "Wordmark and titles, set large"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 28 pt fett #22342a"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Cabin Bold"
+   ],
+   "translation": [
+    "Cabin Bold"
+   ]
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Zusatz, Preise und Texte"
+   ],
+   "translation": [
+    "Descriptor, prices and text"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #c8412e"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "LOGO DESIGN"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 14 pt #22342a"
+   ],
+   "source": [
+    "Hofladen Sonnmatt · Familie Gerber, Riggisberg"
+   ],
+   "translation": [
+    "Sonnmatt Farm Shop · Gerber Family, Riggisberg"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 7.5 pt fett Sperrung 220 #c8412e"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTS AND APPLICATIONS"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 9 pt #6b6a55"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Draft 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Reversed"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Auf Tannengrün: Glocke und Schrift in hellem Kraftton."
+   ],
+   "translation": [
+    "On fir green: bell and lettering in light kraft."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 22.1174 pt #ebddbf"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.62644 pt fett Sperrung 180 #f08a72"
+   ],
+   "source": [
+    "HOFLADEN · FAMILIE GERBER"
+   ],
+   "translation": [
+    "FARM SHOP · GERBER FAMILY"
+   ]
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Single colour"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Für Stempel und Brandeisen: nur Tannengrün."
+   ],
+   "translation": [
+    "For stamps and branding irons: fir green only."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 22.1174 pt #2f4f3a"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.62644 pt fett Sperrung 180 #2f4f3a"
+   ],
+   "source": [
+    "HOFLADEN · FAMILIE GERBER"
+   ],
+   "translation": [
+    "FARM SHOP · GERBER FAMILY"
+   ]
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Symbol only"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Die Glocke ohne Schrift für Etiketten und Profilbild."
+   ],
+   "translation": [
+    "The bell without lettering for labels and profiles."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Minimum size 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/175/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Kleinste Höhe mit Wortmarke und Zusatz."
+   ],
+   "translation": [
+    "Smallest height with wordmark and descriptor."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/203/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 7.37247 pt #2f4f3a"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/204/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 2.20881 pt fett Sperrung 180 #c8412e"
+   ],
+   "source": [
+    "HOFLADEN · FAMILIE GERBER"
+   ],
+   "translation": [
+    "FARM SHOP · GERBER FAMILY"
+   ]
+  },
+  {
+   "key": "text/209/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #6b6a55"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/213/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Clear space"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/214/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, der Durchmesser des Klöppels."
+   ],
+   "translation": [
+    "Keep x clear all round: the clapper’s diameter."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/242/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 17.5096 pt #2f4f3a"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/243/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 5.24594 pt fett Sperrung 180 #c8412e"
+   ],
+   "source": [
+    "HOFLADEN · FAMILIE GERBER"
+   ],
+   "translation": [
+    "FARM SHOP · GERBER FAMILY"
+   ]
+  },
+  {
+   "key": "text/248/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #b0846a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #b0846a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/252/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #b0846a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/254/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 6.5 pt #b0846a"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/258/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Anwendung Jutebeutel"
+   ],
+   "translation": [
+    "Application: jute bag"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/259/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Siebdruck in einer Farbe auf Naturjute."
+   ],
+   "translation": [
+    "Single-colour screen print on natural jute."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/309/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 14.2842 pt #2f4f3a"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/310/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 4.27958 pt fett Sperrung 180 #2f4f3a"
+   ],
+   "source": [
+    "HOFLADEN · FAMILIE GERBER"
+   ],
+   "translation": [
+    "FARM SHOP · GERBER FAMILY"
+   ]
+  },
+  {
+   "key": "text/315/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.5 pt fett #22342a"
+   ],
+   "source": [
+    "Anwendung Hofschild"
+   ],
+   "translation": [
+    "Application: farm sign"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/316/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Cabin 7.5 pt #6b6a55"
+   ],
+   "source": [
+    "Holztafel an der Einfahrt, 120 × 70 cm."
+   ],
+   "translation": [
+    "Wooden board at the entrance, 120 × 70 cm."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/350/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Schild Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Basteleur 16.8952 pt #ebddbf"
+   ],
+   "source": [
+    "Sonnmatt"
+   ],
+   "translation": [
+    "Sonnmatt"
+   ]
+  },
+  {
+   "key": "text/351/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Schild Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 8.2 pt fett #f08a72"
+   ],
+   "source": [
+    "Hofladen"
+   ],
+   "translation": [
+    "Farm shop"
+   ]
+  },
+  {
+   "key": "text/352/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Schild Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Cabin 5.4 pt #ebddbf"
+   ],
+   "source": [
+    "Täglich offen, Selbstbedienung"
+   ],
+   "translation": [
+    "Open daily, self-service"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Primary logo",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Paper background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Page label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Draft",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Header rule",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Heading concept",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Text concept",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Heading use",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Text use",
+   "info": "Text"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Riemen",
+   "kind": "name",
+   "page": 1,
+   "source": "Riemen",
+   "translation": "Strap",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Stickerei",
+   "kind": "name",
+   "page": 1,
+   "source": "Stickerei",
+   "translation": "Embroidery",
+   "info": "Ellipse (48×)"
+  },
+  {
+   "key": "name/Öse",
+   "kind": "name",
+   "page": 1,
+   "source": "Öse",
+   "translation": "Loop",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Glocke",
+   "kind": "name",
+   "page": 1,
+   "source": "Glocke",
+   "translation": "Bell",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Landschaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Landschaft",
+   "translation": "Landscape",
+   "info": "SuperClip (8×)"
+  },
+  {
+   "key": "name/Fenster",
+   "kind": "name",
+   "page": 1,
+   "source": "Fenster",
+   "translation": "Window",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Himmel",
+   "kind": "name",
+   "page": 1,
+   "source": "Himmel",
+   "translation": "Sky",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Apfel",
+   "kind": "name",
+   "page": 1,
+   "source": "Apfel",
+   "translation": "Apple",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Glanz",
+   "kind": "name",
+   "page": 1,
+   "source": "Glanz",
+   "translation": "Highlight",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Stiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stiel",
+   "translation": "Stem",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Leaf",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Hügel hinten",
+   "kind": "name",
+   "page": 1,
+   "source": "Hügel hinten",
+   "translation": "Back hill",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Schnitt",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnitt",
+   "translation": "Carving line",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "name/Hügel vorne",
+   "kind": "name",
+   "page": 1,
+   "source": "Hügel vorne",
+   "translation": "Front hill",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Furche",
+   "kind": "name",
+   "page": 1,
+   "source": "Furche",
+   "translation": "Furrow",
+   "info": "Kurve (40×)"
+  },
+  {
+   "key": "name/Klöppel",
+   "kind": "name",
+   "page": 1,
+   "source": "Klöppel",
+   "translation": "Clapper",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Wortmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wortmarke",
+   "translation": "Wordmark",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descriptor",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Heading colours",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Tannengrün",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Tannengrün",
+   "translation": "Colour fir green",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Tannengrün",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Tannengrün",
+   "translation": "Swatch fir green",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Colour name",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Tannengrün",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Tannengrün",
+   "translation": "Colour values fir green",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Tomatenrot",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Tomatenrot",
+   "translation": "Colour tomato red",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Tomatenrot",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Tomatenrot",
+   "translation": "Swatch tomato red",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Tomatenrot",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Tomatenrot",
+   "translation": "Colour values tomato red",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Kraftpapier",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Kraftpapier",
+   "translation": "Colour kraft paper",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Kraftpapier",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Kraftpapier",
+   "translation": "Swatch kraft paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Kraftpapier",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Kraftpapier",
+   "translation": "Colour values kraft paper",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Heading typefaces",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Basteleur",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Basteleur",
+   "translation": "Typeface Basteleur",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Type sample",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Typeface name",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Usage",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Cabin",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Cabin",
+   "translation": "Typeface Cabin",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Variants",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variant reversed",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Tile reversed",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Tile title",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Tile description",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variant single colour",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Tile single colour",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variant symbol",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Tile symbol",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variant minimum size",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Tile minimum size",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Dimension",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Dimension label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variant clear space",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Tile clear space",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Clear space",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Clear space frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Logo box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Dimension x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante Jutebeutel",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Jutebeutel",
+   "translation": "Variant jute bag",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Jutebeutel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Jutebeutel",
+   "translation": "Tile jute bag",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Jutebeutel",
+   "kind": "name",
+   "page": 2,
+   "source": "Jutebeutel",
+   "translation": "Jute bag",
+   "info": "Gruppe, Rechteck (2×)"
+  },
+  {
+   "key": "name/Henkel links",
+   "kind": "name",
+   "page": 2,
+   "source": "Henkel links",
+   "translation": "Handle left",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Henkel rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Henkel rechts",
+   "translation": "Handle right",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Gewebe",
+   "kind": "name",
+   "page": 2,
+   "source": "Gewebe",
+   "translation": "Weave",
+   "info": "Kurve (19×)"
+  },
+  {
+   "key": "name/Variante Hofschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Hofschild",
+   "translation": "Variant farm sign",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Hofschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Hofschild",
+   "translation": "Tile farm sign",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Hofschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Hofschild",
+   "translation": "Farm sign",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Pfosten links",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfosten links",
+   "translation": "Post left",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Pfosten rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfosten rechts",
+   "translation": "Post right",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Wiese",
+   "kind": "name",
+   "page": 2,
+   "source": "Wiese",
+   "translation": "Meadow",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schild",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild",
+   "translation": "Sign board",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Brettfuge",
+   "kind": "name",
+   "page": 2,
+   "source": "Brettfuge",
+   "translation": "Board joint",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schild Wortmarke",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Wortmarke",
+   "translation": "Sign wordmark",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schild Zusatz",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Zusatz",
+   "translation": "Sign descriptor",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schild Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Schild Text",
+   "translation": "Sign text",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Header label"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Header title"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Tile heading"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Tile text"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Colour values"
+  }
+ ]
+}

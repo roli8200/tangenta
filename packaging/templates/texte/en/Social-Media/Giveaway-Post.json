@@ -1,0 +1,525 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Gewinnspiel-Beitrag.vte",
+  "sourceHash": "608e7e4f84ee7342",
+  "language": "en",
+  "title": {
+    "source": "Gewinnspiel-Beitrag – Ankündigung und Gewinner",
+    "translation": "Giveaway post – Announcement and winner"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 27 pt fett #ffd23f"
+      ],
+      "source": [
+        "1000 Follower – danke!"
+      ],
+      "translation": [
+        "1,000 followers – thank you!"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 105 pt #ffffff"
+      ],
+      "source": [
+        "GEWINNSPIEL"
+      ],
+      "translation": [
+        "GIVEAWAY"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 28.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Zu gewinnen: Geschenkbox im Wert von CHF 150.–"
+      ],
+      "translation": [
+        "Win a gift box worth CHF 150"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Schritt Text",
+      "info": "Mengentext 67.7333×29.1042 mm",
+      "runs": [
+        "Cabin 25.5 pt fett #3b1470"
+      ],
+      "source": [
+        "Beitrag liken"
+      ],
+      "translation": [
+        "Like this post"
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Schritt Text",
+      "info": "Mengentext 67.7333×29.1042 mm",
+      "runs": [
+        "Cabin 25.5 pt fett #3b1470"
+      ],
+      "source": [
+        "Eine Person markieren"
+      ],
+      "translation": [
+        "Tag someone"
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Schritt Text",
+      "info": "Mengentext 67.7333×29.1042 mm",
+      "runs": [
+        "Cabin 25.5 pt fett #3b1470"
+      ],
+      "source": [
+        "Unserem Konto folgen"
+      ],
+      "translation": [
+        "Follow our account"
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Teilnahmeschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 27 pt fett #ffffff"
+      ],
+      "source": [
+        "Teilnahme bis Sonntag, 20 Uhr"
+      ],
+      "translation": [
+        "Enter by Sunday, 8 pm"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ankündigung",
+      "object": "Bedingungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 19.5 pt #ffffff"
+      ],
+      "source": [
+        "Teilnahmebedingungen im Profil  ·  Keine Barauszahlung"
+      ],
+      "translation": [
+        "Terms and conditions in our profile  ·  No cash alternative"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 78 pt #ffffff"
+      ],
+      "source": [
+        "UND GEWONNEN"
+      ],
+      "translation": [
+        "AND THE WINNER"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 78 pt #ffd23f"
+      ],
+      "source": [
+        "HAT …"
+      ],
+      "translation": [
+        "IS …"
+      ]
+    },
+    {
+      "key": "text/147/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Platzhalter Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 48 pt #7b2ff7"
+      ],
+      "source": [
+        "FOTO"
+      ],
+      "translation": [
+        "PHOTO"
+      ]
+    },
+    {
+      "key": "text/148/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Platzhalter Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 22.5 pt #7b2ff7"
+      ],
+      "source": [
+        "hier einfügen"
+      ],
+      "translation": [
+        "insert here"
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Benutzername",
+      "info": "Grafiktext",
+      "runs": [
+        "Luckiest Guy 46.5 pt #ffffff"
+      ],
+      "source": [
+        "@benutzername"
+      ],
+      "translation": [
+        "@username"
+      ]
+    },
+    {
+      "key": "text/151/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Glückwunsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Cabin 40.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Herzlichen Glückwunsch!"
+      ],
+      "translation": [
+        "Congratulations!"
+      ]
+    },
+    {
+      "key": "text/152/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Gewinner",
+      "object": "Text",
+      "info": "Mengentext 206.375×42.3333 mm",
+      "runs": [
+        "Cabin 24 pt #ffffff"
+      ],
+      "source": [
+        "Bitte melde dich innert 48 Stunden per Direktnachricht. Danke allen fürs Mitmachen!"
+      ],
+      "translation": [
+        "Please send us a direct message within 48 hours. Thanks to everyone for taking part!"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ankündigung",
+      "kind": "name",
+      "page": 1,
+      "source": "Ankündigung",
+      "translation": "Announcement",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Sonne",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonne",
+      "translation": "Sun",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Sonne Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Sonne Ring",
+      "translation": "Sun ring",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Konfetti",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti",
+      "translation": "Confetti",
+      "info": "Gruppe, Ellipse, Kurve, Rechteck (112×)"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Label",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Label text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Foto Geschenk",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Geschenk",
+      "translation": "Gift photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Band Preis",
+      "translation": "Prize banner",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Price",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Schritt",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Schritt",
+      "translation": "Step card",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Nummer Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Kreis",
+      "translation": "Number circle",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Number",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Schritt Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritt Text",
+      "translation": "Step text",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Teilnahmeschluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Teilnahmeschluss",
+      "translation": "Entry deadline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bedingungen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bedingungen",
+      "translation": "Conditions",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gewinner",
+      "kind": "name",
+      "page": 2,
+      "source": "Gewinner",
+      "translation": "Winner",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel Zeile 2",
+      "translation": "Title line 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Platzhalter Foto",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter Foto",
+      "translation": "Photo placeholder",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Platzhalter Ring",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter Ring",
+      "translation": "Placeholder ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Platzhalter Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter Text",
+      "translation": "Placeholder text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Platzhalter Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Platzhalter Hinweis",
+      "translation": "Placeholder note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Feld Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Name",
+      "translation": "Name box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Benutzername",
+      "kind": "name",
+      "page": 2,
+      "source": "Benutzername",
+      "translation": "Username",
+      "info": "Text"
+    },
+    {
+      "key": "name/Glückwunsch",
+      "kind": "name",
+      "page": 2,
+      "source": "Glückwunsch",
+      "translation": "Congratulations",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Nummer",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Nummer",
+      "translation": "Number"
+    },
+    {
+      "key": "style/paragraph/Schritt Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Schritt Text",
+      "translation": "Step text"
+    }
+  ]
+}

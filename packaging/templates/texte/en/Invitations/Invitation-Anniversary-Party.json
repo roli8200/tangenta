@@ -1,0 +1,561 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Jubilaeumsfest.vte",
+  "sourceHash": "8a89254a20f316f6",
+  "language": "en",
+  "title": {
+    "source": "Einladung Jubiläumsfest",
+    "translation": "Anniversary party invitation"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7 pt fett Sperrung 120 #D9A441"
+      ],
+      "source": [
+        "EINLADUNG ZUM"
+      ],
+      "translation": [
+        "YOU’RE INVITED TO OUR"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 23 pt #FFFFFF"
+      ],
+      "source": [
+        "Jubiläumsfest"
+      ],
+      "translation": [
+        "Anniversary Party"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.2 pt #C9D3E3"
+      ],
+      "source": [
+        "Samstag, 19. Juni 2027 · ab 17 Uhr · Festzelt beim Schulhaus"
+      ],
+      "translation": [
+        "Saturday, 19 June 2027 · from 5 pm · Festival tent by the school"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.5 pt fett Sperrung 100 #D9A441"
+      ],
+      "source": [
+        "JAHRE"
+      ],
+      "translation": [
+        "YEARS"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 5.8 pt #FFFFFF"
+      ],
+      "source": [
+        "Musikgesellschaft"
+      ],
+      "translation": [
+        "Brass Band"
+      ]
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 5.8 pt #FFFFFF"
+      ],
+      "source": [
+        "Talwiese"
+      ],
+      "translation": [
+        "Talwiese"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 17 pt #1F3352"
+      ],
+      "source": [
+        "{Anrede} {Vorname},"
+      ],
+      "translation": [
+        "{Greeting} {FirstName},"
+      ],
+      "placeholders": [
+        "{Anrede}",
+        "{Vorname}"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Text",
+      "info": "Mengentext 63×24 mm",
+      "runs": [
+        "Lato 7.3 pt #2B2B2B"
+      ],
+      "source": [
+        "seit 50 Jahren spielt die Musikgesellschaft in Talwiese – an Dorffesten, Hochzeiten und Ständchen. Das möchten wir mit dir feiern: mit Jubiläumskonzert, Festessen und Tanz bis in die Nacht."
+      ],
+      "translation": [
+        "For 50 years, the Talwiese Brass Band has played at village fêtes, weddings and serenades. We’d love to celebrate with you: with an anniversary concert, a festive dinner and dancing into the night."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wann",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.3 pt fett #1F3352"
+      ],
+      "source": [
+        "Samstag, 19. Juni 2027, ab 17 Uhr"
+      ],
+      "translation": [
+        "Saturday, 19 June 2027, from 5 pm"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Wo",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 7.3 pt #2B2B2B"
+      ],
+      "source": [
+        "Festzelt beim Schulhaus Talwiese"
+      ],
+      "translation": [
+        "Festival tent by Talwiese school"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Platz",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8 pt fett #1F3352"
+      ],
+      "source": [
+        "Dein Platz: Tisch {Tisch}"
+      ],
+      "translation": [
+        "Your seat: table {Table}"
+      ],
+      "placeholders": [
+        "{Tisch}"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Anmeldung",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 6.6 pt #6B6660"
+      ],
+      "source": [
+        "Bitte melde dich bis am 15. Mai 2027 an."
+      ],
+      "translation": [
+        "Please let us know by 15 May 2027."
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 13 pt #1F3352"
+      ],
+      "source": [
+        "Deine Musikgesellschaft Talwiese"
+      ],
+      "translation": [
+        "Your Talwiese Brass Band"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Signet Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 5.2 pt fett Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "JAHRE"
+      ],
+      "translation": [
+        "YEARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt #2B2B2B"
+      ],
+      "source": [
+        "{Vorname} {Name}"
+      ],
+      "translation": [
+        "{FirstName} {LastName}"
+      ],
+      "placeholders": [
+        "{Vorname}",
+        "{Name}"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt #2B2B2B"
+      ],
+      "source": [
+        "{Strasse}"
+      ],
+      "translation": [
+        "{Street}"
+      ],
+      "placeholders": [
+        "{Strasse}"
+      ]
+    },
+    {
+      "key": "text/27/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt #2B2B2B"
+      ],
+      "source": [
+        "{PLZ} {Ort}"
+      ],
+      "translation": [
+        "{Postcode} {Town}"
+      ],
+      "placeholders": [
+        "{PLZ}",
+        "{Ort}"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Foto Festbühne",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Festbühne",
+      "translation": "Stage photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Strip",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/50",
+      "kind": "name",
+      "page": 1,
+      "source": "50",
+      "translation": "50",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahre",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahre",
+      "translation": "Years",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Club",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 2,
+      "source": "Papier",
+      "translation": "Paper",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Greeting",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wann",
+      "kind": "name",
+      "page": 2,
+      "source": "Wann",
+      "translation": "When",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wo",
+      "kind": "name",
+      "page": 2,
+      "source": "Wo",
+      "translation": "Where",
+      "info": "Text"
+    },
+    {
+      "key": "name/Platz Grund",
+      "kind": "name",
+      "page": 2,
+      "source": "Platz Grund",
+      "translation": "Seat background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Platz",
+      "kind": "name",
+      "page": 2,
+      "source": "Platz",
+      "translation": "Seat",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anmeldung",
+      "kind": "name",
+      "page": 2,
+      "source": "Anmeldung",
+      "translation": "Registration",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift",
+      "translation": "Signature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mittellinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Mittellinie",
+      "translation": "Centre line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Signet Rand",
+      "kind": "name",
+      "page": 2,
+      "source": "Signet Rand",
+      "translation": "Badge border",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Signet",
+      "kind": "name",
+      "page": 2,
+      "source": "Signet",
+      "translation": "Badge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Signet Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Signet Zahl",
+      "translation": "Badge number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Signet Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Signet Text",
+      "translation": "Badge text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "names/Adresslinie {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Adresslinie {}",
+      "translation": "Address line {}",
+      "info": "Namensmuster für 3 Objekte (Adresslinie 1 … Adresslinie 3); {} = Nummer/Datum"
+    }
+  ]
+}

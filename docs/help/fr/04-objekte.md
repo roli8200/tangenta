@@ -19,6 +19,19 @@ Sous **Édition > Tout sélectionner**, vous trouvez aussi **Texte** (tous les o
 
 La barre d'état indique ce qui est sélectionné. Les objets verrouillés affichent de petits cadenas au lieu des poignées.
 
+### Rechercher des objets {#dlg-find-objects}
+
+**Édition > Rechercher et remplacer > Rechercher des objets …** sélectionne tous les objets de la page qui correspondent aux critères :
+
+| Champ | Effet |
+|---|---|
+| **Type :** | **Tous les types**, **Rectangles**, **Ellipses**, **Polygones et étoiles**, **Courbes**, **Texte**, **Images**, **Groupes**, **Tableaux** ou **Clones et symboles** |
+| **Le nom contient :** | uniquement les objets dont le nom (Gestionnaire d'objets) contient ce texte ; les majuscules et les minuscules ne comptent pas |
+| **Même remplissage que l'objet sélectionné** | uniquement les objets ayant exactement le même remplissage que l'objet sélectionné en premier |
+| **Même contour que l'objet sélectionné** | la même chose pour la couleur et la largeur du contour |
+
+**Sélectionner** remplace la sélection par les objets trouvés ; la barre d'état indique combien d'objets ont été trouvés. Pour les deux conditions « Même … », sélectionnez d'abord un objet de référence.
+
 ## Transformer
 
 <!-- Image: selection in scale mode and in rotate/skew mode -->
@@ -70,7 +83,7 @@ Un nouveau clic revient à la mise à l'échelle. Vous pouvez aussi saisir l'ang
 | `Space` pendant le glissement | dépose immédiatement une copie à la position actuelle, et vous continuez à faire glisser |
 | glisser avec le bouton droit de la souris | au relâchement, un menu demande : **Déplacer ici**, **Copier ici**, **Copier le remplissage ici**, **Copier le contour ici**, **Copier toutes les propriétés ici**, **SuperClip à l'intérieur** |
 
-### Dupliquer
+### Dupliquer {#dlg-duplicate}
 
 | Commande | Touche | Effet |
 |---|---|---|
@@ -80,6 +93,8 @@ Un nouveau clic revient à la mise à l'échelle. Vous pouvez aussi saisir l'ang
 | **Édition > Répéter** | `Ctrl+R` | répète la dernière commande sur la sélection actuelle |
 
 Définissez la distance de duplication dans la barre de propriétés lorsque rien n'est sélectionné (**Distance de duplication horizontale**, **Distance de duplication verticale**).
+
+Dans la boîte de dialogue **Duplication multiple**, saisissez le **Nombre de copies :** ainsi que le **Décalage horizontal :** et le **Décalage vertical :** ; chaque copie est décalée de cette valeur par rapport à la précédente. Pour des grilles de nombreuses copies (carrelages, motifs), les [clones en mosaïque](07-effekte.md#dlg-tiled-clones) conviennent aussi ; pour des cartes de visite sur une feuille d'impression, utilisez l'[imposition](12-dateien.md#dlg-imposition).
 
 [Vidéo : L'outil Sélecteur – mettre à l'échelle, miroir, rotation, inclinaison, dupliquer](https://www.youtube.com/watch?v=NiArYGaMrtI)
 
@@ -135,13 +150,13 @@ Pour les cas les plus courants, il existe sous **Disposition > Aligner et distri
 
 La référence est l'**objet sélectionné en dernier** (dans l'ordre où vous avez cliqué). Si vous avez sélectionné avec un cadre, il s'agit de l'objet en haut à gauche. Un objet seul s'aligne sur la page.
 
-### Boîte de dialogue Aligner et distribuer
+### Boîte de dialogue Aligner et distribuer {#dlg-align}
 
 **Disposition > Aligner et distribuer > Aligner et distribuer …** (`Ctrl+Shift+A`, également disponible sous forme de bouton dans la barre de propriétés lorsque plusieurs objets sont sélectionnés) ouvre une fenêtre avec deux onglets. Elle reste ouverte ; **Appliquer** agit toujours sur la sélection actuelle.
 
 ![Boîte de dialogue Aligner et distribuer, onglet Aligner](img/dlg-align.png)
 
-- Onglet **Aligner** : **Gauche**, **Centré** ou **Droite** et **Haut**, **Milieu** ou **Bas**. Sous **Aligner les objets sur :**, choisissez la référence : **Objets actifs**, **Bord de la page**, **Centre de la page**, **Grille** ou **Point spécifié** (avec x et y en mm). Le texte est aligné selon son cadre de délimitation.
+- Onglet **Aligner** : **Gauche**, **Centré** ou **Droite** et **Haut**, **Milieu** ou **Bas**. Sous **Aligner les objets sur :**, choisissez la référence : **Objets actifs**, **Bord de la page**, **Centre de la page**, **Grille** ou **Point spécifié** (avec x et y en mm). **Pour le texte :** est réglé sur **Cadre de sélection** : le texte est aligné selon son cadre de délimitation.
 - Onglet **Distribuer** : horizontalement **Gauche**, **Centré**, **Espacement**, **Droite**, verticalement **Haut**, **Milieu**, **Espacement**, **Bas**. **Espacement** crée des intervalles égaux entre les objets. Sous **Distribuer sur**, choisissez **Étendue de la sélection** (entre les objets les plus éloignés) ou **Étendue de la page** (sur toute la page).
 
 ## Grouper et combiner

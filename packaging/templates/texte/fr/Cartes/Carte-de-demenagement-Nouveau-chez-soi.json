@@ -1,0 +1,536 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Umzugskarte-Neues-Zuhause.vte",
+  "sourceHash": "0d08cfb25ec194ad",
+  "language": "fr",
+  "title": {
+    "source": "Umzugskarte «Wir sind umgezogen»",
+    "translation": "Carte de déménagement « Nous avons déménagé »"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans SemiBold 6.8 pt Sperrung 260 #C4683F"
+      ],
+      "source": [
+        "NEUE ADRESSE · NEUES GLÜCK"
+      ],
+      "translation": [
+        "NOUVEAU NID · NOUVEAU DÉPART"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Marck Script 36 pt #2F5D62"
+      ],
+      "source": [
+        "Wir sind"
+      ],
+      "translation": [
+        "Nous avons"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Marck Script 36 pt #2F5D62"
+      ],
+      "source": [
+        "umgezogen!"
+      ],
+      "translation": [
+        "déménagé !"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans SemiBold 8.5 pt #2B3436"
+      ],
+      "source": [
+        "Familie Brunner-Keller"
+      ],
+      "translation": [
+        "Famille Rochat-Meylan"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Marck Script 17 pt #C4683F"
+      ],
+      "source": [
+        "Ab sofort findet ihr uns hier:"
+      ],
+      "translation": [
+        "Notre nouvelle adresse :"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Neue Adresse",
+      "info": "Mengentext 70×26 mm",
+      "runs": [
+        "Work Sans 9.5 pt fett #2B3436"
+      ],
+      "source": [
+        "Sandra, Luca & Mia Brunner-Keller"
+      ],
+      "translation": [
+        "Sophie, Luc & Mia Rochat-Meylan"
+      ],
+      "style": "Adresse fett"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Neue Adresse",
+      "info": "Mengentext 70×26 mm",
+      "runs": [
+        "Work Sans 9.5 pt #2B3436"
+      ],
+      "source": [
+        "Lindenhofweg 14"
+      ],
+      "translation": [
+        "Chemin des Vignes 14"
+      ],
+      "style": "Adresse"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Neue Adresse",
+      "info": "Mengentext 70×26 mm",
+      "runs": [
+        "Work Sans 9.5 pt #2B3436"
+      ],
+      "source": [
+        "8634 Wiesenau"
+      ],
+      "translation": [
+        "1095 Lutry"
+      ],
+      "style": "Adresse"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Mengentext 70×12 mm",
+      "runs": [
+        "Work Sans 7.5 pt #7C8688",
+        "Work Sans 7.5 pt #2B3436",
+        "Work Sans 7.5 pt #7C8688",
+        "Work Sans 7.5 pt #2B3436"
+      ],
+      "source": [
+        "Tel. ",
+        "079 555 41 28",
+        "   ·   ",
+        "familie.brunner@mailpost.ch"
+      ],
+      "translation": [
+        "Tél. ",
+        "079 555 41 28",
+        "   ·   ",
+        "famille.rochat@mailpost.ch"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Einladung Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 7 pt fett Sperrung 240 #2F5D62"
+      ],
+      "source": [
+        "HAUSEINWEIHUNG"
+      ],
+      "translation": [
+        "PENDAISON DE CRÉMAILLÈRE"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Einladung Text",
+      "info": "Mengentext 59×17 mm",
+      "runs": [
+        "Work Sans 7.5 pt #2B3436"
+      ],
+      "source": [
+        "Kommt vorbei auf einen Apéro: Samstag, 19. Juni, ab 17 Uhr. Wir freuen uns auf euch – Anmeldung bis 9. Juni."
+      ],
+      "translation": [
+        "Venez prendre l’apéro : samedi 19 juin, dès 17 h. Nous nous réjouissons de vous voir – inscription d’ici au 9 juin."
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Marck Script 13 pt #2F5D62"
+      ],
+      "source": [
+        "Herzlich, Sandra, Luca & Mia"
+      ],
+      "translation": [
+        "Amitiés, Sophie, Luc & Mia"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Briefmarke Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 6 pt #B9AE99"
+      ],
+      "source": [
+        "Marke"
+      ],
+      "translation": [
+        "Timbre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Empfänger",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #2B3436"
+      ],
+      "source": [
+        "Familie Muster"
+      ],
+      "translation": [
+        "Famille Exemple"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Empfänger Strasse",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #2B3436"
+      ],
+      "source": [
+        "Beispielstrasse 1"
+      ],
+      "translation": [
+        "Rue de l’Exemple 1"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Empfänger Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 9 pt #2B3436"
+      ],
+      "source": [
+        "0000 Ort"
+      ],
+      "translation": [
+        "0000 Localité"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Illustration Umzug",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Umzug",
+      "translation": "Illustration déménagement",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Aufhellung",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufhellung",
+      "translation": "Éclaircissement",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Ligne d’en-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zierlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierlinie",
+      "translation": "Filet décoratif",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 2,
+      "source": "Fussband",
+      "translation": "Bande de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Neue Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Neue Adresse",
+      "translation": "Nouvelle adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einladungskasten",
+      "kind": "name",
+      "page": 2,
+      "source": "Einladungskasten",
+      "translation": "Encadré invitation",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Einladung Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Einladung Titel",
+      "translation": "Titre invitation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einladung Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Einladung Text",
+      "translation": "Texte invitation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Salutation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Briefmarke",
+      "kind": "name",
+      "page": 2,
+      "source": "Briefmarke",
+      "translation": "Timbre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Briefmarke Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Briefmarke Text",
+      "translation": "Texte timbre",
+      "info": "Text"
+    },
+    {
+      "key": "names/Anschriftlinie {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Anschriftlinie {}",
+      "translation": "Ligne d’adresse {}",
+      "info": "Namensmuster für 4 Objekte (Anschriftlinie 1 … Anschriftlinie 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Empfänger",
+      "kind": "name",
+      "page": 2,
+      "source": "Empfänger",
+      "translation": "Destinataire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfänger Strasse",
+      "kind": "name",
+      "page": 2,
+      "source": "Empfänger Strasse",
+      "translation": "Rue destinataire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Empfänger Ort",
+      "kind": "name",
+      "page": 2,
+      "source": "Empfänger Ort",
+      "translation": "Localité destinataire",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Adresse fett",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Adresse fett",
+      "translation": "Adresse gras"
+    },
+    {
+      "key": "style/paragraph/Adresse",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Adresse",
+      "translation": "Adresse"
+    }
+  ]
+}

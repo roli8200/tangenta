@@ -20,6 +20,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QProgressDialog>
+#include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QRawFont>
@@ -221,10 +222,15 @@ FontInstallDialog::FontInstallDialog(QWidget* parent) : QDialog(parent), m_folde
     all->setObjectName(QStringLiteral("fontsAll"));
     auto* none = new QPushButton(tr("Keine"), this);
     none->setObjectName(QStringLiteral("fontsNone"));
+    // Empfohlen: dieselbe Liste wie im Setup (packaging/fonts/fonts-recommended.json)
+    auto* recommendedButton = new QPushButton(tr("Empfohlen"), this);
+    recommendedButton->setObjectName(QStringLiteral("fontsRecommended"));
+    recommendedButton->setToolTip(tr("Rund 30 beliebte Familien aus allen Kategorien"));
     auto* reset = new QPushButton(tr("Wie installiert"), this);
     reset->setToolTip(tr("Haken wieder so setzen, wie die Schriften jetzt installiert sind"));
     quick->addWidget(all);
     quick->addWidget(none);
+    quick->addWidget(recommendedButton);
     quick->addWidget(reset);
     quick->addSpacing(24);
     m_allUsers = new QRadioButton(tr("Für alle Benutzer dieses Computers"), this);
@@ -266,6 +272,7 @@ FontInstallDialog::FontInstallDialog(QWidget* parent) : QDialog(parent), m_folde
     connect(m_sampleSize, &QSpinBox::valueChanged, this, [this] { showPreview(); });
     connect(all, &QPushButton::clicked, this, [this] { setAll(true); });
     connect(none, &QPushButton::clicked, this, [this] { setAll(false); });
+    connect(recommendedButton, &QPushButton::clicked, this, [this] { setRecommended(); });
     connect(reset, &QPushButton::clicked, this, [this] { fill(); });
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     connect(buttons, &QDialogButtonBox::accepted, this, [this] {
@@ -364,6 +371,49 @@ void FontInstallDialog::setAll(bool checked)
     }
     m_filling = false;
     updateStatus();
+}
+
+void FontInstallDialog::setRecommended()
+{
+    const QStringList names = recommended();
+    m_filling = true;
+    for (int c = 0; c < m_tree->topLevelItemCount(); ++c) {
+        QTreeWidgetItem* cat = m_tree->topLevelItem(c);
+        for (int i = 0; i < cat->childCount(); ++i)
+            if (cat->child(i)->flags() & Qt::ItemIsUserCheckable)
+                cat->child(i)->setCheckState(ColName, names.contains(cat->child(i)->text(ColName), Qt::CaseInsensitive) ? Qt::Checked : Qt::Unchecked);
+    }
+    m_filling = false;
+    updateStatus();
+}
+
+void FontInstallDialog::showSetupHint(QWidget* parent)
+{
+    // Windows-Setup ab 0.95: die Schriften liegen nicht mehr im Programmordner, das Setup installiert und entfernt sie
+    QMessageBox box(QMessageBox::Information, tr("Schriften installieren"),
+                    tr("Die mitgelieferten Schriften installiert und entfernt das Setup von TANGENTA.\n\n"
+                       "Öffnen Sie Einstellungen › Apps › TANGENTA › Ändern und wählen Sie im Register «Fonts», welche Schriften "
+                       "Windows für alle Programme bereitstellt."),
+                    QMessageBox::Close, parent);
+    QPushButton* open = nullptr;
+    const QString setup = setupProgram();
+    if (!setup.isEmpty())
+        open = box.addButton(tr("Setup öffnen"), QMessageBox::AcceptRole);
+    box.exec();
+    if (open && box.clickedButton() == open)
+        QProcess::startDetached(setup, {QStringLiteral("--modify")});
+}
+
+QString FontInstallDialog::setupProgram()
+{
+#ifdef Q_OS_WIN
+    // Vom Setup abgelegt (Zwischenspeicher für «Ändern» in «Apps»)
+    const QDir cache(qEnvironmentVariable("ProgramData", QStringLiteral("C:/ProgramData")) + QStringLiteral("/TANGENTA-Setup"));
+    const QStringList found = cache.entryList({QStringLiteral("TANGENTA-*-setup.exe")}, QDir::Files, QDir::Time);
+    if (!found.isEmpty())
+        return cache.filePath(found.first());
+#endif
+    return {};
 }
 
 bool FontInstallDialog::forAllUsers() const { return m_allUsers->isVisible() ? m_allUsers->isChecked() : false; }

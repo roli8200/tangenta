@@ -1,0 +1,912 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Messewand-Solarenergie.vte",
+ "sourceHash": "94de2988a66cf389",
+ "language": "it",
+ "title": {
+  "source": "Messewand – Solarenergie (3 Paneele)",
+  "translation": "Parete fieristica – Energia solare (3 pannelli)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Marke",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 230 pt fett Sperrung 40 #ffffff"
+   ],
+   "source": [
+    "SONNBÜHL"
+   ],
+   "translation": [
+    "SOLATIO"
+   ],
+   "style": "Marke"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Marke Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 120 pt Sperrung 40 #ffffff"
+   ],
+   "source": [
+    "Solar AG"
+   ],
+   "translation": [
+    "Solare SA"
+   ],
+   "style": "Marke Zusatz"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kernbotschaft 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 360 pt fett #123a5a"
+   ],
+   "source": [
+    "Ihr Dach"
+   ],
+   "translation": [
+    "Il tetto"
+   ],
+   "style": "Kernbotschaft"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kernbotschaft 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 360 pt fett #123a5a"
+   ],
+   "source": [
+    "kann mehr."
+   ],
+   "translation": [
+    "rende di più."
+   ],
+   "style": "Kernbotschaft"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Unterzeile",
+   "info": "Mengentext 740×170 mm",
+   "runs": [
+    "Red Hat Display 82 pt #22313f"
+   ],
+   "source": [
+    "Solarstrom vom eigenen Dach – geplant, gebaut und betreut aus einer Hand."
+   ],
+   "translation": [
+    "Energia solare dal vostro tetto – progettata, installata e seguita da un unico team."
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kennzahl Text",
+   "info": "Mengentext 330×250 mm",
+   "runs": [
+    "Red Hat Display 82 pt #22313f"
+   ],
+   "source": [
+    "Solaranlagen in der Region seit 2011"
+   ],
+   "translation": [
+    "impianti solari nella regione dal 2011"
+   ],
+   "style": "Kennzahl Text"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Rubrik Vorteile",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 72 pt fett Sperrung 200 #4aa3df"
+   ],
+   "source": [
+    "IHRE VORTEILE"
+   ],
+   "translation": [
+    "I VOSTRI VANTAGGI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Vorteil Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 96 pt fett #123a5a"
+   ],
+   "source": [
+    "Stromkosten senken"
+   ],
+   "translation": [
+    "Meno costi di corrente"
+   ],
+   "style": "Vorteil Titel"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Vorteil Text",
+   "info": "Mengentext 620×85 mm",
+   "runs": [
+    "Red Hat Display 70 pt #22313f"
+   ],
+   "source": [
+    "Bis zu 70 % des eigenen Strombedarfs selbst erzeugen."
+   ],
+   "translation": [
+    "Produrre da sé fino al 70 % della propria corrente."
+   ],
+   "style": "Vorteil Text"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Vorteil Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 96 pt fett #123a5a"
+   ],
+   "source": [
+    "Förderung inklusive"
+   ],
+   "translation": [
+    "Incentivi inclusi"
+   ],
+   "style": "Vorteil Titel"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Vorteil Text",
+   "info": "Mengentext 620×85 mm",
+   "runs": [
+    "Red Hat Display 70 pt #22313f"
+   ],
+   "source": [
+    "Wir klären Fördergelder und reichen alle Gesuche ein."
+   ],
+   "translation": [
+    "Verifichiamo gli incentivi e inoltriamo tutte le domande."
+   ],
+   "style": "Vorteil Text"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Vorteil Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 96 pt fett #123a5a"
+   ],
+   "source": [
+    "Alles aus einer Hand"
+   ],
+   "translation": [
+    "Tutto da un unico partner"
+   ],
+   "style": "Vorteil Titel"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Vorteil Text",
+   "info": "Mengentext 620×85 mm",
+   "runs": [
+    "Red Hat Display 70 pt #22313f"
+   ],
+   "source": [
+    "Planung, Montage und Wartung aus der Region."
+   ],
+   "translation": [
+    "Progettazione, montaggio e manutenzione nella regione."
+   ],
+   "style": "Vorteil Text"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Rubrik Beratung",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 72 pt fett Sperrung 200 #4aa3df"
+   ],
+   "source": [
+    "BERATUNG"
+   ],
+   "translation": [
+    "CONSULENZA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kontakt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 120 pt fett #123a5a"
+   ],
+   "source": [
+    "Wir sind am Stand"
+   ],
+   "translation": [
+    "Vi aspettiamo allo stand"
+   ],
+   "style": "Kontakt Titel"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kontakt Text",
+   "info": "Mengentext 740×100 mm",
+   "runs": [
+    "Red Hat Display 66 pt #22313f"
+   ],
+   "source": [
+    "Dach kostenlos prüfen lassen: QR-Code scannen oder anrufen."
+   ],
+   "translation": [
+    "Verifica gratuita del tetto: scansionate il codice QR o chiamateci."
+   ],
+   "style": "Kontakt Hinweis"
+  },
+  {
+   "key": "qr/51/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "QR-Code Dachcheck",
+   "info": "QR-Code (url): url",
+   "source": "https://sonnbuehl-solar.ch/dachcheck",
+   "translation": "https://solatio-solare.ch/verifica-tetto"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kontakt",
+   "info": "Mengentext 520×210 mm",
+   "runs": [
+    "Red Hat Display 74 pt #22313f"
+   ],
+   "source": [
+    "062 555 30 70"
+   ],
+   "translation": [
+    "091 555 30 70"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/52/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kontakt",
+   "info": "Mengentext 520×210 mm",
+   "runs": [
+    "Red Hat Display 74 pt #22313f"
+   ],
+   "source": [
+    "info@sonnbuehl-solar.ch"
+   ],
+   "translation": [
+    "info@solatio-solare.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/52/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Kontakt",
+   "info": "Mengentext 520×210 mm",
+   "runs": [
+    "Red Hat Display 74 pt #22313f"
+   ],
+   "source": [
+    "Industriestrasse 14, 4914 Roggwil"
+   ],
+   "translation": [
+    "Via Industria 14, 6834 Morbio Inferiore"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Webadresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 120 pt fett #ffffff"
+   ],
+   "source": [
+    "sonnbuehl-solar.ch"
+   ],
+   "translation": [
+    "solatio-solare.ch"
+   ]
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 120 pt fett #ffc83d"
+   ],
+   "source": [
+    "Strom vom eigenen Dach"
+   ],
+   "translation": [
+    "Energia dal vostro tetto"
+   ]
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 120 pt fett #ffffff"
+   ],
+   "source": [
+    "062 555 30 70"
+   ],
+   "translation": [
+    "091 555 30 70"
+   ]
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Hinweis Stoss",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 40 pt #e0007a"
+   ],
+   "source": [
+    "Paneelstoss"
+   ],
+   "translation": [
+    "Giunzione pannelli"
+   ]
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Hinweis Stoss",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 40 pt #e0007a"
+   ],
+   "source": [
+    "Paneelstoss"
+   ],
+   "translation": [
+    "Giunzione pannelli"
+   ]
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Messewand",
+   "object": "Hinweis Sichtgrenze",
+   "info": "Grafiktext",
+   "runs": [
+    "Red Hat Display 40 pt #00a0e0"
+   ],
+   "source": [
+    "80 cm ab Boden: darunter oft durch Theke und Besucher verdeckt"
+   ],
+   "translation": [
+    "80 cm dal pavimento: sotto spesso coperto da banco e visitatori"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Messewand",
+   "kind": "name",
+   "page": 1,
+   "source": "Messewand",
+   "translation": "Parete fieristica",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Solardach mit Alpenblick",
+   "kind": "name",
+   "page": 1,
+   "source": "Solardach mit Alpenblick",
+   "translation": "Tetto solare con vista sulle Alpi",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Sonnenstreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonnenstreifen",
+   "translation": "Striscia sole",
+   "info": "Rechteck"
+  },
+  {
+   "key": "names/Paneel {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Paneel {}",
+   "translation": "Pannello {}",
+   "info": "Namensmuster für 3 Objekte (Paneel 1 … Paneel 3); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Signet Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Signet Sonne",
+   "translation": "Simbolo sole",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Sole",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Raggio",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marchio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Marke Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke Zusatz",
+   "translation": "Complemento marchio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Karte Botschaft",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte Botschaft",
+   "translation": "Scheda messaggio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kernbotschaft 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Kernbotschaft 1",
+   "translation": "Messaggio chiave 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kernbotschaft 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Kernbotschaft 2",
+   "translation": "Messaggio chiave 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Akzentstrich",
+   "kind": "name",
+   "page": 1,
+   "source": "Akzentstrich",
+   "translation": "Tratto d’accento",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kennzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahl",
+   "translation": "Cifra chiave",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kennzahl Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahl Text",
+   "translation": "Testo cifra chiave",
+   "info": "Text"
+  },
+  {
+   "key": "name/Karte Vorteile",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte Vorteile",
+   "translation": "Scheda vantaggi",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik Vorteile",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Vorteile",
+   "translation": "Rubrica vantaggi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Symbol",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol",
+   "translation": "Icona",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cerchio",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Blitz",
+   "kind": "name",
+   "page": 1,
+   "source": "Blitz",
+   "translation": "Fulmine",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Vorteil Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorteil Titel",
+   "translation": "Titolo vantaggio",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Vorteil Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorteil Text",
+   "translation": "Testo vantaggio",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 1,
+   "source": "Haken",
+   "translation": "Segno di spunta",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Haus",
+   "kind": "name",
+   "page": 1,
+   "source": "Haus",
+   "translation": "Casa",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Tür",
+   "kind": "name",
+   "page": 1,
+   "source": "Tür",
+   "translation": "Porta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Karte Beratung",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte Beratung",
+   "translation": "Scheda consulenza",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik Beratung",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Beratung",
+   "translation": "Rubrica consulenza",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt Titel",
+   "translation": "Titolo contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt Text",
+   "translation": "Testo contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Dachcheck",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code Dachcheck",
+   "translation": "Codice QR verifica tetto",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Solarzellen-Muster",
+   "kind": "name",
+   "page": 1,
+   "source": "Solarzellen-Muster",
+   "translation": "Motivo celle solari",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zelle",
+   "kind": "name",
+   "page": 1,
+   "source": "Zelle",
+   "translation": "Cella",
+   "info": "Rechteck (80×)"
+  },
+  {
+   "key": "name/Webadresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Webadresse",
+   "translation": "Indirizzo web",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Piè di pagina",
+   "info": "Text"
+  },
+  {
+   "key": "name/Telefon",
+   "kind": "name",
+   "page": 1,
+   "source": "Telefon",
+   "translation": "Telefono",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Linee guida (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Paneelstoss",
+   "kind": "name",
+   "page": 1,
+   "source": "Paneelstoss",
+   "translation": "Giunzione pannelli",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Hinweis Stoss",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Stoss",
+   "translation": "Nota giunzione",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Sichtgrenze unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Sichtgrenze unten",
+   "translation": "Limite di visibilità inferiore",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hinweis Sichtgrenze",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Sichtgrenze",
+   "translation": "Nota limite di visibilità",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Marke",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke",
+   "translation": "Marchio"
+  },
+  {
+   "key": "style/paragraph/Marke Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Marke Zusatz",
+   "translation": "Complemento marchio"
+  },
+  {
+   "key": "style/paragraph/Kernbotschaft",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kernbotschaft",
+   "translation": "Messaggio chiave"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Sottotitolo"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Vorteil Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Vorteil Titel",
+   "translation": "Titolo vantaggio"
+  },
+  {
+   "key": "style/paragraph/Vorteil Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Vorteil Text",
+   "translation": "Testo vantaggio"
+  },
+  {
+   "key": "style/paragraph/Kontakt Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt Titel",
+   "translation": "Titolo contatto"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contatto"
+  },
+  {
+   "key": "style/paragraph/Kontakt Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt Hinweis",
+   "translation": "Nota contatto"
+  },
+  {
+   "key": "style/paragraph/Kennzahl Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzahl Text",
+   "translation": "Testo cifra chiave"
+  }
+ ]
+}

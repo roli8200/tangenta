@@ -1,4 +1,5 @@
 #include "QrCodeDialog.h"
+#include "Theme.h"
 
 #include "ColorDialog.h"
 #include "ExpressionSpinBox.h"
@@ -249,7 +250,7 @@ void QrCodeDialog::refresh()
         }
     } else {
         m_info->setText(error);
-        m_info->setStyleSheet(QStringLiteral("color: #c0392b"));
+        m_info->setStyleSheet(QStringLiteral("color: %1").arg(theme::pick(QColor(0xc0, 0x39, 0x2b), theme::color(theme::Ui::Error)).name()));
     }
     m_preview->setPixmap(QPixmap::fromImage(image));
 }

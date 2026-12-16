@@ -1,0 +1,1748 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Haushalt/Reiseplaner-Reiseroute.vte",
+ "sourceHash": "70589432a20c63f8",
+ "language": "fr",
+ "title": {
+  "source": "Reiseplaner mit Reiseroute (2 Seiten)",
+  "translation": "Carnet de voyage avec itinéraire (2 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 26 pt #ffffff"
+   ],
+   "source": [
+    "Reiseplaner"
+   ],
+   "translation": [
+    "Carnet de voyage"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "REISEZIEL"
+   ],
+   "translation": [
+    "DESTINATION"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "VON"
+   ],
+   "translation": [
+    "DU"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "AU"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Reiseziel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 11 pt fett #2e2a25"
+   ],
+   "source": [
+    "Sizilien – Palermo bis Syrakus"
+   ],
+   "translation": [
+    "Sicile – de Palerme à Syracuse"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Datum Hinreise",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 10 pt #2e2a25"
+   ],
+   "source": [
+    "12. Mai"
+   ],
+   "translation": [
+    "12 mai"
+   ]
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Datum Rückreise",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 10 pt #2e2a25"
+   ],
+   "source": [
+    "19. Mai"
+   ],
+   "translation": [
+    "19 mai"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "REISENDE"
+   ],
+   "translation": [
+    "VOYAGEURS"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 13 pt #1e5f74"
+   ],
+   "source": [
+    "Buchungen"
+   ],
+   "translation": [
+    "Réservations"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "cell/35/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A1",
+   "source": "Art",
+   "translation": "Type"
+  },
+  {
+   "key": "cell/35/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle B1",
+   "source": "Anbieter / Ort",
+   "translation": "Prestataire / lieu"
+  },
+  {
+   "key": "cell/35/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle C1",
+   "source": "Datum",
+   "translation": "Date"
+  },
+  {
+   "key": "cell/35/0/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle D1",
+   "source": "Nummer",
+   "translation": "Référence"
+  },
+  {
+   "key": "cell/35/0/4",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle E1",
+   "source": "CHF",
+   "translation": "CHF"
+  },
+  {
+   "key": "cell/35/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A2",
+   "source": "Flug",
+   "translation": "Vol"
+  },
+  {
+   "key": "cell/35/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle B2",
+   "source": "Zürich–Palermo",
+   "translation": "Zurich–Palerme"
+  },
+  {
+   "key": "cell/35/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle C2",
+   "source": "12.05.",
+   "translation": "12.05."
+  },
+  {
+   "key": "cell/35/1/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle D2",
+   "source": "PQ7L2X",
+   "translation": "PQ7L2X"
+  },
+  {
+   "key": "cell/35/2/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A3",
+   "source": "Unterkunft",
+   "translation": "Hébergement"
+  },
+  {
+   "key": "cell/35/2/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle B3",
+   "source": "Casa Limone, Palermo",
+   "translation": "Casa Limone, Palerme"
+  },
+  {
+   "key": "cell/35/2/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle C3",
+   "source": "12.–15.05.",
+   "translation": "12.–15.05."
+  },
+  {
+   "key": "cell/35/3/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A4",
+   "source": "Mietauto",
+   "translation": "Location auto"
+  },
+  {
+   "key": "cell/35/3/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle B4",
+   "source": "Autonoleggio Isola",
+   "translation": "Autonoleggio Isola"
+  },
+  {
+   "key": "cell/35/3/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle C4",
+   "source": "15.–19.05.",
+   "translation": "15.–19.05."
+  },
+  {
+   "key": "cell/35/3/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle D4",
+   "source": "IS-3390",
+   "translation": "IS-3390"
+  },
+  {
+   "key": "cell/35/4/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A5",
+   "source": "Unterkunft",
+   "translation": "Hébergement"
+  },
+  {
+   "key": "cell/35/4/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle B5",
+   "source": "Agriturismo Ulivo, Noto",
+   "translation": "Agriturismo Ulivo, Noto"
+  },
+  {
+   "key": "cell/35/4/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle C5",
+   "source": "15.–19.05.",
+   "translation": "15.–19.05."
+  },
+  {
+   "key": "cell/35/5/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A6",
+   "source": "Flug",
+   "translation": "Vol"
+  },
+  {
+   "key": "cell/35/5/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle B6",
+   "source": "Catania–Zürich",
+   "translation": "Catane–Zurich"
+  },
+  {
+   "key": "cell/35/5/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle C6",
+   "source": "19.05.",
+   "translation": "19.05."
+  },
+  {
+   "key": "cell/35/5/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle D6",
+   "source": "PQ7M8K",
+   "translation": "PQ7M8K"
+  },
+  {
+   "key": "cell/35/6/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Buchungen",
+   "info": "Tabellenzelle A7",
+   "source": "Total gebucht",
+   "translation": "Total réservé"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 13 pt #1e5f74"
+   ],
+   "source": [
+    "Reisekasse"
+   ],
+   "translation": [
+    "Budget du voyage"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "cell/37/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A1",
+   "source": "Posten",
+   "translation": "Poste"
+  },
+  {
+   "key": "cell/37/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle B1",
+   "source": "CHF",
+   "translation": "CHF"
+  },
+  {
+   "key": "cell/37/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A2",
+   "source": "Gebuchtes (siehe oben)",
+   "translation": "Réservé (voir ci-dessus)"
+  },
+  {
+   "key": "cell/37/2/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A3",
+   "source": "Essen und Trinken",
+   "translation": "Repas et boissons"
+  },
+  {
+   "key": "cell/37/3/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A4",
+   "source": "Ausflüge und Eintritte",
+   "translation": "Excursions et entrées"
+  },
+  {
+   "key": "cell/37/4/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A5",
+   "source": "Benzin und Parkieren",
+   "translation": "Essence et parking"
+  },
+  {
+   "key": "cell/37/5/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A6",
+   "source": "Souvenirs",
+   "translation": "Souvenirs"
+  },
+  {
+   "key": "cell/37/6/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Tabelle Reisekasse",
+   "info": "Tabellenzelle A7",
+   "source": "Total",
+   "translation": "Total"
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 13 pt #1e5f74"
+   ],
+   "source": [
+    "Nicht vergessen"
+   ],
+   "translation": [
+    "À ne pas oublier"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Erinnerung",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 9.4 pt #2e2a25"
+   ],
+   "source": [
+    "Pass oder ID gültig?"
+   ],
+   "translation": [
+    "Passeport ou carte d’identité valable ?"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Erinnerung",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 9.4 pt #2e2a25"
+   ],
+   "source": [
+    "Krankenkassenkarte"
+   ],
+   "translation": [
+    "Carte d’assurance maladie"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Erinnerung",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 9.4 pt #2e2a25"
+   ],
+   "source": [
+    "Ladegerät und Adapter"
+   ],
+   "translation": [
+    "Chargeur et adaptateur"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Übersicht",
+   "object": "Erinnerung",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 9.4 pt #2e2a25"
+   ],
+   "source": [
+    "Haustür und Fenster zu"
+   ],
+   "translation": [
+    "Porte et fenêtres fermées"
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 26 pt #1e5f74"
+   ],
+   "source": [
+    "Tag für Tag"
+   ],
+   "translation": [
+    "Jour après jour"
+   ]
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 9.5 pt kursiv #7c7366"
+   ],
+   "source": [
+    "Reiseroute mit Orten, Plänen und Erlebnissen"
+   ],
+   "translation": [
+    "Itinéraire avec lieux, projets et souvenirs"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Stempeltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 9 pt #1e5f74"
+   ],
+   "source": [
+    "UNTERWEGS"
+   ],
+   "translation": [
+    "EN ROUTE"
+   ]
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 1"
+   ],
+   "translation": [
+    "JOUR 1"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 2"
+   ],
+   "translation": [
+    "JOUR 2"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 3"
+   ],
+   "translation": [
+    "JOUR 3"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/104/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 4"
+   ],
+   "translation": [
+    "JOUR 4"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/110/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/116/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 5"
+   ],
+   "translation": [
+    "JOUR 5"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/128/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 6"
+   ],
+   "translation": [
+    "JOUR 6"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "TAG 7"
+   ],
+   "translation": [
+    "JOUR 7"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 7.5 pt Sperrung 80 #7c7366"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Lieu"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/156/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Matin"
+   ]
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Nachmittag"
+   ],
+   "translation": [
+    "Après-midi"
+   ]
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tageszeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Bitter 8 pt fett #d69e4a"
+   ],
+   "source": [
+    "Abend"
+   ],
+   "translation": [
+    "Soir"
+   ]
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Tag für Tag",
+   "object": "Tag",
+   "info": "Grafiktext",
+   "runs": [
+    "Special Elite 12 pt #1e5f74"
+   ],
+   "source": [
+    "NOTIZEN"
+   ],
+   "translation": [
+    "NOTES"
+   ],
+   "style": "Tageskopf"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Übersicht",
+   "kind": "name",
+   "page": 1,
+   "source": "Übersicht",
+   "translation": "Vue d’ensemble",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bild Koffer",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Koffer",
+   "translation": "Image valise",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Etikett Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Etikett Titel",
+   "translation": "Étiquette titre",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rand Etikett",
+   "kind": "name",
+   "page": 1,
+   "source": "Rand Etikett",
+   "translation": "Bord étiquette",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Briefmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Briefmarke",
+   "translation": "Timbre",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rand Briefmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Rand Briefmarke",
+   "translation": "Bord du timbre",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Bild Briefmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Briefmarke",
+   "translation": "Image du timbre",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Berge",
+   "kind": "name",
+   "page": 1,
+   "source": "Berge",
+   "translation": "Montagnes",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Stempel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel",
+   "translation": "Tampon",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Ring aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring aussen",
+   "translation": "Anneau extérieur",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Ring innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring innen",
+   "translation": "Anneau intérieur",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Stempeltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempeltext",
+   "translation": "Texte du tampon",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Point",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Ticket",
+   "kind": "name",
+   "page": 1,
+   "source": "Ticket",
+   "translation": "Billet",
+   "info": "Gruppe, Rechteck (2×)"
+  },
+  {
+   "key": "name/Perforation",
+   "kind": "name",
+   "page": 1,
+   "source": "Perforation",
+   "translation": "Perforation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text (18×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Ligne du champ",
+   "info": "Kurve (17×)"
+  },
+  {
+   "key": "name/Reiseziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Reiseziel",
+   "translation": "Destination",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum Hinreise",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum Hinreise",
+   "translation": "Date aller",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum Rückreise",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum Rückreise",
+   "translation": "Date retour",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Anzahl",
+   "translation": "Nombre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Tabelle Buchungen",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Buchungen",
+   "translation": "Tableau réservations",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Tabelle Reisekasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Reisekasse",
+   "translation": "Tableau budget",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Erinnerung",
+   "kind": "name",
+   "page": 1,
+   "source": "Erinnerung",
+   "translation": "Rappel",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Tag für Tag",
+   "kind": "name",
+   "page": 2,
+   "source": "Tag für Tag",
+   "translation": "Jour après jour",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "names/Tag {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Tag {}",
+   "translation": "Jour {}",
+   "info": "Namensmuster für 7 Objekte (Tag 1 … Tag 7); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 2,
+   "source": "Karte",
+   "translation": "Carte",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Kopf Karte",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopf Karte",
+   "translation": "En-tête carte",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 2,
+   "source": "Tag",
+   "translation": "Jour",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Tageszeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Tageszeit",
+   "translation": "Moment de la journée",
+   "info": "Text (21×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (26×)"
+  },
+  {
+   "key": "name/Notizen",
+   "kind": "name",
+   "page": 2,
+   "source": "Notizen",
+   "translation": "Notes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Nom du champ"
+  },
+  {
+   "key": "style/paragraph/Tageskopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tageskopf",
+   "translation": "Titre du jour"
+  }
+ ]
+}

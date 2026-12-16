@@ -1,0 +1,413 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Trauerkarte-Stiller-See.vte",
+  "sourceHash": "5241d52c48e850a9",
+  "language": "fr",
+  "title": {
+    "source": "Trauerkarte Stiller See",
+    "translation": "Faire-part de décès – Lac paisible"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Leitspruch",
+      "info": "Mengentext 77×20 mm",
+      "runs": [
+        "Crimson Pro 10.5 pt kursiv #2F3236"
+      ],
+      "source": [
+        "Still ist es geworden."
+      ],
+      "translation": [
+        "Le silence s’est fait."
+      ]
+    },
+    {
+      "key": "text/5/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Leitspruch",
+      "info": "Mengentext 77×20 mm",
+      "runs": [
+        "Crimson Pro 10.5 pt kursiv #2F3236"
+      ],
+      "source": [
+        "Doch was du uns geschenkt hast, bleibt."
+      ],
+      "translation": [
+        "Mais ce que tu nous as donné demeure."
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 7.8 pt kursiv #6E7176"
+      ],
+      "source": [
+        "In Liebe und Dankbarkeit nehmen wir Abschied von"
+      ],
+      "translation": [
+        "Avec amour et reconnaissance, nous disons adieu à"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 15.5 pt fett #2F3236"
+      ],
+      "source": [
+        "Walter Hofstetter-Brunner"
+      ],
+      "translation": [
+        "Jean-Pierre Rochat-Dubois"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Daten",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 8.6 pt #6E7176"
+      ],
+      "source": [
+        "12. Mai 1941 – 27. November 2027"
+      ],
+      "translation": [
+        "12 mai 1941 – 27 novembre 2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 8.2 pt #2F3236"
+      ],
+      "source": [
+        "Nach einem erfüllten Leben ist unser lieber Ehemann, Vater und Grossvater im Kreise seiner Familie friedlich eingeschlafen. Wir sind dankbar für die gemeinsamen Jahre und alles, was er uns geschenkt hat."
+      ],
+      "translation": [
+        "Au terme d’une vie bien remplie, notre cher époux, papa et grand-papa s’est endormi paisiblement, entouré des siens. Nous sommes reconnaissants pour tout ce qu’il nous a donné."
+      ],
+      "style": "Trauer Text"
+    },
+    {
+      "key": "text/14/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 8.2 pt #2F3236"
+      ],
+      "source": [
+        "Die Abdankung findet am Freitag, 3. Dezember 2027, um 14 Uhr in der reformierten Kirche Talwil statt. Die Urnenbeisetzung erfolgt im engsten Familienkreis."
+      ],
+      "translation": [
+        "La cérémonie d’adieu aura lieu le vendredi 3 décembre 2027 à 14 h au temple de Cully. L’inhumation de l’urne se fera dans l’intimité."
+      ],
+      "style": "Trauer Text"
+    },
+    {
+      "key": "text/14/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Anstelle von Blumen gedenke man der Spitex Talwil,"
+      ],
+      "translation": [
+        "En lieu et place de fleurs, pensez aux soins à domicile de Cully,"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/14/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Text",
+      "info": "Mengentext 85×58 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "IBAN CH00 0000 0000 0000 0000 0, Vermerk «Walter Hofstetter»."
+      ],
+      "translation": [
+        "IBAN CH00 0000 0000 0000 0000 0, mention « Jean-Pierre Rochat »."
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "In stiller Trauer",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 6.6 pt fett Sperrung 260 #6E7176"
+      ],
+      "source": [
+        "IN STILLER TRAUER"
+      ],
+      "translation": [
+        "DANS LA TRISTESSE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Familie",
+      "info": "Mengentext 83×20 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Margrit Hofstetter-Brunner"
+      ],
+      "translation": [
+        "Monique Rochat-Dubois"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Familie",
+      "info": "Mengentext 83×20 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Daniel und Karin Hofstetter mit Lea und Jan"
+      ],
+      "translation": [
+        "Daniel et Karine Rochat et leurs enfants Léa et Hugo"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Familie",
+      "info": "Mengentext 83×20 mm",
+      "runs": [
+        "Crimson Pro 7.4 pt #6E7176"
+      ],
+      "source": [
+        "Susanne und Peter Graf-Hofstetter mit Noah"
+      ],
+      "translation": [
+        "Sophie et Pierre Favre-Rochat et leur fils Noé"
+      ],
+      "style": "Trauer Klein"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Innenseite",
+      "object": "Traueradresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 6.4 pt #9EA2A8"
+      ],
+      "source": [
+        "Traueradresse: Margrit Hofstetter, Lindenstrasse 8, 8634 Talwil"
+      ],
+      "translation": [
+        "Adresse de la famille : Monique Rochat, Chemin des Tilleuls 8, 1096 Cully"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 1,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Aquarell See",
+      "kind": "name",
+      "page": 1,
+      "source": "Aquarell See",
+      "translation": "Lac aquarelle",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bildrand",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrand",
+      "translation": "Bordure d’image",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Leitspruch",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitspruch",
+      "translation": "Pensée",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Innenseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Innenseite",
+      "translation": "Intérieur",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Daten",
+      "kind": "name",
+      "page": 2,
+      "source": "Daten",
+      "translation": "Dates",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/In stiller Trauer",
+      "kind": "name",
+      "page": 2,
+      "source": "In stiller Trauer",
+      "translation": "Dans la tristesse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Familie",
+      "kind": "name",
+      "page": 2,
+      "source": "Familie",
+      "translation": "Famille",
+      "info": "Text"
+    },
+    {
+      "key": "name/Traueradresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Traueradresse",
+      "translation": "Adresse de la famille",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Trauer Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Trauer Text",
+      "translation": "Texte deuil"
+    },
+    {
+      "key": "style/paragraph/Trauer Klein",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Trauer Klein",
+      "translation": "Deuil petit"
+    }
+  ]
+}

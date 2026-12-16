@@ -1,0 +1,510 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Immobilien.vte",
+  "sourceHash": "87ad68c0cb480dde",
+  "language": "fr",
+  "title": {
+    "source": "Flyer Immobilien",
+    "translation": "Flyer – Immobilier"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Oswald 44 pt #FFFFFF",
+        "Oswald 44 pt fett #FFFFFF"
+      ],
+      "source": [
+        "TRAUM",
+        "HÄUSER"
+      ],
+      "translation": [
+        "MAISONS DE ",
+        "RÊVE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Oswald 17 pt Sperrung 40 #8CC21E"
+      ],
+      "source": [
+        "PRIVATE IMMOBILIEN"
+      ],
+      "translation": [
+        "IMMOBILIER PRIVÉ"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt #DADDE0"
+      ],
+      "source": [
+        "Wir finden das passende Zuhause für Sie und begleiten Sie"
+      ],
+      "translation": [
+        "Nous trouvons le logement qui vous convient et vous"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt #DADDE0"
+      ],
+      "source": [
+        "von der ersten Besichtigung bis zur Schlüsselübergabe –"
+      ],
+      "translation": [
+        "accompagnons de la première visite à la remise des clés –"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt #DADDE0"
+      ],
+      "source": [
+        "persönlich, ehrlich und mit viel Erfahrung."
+      ],
+      "translation": [
+        "personnellement, honnêtement et avec beaucoup d’expérience."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 22 pt fett kursiv #5E9A12"
+      ],
+      "source": [
+        "Talblick"
+      ],
+      "translation": [
+        "Beauregard"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Firmenzusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7 pt fett Sperrung 80 #24282B"
+      ],
+      "source": [
+        "IMMOBILIEN · BERATUNG · VERKAUF"
+      ],
+      "translation": [
+        "IMMOBILIER · CONSEIL · VENTE"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Text",
+      "info": "Mengentext 90×22 mm",
+      "runs": [
+        "Montserrat 7.5 pt #5E6468"
+      ],
+      "source": [
+        "Kaufen, verkaufen oder vermieten: Wir kennen den Markt in der Region und beraten Sie von Anfang an. Gemeinsam finden wir das Haus oder die Wohnung, die wirklich zu Ihnen passt."
+      ],
+      "translation": [
+        "Acheter, vendre ou louer : nous connaissons le marché de la région et vous conseillons dès le début. Ensemble, nous trouvons la maison ou l’appartement qui vous correspond vraiment."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "24/7",
+      "info": "Grafiktext",
+      "runs": [
+        "Oswald 40 pt fett #24282B"
+      ],
+      "source": [
+        "24/7"
+      ],
+      "translation": [
+        "24/7"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Knopf 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6.8 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "KOSTENLOSE SCHÄTZUNG"
+      ],
+      "translation": [
+        "ESTIMATION GRATUITE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Knopf 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 6.8 pt fett Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "BESICHTIGUNG NACH VEREINBARUNG"
+      ],
+      "translation": [
+        "VISITES SUR RENDEZ-VOUS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 10.5 pt fett #24282B"
+      ],
+      "source": [
+        "052 555 01 23"
+      ],
+      "translation": [
+        "032 555 01 23"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 8 pt fett #5E9A12"
+      ],
+      "source": [
+        "talblick-immobilien.ch"
+      ],
+      "translation": [
+        "beauregard-immobilier.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Montserrat 7 pt #5E6468"
+      ],
+      "source": [
+        "Seestrasse 18 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Avenue du Lac 18 · 2072 Saint-Blaise"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wimpel",
+      "kind": "name",
+      "page": 1,
+      "source": "Wimpel",
+      "translation": "Fanion",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Falz links",
+      "kind": "name",
+      "page": 1,
+      "source": "Falz links",
+      "translation": "Pli gauche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Falz rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Falz rechts",
+      "translation": "Pli droit",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Band links",
+      "kind": "name",
+      "page": 1,
+      "source": "Band links",
+      "translation": "Ruban gauche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Band rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Band rechts",
+      "translation": "Ruban droit",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bildrahmen links",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrahmen links",
+      "translation": "Cadre image gauche",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen links",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen links",
+      "translation": "Cadre gauche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto links",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto links",
+      "translation": "Photo gauche",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Leiste links",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste links",
+      "translation": "Bande gauche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Bildrahmen rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrahmen rechts",
+      "translation": "Cadre image droit",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Rahmen rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Rahmen rechts",
+      "translation": "Cadre droit",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto rechts",
+      "translation": "Photo droite",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Leiste rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste rechts",
+      "translation": "Bande droite",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Entreprise",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firmenzusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenzusatz",
+      "translation": "Accroche entreprise",
+      "info": "Text"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Text",
+      "translation": "Texte",
+      "info": "Text"
+    },
+    {
+      "key": "name/24/7",
+      "kind": "name",
+      "page": 1,
+      "source": "24/7",
+      "translation": "24/7",
+      "info": "Text"
+    },
+    {
+      "key": "name/Knopf 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf 1",
+      "translation": "Bouton 1",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Knopf 1 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf 1 Text",
+      "translation": "Texte bouton 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Knopf 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf 2",
+      "translation": "Bouton 2",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Knopf 2 Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Knopf 2 Text",
+      "translation": "Texte bouton 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    }
+  ]
+}

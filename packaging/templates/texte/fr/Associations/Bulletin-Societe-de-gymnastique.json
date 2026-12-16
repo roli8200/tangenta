@@ -1,0 +1,1140 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Vereinsnewsletter-Turnverein.vte",
+  "sourceHash": "3c681b30ceecb641",
+  "language": "fr",
+  "title": {
+    "source": "Vereinsnewsletter Turnverein",
+    "translation": "Bulletin – Société de gymnastique"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Fusszeile",
+      "info": "Mengentext 120×5 mm",
+      "runs": [
+        "Overpass 7.5 pt #5F6670"
+      ],
+      "source": [
+        "Turnverein Mattenbühl · Turnpost · tv-mattenbuehl.ch"
+      ],
+      "translation": [
+        "FSG Prébois · La Gazette · fsg-prebois.ch"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Seitenzahl",
+      "info": "Mengentext 50×5 mm",
+      "runs": [
+        "Overpass 7.5 pt #5F6670"
+      ],
+      "source": [
+        "Seite ⟦page⟧ von ⟦pages⟧"
+      ],
+      "translation": [
+        "Page ⟦page⟧ sur ⟦pages⟧"
+      ],
+      "placeholders": [
+        "⟦page⟧",
+        "⟦pages⟧"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 7.5 pt fett Sperrung 160 #B3242F"
+      ],
+      "source": [
+        "TURNVEREIN MATTENBÜHL · GEGRÜNDET 1896"
+      ],
+      "translation": [
+        "FSG PRÉBOIS · FONDÉE EN 1896"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeitungstitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 54 pt fett #1F2328"
+      ],
+      "source": [
+        "Turnpost"
+      ],
+      "translation": [
+        "La Gazette"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ausgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 11 pt fett #1F2328"
+      ],
+      "source": [
+        "Ausgabe 3"
+      ],
+      "translation": [
+        "Numéro 3"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 13 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Herbst [YYYY]"
+      ],
+      "translation": [
+        "Automne [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.5 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Mitteilungen für Mitglieder, Eltern und Gönner"
+      ],
+      "translation": [
+        "Nouvelles pour les membres, les parents et les donateurs"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Legende 1",
+      "info": "Mengentext 170×5 mm",
+      "runs": [
+        "Overpass 7.8 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Die Gymnastik-Gruppe am Kantonalen Turnfest: Note 9.42 und Rang 3 in der Kategorie Aktive."
+      ],
+      "translation": [
+        "Le groupe de gymnastique à la Fête cantonale : note de 9.42 et 3e rang en catégorie actifs."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "TURNFEST"
+      ],
+      "translation": [
+        "FÊTE DE GYM"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Titel",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Newsreader 25 pt fett #1F2328"
+      ],
+      "source": [
+        "Bronze am Kantonalturnfest!"
+      ],
+      "translation": [
+        "Le bronze à la Fête cantonale !"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Titel",
+      "info": "Mengentext 170×30 mm",
+      "runs": [
+        "Overpass 10.5 pt fett #1F2328"
+      ],
+      "source": [
+        "Drei Tage, 42 Turnerinnen und Turner und eine Medaille: Unser Ausflug ans Kantonale Turnfest wird uns lange in Erinnerung bleiben."
+      ],
+      "translation": [
+        "Trois jours, 42 gymnastes et une médaille : notre escapade à la Fête cantonale restera longtemps dans nos mémoires."
+      ],
+      "style": "Lead"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Schon am Freitagabend stand das Zeltlager am Waldrand. Während die Jüngsten die Schlafplätze verteilten, übten die Aktiven ein letztes Mal die Übergänge ihrer Gymnastik-Choreografie. Die Nervosität war gross, die Stimmung noch grösser."
+      ],
+      "translation": [
+        "Dès le vendredi soir, le camp de tentes était dressé à l’orée du bois. Pendant que les plus jeunes se répartissaient les places, les actifs répétaient une dernière fois les enchaînements de leur chorégraphie. Le trac était grand, l’ambiance plus encore."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Overpass 9 pt fett Sperrung 60 #B3242F"
+      ],
+      "source": [
+        "DER GROSSE AUFTRITT"
+      ],
+      "translation": [
+        "LE GRAND MOMENT"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Am Samstagmittag war es so weit: Vor vollen Rängen zeigte unsere Gymnastik-Gruppe ihre neue Vorführung zum Thema «Wind». Die Jury belohnte die saubere Synchronität mit der Note 9.42 – das bedeutete Rang 3 und die erste Medaille seit zwölf Jahren."
+      ],
+      "translation": [
+        "Samedi à midi, l’heure était venue : devant des gradins combles, notre groupe a présenté sa nouvelle production sur le thème « Vent ». Le jury a récompensé sa synchronisation impeccable d’une note de 9.42 – soit le 3e rang et la première médaille depuis douze ans."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Auch der Dreiteilige Vereinswettkampf gelang. In der Pendelstafette verbesserten wir uns gegenüber dem Vorjahr um fast zwei Sekunden."
+      ],
+      "translation": [
+        "Le concours de section en trois parties a lui aussi réussi. À la course navette, nous avons gagné près de deux secondes sur l’an dernier."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/18/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Overpass 9 pt fett Sperrung 60 #B3242F"
+      ],
+      "source": [
+        "DANKE!"
+      ],
+      "translation": [
+        "MERCI !"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/18/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufmacher Text",
+      "info": "Mengentext 170×62 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Ein grosser Dank geht an die Leiterinnen und Leiter, an die Helferinnen in der Festwirtschaft und an alle Fans, die uns lautstark unterstützt haben."
+      ],
+      "translation": [
+        "Un grand merci aux moniteurs, aux bénévoles de la cantine et à tous les supporters qui nous ont encouragés à pleine voix."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kasten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "KURZ NOTIERT"
+      ],
+      "translation": [
+        "EN BREF"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kurz 1",
+      "info": "Mengentext 76×16 mm",
+      "runs": [
+        "Overpass 9 pt #1F2328"
+      ],
+      "source": [
+        "Neue Leiterin Jugi: Lea Baumgartner übernimmt ab den Herbstferien die Mädchenriege."
+      ],
+      "translation": [
+        "Nouvelle monitrice jeunesse : Léa Bonnet reprend le groupe des filles après les vacances d’automne."
+      ],
+      "style": "Kasten"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kurz 2",
+      "info": "Mengentext 76×16 mm",
+      "runs": [
+        "Overpass 9 pt #1F2328"
+      ],
+      "source": [
+        "Mitgliederbeitrag: Bitte bis Ende Oktober einzahlen – der Einzahlungsschein liegt bei."
+      ],
+      "translation": [
+        "Cotisation : merci de la verser d’ici fin octobre – le bulletin de versement est joint."
+      ],
+      "style": "Kasten"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kolumnentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Turnpost · Ausgabe 3 · Herbst [YYYY]"
+      ],
+      "translation": [
+        "La Gazette · Numéro 3 · Automne [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Legende 2",
+      "info": "Mengentext 104×5 mm",
+      "runs": [
+        "Overpass 7.8 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Balancieren, springen, lachen: Jugi-Training am Mittwochnachmittag."
+      ],
+      "translation": [
+        "Équilibre, sauts et rires : entraînement jeunesse du mercredi."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "JUGEND"
+      ],
+      "translation": [
+        "JEUNESSE"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Jugi Text",
+      "info": "Mengentext 104×66 mm",
+      "runs": [
+        "Newsreader 25 pt fett #1F2328"
+      ],
+      "source": [
+        "Die Jugi wächst"
+      ],
+      "translation": [
+        "La relève grandit"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/30/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Jugi Text",
+      "info": "Mengentext 104×66 mm",
+      "runs": [
+        "Overpass 10.5 pt fett #1F2328"
+      ],
+      "source": [
+        "68 Kinder turnen inzwischen jede Woche bei uns – so viele wie noch nie."
+      ],
+      "translation": [
+        "68 enfants font désormais de la gym chez nous chaque semaine – un record."
+      ],
+      "style": "Lead"
+    },
+    {
+      "key": "text/30/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Jugi Text",
+      "info": "Mengentext 104×66 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Seit dem Frühling bieten wir neu eine zweite Gruppe am Mittwochnachmittag an. Geturnt wird an Ringen, Barren und Trampolin, im Sommer auch draussen auf dem Sportplatz. Für die neue Gruppe suchen wir noch zwei Hilfsleiterinnen oder Hilfsleiter ab 15 Jahren."
+      ],
+      "translation": [
+        "Depuis le printemps, nous proposons un deuxième groupe le mercredi après-midi. Au programme : anneaux, barres parallèles et trampoline, en été aussi dehors sur le terrain de sport. Pour ce groupe, nous cherchons encore deux aides-moniteurs dès 15 ans."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 160 #F3B8BD"
+      ],
+      "source": [
+        "AGENDA"
+      ],
+      "translation": [
+        "AGENDA"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 18 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Was läuft"
+      ],
+      "translation": [
+        "À l’affiche"
+      ]
+    },
+    {
+      "key": "cell/34/0/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A1",
+      "source": "Sa 16.10.",
+      "translation": "Sa 16.10"
+    },
+    {
+      "key": "cell/34/0/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B1",
+      "source": "Herbstwanderung Hochegg",
+      "translation": "Course d’automne à l’Arpille"
+    },
+    {
+      "key": "cell/34/1/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A2",
+      "source": "Fr 05.11.",
+      "translation": "Ve 05.11"
+    },
+    {
+      "key": "cell/34/1/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B2",
+      "source": "Lottomatch in der Turnhalle",
+      "translation": "Loto à la salle de gym"
+    },
+    {
+      "key": "cell/34/2/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A3",
+      "source": "Sa 27.11.",
+      "translation": "Sa 27.11"
+    },
+    {
+      "key": "cell/34/2/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B3",
+      "source": "Chlausturnen der Jugi",
+      "translation": "Gym de la Saint-Nicolas"
+    },
+    {
+      "key": "cell/34/3/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A4",
+      "source": "Sa 11.12.",
+      "translation": "Sa 11.12"
+    },
+    {
+      "key": "cell/34/3/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B4",
+      "source": "Turnerabend «Zeitreise»",
+      "translation": "Soirée de gym « Voyage dans le temps »"
+    },
+    {
+      "key": "cell/34/4/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A5",
+      "source": "So 12.12.",
+      "translation": "Di 12.12"
+    },
+    {
+      "key": "cell/34/4/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B5",
+      "source": "Turnerabend, Nachmittag",
+      "translation": "Soirée de gym, en matinée"
+    },
+    {
+      "key": "cell/34/5/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A6",
+      "source": "Fr 14.01.",
+      "translation": "Ve 14.01"
+    },
+    {
+      "key": "cell/34/5/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B6",
+      "source": "Neujahrsapéro im Lokal",
+      "translation": "Apéro de Nouvel An au local"
+    },
+    {
+      "key": "cell/34/6/0",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle A7",
+      "source": "Fr 03.03.",
+      "translation": "Ve 03.03"
+    },
+    {
+      "key": "cell/34/6/1",
+      "kind": "cell",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda",
+      "info": "Tabellenzelle B7",
+      "source": "Generalversammlung",
+      "translation": "Assemblée générale"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Agenda Hinweis",
+      "info": "Mengentext 46×10 mm",
+      "runs": [
+        "Overpass 7.5 pt #C9CED4"
+      ],
+      "source": [
+        "Alle Termine auf der Webseite"
+      ],
+      "translation": [
+        "Toutes les dates sur notre site"
+      ]
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Legende 3",
+      "info": "Mengentext 78×5 mm",
+      "runs": [
+        "Overpass 7.8 pt kursiv #5F6670"
+      ],
+      "source": [
+        "Unterwegs zur Hochegg – mit Lärchen in Gold."
+      ],
+      "translation": [
+        "En route vers l’Arpille – mélèzes dorés."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Overpass 8 pt fett Sperrung 150 #B3242F"
+      ],
+      "source": [
+        "RÜCKBLICK"
+      ],
+      "translation": [
+        "RÉTROSPECTIVE"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wanderung Text",
+      "info": "Mengentext 84×58 mm",
+      "runs": [
+        "Newsreader 25 pt fett #1F2328"
+      ],
+      "source": [
+        "Turnen kann auch wandern"
+      ],
+      "translation": [
+        "Les gymnastes en randonnée"
+      ],
+      "style": "Titel"
+    },
+    {
+      "key": "text/40/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wanderung Text",
+      "info": "Mengentext 84×58 mm",
+      "runs": [
+        "Newsreader 10.5 pt #1F2328"
+      ],
+      "source": [
+        "Zwanzig Mitglieder der Männer- und Frauenriege wanderten Ende September von Mattenbühl über den Grat zur Hochegg. Nach dreieinhalb Stunden gab es Käseschnitten in der Alpwirtschaft und viel Gesprächsstoff für den Abstieg."
+      ],
+      "translation": [
+        "Fin septembre, vingt membres des groupes hommes et dames ont marché de Prébois jusqu’à l’Arpille par la crête. Après trois heures et demie, croûtes au fromage à la buvette d’alpage – et de quoi discuter pendant toute la descente."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Zitat",
+      "info": "Mengentext 159×22 mm",
+      "runs": [
+        "Newsreader 14 pt kursiv #1F2328"
+      ],
+      "source": [
+        "Ein Verein lebt von den Menschen, die anpacken. Danke, dass ihr dabei seid!"
+      ],
+      "translation": [
+        "Une société vit grâce aux gens qui mettent la main à la pâte. Merci d’être là !"
+      ]
+    },
+    {
+      "key": "text/42/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Zitat",
+      "info": "Mengentext 159×22 mm",
+      "runs": [
+        "Overpass 8.5 pt fett #5F6670"
+      ],
+      "source": [
+        "Martina Keller, Präsidentin"
+      ],
+      "translation": [
+        "Martine Kohler, présidente"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 0,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfleiste",
+      "kind": "name",
+      "page": 0,
+      "source": "Kopfleiste",
+      "translation": "Barre d’en-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 0,
+      "source": "Fusslinie",
+      "translation": "Filet pied de page",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 0,
+      "source": "Fusszeile",
+      "translation": "Pied de page",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 0,
+      "source": "Seitenzahl",
+      "translation": "Numéro de page",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seite 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Seite 1",
+      "translation": "Page 1",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeitungstitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeitungstitel",
+      "translation": "Titre du bulletin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausgabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausgabe",
+      "translation": "Numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Kopf",
+      "translation": "Filet en-tête",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Linie Kopf fein",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Kopf fein",
+      "translation": "Filet fin en-tête",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Unterzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterzeile",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Turnfest",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Turnfest",
+      "translation": "Photo fête de gym",
+      "info": "Bild"
+    },
+    {
+      "key": "names/Legende {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Legende {}",
+      "translation": "Légende {}",
+      "info": "Namensmuster für 3 Objekte (Legende 1 … Legende 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik",
+      "translation": "Rubrique",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Aufmacher Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufmacher Titel",
+      "translation": "Titre article principal",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufmacher Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufmacher Text",
+      "translation": "Texte article principal",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Kurz notiert",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Kurz notiert",
+      "translation": "Encadré en bref",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kasten Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Titel",
+      "translation": "Titre encadré",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurz 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurz 1",
+      "translation": "Brève 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kurz 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Kurz 2",
+      "translation": "Brève 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie Kasten",
+      "translation": "Filet encadré",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Seite 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Seite 2",
+      "translation": "Page 2",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kolumnentitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kolumnentitel",
+      "translation": "Titre courant",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Jugi",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Jugi",
+      "translation": "Photo jeunesse",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Jugi Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Jugi Text",
+      "translation": "Texte jeunesse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Agenda",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Agenda",
+      "translation": "Encadré agenda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Agenda Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda Titel",
+      "translation": "Titre agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agenda Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda Untertitel",
+      "translation": "Sous-titre agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Agenda",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda",
+      "translation": "Agenda",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Agenda Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Agenda Hinweis",
+      "translation": "Remarque agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto Wanderung",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Wanderung",
+      "translation": "Photo randonnée",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Wanderung Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Wanderung Text",
+      "translation": "Texte randonnée",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anführungszeichen",
+      "kind": "name",
+      "page": 2,
+      "source": "Anführungszeichen",
+      "translation": "Guillemet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zitat",
+      "kind": "name",
+      "page": 2,
+      "source": "Zitat",
+      "translation": "Citation",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Titel",
+      "translation": "Titre"
+    },
+    {
+      "key": "style/paragraph/Lead",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Lead",
+      "translation": "Chapeau"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Texte courant"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Bildlegende",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Bildlegende",
+      "translation": "Légende"
+    },
+    {
+      "key": "style/paragraph/Kasten",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kasten",
+      "translation": "Encadré"
+    }
+  ]
+}

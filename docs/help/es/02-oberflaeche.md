@@ -26,7 +26,7 @@ Qué barras se muestran se elige en **Herramientas > Opciones > Espacio de traba
 | Menú | Contenido |
 |---|---|
 | Archivo | Nuevo, Abrir, Cerrar, Guardar, Importar, Búsqueda de imágenes, Exportar, Compartir como PDF, Imprimir, Vista previa de impresión, Imposición, Salir |
-| Edición | Deshacer, Repetir, portapapeles, Símbolo, Insertar código QR, Duplicar, Clonar, Duplicar por pasos, Seleccionar todo, Buscar y reemplazar, Propiedades de objeto |
+| Edición | Deshacer, Repetir, portapapeles, Símbolo, Insertar código QR, código de barras y factura QR suiza, Duplicar, Clonar, Duplicar por pasos, Seleccionar todo, Buscar y reemplazar, Propiedades de objeto |
 | Ver | modos de vista, Vista de varias páginas, Vista previa a pantalla completa, Zoom, Reglas, Líneas guía, Cuadrícula, Ajustar a, Tamaño de la interfaz, Idioma |
 | Diseño | insertar, duplicar, cambiar el nombre, eliminar, mover y recorrer páginas, cambiar la orientación |
 | Organizar | Transformaciones, Alinear y distribuir, Orden, Agrupar, Convertir en curvas, Combinar, Dar forma, Bloquear, Reflejar, Relleno, Contorno |
@@ -110,21 +110,28 @@ Las ventanas acoplables son ventanas de trabajo que se acoplan a la derecha del 
 
 Para mostrarlas u ocultarlas: **Ventana > Ventanas acoplables** y la entrada deseada. Una marca de verificación indica qué ventanas están abiertas.
 
-| Ventana acoplable | Para qué | Capítulo |
+| Ventana acoplable | Para qué | Ayuda |
 |---|---|---|
-| Administrador de objetos | páginas, capas y objetos en forma de árbol | [Páginas y capas](11-seiten-ebenen.md) |
-| Dar forma | soldar, recortar, intersectar con vista previa | [Edición de objetos](04-objekte.md) |
-| Propiedades de objeto | todas las propiedades de la selección (`Alt+Enter`) | [Edición de objetos](04-objekte.md) |
-| Administrador de símbolos | símbolos del documento (`Ctrl+F3`) | [Edición de objetos](04-objekte.md) |
-| Transformaciones | Posición, Rotar, Escalar y reflejar, Tamaño, Inclinación | [Edición de objetos](04-objekte.md) |
-| Scripts | editor de scripts para JavaScript | [Scripts](14-skripte.md) |
-| Lente | efectos de lente (`Alt+F3`) | [Efectos](07-effekte.md) |
-| Envoltura | envolturas con valores preestablecidos (`Ctrl+F7`) | [Efectos](07-effekte.md) |
-| Esquinas | redondear, festonear o biselar esquinas | [Edición de objetos](04-objekte.md) |
-| Efectos | efectos de mapa de bits de un objeto como pila | [Mapas de bits](08-bitmaps.md) |
-| Medios artísticos | biblioteca de trazos para pincel y pulverizador | [Herramientas](03-werkzeuge.md) |
-| Páginas | miniaturas de todas las páginas | [Páginas y capas](11-seiten-ebenen.md) |
-| IA | Asistente de IA (`Ctrl+Alt+K`) | [Asistente de IA](09-ki.md) |
+| Administrador de objetos | páginas, capas y objetos en forma de árbol | [Administrador de objetos](11-seiten-ebenen.md#docker-objects) |
+| Dar forma | soldar, recortar, intersectar con vista previa | [Ventana acoplable Dar forma](04-objekte.md#docker-shaping) |
+| Propiedades de objeto | todas las propiedades de la selección (`Alt+Enter`) | [Propiedades de objeto](05-fuellung-kontur.md#docker-properties) |
+| Administrador de símbolos | símbolos del documento (`Ctrl+F3`) | [Símbolos y clones](07-effekte.md#docker-symbols) |
+| Transformaciones | Posición, Rotar, Escalar y reflejar, Tamaño, Inclinación | [Ventana acoplable Transformaciones](04-objekte.md#docker-transform) |
+| Scripts | editor de scripts para JavaScript | [Scripts](14-skripte.md#docker-script) |
+| Lente | efectos de lente (`Alt+F3`) | [Lente](07-effekte.md#docker-lens) |
+| Envoltura | envolturas con valores preestablecidos (`Ctrl+F7`) | [Envoltura](07-effekte.md#docker-envelope) |
+| Esquinas | redondear, festonear o biselar esquinas | [Ventana acoplable Esquinas](04-objekte.md#docker-corners) |
+| Propiedades de texto | espaciado, sangrías, columnas y ajuste de texto | [Ventana acoplable Propiedades de texto](06-text.md#docker-text) |
+| Estilos | estilos de párrafo, de carácter, de objeto y de color | [Estilos](06-text.md#docker-styles) |
+| Efectos de trazado | efectos de trazado, dibujo simétrico y en perspectiva | [Efectos de trazado](07-effekte.md#docker-path-effects) |
+| 3D | forma, material, luz y escena de objetos 3D reales | [Ventana acoplable 3D](07-effekte.md#docker-3d-settings) |
+| Efectos | efectos de mapa de bits de un objeto como pila | [Efectos de mapa de bits en objetos vectoriales](07-effekte.md#docker-effects) |
+| Ajustes | correcciones de imagen con controles deslizantes | [Ajustes](07-effekte.md#docker-adjustments) |
+| Medios artísticos | biblioteca de trazos para pincel y pulverizador | [Ventana acoplable Medios artísticos](03-werkzeuge.md#docker-artistic) |
+| Páginas | miniaturas de todas las páginas | [Ventana acoplable Páginas](11-seiten-ebenen.md#docker-pages) |
+| IA | Asistente de IA (`Ctrl+Alt+K`) | [Asistente de IA](09-ki.md#docker-ai) |
+
+En la barra de título de cada ventana acoplable hay, a la derecha, tres pequeños botones: **?** abre la ayuda sobre esa ventana acoplable (igual que `F1` cuando trabaja en ella) y, a su lado, Desacoplar y Cerrar.
 
 Mover ventanas acoplables:
 

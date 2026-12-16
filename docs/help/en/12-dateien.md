@@ -20,10 +20,10 @@ This chapter describes which file formats TANGENTA reads and writes, and how you
 | HTML | | yes |
 | TTF (font glyphs) | | yes |
 
-### Opening and importing
+### Opening and importing {#import}
 
 - **File > Open …** (`Ctrl+O`) opens a file as a separate document. Vector files (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) get a new document in their page size; each page of the file becomes a page of the document. Images open in a new A4 document.
-- **File > Import …** (`Ctrl+I`) places one or more files into the current document. A vector file arrives as a group on the current page.
+- **File > Import …** (`Ctrl+I`) places one or more files into the current document. A vector file arrives as a group on the current page. If it has several pages (for example a PDF), the **Import Pages** dialog asks which ones: **All pages**, **Only page:** or **Pages from:** … **to** …. A single page goes onto the current page, several pages become new pages after it; existing content stays unchanged (see [Import Pages](#dlg-import-pages)).
 
 If a TANGENTA file contains the same object number more than once (for example from a script that generates files), TANGENTA makes the numbers unique when opening it. References such as text on path, clones, and connectors then point to the object on the same page. A message states how many numbers and references were adjusted; check the document and save it. Text on path only follows a path on the same page or on the master page.
 
@@ -37,11 +37,55 @@ Vector files are read as editable curves and text. If fonts used in the file are
 | DXF | drawings from CAD programs |
 | Images | see [Bitmaps](08-bitmaps.md) |
 
+### Import Pages {#dlg-import-pages}
+
+If you import a file with several pages (PDF, AI, CDR …) with **File > Import …**, the **Import Pages** dialog asks: "‹File› has n pages. Which ones should be imported?"
+
+| Choice | Effect |
+|---|---|
+| **All pages** | each page of the file becomes a new page after the current one |
+| **Only page:** | one page; it arrives as a group on the current page |
+| **Pages from:** … **to** … | a range; several pages arrive as new pages after the current one |
+
+If the file should become a document of its own, open it with **File > Open …** instead of importing it.
+
 ### CorelDRAW files (CDR, CMX) {#cdr}
 
 TANGENTA opens CDR and CMX files directly, without any additional program. It imports curves, fills (including fountain fills and mesh fills), outlines, transparency, PowerClip contents (as SuperClip in TANGENTA), text, layers, and all pages.
 
 When exporting, choose between **CDR – vector drawing (version 16, X6)** and **CDR – vector drawing (version 13, X3)** as the file type. Curves, fills, outlines, layers, and pages are written.
+
+## Place Page {#dlg-place-page}
+
+With **File > Place Page …** (also under **Edit**) you put a page of this or another TANGENTA document on the current page as a **linked object**, similar to a placed file in a layout program. The object shows the page with all its objects as vectors and follows it automatically: if you change the source page, the object changes with it.
+
+1. Choose **This document** or **Other file:** and, with **Browse …**, a document (.vek).
+2. Choose the page in the list of thumbnails. Pages that would show themselves (for example the current page) are locked.
+3. **Place** puts the page at its original size in the middle of the current page.
+
+You can move, scale, rotate and skew the object like any other; the content is distorted along with it. In the [Object Manager](11-seiten-ebenen.md#docker-objects) it is called, for example, "Page 3 from flyer.vek".
+
+**Property bar** (object selected):
+
+| Element | Effect |
+|---|---|
+| Source | file name or "This document"; red if the source is missing (the tooltip shows the full path) |
+| Page list | shows another page of the same source (one undo step) |
+| Clip to the page | on: the frame is the source page; off: the frame is the bounding box of the content |
+| Include master page objects | also shows the objects of the source's master page (default: on) |
+| **Edit source** | this document: jumps to the source page; other file: opens it in TANGENTA. Double-clicking the object does the same |
+| **Update** | reloads the source file |
+| **Unlink** | replaces the object with a group of editable copies of the source objects, in the same place and at the same size; if the content extends beyond the frame, a SuperClip clips it as before. One undo step |
+
+The fill and outline of the object act as the background and border line of the placed page; a newly placed page has neither.
+
+**Other files:** The path is saved relative to the document (plus the absolute path as a fallback); if you move both files together, the link is kept. TANGENTA watches the file: when you save it (also from within TANGENTA), TANGENTA reloads the placed page; if the document is not in front at that moment, at the latest when you switch back to it. The document remembers the last seen state of the source. **If the file is missing**, the object shows this state with an orange "File missing" warning sign; the status bar reports it when the document is opened, and so does the preflight under **Share as PDF**. If the page is missing in the source, a red cross appears.
+
+**Self-reference:** A page cannot show itself, neither directly nor via other pages or files (A shows B, B shows A). TANGENTA refuses this when placing; if such a loop already exists in a file, the object stays empty and carries the warning sign "Page shows itself".
+
+**Languages:** If the source page has language versions (see [Multilingual documents](11-seiten-ebenen.md#languages)), the object shows the version in the language that the document is currently showing or outputting; if there is none, the original. Page numbers and text variables on the source page show the values of their own document.
+
+**Output:** PDF, SVG, printing and the other exports output the placed page as vectors, and text stays text (as in the rest of the document). **Collect for output** copies linked documents as well.
 
 ## Saving
 
@@ -54,10 +98,33 @@ On Windows, you can set `.vek` files to open in TANGENTA when you double-click t
 
 ## Templates {#templates}
 
+> **Workflow:** Step by step under [Creating and sharing a template](18-ablaeufe.md#workflow-template).
+
 A template (extension **.vte**) is a document from which you create new documents again and again: letterhead, a calendar, a flyer with a fixed layout. It behaves like a Word template:
 
 - **File > Save as Template …** stores a copy of the document as a template in your **own template folder** (default "TANGENTA-Vorlagen" under Documents), with a preview image of the first page. A subfolder becomes a category in the template dialog. The open document keeps its name.
-- **File > New from Template …** (also on the start page) opens the **template dialog**: categories on the left (Flyers, Invitations, Business cards …, plus "All templates" and "My templates"), the templates as tiles with preview images on the right, a search box at the top. A double-click or **New document** opens a **new, untitled document** with the template's content; the template itself stays unchanged. **Browse …** picks a template or drawing from another folder. A double-click on a .vte file in Explorer also gives a new document.
+- **File > New from Template …** (also on the start page) opens the [template dialog](#dlg-templates). It turns the chosen template into a **new, untitled document**; the template itself stays unchanged. A double-click on a .vte file in Explorer also gives a new document.
+
+### The template dialog {#dlg-templates}
+
+The **New from template** dialog (heading "Choose a template"):
+
+| Part | Effect |
+|---|---|
+| Categories on the left | **All templates**, the categories (subfolders of the template folders, e.g. Flyers, Invitations, Business cards) and **My templates** |
+| **Search …** at the top right | filters the templates by the search text |
+| Tiles | the templates with preview images; your own templates are marked "my template". A double-click opens the template as a new document |
+| Line at the bottom | which folders the templates come from (for all users and your own, as links) and where to set the folders (**Tools > Options … > Global > Templates**) |
+| **Browse …** | picks a template (.vte) or drawing (.vek) from another folder |
+| **New document** | opens the highlighted template as a new document |
+
+If there are no templates yet, a note explains how to create your own with **File > Save as Template …**.
+
+### Templates in several languages
+
+The bundled templates are available in German, English, French and Italian; you choose which languages are installed during installation (see [Installation](01-erste-schritte.md)). For this, the template folder contains a subfolder per language with the language code (`de`, `en`, `fr`, `it`, as well as `es`, `pt`, `zh`), and the categories inside it. The template dialog shows only the templates in the language of the user interface; if there are none, the English ones, otherwise the German ones. Subfolders with any other name are ordinary categories, so your own templates always appear.
+
+A document created from a template remembers its language: date fields write months and weekdays in this language, hyphenation follows it (in documents without their own [language versions](11-seiten-ebenen.md#languages)), and the payment part of the [QR-bill](07-effekte.md#dlg-qrbill) with receipt is in this language.
 
 ### Template folders {#template-folders}
 
@@ -122,6 +189,8 @@ Under **Tools > Options … > Workspace > General**, **On TANGENTA startup: New 
 
 ## Exporting {#dlg-export}
 
+> **Workflow:** Step by step under [Exporting for the web and social media](18-ablaeufe.md#workflow-web).
+
 **File > Export …** (`Ctrl+E`) writes the document or the selection to another format.
 
 1. In the file dialog, choose the **file type** and the name. If you do not type an extension, TANGENTA adds the one for the selected type. TANGENTA remembers the folder and format.
@@ -141,7 +210,19 @@ Under **Tools > Options … > Workspace > General**, **On TANGENTA startup: New 
 | **EPS – Encapsulated PostScript** | The format cannot represent transparency, shadows, blur, or lenses. These areas are inserted together with what lies beneath them as an image in exactly their shape; everything opaque stays vector. You choose the resolution for this under **Rasterize transparencies at:**. |
 | **DXF – AutoCAD** | for CAD, lasers, and plotters; transparency as with EPS |
 | **CDR – vector drawing** | version 16 (X6) or 13 (X3), see [CDR](#cdr) |
-| **TTF – TrueType font (selection as glyph)** | The selected objects become a glyph of a font. You specify **Font name:**, **Character:**, **Object height:**, **Bottom edge (baseline = 0):**, and **Left and right spacing:** in font units (one em = 1000 units). An existing TANGENTA font is extended. |
+| **TTF – TrueType font (selection as glyph)** | see [Export as font glyph](#dlg-export-glyph) |
+
+### Export as font glyph {#dlg-export-glyph}
+
+With the file type **TTF – TrueType font (selection as glyph)**, the selected objects become a glyph of a font, for example a logo or a symbol that you can then type in any program. First select the objects that form the glyph. In the **Export as Font Glyph** dialog, you specify:
+
+| Field | Effect |
+|---|---|
+| **Font name:** | name of the font; an existing TANGENTA font (the same file) is extended by the glyph |
+| **Character:** | the key or character under which the object is placed |
+| **Object height:** | in font units; one em has 1000 units, capital letters are about 700 high |
+| **Bottom edge (baseline = 0):** | how far above (positive) or below (negative) the baseline the object starts |
+| **Left and right spacing:** | empty space next to the glyph |
 
 ### Image formats
 
@@ -160,6 +241,8 @@ PNG, JPEG, TIFF, WebP, BMP, GIF, ICO, PSD, and PCX:
 **HTML – all pages** as the file type, or **File > Publish to the Web: HTML …**, writes all pages of the document as a web page.
 
 ## PDF {#dlg-pdf}
+
+> **Workflow:** Step by step under [Print-ready PDF for the print shop](18-ablaeufe.md#workflow-print-pdf).
 
 You can create a PDF in two ways:
 
@@ -184,14 +267,50 @@ Some settings require Ghostscript: CMYK and grayscale output, PDF/X, PDF/A-2b, p
 
 ## Printing {#dlg-print}
 
+> **Workflow:** Step by step under [Printing on your own printer](18-ablaeufe.md#workflow-print).
+
 - **File > Print …** (`Ctrl+P`) opens the system print dialog. You can print all pages, the current page, or a range of pages.
-- **File > Print Preview …** shows the pages before printing.
+- **File > Print Preview …** shows the pages before printing, see below.
 
 Under **Tools > Options > Global > Print**, you specify whether only the current page is printed by default. Under **Driver Compatibility**, **Printer can adjust document page sizes** determines how the page is placed on the paper: without this option, the sheet is centered on the paper and reduced if necessary. Text is always printed as curves.
 
 Labels and layouts such as "Book" from the document options are distributed across the sheets when printing.
 
+### Print Preview {#dlg-print-preview}
+
+**File > Print Preview …** shows the pages as they will be printed (all pages, or only the current one if **Print only the current page by default** is switched on under **Tools > Options … > Global > Print**). The bar at the top is the system's print preview: fit page or fit width, zoom, portrait and landscape, paging through the pages, page setup and printing. Labels and layouts such as "Book" appear on their sheets as when printing.
+
+For print and export, 3D objects are rendered at the resolution of the output and clipped sharply with their outline as a vector path; see [3D in print and export](07-effekte.md#print-3d).
+
+## Labels {#labels}
+
+> **Workflow:** Step by step under [Business cards and labels on one sheet](18-ablaeufe.md#workflow-step-repeat).
+
+For label sheets (address labels, name badges, stickers), switch to **Labels** under **Tools > Options … > Document > Label** and choose the sheet by manufacturer and name in the **Label types** list. On the right, a preview shows the sheet with all labels.
+
+- With **OK**, each page of the document becomes the size of one label. Design one page per label. [Print merge](#dlg-print-merge) does not distribute its records across labels; it outputs each page on a separate sheet.
+- When printing, each page goes onto the next label of the sheet; when the sheet is full, a new one begins.
+- **Customize Label …** lets you enter the dimensions yourself, see below. The sheet is then called "Custom".
+- **Normal Paper** switches back: each page is printed as a whole sheet again.
+
+### Customize Label {#dlg-label-custom}
+
+If your sheet is missing from the list or the printer prints offset, enter the dimensions yourself with **Customize Label …** under **Tools > Options … > Document > Label** (pre-filled with the chosen sheet):
+
+| Field | Effect |
+|---|---|
+| **Label width (mm):**, **Label height (mm):** | size of one label; each page becomes this size |
+| **Columns:**, **Rows:** | how many labels side by side and one below the other on a sheet |
+| **Left margin (mm):**, **Top margin (mm):** | distance of the first label from the left or top edge of the sheet; this compensates for a printer that prints offset |
+| **Column gap (mm):**, **Row gap (mm):** | gap between the labels |
+
+The preview on the options page shows the sheet with all labels.
+
+If the same design is to appear several times on normal paper or card without creating a page for each copy, use the layout **Repeat the layout (e.g. business cards)** in [imposition](#dlg-imposition).
+
 ## Print merge {#dlg-print-merge}
+
+> **Workflow:** Step by step under [Print merge](18-ablaeufe.md#workflow-print-merge).
 
 Print merge prints a document several times with changing details, for example name badges, invitations or vouchers.
 
@@ -206,11 +325,14 @@ The dialog shows which placeholders the document contains and which of them have
 
 ## Collect for output {#collect-output}
 
+> **Workflow:** Step by step under [Collecting files for handover](18-ablaeufe.md#workflow-collect).
+
 **File > Collect for output …** puts everything a print shop or another computer needs into a new folder "‹Name› – Output" in the chosen target folder:
 
-- a copy of the document (.tng) and a PDF of all pages,
+- a copy of the document (.vek) and a PDF of all pages,
 - in the folder "Fonts", the font files of all fonts used in the document,
 - in the folder "Images", the images in their original form,
+- in the folder "Linked documents", the documents that [placed pages](#dlg-place-page) come from; the copy of the document points to these files,
 - the report "Output-Info.txt" with page sizes, fonts, images and their effective resolution.
 
 Fonts without a font file and images below 200 dpi are reported at the end and in the report.
@@ -218,6 +340,8 @@ Fonts without a font file and images below 200 dpi are reported at the end and i
 > **Warning:** Check the licence of a font before passing on font files.
 
 ## Imposition {#dlg-imposition}
+
+> **Workflows:** Step by step under [Which layout for what](18-ablaeufe.md#workflow-imposition), [Saddle-stitched booklet](18-ablaeufe.md#workflow-booklet), [8-page signature](18-ablaeufe.md#workflow-signature) and [Business cards and labels on one sheet](18-ablaeufe.md#workflow-step-repeat).
 
 **File > Imposition …** arranges the pages on larger sheets for printing, for example for a booklet or for several business cards on one sheet. On the right, you see a preview of each sheet with front and back.
 
@@ -239,9 +363,11 @@ Fonts without a font file and images below 200 dpi are reported at the end and i
 
 Below the preview, TANGENTA describes the result and, for booklets and signatures, how to gather, fold, and staple the sheets after printing.
 
-**Print …** prints the imposed sheets; **Save as PDF …** writes them to a PDF file.
+**Print …** prints the imposed sheets; **Save as PDF …** writes them to a PDF file. As with **Share as PDF**, the save window offers a **PDF preset:**; **Settings …** opens the PDF settings, for example for CMYK, PDF/X or **Export all text as curves** (**Objects** tab). The imposition determines the export range, bleed and marks, so **Export Range**, **Page Size** and the **Prepress** tab are not shown there.
 
 ### Prepare for print {#print-ready}
+
+> **Workflow:** Step by step under [Print-ready PDF for the print shop](18-ablaeufe.md#workflow-print-pdf).
 
 Print shops usually want the data as a PDF in the **final format plus bleed**: for an A3 calendar with 2 mm bleed, each PDF page is 301 x 424 mm (297 + 2 x 2 mm, 420 + 2 x 2 mm). After printing, it is trimmed to the final format.
 

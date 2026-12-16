@@ -1,0 +1,1428 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Infoblatt-Arztpraxis.vte",
+  "sourceHash": "2b5432e05f1d8c66",
+  "language": "en",
+  "title": {
+    "source": "Infoblatt Arztpraxis",
+    "translation": "Doctor’s practice information sheet"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Praxisname",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 14 pt fett #123F3D"
+      ],
+      "source": [
+        "Hausarztpraxis Lindenplatz"
+      ],
+      "translation": [
+        "Lindenplatz Family Practice"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Fachrichtung",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 8.5 pt Sperrung 40 #5D6D6B"
+      ],
+      "source": [
+        "Allgemeine Innere Medizin · Seewilen"
+      ],
+      "translation": [
+        "General internal medicine · Seewilen"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Termine Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 8 pt fett Sperrung 120 #1F6F6B"
+      ],
+      "source": [
+        "Termine"
+      ],
+      "translation": [
+        "Appointments"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Telefon Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 15 pt fett #123F3D"
+      ],
+      "source": [
+        "044 555 27 10"
+      ],
+      "translation": [
+        "044 555 27 10"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.5 pt fett Sperrung 200 #E0674F"
+      ],
+      "source": [
+        "PATIENTENINFORMATION"
+      ],
+      "translation": [
+        "PATIENT INFORMATION"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 18 pt fett #123F3D"
+      ],
+      "source": [
+        "Gut betreut –"
+      ],
+      "translation": [
+        "In good hands –"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 18 pt fett kursiv #1F6F6B"
+      ],
+      "source": [
+        "von Anfang an."
+      ],
+      "translation": [
+        "from the very start."
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Überschrift Sprechstunden",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 14 pt fett #123F3D"
+      ],
+      "source": [
+        "Sprechstunden"
+      ],
+      "translation": [
+        "Consultation hours"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "cell/20/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle B1",
+      "source": "Vormittag",
+      "translation": "Morning"
+    },
+    {
+      "key": "cell/20/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle C1",
+      "source": "Nachmittag",
+      "translation": "Afternoon"
+    },
+    {
+      "key": "cell/20/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle A2",
+      "source": "Montag",
+      "translation": "Monday"
+    },
+    {
+      "key": "cell/20/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle B2",
+      "source": "8.00–12.00",
+      "translation": "8:00–12:00"
+    },
+    {
+      "key": "cell/20/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle C2",
+      "source": "13.30–18.00",
+      "translation": "13:30–18:00"
+    },
+    {
+      "key": "cell/20/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle A3",
+      "source": "Dienstag",
+      "translation": "Tuesday"
+    },
+    {
+      "key": "cell/20/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle B3",
+      "source": "8.00–12.00",
+      "translation": "8:00–12:00"
+    },
+    {
+      "key": "cell/20/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle C3",
+      "source": "13.30–18.00",
+      "translation": "13:30–18:00"
+    },
+    {
+      "key": "cell/20/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle A4",
+      "source": "Mittwoch",
+      "translation": "Wednesday"
+    },
+    {
+      "key": "cell/20/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle B4",
+      "source": "8.00–12.00",
+      "translation": "8:00–12:00"
+    },
+    {
+      "key": "cell/20/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle A5",
+      "source": "Donnerstag",
+      "translation": "Thursday"
+    },
+    {
+      "key": "cell/20/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle B5",
+      "source": "8.00–12.00",
+      "translation": "8:00–12:00"
+    },
+    {
+      "key": "cell/20/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle C5",
+      "source": "13.30–19.00",
+      "translation": "13:30–19:00"
+    },
+    {
+      "key": "cell/20/5/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle A6",
+      "source": "Freitag",
+      "translation": "Friday"
+    },
+    {
+      "key": "cell/20/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle B6",
+      "source": "8.00–12.00",
+      "translation": "8:00–12:00"
+    },
+    {
+      "key": "cell/20/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Tabelle Sprechstunden",
+      "info": "Tabellenzelle C6",
+      "source": "13.30–17.00",
+      "translation": "13:30–17:00"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Termine",
+      "info": "Mengentext 84×24 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Termine nach Vereinbarung – telefonisch oder online. Bei akuten Beschwerden erhalten Sie in der Regel noch am selben Tag einen Termin."
+      ],
+      "translation": [
+        "Appointments by arrangement – by phone or online. If you have acute symptoms, we will usually see you the same day."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Text Termine",
+      "info": "Mengentext 84×24 mm",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A",
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Telefonzeiten: ",
+        "Mo–Fr 7.45–11.45 und 13.30–16.30"
+      ],
+      "translation": [
+        "Phone hours: ",
+        "Mon–Fri 7:45–11:45 and 13:30–16:30"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Überschrift Angebot",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 14 pt fett #123F3D"
+      ],
+      "source": [
+        "Unser Angebot"
+      ],
+      "translation": [
+        "Our services"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Hausärztliche Grundversorgung für Erwachsene und Jugendliche"
+      ],
+      "translation": [
+        "Primary care for adults and adolescents"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Vorsorge- und Check-up-Untersuchungen"
+      ],
+      "translation": [
+        "Preventive care and check-ups"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/23/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Impfberatung und Impfungen"
+      ],
+      "translation": [
+        "Vaccination advice and vaccinations"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/23/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Labor, EKG und Lungenfunktion in der Praxis"
+      ],
+      "translation": [
+        "On-site lab, ECG and lung function tests"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/23/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Reiseberatung"
+      ],
+      "translation": [
+        "Travel health advice"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/23/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Betreuung bei chronischen Krankheiten"
+      ],
+      "translation": [
+        "Care for chronic conditions"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/23/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Liste Angebot",
+      "info": "Mengentext 82×46 mm",
+      "runs": [
+        "Noto Sans 9 pt #1C2B2A"
+      ],
+      "source": [
+        "Hausbesuche nach Absprache"
+      ],
+      "translation": [
+        "Home visits by arrangement"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Notfall Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.5 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "IM NOTFALL"
+      ],
+      "translation": [
+        "IN AN EMERGENCY"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Notruf",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 19 pt fett #FFFFFF",
+        "Noto Sans 8.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "144",
+        "   Sanitätsnotruf"
+      ],
+      "translation": [
+        "144",
+        "   Ambulance"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Notfalldienst",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Ärztlicher Notfalldienst: 0800 555 33 00"
+      ],
+      "translation": [
+        "Medical on-call service: 0800 555 33 00"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Überschrift Team",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 14 pt fett #123F3D"
+      ],
+      "source": [
+        "Ihr Praxisteam"
+      ],
+      "translation": [
+        "Your practice team"
+      ],
+      "style": "Überschrift"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Initialen LB",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "LB"
+      ],
+      "translation": [
+        "LB"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Dr. med. Laura Brunner",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Dr. med. Laura Brunner"
+      ],
+      "translation": [
+        "Dr Laura Brunner"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Dr. med. Laura Brunner Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "Fachärztin Allgemeine Innere Medizin"
+      ],
+      "translation": [
+        "Specialist in general internal medicine"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Initialen ME",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "ME"
+      ],
+      "translation": [
+        "ME"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Dr. med. Matthias Egli",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Dr. med. Matthias Egli"
+      ],
+      "translation": [
+        "Dr Matthias Egli"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Dr. med. Matthias Egli Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "Facharzt Allgemeine Innere Medizin"
+      ],
+      "translation": [
+        "Specialist in general internal medicine"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Initialen SK",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "SK"
+      ],
+      "translation": [
+        "SK"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Sandra Keller",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Sandra Keller"
+      ],
+      "translation": [
+        "Sandra Keller"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Sandra Keller Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "Medizinische Praxisassistentin, Leitung"
+      ],
+      "translation": [
+        "Medical practice assistant, team lead"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Initialen NA",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "NA"
+      ],
+      "translation": [
+        "NA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Nina Arnold",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Nina Arnold"
+      ],
+      "translation": [
+        "Nina Arnold"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Nina Arnold Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "Medizinische Praxisassistentin"
+      ],
+      "translation": [
+        "Medical practice assistant"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Überschrift Mitbringen",
+      "info": "Grafiktext",
+      "runs": [
+        "Merriweather 10.5 pt fett #123F3D"
+      ],
+      "source": [
+        "Bitte mitbringen"
+      ],
+      "translation": [
+        "Please bring"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Versichertenkarte",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Versichertenkarte"
+      ],
+      "translation": [
+        "Insurance card"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Versichertenkarte Text",
+      "info": "Mengentext 37.6667×9.5 mm",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "und beim ersten Besuch einen amtlichen Ausweis"
+      ],
+      "translation": [
+        "and official ID on your first visit"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Medikamentenliste",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Medikamentenliste"
+      ],
+      "translation": [
+        "Medication list"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Medikamentenliste Text",
+      "info": "Mengentext 37.6667×9.5 mm",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "alle Medikamente, die Sie zurzeit einnehmen"
+      ],
+      "translation": [
+        "all medicines you are currently taking"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Impfausweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 9 pt fett #1C2B2A"
+      ],
+      "source": [
+        "Impfausweis"
+      ],
+      "translation": [
+        "Vaccination record"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Impfausweis Text",
+      "info": "Mengentext 37.6667×9.5 mm",
+      "runs": [
+        "Noto Sans 7.8 pt #5D6D6B"
+      ],
+      "source": [
+        "sowie Berichte und Befunde anderer Praxen"
+      ],
+      "translation": [
+        "plus reports and results from other doctors"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Infoblatt",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Noto Sans 7.6 pt #CFE3DE"
+      ],
+      "source": [
+        "Lindenplatz 4 · 8999 Seewilen · 3 Min. ab Bushaltestelle «Lindenplatz» · Parkplätze hinter dem Haus · praxis-lindenplatz.ch"
+      ],
+      "translation": [
+        "Lindenplatz 4 · 8999 Seewilen · 3 min from the “Lindenplatz” bus stop · parking behind the building · lindenplatz-practice.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Infoblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Infoblatt",
+      "translation": "Information sheet",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Logo Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Kreis",
+      "translation": "Logo circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Logo Balken senkrecht",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Balken senkrecht",
+      "translation": "Logo bar vertical",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Balken waagrecht",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Balken waagrecht",
+      "translation": "Logo bar horizontal",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Logo Punkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Punkt",
+      "translation": "Logo dot",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Praxisname",
+      "kind": "name",
+      "page": 1,
+      "source": "Praxisname",
+      "translation": "Practice name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fachrichtung",
+      "kind": "name",
+      "page": 1,
+      "source": "Fachrichtung",
+      "translation": "Specialty",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termine Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Termine Label",
+      "translation": "Appointments label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon Kopf",
+      "translation": "Header phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild Wartezimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Wartezimmer",
+      "translation": "Waiting room image",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bildrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bildrahmen",
+      "translation": "Image frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wartezimmer",
+      "kind": "name",
+      "page": 1,
+      "source": "Wartezimmer",
+      "translation": "Waiting room",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelkarte",
+      "translation": "Title card",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik",
+      "translation": "Section label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Überschrift Sprechstunden",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Sprechstunden",
+      "translation": "Heading consultation hours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tabelle Sprechstunden",
+      "kind": "name",
+      "page": 1,
+      "source": "Tabelle Sprechstunden",
+      "translation": "Table consultation hours",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Text Termine",
+      "kind": "name",
+      "page": 1,
+      "source": "Text Termine",
+      "translation": "Appointments text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Überschrift Angebot",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Angebot",
+      "translation": "Heading services",
+      "info": "Text"
+    },
+    {
+      "key": "name/Liste Angebot",
+      "kind": "name",
+      "page": 1,
+      "source": "Liste Angebot",
+      "translation": "Services list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfall Kasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Kasten",
+      "translation": "Emergency box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notfall Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfall Label",
+      "translation": "Emergency label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Notruf",
+      "translation": "Emergency number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notfalldienst",
+      "kind": "name",
+      "page": 1,
+      "source": "Notfalldienst",
+      "translation": "On-call service",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Überschrift Team",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Team",
+      "translation": "Heading team",
+      "info": "Text"
+    },
+    {
+      "key": "name/Initialen Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen Kreis",
+      "translation": "Initials circle",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Initialen LB",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen LB",
+      "translation": "Initials LB",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dr. med. Laura Brunner",
+      "kind": "name",
+      "page": 1,
+      "source": "Dr. med. Laura Brunner",
+      "translation": "Dr Laura Brunner",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dr. med. Laura Brunner Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Dr. med. Laura Brunner Funktion",
+      "translation": "Dr Laura Brunner role",
+      "info": "Text"
+    },
+    {
+      "key": "name/Initialen ME",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen ME",
+      "translation": "Initials ME",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dr. med. Matthias Egli",
+      "kind": "name",
+      "page": 1,
+      "source": "Dr. med. Matthias Egli",
+      "translation": "Dr Matthias Egli",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dr. med. Matthias Egli Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Dr. med. Matthias Egli Funktion",
+      "translation": "Dr Matthias Egli role",
+      "info": "Text"
+    },
+    {
+      "key": "name/Initialen SK",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen SK",
+      "translation": "Initials SK",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sandra Keller",
+      "kind": "name",
+      "page": 1,
+      "source": "Sandra Keller",
+      "translation": "Sandra Keller",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sandra Keller Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Sandra Keller Funktion",
+      "translation": "Sandra Keller role",
+      "info": "Text"
+    },
+    {
+      "key": "name/Initialen NA",
+      "kind": "name",
+      "page": 1,
+      "source": "Initialen NA",
+      "translation": "Initials NA",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nina Arnold",
+      "kind": "name",
+      "page": 1,
+      "source": "Nina Arnold",
+      "translation": "Nina Arnold",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nina Arnold Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Nina Arnold Funktion",
+      "translation": "Nina Arnold role",
+      "info": "Text"
+    },
+    {
+      "key": "name/Überschrift Mitbringen",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Mitbringen",
+      "translation": "Heading please bring",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mitbringen Versichertenkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Versichertenkarte",
+      "translation": "Bring insurance card",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Versichertenkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Versichertenkarte",
+      "translation": "Insurance card box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Nummer Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Kreis",
+      "translation": "Number circle",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Number",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Versichertenkarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Versichertenkarte",
+      "translation": "Insurance card",
+      "info": "Text"
+    },
+    {
+      "key": "name/Versichertenkarte Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Versichertenkarte Text",
+      "translation": "Insurance card text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mitbringen Medikamentenliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Medikamentenliste",
+      "translation": "Bring medication list",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Medikamentenliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Medikamentenliste",
+      "translation": "Medication list box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Medikamentenliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Medikamentenliste",
+      "translation": "Medication list",
+      "info": "Text"
+    },
+    {
+      "key": "name/Medikamentenliste Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Medikamentenliste Text",
+      "translation": "Medication list text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mitbringen Impfausweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Mitbringen Impfausweis",
+      "translation": "Bring vaccination record",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Karte Impfausweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Impfausweis",
+      "translation": "Vaccination record box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Impfausweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Impfausweis",
+      "translation": "Vaccination record",
+      "info": "Text"
+    },
+    {
+      "key": "name/Impfausweis Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Impfausweis Text",
+      "translation": "Vaccination record text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Footer band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Überschrift",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Überschrift",
+      "translation": "Heading"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Aufzählung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Aufzählung",
+      "translation": "Bullet list"
+    }
+  ]
+}

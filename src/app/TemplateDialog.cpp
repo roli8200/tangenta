@@ -1,4 +1,5 @@
 #include "TemplateDialog.h"
+#include "Theme.h"
 
 #include "DocumentIO.h"
 #include "Icons.h"
@@ -98,9 +99,9 @@ TemplateDialog::TemplateDialog(QWidget* parent) : QDialog(parent)
     m_categories->setMaximumWidth(240);
     m_categories->setMinimumWidth(170);
     m_categories->setIconSize(QSize(18, 18));
-    m_categories->setStyleSheet(QStringLiteral("QListWidget { border: none; background: transparent; font-size: 14px; }"
-                                               "QListWidget::item { padding: 7px 8px; border-radius: 4px; }"
-                                               "QListWidget::item:selected { background: #d5e7f8; color: black; }"));
+    m_categories->setStyleSheet(theme::css(QStringLiteral("QListWidget { border: none; background: transparent; font-size: 14px; }"
+                                                          "QListWidget::item { padding: 7px 8px; border-radius: 4px; }"
+                                                          "QListWidget::item:selected { background: @{#d5e7f8|#2f4a70}; color: @{#000000|#ffffff}; }")));
     auto* right = new QWidget(split);
     auto* rl = new QVBoxLayout(right);
     rl->setContentsMargins(0, 0, 0, 0);
@@ -114,15 +115,15 @@ TemplateDialog::TemplateDialog(QWidget* parent) : QDialog(parent)
     m_tiles->setWordWrap(true);
     m_tiles->setUniformItemSizes(true);
     m_tiles->setSpacing(6);
-    m_tiles->setStyleSheet(QStringLiteral("QListWidget { border: 1px solid palette(mid); background: palette(base); }"
-                                          "QListWidget::item { border-radius: 6px; padding: 4px; }"
-                                          "QListWidget::item:hover { background: #eef5fc; }"
-                                          "QListWidget::item:selected { background: #d5e7f8; color: black; }"));
+    m_tiles->setStyleSheet(theme::css(QStringLiteral("QListWidget { border: 1px solid palette(mid); background: palette(base); }"
+                                                     "QListWidget::item { border-radius: 6px; padding: 4px; }"
+                                                     "QListWidget::item:hover { background: @{#eef5fc|#2e3846}; }"
+                                                     "QListWidget::item:selected { background: @{#d5e7f8|#2f4a70}; color: @{#000000|#ffffff}; }")));
     rl->addWidget(m_tiles, 1);
     m_empty = new QLabel(right);
     m_empty->setWordWrap(true);
     m_empty->setAlignment(Qt::AlignCenter);
-    m_empty->setStyleSheet(QStringLiteral("color: palette(mid); padding: 40px;"));
+    m_empty->setStyleSheet(theme::hintStyle() + QStringLiteral(" padding: 40px;"));
     m_empty->hide();
     rl->addWidget(m_empty, 1);
     split->addWidget(m_categories);
@@ -132,7 +133,7 @@ TemplateDialog::TemplateDialog(QWidget* parent) : QDialog(parent)
 
     m_folders = new QLabel(this);
     m_folders->setWordWrap(true);
-    m_folders->setStyleSheet(QStringLiteral("color: palette(mid);"));
+    m_folders->setStyleSheet(theme::hintStyle());
     m_folders->setTextInteractionFlags(Qt::TextBrowserInteraction);
     m_folders->setOpenExternalLinks(true);
     layout->addWidget(m_folders);

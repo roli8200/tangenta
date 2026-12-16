@@ -1,0 +1,261 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Podcast-Cover-Werkstatt.vte",
+  "sourceHash": "3128e5fb83fb8ba7",
+  "language": "fr",
+  "title": {
+    "source": "Podcast-Cover Werkstattgespräche",
+    "translation": "Couverture de podcast – Artisanat"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 48 pt Sperrung 200 #1E3A2D"
+      ],
+      "source": [
+        "PODCAST"
+      ],
+      "translation": [
+        "PODCAST"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 236.25 pt fett #F5EBD7"
+      ],
+      "source": [
+        "WERKSTATT"
+      ],
+      "translation": [
+        "PAROLES"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Unbounded 236.25 pt fett #E9B23A"
+      ],
+      "source": [
+        "GEFLÜSTER"
+      ],
+      "translation": [
+        "D’ATELIER"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend Light 90 pt #F5EBD7"
+      ],
+      "source": [
+        "Gespräche übers Handwerk"
+      ],
+      "translation": [
+        "Parlons artisanat"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Mit",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend Light 60 pt #F5EBD7"
+      ],
+      "source": [
+        "mit"
+      ],
+      "translation": [
+        "avec"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Gastgeberin",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 72 pt #F5EBD7"
+      ],
+      "source": [
+        "Sina Brunner"
+      ],
+      "translation": [
+        "Sophie Rochat"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Cover",
+      "object": "Gastgeber",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend SemiBold 72 pt #F5EBD7"
+      ],
+      "source": [
+        "& Luca Keller"
+      ],
+      "translation": [
+        "& Luc Favre"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Cover",
+      "kind": "name",
+      "page": 1,
+      "source": "Cover",
+      "translation": "Couverture",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring",
+      "translation": "Anneau",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Illustration",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration",
+      "translation": "Illustration",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Illustration Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Rahmen",
+      "translation": "Cadre illustration",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Étiquette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Texte étiquette",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mit",
+      "kind": "name",
+      "page": 1,
+      "source": "Mit",
+      "translation": "Avec",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gastgeberin",
+      "kind": "name",
+      "page": 1,
+      "source": "Gastgeberin",
+      "translation": "Animatrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gastgeber",
+      "kind": "name",
+      "page": 1,
+      "source": "Gastgeber",
+      "translation": "Animateur",
+      "info": "Text"
+    }
+  ]
+}

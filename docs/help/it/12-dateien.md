@@ -20,10 +20,10 @@ Questo capitolo descrive quali formati di file TANGENTA legge e scrive e come sa
 | HTML | | sì |
 | TTF (glifi di font) | | sì |
 
-### Aprire e importare
+### Aprire e importare {#import}
 
 - **File > Apri …** (`Ctrl+O`) apre un file come documento separato. I file vettoriali (CDR, CMX, PDF, AI, SVG, EPS, PS, DXF) ricevono un nuovo documento nel loro formato di pagina; ogni pagina del file diventa una pagina del documento. Le immagini si aprono in un nuovo documento A4.
-- **File > Importa …** (`Ctrl+I`) colloca uno o più file nel documento corrente. Un file vettoriale arriva come gruppo sulla pagina corrente.
+- **File > Importa …** (`Ctrl+I`) colloca uno o più file nel documento corrente. Un file vettoriale arriva come gruppo sulla pagina corrente. Se ha più pagine (ad esempio un PDF), la finestra di dialogo **Importa pagine** chiede quali: **Tutte le pagine**, **Solo pagina:** oppure **Pagine da:** … **a** …. Una singola pagina arriva sulla pagina corrente, più pagine come nuove pagine dopo di essa; ciò che esiste già resta invariato (vedere [Importa pagine](#dlg-import-pages)).
 
 Se un file TANGENTA contiene lo stesso numero di oggetto più di una volta (ad esempio da uno script che genera file), TANGENTA rende univoci i numeri all'apertura. Riferimenti come testo su tracciato, cloni e connettori puntano allora all'oggetto sulla stessa pagina. Un messaggio indica quanti numeri e riferimenti sono stati corretti; controllare il documento e salvarlo. Il testo su tracciato segue solo un tracciato sulla stessa pagina o sulla pagina master.
 
@@ -37,11 +37,55 @@ I file vettoriali vengono letti come curve e testo modificabili. Se mancano font
 | DXF | disegni di programmi CAD |
 | Immagini | vedere [Bitmap](08-bitmaps.md) |
 
+### Importa pagine {#dlg-import-pages}
+
+Se con **File > Importa …** si importa un file con più pagine (PDF, AI, CDR …), la finestra di dialogo **Importa pagine** chiede: «‹File› ha n pagine. Quali importare?»
+
+| Scelta | Effetto |
+|---|---|
+| **Tutte le pagine** | ogni pagina del file diventa una nuova pagina dopo quella corrente |
+| **Solo pagina:** | una pagina; arriva come gruppo sulla pagina corrente |
+| **Pagine da:** … **a** … | un intervallo; più pagine arrivano come nuove pagine dopo quella corrente |
+
+Se il file deve diventare un documento a sé, aprirlo con **File > Apri …** invece di importarlo.
+
 ### File CorelDRAW (CDR, CMX) {#cdr}
 
 TANGENTA apre direttamente i file CDR e CMX, senza alcun programma aggiuntivo. Importa curve, riempimenti (compresi riempimenti sfumati e riempimenti a maglia), contorni, trasparenza, contenuti PowerClip (come SuperClip in TANGENTA), testo, livelli e tutte le pagine.
 
 Durante l'esportazione, scegliere come tipo di file tra **CDR – disegno vettoriale (versione 16, X6)** e **CDR – disegno vettoriale (versione 13, X3)**. Vengono scritti curve, riempimenti, contorni, livelli e pagine.
+
+## Colloca pagina {#dlg-place-page}
+
+Con **File > Colloca pagina …** (anche sotto **Modifica**) si colloca una pagina di questo o di un altro documento TANGENTA come **oggetto collegato** sulla pagina corrente, in modo simile a un file collocato in un programma di impaginazione. L'oggetto mostra la pagina con tutti gli oggetti come vettori e la segue da sé: se si modifica la pagina della fonte, l'oggetto cambia con essa.
+
+1. Scegliere **Questo documento** oppure **Altro file:** e, con **Sfoglia …**, un documento (.vek).
+2. Scegliere la pagina nell'elenco con le miniature. Le pagine che mostrerebbero sé stesse (ad esempio la pagina corrente) sono bloccate.
+3. **Colloca** posiziona la pagina in dimensioni originali al centro della pagina corrente.
+
+L'oggetto si può spostare, ridimensionare, ruotare e inclinare come qualsiasi altro; il contenuto viene deformato di conseguenza. Nella [Gestione oggetti](11-seiten-ebenen.md#docker-objects) si chiama ad esempio «Pagina 3 da flyer.vek».
+
+**Barra delle proprietà** (oggetto selezionato):
+
+| Elemento | Effetto |
+|---|---|
+| Fonte | nome del file oppure «Questo documento»; in rosso se la fonte manca (la descrizione comando indica il percorso completo) |
+| Elenco delle pagine | mostra un'altra pagina della stessa fonte (un passaggio di annullamento) |
+| Ritaglia alla pagina | attivato: la cornice è la pagina della fonte; disattivato: la cornice è il riquadro di delimitazione del contenuto |
+| Includi gli oggetti della pagina master | mostra anche gli oggetti della pagina master della fonte (predefinito: attivato) |
+| **Modifica fonte** | questo documento: salta alla pagina della fonte; altro file: lo apre in TANGENTA. Un doppio clic sull'oggetto ha lo stesso effetto |
+| **Aggiorna** | ricarica il file della fonte |
+| **Scollega** | sostituisce l'oggetto con un gruppo di copie modificabili degli oggetti della fonte, nella stessa posizione e con le stesse dimensioni; se il contenuto sporge dalla cornice, un SuperClip lo ritaglia come prima. Un passaggio di annullamento |
+
+Riempimento e contorno dell'oggetto fungono da sfondo e da linea di cornice della pagina collocata; un oggetto nuovo non ne ha.
+
+**Altri file:** viene salvato il percorso relativo al documento (in più quello assoluto come riserva); se si spostano entrambi i file insieme, il collegamento resta valido. TANGENTA sorveglia il file: quando lo si salva (anche da TANGENTA), TANGENTA ricarica la pagina collocata; se il documento non è in primo piano, al più tardi quando si torna ad esso. Il documento memorizza l'ultimo stato visto della fonte. **Se il file manca**, l'oggetto mostra questo stato con un segnale di avviso arancione «File mancante»; la barra di stato lo segnala all'apertura, e così anche la verifica preliminare di **Condividi come PDF**. Se nella fonte manca la pagina, compare una croce rossa.
+
+**Autoriferimento:** una pagina non può mostrare sé stessa, né direttamente né tramite altre pagine o file (A mostra B, B mostra A). TANGENTA lo rifiuta al momento del collocamento; se un tale circolo esiste già in un file, l'oggetto resta vuoto e porta il segnale di avviso «La pagina mostra sé stessa».
+
+**Lingue:** se la pagina della fonte ha versioni linguistiche (vedere [Documenti multilingue](11-seiten-ebenen.md#languages)), l'oggetto mostra la versione nella lingua che il documento sta mostrando o emettendo; se manca, l'originale. Numeri di pagina e variabili di testo sulla pagina della fonte mostrano i valori del proprio documento.
+
+**Output:** PDF, SVG, la stampa e le altre esportazioni emettono la pagina collocata come vettori, il testo resta testo (come nel resto del documento). **Raccogli per l'output** copia anche i documenti collegati.
 
 ## Salvare
 
@@ -54,10 +98,33 @@ Su Windows si può fare in modo che i file `.vek` si aprano in TANGENTA con un d
 
 ## Modelli {#templates}
 
+> **Procedura:** passo dopo passo in [Creare e condividere un modello](18-ablaeufe.md#workflow-template).
+
 Un modello (estensione **.vte**) è un documento da cui si creano sempre nuovi documenti: carta intestata, un calendario, un volantino con impaginazione fissa. Si comporta come un modello di Word:
 
 - **File > Salva come modello …** memorizza una copia del documento come modello nella **propria cartella dei modelli** (predefinita "TANGENTA-Vorlagen" sotto Documenti), con un'immagine di anteprima della prima pagina. Una sottocartella diventa una categoria nella finestra di dialogo dei modelli. Il documento aperto mantiene il suo nome.
-- **File > Nuovo da modello …** (anche nella pagina iniziale) apre la **finestra di dialogo dei modelli**: a sinistra le categorie (Volantini, Inviti, Biglietti da visita …, più "Tutti i modelli" e "I miei modelli"), a destra i modelli come tessere con immagini di anteprima, in alto una casella di ricerca. Un doppio clic oppure **Nuovo documento** apre un **nuovo documento senza titolo** con il contenuto del modello; il modello stesso resta invariato. **Sfoglia …** sceglie un modello o un disegno da un'altra cartella. Anche un doppio clic su un file .vte in Esplora risorse produce un nuovo documento.
+- **File > Nuovo da modello …** (anche nella pagina iniziale) apre la [finestra di dialogo dei modelli](#dlg-templates). Dal modello scelto crea un **nuovo documento senza titolo**; il modello stesso resta invariato. Anche un doppio clic su un file .vte in Esplora risorse produce un nuovo documento.
+
+### La finestra di dialogo dei modelli {#dlg-templates}
+
+La finestra di dialogo **Nuovo da modello** (titolo «Scegli un modello»):
+
+| Elemento | Effetto |
+|---|---|
+| Categorie a sinistra | **Tutti i modelli**, le categorie (sottocartelle delle cartelle dei modelli, ad es. Volantini, Inviti, Biglietti da visita) e **Modelli personali** |
+| **Cerca …** in alto a destra | filtra i modelli in base al testo cercato |
+| Tessere | i modelli con immagine di anteprima; i modelli personali sono contrassegnati con «modello personale». Un doppio clic apre il modello come nuovo documento |
+| Riga in basso | da quali cartelle provengono i modelli (per tutti gli utenti e personali, come link) e dove si impostano le cartelle (**Strumenti > Opzioni … > Globale > Modelli**) |
+| **Sfoglia …** | sceglie un modello (.vte) o un disegno (.vek) da un'altra cartella |
+| **Nuovo documento** | apre il modello evidenziato come nuovo documento |
+
+Se non ci sono ancora modelli, un'indicazione spiega come crearne di propri con **File > Salva come modello …**.
+
+### Modelli in più lingue
+
+I modelli forniti sono disponibili in tedesco, inglese, francese e italiano; quali lingue sono installate si sceglie durante l'installazione (vedere [Installazione](01-erste-schritte.md)). Nella cartella dei modelli c'è per questo una sottocartella per lingua con il codice della lingua (`de`, `en`, `fr`, `it`, e allo stesso modo `es`, `pt`, `zh`), che contiene le categorie. La finestra di dialogo dei modelli mostra solo i modelli nella lingua dell'interfaccia; se non esistono, quelli inglesi, altrimenti quelli tedeschi. Le sottocartelle con un altro nome sono normali categorie, quindi i propri modelli compaiono sempre.
+
+Un documento creato da un modello ricorda la lingua del modello: i campi data scrivono mesi e giorni della settimana in questa lingua, la sillabazione la segue (nei documenti senza [versioni linguistiche](11-seiten-ebenen.md#languages) proprie) e la sezione pagamento con ricevuta della [QR-fattura](07-effekte.md#dlg-qrbill) è in questa lingua.
 
 ### Cartelle dei modelli {#template-folders}
 
@@ -122,6 +189,8 @@ Sotto **Strumenti > Opzioni … > Area di lavoro > Generale**, **All'avvio di TA
 
 ## Esportare {#dlg-export}
 
+> **Procedura:** passo dopo passo in [Esportare per il web e i social media](18-ablaeufe.md#workflow-web).
+
 **File > Esporta …** (`Ctrl+E`) scrive il documento o la selezione in un altro formato.
 
 1. Nella finestra di dialogo dei file scegliere il **tipo di file** e il nome. Se non si digita un'estensione, TANGENTA aggiunge quella del tipo selezionato. TANGENTA memorizza cartella e formato.
@@ -141,7 +210,19 @@ Sotto **Strumenti > Opzioni … > Area di lavoro > Generale**, **All'avvio di TA
 | **EPS – Encapsulated PostScript** | Il formato non può rappresentare trasparenza, ombre, sfocatura o lenti. Queste aree vengono inserite insieme a ciò che si trova sotto di esse come immagine esattamente nella loro forma; tutto ciò che è opaco resta vettoriale. La risoluzione si sceglie sotto **Rasterizza le trasparenze a:**. |
 | **DXF – AutoCAD** | per CAD, laser e plotter; trasparenza come per EPS |
 | **CDR – disegno vettoriale** | versione 16 (X6) o 13 (X3), vedere [CDR](#cdr) |
-| **TTF – Font TrueType (selezione come glifo)** | Gli oggetti selezionati diventano un glifo di un font. Si indicano **Nome font:**, **Carattere:**, **Altezza oggetto:**, **Bordo inferiore (linea di base = 0):** e **Spaziatura a sinistra e a destra:** in unità del font (un em = 1000 unità). Un font TANGENTA esistente viene ampliato. |
+| **TTF – Font TrueType (selezione come glifo)** | vedere [Esportare come glifo di font](#dlg-export-glyph) |
+
+### Esportare come glifo di font {#dlg-export-glyph}
+
+Con il tipo di file **TTF – Font TrueType (selezione come glifo)** gli oggetti selezionati diventano un glifo di un font, ad esempio un logo o un simbolo che si può poi digitare in qualsiasi programma. Selezionare prima gli oggetti che formano il glifo. Nella finestra di dialogo **Esporta come glifo di font** si indicano:
+
+| Campo | Effetto |
+|---|---|
+| **Nome font:** | nome del font; un font TANGENTA esistente (lo stesso file) viene ampliato con il glifo |
+| **Carattere:** | il tasto o il carattere a cui viene assegnato l'oggetto |
+| **Altezza oggetto:** | in unità del font; un em ha 1000 unità, le maiuscole sono alte circa 700 |
+| **Bordo inferiore (linea di base = 0):** | quanto sopra (positivo) o sotto (negativo) la linea di base inizia l'oggetto |
+| **Spaziatura a sinistra e a destra:** | spazio vuoto accanto al glifo |
 
 ### Formati immagine
 
@@ -160,6 +241,8 @@ PNG, JPEG, TIFF, WebP, BMP, GIF, ICO, PSD e PCX:
 **HTML – tutte le pagine** come tipo di file, oppure **File > Pubblica sul Web: HTML …**, scrive tutte le pagine del documento come pagina web.
 
 ## PDF {#dlg-pdf}
+
+> **Procedura:** passo dopo passo in [PDF pronto per la stampa per la tipografia](18-ablaeufe.md#workflow-print-pdf).
 
 Un PDF si può creare in due modi:
 
@@ -184,14 +267,50 @@ Alcune impostazioni richiedono Ghostscript: output CMYK e in scala di grigi, PDF
 
 ## Stampa {#dlg-print}
 
+> **Procedura:** passo dopo passo in [Stampare con la propria stampante](18-ablaeufe.md#workflow-print).
+
 - **File > Stampa …** (`Ctrl+P`) apre la finestra di dialogo di stampa del sistema. Si possono stampare tutte le pagine, la pagina corrente o un intervallo di pagine.
-- **File > Anteprima di stampa …** mostra le pagine prima della stampa.
+- **File > Anteprima di stampa …** mostra le pagine prima della stampa, vedere sotto.
 
 Sotto **Strumenti > Opzioni > Globale > Stampa** si stabilisce se per impostazione predefinita viene stampata solo la pagina corrente. Sotto **Compatibilità driver**, **La stampante può adattare le dimensioni delle pagine del documento** determina come la pagina viene collocata sulla carta: senza questa opzione il foglio viene centrato sulla carta e ridotto se necessario. Il testo viene sempre stampato come curve.
 
 Etichette e layout come "Libro" delle opzioni del documento vengono distribuiti sui fogli durante la stampa.
 
+### Anteprima di stampa {#dlg-print-preview}
+
+**File > Anteprima di stampa …** mostra le pagine come verranno stampate (tutte le pagine, o solo quella corrente se in **Strumenti > Opzioni … > Globale > Stampa** è attivato **Stampa per impostazione predefinita solo la pagina corrente**). La barra in alto è l'anteprima di stampa del sistema: adatta alla pagina o adatta alla larghezza, zoom, verticale e orizzontale, scorrimento tra le pagine, imposta pagina e stampa. Etichette e layout come «Libro» compaiono sui loro fogli come in stampa.
+
+Per la stampa e l'esportazione gli oggetti 3D vengono calcolati nella risoluzione dell'output e ritagliati con precisione con il loro contorno come tracciato vettoriale; vedere [3D in stampa ed esportazione](07-effekte.md#print-3d).
+
+## Etichette {#labels}
+
+> **Procedura:** passo dopo passo in [Biglietti da visita ed etichette su un foglio](18-ablaeufe.md#workflow-step-repeat).
+
+Per i fogli di etichette (etichette per indirizzi, cartellini con il nome, adesivi) passare a **Etichette** in **Strumenti > Opzioni … > Documento > Etichetta** e scegliere il foglio per produttore e denominazione nell'elenco **Tipi di etichette**. A destra un'anteprima mostra il foglio con tutte le etichette.
+
+- Con **OK** ogni pagina del documento diventa grande come un'etichetta. Impaginare una pagina per ogni etichetta. La [Stampa unione](#dlg-print-merge) non distribuisce i suoi record sulle etichette; emette ogni pagina su un foglio a sé.
+- In stampa ogni pagina va sull'etichetta successiva del foglio; quando il foglio è pieno, ne inizia uno nuovo.
+- **Personalizza etichetta …** permette di inserire le misure, vedere sotto. Il foglio si chiama allora «Personalizzato».
+- **Carta normale** torna indietro: ogni pagina viene di nuovo stampata come foglio intero.
+
+### Personalizza etichetta {#dlg-label-custom}
+
+Se il proprio foglio manca nell'elenco o la stampante stampa in posizione spostata, inserire le misure con **Personalizza etichetta …** in **Strumenti > Opzioni … > Documento > Etichetta** (precompilate con il foglio scelto):
+
+| Campo | Effetto |
+|---|---|
+| **Larghezza etichetta (mm):**, **Altezza etichetta (mm):** | dimensioni di un'etichetta; ogni pagina diventa così grande |
+| **Colonne:**, **Righe:** | quante etichette affiancate e sovrapposte su un foglio |
+| **Margine sinistro (mm):**, **Margine superiore (mm):** | distanza della prima etichetta dal bordo sinistro o superiore del foglio; così si compensa una stampante che stampa in posizione spostata |
+| **Spaziatura colonne (mm):**, **Spaziatura righe (mm):** | spazio tra le etichette |
+
+L'anteprima nella pagina delle opzioni mostra il foglio con tutte le etichette.
+
+Se lo stesso soggetto deve finire più volte su carta normale o cartoncino, senza creare una pagina per ogni pezzo, usare nell'[Imposizione](#dlg-imposition) la disposizione **Ripeti la posa (ad es. biglietti da visita)**.
+
 ## Stampa unione {#dlg-print-merge}
+
+> **Procedura:** passo dopo passo in [Stampa unione](18-ablaeufe.md#workflow-print-merge).
 
 La stampa unione stampa un documento più volte con dati variabili, ad esempio cartellini con il nome, inviti o buoni.
 
@@ -206,11 +325,14 @@ La finestra di dialogo mostra quali segnaposto contiene il documento e quali di 
 
 ## Raccogli per l'output {#collect-output}
 
+> **Procedura:** passo dopo passo in [Raccogliere i file da consegnare](18-ablaeufe.md#workflow-collect).
+
 **File > Raccogli per l’output …** mette tutto ciò che serve a una tipografia o a un altro computer in una nuova cartella "‹Nome› – Output" nella cartella di destinazione scelta:
 
-- una copia del documento (.tng) e un PDF di tutte le pagine,
+- una copia del documento (.vek) e un PDF di tutte le pagine,
 - nella cartella "Caratteri", i file dei font di tutti i font usati nel documento,
 - nella cartella "Immagini", le immagini nella loro forma originale,
+- nella cartella "Documenti collegati", i documenti da cui provengono le [pagine collocate](#dlg-place-page); la copia del documento rimanda a questi file,
 - il rapporto "Info-output.txt" con dimensioni delle pagine, font, immagini e la loro risoluzione effettiva.
 
 I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla fine e nel rapporto.
@@ -218,6 +340,8 @@ I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla f
 > **Attenzione:** Prima di passare ad altri i file dei font, verificare la licenza del font.
 
 ## Imposizione {#dlg-imposition}
+
+> **Procedure:** passo dopo passo in [Quale disposizione per quale scopo](18-ablaeufe.md#workflow-imposition), [Opuscolo con punto metallico](18-ablaeufe.md#workflow-booklet), [Segnatura](18-ablaeufe.md#workflow-signature) e [Biglietti da visita ed etichette su un foglio](18-ablaeufe.md#workflow-step-repeat).
 
 **File > Imposizione …** dispone le pagine su fogli più grandi per la stampa, ad esempio per un opuscolo o per più biglietti da visita su un foglio. A destra si vede un'anteprima di ogni foglio con fronte e retro.
 
@@ -239,9 +363,11 @@ I font senza file di font e le immagini sotto i 200 dpi vengono segnalati alla f
 
 Sotto l'anteprima, TANGENTA descrive il risultato e, per opuscoli e segnature, come raccogliere, piegare e cucire i fogli dopo la stampa.
 
-**Stampa …** stampa i fogli imposti; **Salva come PDF …** li scrive in un file PDF.
+**Stampa …** stampa i fogli imposti; **Salva come PDF …** li scrive in un file PDF. Come per **Condividi come PDF**, la finestra di salvataggio offre una **Predef. PDF:**; **Impostazioni …** apre le impostazioni PDF, ad esempio per CMYK, PDF/X o **Esporta tutto il testo come curve** (scheda **Oggetti**). L'imposizione stabilisce intervallo di esportazione, abbondanza e segni; per questo **Intervallo di esportazione**, **Dimensioni pagina** e la scheda **Prestampa** non compaiono.
 
 ### Preparare per la stampa {#print-ready}
+
+> **Procedura:** passo dopo passo in [PDF pronto per la stampa per la tipografia](18-ablaeufe.md#workflow-print-pdf).
 
 Le tipografie vogliono di solito i dati come PDF nel **formato finito più abbondanza**: per un calendario A3 con 2 mm di abbondanza, ogni pagina PDF misura 301 x 424 mm (297 + 2 x 2 mm, 420 + 2 x 2 mm). Dopo la stampa viene rifilato al formato finito.
 

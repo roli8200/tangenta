@@ -29,6 +29,7 @@ The macOS packages (.dmg and .pkg) are built on a Mac (section 5.6).
 | Fonts for the packages | `python tools\fonts\fetch_fonts.py` | `python3 tools/fonts/fetch_fonts.py` |
 | Packages | `mingw32-make packages` | `make packages` (.deb) |
 | .rpm packages | | `bash packaging/linux/package-rpm.sh` |
+| All .deb and .rpm at once | | `bash packaging/linux/package-all.sh` |
 | Flatpak | | `bash packaging/flatpak/build-flatpak.sh` |
 
 ---
@@ -135,9 +136,15 @@ Only for the **installation packages** (section 5):
 | flatpak, flatpak-builder | current | build the Flatpak packages (Linux) | `apt install flatpak flatpak-builder` |
 
 The Windows script downloads Ghostscript (for EPS/PS import) by itself the first time, version
-10.08.0 from https://github.com/ArtifexSoftware/ghostpdl-downloads, and ONNX Runtime 1.32.0 (for
-"Remove background") from https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime. On Linux, TANGENTA
-uses the system Ghostscript (`libgs10`); the Linux packages bring their own ONNX Runtime.
+10.08.0 from https://github.com/ArtifexSoftware/ghostpdl-downloads, and ONNX Runtime for the local AI
+models from NuGet (checked against fixed SHA-256 sums): ONNX Runtime with DirectML 1.24.4
+(`Microsoft.ML.OnnxRuntime.DirectML`, the newest DirectML build), `DirectML.dll` 1.15.4
+(`Microsoft.AI.DirectML`) and the WebGPU plugin 0.6.0 (`Microsoft.ML.OnnxRuntime.EP.WebGpu`,
+`onnxruntime_providers_webgpu.dll` plus `dxcompiler.dll`), so that the models run on the graphics card
+(see "AI models on the graphics card" in 5.1). `build-windows.ps1 -CpuOnlyAi` (also
+`package-windows.ps1 -CpuOnlyAi`) takes ONNX Runtime 1.32.0 without graphics card support instead. On
+Linux, TANGENTA uses the system Ghostscript (`libgs10`); the Linux packages bring their own ONNX
+Runtime 1.32.0 and its WebGPU plugin.
 
 ---
 
@@ -281,7 +288,7 @@ tests           tst_core (model), tst_tools (UI with real mouse and key events)
 third_party     miniz, potrace, LibRaw, Hunspell
 resources       icons, program logo, dictionaries, hyphenation, fonts
 packaging       windows (Setup theme, texts, images), linux (.deb and .rpm), flatpak, macos,
-                templates (bundled templates), fonts (list of bundled fonts)
+                templates (bundled templates in de, en, fr, it), fonts (list of bundled fonts)
 tools           Windows scripts (dev.ps1, build-windows.ps1, package-windows.ps1), fonts/fetch_fonts.py
                 and generators
 docs            architecture, script API, options
@@ -499,7 +506,7 @@ DejaVu and Liberation fonts. If the distribution's Qt is older than 6.7, use pat
 
 Fedora 43, AlmaLinux/Rocky Linux 9 and 10, openSUSE Tumbleweed and openSUSE Leap 16 are built and
 tested with Qt 6.10.3 from aqtinstall (as in path B) whenever the .rpm packages are made (section 5.4). The package lists
-`DNF_PKGS` and `ZYPPER_PKGS` at the top of `packaging/linux/build-rpm.sh` show what to install there.
+`DNF_PKGS` and `ZYPPER_PKGS` in `packaging/linux/build-deps.sh` show what to install there.
 On AlmaLinux/Rocky 9 the system GCC 11 is too old for TANGENTA; install `gcc-toolset-14-gcc-c++` and
 activate it with `source /opt/rh/gcc-toolset-14/enable`. Arch and others are not tested but should work.
 
@@ -510,8 +517,10 @@ activate it with `source /opt/rh/gcc-toolset-14/enable`. Arch and others are not
 ### 5.1 Preparation: fonts and AI models
 
 Every installation package brings three extras: the templates, the bundled fonts and the AI models. The
-templates are part of the source code (`packaging/templates`, `.vte` files by category). Fonts and
-models are not in the repository; prepare them once before you build packages.
+templates are part of the source code: `packaging/templates/<language>/<category>/*.vte` in German,
+English, French and Italian (`de`, `en`, `fr`, `it`). Installed, they keep this structure under the global
+template folder; TANGENTA shows the folder of its user interface language, otherwise `en`, otherwise `de`.
+Fonts and models are not in the repository; prepare them once before you build packages.
 
 **Fonts.** `packaging/fonts/fonts-approved.json` lists the bundled font families, all under free
 licenses. `tools/fonts/fetch_fonts.py` downloads them (Google Fonts as static TTF styles, the others from
@@ -543,6 +552,7 @@ enough, set the variable `GITHUB_TOKEN` to a personal access token.
 | `BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx` | Remove background | `Matting` |
 | `informative-drawings-lineart.onnx`, `informative-drawings-opensketch.onnx` | line art and sketch | `Drawing` |
 | `depth-anything-v2-small-q.onnx` | depth | `Drawing` |
+| `RealESRGAN_x4plus.onnx`, `realesr-general-x4v3.onnx` | Increase resolution with AI (best quality, fast) | `Upscale` |
 | `adain-encoder.onnx`, `adain-decoder.onnx` | style transfer, always part of the program | |
 
 The two style transfer models have no download address. They are the encoder and decoder of
@@ -566,6 +576,26 @@ yourself.
   `fonts/fonts-index.json` is missing. The macOS script warns and builds the package without the
   missing parts.
 
+**AI models on the graphics card.** All local models run on ONNX Runtime, which TANGENTA loads at
+run time (`src/core/Matting.cpp`); `src/core/AiDevice.h` picks where they compute. Per system, the
+fastest path first, each only if its library and driver are present, the processor always last:
+
+| System | Paths | Files next to ONNX Runtime |
+|---|---|---|
+| Windows | DirectML, then WebGPU over Direct3D 12 | `onnxruntime.dll` (DirectML build), `onnxruntime_providers_shared.dll`, `DirectML.dll`, `onnxruntime_providers_webgpu.dll`, `dxcompiler.dll` |
+| Linux | WebGPU over Vulkan, then CUDA if the CUDA plugin is installed | `libonnxruntime.so`, `libonnxruntime_providers_webgpu.so`; CUDA: `libonnxruntime_providers_cuda.so` (not bundled, about 300 MB, needs CUDA 12.8+/13 and cuDNN 9 on the system) |
+| macOS | none yet (later WebGPU over Metal or CoreML) | |
+
+"Automatic" (Options > Global > AI, key `global/ai/gpu`) takes the discrete card with the most memory.
+Models that need more graphics memory than the card has stay on the processor (`Model::needs`); if a
+card fails on a model, it falls back to the processor, remembers this per model and card, and says so
+once in the status bar. Variables for tests and measurements: `VEK_AI_DEVICE` (`auto`, `cpu` or a card
+key such as `10de:1cb6:0`), `VEK_NO_GPU` (do not look for cards), `VEK_ORT_WEBGPU` and `VEK_ORT_CUDA`
+(plugin files), `VEK_AI_SOFTWARE_GPU` (also accept software Vulkan such as lavapipe),
+`VEK_AI_IGNORE_NEEDS` (every model on every card), `VEK_AI_BENCH=1` (test `aiDeviceBenchmark`).
+For a build folder on Windows, copy the five DLLs above next to the test programs (the
+`onnxruntime.dll` in System32 is version 1.10 and too old; the `DirectML.dll` there is 1.8 and fails).
+
 **Optional on Windows: denoiser.** If Open Image Denoise 2.5.1
 (https://github.com/RenderKit/oidn/releases) is unpacked to `%USERPROFILE%\deps\oidn-2.5.1.x64.windows`
 (another folder: variable `VEK_OIDN_DIR`), the Windows packages include it. Otherwise the script warns
@@ -588,6 +618,9 @@ and the packages work without denoising.
 
    Check: `wix --version` answers `4.0.6+…`. If the terminal cannot find `wix`, open a new one.
 
+3. For the setup's slides and font samples: Python with Pillow and fontTools
+   (`python -m pip install pillow fonttools`).
+
 **Build:**
 
 ```powershell
@@ -595,94 +628,131 @@ mingw32-make packages
 ```
 
 This builds and tests the release, puts it into `build\dist\TANGENTA` (as in 3.10) and packs it. The
-same without Make, with two optional switches:
+same without Make, with optional switches:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\package-windows.ps1 [-SkipBuild] [-SkipTests]
+powershell -ExecutionPolicy Bypass -File tools\package-windows.ps1 [-SkipBuild] [-SkipTests] [-LegacyBundles]
+    [-BuildDir <build folder>] [-Dist <program folder>] [-Out <target>] [-FontCache <folder>] [-Work <folder>]
 ```
 
-`-SkipBuild` packs the existing `build\dist\TANGENTA` without building again, `-SkipTests` builds without
-running the tests.
+`-SkipBuild` packs the existing `build\dist\TANGENTA` without building again (the build folder, default
+`%USERPROFILE%\build\tangenta-release`, must contain `tangenta-setup.exe`), `-SkipTests` builds without
+running the tests, `-LegacyBundles` also builds the previous Burn setups (`…-burn-setup.exe`,
+`…-burn-setup-offline.exe`) until the new setup is accepted.
 
 Result in `build\packages`:
 
 - `TANGENTA-<version>-x64.msi` for network deployment; it contains the AI models
-- `TANGENTA-<version>-x64-setup.exe` with a setup wizard; it downloads the AI models during installation
-- `TANGENTA-<version>-x64-setup-offline.exe`, the same setup with the AI models built in, for computers
-  without internet access
+- `TANGENTA-<version>-x64-setup.exe`, the setup with its own user interface; it downloads the AI models
+  during installation
+- `TANGENTA-<version>-x64-setup-offline.exe`, the same setup with the AI models built in
 
-`tools\package-windows.ps1` works in these steps:
+**The setup (since 0.95).** `TANGENTA-<version>-x64-setup.exe` is a small native stub
+(`packaging\windows\setup-stub.cpp`, no Qt, statically linked) with a payload appended
+(`packaging\windows\setup-payload.h`): the setup user interface `tangenta-setup.exe` (Qt Widgets,
+`src\setup`) with the Qt DLLs it needs (LZMS-compressed), pictures and font samples, the MSI without
+models and, offline, the models. The stub unpacks the user interface to `%TEMP%` and starts it as the
+user. Only when installing does it start itself once more with administrator rights (one UAC prompt):
+that copy reads the package from its own running image, checks it against a SHA-256 in its resources,
+unpacks it into a folder only administrators can access (`%SystemRoot%\SystemTemp`) and drives the MSI
+through the Windows Installer API (progress, current file, Cancel = roll back). Then it downloads the
+models (SHA-256 checked) or copies them, caches the setup in `%ProgramData%\TANGENTA-Setup` and adds
+the entry under **Settings › Apps** (Change, Uninstall); the MSI itself is hidden there
+(`ARPSYSTEMCOMPONENT=1`). An older setup (up to 0.94) is removed from **Apps** after the update, the
+models stay. The log is in `%SystemRoot%\Logs\TANGENTA`.
 
-1. It adds to the program folder: the license, Open Image Denoise (if present), the style transfer
-   models in `models`, all bundled fonts in `fonts` (with `fonts-index.json` and `fonts-approved.json`)
-   and their licenses in `fonts-licenses`.
-2. It generates the WiX sources (`build\wix\*.wxs`) from the program folder. The templates from
-   `packaging\templates` go to the global template folder `C:\ProgramData\Tangenta\Vorlagen\<category>`;
-   the MSI writes this folder to `HKLM\Software\TANGENTA` as `GlobalTemplateFolder` (with
-   `GlobalTemplateFolderHasPriority` = 0, which an update never overwrites). An update replaces only
-   the bundled templates; files added by the IT stay.
-3. It builds two MSI: `TANGENTA-<version>-x64.msi` with the AI models, and an MSI without models in
-   `build\wix` for the two setups.
-4. It compiles `tangenta-models.exe` (from `packaging\windows\model-helper.cpp`) with MinGW. In the
-   setups, it puts the models into `<target folder>\models` and removes them on uninstall.
-5. It builds the online and the offline Setup.exe from the MSI without models.
+**Setup copy (decision 15.12.2026).** The option «Setup-Dateien für spätere Änderungen behalten (… MB)»
+on the page *Destination folder and options* (also under **Change**) decides whether the setup is kept in
+`%ProgramData%\TANGENTA-Setup`; default on, silently `KEEPSETUP=0`. That folder always holds the small
+`tangenta-setup-helper.exe` (`setup-stub.cpp` with `-DSETUP_HELPER`), which **Apps › Change** starts. With
+the copy it starts the copy. Without it, it asks for the setup of the installed version (file dialog) or
+downloads it from `SETUPURL` (default: the GitHub release of the version), checks the SHA-256 against
+the value stored at installation and then starts it; the setup offers Change, Repair and Remove and can
+keep the copy again. **Apps › Uninstall** uses the copy when there is one, otherwise
+`MsiExec.exe /X{ProductCode}`: Windows Installer removes TANGENTA without any setup, and the commit
+action `RemoveSetupEntry` deletes the **Apps** entry and the cache folder afterwards. The values for the
+helper are in the **Apps** entry (`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\TANGENTA`:
+`KeepSetup`, `SetupFile`, `SetupSha256`, `SetupBytes`, `SetupUrl`).
 
-**Fonts.** The MSI does not install the fonts into Windows itself (no font components). It copies all
-font files into `<target folder>\fonts`; which of them Windows gets is decided by the property `FONTS`,
-and `tangenta.exe` does the work in three custom actions:
+Pages: license (GPL v3, read checkbox), typical or custom installation, custom with the tabs
+**Models**, **Fonts** (every family in its own font, search, licence on hover) and **Templates**
+(languages and categories), target folder and options, installation with slideshow, finish. If TANGENTA
+is installed: Update, Change, Repair, Remove. Texts in German, English, French, Italian, Spanish,
+Portuguese and Chinese (`src\setup\SetupTexts.cpp`). Try it without installing anything:
+`tangenta-setup.exe --ui <ui folder> --dry-run` (`--screenshots <folder>` saves every page).
 
-| Custom action | When | Command |
-|---|---|---|
-| `InstallBundledFonts` | first installation, if `FONTS` is neither `Ask` nor `None` | `tangenta.exe --install-fonts "<FONTS>"` |
-| `ChooseBundledFonts` | at the end of the installation, if `FONTS` = `Ask` | `tangenta.exe --fonts-dialog` (the selection dialog of **Tools > Install fonts**) |
-| `RemoveBundledFonts` | uninstall, not on an update | `tangenta.exe --remove-fonts` |
-
-Values for `FONTS`:
+**Fonts.** The MSI installs the chosen font families itself to `C:\Windows\Fonts`, for all programs; there
+is no copy in the program folder. Each face is a plain file plus its value under
+`HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts` in the same component (no font table: its
+`RegisterFonts` broadcast `WM_FONTCHANGE` once per face and took 258 of 314 s of a typical installation with the
+setup window open). Instead the commit action `AnnounceFonts` sends one `WM_FONTCHANGE` after a successful
+installation, change or removal, in the session of the process that runs Windows Installer (the setup or
+`msiexec /qn`), 15.12.2026. Tested on Windows 11: after `msiexec /i … /qn` from an elevated prompt a WordPad that was
+already open uses the new fonts; after an installation as SYSTEM (session 0) newly started programs see them, both
+without signing in again. Rollback, repair, change and removal work through the components. The property `FONTS` decides which:
 
 | Value | Effect |
 |---|---|
-| `Ask` | open the font selection after the installation; the default when the MSI runs with its full user interface |
-| `Default` | all fonts, as long as no selection has ever been made on this computer; the default for a silent installation |
+| empty, `Default` | the selection of the installed version, otherwise all |
 | `All`, `None` | all fonts or none |
-| `Sans,Serif,Display,Script,Mono,Decorative,Historic` | only these groups (any combination) |
+| `Recommended` | about 30 popular families (`packaging\fonts\fonts-recommended.json`) |
+| `Sans,Serif,Display,Script,Mono,Decorative,Historic` | these groups |
+| `Open Sans,Lora` | these families (any mix with groups, separated by `,` or `;`) |
+| `@C:\path\fonts.txt` | one entry per line |
 
-Fonts that are already present on the computer are skipped. TANGENTA records the fonts it installed
-(`Software\TANGENTA\InstalledFonts` in the registry), and `--remove-fonts` removes only those.
+Fonts that are already present on the computer from another source are left alone; fonts installed by
+the old setup are taken over. Uninstalling removes exactly what the MSI installed. Changing the selection
+later: **Settings › Apps › TANGENTA › Change**, tab **Fonts**.
+
+**Templates.** The MSI carries the templates in German, English, French and Italian, but installs only
+the languages in the property `TEMPLATELANG` and the categories in `TEMPLATECATS`:
+
+| Value | Effect |
+|---|---|
+| `TEMPLATELANG` empty (default) | on an update the languages of the installed version; otherwise the display language of Windows: German `de`, French `fr`, Italian `it`, any other language `en` |
+| `TEMPLATELANG=de`, `de,fr`, `All`, `None` | these languages |
+| `TEMPLATECATS` empty (default), `All` | all categories (on an update the previous ones) |
+| `TEMPLATECATS=Flyers,Business-Cards` | these categories (English folder names) |
+
+The display language is that of the user who runs the installation (`GetUserDefaultUILanguage`, read by
+the custom action `DetectTemplateLanguage` from `tangenta-msi.dll`, before `CostFinalize`). If the
+installation runs as SYSTEM, for example from Intune or a GPO, set `TEMPLATELANG` explicitly. The four
+language versions of a template contain the same images; every template group gets its own cabinet so
+that the compression stores them only once (227 instead of 445 MB, measured 07.12.2026).
 
 **AI models in the MSI.** The property `MODELS` chooses which models the standalone MSI installs:
-`All` (default), `None`, `Drawing` (line art, sketch and depth), `Matting` (Remove background) or
-`Drawing,Matting`. The style transfer models are always installed.
+`All` (default), `None` or groups `Drawing` (line art, sketch and depth), `Matting` (Remove background),
+`Upscale` (Increase resolution with AI, Real-ESRGAN, license in `packaging/LICENSE-RealESRGAN.txt`) … (`Drawing,Matting`).
+The groups and all models come from `src\core\Matting.cpp`, new models appear by themselves. The style transfer
+models are always installed.
 
-**Setup.exe.** The Setup.exe uses its own theme from `packaging\windows`: `theme.xml` (layout),
-`loc\*.wxl` (texts in German, English, French, Italian, Spanish, Portuguese and Chinese; Windows picks
-the user's language, `/lang <LCID>` forces one) and `art\*.png` (made by
-`python tools\make-installer-art.py`). It shows the GPL v3 in a reading area, asks for the target folder
-and offers the AI models. The online setup downloads the models itself while installing (with progress
-and checksum); the offline setup carries them inside. On the first run the script downloads the models
-once to the model cache (5.1) to compute the SHA-512 that Burn checks. If a download fails, the
-installation continues without that model. When an older version is installed, the setup suggests its
-target folder again.
+**Other MSI properties:** `INSTALLFOLDER`, `DESKTOPSHORTCUT=1`, `ASSOCIATE=0` (do not associate `.vek`
+and `.vte`).
 
-The setup passes these variables on; all of them can be set on the command line and are remembered
-for later updates:
+The setup takes the same properties on its command line and passes any other `PROPERTY=value` on to
+the MSI:
 
-| Variable | Default | Effect |
-|---|---|---|
-| `InstallFolder` | `C:\Program Files\TANGENTA` | target folder (MSI property `INSTALLFOLDER`) |
-| `DesktopShortcut` | `0` | `1` creates a desktop shortcut (MSI property `DESKTOPSHORTCUT`) |
-| `InstallDrawingModels` | `1` | `0` leaves out line art, sketch and depth |
-| `InstallMattingModel` | `1` | `0` leaves out the model for Remove background |
-| `FONTS` | `Ask` | as for the MSI; with `/quiet` or `/passive` the setup turns `Ask` into `Default` |
+| Switch | Effect |
+|---|---|
+| `/quiet` | no user interface (asks once for administrator rights unless already elevated) |
+| `/passive` | only the progress page |
+| `/lang 1033` | language (1031 de, 1033 en, 1036 fr, 1040 it, 3082 es, 2070 pt, 2052 zh) |
+| `--modify`, `--repair`, `--uninstall` | start with this maintenance action |
+| `InstallFolder=…`, `DesktopShortcut=1` | as `INSTALLFOLDER`, `DESKTOPSHORTCUT` (silent default 0; with the user interface the desktop shortcut is preselected on a new installation) |
+| `InstallDrawingModels=0`, `InstallMattingModel=0`, `Install<Group>Models=0`, `MODELS=…` | leave out models |
+| `FONTS=…`, `TemplateLang=…`, `TEMPLATECATS=…`, `ASSOCIATE=0` | as for the MSI |
+| `KEEPSETUP=0` | do not keep the setup copy (default `1`); **Change** then asks for the setup or downloads it |
+| `SETUPURL=https://…` | where **Change** without a copy downloads the setup (default: GitHub release of the version) |
 
 ```mermaid
 flowchart LR
     b[Release build] --> d[build/dist/TANGENTA<br/>windeployqt]
-    f[(fonts-cache<br/>model cache)] --> d
+    f[(fonts-cache<br/>model cache)] --> w
     t[packaging/templates] --> w
     d --> w[*.wxs<br/>generated from the folder]
     w --> m[TANGENTA-x.y-x64.msi<br/>with AI models]
     w --> m0[MSI without models]
-    m0 --> s[TANGENTA-x.y-x64-setup.exe<br/>downloads the models]
+    m0 --> s[TANGENTA-x.y-x64-setup.exe<br/>stub + tangenta-setup + MSI]
     m0 --> so[TANGENTA-x.y-x64-setup-offline.exe<br/>models built in]
 ```
 
@@ -690,26 +760,31 @@ flowchart LR
 
 | Task | Command |
 |---|---|
-| Setup, silent | `TANGENTA-0.94-x64-setup.exe /quiet` |
-| Setup with progress bar, no questions | `TANGENTA-0.94-x64-setup.exe /passive` |
-| Target folder and desktop shortcut | `TANGENTA-0.94-x64-setup.exe /quiet InstallFolder="D:\Programs\TANGENTA" DesktopShortcut=1` |
-| Without downloading the AI models | `TANGENTA-0.94-x64-setup.exe /quiet InstallDrawingModels=0 InstallMattingModel=0` |
-| Setup with certain font groups only | `TANGENTA-0.94-x64-setup.exe /quiet FONTS=Sans,Serif` |
-| Setup in a given language | `TANGENTA-0.94-x64-setup.exe /lang 1033` (1031 de, 1033 en, 1036 fr, 1040 it, 3082 es, 2070 pt, 2052 zh) |
-| Log file | `TANGENTA-0.94-x64-setup.exe /quiet /log C:\Temp\tangenta-setup.log` |
-| Uninstall | `TANGENTA-0.94-x64-setup.exe /uninstall /quiet` |
-| MSI, silent | `msiexec /i TANGENTA-0.94-x64.msi /qn` |
-| MSI with target folder | `msiexec /i TANGENTA-0.94-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1` |
-| MSI without AI models | `msiexec /i TANGENTA-0.94-x64.msi /qn MODELS=None` |
-| MSI without fonts | `msiexec /i TANGENTA-0.94-x64.msi /qn FONTS=None` |
-| MSI with log file | `msiexec /i TANGENTA-0.94-x64.msi /qn /l*v C:\Temp\tangenta.log` |
-| Remove MSI | `msiexec /x TANGENTA-0.94-x64.msi /qn` |
+| Setup, silent | `TANGENTA-0.95-x64-setup.exe /quiet` |
+| Setup with progress page, no questions | `TANGENTA-0.95-x64-setup.exe /passive` |
+| Target folder and desktop shortcut | `TANGENTA-0.95-x64-setup.exe /quiet InstallFolder="D:\Programs\TANGENTA" DesktopShortcut=1` |
+| Without downloading the AI models | `TANGENTA-0.95-x64-setup.exe /quiet MODELS=None` |
+| Only the recommended fonts | `TANGENTA-0.95-x64-setup.exe /quiet FONTS=Recommended` |
+| Templates in all languages | `TANGENTA-0.95-x64-setup.exe /quiet TemplateLang=All` |
+| Without keeping the setup copy | `TANGENTA-0.95-x64-setup.exe /quiet KEEPSETUP=0` |
+| Uninstall | `"%ProgramData%\TANGENTA-Setup\TANGENTA-0.95-x64-setup.exe" --uninstall --quiet` |
+| Uninstall without setup copy | `MsiExec.exe /X{ProductCode} /qn` (`QuietUninstallString` of the **Apps** entry) |
+| MSI, silent | `msiexec /i TANGENTA-0.95-x64.msi /qn` |
+| MSI with target folder | `msiexec /i TANGENTA-0.95-x64.msi /qn INSTALLFOLDER="D:\Programs\TANGENTA" DESKTOPSHORTCUT=1` |
+| MSI without AI models | `msiexec /i TANGENTA-0.95-x64.msi /qn MODELS=None` |
+| MSI without fonts | `msiexec /i TANGENTA-0.95-x64.msi /qn FONTS=None` |
+| MSI with French and Italian templates | `msiexec /i TANGENTA-0.95-x64.msi /qn TEMPLATELANG=fr,it` |
+| MSI with log file | `msiexec /i TANGENTA-0.95-x64.msi /qn /l*v C:\Temp\tangenta.log` |
+| Remove MSI | `msiexec /x TANGENTA-0.95-x64.msi /qn` |
+
+Exit codes as Windows Installer: 0 success, 3010 restart needed, 1602 cancelled, 1603 failure, 1638 a
+newer version is installed, 1639 invalid command line.
 
 All packages install for all users to `C:\Program Files\TANGENTA`. This requires administrator rights.
 They create a start menu entry, associate `.vek` drawings and `.vte` templates with TANGENTA, show
-preview images of both in Explorer (`tangenta-thumbs.dll`), list TANGENTA under **Open with** for the
-vector formats it imports and register the link protocol `tangenta:`. A newer version replaces an older
-one.
+preview images of both in Explorer, as thumbnails and in the preview pane (`tangenta-thumbs.dll`),
+list TANGENTA under **Open with** for the vector formats it imports and register the link protocol
+`tangenta:`. A newer version replaces an older one.
 
 ### 5.3 Linux: .deb for Debian and Ubuntu
 
@@ -723,57 +798,80 @@ make packages DEB_TARGETS=debian12 # just one
 ```
 
 `make packages` calls `packaging/linux/package-linux.sh`; you can also call it directly with the
-systems as arguments. The first run downloads Qt and the container images and takes about 30 minutes
-per system. Result in `build/packages`:
+systems as arguments. It builds the systems one after the other; to build all .deb and .rpm packages
+at the same time, use `package-all.sh` (5.4). Result in `build/packages`:
 
 | File | Contents |
 |---|---|
 | `tangenta_<version>-1~<system>_amd64.deb` | the program with its own Qt, one per system, for example `tangenta_0.94-1~debian12_amd64.deb` |
-| `tangenta-templates_<version>-1_all.deb` | templates in `/usr/share/tangenta/vorlagen` |
+| `tangenta-templates-<language>_<version>-1_all.deb` | templates of one language in `/usr/share/tangenta/vorlagen/<language>`, for `de`, `en`, `fr` and `it` |
+| `tangenta-templates_<version>-1_all.deb` | empty transitional package for updates from 0.94 (see below) |
 | `tangenta-fonts_<version>-1_all.deb` | fonts in `/usr/share/fonts/truetype/tangenta` |
 | `tangenta-models_<version>-1_all.deb` | AI models in `/usr/share/tangenta/models` |
 
-The three `_all` packages are the same for all systems and are built only once per version (only if
-they are not yet in `build/packages`). `tangenta` recommends them: from a package source, `apt install
-tangenta` installs them as well, `--no-install-recommends` installs only the program. The Liberation
-fonts are not in `tangenta-fonts`; it depends on the distribution's `fonts-liberation` instead.
+The `_all` packages are the same for all systems and are built only once per version (only if they are
+not yet in `build/packages`). `tangenta` recommends the fonts, the models and templates in one language:
+from a package source, `apt install tangenta` installs them as well, `--no-install-recommends` installs
+only the program. apt cannot choose a package by the system language, so the recommendation is
+`tangenta-templates-en | tangenta-templates-de | tangenta-templates-fr | tangenta-templates-it | tangenta-templates`: without
+a choice apt takes English (as TANGENTA itself falls back to English); a language that is already
+installed or named on the command line is enough (`apt install tangenta tangenta-templates-fr`).
+Several languages can be installed side by side. The Liberation fonts are not in `tangenta-fonts`; it
+depends on the distribution's `fonts-liberation` instead.
 
-`package-linux.sh` starts a fresh container for each system. Inside it runs `build-deb.sh`, which
-performs the following steps:
+Up to 0.94 there was one package `tangenta-templates` with the German templates and without a language
+level. From 0.95 on, `tangenta-templates` is an empty transitional package that depends on
+`tangenta-templates-de | -en | -fr | -it`: an update (`apt upgrade`) replaces the old package with it and
+installs the German templates, as before; afterwards it can be removed. For this, `tangenta` lists
+`tangenta-templates` as the last alternative of its recommendation; otherwise apt would install the English
+templates for the recommendation first, and the transitional package would be content with them. The language packages declare
+`Breaks: tangenta-templates (<< 0.95)`, so installing one of them removes or updates the old package and
+its folders without a language level disappear (they share no files, so no `Replaces` is needed).
 
-1. It installs the compiler and libraries.
+`package-linux.sh` first builds the three `_all` packages if they are missing (`build-deb.sh --extras`).
+Then, for each system, it starts a container from the system's **builder image** and runs
+`build-deb.sh` in it, which performs the following steps:
+
+1. The compiler and libraries are already in the builder image. `packaging/linux/build-deps.sh`
+   installs them once per system; the image is kept as `localhost/tangenta-builder:<system>-<checksum>`
+   (more in 5.4, "Caches"). In a plain distribution image, `build-deb.sh` runs `build-deps.sh` itself.
 2. It fetches Qt 6.10.3 with aqtinstall. Qt is then kept in `~/.cache/tangenta-pkg` (another folder:
    variable `TANGENTA_CACHE`) and shared by all containers. The TIFF plugin is built once per system
    from the Qt sources, with libtiff built in.
-3. It builds TANGENTA and runs **all tests**.
-4. It copies the required Qt libraries and plugins to `/opt/tangenta`, adds ONNX Runtime 1.32.0 and
-   sets the runtime paths with `patchelf`. The style transfer models go to `/usr/share/tangenta/models`.
+3. It builds TANGENTA with ccache and runs **all tests**, four test programs at the same time
+   (`ctest -j4`; under `package-all.sh` one after the other, see 5.4). On Linux, every test program
+   gets its own home, settings, data, cache and temp folders in the build folder
+   (`test-home/<test>`), so the programs cannot disturb each other's settings and files.
+4. It copies the required Qt libraries and plugins to `/opt/tangenta`, adds ONNX Runtime 1.32.0 with
+   its WebGPU plugin 0.6.0 (`libonnxruntime_providers_webgpu.so`, AI models on the graphics card over
+   Vulkan; the package recommends `libvulkan1`) and sets the runtime paths with `patchelf`. The style transfer models go to `/usr/share/tangenta/models`.
 5. `dpkg-shlibdeps` determines the package dependencies; the script generates the control file and
    maintainer scripts.
-6. It builds the three `_all` packages, if they are missing.
 
-Afterwards a second, empty container installs the program together with the three extra packages and
-checks that all libraries are present, that the models, templates and fonts are in place, that removing
-`tangenta-fonts` removes the fonts again and that the program starts. The output of both containers
-is kept in `build/packages/build-<system>.log` and `install-<system>.log`.
+Afterwards a second container, started from the **plain distribution image** (not the builder image,
+so that a missing dependency still shows), installs the program together with the three extra
+packages and checks that all libraries are present, that the models, templates and fonts are in place,
+that removing `tangenta-fonts` removes the fonts again and that the program starts. The output of both
+containers is kept in `build/packages/build-<system>.log` and `install-<system>.log`.
+`package-linux.sh --extras`, `--build <system>` and `--trial <system>` run just one of these parts.
 
 ```mermaid
 flowchart LR
-    c1[Container<br/>debian:12] --> d1[tangenta_x.y-1~debian12_amd64.deb]
-    c2[Container<br/>debian:13] --> d2[…~debian13…]
-    c3[Container<br/>ubuntu:24.04] --> d3[…~ubuntu24.04…]
-    c4[Container<br/>ubuntu:26.04] --> d4[…~ubuntu26.04…]
-    c1 --> a[tangenta-templates · tangenta-fonts<br/>tangenta-models _all.deb]
-    q[(Qt cache<br/>~/.cache/tangenta-pkg)] -.-> c1 & c2 & c3 & c4
-    d1 & d2 & d3 & d4 --> p[Test installation<br/>in a fresh container each]
+    c1[Builder image<br/>debian12] --> d1[tangenta_x.y-1~debian12_amd64.deb]
+    c2[Builder image<br/>debian13] --> d2[…~debian13…]
+    c3[Builder image<br/>ubuntu24.04] --> d3[…~ubuntu24.04…]
+    c4[Builder image<br/>ubuntu26.04] --> d4[…~ubuntu26.04…]
+    c1 --> a[tangenta-templates-de/en/fr/it · tangenta-fonts<br/>tangenta-models _all.deb]
+    q[(~/.cache/tangenta-pkg<br/>Qt · ccache)] -.-> c1 & c2 & c3 & c4
+    d1 & d2 & d3 & d4 --> p[Test installation<br/>in a fresh debian/ubuntu image each]
 ```
 
 Install and remove:
 
 ```sh
-sudo apt install ./tangenta_0.94-1~debian12_amd64.deb ./tangenta-templates_0.94-1_all.deb \
-     ./tangenta-fonts_0.94-1_all.deb ./tangenta-models_0.94-1_all.deb
-sudo apt remove tangenta tangenta-templates tangenta-fonts tangenta-models
+sudo apt install ./tangenta_0.95-1~debian12_amd64.deb ./tangenta-templates-de_0.95-1_all.deb \
+     ./tangenta-fonts_0.95-1_all.deb ./tangenta-models_0.95-1_all.deb
+sudo apt remove tangenta tangenta-templates-de tangenta-fonts tangenta-models
 ```
 
 The program package installs TANGENTA together with its own Qt under `/opt/tangenta`. In addition it
@@ -794,12 +892,15 @@ folder into a mere suggestion. The packages never bring a `tangenta.ini` of thei
 
 The .rpm packages are built the same way as the .deb packages, in containers with Podman or Docker
 and with the fonts and models from `build/extras` (5.1). There is no Make target; call the script
-directly:
+directly (or `package-all.sh`, below, for all .deb and .rpm packages at once):
 
 ```sh
 bash packaging/linux/package-rpm.sh              # all: fedora43 el9 el10 tumbleweed leap16
 bash packaging/linux/package-rpm.sh fedora43 el9 # only these
 ```
+
+As with `package-linux.sh`, the switches `--extras`, `--build <target>` and `--trial <target>` run just
+one part.
 
 | Target | Container image | Package |
 |---|---|---|
@@ -809,18 +910,37 @@ bash packaging/linux/package-rpm.sh fedora43 el9 # only these
 | `tumbleweed` | openSUSE Tumbleweed | `tangenta-<version>-1.suse.tw.x86_64.rpm` |
 | `leap16` | openSUSE Leap 16.0 | `tangenta-<version>-1.suse.lp160.x86_64.rpm` |
 
-In addition, once per version for all targets: `tangenta-templates-<version>-1.noarch.rpm`,
+In addition, once per version for all targets: `tangenta-templates-<language>-<version>-1.noarch.rpm`
+for `de`, `en`, `fr` and `it` (templates in `/usr/share/tangenta/vorlagen/<language>`),
 `tangenta-fonts-<version>-1.noarch.rpm` (fonts in `/usr/share/fonts/tangenta`) and
-`tangenta-models-<version>-1.noarch.rpm`. `tangenta` recommends them (`Recommends`): dnf and zypper
-install them along, except with `--setopt=install_weak_deps=False` or `--no-recommends`.
+`tangenta-models-<version>-1.noarch.rpm`. `tangenta` recommends the fonts and the models: dnf and
+zypper install them along, except with `--setopt=install_weak_deps=False` or `--no-recommends`.
+The templates come through the language packages themselves: each has
+`Supplements: (tangenta and langpacks-<language>)` and `Provides: locale(tangenta:<language>)`, and
+`tangenta-templates-en` also `Supplements: (tangenta unless (langpacks-de or langpacks-fr or langpacks-it))`.
+dnf (Fedora, AlmaLinux, Rocky, RHEL) installs the templates of every language whose `langpacks-<language>`
+is installed and nothing else; without a German, French or Italian langpack it installs the English ones.
+`tangenta` itself has no template recommendation: with `(en or de or fr or it)` libsolv picked German, and
+an `if … else` chain in `Recommends` made dnf install `langpacks-de` as well (tested 08.12.2026 with
+stand-in packages in Fedora 43 and AlmaLinux 9: none → en; langpacks-de → de only; de + en → both).
+zypper (openSUSE) installs the templates of the system languages (`zypper locales`) and, as openSUSE has no
+`langpacks-*` packages, the English ones as well (tested on 07.12.2026 in a Tumbleweed container).
+`tangenta-templates-de` replaces the package `tangenta-templates` of 0.94 (German templates without a
+language level) with `Obsoletes`/`Provides`, so an update (`dnf upgrade`, `zypper update`) keeps the
+German templates in their new place. Only this one package may replace it, otherwise an update would
+install all four.
 
-Inside the container, `packaging/linux/build-rpm.sh` works like `build-deb.sh`: compiler and libraries,
-Qt 6.10.3 from the shared cache, TIFF plugin, build with **all tests**, Qt and ONNX Runtime to
-`/opt/tangenta`. A few differences:
+Inside the container, `packaging/linux/build-rpm.sh` works like `build-deb.sh`: compiler and libraries
+from the builder image, Qt 6.10.3 from the shared cache, TIFF plugin, build with ccache and **all
+tests**, Qt and ONNX Runtime to `/opt/tangenta`. A few differences:
 
 - On `el9`, GCC 11 is too old for TANGENTA; the script uses `gcc-toolset-14`. On `el9` and `el10`,
   `patchelf` comes from PyPI because it is only available in EPEL.
 - The packages are made with `rpmbuild` from a generated `.spec` file, without a source package.
+  The payload is compressed with zstd level 19 as before, from rpm 4.17 on with several threads
+  (`w19T<threads>.zstdio`, variable `TANGENTA_ZSTD_THREADS`); the format is the same, every rpm from
+  4.14 on reads it. rpm 4.16 (`el9`) does not know the thread setting and would read `w19T4` as
+  level 4, so `el9` keeps the single-threaded `w19.zstdio`.
 - The bundled libraries (Qt, ICU, ONNX Runtime) do not appear as dependencies, and nothing under
   `/opt/tangenta` is offered to other packages. The script checks both.
 - The AlmaLinux 10 standard image needs a processor with x86-64-v3; the script therefore uses the
@@ -832,13 +952,92 @@ the packages are not signed, so zypper gets `--allow-unsigned-rpm`).
 Install and remove, for example on Fedora:
 
 ```sh
-sudo dnf install ./tangenta-0.94-1.fc43.x86_64.rpm ./tangenta-templates-0.94-1.noarch.rpm \
-     ./tangenta-fonts-0.94-1.noarch.rpm ./tangenta-models-0.94-1.noarch.rpm
-sudo dnf remove tangenta tangenta-templates tangenta-fonts tangenta-models
+sudo dnf install ./tangenta-0.95-1.fc43.x86_64.rpm ./tangenta-templates-de-0.95-1.noarch.rpm \
+     ./tangenta-fonts-0.95-1.noarch.rpm ./tangenta-models-0.95-1.noarch.rpm
+sudo dnf remove tangenta tangenta-templates-de tangenta-fonts tangenta-models
 ```
 
 On openSUSE use `sudo zypper install` and `sudo zypper remove` with the same arguments. Contents and
 `/etc/tangenta` are the same as in the .deb packages.
+
+**All Linux packages at once.** `packaging/linux/package-all.sh` builds and checks all nine systems
+(4 × .deb, 5 × .rpm) side by side, with the same steps and checks as `package-linux.sh` and
+`package-rpm.sh`:
+
+```sh
+bash packaging/linux/package-all.sh                 # all nine
+bash packaging/linux/package-all.sh debian12 el9    # only these
+```
+
+1. In the background it creates the builder images that are missing (four at a time) and builds the
+   three `_all.deb` and the three `noarch.rpm` extra packages, once each and only if they are missing.
+2. For each system it builds and tests the program in the builder image (`--build`) and then, as soon
+   as the extra packages are ready, runs the test installation in the plain distribution image
+   (`--trial`). A new system starts as long as fewer than three systems are compiling
+   (`TANGENTA_COMPILING`) and fewer than nine are running (`TANGENTA_PARALLEL`): while the next
+   systems compile, the first ones run their tests and test installations. At the end of its build
+   each system often compiles only `tst_tools.cpp` (several minutes on one core); when the load is
+   below half the cores and no system has started for two minutes, the next one starts anyway. With a
+   full ccache, compiling takes half a minute, so practically all systems run at the same time.
+3. All containers together run at most as many compilers as the computer has cores (variable
+   `TANGENTA_SLOTS`): every compiler call first takes one of these places
+   (`packaging/linux/compile-slot.py`, lock files in `~/.cache/tangenta-pkg/slots`). That way the
+   containers share the processor without overloading it or the memory.
+4. The tests run as in the old two-strand chain: within a system one test program after the other,
+   and at most two systems testing at the same time (variables `TANGENTA_TEST_JOBS=1`,
+   `TANGENTA_TEST_SLOTS=2`, lock files in `slots-test`). They also have priority: Linux first shares
+   the processor between sessions ("autogroup") and only then by `nice`, and every container is a
+   session of its own; so `packaging/linux/prio.py` starts compiling in a session of its own with
+   priority 19 and the tests in one with priority 0, while the rest of each container, the test
+   installations and the builder images run with priority 10. The reason: `tst_tools` and
+   `tst_render` use all cores for the 3D renderer, and two tests have time limits that
+   `VEK_NO_TIMING` does not switch off: in `tst_release` a handle must follow the mouse within
+   120 ms, in `tst_core` SuperTrace of a noisy photo must take less than 5 s. With `ctest -j4` next to
+   the compilers of other systems these failed (132 ms, 146 ms, 5.9 s, 7.6 s), even with only one
+   system testing. When `package-linux.sh` or `package-rpm.sh` run alone, the four test programs run
+   in parallel (`ctest -j4`).
+5. `/build` and `/tmp` of the build containers are in memory (`TANGENTA_TMPFS=1`), so several build
+   folders at the same time take no disk space.
+6. At the end it checks every log for `100% tests passed`, `Startprobe: läuft`,
+   `Vorlagen: alle Sprachen vollständig` (every language package has as many templates as
+   `packaging/templates/<language>`) and `tangenta-fonts entfernt: Schriften weg` and lists the
+   packages. The exit code is 0 only if all systems passed.
+
+Other settings: `TANGENTA_JOBS` (compilers per container, default: all cores) and
+`TANGENTA_ZSTD_THREADS` (rpm compression threads, default 4).
+`package-all.sh` stops at the start if less than 8 GB plus the expected space for packages and new
+builder images is free.
+
+The overview with the time per system is in `build/packages/package-all.log`; the detailed logs are
+the same as before (`build-<system>.log`, `install-<system>.log`, plus `image-<system>.log` for the
+builder images and `build-extras-deb.log`, `build-extras-rpm.log`).
+
+**Caches.** Everything that makes the next run faster is kept outside the source folder:
+
+| What | Where | Size | Renewed |
+|---|---|---|---|
+| Qt 6.10.3, TIFF plugins, ONNX Runtime | `~/.cache/tangenta-pkg` | 1.6 GB | when missing |
+| ccache, one per system | `~/.cache/tangenta-pkg/ccache/<system>` | about 30 MB per system and version, at most `CCACHE_MAXSIZE` (1 GB) | automatically (oldest entries go first) |
+| Builder images | Podman: `localhost/tangenta-builder:<system>-<checksum>` | 0.7–1.0 GB per system on top of the distribution image | when `build-deps.sh` or the distribution image changes, or after 7 days (`TANGENTA_BUILDER_MAX_DAYS`); the old image is deleted |
+| Ninja build log, one per system | `~/.cache/tangenta-pkg/ninja-log/<system>` | < 1 MB | every build; Ninja 1.12 and newer use the durations to start the longest files first |
+
+To start from scratch, delete the ccache folder and the builder images
+(`podman rmi $(podman images -q localhost/tangenta-builder)`). Without ccache: `TANGENTA_CCACHE=0`.
+
+**Times**, measured on 07.12.2026 with version 0.95 on the build VM (16 vCPU under KVM with about
+10 % steal time, 46 GB RAM):
+
+| | Before: two strands, one system after the other | `package-all.sh`, cold (no builder images, empty ccache) | `package-all.sh`, warm |
+|---|---|---|---|
+| All nine systems with tests and test installations | 2 h 36 min | 1 h 50 min | 41 min |
+| One system, compiling | no ccache; about 13 min when alone | 26–48 min, three or four systems sharing the processor | 1:10–1:40 min (ccache: 405 of 406 compiler calls hit) |
+| One system, start to package ready | .rpm 27–32 min (fedora43 49 min with the noarch packages), .deb 20–30 min | 34–71 min | 11–37 min (most of it waiting for a test slot) |
+| Test installation | part of the above | 1:00–2:05 min | 0:57–1:57 min |
+
+The cold run is limited by compiling: one system needs about 140 CPU minutes (Release, `-O3`), all
+nine about 21 CPU hours, that is at least 80–90 minutes on this machine however they are arranged.
+Warm, the tests set the pace: one test program after the other per system and two systems at a time
+(see 4. above), 7–9 minutes per system. During both runs at least 10 GB of disk space stayed free.
 
 ### 5.5 Linux: Flatpak
 
@@ -872,7 +1071,8 @@ section 2), then the extras from `build/extras`. If `TANGENTA_EXTRAS` points to 
 script links it to `build/extras`, because the manifest expects it there. The work folder is
 `~/.cache/tangenta-flatpak` (another folder: variable `TANGENTA_FLATPAK_WORK`).
 
-Inside the Flatpak, the templates are in `/app/share/tangenta/vorlagen` and the fonts in
+Inside the Flatpak, the templates of all four languages are in `/app/share/tangenta/vorlagen/<language>`
+and the fonts in
 `/app/share/fonts/tangenta`; the fonts are visible only to TANGENTA. The IT preset from
 `/etc/tangenta/tangenta.ini` of the computer also applies to the Flatpak: TANGENTA reads it in the
 sandbox as `/run/host/etc/tangenta/tangenta.ini` (permission `--filesystem=host-etc:ro`).
@@ -927,9 +1127,14 @@ the parts here:
 | Part | Folder |
 |---|---|
 | Program | `/Applications/TANGENTA.app` |
-| Templates | `/Library/Application Support/Tangenta/Vorlagen` (global template folder) |
+| Templates | `/Library/Application Support/Tangenta/Vorlagen/<language>` (global template folder, all four languages) |
 | Fonts | `/Library/Fonts/TANGENTA` (for all programs) |
 | AI models | `/Library/Application Support/Tangenta/models` |
+
+An installer package does not remove files of an older version by itself. Before it installs the
+templates, the part "Templates" therefore deletes the templates its previous version installed (as
+listed by `pkgutil --files ch.tangenta.vorlagen`; up to 0.94 they had no language level); files added
+by the IT stay.
 
 **Signing.** Without settings, the program is signed ad hoc (it then starts after right-click > Open)
 and the installer is not signed. With a "Developer ID Application" identity in the keychain in the

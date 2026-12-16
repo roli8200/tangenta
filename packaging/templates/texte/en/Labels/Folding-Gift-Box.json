@@ -1,0 +1,664 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Faltschachtel-Geschenkbox.vte",
+ "sourceHash": "cd11b8b25dc4dde5",
+ "language": "en",
+ "title": {
+  "source": "Faltschachtel Geschenkbox",
+  "translation": "Folding gift box"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/907/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Abwicklung",
+   "object": "Deckeltext",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #f4eee6"
+   ],
+   "source": [
+    "Für dich"
+   ],
+   "translation": [
+    "For you"
+   ],
+   "style": "Deckeltext"
+  },
+  {
+   "key": "text/922/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Abwicklung",
+   "object": "Hinweis Klebelasche",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 5 pt #e5007e"
+   ],
+   "source": [
+    "Klebelasche"
+   ],
+   "translation": [
+    "Glue flap"
+   ],
+   "style": "Hilfstext"
+  },
+  {
+   "key": "text/923/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Abwicklung",
+   "object": "Hinweis Bogen",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 6 pt #8c877f"
+   ],
+   "source": [
+    "Geschenkbox 55 × 55 × 55 mm · Stanzkontur (Linie) und Rilllinien (gestrichelt) drucken nicht"
+   ],
+   "translation": [
+    "Gift box 55 × 55 × 55 mm · die cut (line) and creases (dashed) do not print"
+   ],
+   "style": "Hilfstext grau"
+  },
+  {
+   "key": "text/927/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 20 pt fett #23403f"
+   ],
+   "source": [
+    "Geschenkbox falten"
+   ],
+   "translation": [
+    "Folding the gift box"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/928/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Einleitung",
+   "info": "Mengentext 174×14 mm",
+   "runs": [
+    "Unbounded 8.4 pt #23403f"
+   ],
+   "source": [
+    "Würfel 55 × 55 × 55 mm für Schmuck, Pralinen oder einen Gutschein. Auf Karton (250–300 g/m²) drucken."
+   ],
+   "translation": [
+    "A 55 × 55 × 55 mm cube for jewellery, chocolates or a voucher. Print on card stock (250–300 g/m²)."
+   ],
+   "style": "Einleitung"
+  },
+  {
+   "key": "text/937/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Ausschneiden"
+   ],
+   "translation": [
+    "Cut out"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/938/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Die Abwicklung entlang der Aussenkante ausschneiden, Ecken sauber nachschneiden."
+   ],
+   "translation": [
+    "Cut out the net along the outer edge and trim the corners neatly."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/947/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Vorfalzen"
+   ],
+   "translation": [
+    "Pre-fold"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/948/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Alle Rilllinien mit Lineal und stumpfem Messerrücken nachziehen und nach innen falten."
+   ],
+   "translation": [
+    "Score all crease lines with a ruler and the back of a knife, then fold them inwards."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/958/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Kleben"
+   ],
+   "translation": [
+    "Glue"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/959/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Die Klebelasche an die Innenseite der gegenüberliegenden Seitenwand kleben, gut andrücken."
+   ],
+   "translation": [
+    "Glue the flap to the inside of the opposite side wall and press firmly."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/968/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Unbounded 10 pt fett #23403f"
+   ],
+   "source": [
+    "Schliessen"
+   ],
+   "translation": [
+    "Close"
+   ],
+   "style": "Schritt Titel"
+  },
+  {
+   "key": "text/969/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt Text",
+   "info": "Mengentext 66×17 mm",
+   "runs": [
+    "Unbounded 7 pt #23403f"
+   ],
+   "source": [
+    "Boden schliessen, Geschenk hineinlegen, Staublaschen einklappen und den Deckel einstecken."
+   ],
+   "translation": [
+    "Close the bottom, put the gift inside, fold in the dust flaps and tuck in the lid."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/970/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Hinweis",
+   "info": "Mengentext 174×12 mm",
+   "runs": [
+    "Unbounded 6.8 pt #2f6f73"
+   ],
+   "source": [
+    "Druck zu Hause: Im Objekt-Manager die Ebene «Stanzlinie (nicht drucken)» auf druckbar stellen – dann sind Schnitt- und Rilllinien sichtbar."
+   ],
+   "translation": [
+    "Printing at home: in the Object Manager, set the layer “Die line (do not print)” to printable – the cut and crease lines will then be visible."
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Abwicklung",
+   "kind": "name",
+   "page": 1,
+   "source": "Abwicklung",
+   "translation": "Net",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Terrazzo",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzo",
+   "translation": "Terrazzo",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Terrazzo aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzo aussen",
+   "translation": "Terrazzo outside",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Anschnittkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Anschnittkontur",
+   "translation": "Bleed contour",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Terrazzogrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzogrund",
+   "translation": "Terrazzo background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Terrazzosplitter",
+   "kind": "name",
+   "page": 1,
+   "source": "Terrazzosplitter",
+   "translation": "Terrazzo chip",
+   "info": "Kurve (900×)"
+  },
+  {
+   "key": "name/Deckeletikett",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckeletikett",
+   "translation": "Lid label",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Deckelring",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckelring",
+   "translation": "Lid ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Deckeltext",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckeltext",
+   "translation": "Lid text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Heart",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Stanzlinie (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie (nicht drucken)",
+   "translation": "Die line (do not print)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Stanzkontur",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzkontur",
+   "translation": "Die-cut contour",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rilllinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Rilllinie",
+   "translation": "Crease line",
+   "info": "Kurve (13×)"
+  },
+  {
+   "key": "name/Hinweis Klebelasche",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Klebelasche",
+   "translation": "Glue flap note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Bogen",
+   "translation": "Sheet note",
+   "info": "Text"
+  },
+  {
+   "key": "name/Faltanleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Faltanleitung",
+   "translation": "Folding instructions",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Anleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung",
+   "translation": "Instructions",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Einleitung",
+   "translation": "Introduction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bildfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildfeld",
+   "translation": "Picture box",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Nummernkreis",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummernkreis",
+   "translation": "Number circle",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Number",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Abwicklung klein",
+   "kind": "name",
+   "page": 2,
+   "source": "Abwicklung klein",
+   "translation": "Small net",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Scherengriff",
+   "kind": "name",
+   "page": 2,
+   "source": "Scherengriff",
+   "translation": "Scissor handle",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Scherenklinge",
+   "kind": "name",
+   "page": 2,
+   "source": "Scherenklinge",
+   "translation": "Scissor blade",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Schritt Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Titel",
+   "translation": "Step title",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Schritt Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Schritt Text",
+   "translation": "Step text",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Seitenwand",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenwand",
+   "translation": "Side wall",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Seitenwand gefaltet",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenwand gefaltet",
+   "translation": "Folded side wall",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Faltpfeil",
+   "kind": "name",
+   "page": 2,
+   "source": "Faltpfeil",
+   "translation": "Fold arrow",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeilspitze",
+   "translation": "Arrowhead",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hülse",
+   "kind": "name",
+   "page": 2,
+   "source": "Hülse",
+   "translation": "Sleeve",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Seite links",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite links",
+   "translation": "Left side",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Seite rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite rechts",
+   "translation": "Right side",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Öffnung",
+   "kind": "name",
+   "page": 2,
+   "source": "Öffnung",
+   "translation": "Opening",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Deckel offen",
+   "kind": "name",
+   "page": 2,
+   "source": "Deckel offen",
+   "translation": "Open lid",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kleber",
+   "kind": "name",
+   "page": 2,
+   "source": "Kleber",
+   "translation": "Glue",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schachtel geschlossen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schachtel geschlossen",
+   "translation": "Closed box",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 2,
+   "source": "Deckel",
+   "translation": "Lid",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Note",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Title"
+  },
+  {
+   "key": "style/paragraph/Einleitung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Einleitung",
+   "translation": "Introduction"
+  },
+  {
+   "key": "style/paragraph/Nummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Nummer",
+   "translation": "Number"
+  },
+  {
+   "key": "style/paragraph/Schritt Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Titel",
+   "translation": "Step title"
+  },
+  {
+   "key": "style/paragraph/Schritt Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Text",
+   "translation": "Step text"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Note"
+  },
+  {
+   "key": "style/paragraph/Deckeltext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Deckeltext",
+   "translation": "Lid text"
+  },
+  {
+   "key": "style/paragraph/Hilfstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hilfstext",
+   "translation": "Guide text"
+  },
+  {
+   "key": "style/paragraph/Hilfstext grau",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hilfstext grau",
+   "translation": "Guide text grey"
+  }
+ ]
+}

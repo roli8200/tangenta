@@ -1,0 +1,593 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Gutscheine-und-Urkunden/Gutschein-Restaurant.vte",
+ "sourceHash": "0671dc13d16f7e2b",
+ "language": "fr",
+ "title": {
+  "source": "Restaurant-Gutschein",
+  "translation": "Bon cadeau – Restaurant"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7 pt fett Sperrung 260 #c9a55e"
+   ],
+   "source": [
+    "RESTAURANT GOLDENE TRAUBE"
+   ],
+   "translation": [
+    "RESTAURANT LE RAISIN D’OR"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Petit Formal Script 34 pt #f7f0e3"
+   ],
+   "source": [
+    "Gutschein"
+   ],
+   "translation": [
+    "Bon cadeau"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 9.5 pt kursiv #f7f0e3"
+   ],
+   "source": [
+    "für einen genussvollen Abend zu zweit"
+   ],
+   "translation": [
+    "pour une délicieuse soirée à deux"
+   ]
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Restaurant",
+   "info": "Grafiktext",
+   "runs": [
+    "Petit Formal Script 15 pt #c9a55e"
+   ],
+   "source": [
+    "Goldene Traube"
+   ],
+   "translation": [
+    "Le Raisin d’Or"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 260 #f7f0e3"
+   ],
+   "source": [
+    "RESTAURANT · BAR"
+   ],
+   "translation": [
+    "RESTAURANT · BAR"
+   ]
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 46×30 mm",
+   "runs": [
+    "Lato 7.5 pt #f7f0e3"
+   ],
+   "source": [
+    "Rathausgasse 9"
+   ],
+   "translation": [
+    "Rue du Bourg 9"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/21/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 46×30 mm",
+   "runs": [
+    "Lato 7.5 pt #f7f0e3"
+   ],
+   "source": [
+    "5000 Aarau"
+   ],
+   "translation": [
+    "1260 Nyon"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/21/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 46×30 mm",
+   "runs": [
+    "Lato 7.5 pt #f7f0e3"
+   ],
+   "source": [
+    "062 555 72 30"
+   ],
+   "translation": [
+    "022 555 72 30"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/21/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 46×30 mm",
+   "runs": [
+    "Lato 7.5 pt #f7f0e3"
+   ],
+   "source": [
+    "goldene-traube.ch"
+   ],
+   "translation": [
+    "raisin-dor.ch"
+   ],
+   "style": "Kontakt"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Reservationshinweis",
+   "info": "Mengentext 46×14 mm",
+   "runs": [
+    "Lato 7.5 pt kursiv #f7f0e3"
+   ],
+   "source": [
+    "Wir freuen uns auf Ihre Reservation."
+   ],
+   "translation": [
+    "Au plaisir de vous accueillir bientôt."
+   ],
+   "style": "Einladung"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Petit Formal Script 20 pt #5c1626"
+   ],
+   "source": [
+    "Gutschein"
+   ],
+   "translation": [
+    "Bon cadeau"
+   ]
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Nummer",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 8.5 pt fett #c9a55e"
+   ],
+   "source": [
+    "Nr. 0001"
+   ],
+   "translation": [
+    "N° 0001"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 180 #5c1626"
+   ],
+   "source": [
+    "IM WERT VON"
+   ],
+   "translation": [
+    "D’UNE VALEUR DE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Währung",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 12 pt fett #5c1626"
+   ],
+   "source": [
+    "CHF"
+   ],
+   "translation": [
+    "CHF"
+   ]
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 180 #5c1626"
+   ],
+   "source": [
+    "GÜLTIG BIS"
+   ],
+   "translation": [
+    "VALABLE JUSQU’AU"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gültigkeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 10.5 pt #2e1a1e"
+   ],
+   "source": [
+    "31. Dezember [YYYY+1]"
+   ],
+   "translation": [
+    "31 décembre [YYYY+1]"
+   ],
+   "placeholders": [
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 180 #5c1626"
+   ],
+   "source": [
+    "FÜR"
+   ],
+   "translation": [
+    "POUR"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 6.5 pt fett Sperrung 180 #5c1626"
+   ],
+   "source": [
+    "VON"
+   ],
+   "translation": [
+    "DE LA PART DE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Lato 7.5 pt kursiv #7a6a66"
+   ],
+   "source": [
+    "Nicht in bar auszahlbar. Bitte bei der Reservation angeben."
+   ],
+   "translation": [
+    "Non remboursable en espèces. À mentionner lors de la réservation."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Recto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild gedeckter Tisch",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild gedeckter Tisch",
+   "translation": "Image table dressée",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Verlauf links",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf links",
+   "translation": "Dégradé gauche",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Formen",
+   "kind": "name",
+   "page": 1,
+   "source": "Formen",
+   "translation": "Formes",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldrahmen",
+   "translation": "Cadre doré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Restaurant",
+   "kind": "name",
+   "page": 1,
+   "source": "Restaurant",
+   "translation": "Restaurant",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Verso",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 2,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund creme",
+   "kind": "name",
+   "page": 2,
+   "source": "Hintergrund creme",
+   "translation": "Arrière-plan crème",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Feld bordeaux",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld bordeaux",
+   "translation": "Encadré bordeaux",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Goldlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Goldlinie",
+   "translation": "Filet doré",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 2,
+   "source": "Raute",
+   "translation": "Losange",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 2,
+   "source": "Zusatz",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "name/Reservationshinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Reservationshinweis",
+   "translation": "Note réservation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 2,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Währung",
+   "kind": "name",
+   "page": 2,
+   "source": "Währung",
+   "translation": "Monnaie",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gültigkeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Gültigkeit",
+   "translation": "Validité",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Remarque",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Nom du champ"
+  },
+  {
+   "key": "style/paragraph/Kontakt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontakt",
+   "translation": "Contact"
+  },
+  {
+   "key": "style/paragraph/Einladung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Einladung",
+   "translation": "Invitation"
+  }
+ ]
+}

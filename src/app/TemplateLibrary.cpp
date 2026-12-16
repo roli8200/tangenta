@@ -3,6 +3,7 @@
 #include "Canvas.h"
 #include "DocumentIO.h"
 #include "Editor.h"
+#include "Language.h"
 #include "Options.h"
 
 #include <QBuffer>
@@ -185,13 +186,40 @@ bool writable(const QString& folder)
     return probe.open();
 }
 
+bool isLanguageFolder(const QString& name)
+{
+    for (const Language& l : languages())
+        if (l.code == name)
+            return true;
+    return false;
+}
+
+QString chooseLanguage(const QStringList& available, const QString& language)
+{
+    for (const QString& wanted : {language, QStringLiteral("en"), QStringLiteral("de")})
+        if (!wanted.isEmpty() && available.contains(wanted))
+            return wanted;
+    QStringList sorted = available;
+    sorted.sort();
+    return sorted.value(0);
+}
+
+QString templateTitle(const QString& path)
+{
+    // Nur das kleine Manifest lesen, nicht das Dokument
+    const QString title = io::manifest(path).value(QStringLiteral("title")).toString().trimmed();
+    if (!title.isEmpty())
+        return title;
+    QString name = QFileInfo(path).completeBaseName();
+    return name.replace(QLatin1Char('-'), QLatin1Char(' ')).replace(QLatin1Char('_'), QLatin1Char(' '));
+}
+
 namespace {
 
+// Vorlagen unter folder; die erste Ebene darunter sind die Kategorien
 void collect(const QString& folder, bool own, QList<TemplateInfo>& out)
 {
     const QDir root(folder);
-    if (!root.exists())
-        return;
     QDirIterator it(folder, {QStringLiteral("*.vte")}, QDir::Files, QDirIterator::Subdirectories);
     while (it.hasNext()) {
         const QString path = it.next();
@@ -201,22 +229,52 @@ void collect(const QString& folder, bool own, QList<TemplateInfo>& out)
         t.own = own;
         t.category = rel.contains(QLatin1Char('/')) ? rel.section(QLatin1Char('/'), 0, 0) : QObject::tr("Allgemein");
         t.category.replace(QLatin1Char('-'), QLatin1Char(' '));
-        t.title = QFileInfo(path).completeBaseName();
-        t.title.replace(QLatin1Char('-'), QLatin1Char(' ')).replace(QLatin1Char('_'), QLatin1Char(' '));
+        t.title = templateTitle(path);
         out << t;
     }
 }
 
 } // namespace
 
+QList<TemplateInfo> scanFolder(const QString& folder, bool own, const QString& language)
+{
+    QList<TemplateInfo> out;
+    const QDir root(folder);
+    if (folder.isEmpty() || !root.exists())
+        return out;
+    // Sprachordner trennen: nur einer wird gezeigt, alle anderen Unterordner sind Kategorien wie bisher
+    QStringList languageFolders, categories;
+    for (const QString& name : root.entryList(QDir::Dirs | QDir::NoDotAndDotDot))
+        (isLanguageFolder(name) ? languageFolders : categories) << name;
+    if (const QString shown = chooseLanguage(languageFolders, language); !shown.isEmpty())
+        collect(root.filePath(shown), own, out);
+    for (const QString& name : std::as_const(categories)) {
+        QList<TemplateInfo> part;
+        collect(root.filePath(name), own, part);
+        for (TemplateInfo& t : part) {
+            // Kategorie ist der Unterordner von folder, nicht der von root.filePath(name)
+            t.category = name;
+            t.category.replace(QLatin1Char('-'), QLatin1Char(' '));
+        }
+        out << part;
+    }
+    // Vorlagen direkt im Ordner: «Allgemein»
+    for (const QString& file : root.entryList({QStringLiteral("*.vte")}, QDir::Files)) {
+        const QString path = root.filePath(file);
+        out << TemplateInfo{path, templateTitle(path), QObject::tr("Allgemein"), own};
+    }
+    return out;
+}
+
 QList<TemplateInfo> scan()
 {
     QList<TemplateInfo> out;
     const QString global = globalFolder();
     const QString local = localFolder();
-    collect(global, false, out);
+    const QString language = activeLanguage();
+    out << scanFolder(global, false, language);
     if (QFileInfo(local) != QFileInfo(global))
-        collect(local, true, out);
+        out << scanFolder(local, true, language);
     std::sort(out.begin(), out.end(), [](const TemplateInfo& a, const TemplateInfo& b) {
         const int c = QString::localeAwareCompare(a.category, b.category);
         return c != 0 ? c < 0 : QString::localeAwareCompare(a.title, b.title) < 0;

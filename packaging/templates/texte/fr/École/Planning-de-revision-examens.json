@@ -1,0 +1,1048 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Schule/Lernplaner-Pruefungen.vte",
+ "sourceHash": "889f3a1ee2565b06",
+ "language": "fr",
+ "title": {
+  "source": "Lernplaner für Prüfungen",
+  "translation": "Planning de révision pour les examens"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt fett Sperrung 240 #3a6ea5"
+   ],
+   "source": [
+    "LERNPLANER"
+   ],
+   "translation": [
+    "PLANNING DE RÉVISION"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 24 pt fett #244b75"
+   ],
+   "source": [
+    "Prüfungen im Griff"
+   ],
+   "translation": [
+    "Examens sous contrôle"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Motto",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 15 pt #3a6ea5"
+   ],
+   "source": [
+    "Schritt für Schritt zum Ziel!"
+   ],
+   "translation": [
+    "Pas à pas vers ton but !"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 6.8 pt fett Sperrung 140 #6b7785"
+   ],
+   "source": [
+    "PRÜFUNGSPHASE VOM"
+   ],
+   "translation": [
+    "EXAMENS DU"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 6.8 pt fett Sperrung 140 #6b7785"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "AU"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "FACH"
+   ],
+   "translation": [
+    "BRANCHE"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 1"
+   ],
+   "translation": [
+    "SEMAINE 1"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 2"
+   ],
+   "translation": [
+    "SEMAINE 2"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 3"
+   ],
+   "translation": [
+    "SEMAINE 3"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 4"
+   ],
+   "translation": [
+    "SEMAINE 4"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "PRÜFUNG AM"
+   ],
+   "translation": [
+    "EXAMEN LE"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "NOTENZIEL"
+   ],
+   "translation": [
+    "NOTE VISÉE"
+   ],
+   "style": "Spaltenkopf",
+   "tracking": 60
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "LERNZEIT"
+   ],
+   "translation": [
+    "TEMPS D’ÉTUDE"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Mathematik"
+   ],
+   "translation": [
+    "Maths"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Brüche üben"
+   ],
+   "translation": [
+    "Exercer les fractions"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Übungsserie 4"
+   ],
+   "translation": [
+    "Série d’exercices 4"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Probeprüfung"
+   ],
+   "translation": [
+    "Examen blanc"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Deutsch"
+   ],
+   "translation": [
+    "Français"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Buch lesen"
+   ],
+   "translation": [
+    "Lire le livre"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Aufsatz planen"
+   ],
+   "translation": [
+    "Planifier la rédaction"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Aufsatz schreiben"
+   ],
+   "translation": [
+    "Écrire la rédaction"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Französisch"
+   ],
+   "translation": [
+    "Allemand"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Wörter Unité 5"
+   ],
+   "translation": [
+    "Vocabulaire leçon 5"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Verben lernen"
+   ],
+   "translation": [
+    "Apprendre les verbes"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Englisch"
+   ],
+   "translation": [
+    "Anglais"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Vokabeln 1–40"
+   ],
+   "translation": [
+    "Vocabulaire 1–40"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Hörverstehen"
+   ],
+   "translation": [
+    "Compréhension orale"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Biologie"
+   ],
+   "translation": [
+    "Biologie"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Zelle zeichnen"
+   ],
+   "translation": [
+    "Dessiner la cellule"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Zusammenfassung"
+   ],
+   "translation": [
+    "Résumé"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Geschichte"
+   ],
+   "translation": [
+    "Histoire"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Zeitstrahl"
+   ],
+   "translation": [
+    "Frise chronologique"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Karteikarten"
+   ],
+   "translation": [
+    "Fiches"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt #6b7785"
+   ],
+   "source": [
+    "1 Kästchen = 25 Minuten konzentriert lernen, dann 5 Minuten Pause"
+   ],
+   "translation": [
+    "1 case = 25 minutes de travail concentré, puis 5 minutes de pause"
+   ]
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt fett Sperrung 160 #3a6ea5"
+   ],
+   "source": [
+    "BELOHNUNG"
+   ],
+   "translation": [
+    "RÉCOMPENSE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Text Belohnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 12 pt #244b75"
+   ],
+   "source": [
+    "Wenn alle Prüfungen vorbei sind, ..."
+   ],
+   "translation": [
+    "Quand tous les examens seront passés, ..."
+   ]
+  },
+  {
+   "key": "text/170/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt fett Sperrung 160 #3a6ea5"
+   ],
+   "source": [
+    "LERNTIPPS"
+   ],
+   "translation": [
+    "CONSEILS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/172/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.4 pt #1d2733"
+   ],
+   "source": [
+    "Schwierige Fächer zuerst, wenn du noch frisch bist."
+   ],
+   "translation": [
+    "Commence par les branches difficiles, tant que tu es en forme."
+   ]
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.4 pt #1d2733"
+   ],
+   "source": [
+    "Laut erklären: Was du erklären kannst, sitzt."
+   ],
+   "translation": [
+    "Explique à voix haute : ce que tu sais expliquer, tu le sais."
+   ]
+  },
+  {
+   "key": "text/176/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.4 pt #1d2733"
+   ],
+   "source": [
+    "Am Abend vor der Prüfung früh schlafen."
+   ],
+   "translation": [
+    "La veille de l’examen, couche-toi tôt."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lernplaner",
+   "kind": "name",
+   "page": 1,
+   "source": "Lernplaner",
+   "translation": "Planning de révision",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kante links",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante links",
+   "translation": "Bord gauche",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Motto",
+   "kind": "name",
+   "page": 1,
+   "source": "Motto",
+   "translation": "Devise",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Ligne du champ",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Ligne d’en-tête",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kopfzeile",
+   "translation": "Zone ligne d’en-tête",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Spaltenkopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltenkopf",
+   "translation": "En-tête de colonne",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Zeile Mathematik",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Mathematik",
+   "translation": "Ligne mathématiques",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Zeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Zeile",
+   "translation": "Zone de ligne",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Markierung Fach",
+   "kind": "name",
+   "page": 1,
+   "source": "Markierung Fach",
+   "translation": "Repère branche",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Fach",
+   "kind": "name",
+   "page": 1,
+   "source": "Fach",
+   "translation": "Branche",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Séparateur",
+   "info": "Kurve (42×)"
+  },
+  {
+   "key": "name/Eintrag",
+   "kind": "name",
+   "page": 1,
+   "source": "Eintrag",
+   "translation": "Entrée",
+   "info": "Text (14×)"
+  },
+  {
+   "key": "name/Datumsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Datumsfeld",
+   "translation": "Champ date",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Kreis Notenziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis Notenziel",
+   "translation": "Cercle note visée",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Lernzeit-Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Lernzeit-Kästchen",
+   "translation": "Cases temps d’étude",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (48×)"
+  },
+  {
+   "key": "name/Zeile Deutsch",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Deutsch",
+   "translation": "Ligne français",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Französisch",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Französisch",
+   "translation": "Ligne allemand",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Englisch",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Englisch",
+   "translation": "Ligne anglais",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Biologie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Biologie",
+   "translation": "Ligne biologie",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Geschichte",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Geschichte",
+   "translation": "Ligne histoire",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kästchen Legende",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen Legende",
+   "translation": "Case légende",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Legende",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende",
+   "translation": "Légende",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Belohnung",
+   "translation": "Zone récompense",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Text Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Belohnung",
+   "translation": "Texte récompense",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Belohnung",
+   "translation": "Ligne récompense",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Punkt Tipp",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt Tipp",
+   "translation": "Puce conseil",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Tipp",
+   "kind": "name",
+   "page": 1,
+   "source": "Tipp",
+   "translation": "Conseil",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "style/paragraph/Spaltenkopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spaltenkopf",
+   "translation": "En-tête de colonne"
+  },
+  {
+   "key": "style/paragraph/Fach",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fach",
+   "translation": "Branche"
+  },
+  {
+   "key": "style/paragraph/Eintrag von Hand",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag von Hand",
+   "translation": "Entrée manuscrite"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  }
+ ]
+}

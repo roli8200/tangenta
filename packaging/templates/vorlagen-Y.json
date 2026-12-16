@@ -1,0 +1,399 @@
+[
+ {
+  "plan_id": "Y01",
+  "datei": "de/Broschüren/Magazin-Titelseite.vte",
+  "titel_de": "Magazin-Titelseite",
+  "titel_en": "Magazine cover",
+  "titel_fr": "Couverture de magazine",
+  "titel_it": "Copertina di rivista",
+  "dateien": {
+   "en": "en/Brochures/Magazine-Cover.vte",
+   "fr": "fr/Brochures/Couverture-de-magazine.vte",
+   "it": "it/Opuscoli/Copertina-rivista.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "A4 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Public Sans",
+   "Six Caps"
+  ],
+  "bilder": [
+   {
+    "datei": "y01_herbstwald.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Editorial magazine cover photograph, vertical: an invented woman seen completely from behind walking slowly along a narrow path through a golden autumn beech forest, wearing a long rust-red wool coat and a cream knitted scarf, her hair in a low bun, soft morning mist between the tall grey tree trunks, warm low sunlight falling through orange and ochre leaves, the path covered in fallen leaves. The person is small to medium size in the lower middle of the frame, the upper third of the image is calm, softly blurred hazy golden treetops and light. Muted rust, ochre, amber and cream tones, fine film grain, high-end fashion magazine look. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Magazin-Cover, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y02",
+  "datei": "de/Broschüren/Magazin-Reportage-Doppelseite.vte",
+  "titel_de": "Magazin-Reportage (Doppelseite)",
+  "titel_en": "Magazine feature spread",
+  "titel_fr": "Reportage de magazine (double page)",
+  "titel_it": "Reportage di rivista (doppia pagina)",
+  "dateien": {
+   "en": "en/Brochures/Magazine-Feature-Spread.vte",
+   "fr": "fr/Brochures/Reportage-magazine-double-page.vte",
+   "it": "it/Opuscoli/Reportage-rivista-doppia-pagina.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "2 × A4 hoch (Doppelseite 420 × 297 mm)",
+  "seiten": 2,
+  "schriften": [
+   "Fira Sans",
+   "Merriweather"
+  ],
+  "bilder": [
+   {
+    "datei": "y02_kaeserei.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Wide documentary photograph inside a rustic alpine cheese dairy hut in the Swiss mountains in summer: a large shiny copper cheese cauldron hanging over a small wood fire in the right third of the image, white steam rising, an invented alpine cheesemaker, a strong man around fifty with rolled-up shirt sleeves and a dark apron, seen from the side and slightly from behind, stirring the milk with a long wooden tool, his face turned away. In the left third an open wooden door with bright daylight and a glimpse of green mountain pasture. The middle of the image is calm: dark old wooden wall and soft window light. Warm natural light, rich browns, copper and green, authentic, high detail. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y02_kuehe.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Documentary photograph of brown Swiss mountain cows grazing on a steep green alpine meadow full of small wildflowers in early morning light, a small weathered wooden alp hut with a stone roof in the middle distance, behind it grey limestone peaks and drifting clouds, fresh green and warm light, natural colours, the cows wear plain leather bell straps. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y02_keller.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Documentary photograph of a cool cheese cellar on an alp: long rows of round golden alpine cheese wheels on old wooden boards, an invented cheesemaker's strong hands turning one wheel and brushing it with brine, only hands and forearms visible, soft side light from a small window, warm golden and brown tones, shallow depth of field, authentic. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Magazine (Reportage), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y03",
+  "datei": "de/Broschüren/Mini-Zine-Faltheft.vte",
+  "titel_de": "Mini-Zine zum Falten",
+  "titel_en": "Fold-up mini zine (8 pages from one sheet)",
+  "titel_fr": "Mini-zine à plier (8 pages sur une feuille)",
+  "titel_it": "Mini-zine da piegare (8 pagine da un foglio)",
+  "dateien": {
+   "en": "en/Brochures/Fold-Up-Mini-Zine.vte",
+   "fr": "fr/Brochures/Mini-zine-a-plier.vte",
+   "it": "it/Opuscoli/Mini-zine-da-piegare.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "A4 quer (8 Heftseiten 74,25 × 105 mm) + Faltanleitung",
+  "seiten": 2,
+  "schriften": [
+   "Anton",
+   "Space Mono"
+  ],
+  "bilder": [
+   {
+    "datei": "y03_strasse.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Risograph print illustration in exactly two ink colours, fluorescent pink and medium cobalt blue, overprinted so that overlaps become purple, visible grain, halftone texture and slight misregistration, on plain off-white paper, flat graphic shapes, bold simple zine illustration style, no outlines in black: a cyclist with a small backpack seen from behind riding a touring bicycle on a winding country road through rolling hills, a few round trees, a big sun and small clouds in the sky, fields in stripes. Vertical composition, the road leads from the bottom into the hills. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y03_velo.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Risograph print illustration in exactly two ink colours, fluorescent pink and medium cobalt blue, overprinted so that overlaps become purple, visible grain, halftone texture and slight misregistration, on plain off-white paper, flat graphic shapes, bold simple zine illustration style, no outlines in black: a classic touring bicycle with front and rear panniers and a handlebar bag leaning against a simple wooden fence beside a calm lake, reeds and a few birds, hills on the far shore, a big round sun. The bicycle fills the middle of the image. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y03_picknick.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Risograph print illustration in exactly two ink colours, fluorescent pink and medium cobalt blue, overprinted so that overlaps become purple, visible grain, halftone texture and slight misregistration, on plain off-white paper, flat graphic shapes, bold simple zine illustration style, no outlines in black: seen from above, a picnic on a checked blanket in the grass: a thermos flask, a loaf of bread, apples, a small knife, two cups, a folded paper map without any writing, sunglasses, and the front wheel of a bicycle lying at the edge. Flat graphic shapes. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Booklet/Zine, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y04",
+  "datei": "de/Broschüren/Taschenbuch-Umschlag.vte",
+  "titel_de": "Taschenbuch-Umschlag mit Rücken",
+  "titel_en": "Paperback cover with spine",
+  "titel_fr": "Couverture de livre de poche avec dos",
+  "titel_it": "Copertina tascabile con dorso",
+  "dateien": {
+   "en": "en/Brochures/Paperback-Cover-With-Spine.vte",
+   "fr": "fr/Brochures/Couverture-livre-de-poche-avec-dos.vte",
+   "it": "it/Opuscoli/Copertina-tascabile-con-dorso.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "265 × 190 mm (125 + 15 Rücken + 125), 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "PT Sans",
+   "Playfair Display"
+  ],
+  "bilder": [
+   {
+    "datei": "y04_seeufer.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Flat illustrative book cover artwork in mid-century modern style, vertical: a calm lake shore on a summer evening, a small wooden rowing boat with oars moored at a short wooden jetty in the foreground, tall reeds and two slender birch trees on the left, the smooth lake with gentle reflections, soft rounded hills on the far shore, a large pale yellow sun low in the sky. Flat colour shapes with subtle paper grain, limited palette of lake blue, deep teal, sunny yellow, soft pink and cream. The upper third of the image is calm open pink-and-cream sky with the sun, ideal for a title. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Buchumschläge, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y05",
+  "datei": "de/Karten/Jubilaeumszeitung.vte",
+  "titel_de": "Jubiläumszeitung zum Geburtstag",
+  "titel_en": "Birthday newspaper",
+  "titel_fr": "Journal d’anniversaire",
+  "titel_it": "Giornale di compleanno",
+  "dateien": {
+   "en": "en/Cards/Birthday-Newspaper.vte",
+   "fr": "fr/Cartes/Journal-anniversaire.vte",
+   "it": "it/Biglietti/Giornale-di-compleanno.vte"
+  },
+  "kategorie": "Karten",
+  "format": "A3 hoch",
+  "seiten": 2,
+  "schriften": [
+   "PT Serif",
+   "UnifrakturMaguntia"
+  ],
+  "bilder": [
+   {
+    "datei": "y05_moped.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Authentic old family photograph, sepia toned black and white, slightly faded, fine grain, soft focus, small scratches, 1970s: an invented cheerful young woman around twenty with long hair, wearing a patterned summer dress, sitting sideways on a parked moped without any badges at a lake shore, laughing, trees and a wooden boathouse behind her. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y05_dreirad.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Authentic old family photograph, sepia toned black and white, slightly faded, fine grain, soft focus, small scratches, 1960s: a small girl seen from behind riding a tricycle on the gravel yard in front of an old Swiss farmhouse with wooden shutters and flower boxes, a cat sitting on the steps, summer afternoon. The child is small in the frame and her face is not visible. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y05_hochzeit.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Authentic old family photograph, sepia toned black and white, slightly faded, fine grain, soft focus, small scratches, early 1980s: an invented wedding couple in their mid twenties standing in front of a small white village church, she in a simple long white dress with a short veil and a bouquet of daisies, he in a dark suit with wide lapels, both smiling, a few guests softly blurred in the background, throwing rice. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y05_zelten.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Authentic old family photograph, sepia toned black and white, slightly faded, fine grain, soft focus, small scratches, 1980s: a family camping holiday at a lake, an orange-looking canvas tent and a folding table with a checked tablecloth, a thermos and plates, an invented father and mother sitting on folding chairs laughing, two small children seen from behind playing at the water's edge, an old estate car without any badges in the background. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Zeitung (Geburtstagszeitung), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y06",
+  "datei": "de/Broschüren/Fotobuch-Umschlag-Familienjahr.vte",
+  "titel_de": "Fotobuch-Umschlag Familienjahr",
+  "titel_en": "Photo book cover: family year",
+  "titel_fr": "Couverture de livre photo – Année en famille",
+  "titel_it": "Copertina di fotolibro – Anno in famiglia",
+  "dateien": {
+   "en": "en/Brochures/Photo-Book-Cover-Family-Year.vte",
+   "fr": "fr/Brochures/Couverture-livre-photo-Annee-en-famille.vte",
+   "it": "it/Opuscoli/Copertina-fotolibro-Anno-in-famiglia.vte"
+  },
+  "kategorie": "Broschüren",
+  "format": "428 × 210 mm (210 + 8 Rücken + 210), 3 mm Anschnitt",
+  "seiten": 1,
+  "schriften": [
+   "Red Hat Display",
+   "Yellowtail"
+  ],
+  "bilder": [
+   {
+    "datei": "y06_wald.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural lifestyle photograph, bright and airy, soft colours, candid family moment, faces not visible: a family of four seen from behind walking hand in hand along a sunny forest path in early autumn, two adults and two small children in colourful jackets, golden light through the trees. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y06_see.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural lifestyle photograph, bright and airy, soft colours, candid family moment, faces not visible: a father and a child seen from behind sitting at the end of a wooden jetty at a calm lake in summer, feet above the water, bright blue sky, small white clouds. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y06_erdbeeren.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural lifestyle photograph, bright and airy, soft colours, candid family moment, faces not visible: close-up of a child's small hands holding a heap of fresh red strawberries in a summer garden, green leaves softly blurred, sunny. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y06_kuchen.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural lifestyle photograph, bright and airy, soft colours, candid family moment, faces not visible: a homemade birthday cake with fresh berries and lit candles on a wooden garden table, several hands reaching in from the sides holding small plates and forks, colourful paper garland softly blurred behind. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y06_schnee.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural lifestyle photograph, bright and airy, soft colours, candid family moment, faces not visible: two children in red and yellow winter clothes seen from behind pulling a wooden sledge up a gentle snowy hill, small in the frame, bright winter sun, fir trees. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y06_fuesse.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Warm natural lifestyle photograph, bright and airy, soft colours, candid family moment, faces not visible: four pairs of bare feet of a family, two big and two small, side by side in fresh green summer grass with a few daisies, seen from above, soft sunlight. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Vista Fotobuch, eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y07",
+  "datei": "de/Karten/Scrapbook-Seite-Ferien.vte",
+  "titel_de": "Scrapbook-Seite Ferien",
+  "titel_en": "Holiday scrapbook page (2 pages)",
+  "titel_fr": "Page de scrapbooking – Vacances (2 pages)",
+  "titel_it": "Pagina di scrapbook – Vacanze (2 pagine)",
+  "dateien": {
+   "en": "en/Cards/Holiday-Scrapbook-Page.vte",
+   "fr": "fr/Cartes/Page-scrapbooking-Vacances.vte",
+   "it": "it/Biglietti/Pagina-scrapbook-Vacanze.vte"
+  },
+  "kategorie": "Karten",
+  "format": "305 × 305 mm (12 × 12 Zoll)",
+  "seiten": 2,
+  "schriften": [
+   "Permanent Marker",
+   "Special Elite"
+  ],
+  "bilder": [
+   {
+    "datei": "y07_strand.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Holiday snapshot photograph in warm analog film look, slightly faded colours, soft grain: a quiet Mediterranean beach in summer, turquoise water, a few striped beach umbrellas without any print, a straw hat and a towel on the sand in the foreground, no recognizable landmark. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y07_markt.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Holiday snapshot photograph in warm analog film look, slightly faded colours, soft grain: a colourful fruit and vegetable market stall in an old southern town square, crates of lemons, peaches, tomatoes and melons, striped awning, no signs, no price tags, people only blurred in the background. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y07_glace.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Holiday snapshot photograph in warm analog film look, slightly faded colours, soft grain: a hand holding a waffle cone with three scoops of ice cream (pistachio, strawberry and lemon) in front of a blurred blue sea and harbour wall, bright sunshine. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y07_zug.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Holiday snapshot photograph in warm analog film look, slightly faded colours, soft grain: a small red regional train crossing an old stone arch bridge over a green valley with pine forest and mountains, sunny summer day, seen from a distance. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y07_berg.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Holiday snapshot photograph in warm analog film look, slightly faded colours, soft grain: two hikers with small backpacks seen from behind standing on a rocky mountain trail looking at a deep blue mountain lake below, grey peaks and white clouds, wildflowers in the foreground. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y07_kraft.jpg",
+    "herkunft": "eigene Textur (Pillow: Rauschen und Fasern, kein KI-Bild)"
+   }
+  ],
+  "quelle": "Vorbild: Vista Collagen-Ersteller (Scrapbook), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y08",
+  "datei": "de/Plakate/Kunstdruck-Typografie.vte",
+  "titel_de": "Typografischer Kunstdruck",
+  "titel_en": "Typographic art print",
+  "titel_fr": "Tirage d’art typographique",
+  "titel_it": "Stampa d’arte tipografica",
+  "dateien": {
+   "en": "en/Posters/Typographic-Art-Print.vte",
+   "fr": "fr/Affiches/Tirage-art-typographique.vte",
+   "it": "it/Manifesti/Stampa-arte-tipografica.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "50 × 70 cm hoch",
+  "seiten": 1,
+  "schriften": [
+   "Space Mono",
+   "Staatliches"
+  ],
+  "bilder": [],
+  "quelle": "Vorbild: Canva Poster (Typografie, Swiss Style), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y09",
+  "datei": "de/Plakate/Kunstdrucke-Botanik.vte",
+  "titel_de": "Botanische Kunstdrucke (3 Blätter)",
+  "titel_en": "Botanical art prints (3 sheets)",
+  "titel_fr": "Planches botaniques (3 feuilles)",
+  "titel_it": "Stampe botaniche (3 fogli)",
+  "dateien": {
+   "en": "en/Posters/Botanical-Art-Prints.vte",
+   "fr": "fr/Affiches/Planches-botaniques.vte",
+   "it": "it/Manifesti/Stampe-botaniche.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A4 hoch, 3 Blätter",
+  "seiten": 3,
+  "schriften": [
+   "EB Garamond"
+  ],
+  "bilder": [
+   {
+    "datei": "y09_enzian.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Botanical illustration in the style of a 19th century scientific plate, delicate watercolour and fine ink lines, precise and elegant, the whole plant centered on plain warm off-white paper with generous empty margins, no labels, no handwriting, no numbers, no frame: stemless gentian (Gentiana acaulis) with two large deep blue trumpet-shaped flowers, a rosette of glossy green leaves and fine roots, plus a small separate detail of one opened flower. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y09_edelweiss.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Botanical illustration in the style of a 19th century scientific plate, delicate watercolour and fine ink lines, precise and elegant, the whole plant centered on plain warm off-white paper with generous empty margins, no labels, no handwriting, no numbers, no frame: edelweiss (Leontopodium nivale subsp. alpinum) plant with three woolly white star-shaped flower heads on short stems, grey-green woolly leaves and roots, plus a small separate detail of one flower head. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y09_alpenrose.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Botanical illustration in the style of a 19th century scientific plate, delicate watercolour and fine ink lines, precise and elegant, the whole plant centered on plain warm off-white paper with generous empty margins, no labels, no handwriting, no numbers, no frame: alpine rose (Rhododendron ferrugineum) branch with clusters of bright pink-red bell-shaped flowers and dark green leathery leaves with rusty undersides, plus a small separate detail of one flower. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   },
+   {
+    "datei": "y09_*-tafel.jpg",
+    "herkunft": "Zusammensetzung: KI-Aquarell multipliziert auf eigene Papiertextur (Pillow)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Poster/Wall Art (botanisch), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y10",
+  "datei": "de/Plakate/Retro-Reiseplakat.vte",
+  "titel_de": "Retro-Reiseplakat",
+  "titel_en": "Retro travel poster",
+  "titel_fr": "Affiche de voyage rétro",
+  "titel_it": "Manifesto di viaggio retrò",
+  "dateien": {
+   "en": "en/Posters/Retro-Travel-Poster.vte",
+   "fr": "fr/Affiches/Affiche-de-voyage-retro.vte",
+   "it": "it/Manifesti/Manifesto-di-viaggio-retro.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "50 × 70 cm hoch",
+  "seiten": 1,
+  "schriften": [
+   "Limelight",
+   "Poiret One"
+  ],
+  "bilder": [
+   {
+    "datei": "y10_alpsee-r.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Vintage 1930s travel poster artwork in flat colour lithography style, vertical, without any text or lettering: a turquoise alpine lake in a deep valley surrounded by steep mountains with snowy peaks, a small red-and-cream electric railway train on a curving track along the lake shore, a little white paddle steamer with a thin smoke trail on the water, dark pine trees and a stylised chalet in the foreground, warm orange evening light on the peaks, simple flat shapes with clean edges and subtle stone-print grain, limited palette of turquoise, teal, orange, cream and dark navy. The top quarter of the image is calm cream-to-orange sky for a large title. No text, no letters, no numbers, no logos, no brand names, no watermarks.» – retuschiert: Flagge am Dampfschiff einfarbig (ohne Schweizerkreuz)"
+   }
+  ],
+  "quelle": "Vorbild: Canva Poster (Reiseplakat retro), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y11",
+  "datei": "de/Plakate/Kunstdruck-Scherenschnitt.vte",
+  "titel_de": "Scherenschnitt-Kunstdruck Alpaufzug",
+  "titel_en": "Paper-cut art print: alpine procession",
+  "titel_fr": "Découpage – Montée à l’alpage",
+  "titel_it": "Ritaglio artistico – Salita all’alpe",
+  "dateien": {
+   "en": "en/Posters/Paper-Cut-Art-Print.vte",
+   "fr": "fr/Affiches/Decoupage-Montee-a-l-alpage.vte",
+   "it": "it/Manifesti/Ritaglio-Salita-all-alpe.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 quer",
+  "seiten": 1,
+  "schriften": [
+   "Almendra"
+  ],
+  "bilder": [
+   {
+    "datei": "y11_alpaufzug.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Traditional Swiss paper cut artwork (Scherenschnitt): pure flat black silhouettes cut from paper on a pure white background, strictly mirror-symmetrical along the vertical center axis. In the center a large ornate heart framing a tall fir tree with birds; below it a long procession of cows with big bells walking up to the alp in a row from both sides towards the center, herdsmen with walking sticks and a dog, goats, a small farmhouse on each side, fir trees, mountains in the background, flowers, small hearts and delicate ornamental vines filling the space, a decorative ground line at the bottom. Very fine intricate cut details, only solid black and pure white, no grey, no shading, no gradients. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Poster (Scherenschnitt), eigene Gestaltung"
+ },
+ {
+  "plan_id": "Y12",
+  "datei": "de/Plakate/Kinderzimmer-Namensposter.vte",
+  "titel_de": "Kinderzimmer-Namensposter",
+  "titel_en": "Nursery name poster",
+  "titel_fr": "Affiche prénom pour chambre d’enfant",
+  "titel_it": "Poster con nome per la cameretta",
+  "dateien": {
+   "en": "en/Posters/Nursery-Name-Poster.vte",
+   "fr": "fr/Affiches/Affiche-prenom-chambre-enfant.vte",
+   "it": "it/Manifesti/Poster-nome-cameretta.vte"
+  },
+  "kategorie": "Plakate",
+  "format": "A3 hoch",
+  "seiten": 1,
+  "schriften": [
+   "Comfortaa",
+   "Kaushan Script"
+  ],
+  "bilder": [
+   {
+    "datei": "y12_fuchs.png",
+    "herkunft": "OpenAI gpt-image-2, Prompt «Delicate watercolour illustration for a scandinavian nursery poster: a small red fox curled up asleep, its bushy tail wrapped around its body, eyes closed, peaceful, a few loose sage-green leaves and tiny mustard-yellow dots around it, soft loose brushstrokes, gentle muted colours, lots of plain white paper around the fox, isolated on a pure white background. No text, no letters, no numbers, no logos, no brand names, no watermarks.»"
+   }
+  ],
+  "quelle": "Vorbild: Canva Poster (Namensposter Kinderzimmer), eigene Gestaltung"
+ }
+]

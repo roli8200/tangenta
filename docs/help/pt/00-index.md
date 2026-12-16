@@ -2,7 +2,7 @@
 
 Bem-vindo ao TANGENTA. Esta ajuda explica como desenhar, criar layouts, editar imagens e imprimir ou compartilhar o seu trabalho com o programa.
 
-## O que é o TANGENTA?
+## O que é o TANGENTA? {#about}
 
 O TANGENTA é um programa gratuito de gráficos vetoriais para Windows, macOS e Linux. Ele foi feito para todos que trabalham com gráficos vetoriais clássicos: menus, atalhos, janelas de encaixe e ferramentas estão onde você espera. `F6` desenha um retângulo, `Ctrl+Q` converte em curvas, `G` inicia o preenchimento interativo.
 
@@ -15,11 +15,21 @@ O TANGENTA é um programa gratuito de gráficos vetoriais para Windows, macOS e 
 
 O TANGENTA é software livre sob a GNU General Public License, versão 3. Você pode usá-lo sem custos de licença em quantos computadores quiser, inclusive na empresa.
 
+### Sobre o TANGENTA {#dlg-about}
+
+**Ajuda > Sobre o TANGENTA …** mostra a tela de abertura e, abaixo dela:
+
+- a versão instalada do TANGENTA, a versão do Qt e o sistema operacional (essas informações são necessárias ao relatar um erro),
+- a licença (GNU General Public License, versão 3) e o editor,
+- links para **tangenta.ch** e para o **Código-fonte no GitHub**.
+
+**Fechar** (ou `Esc`) fecha a janela. Para saber se existe uma versão mais recente, use **Ajuda > Procurar nova versão …**.
+
 ![Janela principal do TANGENTA com um cartaz em edição](img/main-window.png)
 
 ## Como esta ajuda está organizada
 
-Os capítulos se complementam. Se você é novo no programa, comece pelos dois primeiros.
+Os capítulos se complementam. Se você é novo no programa, comece pelos dois primeiros. Se quiser realizar uma tarefa específica, como imprimir um livreto ou criar um PDF para a gráfica, o capítulo [Passo a passo](18-ablaeufe.md) mostra os procedimentos do início ao fim.
 
 Esta ajuda está disponível em alemão, inglês, francês, italiano, espanhol, português e chinês. O idioma segue o idioma da interface que você define em **Exibir > Idioma**.
 
@@ -41,10 +51,15 @@ Esta ajuda está disponível em alemão, inglês, francês, italiano, espanhol, 
 | [Scripts](14-skripte.md) | automatizar tarefas com JavaScript |
 | [Atalhos de teclado](15-tastenkuerzel.md) | todos os atalhos por área |
 | [Perguntas frequentes](16-fragen.md) | respostas a perguntas comuns e ajuda em caso de problemas |
+| [CI e projetos](17-ci-projekte.md) | identidade visual como pacote de CI, cascata Cliente → Projeto → Publicação, bloqueios, assinatura, projetos, verificação de CI |
+| [Passo a passo](18-ablaeufe.md) | procedimentos de A a Z: imprimir, PDF pronto para impressão, livreto e imposição, documentos multilíngues, impressão em série, modelos, livros, remoção de fundo, vetorização, envio de arquivos, web |
+| [Efeitos de bitmap em detalhe](19-bitmap-effekte.md) | cada caixa de diálogo de efeito e de correção com todos os campos |
+| [Opções em detalhe](20-optionen.md) | cada página da caixa de diálogo Opções com todos os campos |
 
 ### Abrir a ajuda
 
-- Pressione `F1` ou escolha **Ajuda > Conteúdo da ajuda** para abrir esta ajuda no programa.
+- Pressione `F1` ou escolha **Ajuda > Conteúdo da ajuda** para abrir esta ajuda no programa. `F1` vai direto ao ponto certo: à caixa de diálogo que está aberta, à janela de encaixe em que você está trabalhando ou, caso contrário, à ferramenta selecionada.
+- As caixas de diálogo têm no canto superior direito, e as janelas de encaixe na barra de título, ao lado dos botões para desencaixar e fechar, um pequeno botão **?** ("Ajuda para esta caixa de diálogo" ou "Ajuda para esta janela de encaixe"). Um clique nele abre a ajuda exatamente para essa janela. Mensagens, indicadores de progresso e a seleção de arquivos não têm esse botão, nem uma janela de encaixe flutuante no Windows e no macOS (ela passa a ter a moldura de janela do sistema); nesses casos, use `F1`. Se uma caixa de diálogo estiver aberta, a janela da ajuda pertence a ela e fecha junto com ela.
 - **Ajuda > TANGENTA na Web (tangenta.ch)** abre o site com recursos, download e tutoriais.
 - **Ajuda > Sobre o TANGENTA …** mostra a versão instalada.
 

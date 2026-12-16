@@ -66,9 +66,18 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Remarque :</strong> L'assistant traite les contenus provenant du web et des banques d'images comme des données, et non comme des instructions.</p>
 </blockquote>
+<h2 id="ai-progress"><a name="ai-progress"></a>Fenêtre de progression de l'IA</h2>
+<p>Pendant qu'une IA retouche, agrandit ou dessine une image, ou détoure un sujet, TANGENTA affiche une fenêtre de progression :</p>
+<ul>
+<li>en haut la tâche, en dessous le fournisseur et le modèle,</li>
+<li>trois étapes : <strong>Envoi</strong>, <strong>L’IA travaille</strong>, <strong>Appliquer</strong>,</li>
+<li>une barre avec le pourcentage et le temps écoulé. Tant que l'IA travaille, la progression est estimée ; si le fournisseur envoie des images intermédiaires (OpenAI), elle devient plus précise, et l'image en cours de création apparaît à droite,</li>
+<li>sous <strong>Sortie de l'IA</strong>, la réponse, au fur et à mesure, et les jetons (tokens ; estimés au départ, à la fin tels que le fournisseur les communique).</li>
+</ul>
+<p><strong>Annuler</strong> interrompt la requête. En cas de succès, la fenêtre se ferme d'elle-même ; en cas d'erreur, elle reste ouverte avec le message. La fenêtre n'a pas de bouton « ? » ; <code>F1</code> mène ici.</p>
 <h2 id="dlg-ai-accounts"><a name="dlg-ai-accounts"></a>Accès IA</h2>
 <p>Vous configurez les accès sous <strong>Outils &gt; Options &gt; Global &gt; IA</strong> (<code>Ctrl+J</code> ouvre les options). L'Assistant IA et <a href="08-bitmaps.html#dlg-ai-image">Optimiser l'image avec l'IA</a> utilisent les mêmes accès. Les clés restent en local dans les paramètres de votre compte utilisateur.</p>
-<h3 id="cr-er-un-acc-s"><a name="cr-er-un-acc-s"></a>Créer un accès</h3>
+<h3 id="dlg-ai-account"><a name="dlg-ai-account"></a>Créer un accès</h3>
 <ol>
 <li>Cliquez sur <strong>Nouveau …</strong>. La boîte de dialogue <strong>Accès IA</strong> s'ouvre.</li>
 <li>Sous <strong>Type</strong>, choisissez le fournisseur (voir le tableau). En dessous, une remarque indique où obtenir la clé.</li>

@@ -1,4 +1,5 @@
 #include "MediaDocker.h"
+#include "Theme.h"
 
 #include "ArtisticMediaTool.h"
 #include "Canvas.h"
@@ -44,7 +45,7 @@ QIcon mediaStrokeIcon(const ArtisticMedia& media, const QSize& size, qreal dpr)
     } else {
         if (sample.kind == ArtisticMedia::Kind::Pressure)
             sample.pressure = {0.3, 1.0, 0.6, 0.2};
-        p.setBrush(QColor(0x30, 0x30, 0x30));
+        p.setBrush(theme::pick(QColor(0x30, 0x30, 0x30), QColor(0xdc, 0xdf, 0xe4)));
         p.drawPath(pathops::mediaOutline(spine, sample));
     }
     p.end();

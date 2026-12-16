@@ -1,4 +1,5 @@
 #include "Ruler.h"
+#include "Theme.h"
 #include "SnapEngine.h"
 
 #include "Canvas.h"
@@ -144,8 +145,9 @@ void Ruler::paintEvent(QPaintEvent*)
     if (textFrame(&frameLeft, &frameRight, &tabs)) {
         const double x1 = toPx(frameLeft);
         const double x2 = toPx(frameRight);
-        p.fillRect(QRectF(QPointF(x1, Thickness - 7), QPointF(x2, Thickness - 1)), QColor(255, 255, 255, 200));
-        p.setPen(QPen(QColor(0x1d, 0x1d, 0x1d), 1.5));
+        p.fillRect(QRectF(QPointF(x1, Thickness - 7), QPointF(x2, Thickness - 1)),
+                   theme::pick(QColor(255, 255, 255, 200), QColor(255, 255, 255, 46)));
+        p.setPen(QPen(theme::color(theme::Ui::Glyph), 1.5));
         for (double t : tabs) {
             const double x = std::round(toPx(frameLeft + t)) + 0.5;
             p.drawLine(QPointF(x, Thickness - 9), QPointF(x, Thickness - 2));

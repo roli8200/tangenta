@@ -1,0 +1,30 @@
+// Versionsangaben für die Dateieigenschaften der Setup-Programme (Herausgeber, Copyright; ROKA 15.12.2026), wie
+// resources/brand/tangenta.rc. Vor dem #include setzt die einbindende Datei VEK_RC_FILE und VEK_RC_DESCRIPTION;
+// tangenta-version-rc.h (VEK_RC_MAJOR/MINOR/PATCH/VERSION) erzeugt CMakeLists.txt bzw. tools/package-windows.ps1.
+#include "tangenta-version-rc.h"
+
+1 VERSIONINFO
+FILEVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
+PRODUCTVERSION VEK_RC_MAJOR, VEK_RC_MINOR, VEK_RC_PATCH, 0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040704B0"
+        BEGIN
+            VALUE "CompanyName", L"Roland K\x00E4ser (InterSoft Networks)"
+            VALUE "FileDescription", VEK_RC_DESCRIPTION
+            VALUE "FileVersion", VEK_RC_VERSION
+            VALUE "InternalName", VEK_RC_FILE
+            VALUE "LegalCopyright", L"\x00A9 2026 Roland K\x00E4ser (InterSoft Networks), GPLv3"
+            VALUE "OriginalFilename", VEK_RC_FILE
+            VALUE "ProductName", "TANGENTA"
+            VALUE "ProductVersion", VEK_RC_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0407, 1200
+    END
+END

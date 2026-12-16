@@ -1,0 +1,600 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Magazin-Reportage-Doppelseite.vte",
+ "sourceHash": "cec69205e73aa491",
+ "language": "it",
+ "title": {
+  "source": "Magazin-Reportage (Doppelseite)",
+  "translation": "Reportage di rivista (doppia pagina)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8 pt fett Sperrung 220 #3e6b35"
+   ],
+   "source": [
+    "REPORTAGE · ALPWIRTSCHAFT"
+   ],
+   "translation": [
+    "REPORTAGE · ECONOMIA ALPESTRE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Titel",
+   "info": "Mengentext 153×36 mm",
+   "runs": [
+    "Merriweather 34 pt fett #1b1b1a"
+   ],
+   "source": [
+    "Ein Sommer"
+   ],
+   "translation": [
+    "Un’estate"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/8/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Titel",
+   "info": "Mengentext 153×36 mm",
+   "runs": [
+    "Merriweather 34 pt fett #1b1b1a"
+   ],
+   "source": [
+    "auf der Alp"
+   ],
+   "translation": [
+    "all’alpe"
+   ],
+   "style": "Titel"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Lead",
+   "info": "Mengentext 145×24 mm",
+   "runs": [
+    "Merriweather 10.6 pt kursiv #1b1b1a"
+   ],
+   "source": [
+    "Hundert Tage, sechzig Kühe, ein Kupferkessel: Auf der Alp Hinterberg macht Familie Gerber jeden Morgen Käse wie vor hundert Jahren. Ein Besuch zwischen Melkstand und Käsekeller."
+   ],
+   "translation": [
+    "Cento giorni, sessanta mucche, una caldaia di rame: all’alpe di Pian Sora la famiglia Rusconi fa il formaggio ogni mattina come cent’anni fa. Una visita tra la mungitura e la cantina."
+   ],
+   "style": "Lead"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Autor",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.2 pt fett Sperrung 160 #5f625c"
+   ],
+   "source": [
+    "TEXT: ANNA MEIER · BILDER: LUKAS FREI"
+   ],
+   "translation": [
+    "TESTO: ANNA MERONI · FOTO: LUCA FONTANA"
+   ],
+   "style": "Autor"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Um halb fünf ist die Nacht über der Alp Hinterberg noch kühl. Im Stall brennt eine einzelne Lampe, die Melkmaschine summt, und draussen warten sechzig Kühe geduldig, bis sie an der Reihe sind. Ueli Gerber verbringt diesen Sommer zum siebzehnten Mal hier oben."
+   ],
+   "translation": [
+    "Alle quattro e mezza la notte sull’alpe è ancora fresca. Nella stalla brucia una sola lampada, la mungitrice ronza e fuori sessanta mucche aspettano il loro turno. Giorgio Rusconi trascorre quassù la sua diciassettesima estate."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Von Mitte Juni bis Mitte September lebt die Familie auf 1600 Metern über Meer. Die Kühe gehören Bauern aus dem Tal; auf der Alp fressen sie Kräuter und Blumen, die es unten nicht gibt. Genau das schmeckt man später im Käse."
+   ],
+   "translation": [
+    "Da metà giugno a metà settembre la famiglia vive a 1600 metri di quota. Le mucche appartengono a contadini del fondovalle; sull’alpe mangiano erbe e fiori che più in basso non crescono. È proprio ciò che si sente nel formaggio."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Nach dem Melken fliesst die Milch in den grossen Kupferkessel über dem Holzfeuer. Ueli erwärmt sie langsam, gibt Lab dazu und wartet. Wenn die Milch fest geworden ist, zerschneidet er sie mit der Käseharfe in Körner, so klein wie Weizen. Dann rührt er eine gute Stunde lang bei steigender Wärme. Wann der Bruch bereit ist, spürt er in den Händen – das lernt man in keinem Kurs."
+   ],
+   "translation": [
+    "Dopo la mungitura il latte finisce nella grande caldaia di rame sul fuoco di legna. Giorgio lo scalda piano, aggiunge il caglio e aspetta. Quando il latte si è rappreso, lo taglia con lo spino in grani piccoli come il frumento, poi mescola per un’ora buona. Il momento giusto lo sente nelle mani: nessun corso lo insegna."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Am späten Vormittag hebt er die Masse mit einem Tuch aus dem Kessel und presst sie in runde Holzformen. Im kühlen Keller nebenan liegen schon über hundert Laibe auf den Brettern. Jeden Tag reibt Ueli ihre Rinde mit Salzwasser ein, damit sie gleichmässig reifen."
+   ],
+   "translation": [
+    "In tarda mattinata solleva la massa con un telo e la pressa in forme rotonde di legno. Nella fresca cantina accanto ci sono già più di cento forme sulle assi. Ogni giorno Giorgio ne strofina la crosta con acqua salata."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Seine Frau Marianne kümmert sich um das Jungvieh, das Holz und die Gäste, die auf dem Wanderweg vorbeikommen und ein Stück Alpkäse kaufen. Die Kinder hüten in den Ferien die Ziegen. Es ist ein Leben nach dem Wetter, nicht nach der Uhr."
+   ],
+   "translation": [
+    "Sua moglie Marina si occupa del bestiame giovane, della legna e degli escursionisti che comprano un pezzo di formaggio d’alpe. In vacanza i figli custodiscono le capre. È una vita che segue il tempo, non l’orologio."
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/12/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Grundtext",
+   "info": "Mengentext 153×93 mm",
+   "runs": [
+    "Merriweather 8.4 pt #1b1b1a"
+   ],
+   "source": [
+    "Ende September, wenn die Kühe geschmückt ins Tal ziehen, ist der Keller voll. Die besten Laibe reifen noch bis zum Frühling. «Dann schmeckt man den ganzen Sommer», sagt Ueli. ■"
+   ],
+   "translation": [
+    "A fine settembre, quando le mucche addobbate scendono a valle, la cantina è piena. Le forme migliori stagionano fino alla primavera. «Allora si sente tutta l’estate», dice Giorgio. ■"
+   ],
+   "style": "Grundtext"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Zitat",
+   "info": "Mengentext 153×21 mm",
+   "runs": [
+    "Merriweather 13 pt kursiv #3e6b35"
+   ],
+   "source": [
+    "«Man gewöhnt sich ans frühe Aufstehen – aber nie an diese Stille.»"
+   ],
+   "translation": [
+    "«Ci si abitua ad alzarsi presto – ma mai a questo silenzio.»"
+   ],
+   "style": "Zitat"
+  },
+  {
+   "key": "text/14/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Zitat",
+   "info": "Mengentext 153×21 mm",
+   "runs": [
+    "Fira Sans 7.2 pt fett Sperrung 160 #5f625c"
+   ],
+   "source": [
+    "UELI GERBER, SENN AUF DER ALP HINTERBERG"
+   ],
+   "translation": [
+    "GIORGIO RUSCONI, CASARO SULL’ALPE DI PIAN SORA"
+   ],
+   "style": "Zitat Quelle"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Bildlegende 1",
+   "info": "Mengentext 100.333×10 mm",
+   "runs": [
+    "Fira Sans 7 pt #5f625c"
+   ],
+   "source": [
+    "Sechzig Kühe aus dem Tal verbringen den Sommer auf der Alp Hinterberg."
+   ],
+   "translation": [
+    "Sessanta mucche del fondovalle trascorrono l’estate sull’alpe di Pian Sora."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Bildlegende 2",
+   "info": "Mengentext 47.6667×14 mm",
+   "runs": [
+    "Fira Sans 7 pt #5f625c"
+   ],
+   "source": [
+    "Jeder Laib wird täglich gewendet und mit Salzwasser eingerieben."
+   ],
+   "translation": [
+    "Ogni forma viene girata e strofinata con acqua salata ogni giorno."
+   ],
+   "style": "Bildlegende"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Seite links",
+   "object": "Seitenzahl",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 7.2 pt fett Sperrung 120 #5f625c"
+   ],
+   "source": [
+    "42   SELVA · OKTOBER [YYYY]"
+   ],
+   "translation": [
+    "42   SELVA · OTTOBRE [YYYY]"
+   ],
+   "style": "Seitenzahl",
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Seite rechts",
+   "object": "Bildlegende gross",
+   "info": "Mengentext 112×14 mm",
+   "runs": [
+    "Fira Sans 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Morgens am Kupferkessel: Ueli Gerber rührt den Bruch, bis er die richtige Festigkeit hat."
+   ],
+   "translation": [
+    "Il mattino alla caldaia: Giorgio Rusconi mescola la cagliata finché ha la giusta consistenza."
+   ],
+   "style": "Bildlegende hell"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Seite links",
+   "kind": "name",
+   "page": 1,
+   "source": "Seite links",
+   "translation": "Pagina sinistra",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Bild Alpkäserei links",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Alpkäserei links",
+   "translation": "Foto caseificio d’alpe sinistra",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bild Alpkäserei links Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Alpkäserei links Rahmen",
+   "translation": "Cornice foto caseificio sinistra",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Verlauf Bildlegende",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf Bildlegende",
+   "translation": "Sfumatura didascalia",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Linie Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Rubrik",
+   "translation": "Filetto rubrica",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lead",
+   "kind": "name",
+   "page": 1,
+   "source": "Lead",
+   "translation": "Sommario",
+   "info": "Text"
+  },
+  {
+   "key": "name/Autor",
+   "kind": "name",
+   "page": 1,
+   "source": "Autor",
+   "translation": "Autore",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Grundtext",
+   "kind": "name",
+   "page": 1,
+   "source": "Grundtext",
+   "translation": "Testo corrente",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Zitat",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Zitat",
+   "translation": "Filetto citazione",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Zitat",
+   "kind": "name",
+   "page": 1,
+   "source": "Zitat",
+   "translation": "Citazione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild Kühe",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Kühe",
+   "translation": "Foto mucche",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Käsekeller",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Käsekeller",
+   "translation": "Foto cantina formaggi",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bildlegende 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildlegende 1",
+   "translation": "Didascalia 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bildlegende 2",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildlegende 2",
+   "translation": "Didascalia 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numero di pagina",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seite rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Seite rechts",
+   "translation": "Pagina destra",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild Alpkäserei rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Alpkäserei rechts",
+   "translation": "Foto caseificio d’alpe destra",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Bild Alpkäserei rechts Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bild Alpkäserei rechts Rahmen",
+   "translation": "Cornice foto caseificio destra",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Bildlegende gross",
+   "kind": "name",
+   "page": 2,
+   "source": "Bildlegende gross",
+   "translation": "Didascalia principale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenzahl rechts",
+   "translation": "Numero di pagina destra",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel",
+   "translation": "Titolo"
+  },
+  {
+   "key": "style/paragraph/Lead",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lead",
+   "translation": "Sommario"
+  },
+  {
+   "key": "style/paragraph/Autor",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Autor",
+   "translation": "Autore"
+  },
+  {
+   "key": "style/paragraph/Grundtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Grundtext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Zitat",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zitat",
+   "translation": "Citazione"
+  },
+  {
+   "key": "style/paragraph/Zitat Quelle",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zitat Quelle",
+   "translation": "Fonte citazione"
+  },
+  {
+   "key": "style/paragraph/Bildlegende",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildlegende",
+   "translation": "Didascalia"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl",
+   "translation": "Numero di pagina"
+  },
+  {
+   "key": "style/paragraph/Bildlegende hell",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bildlegende hell",
+   "translation": "Didascalia chiara"
+  }
+ ]
+}

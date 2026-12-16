@@ -1,0 +1,525 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Kindergeburtstag.vte",
+  "sourceHash": "32e67f979ac6485d",
+  "language": "it",
+  "title": {
+    "source": "Einladung Kindergeburtstag",
+    "translation": "Invito – Compleanno per bambini"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Oberzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 8.5 pt Sperrung 180 #35B3AA"
+      ],
+      "source": [
+        "HURRA, ES WIRD GEFEIERT!"
+      ],
+      "translation": [
+        "EVVIVA, SI FA FESTA!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 22 pt #2E3D5B"
+      ],
+      "source": [
+        "Komm an meine"
+      ],
+      "translation": [
+        "Vieni alla mia"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 46 pt #F0685A"
+      ],
+      "source": [
+        "Dino-Party!"
+      ],
+      "translation": [
+        "Festa Dino!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Ich werde",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 6.2 pt Sperrung 120 #FFFFFF"
+      ],
+      "source": [
+        "ICH WERDE"
+      ],
+      "translation": [
+        "COMPIO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 30 pt #2E3D5B"
+      ],
+      "source": [
+        "Mia"
+      ],
+      "translation": [
+        "Sofia"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text WANN",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito ExtraBold 7.5 pt Sperrung 150 #F0685A"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUANDO"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/59/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text WANN",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito 9.5 pt fett #2E3D5B"
+      ],
+      "source": [
+        "Samstag, 13. März"
+      ],
+      "translation": [
+        "Sabato 13 marzo"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/59/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text WANN",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito 9.5 pt fett #2E3D5B"
+      ],
+      "source": [
+        "14.00 Uhr"
+      ],
+      "translation": [
+        "ore 14.00"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text WO",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito ExtraBold 7.5 pt Sperrung 150 #F0685A"
+      ],
+      "source": [
+        "WO"
+      ],
+      "translation": [
+        "DOVE"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/61/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text WO",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito 9.5 pt fett #2E3D5B"
+      ],
+      "source": [
+        "Bei uns zu Hause"
+      ],
+      "translation": [
+        "A casa nostra"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/61/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text WO",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito 9.5 pt fett #2E3D5B"
+      ],
+      "source": [
+        "Lindenweg 5, Talwil"
+      ],
+      "translation": [
+        "Via Ronco 5, Gordola"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text ABHOLEN",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito ExtraBold 7.5 pt Sperrung 150 #F0685A"
+      ],
+      "source": [
+        "ABHOLEN"
+      ],
+      "translation": [
+        "RITIRO"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/63/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text ABHOLEN",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito 9.5 pt fett #2E3D5B"
+      ],
+      "source": [
+        "um 17.30 Uhr"
+      ],
+      "translation": [
+        "alle 17.30"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/63/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Text ABHOLEN",
+      "info": "Mengentext 37×19 mm",
+      "runs": [
+        "Nunito 9.5 pt fett #2E3D5B"
+      ],
+      "source": [
+        "beim Gartentor"
+      ],
+      "translation": [
+        "davanti al cancello"
+      ],
+      "style": "Kartentext"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Rückmeldung",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito 8.5 pt #2E3D5B"
+      ],
+      "source": [
+        "Sag mir bis am 6. März Bescheid, ob du kommst:"
+      ],
+      "translation": [
+        "Dimmi entro il 6 marzo se vieni:"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Nunito ExtraBold 9 pt #2E3D5B"
+      ],
+      "source": [
+        "079 846 21 05 (Mama Sandra)"
+      ],
+      "translation": [
+        "079 846 21 05 (mamma Sandra)"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Schluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Chewy 13 pt #35B3AA"
+      ],
+      "source": [
+        "Bring gute Laune und Turnschuhe mit!"
+      ],
+      "translation": [
+        "Porta il buonumore e le scarpe da ginnastica!"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einladung",
+      "translation": "Invito",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Konfetti",
+      "kind": "name",
+      "page": 1,
+      "source": "Konfetti",
+      "translation": "Coriandoli",
+      "info": "Gruppe"
+    },
+    {
+      "key": "names/Konfetti {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Konfetti {}",
+      "translation": "Coriandolo {}",
+      "info": "Namensmuster für 46 Objekte (Konfetti 1 … Konfetti 46); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Oberzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Oberzeile",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titolo 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titolo 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Illustration",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration",
+      "translation": "Illustrazione",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Altersknopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Altersknopf",
+      "translation": "Bollino età",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Ich werde",
+      "kind": "name",
+      "page": 1,
+      "source": "Ich werde",
+      "translation": "Compio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Alter",
+      "kind": "name",
+      "page": 1,
+      "source": "Alter",
+      "translation": "Età",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte WANN",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte WANN",
+      "translation": "Riquadro QUANDO",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Text WANN",
+      "kind": "name",
+      "page": 1,
+      "source": "Text WANN",
+      "translation": "Testo QUANDO",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte WO",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte WO",
+      "translation": "Riquadro DOVE",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Text WO",
+      "kind": "name",
+      "page": 1,
+      "source": "Text WO",
+      "translation": "Testo DOVE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte ABHOLEN",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte ABHOLEN",
+      "translation": "Riquadro RITIRO",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Text ABHOLEN",
+      "kind": "name",
+      "page": 1,
+      "source": "Text ABHOLEN",
+      "translation": "Testo RITIRO",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "Rückmeldung",
+      "translation": "Risposta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Schluss",
+      "translation": "Chiusura",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titolo riquadro"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Testo riquadro"
+    }
+  ]
+}

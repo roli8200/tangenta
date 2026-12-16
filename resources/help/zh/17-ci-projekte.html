@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CI 和项目</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="ci"><a name="ci"></a>CI 和项目</h1>
+<p>CI（Corporate Identity，企业形象）规定客户的印刷品是什么样子：企业颜色、字体、段落样式、徽标、固定文本和页面格式。TANGENTA 将 CI 保存在一个单独的文件中，即 <strong>CI 包</strong>，并将文档与之链接。项目将一项委托的所有文档与独立的 CI 一起归入一个文件夹。</p>
+<h2 id="ci-overview"><a name="ci-overview"></a>概述</h2>
+<p>可以把 CI 想象成一本规则手册，由设计部门（在较大的公司中由“Intake”部门）创建一次并负责维护。之后，设计传单、名片或广告的人将自己的文档与这本规则手册链接。TANGENTA 从中采用样式和颜色，并确保遵守这些规则。</p>
+<ul>
+<li><strong>CI 包</strong>（扩展名 <strong>.vci</strong>）：一个文件，包含颜色、段落样式和字符样式、允许的字体、徽标、文本变量（例如版权信息）、带版心和网格的页面格式，以及可选的主页面和对模板的引用。每个元素都有一个名称或用途，例如颜色“企业红”、段落样式“标题”或徽标“彩色主徽标”。</li>
+<li><strong>三个级别</strong>：客户 → 项目 → 出版物。客户 CI 适用于所有内容；项目 CI 为某次宣传活动补充或更改个别元素；出版物（例如名片）还可以再次偏离。</li>
+<li><strong>锁定</strong>：已锁定的元素既不能在下级中更改，也不能在文档中更改。</li>
+<li><strong>链接而非复制</strong>：文档会记住它使用的是哪个包的哪个版本。Intake 更改 CI 后，TANGENTA 会在下次打开时询问：“CI 已更新 – 是否应用？”。</li>
+<li>文档自身保存已应用的状态：即使无法访问该包，文档仍可使用，锁定也继续有效。</li>
+</ul>
+<h2 id="ci-cascade"><a name="ci-cascade"></a>级别和层叠</h2>
+<p>每个 CI 包都属于一个级别，并引用其上级 CI。对于一个文档，TANGENTA 从上到下合并各级别：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下级有一个上级没有的元素</td>
+<td>添加该元素（补充）。</td>
+</tr>
+<tr>
+<td>下级有一个同类型的同名元素</td>
+<td>它替换上级的元素（覆盖）。</td>
+</tr>
+<tr>
+<td>上级元素已锁定</td>
+<td>它保持不变。下级中的偏差无效；CI 编辑器以红色显示该偏差，并注明“已在 … 中锁定 – 不会采用”。</td>
+</tr>
+<tr>
+<td>某一级别禁止 CI 以外的颜色或字体</td>
+<td>该禁止也适用于其下的所有级别。</td>
+</tr>
+</tbody>
+</table>
+<p>每个元素旁都显示其 <strong>来源</strong>，例如“客户 Rösterei Talwind，已锁定”或“项目 Herbstaktion（覆盖 客户）”。文档获得的页面格式是最低一级的页面格式。</p>
+<p>TANGENTA 首先在保存的位置（相对于该包）查找上级 CI，然后在全局 CI 文件夹中按文件名查找，最后按包的标识查找。如果找不到上级 CI，或者两个包互相引用形成循环，TANGENTA 会报告这一情况，而不会使用不完整的 CI。</p>
+<h2 id="ci-rules"><a name="ci-rules"></a>锁定和规则</h2>
+<p>已锁定的元素在文档中带有 <strong>锁形图标</strong>，无法更改或删除：</p>
+<ul>
+<li>在 <strong>样式</strong> 泊坞窗中，<strong>重新定义</strong>、<strong>重命名…</strong> 和 <strong>删除</strong> 显示为灰色，工具提示会说明原因：“已被 CI「名称」锁定”。<strong>编辑 …</strong> 只以查看方式打开样式。</li>
+<li>在 <strong>文档调色板</strong> 中，已锁定的颜色带有一个小锁形图标；<strong>编辑颜色…</strong> 和 <strong>从调色板中删除</strong> 显示为灰色。</li>
+<li>如果 CI 锁定了页面格式，<strong>属性栏</strong>（未选择任何对象时）中的纸张类型、宽度、高度以及纵向和横向显示为灰色。</li>
+</ul>
+<p>如果仍有人尝试更改（例如通过脚本），TANGENTA 会拒绝并在状态栏中报告。</p>
+<p>每个 CI 都在 CI 编辑器中规定是否允许 <strong>CI 以外的颜色</strong> 和 <strong>CI 以外的字体</strong>。如果禁止：</p>
+<ul>
+<li>颜色选择只提供 CI 的颜色（一个显示色块及其名称的小窗口），</li>
+<li>TANGENTA 拒绝来自调色板的 CI 以外的颜色，</li>
+<li>字体列表只显示 CI 的字体及其样式所用的字体。</li>
+</ul>
+<p>通过其他途径进入文档的内容（粘贴、导入）由<a href="#dlg-ci-check">CI 检查</a>发现。</p>
+<h3 id="ci-defaults"><a name="ci-defaults"></a>CI 文档中的新文本和新对象</h3>
+<p>在带有 CI 的文档中，新内容从一开始就符合 CI：</p>
+<ul>
+<li><strong>新文本</strong>（文本工具、页码、粘贴的文本）获得 CI 的 <strong>基本样式</strong>：即该段落样式的字体、大小和颜色，并且段落与该样式链接。具体使用哪个段落样式，由 CI 在 CI 编辑器中规定（<strong>新文本的基本样式</strong>）；如果未指定，TANGENTA 会依次查找名为“Grundtext”、“Standard”、“Fliesstext”或“Text”的段落样式（即德语中常用的正文样式名称），找不到时使用 CI 的第一个段落样式。</li>
+<li>如果 CI 禁止 CI 以外的颜色，<strong>新形状</strong> 不会带有 CI 以外的填充，其轮廓使用最深的 CI 颜色而不是黑色；样式本身没有颜色的新文本也使用这种颜色。</li>
+</ul>
+<h3 id="ci-color-links"><a name="ci-color-links"></a>作为引用的颜色</h3>
+<p>CI 中的段落样式或徽标可以将其颜色作为对某个 CI 颜色的 <strong>引用</strong>，例如“标题”使用“Talwind-Rot”。如果 Intake 更改颜色“Talwind-Rot”，应用更新后，标题样式、使用此样式的所有文本以及文档中的每个徽标（包括已放置的徽标）都会随之更改。引用通过以下方式产生：</p>
+<ul>
+<li><strong>从当前文档获取…</strong> 将与文档中某个颜色样式相对应的颜色转换为引用（在样式、徽标和主页面中）。</li>
+<li>通过 <strong>从文档中的所选内容创建徽标…</strong> 创建的徽标会引用与其所含颜色值相同的 CI 颜色。</li>
+<li>在样式对话框中，字体颜色按钮的菜单提供各个颜色样式（“颜色样式「名称」”）；与某个颜色样式完全相同的颜色也会成为引用。下方的说明随后显示“颜色「名称」（#值）”。</li>
+</ul>
+<p>文档本身也是如此：某个颜色样式更改后，所有引用它的样式和文本都会随之更改。如果您在输入时手动为此类文本重新着色，则该处适用新的值，不再是引用。</p>
+<h3 id="dlg-ci-colors"><a name="dlg-ci-colors"></a>使用 CI 颜色选择颜色</h3>
+<p>如果 CI 禁止 CI 以外的颜色，则每次选择颜色（填充、轮廓、字体颜色…）时都会打开一个小窗口，而不是常用的颜色对话框。顶部显示“CI「名称」只允许使用其自身的颜色。”，下方为 CI 的每种颜色显示一个按钮，带有色块、名称和颜色值（例如“企业红  #c8102e”）。如果当前颜色属于 CI，其按钮处于按下状态。单击一种颜色并用 <strong>确定</strong> 确认；未选择颜色时，窗口保持打开。<strong>取消</strong> 使一切保持原样。</p>
+<h2 id="dlg-ci-editor"><a name="dlg-ci-editor"></a>CI 编辑器</h2>
+<p><strong>布局 &gt; CI &gt; CI 编辑器…</strong>（也可在项目/CI 泊坞窗中使用 <strong>CI 编辑器…</strong>）打开编辑器，设计人员或 Intake 用它创建和维护 CI 包。顶部是各个命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>新建</strong></td>
+<td>客户级别的空 CI</td>
+</tr>
+<tr>
+<td><strong>打开…</strong></td>
+<td>打开一个 CI 包（.vci）</td>
+</tr>
+<tr>
+<td><strong>保存</strong>、<strong>另存为…</strong></td>
+<td>保存包；每次保存都会使 <strong>版本</strong> 加一</td>
+</tr>
+<tr>
+<td><strong>从当前文档获取…</strong></td>
+<td>将颜色（颜色样式和文档调色板）、段落样式和字符样式、样式所用的字体、带版心和网格的页面格式、主页面以及作为徽标的所选内容放入 CI；同名元素将被替换</td>
+</tr>
+<tr>
+<td><strong>签名保存…</strong></td>
+<td>使用私钥签名并保存（参见<a href="#ci-signing">签名</a>）</td>
+</tr>
+<tr>
+<td><strong>生成密钥对…</strong></td>
+<td>为 Intake 创建一个新密钥</td>
+</tr>
+</tbody>
+</table>
+<p>下方的标题区域显示名称、级别（彩色字段）、版本、签名状态和上级 CI。</p>
+<p><strong>常规 选项卡</strong>：名称、级别（客户、项目、出版物）、说明和标识；<strong>上级 CI</strong>，带 <strong>选择…</strong> 和 <strong>无上级 CI</strong>；规则 <strong>允许 CI 以外的颜色</strong> 和 <strong>允许 CI 以外的字体</strong>，以及 <strong>新文本的基本样式</strong>（参见<a href="#ci-defaults">新文本和新对象</a>）；签名以及 <strong>下级的受信任密钥</strong>。</p>
+<p><strong>颜色、样式、字体、徽标、文本变量和页面 选项卡</strong>：左侧是列表，包含 <strong>名称</strong>、<strong>值</strong>、<strong>来源</strong> 和 <strong>锁定</strong> 列，右侧是预览（色块、字体样例、徽标、带版心的页面）。自有元素显示为黑色，继承的元素显示为灰色并注明其来源。</p>
+<ul>
+<li><strong>新建…</strong> 创建一个元素。颜色需要名称和颜色，样式会打开常用的样式对话框，字体需要用途（例如“企业字体”）和字体系列。徽标可通过 <strong>从文档中的所选内容创建徽标…</strong> 或 <strong>从图像文件创建徽标…</strong> 创建；在 <strong>页面</strong> 选项卡中，可以在 <strong>页面和版心</strong>、<strong>主页面</strong>（来自当前文档）和 <strong>模板</strong>（一个 .vte 文件）之间选择。</li>
+<li><strong>编辑…</strong>（或双击）更改一个自有元素。</li>
+<li><strong>覆盖</strong> 将继承的元素复制到此 CI，以便在此处更改它。对于上级已锁定的元素，该按钮显示为灰色。</li>
+<li><strong>移除</strong> 删除一个自有元素；之后继承的元素会带着其来源重新出现。</li>
+<li><strong>锁定</strong> 列中的勾选标记会为其下所有级别和文档锁定该元素。</li>
+</ul>
+<p>在 <strong>页面</strong> 选项卡中，所有尺寸均以毫米为单位；0 表示“未指定”。边距在文档中成为辅助线（版心），栏和栏间距也是如此；基线网格和文档网格由 TANGENTA 在文档选项中设置。</p>
+<h3 id="dlg-ci-font"><a name="dlg-ci-font"></a>CI 字体</h3>
+<p>CI 编辑器 <strong>字体</strong> 选项卡中的 <strong>新建…</strong> 或 <strong>编辑…</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>用途：</strong></td>
+<td>该字体代表什么，例如“企业字体”或“强调”；为空 = 字体的名称</td>
+</tr>
+<tr>
+<td><strong>字体：</strong></td>
+<td>字体系列（带搜索的列表，与属性栏中相同）</td>
+</tr>
+</tbody>
+</table>
+<p>未选择字体时，<strong>确定</strong> 不会创建任何内容。</p>
+<h3 id="dlg-ci-variable"><a name="dlg-ci-variable"></a>文本变量</h3>
+<p><strong>文本变量</strong> 选项卡中的 <strong>新建…</strong> 或 <strong>编辑…</strong>：CI 的所有文档以相同方式使用的固定文本。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>名称：</strong></td>
+<td>变量的名称，例如“版权信息”、“发件人”或“标语”；没有名称时，<strong>确定</strong> 不会创建任何内容</td>
+</tr>
+<tr>
+<td><strong>文本：</strong></td>
+<td>文本，也可以跨多行</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-ci-page"><a name="dlg-ci-page"></a>页面和版心</h3>
+<p>在 <strong>页面</strong> 选项卡中选择 <strong>页面和版心</strong> 后的 <strong>新建…</strong>（或对此类页面使用 <strong>编辑…</strong>）。所有尺寸均以 mm 为单位；0 表示“未指定”。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>名称：</strong></td>
+<td>页面格式的名称，例如“A4 信函”</td>
+</tr>
+<tr>
+<td><strong>宽度：</strong>、<strong>高度：</strong></td>
+<td>页面大小（至少 1 mm）</td>
+</tr>
+<tr>
+<td><strong>上边距：</strong>、<strong>下边距：</strong></td>
+<td>版心的上边和下边</td>
+</tr>
+<tr>
+<td><strong>内边距（左）：</strong>、<strong>外边距（右）：</strong></td>
+<td>版心的左侧（内侧）和右侧（外侧）</td>
+</tr>
+<tr>
+<td><strong>栏数：</strong></td>
+<td>版心中的栏数（1 到 12）</td>
+</tr>
+<tr>
+<td><strong>栏间距：</strong></td>
+<td>栏与栏之间的间隙</td>
+</tr>
+<tr>
+<td><strong>基线网格：</strong></td>
+<td>基线之间的距离</td>
+</tr>
+<tr>
+<td><strong>首条基线：</strong></td>
+<td>第一条基线的位置</td>
+</tr>
+<tr>
+<td><strong>文档网格：</strong></td>
+<td>文档网格的间距</td>
+</tr>
+</tbody>
+</table>
+<p>边距和栏在文档中成为辅助线（版心）。</p>
+<h3 id="dlg-ci-take-over"><a name="dlg-ci-take-over"></a>从当前文档获取</h3>
+<p>CI 编辑器工具栏中的 <strong>从当前文档获取…</strong> 将当前打开的文档中的元素放入 CI。同名元素将被替换。括号中的数字表示文档包含多少项。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>颜色（颜色样式和文档调色板，n）</strong></td>
+<td>所有颜色样式和文档调色板中的颜色</td>
+<td>有颜色时开启</td>
+</tr>
+<tr>
+<td><strong>段落样式和字符样式（n）</strong></td>
+<td>所有段落样式和字符样式</td>
+<td>有样式时开启</td>
+</tr>
+<tr>
+<td><strong>样式所用的字体</strong></td>
+<td>这些样式使用的字体，作为 CI 字体</td>
+<td>与样式相同</td>
+</tr>
+<tr>
+<td><strong>页面格式、版心和网格</strong></td>
+<td>文档的页面格式、版心和网格</td>
+<td>开启</td>
+</tr>
+<tr>
+<td><strong>主页面</strong></td>
+<td>主页面上的对象</td>
+<td>关闭</td>
+</tr>
+<tr>
+<td><strong>将所选内容作为徽标（n 个对象）</strong> 和名称（默认为“主徽标”）</td>
+<td>将所选对象作为徽标；仅当有选中内容时可用</td>
+<td>关闭</td>
+</tr>
+</tbody>
+</table>
+<p><strong>应用</strong> 一次性获取所有勾选的内容。样式、徽标和主页面中与文档某个颜色样式相对应的颜色会作为<a href="#ci-color-links">引用</a>进入 CI，因此会随该颜色以后的每次更改而更改。</p>
+<h2 id="ci-signing"><a name="ci-signing"></a>签名</h2>
+<p>锁定可防止疏忽。只有 <strong>签名</strong> 才能防止故意篡改：Intake 使用私钥为包签名，TANGENTA 会拒绝签名后又被修改的任何包，无论修改的是颜色、样式还是徽标。</p>
+<ol>
+<li><strong>生成密钥对…</strong>：输入签名中的名称（例如“Intake 示例公司”），并将 <strong>私钥</strong> 保存为文件（.vcikey）。此文件保留在 Intake；它绝不能放入 CI 包，也绝不能放在所有人都能访问的网络驱动器上。之后，<strong>公钥</strong> 及其指纹会位于剪贴板中。</li>
+<li>Intake 将公钥交给 IT 部门。IT 部门将其填入 <code>TrustedCiKeys</code>（参见<a href="#ci-global-folder">全局 CI 文件夹</a>）。</li>
+<li><strong>签名保存…</strong> 并选择密钥文件。之后，常规 选项卡中会显示“由 … 于 … 签名”，以及指纹和该密钥是否已知。</li>
+</ol>
+<p>如果允许代理机构自行维护项目 CI，Intake 会在客户 CI 的 <strong>下级的受信任密钥</strong> 中填入该代理机构的公钥。之后，使用此密钥签名的下级包被视为受信任。</p>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>无策略</th>
+<th>使用 <code>RequireSignedCi = 1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未签名</td>
+<td>允许</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>已签名，密钥已知</td>
+<td>允许</td>
+<td>允许</td>
+</tr>
+<tr>
+<td>已签名，密钥未知</td>
+<td>允许（“密钥未知”）</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>已签名后又被修改</td>
+<td><strong>拒绝</strong></td>
+<td><strong>拒绝</strong></td>
+</tr>
+</tbody>
+</table>
+<p>修改已签名的包并在不使用密钥的情况下保存，就会移除签名。</p>
+<h2 id="ci-global-folder"><a name="ci-global-folder"></a>供 IT 部门使用的全局 CI 文件夹</h2>
+<p>客户 CI 最好集中存放，例如放在只有 Intake 才有写入权限的网络驱动器上。TANGENTA 在链接和创建项目时会在那里查找，并且也能在那里找到保存路径已不再正确的上级 CI。在 <strong>工具 &gt; 选项… &gt; 全局 &gt; 模板</strong> 的 <strong>所有用户的 CI 包（全局）</strong> 部分设置该文件夹；留空表示全局模板文件夹旁边的 <code>CI</code> 文件夹，在 Windows 上为 <code>C:\ProgramData\Tangenta\CI</code>。</p>
+<p>IT 部门可以在与<a href="12-dateien.html#template-folders">模板文件夹</a>相同的位置指定该文件夹和签名规则：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalCiFolder</code></td>
+<td>文本</td>
+<td>全局 CI 文件夹</td>
+</tr>
+<tr>
+<td><code>GlobalCiFolderHasPriority</code></td>
+<td><code>1</code></td>
+<td>该文件夹始终有效，选项中的字段被锁定</td>
+</tr>
+<tr>
+<td><code>TrustedCiKeys</code></td>
+<td>文本</td>
+<td>Intake 的公钥，以逗号、分号或空格分隔</td>
+</tr>
+<tr>
+<td><code>RequireSignedCi</code></td>
+<td><code>1</code></td>
+<td>只接受使用已知密钥签名的包</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Windows</strong>：在 <code>HKLM\Software\TANGENTA</code> 下（组策略或 .reg 文件）；<code>GlobalCiFolderHasPriority</code> 和 <code>RequireSignedCi</code> 为 DWORD。</li>
+<li><strong>Linux</strong>：在 <code>/etc/tangenta/tangenta.ini</code> 的 <code>[Ci]</code> 部分中；如果其中填写了文件夹，则无需其他设置即为强制。</li>
+<li><strong>macOS</strong>：在配置描述文件或 <code>ch.tangenta.Tangenta.plist</code> 中，键位于顶层。</li>
+</ul>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Ci]
+GlobalCiFolder=/srv/firma/ci
+TrustedCiKeys=Base64-Schlüssel-von-Intake
+RequireSignedCi=1
+</code></pre>
+<h2 id="ci-projects"><a name="ci-projects"></a>项目</h2>
+<p>项目是一个文件夹，其中包含 <code>project.json</code> 文件、独立的 CI 以及子文件夹 <strong>Dokumente</strong>（文档）、<strong>Bilder</strong>（图像）和 <strong>Ausgabe</strong>（输出）：</p>
+<pre><code>Herbstaktion 2027/
+  project.json
+  CI/Herbstaktion 2027.vci    Projekt-CI (erbt vom Kunden-CI)
+  Dokumente/
+  Bilder/
+  Ausgabe/
+</code></pre>
+<h3 id="dlg-new-project"><a name="dlg-new-project"></a>新建项目</h3>
+<p><strong>文件 &gt; 新建项目…</strong> 询问 <strong>名称</strong>、<strong>位置</strong>（默认：“文档”下的“TANGENTA-Projekte”）和 <strong>客户 CI</strong>（来自全局 CI 文件夹、“其他文件…”或“（无客户 CI）”）。<strong>创建</strong> 会创建包含所有内容的文件夹，以及一个从客户 CI 继承所有内容的空项目 CI。<strong>文件 &gt; 打开项目…</strong> 通过其 <code>project.json</code> 打开现有项目。</p>
+<p>项目打开期间：</p>
+<ul>
+<li>每个 <strong>新文档</strong> 都会获得项目 CI，<strong>从模板</strong> 创建的新文档也是如此；</li>
+<li><strong>另存为</strong> 会建议项目的 <strong>Dokumente</strong> 文件夹；</li>
+<li>项目/CI 泊坞窗显示项目的文档。</li>
+</ul>
+<p>对于项目文件夹中的文档，<strong>文件 &gt; 共享为 PDF…</strong>、<strong>文件 &gt; 导出…</strong> 和 <strong>文件 &gt; 发布到 Web：HTML…</strong> 会建议项目的 <strong>Ausgabe</strong>（输出）文件夹，并使用文档名称（例如“秋季传单.pdf”），即使项目当前未打开也是如此。</p>
+<h3 id="docker-project-ci"><a name="docker-project-ci"></a>项目/CI 泊坞窗</h3>
+<p><strong>窗口 &gt; 泊坞窗 &gt; 项目/CI</strong>（或 <strong>布局 &gt; CI &gt; 项目/CI 泊坞窗</strong>）：</p>
+<ul>
+<li>顶部是打开的项目，带有按钮 <strong>新建项目…</strong>、<strong>打开项目…</strong> 和 <strong>关闭项目</strong>，下方是文档（双击打开）、<strong>新建文档</strong> 和 <strong>文件夹</strong>（在文件管理器中打开项目文件夹）。</li>
+<li>其下是当前文档的 CI，显示名称、级别、版本和链（“Rösterei Talwind → Herbstaktion 2027”），带有 <strong>链接…</strong>、<strong>CI 编辑器…</strong> 和 <strong>检查…</strong>。如果文档尚未链接，此处显示项目 CI。</li>
+<li>按类型排列的元素，每个都带有预览、<strong>来源</strong> 和锁形图标。</li>
+</ul>
+<p>双击即可使用元素：<strong>颜色</strong> 填充所选对象，<strong>样式</strong> 被应用，<strong>字体</strong> 应用于所选文本，<strong>文本变量</strong> 插入到光标处（为此请用文本工具单击文本内部），<strong>徽标</strong> 放到页面中央，<strong>模板</strong> 作为新文档打开。徽标和颜色也可以拖到绘图区上。</p>
+<p>使用文本工具输入时，双击 <strong>段落样式或字符样式</strong> 会将其应用于光标所在的段落或所选字符；否则应用于所选文本。段落中的文本变量和字段仍保持为变量。每次双击后，绘图区会重新就绪：您可以直接继续输入。</p>
+<p>来自 CI 的文本变量在文本中仍是变量：Intake 更改版权信息后，应用更新后它会在所有文档中随之更改。输入时，该处以尖括号显示变量名称，例如“‹版权信息›”；拼写检查不检查这些占位符。</p>
+<h2 id="dlg-ci-link"><a name="dlg-ci-link"></a>将文档链接到 CI</h2>
+<p>没有项目时，您可以自己链接文档：<strong>布局 &gt; CI &gt; 链接 CI…</strong> 显示全局 CI 文件夹中的包，以及级别、版本和位置；<strong>其他文件…</strong> 选择其他位置的包。列表下方显示所选包的链，以及元素数和已锁定的元素数。<strong>链接</strong> 在一个撤销步骤中应用 CI：</p>
+<ul>
+<li>CI 的段落样式、字符样式和颜色样式替换文档中的同名样式；使用这些样式的文本随之更改。</li>
+<li>CI 颜色排在文档调色板的最前面。</li>
+<li>页面格式适用于所有页面；边距和栏成为辅助线，并设置基线网格。</li>
+<li>CI 中的主页面作为图层“CI: …”放在主页面的最底层（如果该元素在 CI 中已锁定，则此图层也被锁定）。</li>
+</ul>
+<p>对包的引用以相对于文档的路径保存，因此即使移动整个项目文件夹，引用仍然有效。<strong>布局 &gt; CI &gt; 取消 CI 链接</strong> 将文档与 CI 分离：样式和颜色作为自有样式和颜色保留，锁定和更新不再适用。</p>
+<h2 id="ci-update"><a name="ci-update"></a>更新 CI</h2>
+<p>打开链接的文档时，TANGENTA 会重新读取该包（及其上级 CI）。如果有更新的状态，绘图区上方会出现 <strong>CI 已更新 – 是否应用？</strong> 栏。该栏会注明链中发生更改的 CI 及其版本，例如“Rösterei Talwind（客户），版本 1 → 2”（即使文档链接的是项目 CI 也是如此），并显示更改数：</p>
+<ul>
+<li><strong>应用</strong> 将样式、颜色和页面格式更新到新状态（一个撤销步骤）。不再以此形式存在的 CI 颜色（例如旧的 Talwind-Rot）会从文档调色板的自己的颜色中消失；如果仍有对象使用它，它会出现在已使用的颜色中。</li>
+<li><strong>更改…</strong> 显示概览：每处更改显示为 <strong>新建</strong>、<strong>已更改</strong> 或 <strong>已删除</strong>，并列出之前和之后的值。</li>
+<li><strong>稍后</strong> 隐藏该栏；文档保持其状态。<strong>布局 &gt; CI &gt; 更新 CI</strong> 可随时再次询问。</li>
+</ul>
+<h3 id="dlg-ci-update"><a name="dlg-ci-update"></a>更改概览</h3>
+<p>该栏中的 <strong>更改…</strong> 打开 <strong>CI 已更新</strong> 窗口。顶部显示“已更改：”，后跟链中每个已更改的 CI 及其版本（例如“Rösterei Talwind（客户），版本 1 → 2”），其下是文档所链接的 CI 和更改数。列表为每处更改显示：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>更改</strong></td>
+<td><strong>新建</strong>、<strong>已更改</strong> 或 <strong>已删除</strong></td>
+</tr>
+<tr>
+<td><strong>元素</strong></td>
+<td>哪种颜色、哪个样式、哪种字体或哪个页面格式</td>
+</tr>
+<tr>
+<td><strong>之前</strong>、<strong>之后</strong></td>
+<td>原来的值和新的值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>应用</strong> 将文档的样式、颜色和页面格式更新到新状态（一个撤销步骤），<strong>稍后</strong> 关闭窗口而不做任何更改。</p>
+<p>如果包缺失或被 TANGENTA 拒绝（已修改、密钥未知），该栏会说明这一点，文档继续使用已保存的状态。从 CI 中删除的元素作为自有样式保留在文档中。</p>
+<h2 id="dlg-ci-check"><a name="dlg-ci-check"></a>CI 检查</h2>
+<p><strong>布局 &gt; CI &gt; CI 检查…</strong>（或泊坞窗中的 <strong>检查…</strong>）列出文档中 CI 禁止的所有颜色和字体：填充颜色、轮廓颜色、文本颜色和字体，每项都带有页面和对象（“文本”、“曲线”、“矩形”或对象的名称）。该窗口在文档旁保持打开：<strong>转到</strong>（或双击）切换到该页面并选择该对象，您进行修正，然后单击 <strong>重新检查</strong>。TANGENTA 不检查图像；图像的颜色属于图像本身。</p>
+<p>只报告可见的内容。如果文本的所有字符都有自己的颜色，则该文本的填充不会出现在列表中；空文本或宽度为 0 的轮廓也不会出现在列表中。</p>
+<p>在 <strong>文件 &gt; 共享为 PDF…</strong> 之前，TANGENTA 会自动检查。如果有违规，同一列表会作为警告出现：<strong>仍然导出</strong> 写入 PDF，<strong>关闭</strong> 取消导出。<strong>转到</strong> 同样会取消导出并选择该对象（状态栏中显示“导出已取消”）；修正后请重新导出。</p>
+<h2 id="ci-howto"><a name="ci-howto"></a>分步指南</h2>
+<h3 id="ci-howto-company"><a name="ci-howto-company"></a>要向所有员工提供公司 CI，请按以下步骤操作</h3>
+<ol>
+<li>打开一个包含企业颜色（作为颜色样式）、段落样式、徽标和页面格式的样板文档，选择徽标。</li>
+<li><strong>布局 &gt; CI &gt; CI 编辑器…</strong>，<strong>从当前文档获取…</strong>，勾选所有项，<strong>将所选内容作为徽标</strong> 并命名为“彩色主徽标”，<strong>应用</strong>。</li>
+<li>在 <strong>常规</strong> 选项卡中填写名称和级别 <strong>客户</strong>；如有需要，关闭 <strong>允许 CI 以外的颜色</strong> 和 <strong>允许 CI 以外的字体</strong>。</li>
+<li>在各选项卡中，用 <strong>锁定</strong> 勾选标记锁定必须遵守的元素（徽标、企业颜色、标题样式、版权信息）。</li>
+<li><strong>生成密钥对…</strong>（只需一次），然后 <strong>签名保存…</strong> 到全局 CI 文件夹，例如 <code>\\server\ci\Muster AG.vci</code>。</li>
+<li>IT 部门填入 <code>GlobalCiFolder</code>、<code>GlobalCiFolderHasPriority = 1</code>、<code>TrustedCiKeys</code>（第 5 步中的公钥），并根据需要填入 <code>RequireSignedCi = 1</code>（参见<a href="#ci-global-folder">全局 CI 文件夹</a>）。</li>
+</ol>
+<h3 id="ci-howto-project"><a name="ci-howto-project"></a>要使用客户 CI 创建项目，请按以下步骤操作</h3>
+<ol>
+<li><strong>文件 &gt; 新建项目…</strong>，输入名称（例如“Herbstaktion 2027”）和位置，在 <strong>客户 CI</strong> 中选择客户的包，<strong>创建</strong>。</li>
+<li><strong>项目/CI</strong> 泊坞窗随项目一起打开。</li>
+<li>泊坞窗中的 <strong>新建文档</strong>（或 <strong>文件 &gt; 新建</strong>）：文档立即具有客户的样式、颜色和页面格式。</li>
+<li>保存：TANGENTA 会建议项目的 <strong>Dokumente</strong> 文件夹。</li>
+</ol>
+<h3 id="ci-howto-publication"><a name="ci-howto-publication"></a>如果某个出版物要偏离 CI，请按以下步骤操作</h3>
+<ol>
+<li><strong>布局 &gt; CI &gt; CI 编辑器…</strong>，<strong>新建</strong>；在 <strong>常规</strong> 选项卡中填写名称（例如“名片”），并通过 <strong>上级 CI</strong> &gt; <strong>选择…</strong> 选择项目 <code>CI</code> 文件夹中的项目 CI。级别变为 <strong>出版物</strong>。</li>
+<li>在 <strong>页面</strong> 选项卡中，<strong>新建…</strong> &gt; <strong>页面和版心 …</strong>，尺寸为 85 × 55 mm；用 <strong>覆盖</strong> 更改继承的元素，用 <strong>新建…</strong> 补充新元素。客户已锁定的元素无法覆盖。</li>
+<li><strong>另存为…</strong> 到项目的 <code>CI</code> 文件夹中。</li>
+<li>在文档中，<strong>布局 &gt; CI &gt; 链接 CI…</strong>，<strong>其他文件…</strong>，选择新包，<strong>链接</strong>。</li>
+</ol>
+<p>如果整个项目要偏离（例如用秋季颜色代替强调色），请单击泊坞窗中的 <strong>CI 编辑器…</strong>：它会打开文档所链接的 CI，或者项目 CI。在那里覆盖强调色并保存。</p>
+<h3 id="ci-howto-update"><a name="ci-howto-update"></a>要更改 CI 并更新文档，请按以下步骤操作</h3>
+<ol>
+<li><strong>布局 &gt; CI &gt; CI 编辑器…</strong>，<strong>打开…</strong> 该包，更改、补充或移除元素。</li>
+<li><strong>保存</strong> 或 <strong>签名保存…</strong>：版本加一。</li>
+<li>每个使用该 CI 的文档在下次打开时都会显示 <strong>CI 已更新 – 是否应用？</strong>。使用 <strong>更改…</strong> 可以查看哪些内容是新增、已更改或已删除的；<strong>应用</strong> 会更新文档。</li>
+<li>然后使用 <strong>布局 &gt; CI &gt; CI 检查…</strong>，查看文档中是否仍有 CI 不再允许的颜色或字体。</li>
+</ol>
+</body></html>

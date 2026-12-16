@@ -1,0 +1,819 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Stundenplan-Primarschule.vte",
+  "sourceHash": "4cccc0ba0dc0edbc",
+  "language": "en",
+  "title": {
+    "source": "Stundenplan Primarschule",
+    "translation": "School timetable"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 34 pt fett #2B2D42"
+      ],
+      "source": [
+        "Mein Stundenplan"
+      ],
+      "translation": [
+        "My Timetable"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Angaben",
+      "info": "Grafiktext",
+      "runs": [
+        "Varela Round 11 pt #6C6F7F",
+        "Fredoka 13 pt fett #2B2D42",
+        "Varela Round 11 pt #6C6F7F",
+        "Fredoka 13 pt fett #2B2D42",
+        "Varela Round 11 pt #6C6F7F",
+        "Fredoka 13 pt fett #2B2D42"
+      ],
+      "source": [
+        "Name  ",
+        "Lina Brunner",
+        "     Klasse  ",
+        "4b",
+        "     Schuljahr  ",
+        "[YYYY]/[YY+1]"
+      ],
+      "translation": [
+        "Name  ",
+        "Lina Brunner",
+        "     Class  ",
+        "4b",
+        "     School year  ",
+        "[YYYY]/[YY+1]"
+      ],
+      "placeholders": [
+        "[YYYY]",
+        "[YY+1]"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Schule",
+      "info": "Grafiktext",
+      "runs": [
+        "Varela Round 9 pt #6C6F7F"
+      ],
+      "source": [
+        "Schulhaus Sonnenberg · Lehrerin: Frau Huber · 044 555 72 10"
+      ],
+      "translation": [
+        "Sonnenberg School · Teacher: Mrs Huber · +41 44 555 72 10"
+      ]
+    },
+    {
+      "key": "cell/7/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B1",
+      "source": "Montag",
+      "translation": "Monday"
+    },
+    {
+      "key": "cell/7/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C1",
+      "source": "Dienstag",
+      "translation": "Tuesday"
+    },
+    {
+      "key": "cell/7/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle D1",
+      "source": "Mittwoch",
+      "translation": "Wednesday"
+    },
+    {
+      "key": "cell/7/0/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E1",
+      "source": "Donnerstag",
+      "translation": "Thursday"
+    },
+    {
+      "key": "cell/7/0/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle F1",
+      "source": "Freitag",
+      "translation": "Friday"
+    },
+    {
+      "key": "cell/7/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A2",
+      "source": "08.00\n08.45",
+      "translation": "08:00\n08:45"
+    },
+    {
+      "key": "cell/7/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B2",
+      "source": "Deutsch",
+      "translation": "English"
+    },
+    {
+      "key": "cell/7/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C2",
+      "source": "Mathematik",
+      "translation": "Maths"
+    },
+    {
+      "key": "cell/7/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle D2",
+      "source": "Deutsch",
+      "translation": "English"
+    },
+    {
+      "key": "cell/7/1/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E2",
+      "source": "NMG",
+      "translation": "Science"
+    },
+    {
+      "key": "cell/7/1/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle F2",
+      "source": "Mathematik",
+      "translation": "Maths"
+    },
+    {
+      "key": "cell/7/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A3",
+      "source": "08.50\n09.35",
+      "translation": "08:50\n09:35"
+    },
+    {
+      "key": "cell/7/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B3",
+      "source": "Mathematik",
+      "translation": "Maths"
+    },
+    {
+      "key": "cell/7/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C3",
+      "source": "Deutsch",
+      "translation": "English"
+    },
+    {
+      "key": "cell/7/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle D3",
+      "source": "Französisch",
+      "translation": "French"
+    },
+    {
+      "key": "cell/7/2/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E3",
+      "source": "Mathematik",
+      "translation": "Maths"
+    },
+    {
+      "key": "cell/7/2/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle F3",
+      "source": "Deutsch",
+      "translation": "English"
+    },
+    {
+      "key": "cell/7/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B4",
+      "source": "Pause 09.35–09.55",
+      "translation": "Break 09:35–09:55"
+    },
+    {
+      "key": "cell/7/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A5",
+      "source": "09.55\n10.40",
+      "translation": "09:55\n10:40"
+    },
+    {
+      "key": "cell/7/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B5",
+      "source": "NMG",
+      "translation": "Science"
+    },
+    {
+      "key": "cell/7/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C5",
+      "source": "Sport",
+      "translation": "PE"
+    },
+    {
+      "key": "cell/7/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle D5",
+      "source": "Mathematik",
+      "translation": "Maths"
+    },
+    {
+      "key": "cell/7/4/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E5",
+      "source": "Deutsch",
+      "translation": "English"
+    },
+    {
+      "key": "cell/7/4/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle F5",
+      "source": "Englisch",
+      "translation": "Spanish"
+    },
+    {
+      "key": "cell/7/5/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A6",
+      "source": "10.45\n11.30",
+      "translation": "10:45\n11:30"
+    },
+    {
+      "key": "cell/7/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B6",
+      "source": "Englisch",
+      "translation": "Spanish"
+    },
+    {
+      "key": "cell/7/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C6",
+      "source": "Sport",
+      "translation": "PE"
+    },
+    {
+      "key": "cell/7/5/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle D6",
+      "source": "NMG",
+      "translation": "Science"
+    },
+    {
+      "key": "cell/7/5/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E6",
+      "source": "Französisch",
+      "translation": "French"
+    },
+    {
+      "key": "cell/7/5/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle F6",
+      "source": "Musik",
+      "translation": "Music"
+    },
+    {
+      "key": "cell/7/6/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A7",
+      "source": "11.35\n12.20",
+      "translation": "11:35\n12:20"
+    },
+    {
+      "key": "cell/7/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B7",
+      "source": "Französisch",
+      "translation": "French"
+    },
+    {
+      "key": "cell/7/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C7",
+      "source": "Englisch",
+      "translation": "Spanish"
+    },
+    {
+      "key": "cell/7/6/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle D7",
+      "source": "Medien",
+      "translation": "Computing"
+    },
+    {
+      "key": "cell/7/6/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E7",
+      "source": "Musik",
+      "translation": "Music"
+    },
+    {
+      "key": "cell/7/6/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle F7",
+      "source": "NMG",
+      "translation": "Science"
+    },
+    {
+      "key": "cell/7/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B8",
+      "source": "Mittag",
+      "translation": "Lunch"
+    },
+    {
+      "key": "cell/7/8/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A9",
+      "source": "13.45\n14.30",
+      "translation": "13:45\n14:30"
+    },
+    {
+      "key": "cell/7/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B9",
+      "source": "Gestalten",
+      "translation": "Art & Design"
+    },
+    {
+      "key": "cell/7/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C9",
+      "source": "NMG",
+      "translation": "Science"
+    },
+    {
+      "key": "cell/7/8/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E9",
+      "source": "Sport",
+      "translation": "PE"
+    },
+    {
+      "key": "cell/7/9/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A10",
+      "source": "14.35\n15.20",
+      "translation": "14:35\n15:20"
+    },
+    {
+      "key": "cell/7/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle B10",
+      "source": "Gestalten",
+      "translation": "Art & Design"
+    },
+    {
+      "key": "cell/7/9/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C10",
+      "source": "Deutsch",
+      "translation": "English"
+    },
+    {
+      "key": "cell/7/9/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E10",
+      "source": "Englisch",
+      "translation": "Spanish"
+    },
+    {
+      "key": "cell/7/10/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle A11",
+      "source": "15.30\n16.15",
+      "translation": "15:30\n16:15"
+    },
+    {
+      "key": "cell/7/10/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle C11",
+      "source": "Musik",
+      "translation": "Music"
+    },
+    {
+      "key": "cell/7/10/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Stundenplan",
+      "info": "Tabellenzelle E11",
+      "source": "Gestalten",
+      "translation": "Art & Design"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 10.5 pt fett #2B2D42"
+      ],
+      "source": [
+        "Turnsachen"
+      ],
+      "translation": [
+        "PE kit"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Varela Round 8.5 pt #6C6F7F"
+      ],
+      "source": [
+        "Dienstag und Donnerstag"
+      ],
+      "translation": [
+        "Tuesday and Thursday"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 10.5 pt fett #2B2D42"
+      ],
+      "source": [
+        "Gestalten"
+      ],
+      "translation": [
+        "Art & Design"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Varela Round 8.5 pt #6C6F7F"
+      ],
+      "source": [
+        "Schürze am Montag"
+      ],
+      "translation": [
+        "apron on Monday"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 10.5 pt fett #2B2D42"
+      ],
+      "source": [
+        "Bibliothek"
+      ],
+      "translation": [
+        "Library"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Varela Round 8.5 pt #6C6F7F"
+      ],
+      "source": [
+        "Bücher zurück am Freitag"
+      ],
+      "translation": [
+        "books back on Friday"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fredoka 10.5 pt fett #2B2D42"
+      ],
+      "source": [
+        "Hausaufgaben"
+      ],
+      "translation": [
+        "Homework"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Stundenplan",
+      "object": "Karte Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Varela Round 8.5 pt #6C6F7F"
+      ],
+      "source": [
+        "jeden Tag ins Heft"
+      ],
+      "translation": [
+        "in your notebook every day"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Stundenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Stundenplan",
+      "translation": "Timetable",
+      "info": "Seite, Tabelle (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schulsachen",
+      "kind": "name",
+      "page": 1,
+      "source": "Schulsachen",
+      "translation": "School things",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Angaben",
+      "kind": "name",
+      "page": 1,
+      "source": "Angaben",
+      "translation": "Details",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schule",
+      "kind": "name",
+      "page": 1,
+      "source": "Schule",
+      "translation": "School",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Turnsachen",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Turnsachen",
+      "translation": "Card PE kit",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Titel",
+      "translation": "Card title",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Karte Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Text",
+      "translation": "Card text",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Karte Gestalten",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Gestalten",
+      "translation": "Card art & design",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Bibliothek",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Bibliothek",
+      "translation": "Card library",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Hausaufgaben",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Hausaufgaben",
+      "translation": "Card homework",
+      "info": "Rechteck"
+    }
+  ]
+}

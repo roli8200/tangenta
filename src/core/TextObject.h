@@ -41,6 +41,9 @@ struct CharFormat {
     std::optional<Color> color; // leer = Füllung des Objekts
     double tracking = 0.0;      // Zeichenabstand in 1/1000 Geviert (0 = normal)
     QString style;              // Zeichenstil (Name), leer = keiner
+    // Farbstil der Textfarbe (Name, ROKA 08.12.2026): die Farbe folgt jeder Änderung des Farbstils, wie die verknüpfte
+    // Füllung eines Objekts (StyleSheet::restyle). Leer = Farbe als Wert
+    QString colorStyle;
 
     friend bool operator==(const CharFormat&, const CharFormat&) = default;
 };
@@ -232,6 +235,9 @@ public:
     // Fussnote (ROKA 02.12.): Variable «fn:<Text>»; im Satz hochgestellte Nummer, der Text unten im Rahmen
     static constexpr int kFootnoteFormatProperty = QTextFormat::UserProperty + 7;
     static QString variableText(const QString& spec);
+    // Familie, mit der der Satz einen Namen wie «Montserrat SemiBold» setzt (Familie ohne Schnitt, wenn nur sie
+    // installiert ist), sonst der Name selbst
+    static QString resolvedFamily(const QString& name);
     // Schild beim Bearbeiten, z. B. «‹Kolumnentitel: Überschrift 1›»
     static QString variableLabel(const QString& spec);
     // Angaben aller Variablen in einem Text (in Reihenfolge)

@@ -1,0 +1,482 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Einladungen/Einladung-Geburtstag-50.vte",
+  "sourceHash": "dc29f7e5c1f08b98",
+  "language": "fr",
+  "title": {
+    "source": "Einladung 50. Geburtstag",
+    "translation": "Invitation – 50e anniversaire"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 5.6 pt fett Sperrung 260 #E4CB91"
+      ],
+      "source": [
+        "EINLADUNG ZUM"
+      ],
+      "translation": [
+        "INVITATION AUX"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Geburtstag",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 5.6 pt fett Sperrung 260 #E4CB91"
+      ],
+      "source": [
+        "GEBURTSTAG"
+      ],
+      "translation": [
+        "ANS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Bodoni Moda 25 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Thomas Brunner"
+      ],
+      "translation": [
+        "Thomas Rochat"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost 8.4 pt #B9CCC3"
+      ],
+      "source": [
+        "Ein halbes Jahrhundert – das muss gefeiert werden!"
+      ],
+      "translation": [
+        "Un demi-siècle – ça se fête !"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WANN",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 6.3 pt fett Sperrung 220 #C9A45C"
+      ],
+      "source": [
+        "WANN"
+      ],
+      "translation": [
+        "QUAND"
+      ],
+      "style": "Detail Titel"
+    },
+    {
+      "key": "text/15/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WANN",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Samstag, 12. Juni 2027"
+      ],
+      "translation": [
+        "Samedi 12 juin 2027"
+      ],
+      "style": "Detail Text"
+    },
+    {
+      "key": "text/15/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WANN",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "ab 18.30 Uhr"
+      ],
+      "translation": [
+        "dès 18 h 30"
+      ],
+      "style": "Detail Text"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WAS",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 6.3 pt fett Sperrung 220 #C9A45C"
+      ],
+      "source": [
+        "WAS"
+      ],
+      "translation": [
+        "QUOI"
+      ],
+      "style": "Detail Titel"
+    },
+    {
+      "key": "text/16/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WAS",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Apéro, Dinner"
+      ],
+      "translation": [
+        "Apéro, souper"
+      ],
+      "style": "Detail Text"
+    },
+    {
+      "key": "text/16/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WAS",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "und Musik"
+      ],
+      "translation": [
+        "et musique"
+      ],
+      "style": "Detail Text"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WO",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 6.3 pt fett Sperrung 220 #C9A45C"
+      ],
+      "source": [
+        "WO"
+      ],
+      "translation": [
+        "OÙ"
+      ],
+      "style": "Detail Titel"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WO",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Landgasthof Linde"
+      ],
+      "translation": [
+        "Auberge du Tilleul"
+      ],
+      "style": "Detail Text"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Detail WO",
+      "info": "Mengentext 39.3333×17 mm",
+      "runs": [
+        "Jost 8.2 pt #FFFFFF"
+      ],
+      "source": [
+        "Oberwil am See"
+      ],
+      "translation": [
+        "Estavayer-le-Lac"
+      ],
+      "style": "Detail Text"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Antwort",
+      "info": "Mengentext 116×14 mm",
+      "runs": [
+        "Jost 7.4 pt #B9CCC3",
+        "Jost 7.4 pt fett #E4CB91"
+      ],
+      "source": [
+        "Bitte gebt bis am 15. Mai Bescheid: ",
+        "Sandra Brunner · 079 482 16 30"
+      ],
+      "translation": [
+        "Merci de répondre d’ici au 15 mai : ",
+        "Sandra Rochat · 079 482 16 30"
+      ]
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Einladung",
+      "object": "Antwort",
+      "info": "Mengentext 116×14 mm",
+      "runs": [
+        "Bodoni Moda 7.6 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Keine Geschenke nötig – eure Anwesenheit ist das schönste."
+      ],
+      "translation": [
+        "Pas besoin de cadeaux – votre présence est le plus beau des cadeaux."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Einladung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einladung",
+      "translation": "Invitation",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Festtisch",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Festtisch",
+      "translation": "Photo table de fête",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Goldkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldkante",
+      "translation": "Bordure dorée",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Goldrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldrahmen",
+      "translation": "Cadre doré",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Goldrahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldrahmen innen",
+      "translation": "Cadre doré intérieur",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Medaillon",
+      "kind": "name",
+      "page": 1,
+      "source": "Medaillon",
+      "translation": "Médaillon",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Medaillon Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Medaillon Ring",
+      "translation": "Anneau du médaillon",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahl 50",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahl 50",
+      "translation": "Nombre 50",
+      "info": "Text"
+    },
+    {
+      "key": "name/Geburtstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Geburtstag",
+      "translation": "Anniversaire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterzeile",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie oben",
+      "translation": "Ligne du haut",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Detail WANN",
+      "kind": "name",
+      "page": 1,
+      "source": "Detail WANN",
+      "translation": "Détail QUAND",
+      "info": "Text"
+    },
+    {
+      "key": "name/Detail WAS",
+      "kind": "name",
+      "page": 1,
+      "source": "Detail WAS",
+      "translation": "Détail QUOI",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trenner",
+      "kind": "name",
+      "page": 1,
+      "source": "Trenner",
+      "translation": "Séparateur",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Detail WO",
+      "kind": "name",
+      "page": 1,
+      "source": "Detail WO",
+      "translation": "Détail OÙ",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie unten",
+      "translation": "Ligne du bas",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Antwort",
+      "kind": "name",
+      "page": 1,
+      "source": "Antwort",
+      "translation": "Réponse",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Detail Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Detail Titel",
+      "translation": "Titre détail"
+    },
+    {
+      "key": "style/paragraph/Detail Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Detail Text",
+      "translation": "Texte détail"
+    }
+  ]
+}

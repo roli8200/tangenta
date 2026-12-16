@@ -69,6 +69,8 @@ private:
     void buildTextSection();
     // Bitmap: Bitmap bearbeiten, vektorisieren, Rahmen zurücksetzen
     void buildImageSection();
+    // Platzierte Seite: Quelle (Datei), Seite, Rahmen und Masterseite, Quelle bearbeiten, Aktualisieren, Verknüpfung lösen
+    void buildPlacedPageSection();
     // Interaktive Transparenz/Unschärfe: Art und Werte am Anfang und Ende
     void buildEffectSection(Effect effect);
     // Unschärfe-Schieberegler für jede Objektleiste

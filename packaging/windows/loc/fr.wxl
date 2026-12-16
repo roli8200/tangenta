@@ -10,6 +10,7 @@
   <String Id="ModelsLabel" Value="Installer aussi les modèles d’IA (téléchargés depuis Internet) :" />
   <String Id="DrawingModelsCheckbox" Value="Modèles de &amp;dessin pour Bloc à croquis, Fusain et Aquarelle (34 Mo)" />
   <String Id="MattingModelCheckbox" Value="Modèle de dé&amp;tourage pour « Détourer avec l’IA » (224 Mo)" />
+  <String Id="UpscaleModelsCheckbox" Value="Modèles d’&amp;agrandissement pour « Augmenter la résolution avec l’IA » (36 Mo)" />
   <String Id="DesktopCheckbox" Value="&amp;Raccourci sur le Bureau" />
   <String Id="InstallButton" Value="&amp;Installer" />
   <String Id="CancelButton" Value="Annuler" />
@@ -52,5 +53,5 @@
   <String Id="FilesInUseRetryButton" Value="&amp;Réessayer" />
   <String Id="FilesInUseIgnoreButton" Value="&amp;Ignorer" />
   <String Id="FilesInUseExitButton" Value="&amp;Quitter" />
-  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;dossier&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log journal.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;dossier&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;dossier&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log journal.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;dossier&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0&#xA;InstallUpscaleModels=0" />
 </WixLocalization>

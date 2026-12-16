@@ -1,0 +1,507 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Flyer-Herbstmarkt.vte",
+  "sourceHash": "6f09bea45e7e978b",
+  "language": "it",
+  "title": {
+    "source": "Flyer Herbstmarkt",
+    "translation": "Volantino – Fiera d’autunno"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 9 pt fett Sperrung 320 #FFF9EE"
+      ],
+      "source": [
+        "BAUERN · HANDWERK · KULINARIK"
+      ],
+      "translation": [
+        "CONTADINI · ARTIGIANI · SAPORI"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 104 pt fett #A8461F"
+      ],
+      "source": [
+        "Herbstmarkt"
+      ],
+      "translation": [
+        "Fiera d’autunno"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 15 pt kursiv #38502F"
+      ],
+      "source": [
+        "im Dorfkern von Talwil"
+      ],
+      "translation": [
+        "nel nucleo di Sonvico"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Zwischentitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 30 pt fett #38502F"
+      ],
+      "source": [
+        "Was Sie erwartet"
+      ],
+      "translation": [
+        "In programma"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kürbisse, Äpfel, Most und Süssmost",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11.5 pt #3A2E24"
+      ],
+      "source": [
+        "Kürbisse, Äpfel, Most und Süssmost"
+      ],
+      "translation": [
+        "Zucche, mele, sidro e succo di mela"
+      ],
+      "style": "Angebot"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Frisch geröstete Marroni",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11.5 pt #3A2E24"
+      ],
+      "source": [
+        "Frisch geröstete Marroni"
+      ],
+      "translation": [
+        "Caldarroste appena fatte"
+      ],
+      "style": "Angebot"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Käse, Brot und Honig vom Hof",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11.5 pt #3A2E24"
+      ],
+      "source": [
+        "Käse, Brot und Honig vom Hof"
+      ],
+      "translation": [
+        "Formaggio, pane e miele nostrani"
+      ],
+      "style": "Angebot"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Handgemachtes aus Holz, Wolle und Ton",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11.5 pt #3A2E24"
+      ],
+      "source": [
+        "Handgemachtes aus Holz, Wolle und Ton"
+      ],
+      "translation": [
+        "Artigianato in legno, lana e argilla"
+      ],
+      "style": "Angebot"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Kürbisschnitzen für Kinder",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11.5 pt #3A2E24"
+      ],
+      "source": [
+        "Kürbisschnitzen für Kinder"
+      ],
+      "translation": [
+        "Intaglio di zucche per bambini"
+      ],
+      "style": "Angebot"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Festwirtschaft mit Kürbissuppe",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11.5 pt #3A2E24"
+      ],
+      "source": [
+        "Festwirtschaft mit Kürbissuppe"
+      ],
+      "translation": [
+        "Ristoro con zuppa di zucca"
+      ],
+      "style": "Angebot"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Tag",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 10 pt fett Sperrung 300 #D99A2B"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SABATO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 46 pt fett #FFF9EE"
+      ],
+      "source": [
+        "16. Okt."
+      ],
+      "translation": [
+        "16 ott."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 11 pt fett #FFF9EE"
+      ],
+      "source": [
+        "9 bis 17 Uhr"
+      ],
+      "translation": [
+        "dalle 9 alle 17"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Bitter 9 pt #DCE5D3"
+      ],
+      "source": [
+        "Dorfplatz & Kirchgasse"
+      ],
+      "translation": [
+        "Piazza e Via della Chiesa"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Flyer",
+      "object": "Fusszeile",
+      "info": "Mengentext 166×12 mm",
+      "runs": [
+        "Bitter 8.5 pt fett #A8461F",
+        "Bitter 8.5 pt #3A2E24"
+      ],
+      "source": [
+        "Marktstand anmelden: ",
+        "Gewerbeverein Talwil · Marktgasse 4 · 8999 Talwil · 052 555 44 10 · herbstmarkt-talwil.ch"
+      ],
+      "translation": [
+        "Iscrizione bancarelle: ",
+        "Pro Sonvico · Via al Mercato 4 · 6968 Sonvico · 091 555 44 10 · mercato-sonvico.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Flyer",
+      "kind": "name",
+      "page": 1,
+      "source": "Flyer",
+      "translation": "Volantino",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Marktstand",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Marktstand",
+      "translation": "Foto bancarella",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Sfumatura in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Papierkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Papierkante",
+      "translation": "Bordo carta",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Intestazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zwischentitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Zwischentitel",
+      "translation": "Titoletto",
+      "info": "Text"
+    },
+    {
+      "key": "names/Blatt {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Blatt {}",
+      "translation": "Foglia {}",
+      "info": "Namensmuster für 6 Objekte (Blatt 1 … Blatt 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kürbisse, Äpfel, Most und Süssmost",
+      "kind": "name",
+      "page": 1,
+      "source": "Kürbisse, Äpfel, Most und Süssmost",
+      "translation": "Zucche, mele, sidro e succo di mela",
+      "info": "Text"
+    },
+    {
+      "key": "name/Frisch geröstete Marroni",
+      "kind": "name",
+      "page": 1,
+      "source": "Frisch geröstete Marroni",
+      "translation": "Caldarroste appena fatte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Käse, Brot und Honig vom Hof",
+      "kind": "name",
+      "page": 1,
+      "source": "Käse, Brot und Honig vom Hof",
+      "translation": "Formaggio, pane e miele nostrani",
+      "info": "Text"
+    },
+    {
+      "key": "name/Handgemachtes aus Holz, Wolle und Ton",
+      "kind": "name",
+      "page": 1,
+      "source": "Handgemachtes aus Holz, Wolle und Ton",
+      "translation": "Artigianato in legno, lana e argilla",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kürbisschnitzen für Kinder",
+      "kind": "name",
+      "page": 1,
+      "source": "Kürbisschnitzen für Kinder",
+      "translation": "Intaglio di zucche per bambini",
+      "info": "Text"
+    },
+    {
+      "key": "name/Festwirtschaft mit Kürbissuppe",
+      "kind": "name",
+      "page": 1,
+      "source": "Festwirtschaft mit Kürbissuppe",
+      "translation": "Ristoro con zuppa di zucca",
+      "info": "Text"
+    },
+    {
+      "key": "name/Infokasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Infokasten",
+      "translation": "Riquadro info",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tag",
+      "kind": "name",
+      "page": 1,
+      "source": "Tag",
+      "translation": "Giorno",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Orario",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusslinie",
+      "translation": "Linea piede",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Angebot",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Angebot",
+      "translation": "Offerta"
+    }
+  ]
+}

@@ -365,7 +365,7 @@ QList<Definition> makeDefinitions()
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Stärke:"), 1, 200, 30, true}}, {}, [](const QImage& i, V v, C) { return filters::wind(i, v[0]); }, 30.0});
     add({QStringLiteral("distort.tiles"), QStringLiteral("distort"), QT_TRANSLATE_NOOP("vek::MainWindow", "Kacheln"), QT_TRANSLATE_NOOP("vek::MainWindow", "Kacheln"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Kacheln je Zeile:"), 1, 100, 8}, {QT_TRANSLATE_NOOP("vek::MainWindow", "Versatz (%):"), 0, 100, 20}}, {},
-         [](const QImage& i, V v, C) { return filters::tiles(i, v[0], v[1] / 100.0); }});
+         [](const QImage& i, V v, C) { return filters::tiles(i, v[0], v[1]); }}); // Versatz in Prozent der Kachel
     add({QStringLiteral("distort.diffuse"), QStringLiteral("distort"), QT_TRANSLATE_NOOP("vek::MainWindow", "Streuen"), QT_TRANSLATE_NOOP("vek::MainWindow", "Streuen"), Dialog::Sliders,
          {{QT_TRANSLATE_NOOP("vek::MainWindow", "Abstand (Pixel):"), 1, 50, 4, true}}, {}, [](const QImage& i, V v, C) { return filters::diffuse(i, v[0]); }, 4.0});
     // Rauschen

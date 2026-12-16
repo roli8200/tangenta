@@ -16,19 +16,53 @@ Você abre e importa arquivos raw de câmeras digitais como qualquer outra image
 
 > **Dica:** Em **Ferramentas > Opções > Global > Filtros > Associar**, você pode definir que arquivos NEF sejam abertos no TANGENTA com um clique duplo (no Windows).
 
-## Convertendo em bitmap
+## Convertendo em bitmap {#dlg-convert-bitmap}
 
-**Bitmaps > Converter em bitmap …** converte os objetos vetoriais selecionados em uma imagem de pixels. No diálogo, você escolhe a **Resolução** em dpi e se o fundo permanece transparente (**Fundo transparente**).
+**Bitmaps > Converter em bitmap …** converte os objetos vetoriais selecionados em uma imagem de pixels.
 
-## Cortar bitmap, máscara de cor, modo
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Resolução:** | 36 a 2400 dpi; mais dpi resulta em uma imagem mais nítida, porém maior | a resolução de renderização em **Ferramentas > Opções … > Documento > Tamanho da página** |
+| **Fundo transparente** | em volta dos objetos, a imagem continua transparente; sem a marca, ela é preenchida de branco | ativado |
+
+## Cortar bitmap, máscara de cor, modo {#bitmap-commands}
 
 | Comando | Efeito |
 |---|---|
 | **Bitmaps > Cortar bitmap** | Em uma imagem cortada (moldura menor que a imagem), os pixels fora da moldura são removidos permanentemente. O arquivo fica menor. |
 | **Bitmaps > Máscara de cor do bitmap …** | Oculta uma cor: escolha a cor em **Ocultar cor** e, em **Tolerância** (0–100 %), defina até que ponto cores semelhantes são incluídas. |
 | **Bitmaps > Modo** | Converte a imagem para **Preto e branco (1 bit) …** (com **Limiar**), **Tons de cinza (8 bits)**, **Tons de cinza (16 bits)**, **Duotônico (8 bits) …** ou **Duotônico (16 bits) …** (duas cores, ponderação da segunda cor). |
-| **Bitmaps > Reamostrar …** | Recalcula a imagem para uma nova **Resolução** (dpi); **Novo tamanho** mostra o número de pixels. O tamanho na página permanece o mesmo. |
-| **Bitmaps > Endireitar imagem …** | Gira a imagem por um ângulo pequeno (em passos de 0,1°) e, se você quiser, apara as bordas inclinadas. |
+| **Bitmaps > Reamostrar …** | Recalcula a imagem para uma nova resolução, veja abaixo. |
+| **Bitmaps > Endireitar imagem …** | Endireita uma imagem torta, veja abaixo. |
+
+As caixas de diálogo de **Preto e branco (1 bit) …** e **Duotônico …** estão descritas em [Efeitos de bitmap em detalhe](19-bitmap-effekte.md#fx-mode-bw).
+
+### Máscara de cor do bitmap {#dlg-color-mask}
+
+**Bitmaps > Máscara de cor do bitmap …** torna transparente uma cor da imagem, por exemplo um fundo branco. A visualização mostra o resultado sobre um tabuleiro de xadrez.
+
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Ocultar cor:** | a cor que deve desaparecer (campo de cor) | branco |
+| **Tolerância (%):** | 0 a 100: o quanto uma cor pode diferir e ainda assim ser ocultada; valores mais altos levam junto tons semelhantes (sombras, suavização de bordas) | 10 |
+
+### Reamostrar {#dlg-resample}
+
+**Bitmaps > Reamostrar …** recalcula a imagem para um novo número de pixels. O tamanho na página permanece o mesmo.
+
+| Campo | Efeito |
+|---|---|
+| **Resolução:** | 10 a 4800 dpi, em relação ao tamanho na página; a resolução atual vem sugerida. Um valor menor deixa o arquivo menor (por exemplo, 150 dpi para a tela, 300 dpi para impressão); um valor maior não deixa a imagem mais nítida |
+| **Novo tamanho:** | mostra o número de pixels resultante |
+
+### Endireitar imagem {#dlg-straighten}
+
+**Bitmaps > Endireitar imagem …** endireita uma imagem fotografada ou digitalizada torta, com visualização.
+
+| Campo | Efeito | Padrão |
+|---|---|---|
+| **Ângulo de rotação (0,1°):** | −450 a 450 em décimos de grau, ou seja, −45° a +45°; 15 significa 1,5° | 0 |
+| **Cortar (1/0):** | 1: a imagem é ampliada até não restarem bordas inclinadas (as bordas são descartadas); 0: a imagem é apenas girada, e surgem cunhas transparentes nos cantos | 1 |
 
 ## Diálogos com visualização
 
@@ -63,9 +97,9 @@ Em **Ferramentas > Opções > Global > Efeitos de bitmap**, você define com qua
 
 **Bitmaps > Ajuste automático** aplica apenas a correção tonal automática, sem diálogo.
 
-### Mais correções de cor
+### Mais correções de cor {#dlg-color-corrections}
 
-Em **Efeitos > Ajustar** e **Efeitos > Correção**, há mais correções com visualização:
+Em **Efeitos > Ajustar** e **Efeitos > Correção**, há mais correções com visualização. Cada diálogo com todos os campos está descrito no capítulo [Efeitos de bitmap em detalhe](19-bitmap-effekte.md#fx-adjust-bci):
 
 | Comando | Descrição breve |
 |---|---|
@@ -107,7 +141,7 @@ No menu **Bitmaps**, os efeitos estão organizados em grupos:
 | **Ruído** | Adicionar ruído, Remover ruído |
 | **Nitidez** | Nitidez, Máscara de nitidez |
 
-Todo efeito com configurações abre um diálogo de visualização com controles deslizantes. **Redefinir** restaura os valores padrão.
+Todo efeito com configurações abre um diálogo de visualização com controles deslizantes. **Redefinir** restaura os valores padrão. Cada um desses diálogos, com todos os campos, intervalos e valores padrão, está descrito no capítulo [Efeitos de bitmap em detalhe](19-bitmap-effekte.md); `F1` ou **?** no diálogo levam diretamente à seção correspondente.
 
 **Aplicado a uma imagem**, o efeito altera os pixels diretamente.
 
@@ -115,9 +149,7 @@ Todo efeito com configurações abre um diálogo de visualização com controles
 
 ### Diálogos especiais
 
-- **Cilindro**: **Modo** horizontal ou vertical, intensidade em **Porcentagem**.
-- **Curvatura de página**: escolha o **Canto**, a **Direção** vertical ou horizontal, o **Papel** opaco ou transparente, a **Cor da curvatura**, a **Cor de fundo** (ou transparente), a largura e a altura da curvatura.
-- **Moldura** (Criativo): em **Modelo de moldura**, escolha uma forma de borda (por exemplo papel desfiado, pincelada, borda suave, carimbo). O **Modo** **Máscara (borda transparente)** torna a borda transparente, **Borda colorida** a pinta na **Cor da moldura**. Além disso, há largura da borda, opacidade, suavidade, escala, rotação e variação. Em um quadro SuperClip, o conteúdo é recortado na borda calculada.
+**Cilindro**, **Curvatura de página** e **Moldura** (Criativo) têm diálogos próprios: veja [Cilindro](19-bitmap-effekte.md#fx-3d-cylinder), [Curvatura de página](19-bitmap-effekte.md#fx-3d-pagecurl) e [Moldura](19-bitmap-effekte.md#fx-creative-frame). Em um quadro SuperClip, o efeito **Moldura** recorta o conteúdo na borda calculada.
 
 ### Desenhar e pintar como se fosse à mão
 
@@ -132,7 +164,7 @@ No **Bloco de esboços**, você também controla o tracejado, o espaçamento do 
 
 **Impressionismo** tem a lista **Estilo** no alto: Monet (segundo "Impressão, nascer do sol": o TANGENTA primeiro observa a imagem – o que está perto e é essencial é elaborado, a distância é apenas sugerida na névoa –, aplica uma base fina com algumas marcas deliberadas e depois pinta tudo por transferência de estilo com a pincelada do quadro de Monet; **Pincelada do modelo** define com que intensidade, **Cores (foto – modelo)** se as cores da foto permanecem ou se é usada a harmonia de cores de Monet), Renoir (suave e quente), Pissarro (traços densos e cruzados), Sisley (claro e frio), Van Gogh (pinceladas longas e amplas com contornos), Seurat (pontos de cor pura) e Cézanne (planos de cor inclinados com contornos azuis). **Comprimento do traço** e **Sombras coloridas** partem do estilo escolhido (meio = como o pintor); **Tela visível** e **Contornos** acrescentam a ele.
 
-**Modelos de desenho:** Bloco de esboços, Carvão e o desenho prévio da Aquarela desenham os contornos como se fosse à mão com os modelos “Informative Drawings” (licença MIT). Se eles estiverem faltando, o diálogo mostra **Baixar modelos de desenho** no alto (cerca de 34 MB, uma única vez, com soma de verificação). Sem os modelos, o TANGENTA calcula as linhas por conta própria; todos os controles continuam funcionando. Os efeitos são calculados em segundo plano: o ponteiro do mouse mostra a ampulheta, e uma barra de progresso corre abaixo da visualização.
+**Modelos de desenho:** Bloco de esboços, Carvão e o desenho prévio da Aquarela desenham os contornos como se fosse à mão com os modelos “Informative Drawings” (licença MIT); com o modelo de profundidade “Depth Anything V2” (Apache-2.0), o TANGENTA percebe o que está na frente e o que, ao longe, é apenas sugerido. Se eles estiverem faltando, o diálogo mostra **Baixar modelos de desenho** no alto: dois modelos de desenho de cerca de 17 MB cada e o modelo de profundidade com cerca de 27 MB, ao todo cerca de 61 MB, baixados uma única vez e conferidos com soma de verificação. Sem os modelos, o TANGENTA calcula as linhas por conta própria; todos os controles continuam funcionando. Os efeitos são calculados em segundo plano: o ponteiro do mouse mostra a ampulheta, e uma barra de progresso corre abaixo da visualização.
 
 [Vídeo: Efeitos de bitmap em resumo: 8 efeitos em uma foto](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
@@ -151,6 +183,8 @@ No **Bloco de esboços**, você também controla o tracejado, o espaçamento do 
 A IA mantém a composição e as proporções, mas inventa os detalhes de novo. Os efeitos calculados, por outro lado, funcionam sem internet, exatamente sobre o original e como efeitos ao vivo.
 
 ## SuperTrace e Traçado rápido {#dlg-trace}
+
+> **Procedimento:** Passo a passo em [Vetorizar um logotipo ou esboço](18-ablaeufe.md#workflow-trace).
 
 O SuperTrace converte uma imagem de pixels em curvas vetoriais, por exemplo um logotipo digitalizado.
 
@@ -234,15 +268,15 @@ O campo fica bloqueado se nenhum acesso adequado estiver configurado. O diálogo
 1. Escolha o **Acesso à IA** e, em **Modelo de imagem**, o modelo do provedor (para OpenAI, por exemplo, gpt-image-2, gpt-image-1.5, gpt-image-1-mini; para Gemini, gemini-2.5-flash-image ou gemini-3-pro-image-preview). Você pode digitar nomes de modelo próprios. Para OpenAI, você também escolhe a qualidade **Alta**, **Médio** ou **Baixa**: mais alta é mais precisa, demora mais e custa mais.
 2. Em **Objetivo**, escolha a aparência desejada: **Natural e equilibrado**, **Vivo, cores intensas**, **Quente**, **Frio**, **Claro e agradável**, **Atmosférico, mais escuro** ou **Para impressão**.
 3. Em **Melhorar**, marque as tarefas:
-   - **Remover dominante de cor, balanço de branco**
-   - **Exposição e contraste**
-   - **Cores naturais e intensas**
-   - **Realçar o céu**
-   - **Aumentar a nitidez, realçar detalhes**
-   - **Remover ruído**
-   - **Suavizar a pele (retrato)**
-   - **Restaurar foto antiga**
-   - **Colorir foto em preto e branco**
+    - **Remover dominante de cor, balanço de branco**
+    - **Exposição e contraste**
+    - **Cores naturais e intensas**
+    - **Realçar o céu**
+    - **Aumentar a nitidez, realçar detalhes**
+    - **Remover ruído**
+    - **Suavizar a pele (retrato)**
+    - **Restaurar foto antiga**
+    - **Colorir foto em preto e branco**
 4. Em **Pedido**, você também pode descrever com suas próprias palavras o que deve mudar, por exemplo "céu um pouco mais azul, rostos mais claros".
 5. Em **Aplicar**, escolha como o resultado entra na imagem (veja abaixo).
 6. Clique em **Deixar a IA editar** (Enter no campo **Pedido** faz o mesmo). A resposta costuma levar de meio minuto a dois minutos.
@@ -303,6 +337,8 @@ O original é mantido pixel a pixel. Somente nas bordas expandidas ele se funde 
 - Para sangria sem IA, a imposição oferece **Completar a sangria em falta (espelhar a borda da página)**, veja [Preparar para impressão](12-dateien.md#print-ready).
 
 ## Assistente de recorte {#dlg-cutout-assistant}
+
+> **Procedimento:** Passo a passo em [Remover o fundo de uma imagem](18-ablaeufe.md#workflow-cutout).
 
 **Bitmaps > Assistente de recorte …** remove o fundo de uma foto. Experimente primeiro a IA: **Recortar com IA** encontra o motivo e o marca. Se não ficar exatamente certo, retoque à mão ou marque tudo à mão: você pinta uma faixa sobre a borda, preenche o interior e o TANGENTA calcula a opacidade de cada pixel na faixa. Cabelos finos são preservados, e halos de cor do fundo antigo podem ser removidos.
 

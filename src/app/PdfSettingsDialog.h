@@ -6,6 +6,8 @@
 #include <QDialog>
 #include <QFileDialog>
 
+#include <optional>
+
 class QButtonGroup;
 class QCheckBox;
 class QComboBox;
@@ -37,6 +39,9 @@ public:
     QTabWidget* tabs() const { return m_tabs; }
     QComboBox* presetBox() const { return m_preset; }
     void setSettings(const PdfSettings& s);
+    // Ausschiessen › Als PDF speichern: Exportbereich, Seitengrösse und Druckvorstufe legt das Ausschiessen fest
+    // (ausgeblendet); die Vorabkontrolle rechnet mit dessen Anschnitt
+    void setImposition(double bleed);
 
 private:
     void updatePreflight();
@@ -120,6 +125,11 @@ private:
     QPlainTextEdit* m_issueText = nullptr;
     QCheckBox* m_ignorePreflight = nullptr;
     QList<pdfexport::Issue> m_found;
+    // Ausschiessen
+    QWidget* m_rangeGroup = nullptr;
+    QWidget* m_sizeGroup = nullptr;
+    QWidget* m_prepressTab = nullptr;
+    std::optional<double> m_impositionBleed;
 };
 
 // "Als PDF freigeben": Dateiauswahl mit PDF-Voreinstellung und "Einstellungen …"
@@ -130,11 +140,14 @@ public:
     PdfSaveDialog(Canvas& canvas, const QString& suggested, QWidget* parent = nullptr);
     PdfSettings settings() const { return m_settings; }
     QString presetName() const;
+    // Für das Ausschiessen: «Einstellungen …» ohne Exportbereich und Druckvorstufe
+    void setImposition(double bleed) { m_impositionBleed = bleed; }
 
 private:
     Canvas& m_canvas;
     PdfSettings m_settings;
     QComboBox* m_preset = nullptr;
+    std::optional<double> m_impositionBleed;
 };
 
 } // namespace vek

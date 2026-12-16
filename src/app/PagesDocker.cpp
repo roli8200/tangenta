@@ -70,6 +70,7 @@ void insertPages(QWidget* parent, Editor& editor, int index)
 {
     const int count = editor.document().pageCount();
     QDialog dialog(parent);
+    dialog.setObjectName(QStringLiteral("insertPagesDialog"));
     dialog.setWindowTitle(QObject::tr("Seiten einfügen"));
     dialog.setMinimumWidth(300); // sonst ist der Fenstertitel abgeschnitten (Video 69)
     auto* form = new QFormLayout(&dialog);
@@ -103,6 +104,7 @@ void duplicate(QWidget* parent, Editor& editor, int index)
     if (index < 0 || index >= editor.document().pageCount())
         return;
     QDialog dialog(parent);
+    dialog.setObjectName(QStringLiteral("duplicatePageDialog"));
     dialog.setWindowTitle(QObject::tr("Seite duplizieren"));
     auto* layout = new QVBoxLayout(&dialog);
     layout->addWidget(new QLabel(QObject::tr("Neue Seite einfügen:"), &dialog));
@@ -139,6 +141,7 @@ void move(QWidget* parent, Editor& editor, int index)
     if (count < 2 || index < 0 || index >= count)
         return;
     QDialog dialog(parent);
+    dialog.setObjectName(QStringLiteral("movePageDialog"));
     dialog.setWindowTitle(QObject::tr("Seite verschieben"));
     auto* form = new QFormLayout(&dialog);
     auto* page = new QSpinBox(&dialog);

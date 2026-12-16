@@ -1,0 +1,1598 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Flyer/Farbkarte-Malerei.vte",
+  "sourceHash": "86b1832a4c600e8b",
+  "language": "it",
+  "title": {
+    "source": "Farbkarte Malerei",
+    "translation": "Cartella colori – Pittura"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Ziegelstaub"
+      ],
+      "translation": [
+        "Cotto antico"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #26211E"
+      ],
+      "source": [
+        "Lehmhaus"
+      ],
+      "translation": [
+        "Terra cruda"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Wiesensalbei"
+      ],
+      "translation": [
+        "Salvia di prato"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #26211E"
+      ],
+      "source": [
+        "Leinen"
+      ],
+      "translation": [
+        "Lino"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9 pt kursiv #FFFFFF"
+      ],
+      "source": [
+        "Abendsee"
+      ],
+      "translation": [
+        "Lago di sera"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Logo Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 9 pt fett Sperrung 80 #26211E"
+      ],
+      "source": [
+        "FARBWERK STEINER"
+      ],
+      "translation": [
+        "COLORI RUSCA"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Logo Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 7 pt kursiv #26211E"
+      ],
+      "source": [
+        "Malerei · Gipserei · Farbberatung"
+      ],
+      "translation": [
+        "Pittura · Gessatura · Consulenza colori"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 8 pt fett Sperrung 200 #B5654E"
+      ],
+      "source": [
+        "FARBKOLLEKTION [YYYY]"
+      ],
+      "translation": [
+        "COLLEZIONE COLORI [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne ExtraBold 30 pt Sperrung -20 #26211E"
+      ],
+      "source": [
+        "Warme Erde"
+      ],
+      "translation": [
+        "Terra calda"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Einleitung",
+      "info": "Mengentext 150×22 mm",
+      "runs": [
+        "Newsreader 10 pt #6F6660"
+      ],
+      "source": [
+        "Sechzehn ruhige, mineralische Töne für Wohnräume, die gut tun: Terrakotta, Salbei, Sand und Nachtblau – alle miteinander kombinierbar und in matter Kalk- oder Silikatfarbe erhältlich."
+      ],
+      "translation": [
+        "Sedici tonalità calme e minerali per ambienti in cui si sta bene: terracotta, salvia, sabbia e blu notte – tutte combinabili tra loro e disponibili in pittura opaca alla calce o ai silicati."
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kollektion",
+      "object": "Fuss",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 8.4 pt kursiv #6F6660"
+      ],
+      "source": [
+        "Farbmuster und Beratung bei uns im Geschäft · farbwerk-steiner.ch"
+      ],
+      "translation": [
+        "Campioni e consulenza nel nostro negozio · colori-rusca.ch"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne ExtraBold 18 pt #26211E"
+      ],
+      "source": [
+        "Die Farbtöne"
+      ],
+      "translation": [
+        "Le tinte"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Legende",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 8 pt kursiv #6F6660"
+      ],
+      "source": [
+        "HBW = Hellbezugswert"
+      ],
+      "translation": [
+        "VRL = valore di riflessione luminosa"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 7 pt fett Sperrung 200 #6F6660"
+      ],
+      "source": [
+        "TERRAKOTTA"
+      ],
+      "translation": [
+        "TERRACOTTA"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "FW 101"
+      ],
+      "translation": [
+        "CR 101"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Ziegelstaub"
+      ],
+      "translation": [
+        "Cotto antico"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 27"
+      ],
+      "translation": [
+        "VRL 27"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "FW 102"
+      ],
+      "translation": [
+        "CR 102"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Rostrose"
+      ],
+      "translation": [
+        "Rosa ruggine"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 20"
+      ],
+      "translation": [
+        "VRL 20"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 103"
+      ],
+      "translation": [
+        "CR 103"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Lehmhaus"
+      ],
+      "translation": [
+        "Terra cruda"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 44"
+      ],
+      "translation": [
+        "VRL 44"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 104"
+      ],
+      "translation": [
+        "CR 104"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Muschelsand"
+      ],
+      "translation": [
+        "Conchiglia"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 69"
+      ],
+      "translation": [
+        "VRL 69"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 7 pt fett Sperrung 200 #6F6660"
+      ],
+      "source": [
+        "SALBEI"
+      ],
+      "translation": [
+        "SALVIA"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "FW 105"
+      ],
+      "translation": [
+        "CR 105"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Wiesensalbei"
+      ],
+      "translation": [
+        "Salvia di prato"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 32"
+      ],
+      "translation": [
+        "VRL 32"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "FW 106"
+      ],
+      "translation": [
+        "CR 106"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Olivhain"
+      ],
+      "translation": [
+        "Uliveto"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 19"
+      ],
+      "translation": [
+        "VRL 19"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 107"
+      ],
+      "translation": [
+        "CR 107"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Eukalyptus"
+      ],
+      "translation": [
+        "Eucalipto"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 50"
+      ],
+      "translation": [
+        "VRL 50"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 108"
+      ],
+      "translation": [
+        "CR 108"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Morgentau"
+      ],
+      "translation": [
+        "Rugiada"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 75"
+      ],
+      "translation": [
+        "VRL 75"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 7 pt fett Sperrung 200 #6F6660"
+      ],
+      "source": [
+        "SAND"
+      ],
+      "translation": [
+        "SABBIA"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 109"
+      ],
+      "translation": [
+        "CR 109"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Dünengras"
+      ],
+      "translation": [
+        "Erba di duna"
+      ]
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 47"
+      ],
+      "translation": [
+        "VRL 47"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 110"
+      ],
+      "translation": [
+        "CR 110"
+      ]
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Leinen"
+      ],
+      "translation": [
+        "Lino"
+      ]
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 64"
+      ],
+      "translation": [
+        "VRL 64"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 111"
+      ],
+      "translation": [
+        "CR 111"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Kalkstein"
+      ],
+      "translation": [
+        "Calcare"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 76"
+      ],
+      "translation": [
+        "VRL 76"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 112"
+      ],
+      "translation": [
+        "CR 112"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Haferflocke"
+      ],
+      "translation": [
+        "Fiocco d’avena"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 86"
+      ],
+      "translation": [
+        "VRL 86"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Familie",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 7 pt fett Sperrung 200 #6F6660"
+      ],
+      "source": [
+        "NACHTBLAU"
+      ],
+      "translation": [
+        "BLU NOTTE"
+      ]
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "FW 113"
+      ],
+      "translation": [
+        "CR 113"
+      ]
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Abendsee"
+      ],
+      "translation": [
+        "Lago di sera"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 8"
+      ],
+      "translation": [
+        "VRL 8"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #FFFFFF"
+      ],
+      "source": [
+        "FW 114"
+      ],
+      "translation": [
+        "CR 114"
+      ]
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Schieferblau"
+      ],
+      "translation": [
+        "Blu ardesia"
+      ]
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 17"
+      ],
+      "translation": [
+        "VRL 17"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 115"
+      ],
+      "translation": [
+        "CR 115"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Taubenblau"
+      ],
+      "translation": [
+        "Blu colomba"
+      ]
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 37"
+      ],
+      "translation": [
+        "VRL 37"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbnummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne SemiBold 6.6 pt Sperrung 60 #26211E"
+      ],
+      "source": [
+        "FW 116"
+      ],
+      "translation": [
+        "CR 116"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Farbname",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 9.6 pt kursiv #26211E"
+      ],
+      "source": [
+        "Nebelgrau"
+      ],
+      "translation": [
+        "Grigio nebbia"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hellbezugswert",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 6.2 pt #6F6660"
+      ],
+      "source": [
+        "HBW 63"
+      ],
+      "translation": [
+        "VRL 63"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Tipps Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Syne 11 pt fett #26211E"
+      ],
+      "source": [
+        "Drei Tipps vom Maler"
+      ],
+      "translation": [
+        "Tre consigli dell’imbianchino"
+      ]
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Tipp",
+      "info": "Mengentext 48×16 mm",
+      "runs": [
+        "Newsreader 8.6 pt #6F6660"
+      ],
+      "source": [
+        "Grosse Muster an zwei Wände halten – morgens und abends ansehen."
+      ],
+      "translation": [
+        "Tenere grandi campioni su due pareti – osservarli di mattina e di sera."
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Tipp",
+      "info": "Mengentext 48×16 mm",
+      "runs": [
+        "Newsreader 8.6 pt #6F6660"
+      ],
+      "source": [
+        "Dunkle Töne wirken an der Fensterwand heller als gegenüber."
+      ],
+      "translation": [
+        "I toni scuri sembrano più chiari sulla parete della finestra che di fronte."
+      ]
+    },
+    {
+      "key": "text/104/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Tipp",
+      "info": "Mengentext 48×16 mm",
+      "runs": [
+        "Newsreader 8.6 pt #6F6660"
+      ],
+      "source": [
+        "Decken einen Hauch heller als die Wände streichen."
+      ],
+      "translation": [
+        "Dipingere i soffitti un tocco più chiari delle pareti."
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 7.6 pt #6F6660"
+      ],
+      "source": [
+        "Farbwerk Steiner GmbH · Mühlegasse 5 · 8998 Lindenegg · 052 555 30 66"
+      ],
+      "translation": [
+        "Colori Rusca Sagl · Vicolo del Mulino 5 · 6855 Stabio · 091 555 30 66"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Farbmuster",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 7.6 pt kursiv #6F6660"
+      ],
+      "source": [
+        "Druckfarben können vom Original abweichen."
+      ],
+      "translation": [
+        "I colori stampati possono differire dall’originale."
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Kollektion",
+      "kind": "name",
+      "page": 1,
+      "source": "Kollektion",
+      "translation": "Collezione",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/farbe-raum",
+      "kind": "name",
+      "page": 1,
+      "source": "farbe-raum",
+      "translation": "colore-stanza",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Farbstreifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbstreifen",
+      "translation": "Striscia colore",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Farbname",
+      "kind": "name",
+      "page": 1,
+      "source": "Farbname",
+      "translation": "Nome tinta",
+      "info": "Text (21×)"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Streifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifen",
+      "translation": "Striscia",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Logo Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Name",
+      "translation": "Nome logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Logo Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Zusatz",
+      "translation": "Sottotitolo logo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fuss",
+      "kind": "name",
+      "page": 1,
+      "source": "Fuss",
+      "translation": "Piede",
+      "info": "Text"
+    },
+    {
+      "key": "name/Farbmuster",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbmuster",
+      "translation": "Campioni",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Legende",
+      "kind": "name",
+      "page": 2,
+      "source": "Legende",
+      "translation": "Legenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Familie",
+      "kind": "name",
+      "page": 2,
+      "source": "Familie",
+      "translation": "Famiglia",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Muster Ziegelstaub",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Ziegelstaub",
+      "translation": "Campione Cotto antico",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Farbnummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Farbnummer",
+      "translation": "Numero tinta",
+      "info": "Text (16×)"
+    },
+    {
+      "key": "name/Hellbezugswert",
+      "kind": "name",
+      "page": 2,
+      "source": "Hellbezugswert",
+      "translation": "VRL",
+      "info": "Text (16×)"
+    },
+    {
+      "key": "name/Muster Rostrose",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Rostrose",
+      "translation": "Campione Rosa ruggine",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Lehmhaus",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Lehmhaus",
+      "translation": "Campione Terra cruda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Muschelsand",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Muschelsand",
+      "translation": "Campione Conchiglia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Wiesensalbei",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Wiesensalbei",
+      "translation": "Campione Salvia di prato",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Olivhain",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Olivhain",
+      "translation": "Campione Uliveto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Eukalyptus",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Eukalyptus",
+      "translation": "Campione Eucalipto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Morgentau",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Morgentau",
+      "translation": "Campione Rugiada",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Dünengras",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Dünengras",
+      "translation": "Campione Erba di duna",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Leinen",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Leinen",
+      "translation": "Campione Lino",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Kalkstein",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Kalkstein",
+      "translation": "Campione Calcare",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Haferflocke",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Haferflocke",
+      "translation": "Campione Fiocco d’avena",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Abendsee",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Abendsee",
+      "translation": "Campione Lago di sera",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Schieferblau",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Schieferblau",
+      "translation": "Campione Blu ardesia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Taubenblau",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Taubenblau",
+      "translation": "Campione Blu colomba",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Muster Nebelgrau",
+      "kind": "name",
+      "page": 2,
+      "source": "Muster Nebelgrau",
+      "translation": "Campione Grigio nebbia",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/farbe-rolle",
+      "kind": "name",
+      "page": 2,
+      "source": "farbe-rolle",
+      "translation": "colore-rullo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Tipps Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipps Titel",
+      "translation": "Titolo consigli",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tipp Nr",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipp Nr",
+      "translation": "Consiglio n.",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Tipp",
+      "kind": "name",
+      "page": 2,
+      "source": "Tipp",
+      "translation": "Consiglio",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text"
+    }
+  ]
+}

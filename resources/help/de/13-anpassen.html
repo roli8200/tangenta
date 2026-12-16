@@ -15,8 +15,9 @@ a { color: #1f5fae; }
 </style></head>
 <body>
 <h1 id="anpassen"><a name="anpassen"></a>Anpassen</h1>
-<p>TANGENTA lässt sich an Ihre Arbeitsweise anpassen: Einstellungen im Dialog Optionen, eigene Symbolleisten, eigene Tastenkürzel, die Sprache der Oberfläche und die Grösse von Symbolen und Leisten.</p>
+<p>TANGENTA lässt sich an Ihre Arbeitsweise anpassen: Einstellungen im Dialog Optionen, eigene Symbolleisten, eigene Tastenkürzel, die Sprache der Oberfläche, ein helles oder dunkles Farbschema und die Grösse von Symbolen und Leisten.</p>
 <h2 id="dlg-options"><a name="dlg-options"></a>Der Dialog Optionen</h2>
+<p>Jede Seite des Dialogs mit allen Feldern beschreibt das Kapitel <a href="20-optionen.html">Optionen im Einzelnen</a>; <code>F1</code> und <strong>?</strong> springen dorthin.</p>
 <p>Öffnen Sie <strong>Extras &gt; Optionen …</strong> (<code>Strg+J</code>). Links steht ein Baum mit den Seiten, rechts die gewählte Seite mit blauem Titel. Unten stehen die Schaltflächen OK, Abbrechen und Hilfe.</p>
 <ul>
 <li><strong>OK</strong> übernimmt alle Änderungen, <strong>Abbrechen</strong> verwirft sie.</li>
@@ -36,7 +37,7 @@ a { color: #1f5fae; }
 <tbody>
 <tr>
 <td>Allgemein</td>
-<td>Verhalten beim Start, Dialogfeld 'Neue Dokumente', Anzahl der Rückgängig-Schritte, Sprache (Language), Dialogfelder zentrieren, Suche nach neuen Versionen beim Start</td>
+<td>Verhalten beim Start, Dialogfeld 'Neue Dokumente', Anzahl der Rückgängig-Schritte, Sprache (Language), Farbschema (hell oder dunkel), Dialogfelder zentrieren, Suche nach neuen Versionen beim Start</td>
 </tr>
 <tr>
 <td>Anzeige</td>
@@ -119,7 +120,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td>Etikett</td>
-<td>normales Papier oder Etikettenbogen</td>
+<td>normales Papier oder Etikettenbogen (siehe <a href="12-dateien.html#labels">Etiketten</a>)</td>
 </tr>
 <tr>
 <td>Hintergrund</td>
@@ -167,6 +168,10 @@ a { color: #1f5fae; }
 <td>Vorschaumethode der Bitmap-Effekte, zuletzt verwendete Werte</td>
 </tr>
 <tr>
+<td>QR-Rechnung</td>
+<td>Zahlungsempfänger (Konto und Adresse) für die Schweizer QR-Rechnung, Währung und Sprache neuer QR-Rechnungen (siehe <a href="#dlg-options-qrbill">unten</a>)</td>
+</tr>
+<tr>
 <td>Filter</td>
 <td>unterstützte Bildformate; Unterseite Verknüpfen (Dateitypen mit TANGENTA verknüpfen, unter Windows)</td>
 </tr>
@@ -188,6 +193,53 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
+<h3 id="dlg-options-qrbill"><a name="dlg-options-qrbill"></a>QR-Rechnung</h3>
+<p>Die Seite <strong>Global &gt; QR-Rechnung</strong> enthält die Angaben, die eine Schweizer QR-Rechnung über Sie als Zahlungsempfänger braucht. Sie gelten für jede QR-Rechnung mit <strong>Zahlungsempfänger aus den Optionen</strong> – neu eingefügte und die aus Vorlagen wie <strong>Rechnung und Offerte (mit QR-Zahlteil)</strong>. Wie die QR-Rechnung selbst funktioniert, steht unter <a href="07-effekte.html#dlg-qrbill">Schweizer QR-Rechnung</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Konto (IBAN oder QR-IBAN):</strong></td>
+<td>IBAN aus der Schweiz oder Liechtenstein, 21 Zeichen; mit oder ohne Leerzeichen getippt, beim Verlassen des Felds in Viererblöcken</td>
+</tr>
+<tr>
+<td><strong>Name:</strong></td>
+<td>Inhaber des Kontos (Firma oder Name), höchstens 70 Zeichen</td>
+</tr>
+<tr>
+<td><strong>Strasse und Hausnummer:</strong></td>
+<td>getrennt, wie seit November 2025 vorgeschrieben (strukturierte Adresse)</td>
+</tr>
+<tr>
+<td><strong>PLZ und Ort:</strong></td>
+<td>Postleitzahl ohne Landeskennzeichen (8000, nicht CH-8000), Ort höchstens 35 Zeichen</td>
+</tr>
+<tr>
+<td><strong>Land:</strong></td>
+<td>zweistelliger Code, z. B. CH, LI oder DE (Vorgabe CH)</td>
+</tr>
+<tr>
+<td><strong>Währung:</strong></td>
+<td>CHF oder EUR für neu eingefügte QR-Rechnungen</td>
+</tr>
+<tr>
+<td><strong>Sprache des Zahlteils:</strong></td>
+<td><strong>Sprache der Seite</strong> oder fest Deutsch, Französisch, Italienisch, Englisch, Rätoromanisch – für neu eingefügte QR-Rechnungen</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA prüft beim Tippen mit denselben Regeln wie die QR-Rechnung: Ein falsches oder fehlendes Feld bekommt einen roten Rahmen, die Gründe stehen darunter (zum Beispiel «Die Prüfziffer der IBAN stimmt nicht»). «✔ Vollständig und gültig» heisst, alles passt. Bei einer <strong>QR-IBAN</strong> erscheint ein Hinweis: Rechnungen damit brauchen eine QR-Referenz und die Währung CHF; neue QR-Rechnungen stellen die Referenzart deshalb gleich auf QR-Referenz.</p>
+<ul>
+<li>Die Angaben gelten erst mit <strong>OK</strong>. Danach folgen alle QR-Rechnungen mit <strong>Zahlungsempfänger aus den Optionen</strong> sofort, auch in offenen Dokumenten.</li>
+<li>Sie bleiben lokal bei Ihrem Benutzer. Gespeicherte Dokumente enthalten eine Kopie, damit ein anderer Rechner ohne eigene Angaben dieselbe Rechnung zeigt; hat er eigene, gelten dort diese.</li>
+<li>Bestehende QR-Rechnungen behalten Währung und Sprache; diese beiden Vorgaben gelten nur beim Einfügen.</li>
+<li>Der Knopf <strong>In den Optionen speichern</strong> im Dialog der QR-Rechnung füllt diese Seite ebenfalls aus.</li>
+</ul>
 <h2 id="dlg-customize-toolbars"><a name="dlg-customize-toolbars"></a>Eigene Symbolleisten</h2>
 <p>Legen Sie häufig benutzte Befehle auf eigene Symbolleisten. Jeder Befehl aus den Menüs lässt sich dort ablegen, auch Werkzeuge.</p>
 <p><a href="https://www.youtube.com/watch?v=Gho-_xoUqXM">Video: TANGENTA Grundlagen für Einsteiger – alle wichtigen Werkzeuge in einem Kurs</a></p>
@@ -259,6 +311,38 @@ a { color: #1f5fae; }
 <blockquote>
 <p><strong>Tipp:</strong> Die Sprache der Rechtschreibprüfung ist davon unabhängig. Sie steht unter <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Text &gt; Blitzkorrektur</strong> im Feld «Sprache:».</p>
 </blockquote>
+<h2 id="color-scheme"><a name="color-scheme"></a>Farbschema: hell oder dunkel</h2>
+<p>TANGENTA kann seine Oberfläche hell (wie bisher) oder dunkel zeigen. Dunkel schont bei wenig Licht die Augen und lässt die Zeichnung stärker hervortreten.</p>
+<ol>
+<li>Öffnen Sie <strong>Extras &gt; Optionen &gt; Arbeitsbereich &gt; Allgemein</strong>.</li>
+<li>Wählen Sie im Feld «Farbschema:» eine der Möglichkeiten:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Eintrag</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wie System</td>
+<td>folgt der Einstellung des Betriebssystems (unter Windows: <strong>Einstellungen &gt; Personalisierung &gt; Farben &gt; Standard-App-Modus</strong>) und wechselt mit, wenn Sie diese ändern</td>
+</tr>
+<tr>
+<td>Hell</td>
+<td>helle Oberfläche (Vorgabe)</td>
+</tr>
+<tr>
+<td>Dunkel</td>
+<td>dunkle Menüs, Leisten, Andockfenster, Dialoge, Hilfe und Titelleisten; die Fläche um die Seite wird dunkelgrau</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>Klicken Sie auf OK. Das Farbschema wechselt sofort, ohne Neustart.</li>
+</ol>
+<p>Die Seite und alles, was Sie zeichnen, behalten im dunklen Schema ihre echten Farben: Eine weisse Seite bleibt weiss, Vorschaubilder in den Dialogen zeigen die Zeichnung wie auf dem Papier. Symbole werden im dunklen Schema hell gezeichnet, damit sie auf den dunklen Leisten gut sichtbar sind. Schrift hat in beiden Schemen genug Kontrast zu ihrem Hintergrund (mindestens 4,5:1).</p>
 <h2 id="gr-sse-der-oberfl-che"><a name="gr-sse-der-oberfl-che"></a>Grösse der Oberfläche</h2>
 <p>Sind Symbole, Leisten und Schrift zu klein oder zu gross, stellen Sie die Grösse unter <strong>Ansicht &gt; Oberflächengrösse</strong> ein:</p>
 <table>

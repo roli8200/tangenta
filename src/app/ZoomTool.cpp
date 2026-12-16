@@ -65,7 +65,7 @@ void PanTool::mouseRelease(QMouseEvent* event, const QPointF&)
 
 void ZoomTool::activate()
 {
-    m_canvas.setCursor(QCursor(icon(QStringLiteral("zoom-in")).pixmap(24), 10, 10));
+    m_canvas.setCursor(QCursor(originalIcon(QStringLiteral("zoom-in")).pixmap(24), 10, 10));
 }
 
 void ZoomTool::mousePress(QMouseEvent* event, const QPointF&)

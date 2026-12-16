@@ -1,9 +1,9 @@
 [
  {
-  "datei": "Broschueren/Prospekt-Ferienwohnung.vte",
+  "datei": "de/Broschüren/Prospekt-Ferienwohnung.vte",
   "titel_de": "Ferienwohnungs-Prospekt",
   "titel_en": "Holiday apartment brochure",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "A4 quer, 2 Seiten (aussen/innen), gefalzt auf A5 hoch",
   "seiten": 2,
   "schriften": [
@@ -35,7 +35,7 @@
   "quelle": "Vorbild: Gastgeber-Prospekte und Gästemappen für Ferienwohnungen (Lage, Ausstattung, Preise), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Hotel-Zimmerinfo.vte",
+  "datei": "de/Flyer/Hotel-Zimmerinfo.vte",
   "titel_de": "Hotel-Zimmerinfo",
   "titel_en": "Hotel room information sheet",
   "kategorie": "Flyer",
@@ -60,7 +60,7 @@
   "quelle": "Vorbild: Gäste-Information A–Z im Hotelzimmer (Frühstück, WLAN, Check-out, Notfall), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Wanderflyer-Seeli-Weg.vte",
+  "datei": "de/Flyer/Wanderflyer-Seeli-Weg.vte",
   "titel_de": "Wanderflyer mit Routenskizze",
   "titel_en": "Hiking flyer with route map",
   "kategorie": "Flyer",
@@ -80,7 +80,7 @@
   "quelle": "Vorbild: Wanderflyer von Tourismusorten (Routenskizze, Höhenprofil, Eckdaten), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Ausstellungsplakat-Museum-Glas.vte",
+  "datei": "de/Plakate/Ausstellungsplakat-Museum-Glas.vte",
   "titel_de": "Museums-Ausstellungsplakat",
   "titel_en": "Museum exhibition poster",
   "kategorie": "Plakate",
@@ -100,10 +100,10 @@
   "quelle": "Vorbild: Ausstellungsplakate im Stil der Schweizer Typografie (Raster, Grotesk), eigene Gestaltung"
  },
  {
-  "datei": "Broschueren/Programmheft-Chorkonzert.vte",
+  "datei": "de/Broschüren/Programmheft-Chorkonzert.vte",
   "titel_de": "Programmheft Chorkonzert (4 Seiten)",
   "titel_en": "Concert programme booklet (4 pages)",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "A5 hoch, 4 Seiten",
   "seiten": 4,
   "schriften": [
@@ -125,7 +125,7 @@
   "quelle": "Vorbild: Konzert-Programmhefte (Werkfolge, Mitwirkende, Dank), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Kinoplakat-Nebelsee.vte",
+  "datei": "de/Plakate/Kinoplakat-Nebelsee.vte",
   "titel_de": "Kino-/Filmplakat",
   "titel_en": "Film poster",
   "kategorie": "Plakate",
@@ -145,7 +145,7 @@
   "quelle": "Vorbild: Kinoplakate mit Billing-Block in schmaler Grotesk, eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Festivalplakat-Lineup.vte",
+  "datei": "de/Plakate/Festivalplakat-Lineup.vte",
   "titel_de": "Festival-Lineup-Plakat",
   "titel_en": "Festival line-up poster",
   "kategorie": "Plakate",
@@ -165,7 +165,7 @@
   "quelle": "Vorbild: Open-Air-Lineup-Plakate (Headliner oben, Stufen nach Grösse, Tagesspalten), eigene Gestaltung"
  },
  {
-  "datei": "Plakate/Vortragsabend-Sterne.vte",
+  "datei": "de/Plakate/Vortragsabend-Sterne.vte",
   "titel_de": "Vortragsabend",
   "titel_en": "Lecture evening poster",
   "kategorie": "Plakate",
@@ -185,10 +185,10 @@
   "quelle": "Vorbild: Veranstaltungsplakate von Volkshochschulen/Kulturvereinen, eigene Gestaltung"
  },
  {
-  "datei": "Broschueren/Gemeindebrief-Kirchgemeinde.vte",
+  "datei": "de/Broschüren/Gemeindebrief-Kirchgemeinde.vte",
   "titel_de": "Pfarrblatt / Gemeindebrief",
   "titel_en": "Parish newsletter",
-  "kategorie": "Broschueren",
+  "kategorie": "Broschüren",
   "format": "A4 hoch, 2 Seiten",
   "seiten": 2,
   "schriften": [
@@ -210,7 +210,7 @@
   "quelle": "Vorbild: Gemeindebriefe (Gottesdienstplan, Wort zum Monat, Anlässe, Kontakte; Gemeindebrief-Kritiken), eigene Gestaltung"
  },
  {
-  "datei": "Flyer/Flyer-Stadtfuehrung.vte",
+  "datei": "de/Flyer/Flyer-Stadtfuehrung.vte",
   "titel_de": "Stadtführung-Flyer",
   "titel_en": "Guided city tour flyer",
   "kategorie": "Flyer",
@@ -230,7 +230,7 @@
   "quelle": "Vorbild: Flyer für öffentliche Altstadtführungen (Plan mit Stationen, Termine, Preise), eigene Gestaltung"
  },
  {
-  "datei": "Einladungen/Einladung-Vernissage.vte",
+  "datei": "de/Einladungen/Einladung-Vernissage.vte",
   "titel_de": "Vernissage-Einladung",
   "titel_en": "Art opening invitation",
   "kategorie": "Einladungen",
@@ -250,7 +250,7 @@
   "quelle": "Vorbild: Galerie-Einladungskarten (Werkabbildung, viel Weissraum), eigene Gestaltung"
  },
  {
-  "datei": "Kalender/Kulturkalender-Monat.vte",
+  "datei": "de/Kalender/Kulturkalender-Monat.vte",
   "titel_de": "Kulturkalender (Monatsübersicht)",
   "titel_en": "Monthly culture calendar",
   "kategorie": "Kalender",

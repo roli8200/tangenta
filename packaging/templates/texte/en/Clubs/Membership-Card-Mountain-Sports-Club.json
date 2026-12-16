@@ -1,0 +1,577 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Verein/Mitgliederausweis-Bergsport.vte",
+  "sourceHash": "589740f13693c4a7",
+  "language": "en",
+  "title": {
+    "source": "Mitgliederausweis Bergsportverein",
+    "translation": "Membership card"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 5.6 pt fett Sperrung 90 #FFFFFF"
+      ],
+      "source": [
+        "BERGSPORTVEREIN GÄMSSTOCK"
+      ],
+      "translation": [
+        "GÄMSSTOCK MOUNTAIN SPORTS CLUB"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Ausweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 5.4 pt Sperrung 120 #7FC4E8"
+      ],
+      "source": [
+        "MITGLIEDERAUSWEIS"
+      ],
+      "translation": [
+        "MEMBERSHIP CARD"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 15 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Selina Imhof"
+      ],
+      "translation": [
+        "Selina Imhof"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 6.6 pt #D6E2EC"
+      ],
+      "source": [
+        "Aktivmitglied · Sektion Talwil"
+      ],
+      "translation": [
+        "Active member · Talwil section"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Nummer Bezeichnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 3.8 pt #7FC4E8"
+      ],
+      "source": [
+        "MITGLIED-NR."
+      ],
+      "translation": [
+        "MEMBER NO."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Nummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 6.2 pt fett #FFFFFF"
+      ],
+      "source": [
+        "GS-2417-086"
+      ],
+      "translation": [
+        "GS-2417-086"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Gültig Bezeichnung",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 3.8 pt #0E1B2A"
+      ],
+      "source": [
+        "GÜLTIG"
+      ],
+      "translation": [
+        "VALID"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 5.6 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Gämsstock · Bergsport seit 1908"
+      ],
+      "translation": [
+        "Gämsstock · mountain sports since 1908"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Vorteile Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 4.6 pt Sperrung 80 #5B6877"
+      ],
+      "source": [
+        "IHRE VORTEILE"
+      ],
+      "translation": [
+        "YOUR BENEFITS"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Vorteile",
+      "info": "Mengentext 50×18 mm",
+      "runs": [
+        "Space Grotesk 6.1 pt #0E1B2A"
+      ],
+      "source": [
+        "10 % Rabatt in den Vereinshütten"
+      ],
+      "translation": [
+        "10% off in the club huts"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Vorteile",
+      "info": "Mengentext 50×18 mm",
+      "runs": [
+        "Space Grotesk 6.1 pt #0E1B2A"
+      ],
+      "source": [
+        "Touren- und Kursprogramm mit Leitern"
+      ],
+      "translation": [
+        "Guided tours and courses"
+      ]
+    },
+    {
+      "key": "text/27/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Vorteile",
+      "info": "Mengentext 50×18 mm",
+      "runs": [
+        "Space Grotesk 6.1 pt #0E1B2A"
+      ],
+      "source": [
+        "Vereinsheft «Gratwanderung» 4× im Jahr"
+      ],
+      "translation": [
+        "Club magazine “Ridgeline” 4× a year"
+      ]
+    },
+    {
+      "key": "text/27/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Vorteile",
+      "info": "Mengentext 50×18 mm",
+      "runs": [
+        "Space Grotesk 6.1 pt #0E1B2A"
+      ],
+      "source": [
+        "Materialausleihe im Vereinslokal"
+      ],
+      "translation": [
+        "Equipment loan at the clubhouse"
+      ]
+    },
+    {
+      "key": "qr/28/url",
+      "kind": "code",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "QR-Code",
+      "info": "QR-Code (url): url",
+      "source": "https://gaemsstock-bergsport.ch/mitglied",
+      "translation": "https://gaemsstock-bergsport.ch/member"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 3.6 pt #5B6877"
+      ],
+      "source": [
+        "gaemsstock-bergsport.ch"
+      ],
+      "translation": [
+        "gaemsstock-bergsport.ch"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Unterschrift Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 4.6 pt #5B6877"
+      ],
+      "source": [
+        "Unterschrift Mitglied"
+      ],
+      "translation": [
+        "Member’s signature"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Notruf Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Mono 4 pt fett Sperrung 60 #C0392B"
+      ],
+      "source": [
+        "NOTRUF"
+      ],
+      "translation": [
+        "EMERGENCY"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Notruf Nummern",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 5.6 pt fett #0E1B2A"
+      ],
+      "source": [
+        "144 · Bergrettung 1414"
+      ],
+      "translation": [
+        "144 · Mountain rescue 1414"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Front",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Foto Grat",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Grat",
+      "translation": "Ridge photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Gipfel",
+      "kind": "name",
+      "page": 1,
+      "source": "Gipfel",
+      "translation": "Peak",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Schneekappe",
+      "kind": "name",
+      "page": 1,
+      "source": "Schneekappe",
+      "translation": "Snowcap",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Club",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausweis",
+      "translation": "Card",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kategorie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie",
+      "translation": "Category",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Nummer",
+      "translation": "Number box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Nummer Bezeichnung",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Bezeichnung",
+      "translation": "Number label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Gültig",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Gültig",
+      "translation": "Validity box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Gültig Bezeichnung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gültig Bezeichnung",
+      "translation": "Validity label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gültig Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Gültig Jahr",
+      "translation": "Validity year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Back",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 2,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfband",
+      "translation": "Header band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Akzent",
+      "kind": "name",
+      "page": 2,
+      "source": "Akzent",
+      "translation": "Accent",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopf",
+      "translation": "Header",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteile Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorteile Titel",
+      "translation": "Benefits title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorteile",
+      "kind": "name",
+      "page": 2,
+      "source": "Vorteile",
+      "translation": "Benefits",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR-Code",
+      "kind": "name",
+      "page": 2,
+      "source": "QR-Code",
+      "translation": "QR code",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Webseite",
+      "translation": "Website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Unterschrift",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Unterschrift",
+      "translation": "Signature line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Unterschrift Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Unterschrift Text",
+      "translation": "Signature label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Notruf",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Notruf",
+      "translation": "Emergency box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Notruf Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Notruf Titel",
+      "translation": "Emergency title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notruf Nummern",
+      "kind": "name",
+      "page": 2,
+      "source": "Notruf Nummern",
+      "translation": "Emergency numbers",
+      "info": "Text"
+    }
+  ]
+}

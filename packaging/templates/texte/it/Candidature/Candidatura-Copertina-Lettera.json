@@ -1,0 +1,929 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Bewerbung-Deckblatt-Motivationsschreiben.vte",
+ "sourceHash": "8375a2d2ef308e44",
+ "language": "it",
+ "title": {
+  "source": "Bewerbungsset Deckblatt und Motivationsschreiben",
+  "translation": "Candidatura – Copertina e lettera di motivazione"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 9 pt fett Sperrung 320 #b5703f"
+   ],
+   "source": [
+    "BEWERBUNG"
+   ],
+   "translation": [
+    "CANDIDATURA"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Bewerbung als",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 12 pt #26302d"
+   ],
+   "source": [
+    "als"
+   ],
+   "translation": [
+    "per il posto di"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Stelle",
+   "info": "Mengentext 72×40 mm",
+   "runs": [
+    "Fraunces 23 pt #1e3b34"
+   ],
+   "source": [
+    "Projektleiterin Kommunikation"
+   ],
+   "translation": [
+    "Responsabile di progetto comunicazione"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Arbeitgeber",
+   "info": "Mengentext 70×20 mm",
+   "runs": [
+    "Figtree 11.5 pt #26302d"
+   ],
+   "source": [
+    "bei der Stiftung Kulturraum Seeberg"
+   ],
+   "translation": [
+    "presso la Fondazione Spazio cultura di Bellinzona"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Fraunces 30 pt #1e3b34"
+   ],
+   "source": [
+    "Nadia Keller"
+   ],
+   "translation": [
+    "Nadia Moretti"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Kontakt",
+   "info": "Mengentext 74×40 mm",
+   "runs": [
+    "Figtree 9.4 pt #26302d"
+   ],
+   "source": [
+    "Seestrasse 41"
+   ],
+   "translation": [
+    "Via al Lago 41"
+   ],
+   "style": "Kontaktzeile"
+  },
+  {
+   "key": "text/12/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Kontakt",
+   "info": "Mengentext 74×40 mm",
+   "runs": [
+    "Figtree 9.4 pt #26302d"
+   ],
+   "source": [
+    "8634 Talbrunn"
+   ],
+   "translation": [
+    "6600 Locarno"
+   ],
+   "style": "Kontaktzeile"
+  },
+  {
+   "key": "text/12/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Kontakt",
+   "info": "Mengentext 74×40 mm",
+   "runs": [
+    "Figtree 9.4 pt #26302d"
+   ],
+   "source": [
+    "079 318 56 02"
+   ],
+   "translation": [
+    "079 318 56 02"
+   ],
+   "style": "Kontaktzeile"
+  },
+  {
+   "key": "text/12/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Kontakt",
+   "info": "Mengentext 74×40 mm",
+   "runs": [
+    "Figtree 9.4 pt #26302d"
+   ],
+   "source": [
+    "nadia.keller@beispielpost.ch"
+   ],
+   "translation": [
+    "nadia.moretti@esempio-posta.ch"
+   ],
+   "style": "Kontaktzeile"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Eintritt",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 9.4 pt fett #b5703f"
+   ],
+   "source": [
+    "Eintritt nach Vereinbarung"
+   ],
+   "translation": [
+    "Entrata in servizio da concordare"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Titel Beilagen",
+   "info": "Grafiktext",
+   "runs": [
+    "Fraunces 19 pt #f4eee2"
+   ],
+   "source": [
+    "Beilagen"
+   ],
+   "translation": [
+    "Allegati"
+   ]
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Beilage",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10.5 pt #f4eee2"
+   ],
+   "source": [
+    "Motivationsschreiben"
+   ],
+   "translation": [
+    "Lettera di motivazione"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Beilage",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10.5 pt #f4eee2"
+   ],
+   "source": [
+    "Lebenslauf"
+   ],
+   "translation": [
+    "Curriculum vitae"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Beilage",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10.5 pt #f4eee2"
+   ],
+   "source": [
+    "Arbeitszeugnisse"
+   ],
+   "translation": [
+    "Certificati di lavoro"
+   ]
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Beilage",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10.5 pt #f4eee2"
+   ],
+   "source": [
+    "Diplome und Zertifikate"
+   ],
+   "translation": [
+    "Diplomi e certificati"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Deckblatt",
+   "object": "Beilage",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10.5 pt #f4eee2"
+   ],
+   "source": [
+    "Referenzliste"
+   ],
+   "translation": [
+    "Elenco di referenze"
+   ]
+  },
+  {
+   "key": "text/38/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Fraunces 20 pt #1e3b34"
+   ],
+   "source": [
+    "Nadia Keller"
+   ],
+   "translation": [
+    "Nadia Moretti"
+   ]
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 8.6 pt #6a706c"
+   ],
+   "source": [
+    "Seestrasse 41 · 8634 Talbrunn · 079 318 56 02 · nadia.keller@beispielpost.ch"
+   ],
+   "translation": [
+    "Via al Lago 41 · 6600 Locarno · 079 318 56 02 · nadia.moretti@esempio-posta.ch"
+   ]
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Absenderzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 6.6 pt #6a706c"
+   ],
+   "source": [
+    "Nadia Keller, Seestrasse 41, 8634 Talbrunn"
+   ],
+   "translation": [
+    "Nadia Moretti, Via al Lago 41, 6600 Locarno"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Anschrift",
+   "info": "Mengentext 76×32 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Stiftung Kulturraum Seeberg"
+   ],
+   "translation": [
+    "Fondazione Spazio cultura"
+   ]
+  },
+  {
+   "key": "text/44/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Anschrift",
+   "info": "Mengentext 76×32 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Frau Andrea Lüthi"
+   ],
+   "translation": [
+    "Signora Anna Ferrari"
+   ]
+  },
+  {
+   "key": "text/44/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Anschrift",
+   "info": "Mengentext 76×32 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Leiterin Personal"
+   ],
+   "translation": [
+    "Responsabile del personale"
+   ]
+  },
+  {
+   "key": "text/44/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Anschrift",
+   "info": "Mengentext 76×32 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Bahnhofstrasse 21"
+   ],
+   "translation": [
+    "Viale Stazione 21"
+   ]
+  },
+  {
+   "key": "text/44/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Anschrift",
+   "info": "Mengentext 76×32 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "8805 Seeberg"
+   ],
+   "translation": [
+    "6500 Bellinzona"
+   ]
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Ort und Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Talbrunn, [D]. [MMM] [YYYY]"
+   ],
+   "translation": [
+    "Locarno, [D] [MMM] [YYYY]"
+   ],
+   "placeholders": [
+    "[D]",
+    "[MMM]",
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Betreff",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 11.5 pt fett #1e3b34"
+   ],
+   "source": [
+    "Bewerbung als Projektleiterin Kommunikation (80–100 %)"
+   ],
+   "translation": [
+    "Candidatura: responsabile di progetto comunicazione (80–100%)"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Brieftext",
+   "info": "Mengentext 170×98 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Sehr geehrte Frau Lüthi"
+   ],
+   "translation": [
+    "Gentile signora Ferrari,"
+   ],
+   "style": "Brieftext"
+  },
+  {
+   "key": "text/47/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Brieftext",
+   "info": "Mengentext 170×98 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Mit grossem Interesse habe ich Ihre Ausschreibung für die Stelle als Projektleiterin Kommunikation gelesen. Kultur, Publikum und eine klare Sprache verbinden – das begleitet mich seit meinem Studium. Darum bewerbe ich mich sehr gerne bei Ihnen."
+   ],
+   "translation": [
+    "Ho letto con grande interesse il vostro annuncio per il posto di responsabile di progetto comunicazione. Unire cultura, pubblico e un linguaggio chiaro mi accompagna fin dagli studi: per questo mi candido molto volentieri."
+   ],
+   "style": "Brieftext"
+  },
+  {
+   "key": "text/47/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Brieftext",
+   "info": "Mengentext 170×98 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Seit vier Jahren arbeite ich in der Kommunikation des Museums am Fluss in Talbrunn. Ich betreue Ausstellungskampagnen von der ersten Idee bis zur Medienkonferenz, führe ein kleines Team und arbeite eng mit Gestaltung, Vermittlung und Partnern zusammen. Besonders gerne entwickle ich Angebote, die neue Besuchergruppen erreichen."
+   ],
+   "translation": [
+    "Da quattro anni lavoro nella comunicazione del Museo sul Fiume di Locarno. Seguo le campagne delle mostre dalla prima idea alla conferenza stampa, guido un piccolo team e collaboro da vicino con grafica, mediazione e partner. Mi piace soprattutto sviluppare proposte che raggiungono nuovi visitatori."
+   ],
+   "style": "Brieftext"
+  },
+  {
+   "key": "text/47/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Brieftext",
+   "info": "Mengentext 170×98 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Ihre Stiftung steht für offene Kulturorte und mutige Projekte. Gerne bringe ich meine Erfahrung, meine Freude an guten Geschichten und meine Verlässlichkeit in Ihr Team ein. Über eine Einladung zu einem persönlichen Gespräch freue ich mich."
+   ],
+   "translation": [
+    "La vostra fondazione è sinonimo di luoghi culturali aperti e progetti coraggiosi. Sarei lieta di portare nel vostro team la mia esperienza, la passione per le belle storie e la mia affidabilità. Attendo con piacere un invito a un colloquio."
+   ],
+   "style": "Brieftext"
+  },
+  {
+   "key": "text/47/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Brieftext",
+   "info": "Mengentext 170×98 mm",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Freundliche Grüsse"
+   ],
+   "translation": [
+    "Cordiali saluti"
+   ],
+   "style": "Brieftext"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Name Unterschrift",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 10 pt #26302d"
+   ],
+   "source": [
+    "Nadia Keller"
+   ],
+   "translation": [
+    "Nadia Moretti"
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Motivationsschreiben",
+   "object": "Beilagen",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 8.6 pt #6a706c"
+   ],
+   "source": [
+    "Beilagen: Lebenslauf, Arbeitszeugnisse, Diplome und Zertifikate, Referenzliste"
+   ],
+   "translation": [
+    "Allegati: curriculum vitae, certificati di lavoro, diplomi e certificati, elenco di referenze"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Deckblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Deckblatt",
+   "translation": "Copertina",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Fläche hinter Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche hinter Foto",
+   "translation": "Fondo dietro la foto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Porträt",
+   "kind": "name",
+   "page": 1,
+   "source": "Porträt",
+   "translation": "Ritratto",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Tipo di documento",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bewerbung als",
+   "kind": "name",
+   "page": 1,
+   "source": "Bewerbung als",
+   "translation": "Candidatura per",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stelle",
+   "kind": "name",
+   "page": 1,
+   "source": "Stelle",
+   "translation": "Posto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Arbeitgeber",
+   "kind": "name",
+   "page": 1,
+   "source": "Arbeitgeber",
+   "translation": "Datore di lavoro",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Tratto",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Mittente",
+   "info": "Gruppe, Text (2×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 1,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Eintritt",
+   "kind": "name",
+   "page": 1,
+   "source": "Eintritt",
+   "translation": "Entrata in servizio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Beilagen",
+   "kind": "name",
+   "page": 1,
+   "source": "Beilagen",
+   "translation": "Allegati",
+   "info": "Gruppe, Text (2×)"
+  },
+  {
+   "key": "name/Fläche Beilagen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Beilagen",
+   "translation": "Fondo allegati",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel Beilagen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Beilagen",
+   "translation": "Titolo allegati",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strich Beilagen",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich Beilagen",
+   "translation": "Tratto allegati",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numero",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Beilage",
+   "kind": "name",
+   "page": 1,
+   "source": "Beilage",
+   "translation": "Allegato",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divisore",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Band unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Band unten",
+   "translation": "Fascia inferiore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Motivationsschreiben",
+   "kind": "name",
+   "page": 2,
+   "source": "Motivationsschreiben",
+   "translation": "Lettera di motivazione",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Briefkopf",
+   "kind": "name",
+   "page": 2,
+   "source": "Briefkopf",
+   "translation": "Intestazione",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Briefkopf",
+   "kind": "name",
+   "page": 2,
+   "source": "Fläche Briefkopf",
+   "translation": "Fondo intestazione",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Absenderzeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Absenderzeile",
+   "translation": "Riga mittente",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Absenderzeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Absenderzeile",
+   "translation": "Linea mittente",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Anschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Anschrift",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ort und Datum",
+   "kind": "name",
+   "page": 2,
+   "source": "Ort und Datum",
+   "translation": "Luogo e data",
+   "info": "Text"
+  },
+  {
+   "key": "name/Betreff",
+   "kind": "name",
+   "page": 2,
+   "source": "Betreff",
+   "translation": "Oggetto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Brieftext",
+   "kind": "name",
+   "page": 2,
+   "source": "Brieftext",
+   "translation": "Testo della lettera",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Unterschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie Unterschrift",
+   "translation": "Linea firma",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Name Unterschrift",
+   "kind": "name",
+   "page": 2,
+   "source": "Name Unterschrift",
+   "translation": "Nome firma",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hilfslinien",
+   "kind": "name",
+   "page": 2,
+   "source": "Hilfslinien",
+   "translation": "Guide",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzmarke oben",
+   "kind": "name",
+   "page": 2,
+   "source": "Falzmarke oben",
+   "translation": "Segno di piega alto",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Lochmarke",
+   "kind": "name",
+   "page": 2,
+   "source": "Lochmarke",
+   "translation": "Segno di foratura",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Falzmarke unten",
+   "kind": "name",
+   "page": 2,
+   "source": "Falzmarke unten",
+   "translation": "Segno di piega basso",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Brieftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Brieftext",
+   "translation": "Testo della lettera"
+  },
+  {
+   "key": "style/paragraph/Beilage",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Beilage",
+   "translation": "Allegato"
+  },
+  {
+   "key": "style/paragraph/Kontaktzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kontaktzeile",
+   "translation": "Riga contatto"
+  }
+ ]
+}

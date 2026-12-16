@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Passo dopo passo</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="passo-dopo-passo"><a name="passo-dopo-passo"></a>Passo dopo passo</h1>
+<p>Alcuni compiti richiedono più comandi nell'ordine giusto: stampare un opuscolo, creare un PDF per la tipografia, pubblicare un documento in più lingue. Questo capitolo accompagna attraverso queste procedure dall'inizio alla fine. Ogni procedura indica l'obiettivo, i passaggi con i comandi di menu esatti e gli errori tipici; le singole impostazioni sono spiegate nelle sezioni collegate.</p>
+<h2 id="workflows"><a name="workflows"></a>Panoramica</h2>
+<table>
+<thead>
+<tr>
+<th>Si vuole …</th>
+<th>Procedura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stampare un documento con la propria stampante</td>
+<td><a href="#workflow-print">Stampare con la propria stampante</a></td>
+</tr>
+<tr>
+<td>inviare un PDF a una tipografia</td>
+<td><a href="#workflow-print-pdf">PDF pronto per la stampa per la tipografia</a></td>
+</tr>
+<tr>
+<td>distribuire le pagine su fogli più grandi per la stampa</td>
+<td><a href="#workflow-imposition">Imposizione: quale disposizione per quale scopo</a></td>
+</tr>
+<tr>
+<td>stampare un fascicolo cucito o un opuscolo</td>
+<td><a href="#workflow-booklet">Opuscolo con punto metallico</a></td>
+</tr>
+<tr>
+<td>portare otto pagine su un foglio e piegarlo</td>
+<td><a href="#workflow-signature">Segnatura da 8 pagine</a></td>
+</tr>
+<tr>
+<td>stampare biglietti da visita o etichette</td>
+<td><a href="#workflow-step-repeat">Biglietti da visita ed etichette su un foglio</a></td>
+</tr>
+<tr>
+<td>pubblicare un documento in più lingue</td>
+<td><a href="#workflow-languages">Documenti multilingue</a></td>
+</tr>
+<tr>
+<td>stampare lettere, biglietti o cartellini con nomi diversi</td>
+<td><a href="#workflow-print-merge">Stampa unione</a></td>
+</tr>
+<tr>
+<td>creare un modello per sé o per la ditta</td>
+<td><a href="#workflow-template">Creare e condividere un modello</a></td>
+</tr>
+<tr>
+<td>impaginare un libro, un rapporto o una rivista</td>
+<td><a href="#workflow-book">Libri e documenti lunghi</a></td>
+</tr>
+<tr>
+<td>rimuovere lo sfondo di una foto</td>
+<td><a href="#workflow-cutout">Scontornare un'immagine</a></td>
+</tr>
+<tr>
+<td>trasformare un logo scansionato in vettori</td>
+<td><a href="#workflow-trace">Vettorizzare un logo o uno schizzo</a></td>
+</tr>
+<tr>
+<td>riunire tutti i file per la tipografia o per i colleghi</td>
+<td><a href="#workflow-collect">Raccogliere i file da consegnare</a></td>
+</tr>
+<tr>
+<td>creare immagini per un sito web o per i social media</td>
+<td><a href="#workflow-web">Esportare per il web e i social media</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflow-print"><a name="workflow-print"></a>Stampare con la propria stampante</h2>
+<p>Si vuole stampare un documento con la stampante dell'ufficio o di casa, per intero o solo alcune pagine, su un lato o fronte/retro.</p>
+<ol>
+<li>Controllare le pagine con <strong>File &gt; Anteprima di stampa …</strong>. L'anteprima mostra ogni pagina così come finirà sulla carta.</li>
+<li>Scegliere <strong>File &gt; Stampa …</strong> (<code>Ctrl+P</code>). Si apre la finestra di dialogo di stampa del sistema.</li>
+<li>Scegliere la stampante e, nell'intervallo di pagine, <strong>tutte le pagine</strong>, la <strong>pagina corrente</strong> oppure un intervallo da … a ….</li>
+<li><strong>Fronte/retro:</strong> attivare la stampa fronte/retro nelle impostazioni della stampante (nella finestra di dialogo di stampa di solito sotto «Proprietà» o «Preferenze»). Per le pagine verticali capovolgere sul lato lungo, per quelle orizzontali sul lato corto.</li>
+<li>Fare clic su <strong>Stampa</strong>.</li>
+</ol>
+<p><strong>Carta e dimensioni della pagina:</strong> senza altre impostazioni, TANGENTA colloca ogni pagina al centro della carta e la riduce se non ci sta; non la ingrandisce mai. Se la carta deve seguire le dimensioni della pagina (ad esempio pagine A3 su una stampante A3), attivare sotto <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; Stampa &gt; Compatibilità driver</strong> l'opzione <strong>La stampante può adattare le dimensioni delle pagine del documento</strong>. Se di solito si stampa solo la pagina corrente, attivare sotto <strong>Globale &gt; Stampa</strong> l'opzione <strong>Stampa per impostazione predefinita solo la pagina corrente</strong>.</p>
+<p><strong>Colori:</strong> TANGENTA passa al driver della stampante i colori del documento (RGB); le regolazioni del colore come la modalità risparmio o la scala di grigi si impostano nel driver. I colori brillanti dello schermo appaiono spesso più opachi sulla carta.</p>
+<p><strong>Etichette e biglietti piegati:</strong> se sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> è scelto un foglio di etichette, ogni pagina va sull'etichetta successiva. Un layout sotto <strong>Documento &gt; Layout</strong> (<strong>Libro</strong>, <strong>Opuscolo</strong>, <strong>Biglietto a tenda</strong>, <strong>Piega laterale</strong>, <strong>Piega superiore</strong>, <strong>Piega parallela</strong>) distribuisce più pagine su un foglio. Vedere <a href="12-dateien.html#labels">Etichette</a>.</p>
+<p>Per saperne di più: <a href="12-dateien.html#dlg-print">Stampa</a>.</p>
+<h2 id="workflow-print-pdf"><a name="workflow-print-pdf"></a>PDF pronto per la stampa per la tipografia</h2>
+<p>Si vuole far stampare professionalmente un manifesto, un volantino o un calendario. Le tipografie chiedono di solito un PDF nel <strong>formato finito più abbondanza</strong>: ciò che deve arrivare fino al bordo viene stampato qualche millimetro più grande tutt'intorno e poi rifilato. Così sul bordo non resta alcun filo bianco.</p>
+<p><strong>Preparare il documento</strong></p>
+<ol>
+<li>Creare il documento direttamente nel <strong>formato finito</strong> (ad esempio A4 o 85 x 55 mm), con <strong>File &gt; Nuovo</strong> oppure nella barra delle proprietà quando nessun oggetto è selezionato.</li>
+<li>Chiedere alla tipografia l'<strong>abbondanza</strong> (spesso 2 o 3 mm). Inserirla sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Dimensioni pagina</strong> in <strong>Abbondanza:</strong> e attivare <strong>Mostra l'area di abbondanza</strong>: una linea rossa tratteggiata mostra ora fin dove immagini e aree devono sporgere oltre il bordo della pagina.</li>
+<li>Trascinare le immagini di sfondo e le aree colorate che devono arrivare fino al bordo <strong>fino alla linea tratteggiata</strong>. I testi e i loghi importanti, invece, restano a qualche millimetro dal bordo della pagina.</li>
+<li>Controllare le immagini: in stampa richiedono circa 300 dpi nella dimensione stampata. Un'immagine ingrandita molto diventa sfocata.</li>
+</ol>
+<p><strong>Scrivere il PDF</strong></p>
+<p>Ci sono due modi; chiedere alla tipografia che cosa richiede.</p>
+<ul>
+<li><strong>Formato finito + abbondanza</strong> (imposizione; in CMYK o come PDF/X se richiesto):<ol>
+<li>Aprire <strong>File &gt; Imposizione …</strong> e sotto <strong>Disposizione:</strong> scegliere <strong>Prepara per la stampa (formato finito + abbondanza)</strong>.</li>
+<li>Impostare <strong>Abbondanza:</strong> (proposta 2 mm) e lasciare <strong>Dimensione:</strong> su <strong>Dimensione originale (100 %)</strong> se il documento è stato creato nel formato finito.</li>
+<li>Lasciare attivo <strong>Completa l’abbondanza mancante (rifletti il bordo pagina)</strong>: dove un'immagine o un'area termina esattamente al bordo della pagina, TANGENTA riflette il margine più esterno nell'abbondanza.</li>
+<li><strong>Salva come PDF …</strong>; il nome proposto è «… – pronto-per-la-stampa.pdf». Ogni pagina diventa un foglio PDF a sé con formato finito (TrimBox) e abbondanza (BleedBox), senza segni di taglio. Se la tipografia richiede CMYK o PDF/X, nella finestra di salvataggio scegliere <strong>Prestampa</strong> o <strong>PDF/X-3</strong> sotto <strong>Predef. PDF:</strong>; <strong>Impostazioni …</strong> apre le altre impostazioni PDF.</li>
+</ol>
+</li>
+<li><strong>CMYK o PDF/X</strong> (se la tipografia lo richiede espressamente):<ol>
+<li><strong>File &gt; Condividi come PDF …</strong>, sotto <strong>Predef. PDF:</strong> scegliere <strong>Prestampa</strong>, <strong>PDF/X-1a</strong> o <strong>PDF/X-3</strong> e aprire <strong>Impostazioni …</strong>.</li>
+<li>Scheda <strong>Prestampa</strong>: attivare <strong>Limite abbondanza:</strong> e inserire l'abbondanza; <strong>Segni di taglio</strong> e gli altri <strong>Segni di stampa</strong> solo se la tipografia li vuole.</li>
+<li>Scheda <strong>Colore</strong>: <strong>Esporta colori come:</strong> <strong>CMYK</strong>.</li>
+<li>Scheda <strong>Oggetti</strong>: lasciare attivo <strong>Incorpora font nel documento</strong> (oppure <strong>Esporta tutto il testo come curve</strong>, se la tipografia non vuole font).</li>
+<li>Ultima scheda (<strong>Nessun problema</strong> o <strong>Problemi</strong>): la verifica preliminare segnala ad esempio immagini sotto i 150 dpi, linee sottilissime sotto 0,1 mm, la conversione da RGB a CMYK o la mancanza di Ghostscript. Correggere ciò che si può correggere e fare clic su <strong>OK</strong>.</li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<p><strong>Attenzione:</strong> CMYK, PDF/X, segnalibri e password richiedono Ghostscript. Se manca, TANGENTA scrive comunque il PDF, ma senza queste parti; la verifica preliminare lo segnala in anticipo.</p>
+</blockquote>
+<p><strong>Controllare prima dell'invio</strong></p>
+<ul>
+<li>Aprire il PDF in un programma PDF e controllare ogni pagina: le immagini arrivano fino all'abbondanza? Nulla di importante è troppo vicino al bordo?</li>
+<li>Numero e ordine delle pagine sono corretti? Le tipografie vogliono pagine singole, non un opuscolo già imposto, salvo accordi diversi.</li>
+<li>Se in seguito servirà di nuovo il file aperto o se qualcun altro ci lavorerà, riunire tutto in una cartella con <a href="#workflow-collect">Raccogliere i file da consegnare</a>.</li>
+</ul>
+<p>Per saperne di più: <a href="12-dateien.html#print-ready">Preparare per la stampa</a>, <a href="12-dateien.html#dlg-pdf">PDF</a>.</p>
+<h2 id="workflow-imposition"><a name="workflow-imposition"></a>Imposizione: quale disposizione per quale scopo</h2>
+<p>Imporre significa distribuire le pagine su fogli di stampa più grandi in modo che dopo stampa, piegatura e taglio si ottenga il prodotto desiderato. Tutto avviene in <strong>File &gt; Imposizione …</strong>; il documento stesso resta invariato.</p>
+<table>
+<thead>
+<tr>
+<th>Disposizione</th>
+<th>Scopo</th>
+<th>Procedura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prepara per la stampa (formato finito + abbondanza)</strong></td>
+<td>PDF per la tipografia, ogni pagina singolarmente</td>
+<td><a href="#workflow-print-pdf">PDF pronto per la stampa</a></td>
+</tr>
+<tr>
+<td><strong>Opuscolo – punto metallico (2 pagine per facciata del foglio)</strong></td>
+<td>opuscolo, brochure, programma: inserire i fogli uno nell'altro, piegarli a metà e cucirli</td>
+<td><a href="#workflow-booklet">Opuscolo</a></td>
+</tr>
+<tr>
+<td><strong>Segnatura da 8 pagine – piega a croce (4 pagine per facciata del foglio)</strong></td>
+<td>piccoli formati (A6 da A4, A5 da A3): un foglio viene piegato due volte</td>
+<td><a href="#workflow-signature">Segnatura</a></td>
+</tr>
+<tr>
+<td><strong>Più pose (pagine in sequenza)</strong></td>
+<td>più pagine diverse su un foglio, ad es. quattro biglietti A6 su A4</td>
+<td>scegliere colonne e righe, stampare, tagliare</td>
+</tr>
+<tr>
+<td><strong>Ripeti la posa (ad es. biglietti da visita)</strong></td>
+<td>la stessa pagina tante volte quante ne stanno su un foglio</td>
+<td><a href="#workflow-step-repeat">Biglietti da visita</a></td>
+</tr>
+<tr>
+<td><strong>Pagine singole (con abbondanza e segni)</strong></td>
+<td>ogni pagina su un foglio più grande con segni di taglio, da tagliare da sé</td>
+<td>scegliere una carta più grande della pagina</td>
+</tr>
+</tbody>
+</table>
+<p>Per ogni disposizione vale:</p>
+<ol>
+<li><strong>Carta:</strong> il formato del foglio nella stampante (ad esempio <strong>A4</strong> o <strong>SRA3</strong>). Verticale o orizzontale lo sceglie TANGENTA.</li>
+<li><strong>Pagine:</strong> da … <strong>a</strong> … – quali pagine del documento.</li>
+<li><strong>Dimensione:</strong> <strong>Dimensione originale (100 %)</strong>, <strong>Adatta alla carta</strong>, un formato di destinazione come <strong>A A5 (148 x 210 mm)</strong> oppure <strong>Personalizzato</strong>. Se le pagine non ci stanno, TANGENTA offre un pulsante per ridurle.</li>
+<li>L'anteprima a destra mostra ogni foglio; <strong>Indietro</strong> e <strong>Avanti</strong> (oppure <code>Page Up</code>/<code>Page Down</code>) sfogliano i fogli, nelle disposizioni fronte/retro con fronte e retro. Sotto è indicato quanti fogli risultano e come lavorarli in seguito.</li>
+<li><strong>Stampa …</strong> invia i fogli alla stampante, <strong>Salva come PDF …</strong> li scrive in un file.</li>
+</ol>
+<blockquote>
+<p><strong>Suggerimento:</strong> Stampare un foglio di prova su carta normale, piegarlo e controllare ordine e posizione prima di stampare l'intera tiratura.</p>
+</blockquote>
+<p>Per saperne di più: <a href="12-dateien.html#dlg-imposition">Imposizione</a>.</p>
+<h2 id="workflow-booklet"><a name="workflow-booklet"></a>Opuscolo con punto metallico</h2>
+<p>Si vuole stampare un opuscolo cucito, ad esempio un programma A5 su carta A4: quattro pagine su ogni foglio, i fogli inseriti uno nell'altro, piegati a metà e cuciti.</p>
+<ol>
+<li><strong>Numero di pagine:</strong> un opuscolo ha sempre un multiplo di 4 pagine (4, 8, 12 …), perché ogni foglio porta quattro pagine. Se mancano pagine, TANGENTA aggiunge pagine vuote alla fine; meglio decidere da sé dove devono trovarsi le pagine vuote (ad esempio all'interno della copertina).</li>
+<li><strong>Formato:</strong> creare le pagine nel formato finito, qui A5. Anche un documento A4 già pronto si può ridurre (passaggio 5). Con la <a href="11-seiten-ebenen.html#book-view">Vista libro</a> si vedono le doppie pagine come nell'opuscolo finito.</li>
+<li>Aprire <strong>File &gt; Imposizione …</strong> e sotto <strong>Disposizione:</strong> scegliere <strong>Opuscolo – punto metallico (2 pagine per facciata del foglio)</strong>.</li>
+<li><strong>Carta:</strong> <strong>A4 (210 x 297 mm)</strong>. TANGENTA colloca le due pagine A5 una accanto all'altra su A4 orizzontale.</li>
+<li><strong>Dimensione:</strong> <strong>Dimensione originale (100 %)</strong> per pagine A5; per pagine A4 scegliere <strong>A A5 (148 x 210 mm)</strong>.</li>
+<li><strong>Capovolgimento fronte/retro:</strong> <strong>sul lato corto</strong> – così una stampante capovolge un A4 orizzontale nella stampa fronte/retro. In stampa, TANGENTA imposta la stampante di conseguenza.</li>
+<li><strong>Scorrimento:</strong> negli opuscoli spessi (molti fogli o carta pesante) i fogli interni sporgono verso l'esterno dopo la piegatura. Uno scorrimento di qualche decimo di millimetro sposta le pagine dei fogli interni verso il dorso. Negli opuscoli sottili resta a 0.</li>
+<li>Nell'anteprima controllare fronte e retro di ogni foglio. Sotto l'anteprima compare ad esempio «2 fogli fronte/retro» con le istruzioni per raccogliere i fogli.</li>
+<li><strong>Stampa …</strong> (fronte/retro) oppure <strong>Salva come PDF …</strong>.</li>
+<li>Dopo la stampa <strong>inserire i fogli uno nell'altro nell'ordine di stampa</strong>, piegarli a metà e cucirli nella piega.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Se la stampante non stampa fronte/retro, salvare i fogli come PDF. Nel PDF ogni fronte è seguito dal suo retro; da un programma PDF stampare prima le pagine dispari, reinserire la pila capovolta e stampare le pagine pari. Provare il capovolgimento con un foglio.</p>
+<p><strong>Suggerimento:</strong> A una tipografia non si invia un opuscolo già imposto, ma un <a href="#workflow-print-pdf">PDF pronto per la stampa</a> con pagine singole; l'imposizione la fa la tipografia.</p>
+</blockquote>
+<h2 id="workflow-signature"><a name="workflow-signature"></a>Segnatura da 8 pagine</h2>
+<p>Si vogliono stampare pagine piccole in modo economico, ad esempio un libretto A6 su A4 o un opuscolo A5 su A3: un foglio porta quattro pagine su ogni lato e viene piegato due volte (piega a croce).</p>
+<ol>
+<li>Creare il documento nel formato finito; il numero di pagine è un multiplo di 8 (TANGENTA aggiunge le pagine mancanti vuote).</li>
+<li><strong>File &gt; Imposizione …</strong>, <strong>Disposizione:</strong> <strong>Segnatura da 8 pagine – piega a croce (4 pagine per facciata del foglio)</strong>, <strong>Carta:</strong> ad esempio <strong>A4 (210 x 297 mm)</strong> per pagine A6.</li>
+<li><strong>Segnature:</strong> <strong>inserite (punto metallico)</strong> se più segnature vengono inserite una nell'altra e cucite, oppure <strong>in sequenza (brossura fresata)</strong> se vengono impilate e rilegate.</li>
+<li><strong>Spaziatura:</strong> nella segnatura è la rifilatura di testa, che viene tagliata via dopo la piegatura.</li>
+<li><strong>Capovolgimento fronte/retro:</strong> come la stampante gira il foglio; <strong>Scorrimento</strong> come per l'opuscolo.</li>
+<li><strong>Stampa …</strong> oppure <strong>Salva come PDF …</strong>.</li>
+<li>Piegare ogni foglio prima trasversalmente (teste una sull'altra), poi longitudinalmente. A seconda della scelta, inserire più segnature una nell'altra e cucirle oppure impilarle in ordine e rilegarle, quindi rifilarle in testa e sul davanti.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Alcune pagine sono capovolte sul foglio; è giusto così. Non modificare la rotazione, ma controllare l'ordine su un foglio di prova piegato.</p>
+</blockquote>
+<h2 id="workflow-step-repeat"><a name="workflow-step-repeat"></a>Biglietti da visita ed etichette su un foglio</h2>
+<p>Si vuole stampare più volte su un foglio un biglietto da visita, un cartellino con il nome o un'etichetta.</p>
+<p><strong>Su carta normale o cartoncino, poi tagliare</strong></p>
+<ol>
+<li>Creare il documento nel formato finito, ad esempio 85 x 55 mm. Per il retro creare una seconda pagina.</li>
+<li><strong>File &gt; Imposizione …</strong>, <strong>Disposizione:</strong> <strong>Ripeti la posa (ad es. biglietti da visita)</strong>.</li>
+<li><strong>Carta:</strong> ad esempio <strong>A4 (210 x 297 mm)</strong> o <strong>SRA3</strong>. <strong>Colonne / righe:</strong> su <strong>auto</strong> TANGENTA fa entrare il maggior numero possibile di biglietti; altrimenti inserire il numero da sé.</li>
+<li><strong>Spaziatura:</strong> tra i biglietti; <strong>Abbondanza:</strong> se il biglietto è colorato fino al bordo.</li>
+<li><strong>Segni:</strong> i <strong>Segni di taglio</strong> mostrano dove tagliare.</li>
+<li>Ogni pagina riempie un foglio a sé: il foglio 1 è il fronte, il foglio 2 il retro. Stampare il retro sul retro dello stesso foglio e controllare prima la posizione con una stampa di prova in controluce.</li>
+<li><strong>Stampa …</strong> oppure <strong>Salva come PDF …</strong>, poi tagliare lungo i segni di taglio.</li>
+</ol>
+<p><strong>Su un foglio di etichette</strong></p>
+<ol>
+<li>Sotto <strong>Strumenti &gt; Opzioni … &gt; Documento &gt; Etichetta</strong> scegliere <strong>Etichette</strong> e nell'elenco <strong>Tipi di etichette</strong> il proprio foglio; se manca, inserire le misure con <strong>Personalizza etichetta …</strong>. Con <strong>OK</strong> le pagine diventano grandi come un'etichetta.</li>
+<li>Impaginare una pagina per ogni etichetta. Se tutte le etichette devono essere uguali, duplicare la pagina finita (<strong>Layout &gt; Duplica pagina …</strong>) finché il foglio è pieno.</li>
+<li><strong>File &gt; Stampa …</strong>: ogni pagina va sull'etichetta successiva del foglio.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Stampare prima su carta normale e appoggiarla in controluce su un foglio di etichette. Se la stampante stampa spostato, correggere <strong>Margine sinistro (mm):</strong> e <strong>Margine superiore (mm):</strong> sotto <strong>Personalizza etichetta …</strong>.</p>
+</blockquote>
+<p>Per saperne di più: <a href="12-dateien.html#labels">Etichette</a>, <a href="12-dateien.html#dlg-imposition">Imposizione</a>.</p>
+<h2 id="workflow-languages"><a name="workflow-languages"></a>Documenti multilingue</h2>
+<p>Si vuole pubblicare un opuscolo, un menu o un manuale in più lingue, con un layout comune e un PDF per ogni lingua.</p>
+<ol>
+<li><strong>Completare l'originale:</strong> impaginare prima completamente il documento nella lingua originale. Gli stili di paragrafo e le cornici di testo collegate aiutano, perché i testi tradotti sono spesso più lunghi.</li>
+<li><strong>Aggiungere una lingua:</strong> <strong>Layout &gt; Lingue &gt; Nuova lingua …</strong>. La prima volta scegliere sotto <strong>Lingua del documento:</strong> la lingua dell'originale, poi sotto <strong>Nuova lingua:</strong> la lingua di destinazione.</li>
+<li><strong>Far tradurre:</strong> con <strong>Traduci subito tutte le pagine con l’IA</strong> TANGENTA traduce subito tutte le pagine; serve un accesso IA sotto <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; IA</strong>. Senza segno di spunta vengono create copie dell'originale, che si traducono da sé oppure in seguito con <strong>Traduci pagina</strong> o <strong>Traduci tutte le pagine</strong> (nella barra delle lingue sopra il righello oppure sotto <strong>Layout &gt; Lingue</strong>).</li>
+<li><strong>Controllare:</strong> passare da una lingua all'altra con le schede della barra delle lingue. Un punto verde significa tradotta, grigio non ancora tradotta, arancione non aggiornata. <strong>Lingue affiancate</strong> mostra originale e traduzione uno accanto all'altra. Fare attenzione a cornici di testo traboccanti, sillabazione e a capo; correggere direttamente sulla pagina della rispettiva lingua.</li>
+<li><strong>Modifiche successive:</strong> se in seguito si modifica l'originale, la traduzione viene contrassegnata come non aggiornata e i punti modificati sono incorniciati. <strong>Traduci le modifiche</strong> riprende solo questi punti; le proprie correzioni nella traduzione restano.</li>
+<li><strong>Output:</strong> nei documenti multilingue <strong>File &gt; Condividi come PDF …</strong> chiede: <strong>Tutte le lingue (un PDF ciascuna)</strong> scrive ad esempio <code>brochure-de-CH.pdf</code> e <code>brochure-en-US.pdf</code>, <strong>Solo …</strong> solo la lingua mostrata. Stampa ed esportazione usano la lingua mostrata.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Le pagine nuove, eliminate e spostate valgono per tutte le lingue, così come la pagina master e le dimensioni della pagina. Per questo creare la struttura definitiva delle pagine prima di tradurre.</p>
+<p><strong>Suggerimento:</strong> Far rileggere la traduzione dell'IA da qualcuno che conosce bene la lingua, soprattutto per testi pubblicitari e termini tecnici.</p>
+</blockquote>
+<p>Per saperne di più: <a href="11-seiten-ebenen.html#languages">Documenti multilingue</a>.</p>
+<h2 id="workflow-print-merge"><a name="workflow-print-merge"></a>Stampa unione</h2>
+<p>Si vuole stampare più volte lo stesso documento con dati variabili, ad esempio inviti con il nome, cartellini con il nome o buoni numerati.</p>
+<ol>
+<li><strong>Preparare i dati:</strong> creare una tabella in un foglio di calcolo: nella prima riga i nomi dei campi (ad esempio Nome, Cognome, Ditta), sotto un record per riga. Salvarla come <strong>file CSV</strong>.</li>
+<li><strong>Inserire i segnaposto:</strong> scrivere nei testi del documento i nomi dei campi tra parentesi graffe, ad esempio «Gentile {Nome} {Cognome}». La grafia deve corrispondere esattamente alla prima riga della tabella.</li>
+<li>Aprire <strong>File &gt; Stampa unione …</strong> e scegliere <strong>Apri tabella dati …</strong>.</li>
+<li><strong>Controllare:</strong> la finestra di dialogo elenca i segnaposto del documento e segnala quelli per cui non esiste una colonna. Con <strong>Anteprima record:</strong> o con un clic nella tabella si vede un record sull'area di disegno; fare attenzione ai nomi lunghi che non stanno nella cornice. <strong>Mostra segnaposto</strong> mostra di nuovo i campi.</li>
+<li><strong>Selezione:</strong> sotto <strong>Record:</strong> si può limitare l'output, ad esempio «1-3, 7»; vuoto significa tutti.</li>
+<li><strong>Output:</strong> <strong>Salva come PDF …</strong> scrive tutti i record in un PDF (ogni record con tutte le pagine), <strong>Stampa …</strong> li invia alla stampante.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> La stampa unione emette ogni pagina su un foglio a sé. Per più cartellini con il nome su un foglio, salvare i record come PDF e stamparlo con più pagine per foglio da un programma PDF, oppure impaginare i cartellini con le <a href="12-dateien.html#labels">Etichette</a>.</p>
+</blockquote>
+<p>Per saperne di più: <a href="12-dateien.html#dlg-print-merge">Stampa unione</a>.</p>
+<h2 id="workflow-template"><a name="workflow-template"></a>Creare e condividere un modello</h2>
+<p>Si vuole riutilizzare sempre di nuovo una carta intestata, un volantino o una fattura, per sé o per tutti nella ditta.</p>
+<ol>
+<li><strong>Impaginare:</strong> creare il documento così come deve iniziare ogni nuovo documento: dimensioni della pagina, pagina master (logo, piè di pagina), stili, testi segnaposto.</li>
+<li><strong>Campi data:</strong> dove deve comparire la data attuale, scrivere campi tra parentesi quadre, ad esempio «Berna, [D] [MMM] [YYYY]». All'apertura del modello TANGENTA inserisce la data odierna.</li>
+<li><strong>Salvare:</strong> <strong>File &gt; Salva come modello …</strong> propone la propria cartella dei modelli. Se si mette il modello in una sottocartella, compare nella finestra di dialogo dei modelli sotto questa categoria (ad esempio «Lettere»). TANGENTA salva insieme un'immagine di anteprima della prima pagina; il documento aperto mantiene il suo nome.</li>
+<li><strong>Provare:</strong> <strong>File &gt; Nuovo da modello …</strong> apre la finestra di dialogo dei modelli. Un doppio clic crea un nuovo documento senza titolo; il modello resta invariato.</li>
+<li><strong>Per tutti nella ditta:</strong> copiare il file <code>.vte</code> nella <strong>cartella globale dei modelli</strong> (cartella sotto <strong>Strumenti &gt; Opzioni … &gt; Globale &gt; Modelli</strong>, su Windows predefinita <code>C:\ProgramData\Tangenta\Vorlagen</code>; lì possono scrivere solo gli amministratori). Se il proprio account può scrivere lì, la finestra di dialogo di salvataggio di <strong>Salva come modello …</strong> indica la cartella nel suo titolo e si salva direttamente al suo interno. L'IT può invece impostare una cartella di rete per tutti i computer, vedere <a href="12-dateien.html#template-folders">Cartelle dei modelli</a>.</li>
+<li><strong>Lingue:</strong> nella cartella globale ci sono cartelle per lingua per i modelli forniti (<code>de</code>, <code>en</code>, <code>fr</code>, <code>it</code>); una sottocartella al loro interno compare solo con questa lingua dell'interfaccia. Una cartella di categoria direttamente nella cartella dei modelli compare con tutte le lingue.</li>
+<li><strong>Modificare:</strong> creare un documento dal modello, adattarlo e salvarlo con <strong>Salva come modello …</strong> con lo stesso nome.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Un documento creato da un modello è un nuovo documento. <strong>File &gt; Salva</strong> chiede quindi un nome e scrive un normale file <code>.vek</code>; il modello stesso cambia solo con <strong>Salva come modello …</strong>.</p>
+</blockquote>
+<p>Per saperne di più: <a href="12-dateien.html#templates">Modelli</a>.</p>
+<h2 id="workflow-book"><a name="workflow-book"></a>Libri e documenti lunghi</h2>
+<p>Si vuole impaginare un rapporto, una rivista o un libro con molte pagine, con numeri di pagina, intestazioni e indice.</p>
+<ol>
+<li><strong>Creare:</strong> <strong>File &gt; Nuovo</strong> con la finestra di dialogo «Crea nuovo documento» (se necessario attivare sotto <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; Generale</strong> «Mostra la finestra di dialogo 'Nuovo documento'»): formato pagina, <strong>Numero di pagine:</strong> e <strong>Visualizzazione pagine:</strong> <strong>Vista libro (libro, opuscolo)</strong>. Per un opuscolo cucito scegliere un numero di pagine divisibile per 4.</li>
+<li><strong>Stili:</strong> nella finestra mobile <strong>Stili</strong> (<strong>Finestra &gt; Finestre mobili &gt; Stili</strong>) creare stili di paragrafo, ad esempio «Titolo 1», «Titolo 2» e «Testo corrente». Chi usa gli stili modifica in seguito l'intera impaginazione in un solo punto.</li>
+<li><strong>Pagina master:</strong> ciò che deve comparire su ogni pagina (intestazione, logo, cornice) va collocato sulla pagina e spostato sulla pagina master con <strong>Disponi &gt; Sposta nella pagina master</strong>.</li>
+<li><strong>Numeri di pagina:</strong> <strong>Layout &gt; Inserisci numero di pagina &gt; Su tutte le pagine</strong> inserisce un numero di pagina progressivo. Una testatina (il titolo del capitolo corrente) si inserisce con <strong>Testo &gt; Inserisci</strong> come variabile sulla pagina master.</li>
+<li><strong>Testo corrente:</strong> i testi lunghi scorrono di pagina in pagina attraverso cornici di testo paragrafo collegate (vedere <a href="06-text.html">Collegare cornici di testo paragrafo</a>); una <strong>griglia delle linee di base</strong> mantiene alla stessa altezza le righe di colonne vicine.</li>
+<li><strong>Indice:</strong> sulla pagina desiderata <strong>Layout &gt; Indice …</strong>, spuntare gli stili di paragrafo dei titoli e scegliere i livelli. I numeri di pagina restano aggiornati da soli; dopo aver modificato i titoli, <strong>Layout &gt; Aggiorna indici</strong> recupera i nuovi testi.</li>
+<li><strong>Riferimenti:</strong> «vedere pagina 12» si inserisce con <strong>Testo &gt; Inserisci &gt; Riferimento incrociato …</strong>; il numero di pagina segue la destinazione.</li>
+<li><strong>Controllare:</strong> <strong>Visualizza &gt; Vista libro</strong> mostra le doppie pagine come nel libro stampato, il <a href="06-text.html#dlg-spell">controllo ortografico</a> verifica l'intero documento.</li>
+<li><strong>Output:</strong> come <a href="#workflow-print-pdf">PDF pronto per la stampa</a> per la tipografia oppure in proprio come <a href="#workflow-booklet">opuscolo</a>.</li>
+</ol>
+<blockquote>
+<p><strong>Suggerimento:</strong> Nella vista libro gli oggetti possono estendersi oltre la piega (il centro), ad esempio un'immagine su due pagine. Per il testo che attraversa la piega, lasciare un piccolo spazio al centro.</p>
+</blockquote>
+<p>Per saperne di più: <a href="11-seiten-ebenen.html#book-view">Vista libro</a>, <a href="11-seiten-ebenen.html#text-variables">Variabili di testo</a>, <a href="11-seiten-ebenen.html#toc">Indice</a>, <a href="06-text.html#docker-styles">Stili</a>.</p>
+<h2 id="workflow-cutout"><a name="workflow-cutout"></a>Scontornare un'immagine</h2>
+<p>Si vuole staccare una persona o un oggetto da una foto in modo che lo sfondo scompaia, ad esempio per un volantino.</p>
+<ol>
+<li>Selezionare l'immagine e aprire <strong>Bitmap &gt; Assistente di scontorno …</strong>.</li>
+<li><strong>Con l'IA:</strong> in alto scegliere il <strong>Metodo</strong> (<strong>Locale, al pixel (offline)</strong> sul proprio computer oppure tramite OpenAI) e fare clic su <strong>Scontorna con IA</strong>. Al primo scontorno locale TANGENTA scarica il modello una sola volta.</li>
+<li><strong>Controllare:</strong> sotto <strong>Sfondo</strong> passare da uno sfondo chiaro a uno scuro e ingrandire i bordi. Capelli e bordi sottili mostrano meglio gli errori su <strong>Nero</strong> e <strong>Bianco</strong>.</li>
+<li><strong>Ritoccare:</strong> se manca qualcosa o è rimasto dello sfondo, dipingere con <strong>Disegna bordo</strong> una fascia sopra il bordo, togliere il superfluo con la <strong>Gomma</strong> e riempire di nuovo con <strong>Riempimento</strong>. Senza IA si procede allo stesso modo: fascia sopra tutto il bordo, riempire l'interno, <strong>Anteprima</strong>.</li>
+<li><strong>Bordi:</strong> <strong>Rimuovi alone di colore</strong> contro i resti del vecchio sfondo nei capelli, <strong>Sposta bordo</strong> contro gli aloni chiari o scuri.</li>
+<li><strong>Risultato:</strong> <strong>Ritaglio</strong> sostituisce l'immagine con il soggetto, <strong>Ritaglio e immagine originale</strong> colloca il soggetto sopra la foto invariata. <strong>OK</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Se il bordo disegnato ha un'apertura, <strong>Riempimento</strong> riempie quasi tutta l'immagine. Annullare il passaggio (<code>Ctrl+Z</code>), chiudere l'apertura e riempire di nuovo.</p>
+</blockquote>
+<p>Per saperne di più: <a href="08-bitmaps.html#dlg-cutout-assistant">Assistente di scontorno</a>.</p>
+<h2 id="workflow-trace"><a name="workflow-trace"></a>Vettorizzare un logo o uno schizzo</h2>
+<p>Si ha un logo solo come immagine (scansione, foto, piccolo file PNG) o uno schizzo a mano e se ne vogliono ricavare vettori, che si possono ingrandire e modificare a piacere.</p>
+<ol>
+<li><strong>Importare l'immagine</strong> (<strong>File &gt; Importa …</strong>) e selezionarla. Più la scansione è grande e pulita, migliore è il risultato; un foglio scansionato storto si raddrizza prima con <strong>Bitmap &gt; Raddrizza immagine …</strong>.</li>
+<li><strong>Aree (logo):</strong> <strong>Bitmap &gt; Ricalco contorno &gt; Logo …</strong> (per i dettagli fini <strong>Logo dettagliato …</strong>). Nella finestra di dialogo <strong>SuperTrace</strong>:<ul>
+<li>Attivare <strong>Rimuovi sfondo</strong>, in modo che lo sfondo bianco non diventi un'area.</li>
+<li>Con <strong>Dettaglio</strong> e <strong>Levigatura</strong> trovare l'equilibrio tra preciso e calmo; nella scheda <strong>Colori</strong> impostare il <strong>Numero di colori</strong> sui colori del logo e <strong>Unisci</strong> i colori simili.</li>
+<li><strong>Raggruppa oggetti per colore</strong> aiuta a ricolorare in seguito.</li>
+<li><strong>OK</strong> crea le curve come gruppo.</li>
+</ul>
+</li>
+<li><strong>Linee (schizzo, piano, firma):</strong> <strong>Bitmap &gt; Vettorizzazione linea centrale …</strong> trasforma i tratti in linee aperte con lo spessore del tratto misurato; nella finestra di dialogo <strong>SuperTrace</strong> c'è per questo anche il <strong>Tipo di ricalco</strong> <strong>Linea centrale (tratti)</strong>.</li>
+<li><strong>Rapido, senza finestra di dialogo:</strong> <strong>Bitmap &gt; Ricalco rapido</strong> usa la preimpostazione di <strong>Strumenti &gt; Opzioni … &gt; Area di lavoro &gt; SuperTrace</strong>.</li>
+<li><strong>Rifinire:</strong> spostare il risultato accanto all'originale e confrontare. Le singole curve si modificano con lo strumento <a href="04-objekte.html">Forma</a>; eliminare l'immagine se non serve più (oppure attivare nella finestra di dialogo <strong>Elimina immagine originale</strong>).</li>
+</ol>
+<blockquote>
+<p><strong>Suggerimento:</strong> Per plotter da taglio e laser scegliere come <strong>Tipo di ricalco</strong> <strong>Linee di contorno (solo contorni)</strong>.</p>
+</blockquote>
+<p>Per saperne di più: <a href="08-bitmaps.html#dlg-trace">SuperTrace</a>, <a href="08-bitmaps.html#trace-centerline">Vettorizzazione linea centrale</a>.</p>
+<h2 id="workflow-collect"><a name="workflow-collect"></a>Raccogliere i file da consegnare</h2>
+<p>Si vuole passare un documento a una tipografia, a un'agenzia o a un altro computer, con tutto ciò che ne fa parte.</p>
+<ol>
+<li>Salvare il documento.</li>
+<li>Scegliere <strong>File &gt; Raccogli per l’output …</strong> e una cartella di destinazione. TANGENTA vi crea la cartella «‹Nome› – Output».</li>
+<li>Al suo interno si trovano: una copia del documento (<code>.vek</code>), un PDF di tutte le pagine, le cartelle «Caratteri» (tutti i file dei font usati), «Immagini» (le immagini nella loro forma originale), in presenza di pagine collocate «Documenti collegati» e il rapporto «Info-output.txt».</li>
+<li>Leggere il messaggio finale: indica i font senza file di font e le immagini con risoluzione bassa (sotto i 200 dpi). Sostituire tali immagini o chiarire la cosa con il destinatario.</li>
+<li>Comprimere la cartella (ad esempio come ZIP) e inviarla.</li>
+</ol>
+<blockquote>
+<p><strong>Attenzione:</strong> Verificare la licenza dei font prima di passare ad altri i file dei font. Spesso basta un PDF senza file di font: nel <a href="#workflow-print-pdf">PDF pronto per la stampa</a> i font sono incorporati.</p>
+</blockquote>
+<p>Per saperne di più: <a href="12-dateien.html#collect-output">Raccogli per l'output</a>.</p>
+<h2 id="workflow-web"><a name="workflow-web"></a>Esportare per il web e i social media</h2>
+<p>Si vuole creare una grafica, un post o un banner come immagine per un sito web o per i social media.</p>
+<ol>
+<li><strong>Creare il formato:</strong> creare la pagina con le proporzioni richieste dalla piattaforma, ad esempio quadrata per un'immagine di 1080 x 1080 pixel. Nella barra delle proprietà (nulla selezionato) si può scegliere anche <strong>Pixel</strong> sotto <strong>Unità:</strong>.</li>
+<li><strong>Impaginare:</strong> tenere i testi importanti un po' lontani dal bordo; alcune piattaforme tagliano i bordi o vi sovrappongono pulsanti.</li>
+<li><strong>Esportare:</strong> <strong>File &gt; Esporta …</strong> (<code>Ctrl+E</code>), scegliere il tipo di file:<ul>
+<li><strong>PNG</strong> per grafiche, loghi e testi, anche con <strong>Sfondo trasparente</strong>;</li>
+<li><strong>JPEG</strong> per le foto, <strong>Qualità</strong> intorno all'80–90 %;</li>
+<li><strong>WebP</strong> per i siti web (piccolo, anche con trasparenza);</li>
+<li><strong>SVG</strong> per loghi e icone sui siti web, che devono scalare in modo nitido.</li>
+</ul>
+</li>
+<li>Nella finestra di dialogo <strong>Esporta – …</strong> inserire sotto <strong>Larghezza</strong> il numero di pixel richiesto; <strong>Altezza</strong> e <strong>Risoluzione</strong> si adeguano, le proporzioni restano. <strong>Solo oggetti selezionati</strong> esporta solo la selezione, ad esempio un singolo logo.</li>
+<li><strong>Modalità colore:</strong> <strong>Colore RGB (24 bit)</strong> per gli schermi.</li>
+</ol>
+<blockquote>
+<p><strong>Suggerimento:</strong> Più pagine come piccolo sito web si scrivono con <strong>File &gt; Pubblica sul Web: HTML …</strong>.</p>
+</blockquote>
+<p>Per saperne di più: <a href="12-dateien.html#dlg-export">Esportare</a>.</p>
+<h2 id="workflow-more"><a name="workflow-more"></a>Altre procedure</h2>
+<ul>
+<li><strong>Creare una QR-fattura:</strong> come creare una fattura con sezione pagamento QR svizzera e collegarla a una tabella è descritto in <a href="07-effekte.html#dlg-qrbill">QR-fattura svizzera</a>.</li>
+<li><strong>CI e progetti:</strong> come creare colori, font e loghi di una ditta come CI e usarli nei documenti è descritto nel capitolo <a href="17-ci-projekte.html">Progetti CI</a>.</li>
+</ul>
+</body></html>

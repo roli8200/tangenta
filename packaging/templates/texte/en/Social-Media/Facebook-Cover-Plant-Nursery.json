@@ -1,0 +1,363 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Social-Media/Facebook-Titelbild-Gaertnerei.vte",
+  "sourceHash": "204c867f9e6e2532",
+  "language": "en",
+  "title": {
+    "source": "Facebook-Titelbild Gärtnerei",
+    "translation": "Facebook cover for a plant nursery"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 16.5 pt Sperrung 300 #E8A598"
+      ],
+      "source": [
+        "GÄRTNEREI ROSENHANG"
+      ],
+      "translation": [
+        "ROSE HILL NURSERY"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 72 pt #F4EFE4"
+      ],
+      "source": [
+        "Frühling"
+      ],
+      "translation": [
+        "Spring"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 72 pt kursiv #F4EFE4"
+      ],
+      "source": [
+        "zieht ein."
+      ],
+      "translation": [
+        "is in the air."
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Leitsatz",
+      "info": "Mengentext 124.354×21.1667 mm",
+      "runs": [
+        "Jost 18 pt #F4EFE4"
+      ],
+      "source": [
+        "Setzlinge, Kräuter und Stauden aus eigener Anzucht – direkt ab Gewächshaus."
+      ],
+      "translation": [
+        "Home-grown seedlings, herbs and perennials, straight from our greenhouse."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 15.75 pt #22392B"
+      ],
+      "source": [
+        "Mo–Sa 8–18 Uhr  ·  Hofweg 4, Lindenau"
+      ],
+      "translation": [
+        "Mon–Sat 8–6  ·  Hofweg 4, Lindenau"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Stempel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 16.5 pt #22392B"
+      ],
+      "source": [
+        "Setzlings-"
+      ],
+      "translation": [
+        "Plant"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Stempel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Newsreader 28.5 pt kursiv #22392B"
+      ],
+      "source": [
+        "markt"
+      ],
+      "translation": [
+        "sale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Stempel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 15 pt #22392B"
+      ],
+      "source": [
+        "ab 21. März"
+      ],
+      "translation": [
+        "from 21 March"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 15 pt #FF3B30"
+      ],
+      "source": [
+        "Mobil abgeschnitten"
+      ],
+      "translation": [
+        "Cropped on mobile"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Jost Medium 15 pt #FF3B30"
+      ],
+      "source": [
+        "Mobil abgeschnitten"
+      ],
+      "translation": [
+        "Cropped on mobile"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titelbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild",
+      "translation": "Cover photo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Design",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Kreis {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kreis {}",
+      "translation": "Circle {}",
+      "info": "Namensmuster für 3 Objekte (Kreis 1 … Kreis 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Foto schräg",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto schräg",
+      "translation": "Slanted photo",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Fotokante",
+      "kind": "name",
+      "page": 1,
+      "source": "Fotokante",
+      "translation": "Photo edge",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Foto Gewächshaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Gewächshaus",
+      "translation": "Greenhouse photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kante rosa",
+      "kind": "name",
+      "page": 1,
+      "source": "Kante rosa",
+      "translation": "Pink edge",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Brand",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Leitsatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Leitsatz",
+      "translation": "Tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Öffnungszeiten Feld",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten Feld",
+      "translation": "Opening hours box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Opening hours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stempel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel",
+      "translation": "Stamp",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stempel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel Ring",
+      "translation": "Stamp ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/Stempel {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Stempel {}",
+      "translation": "Stamp {}",
+      "info": "Namensmuster für 3 Objekte (Stempel 1 … Stempel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Mobil-Ausschnitt (druckt nicht)",
+      "kind": "name",
+      "page": 1,
+      "source": "Mobil-Ausschnitt (druckt nicht)",
+      "translation": "Mobile crop (does not print)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zone Mobil abgeschnitten",
+      "kind": "name",
+      "page": 1,
+      "source": "Zone Mobil abgeschnitten",
+      "translation": "Zone cropped on mobile",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text (2×)"
+    }
+  ]
+}

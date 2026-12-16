@@ -1,4 +1,5 @@
 #include "AiPanel.h"
+#include "Theme.h"
 
 #include "AiChat.h"
 #include "ClaudeCode.h"
@@ -70,14 +71,19 @@ AiPanel::AiPanel(Editor& editor, Canvas& canvas, QMainWindow* window, QWidget* p
     m_view = new QTextBrowser(this);
     m_view->setObjectName(QStringLiteral("ai-view"));
     m_view->setOpenExternalLinks(true);
-    m_view->document()->setDefaultStyleSheet(QStringLiteral(
-        ".q { background-color: #e8f0fe; color: #0b2a55; } .step { color: #555555; } .bad { color: #b3261e; } "
-        ".note { color: #777777; } .live { color: #1a56a8; }"));
     layout->addWidget(m_view, 1);
 
     m_status = new QLabel(this);
     m_status->setObjectName(QStringLiteral("ai-status"));
-    m_status->setStyleSheet(QStringLiteral("color: #555;"));
+    // Farben des Verlaufs und der Statuszeile nach dem Farbschema; nach einem Wechsel den Verlauf neu aufbauen
+    theme::bind(m_view, [this] {
+        m_view->document()->setDefaultStyleSheet(theme::css(QStringLiteral(
+            ".q { background-color: @{#e8f0fe|#2a3a52}; color: @{#0b2a55|#dce8fb}; } .step { color: @{#555555|#b0b5bc}; } "
+            ".bad { color: @error; } .note { color: @{#6e6e6e|#a3a8b0}; } .live { color: @{#1a56a8|#8fb6f0}; }")));
+        m_status->setStyleSheet(theme::isDark() ? QStringLiteral("color: %1;").arg(theme::hex(theme::Ui::Hint)) : QStringLiteral("color: #555;"));
+        if (!m_view->document()->isEmpty())
+            render();
+    });
     m_status->setWordWrap(true);
     layout->addWidget(m_status);
 

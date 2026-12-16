@@ -16,7 +16,7 @@ a { color: #1f5fae; }
 <body>
 <h1 id="tangenta"><a name="tangenta"></a>TANGENTA 帮助</h1>
 <p>欢迎使用 TANGENTA。本帮助介绍如何使用本程序绘图、设计、编辑图像，以及打印或分享您的作品。</p>
-<h2 id="tangenta_1"><a name="tangenta_1"></a>TANGENTA 是什么？</h2>
+<h2 id="about"><a name="about"></a>TANGENTA 是什么？</h2>
 <p>TANGENTA 是一款适用于 Windows、macOS 和 Linux 的免费矢量图形程序。它面向所有使用经典矢量图形工作的人：菜单、快捷键、泊坞窗和工具都位于您预期的位置。<code>F6</code> 绘制矩形，<code>Ctrl+Q</code> 转换为曲线，<code>G</code> 启动交互式填充。</p>
 <ul>
 <li><strong>绘图和形状</strong>：矩形、椭圆形、多边形、星形、螺纹、手绘、贝塞尔、艺术笔、完美形状、表格、尺度和连接器；节点编辑、焊接、修剪、刻刀和橡皮擦。</li>
@@ -27,9 +27,17 @@ a { color: #1f5fae; }
 <li><strong>文件</strong>：自有格式 <code>.vek</code>；可打开 CDR、CMX、PDF、AI、SVG、EPS 和 DXF；可导出 PDF、SVG、EPS、DXF、CDR 以及常用图像格式。</li>
 </ul>
 <p>TANGENTA 是依据 GNU General Public License 第 3 版发布的自由软件。您可以在任意多台计算机上免许可费使用它，在公司中也同样可以。</p>
+<h3 id="dlg-about"><a name="dlg-about"></a>关于 TANGENTA</h3>
+<p><strong>帮助 &gt; 关于 TANGENTA…</strong> 显示启动画面，下方列出：</p>
+<ul>
+<li>已安装的 TANGENTA 版本、Qt 版本和操作系统（报告错误时需要这些信息），</li>
+<li>许可证（GNU General Public License 第 3 版）和发布者，</li>
+<li>指向 <strong>tangenta.ch</strong> 和 <strong>GitHub 上的源代码</strong> 的链接。</li>
+</ul>
+<p><strong>关闭</strong>（或 <code>Esc</code>）关闭该窗口。要检查是否有更新的版本，请使用 <strong>帮助 &gt; 检查新版本…</strong>。</p>
 <p><img alt="TANGENTA 主窗口，正在编辑一张海报" src="../img/en/main-window.png" width="760" /></p>
 <h2 id="_1"><a name="_1"></a>本帮助的结构</h2>
-<p>各章内容循序渐进。如果您是新用户，请从前两章开始。</p>
+<p>各章内容循序渐进。如果您是新用户，请从前两章开始。如果您想完成某项具体任务，例如打印小册子或为印刷厂制作 PDF，可以在<a href="18-ablaeufe.html">分步指南</a>一章中找到从头到尾的操作流程。</p>
 <p>本帮助提供德语、英语、法语、意大利语、西班牙语、葡萄牙语和中文版本。显示哪种语言取决于您在 <strong>视图 &gt; 语言</strong> 中设置的界面语言。</p>
 <table>
 <thead>
@@ -103,11 +111,28 @@ a { color: #1f5fae; }
 <td><a href="16-fragen.html">常见问题</a></td>
 <td>常见问题解答和问题处理帮助</td>
 </tr>
+<tr>
+<td><a href="17-ci-projekte.html">CI 和项目</a></td>
+<td>以 CI 包形式管理的企业形象、客户 → 项目 → 出版物三级层叠、锁定、签名、项目、CI 检查</td>
+</tr>
+<tr>
+<td><a href="18-ablaeufe.html">分步指南</a></td>
+<td>从头到尾的操作流程：打印、可印刷的 PDF、小册子和拼版、多语言文档、套打、模板、书籍、抠图、描摹、转交文件、网页</td>
+</tr>
+<tr>
+<td><a href="19-bitmap-effekte.html">位图效果详解</a></td>
+<td>每个效果和校正对话框及其所有字段</td>
+</tr>
+<tr>
+<td><a href="20-optionen.html">选项详解</a></td>
+<td>“选项”对话框的每一页及其所有字段</td>
+</tr>
 </tbody>
 </table>
 <h3 id="_2"><a name="_2"></a>打开帮助</h3>
 <ul>
-<li>按 <code>F1</code> 或选择 <strong>帮助 &gt; 帮助内容</strong>，即可在程序中打开本帮助。</li>
+<li>按 <code>F1</code> 或选择 <strong>帮助 &gt; 帮助内容</strong>，即可在程序中打开本帮助。<code>F1</code> 会直接跳到相应的位置：如果有对话框打开，跳到该对话框；如果您正在某个泊坞窗中工作，跳到该泊坞窗；否则跳到所选的工具。</li>
+<li>对话框右上角、泊坞窗标题栏中取消停靠和关闭按钮旁边，各有一个小按钮 <strong>?</strong>（“此对话框的帮助”或“此泊坞窗的帮助”）。单击它即可打开正好关于该窗口的帮助。消息框、进度显示和文件选择对话框没有这个按钮；在 Windows 和 macOS 上自由浮动的泊坞窗也没有（此时它使用系统的窗口边框）；在这些地方请使用 <code>F1</code>。如果有对话框打开，帮助窗口从属于该对话框，并随之关闭。</li>
 <li><strong>帮助 &gt; TANGENTA 网站 (tangenta.ch)</strong> 打开包含功能介绍、下载和教程的网站。</li>
 <li><strong>帮助 &gt; 关于 TANGENTA …</strong> 显示已安装的版本。</li>
 </ul>

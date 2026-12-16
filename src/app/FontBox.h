@@ -49,6 +49,8 @@ protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
+    // Zuletzt benutzte Schriften, soweit das CI des Dokuments sie erlaubt
+    QStringList allowedRecent() const;
     // Tippt oder blättert jemand gerade im Feld (Fokus im Feld, Liste oder Trefferliste offen)?
     bool interacting() const;
     // m_current im Feld zeigen und in der Liste wählen

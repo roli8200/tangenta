@@ -1,8 +1,10 @@
 # Personalização
 
-Você pode adaptar o TANGENTA à sua maneira de trabalhar: configurações no diálogo Opções, barras de ferramentas próprias, atalhos próprios, o idioma da interface e o tamanho de ícones e barras.
+Você pode adaptar o TANGENTA à sua maneira de trabalhar: configurações no diálogo Opções, barras de ferramentas próprias, atalhos próprios, o idioma da interface, um esquema de cores claro ou escuro e o tamanho de ícones e barras.
 
 ## O diálogo Opções {#dlg-options}
+
+Cada página do diálogo, com todos os campos, está descrita no capítulo [Opções em detalhe](20-optionen.md); `F1` e **?** levam até lá.
 
 Abra **Ferramentas > Opções …** (`Ctrl+J`). À esquerda há uma árvore de páginas; à direita, a página selecionada com um título azul. Na parte inferior ficam os botões OK, Cancelar e Ajuda.
 
@@ -20,7 +22,7 @@ Configurações que valem para o seu trabalho com o TANGENTA, independentemente 
 
 | Página | Conteúdo |
 |---|---|
-| Geral | comportamento ao iniciar, caixa de diálogo 'Novo documento', número de níveis de desfazer, Idioma, centralizar caixas de diálogo, procurar novas versões ao iniciar |
+| Geral | comportamento ao iniciar, caixa de diálogo 'Novo documento', número de níveis de desfazer, Idioma, Esquema de cores (claro ou escuro), centralizar caixas de diálogo, procurar novas versões ao iniciar |
 | Exibição | dicas de ferramenta, visualização em tela cheia com borda da página, ação padrão da roda do mouse (zoom ou rolagem) |
 | Editar | restrição de ângulo (padrão 15 graus), editar bitmaps com clique duplo, comportamento de novos quadros SuperClip |
 | Ajustar aos objetos | ajuste ativado e desativado (`Alt+Z`), raio de ajuste, marcadores, dica na tela, ajustar à página, modos de ajuste nó, borda e centro |
@@ -46,7 +48,7 @@ Configurações que pertencem ao documento atual.
 | Geral | preencher curvas abertas, modo de exibição, distância de duplicação |
 | Tamanho da página | tamanho e orientação, borda da página, resolução de renderização, sangria |
 | Layout | Página inteira, Livro, Livreto, Cartão de mesa, Dobra lateral ou Dobra superior, Dobra paralela; páginas lado a lado |
-| Etiqueta | papel normal ou folha de etiquetas |
+| Etiqueta | papel normal ou folha de etiquetas (veja [Etiquetas](12-dateien.md#labels)) |
 | Fundo | sem fundo, cor sólida ou bitmap |
 | Linhas-guia | mostrar linhas-guia e ajustar a elas, cores; subpáginas Horizontal, Vertical, Linhas-guia (inclinadas) e Predefinições |
 | Grade | grade do documento, grade de linhas de base, grade de pixels |
@@ -64,11 +66,33 @@ Configurações para o programa inteiro.
 |---|---|
 | Imprimir | estilo de impressão padrão, imprimir somente a página atual; subpágina Compatibilidade de driver |
 | Efeitos de bitmap | método de visualização dos efeitos de bitmap, últimos valores usados |
+| Fatura QR | beneficiário (conta e endereço) para a fatura QR suíça, moeda e idioma das novas faturas QR (veja [abaixo](#dlg-options-qrbill)) |
 | Filtros | formatos de imagem suportados; subpágina Associar (associar tipos de arquivo ao TANGENTA, no Windows) |
 | Cor | cores especiais (planejado) |
 | Pesquisa de imagens | chaves de API para os acervos de imagens, com teste (veja [Pesquisa de imagens](10-bildersuche.md)) |
 | IA | acessos à IA, padrão para "pode alterar", caminho para o Claude Code (veja [Assistente de IA](09-ki.md#dlg-ai-accounts)) |
 | Pesquisa na web | o serviço de pesquisa da IA: SearXNG ou Brave Search |
+
+### Fatura QR {#dlg-options-qrbill}
+
+A página **Global > Fatura QR** contém os dados de que uma fatura QR suíça precisa sobre você como beneficiário. Eles valem para toda fatura QR com **Beneficiário das opções** – as recém-inseridas e as de modelos como **Invoice and quotation (Swiss QR bill)**. Como a própria fatura QR funciona está descrito em [Fatura QR suíça](07-effekte.md#dlg-qrbill).
+
+| Campo | Conteúdo |
+|---|---|
+| **Conta (IBAN ou QR-IBAN):** | IBAN da Suíça ou do Liechtenstein, 21 caracteres; digitado com ou sem espaços, em blocos de quatro ao sair do campo |
+| **Nome:** | titular da conta (empresa ou nome), no máximo 70 caracteres |
+| **Rua e número:** | separados, como exigido desde novembro de 2025 (endereço estruturado) |
+| **Código postal e localidade:** | código postal sem o código do país (8000, não CH-8000), localidade com no máximo 35 caracteres |
+| **País:** | código de duas letras, p. ex. CH, LI ou DE (padrão CH) |
+| **Moeda:** | CHF ou EUR para as faturas QR recém-inseridas |
+| **Idioma da parte de pagamento:** | **Idioma da página** ou fixo: alemão, francês, italiano, inglês, romanche – para as faturas QR recém-inseridas |
+
+O TANGENTA verifica durante a digitação, com as mesmas regras da fatura QR: um campo errado ou vazio recebe uma moldura vermelha, e os motivos aparecem abaixo (por exemplo, "O dígito verificador do IBAN está errado"). "✔ Completo e válido" significa que está tudo certo. Com um **QR-IBAN**, aparece uma observação: as faturas com ele precisam de uma referência QR e da moeda CHF; por isso, as novas faturas QR já definem o tipo de referência como referência QR.
+
+- Os dados só valem depois de **OK**. A partir daí, todas as faturas QR com **Beneficiário das opções** acompanham imediatamente, também em documentos abertos.
+- Eles ficam armazenados localmente no seu usuário. Os documentos salvos contêm uma cópia, para que outro computador sem dados próprios mostre a mesma fatura; se ele tiver dados próprios, valem os dele.
+- As faturas QR existentes mantêm a moeda e o idioma; esses dois padrões só valem ao inserir.
+- O botão **Salvar nas opções** no diálogo da fatura QR também preenche esta página.
 
 ## Barras de ferramentas próprias {#dlg-customize-toolbars}
 
@@ -152,6 +176,23 @@ O TANGENTA fala Deutsch, English, Français, Italiano, Español, Português e �
 Você encontra a mesma escolha em **Ferramentas > Opções > Área de trabalho > Geral**, no campo "Idioma (Language):".
 
 > **Dica:** O idioma da verificação ortográfica é independente disso. Ele é definido em **Ferramentas > Opções > Área de trabalho > Texto > Correção rápida**, no campo "Idioma:".
+
+## Esquema de cores: claro ou escuro {#color-scheme}
+
+O TANGENTA pode mostrar a sua interface clara (como até agora) ou escura. O esquema escuro poupa os olhos com pouca luz e faz o desenho se destacar mais.
+
+1. Abra **Ferramentas > Opções > Área de trabalho > Geral**.
+2. No campo "Esquema de cores:", escolha uma das opções:
+
+| Opção | Efeito |
+|---|---|
+| Igual ao sistema | segue a configuração do sistema operacional (no Windows: **Configurações > Personalização > Cores > Escolha o modo de aplicativo padrão**) e muda junto quando você a altera |
+| Claro | interface clara (padrão) |
+| Escuro | menus, barras, janelas de encaixe, diálogos, ajuda e barras de título escuros; a área em torno da página fica cinza-escura |
+
+3. Clique em OK. O esquema de cores muda imediatamente, sem reiniciar.
+
+A página e tudo o que você desenha mantêm as suas cores reais no esquema escuro: uma página branca continua branca, e as imagens de visualização nos diálogos mostram o desenho como no papel. No esquema escuro, os ícones são desenhados em cores claras para que fiquem bem visíveis nas barras escuras. Nos dois esquemas, o texto tem contraste suficiente com o seu fundo (no mínimo 4,5:1).
 
 ## Tamanho da interface
 

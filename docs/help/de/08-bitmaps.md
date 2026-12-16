@@ -16,19 +16,53 @@ Rohdaten von Digitalkameras öffnen und importieren Sie wie jedes andere Bild, z
 
 > **Tipp:** Unter **Extras > Optionen > Global > Filter > Verknüpfen** lässt sich festlegen, dass sich NEF-Dateien per Doppelklick in TANGENTA öffnen (unter Windows).
 
-## In Bitmap konvertieren
+## In Bitmap konvertieren {#dlg-convert-bitmap}
 
-**Bitmaps > In Bitmap konvertieren …** wandelt die ausgewählten Vektorobjekte in ein Pixelbild um. Im Dialog wählen Sie die **Auflösung** in dpi und, ob der Hintergrund transparent bleibt (**Transparenter Hintergrund**).
+**Bitmaps > In Bitmap konvertieren …** wandelt die ausgewählten Vektorobjekte in ein Pixelbild um.
 
-## Bitmap zuschneiden, Farbmaske, Modus
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Auflösung:** | 36 bis 2400 dpi; mehr dpi ergibt ein schärferes, aber grösseres Bild | die Wiedergabeauflösung unter **Extras > Optionen … > Dokument > Seitengrösse** |
+| **Transparenter Hintergrund** | um die Objekte bleibt das Bild durchsichtig; ohne Haken wird es weiss gefüllt | ein |
+
+## Bitmap zuschneiden, Farbmaske, Modus {#bitmap-commands}
 
 | Befehl | Wirkung |
 |---|---|
 | **Bitmaps > Bitmap zuschneiden** | Bei einem beschnittenen Bild (Rahmen kleiner als das Bild) werden die Pixel ausserhalb des Rahmens endgültig entfernt. Die Datei wird kleiner. |
 | **Bitmaps > Bitmap-Farbmaske …** | Blendet eine Farbe aus: unter **Farbe ausblenden** die Farbe wählen, unter **Toleranz** (0–100 %) festlegen, wie ähnliche Farben mitgenommen werden. |
 | **Bitmaps > Modus** | Wandelt das Bild in **Schwarzweiss (1 Bit) …** (mit **Schwelle**), **Graustufen (8 Bit)**, **Graustufen (16 Bit)**, **Duoton (8 Bit) …** oder **Duoton (16 Bit) …** (zwei Farben, Gewichtung der zweiten Farbe). |
-| **Bitmaps > Bitmap neu aufbauen …** | Rechnet das Bild auf eine neue **Auflösung** (dpi) um; **Neue Grösse** zeigt die Pixelzahl. Die Grösse auf der Seite bleibt gleich. |
-| **Bitmaps > Bild geraderichten …** | Dreht das Bild um einen kleinen Winkel (in 0,1°-Schritten) und schneidet auf Wunsch die schiefen Ränder weg. |
+| **Bitmaps > Bitmap neu aufbauen …** | Rechnet das Bild auf eine neue Auflösung um, siehe unten. |
+| **Bitmaps > Bild geraderichten …** | Dreht ein schiefes Bild gerade, siehe unten. |
+
+Die Dialoge von **Schwarzweiss (1 Bit) …** und **Duoton …** beschreibt [Bitmap-Effekte im Einzelnen](19-bitmap-effekte.md#fx-mode-bw).
+
+### Bitmap-Farbmaske {#dlg-color-mask}
+
+**Bitmaps > Bitmap-Farbmaske …** macht eine Farbe des Bildes durchsichtig, etwa einen weissen Hintergrund. Die Vorschau zeigt das Ergebnis auf einem Schachbrett.
+
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Farbe ausblenden:** | die Farbe, die verschwinden soll (Farbfeld) | Weiss |
+| **Toleranz (%):** | 0 bis 100: wie stark eine Farbe abweichen darf und trotzdem ausgeblendet wird; höher nimmt auch ähnliche Töne (Schatten, Kantenglättung) mit | 10 |
+
+### Bitmap neu aufbauen {#dlg-resample}
+
+**Bitmaps > Bitmap neu aufbauen …** rechnet das Bild auf eine neue Pixelzahl um. Die Grösse auf der Seite bleibt gleich.
+
+| Feld | Wirkung |
+|---|---|
+| **Auflösung:** | 10 bis 4800 dpi, bezogen auf die Grösse auf der Seite; vorgeschlagen ist die jetzige Auflösung. Kleiner macht die Datei kleiner (z. B. 150 dpi für den Bildschirm, 300 dpi für den Druck), grösser macht ein Bild nicht schärfer |
+| **Neue Grösse:** | zeigt die Pixelzahl, die sich daraus ergibt |
+
+### Bild geraderichten {#dlg-straighten}
+
+**Bitmaps > Bild geraderichten …** dreht ein schief fotografiertes oder eingescanntes Bild gerade, mit Vorschau.
+
+| Feld | Wirkung | Vorgabe |
+|---|---|---|
+| **Drehwinkel (0,1°):** | −450 bis 450 in Zehntelgrad, also −45° bis +45°; 15 bedeutet 1,5° | 0 |
+| **Zuschneiden (1/0):** | 1: das Bild wird so weit vergrössert, dass keine schiefen Ränder bleiben (die Ränder fallen weg); 0: das Bild wird nur gedreht, in den Ecken entstehen durchsichtige Keile | 1 |
 
 ## Vorschaudialoge
 
@@ -63,9 +97,9 @@ Unter **Extras > Optionen > Global > Bitmap Effects** legen Sie fest, mit welche
 
 **Bitmaps > Automatische Anpassung** wendet nur die automatische Tonwertkorrektur an, ohne Dialog.
 
-### Weitere Farbkorrekturen
+### Weitere Farbkorrekturen {#dlg-color-corrections}
 
-Unter **Effekte > Anpassen** und **Effekte > Korrektur** stehen weitere Korrekturen mit Vorschau:
+Unter **Effekte > Anpassen** und **Effekte > Korrektur** stehen weitere Korrekturen mit Vorschau. Jeden Dialog mit allen Feldern beschreibt das Kapitel [Bitmap-Effekte im Einzelnen](19-bitmap-effekte.md#fx-adjust-bci):
 
 | Befehl | Kurzbeschreibung |
 |---|---|
@@ -107,7 +141,7 @@ Im Menü **Bitmaps** stehen die Effekte nach Gruppen geordnet:
 | **Rauschen** | Rauschen hinzufügen, Rauschen entfernen |
 | **Schärfe** | Schärfen, Unscharf maskieren |
 
-Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. **Zurücksetzen** stellt die Vorgaben wieder her.
+Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. **Zurücksetzen** stellt die Vorgaben wieder her. Jeden dieser Dialoge mit allen Feldern, Bereichen und Vorgaben beschreibt das Kapitel [Bitmap-Effekte im Einzelnen](19-bitmap-effekte.md); `F1` oder **?** im Dialog springen direkt zum passenden Abschnitt.
 
 **Auf ein Bild angewendet**, ändert der Effekt die Pixel direkt.
 
@@ -115,9 +149,7 @@ Jeder Effekt mit Einstellungen öffnet einen Vorschaudialog mit Reglern. **Zurü
 
 ### Besondere Dialoge
 
-- **Zylinder**: **Modus** Waagrecht oder Senkrecht, Stärke in **Prozent**.
-- **Seite aufrollen**: **Ecke** wählen, **Richtung** senkrecht oder waagrecht, **Papier** undurchsichtig oder durchsichtig, **Rollenfarbe**, **Hintergrundfarbe** (oder durchsichtig), Breite und Höhe der Rolle.
-- **Rahmen** (Kreativ): Wählen Sie unter **Rahmenvorlage** eine Randform (zum Beispiel ausgefranstes Papier, Pinselstrich, weiche Kante, Stempel). **Modus** **Maske (Rand durchsichtig)** macht den Rand transparent, **Farbrand** malt ihn in der **Rahmenfarbe**. Dazu kommen Randbreite, Deckkraft, Weichheit, Skalierung, Drehung und Variation. Auf einem SuperClip-Rahmen wird der Inhalt an der gerechneten Kante beschnitten.
+**Zylinder**, **Seite aufrollen** und **Rahmen** (Kreativ) haben eigene Dialoge: siehe [Zylinder](19-bitmap-effekte.md#fx-3d-cylinder), [Seite aufrollen](19-bitmap-effekte.md#fx-3d-pagecurl) und [Rahmen](19-bitmap-effekte.md#fx-creative-frame). Auf einem SuperClip-Rahmen beschneidet der Effekt **Rahmen** den Inhalt an der gerechneten Kante.
 
 ### Zeichnen und Malen wie von Hand
 
@@ -132,7 +164,7 @@ Beim **Skizzenblock** steuern Sie zusätzlich Schraffur, Schraffurabstand, Richt
 
 **Impressionismus** hat oben die Auswahl **Stil**: Monet (nach «Impression, soleil levant»: TANGENTA sieht zuerst hin – was nah und wesentlich ist, wird ausgeführt, die Ferne nur im Dunst angedeutet –, legt einen dünnen Grund mit wenigen bewussten Zeichen an und malt das Ganze dann per Stiltransfer mit der Malstruktur von Monets Bild; **Malstruktur des Vorbilds** regelt, wie stark, **Farben (Foto – Vorbild)** ob die Farben des Fotos bleiben oder Monets Farbklang übernommen wird), Renoir (weich und warm), Pissarro (dichte, gekreuzte Striche), Sisley (licht und kühl), Van Gogh (lange, geschwungene Pinselzüge mit Konturen), Seurat (Punkte reiner Farbe) und Cézanne (schräge Farbflächen mit blauen Konturen). **Strichlänge** und **Farbige Schatten** gehen vom gewählten Stil aus (Mitte = wie der Maler), **Leinwand sichtbar** und **Konturen** kommen dazu.
 
-**Zeichenmodelle:** Skizzenblock, Kohle und die Vorzeichnung der Wasserfarben zeichnen die Umrisse mit den Modellen «Informative Drawings» (MIT-Lizenz) wie von Hand. Fehlen sie, zeigt der Dialog oben **Zeichenmodelle herunterladen** (rund 34 MB, einmalig, mit Prüfsumme). Ohne Modelle rechnet TANGENTA die Linien selbst; alle Regler wirken trotzdem. Die Effekte rechnen im Hintergrund: Der Mauszeiger zeigt die Sanduhr, unter der Vorschau läuft ein Fortschrittsbalken.
+**Zeichenmodelle:** Skizzenblock, Kohle und die Vorzeichnung der Wasserfarben zeichnen die Umrisse mit den Modellen «Informative Drawings» (MIT-Lizenz) wie von Hand; mit dem Tiefenmodell «Depth Anything V2» (Apache-2.0) sieht TANGENTA, was vorne liegt und was in der Ferne nur angedeutet wird. Fehlen sie, zeigt der Dialog oben **Zeichenmodelle herunterladen**: zwei Zeichenmodelle mit je rund 17 MB und das Tiefenmodell mit rund 27 MB, zusammen rund 61 MB, einmalig geladen und mit Prüfsumme geprüft. Ohne Modelle rechnet TANGENTA die Linien selbst; alle Regler wirken trotzdem. Die Effekte rechnen im Hintergrund: Der Mauszeiger zeigt die Sanduhr, unter der Vorschau läuft ein Fortschrittsbalken.
 
 [Video: Bitmap-Effekte im Überblick: 8 Effekte an einem Foto](https://www.youtube.com/watch?v=zhL5F3JGeNI)
 
@@ -151,6 +183,8 @@ Beim **Skizzenblock** steuern Sie zusätzlich Schraffur, Schraffurabstand, Richt
 Die KI hält sich an Bildaufbau und Proportionen, erfindet aber Einzelheiten neu. Die gerechneten Effekte arbeiten dagegen ohne Internet, genau auf dem Original und als Live-Effekt.
 
 ## SuperTrace und Blitzvektorisierung {#dlg-trace}
+
+> **Ablauf:** Schritt für Schritt unter [Logo oder Skizze vektorisieren](18-ablaeufe.md#workflow-trace).
 
 SuperTrace wandelt ein Pixelbild in Vektorkurven um, zum Beispiel ein eingescanntes Logo.
 
@@ -234,15 +268,15 @@ Das Feld ist gesperrt, wenn kein passender Zugang eingerichtet ist. Der Dialog z
 1. Wählen Sie den **KI-Zugang** und unter **Bildmodell** das Modell des Anbieters (bei OpenAI zum Beispiel gpt-image-2, gpt-image-1.5, gpt-image-1-mini; bei Gemini gemini-2.5-flash-image oder gemini-3-pro-image-preview). Eigene Modellnamen lassen sich eintippen. Bei OpenAI wählen Sie daneben die Qualität **Hoch**, **Mittel** oder **Niedrig**: höher ist genauer, dauert länger und kostet mehr.
 2. Wählen Sie unter **Ziel** den gewünschten Look: **Natürlich und ausgewogen**, **Lebendig, kräftige Farben**, **Warm**, **Kühl**, **Hell und freundlich**, **Stimmungsvoll, dunkler** oder **Für den Druck**.
 3. Kreuzen Sie unter **Verbessern** die Aufgaben an:
-   - **Farbstich entfernen, Weissabgleich**
-   - **Belichtung und Kontrast**
-   - **Natürliche, kräftige Farben**
-   - **Himmel betonen**
-   - **Schärfen, Details herausarbeiten**
-   - **Rauschen entfernen**
-   - **Haut glätten (Porträt)**
-   - **Altes Foto restaurieren**
-   - **Schwarzweissfoto kolorieren**
+    - **Farbstich entfernen, Weissabgleich**
+    - **Belichtung und Kontrast**
+    - **Natürliche, kräftige Farben**
+    - **Himmel betonen**
+    - **Schärfen, Details herausarbeiten**
+    - **Rauschen entfernen**
+    - **Haut glätten (Porträt)**
+    - **Altes Foto restaurieren**
+    - **Schwarzweissfoto kolorieren**
 4. Unter **Wunsch** können Sie zusätzlich in eigenen Worten beschreiben, was sich ändern soll, zum Beispiel «Himmel etwas blauer, Gesichter heller».
 5. Wählen Sie unter **Übernehmen**, wie das Ergebnis ins Bild kommt (siehe unten).
 6. Klicken Sie **KI bearbeiten lassen** (Enter im Feld **Wunsch** wirkt gleich). Die Antwort dauert meist eine halbe bis zwei Minuten.
@@ -303,6 +337,8 @@ Gut zu wissen:
 - Für Anschnitt ohne KI gibt es beim Ausschiessen **Fehlenden Anschnitt ergänzen (Seitenrand spiegeln)**, siehe [Für den Druck vorbereiten](12-dateien.md#print-ready).
 
 ## Freistellungs-Assistent {#dlg-cutout-assistant}
+
+> **Ablauf:** Schritt für Schritt unter [Bild freistellen](18-ablaeufe.md#workflow-cutout).
 
 **Bitmaps > Freistellungs-Assistent …** entfernt den Hintergrund eines Fotos. Versuchen Sie es zuerst mit KI: **Mit KI freistellen** sucht das Motiv und markiert es. Klappt das nicht ganz, bessern Sie von Hand nach oder markieren ganz von Hand: Sie malen ein Band über die Kante, füllen das Innere, und TANGENTA berechnet für jedes Pixel im Band die Deckkraft. Feine Haare bleiben erhalten, Farbsäume des alten Hintergrunds lassen sich entfernen.
 

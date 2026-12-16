@@ -64,6 +64,87 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>La forma más rápida de reordenar páginas es arrastrar una pestaña de página a una nueva posición.</p>
+<h3 id="dlg-insert-pages"><a name="dlg-insert-pages"></a>Insertar páginas</h3>
+<p><strong>Diseño &gt; Insertar página</strong> (también <strong>Insertar páginas …</strong> en el menú contextual de una pestaña de página o en la ventana acoplable Páginas):</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Número de páginas:</strong></td>
+<td>cuántas páginas vacías (de 1 a 999)</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Insertar:</strong></td>
+<td><strong>Antes</strong> o <strong>Después</strong></td>
+<td>Después</td>
+</tr>
+<tr>
+<td><strong>Página:</strong></td>
+<td>antes o después de qué página</td>
+<td>la actual</td>
+</tr>
+</tbody>
+</table>
+<p>En un documento multilingüe, las páginas nuevas se crean en todos los idiomas.</p>
+<h3 id="dlg-duplicate-page"><a name="dlg-duplicate-page"></a>Duplicar página</h3>
+<p><strong>Diseño &gt; Duplicar página …</strong> copia la página actual:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insertar página nueva:</strong></td>
+<td><strong>Antes de la página seleccionada</strong> o <strong>Después de la página seleccionada</strong></td>
+<td>Después</td>
+</tr>
+<tr>
+<td><strong>Copiar solo las capas</strong></td>
+<td>una página vacía con las mismas capas</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Copiar capas y contenido</strong></td>
+<td>una copia completa con todos los objetos</td>
+<td>activado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-move-page"><a name="dlg-move-page"></a>Mover página</h3>
+<p><strong>Diseño &gt; Mover página …</strong> coloca una página en otra posición:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+<th>Predeterminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Página:</strong></td>
+<td>qué página (número)</td>
+<td>la actual</td>
+</tr>
+<tr>
+<td><strong>Nueva posición:</strong></td>
+<td>a qué posición pasa; las demás se desplazan</td>
+<td>la actual</td>
+</tr>
+</tbody>
+</table>
+<p>Es más rápido arrastrar la pestaña de página o la miniatura de la ventana acoplable Páginas a la nueva posición.</p>
 <blockquote>
 <p><strong>Consejo:</strong> Si ha eliminado una página por error, <strong>Edición &gt; Deshacer</strong> la recupera.</p>
 </blockquote>
@@ -83,7 +164,7 @@ a { color: #1f5fae; }
 </tr>
 <tr>
 <td><strong>Anchura de página</strong>, <strong>Altura de página</strong></td>
-<td>dimensiones personalizadas</td>
+<td>dimensiones personalizadas; la página crece o se reduce por igual en todos los lados y el contenido queda en el centro</td>
 </tr>
 <tr>
 <td><strong>Vertical</strong>, <strong>Horizontal</strong></td>
@@ -133,6 +214,9 @@ a { color: #1f5fae; }
 </ul>
 <p>La disposición se establece en la ventana acoplable <strong>Páginas</strong>, con el icono de engranaje.</p>
 <h2 id="book-view"><a name="book-view"></a>Vista de libro</h2>
+<blockquote>
+<p><strong>Procedimientos:</strong> paso a paso en <a href="18-ablaeufe.html#workflow-book">Libros y documentos largos</a> y <a href="18-ablaeufe.html#workflow-booklet">Cuadernillo con grapado a caballete</a>.</p>
+</blockquote>
 <p><strong>Ver &gt; Vista de libro</strong> muestra el documento como un folleto que está sobre la mesa delante de usted. Al principio solo ve la portada; el canto de la derecha muestra las páginas que aún quedan por venir. Después, siempre quedan dos páginas abiertas una junto a otra: 2 y 3, 4 y 5 … La última página (contraportada) queda sola a la izquierda.</p>
 <ul>
 <li><strong>Pasar páginas:</strong> haga clic en la esquina doblada de abajo a la derecha; se levanta cuando el ratón pasa por encima. La hoja gira alrededor del lomo y, a continuación, tiene delante la siguiente doble página. La esquina doblada de abajo a la izquierda pasa hacia atrás. <code>Page Down</code> y <code>Page Up</code> también pasan páginas.</li>
@@ -150,12 +234,16 @@ a { color: #1f5fae; }
 <li><strong>Organizar &gt; Mover a la página actual</strong> los devuelve a la página actual.</li>
 </ul>
 <p>Cuando hay seleccionado un objeto de la página maestra, la barra de estado muestra el sufijo «(página maestra)». En el <a href="#docker-objects">Administrador de objetos</a>, la página maestra está arriba del todo.</p>
+<p>Una página de este u otro documento también se puede colocar como objeto vinculado en otra página, por ejemplo un anuncio en una revista o un folleto reducido en una vista general: consulte <a href="12-dateien.html#dlg-place-page">Colocar página</a>.</p>
 <h2 id="languages"><a name="languages"></a>Documentos multilingües</h2>
+<blockquote>
+<p><strong>Procedimiento:</strong> paso a paso en <a href="18-ablaeufe.html#workflow-languages">Documentos multilingües</a>.</p>
+</blockquote>
 <p>Un documento puede existir en varios idiomas, por ejemplo un folleto en alemán, inglés y francés. Cada página existe entonces en cada idioma como página propia: los textos, las imágenes y la maquetación se pueden cambiar libremente por idioma, y la estructura de páginas es común.</p>
-<h3 id="a-adir-un-idioma"><a name="a-adir-un-idioma"></a>Añadir un idioma</h3>
+<h3 id="dlg-new-language"><a name="dlg-new-language"></a>Añadir un idioma</h3>
 <ol>
-<li>Elija <strong>Diseño &gt; Idiomas &gt; Nuevo idioma …</strong>.</li>
-<li>La primera vez, elija el idioma del documento (por ejemplo «Deutsch (Schweiz)») y después el nuevo idioma.</li>
+<li>Elija <strong>Diseño &gt; Idiomas &gt; Nuevo idioma …</strong> (o «+» en la barra de idiomas). El cuadro de diálogo <strong>Nuevo idioma</strong> explica arriba: cada página se crea como copia en el nuevo idioma; después se pueden cambiar libremente textos, imágenes y disposición por idioma, y las páginas nuevas existen automáticamente en todos los idiomas.</li>
+<li><strong>Idioma del documento:</strong> la primera vez, elija el idioma en el que está escrito el documento (por ejemplo «Deutsch (Schweiz)»); después solo se muestra. <strong>Nuevo idioma:</strong> elija el idioma de destino; la lista propone un idioma que todavía no existe en el documento.</li>
 <li>Con <strong>Traducir ahora todas las páginas con IA</strong>, TANGENTA traduce todas las páginas con el acceso a IA de <strong>Herramientas &gt; Opciones &gt; Global &gt; IA</strong> (consulte <a href="09-ki.html">IA</a>). Sin esta opción, cada página se crea como copia; usted traduce después página por página o a mano.</li>
 </ol>
 <h3 id="cambiar-de-idioma"><a name="cambiar-de-idioma"></a>Cambiar de idioma</h3>
@@ -241,8 +329,39 @@ a { color: #1f5fae; }
 <li>Los grupos se pueden expandir («Grupo de 3 objetos»).</li>
 <li>Los objetos con un nombre propio aparecen con ese nombre. El nombre se asigna en la ventana acoplable <a href="05-fuellung-kontur.html#docker-properties">Propiedades de objeto</a>.</li>
 <li>Las capas ocultas aparecen atenuadas, y la capa activa en negrita.</li>
-<li>La barra situada sobre el árbol contiene los comandos para las <a href="#layers">capas</a>.</li>
+<li>La barra situada sobre el árbol contiene los comandos para las <a href="#layers">capas</a>:</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nueva capa</strong></td>
+<td>crea una capa nueva encima de la capa activa</td>
+</tr>
+<tr>
+<td><strong>Nueva capa maestra (en todas las páginas)</strong></td>
+<td>crea una capa de la página maestra; su contenido aparece en todas las páginas</td>
+</tr>
+<tr>
+<td><strong>Eliminar capa</strong></td>
+<td>elimina la capa junto con su contenido (la última capa de una página se mantiene)</td>
+</tr>
+<tr>
+<td><strong>Subir capa</strong>, <strong>Bajar capa</strong></td>
+<td>cambian el orden de las capas</td>
+</tr>
+<tr>
+<td><strong>Mover la selección a la capa activa</strong></td>
+<td>coloca los objetos seleccionados en la capa activa</td>
+</tr>
+</tbody>
+</table>
+<p>A la derecha de cada capa, tres iconos cambian entre <strong>Visible</strong>/<strong>Oculto</strong>, <strong>Se imprime y exporta</strong>/<strong>No se imprime</strong> y <strong>Editable</strong>/<strong>Bloqueado</strong>. Un clic en el nombre convierte una capa en la capa activa (los objetos nuevos van allí); un doble clic cambia el nombre de capas y objetos.</p>
 <p>Haga clic en una entrada para seleccionar el objeto; use <code>Ctrl</code>+clic o <code>Shift</code>+clic para seleccionar varios. Si el objeto está en otra página, TANGENTA cambia a esa página. A la inversa, el Administrador de objetos siempre resalta lo que usted selecciona en el área de dibujo, lo que resulta útil para encontrar un objeto oculto.</p>
 <p><img alt="Administrador de objetos con página maestra, dos páginas y un grupo expandido" src="../img/en/docker-objects.png" width="274" /></p>
 <h2 id="page-numbers"><a name="page-numbers"></a>Números de página</h2>
@@ -288,7 +407,7 @@ la fecha, el nombre de archivo y el encabezado crean un texto nuevo abajo en el 
 </tr>
 <tr>
 <td><strong>Referencia cruzada …</strong></td>
-<td>una referencia a un párrafo con un estilo de párrafo (p. ej. un título): «véase la página 12», solo el número de página, el texto del destino o «‹Texto›, página 12». La página y el texto se mantienen actualizados aunque el destino se mueva o cambie de nombre; si falta el destino, aparece «??».</td>
+<td>una referencia a un párrafo con un estilo de párrafo (p. ej. un título); consulte <a href="#dlg-cross-reference">Referencia cruzada</a></td>
 </tr>
 </tbody>
 </table>
@@ -296,6 +415,27 @@ la fecha, el nombre de archivo y el encabezado crean un texto nuevo abajo en el 
 suele colocarse en la página maestra (cabecera de página): así cada página muestra el capítulo en el que se encuentra, y se actualiza en cuanto
 cambia un título. A diferencia de los campos de fecha de las plantillas ([DD], [MMM] …), que se rellenan una sola vez al abrir la
 plantilla, las variables de texto siguen vivas. Se conservan al traducir una página.</p>
+<h3 id="dlg-cross-reference"><a name="dlg-cross-reference"></a>Referencia cruzada</h3>
+<p><strong>Texto &gt; Insertar &gt; Referencia cruzada …</strong> (al escribir, también en el menú contextual) coloca en la posición del cursor una referencia a otro párrafo. El cuadro de diálogo <strong>Referencia cruzada</strong> enumera los destinos posibles: todos los párrafos con un estilo de párrafo, como los títulos, cada uno como «p. 3 · Título 1 · Cómo llegar» (página, estilo, texto).</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista</td>
+<td>el destino; un doble clic lo acepta directamente</td>
+</tr>
+<tr>
+<td><strong>Forma:</strong></td>
+<td><strong>véase la página 12</strong>, <strong>Número de página: 12</strong> (solo el número), <strong>Texto del destino</strong> o <strong>«Texto», página 12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La página y el texto se mantienen actualizados aunque el destino se mueva o cambie de nombre; si falta el destino, aparece «??». Si no hay ningún párrafo con estilo de párrafo, <strong>OK</strong> queda en gris: cree primero títulos con un <a href="06-text.html#docker-styles">estilo de párrafo</a>.</p>
 <h2 id="toc"><a name="toc"></a>Índice</h2>
 <p><strong>Diseño &gt; Índice …</strong> crea un índice a partir de todos los párrafos con determinados estilos de párrafo
 (Ventana &gt; Ventanas acoplables &gt; Estilos), p. ej. «Título 1» y «Título 2»:</p>
@@ -365,7 +505,7 @@ abre su configuración para modificarla.</p>
 </ul>
 <p>En la página superior <strong>Líneas guía</strong> se establecen <strong>Mostrar líneas guía</strong>, <strong>Ajustar a líneas guía</strong> y los colores.</p>
 <p><a href="https://www.youtube.com/watch?v=mnA88k2pVYM">Vídeo: Diseñar la cubierta de un libro con forma de gota: Relleno inteligente y líneas guía</a></p>
-<h2 id="cuadr-cula"><a name="cuadr-cula"></a>Cuadrícula</h2>
+<h2 id="grid"><a name="grid"></a>Cuadrícula</h2>
 <p>La cuadrícula del documento es una retícula regular sobre la página.</p>
 <ul>
 <li><strong>Ver &gt; Cuadrícula</strong> la muestra y la oculta.</li>
@@ -399,7 +539,7 @@ abre su configuración para modificarla.</p>
 </tbody>
 </table>
 <p>En la misma página se establecen la <a href="06-text.html#baseline-grid">cuadrícula de línea base</a> para el texto de párrafo y la <strong>Cuadrícula de píxeles</strong>. La cuadrícula de píxeles solo aparece con un aumento del 800% o superior; <strong>Ajustar a píxeles</strong> hace que los objetos se ajusten a píxeles enteros.</p>
-<h2 id="reglas"><a name="reglas"></a>Reglas</h2>
+<h2 id="rulers"><a name="rulers"></a>Reglas</h2>
 <p><strong>Ver &gt; Reglas</strong> muestra y oculta las reglas superior e izquierda. Muestran las medidas en la unidad del documento y la posición del ratón.</p>
 <ul>
 <li><strong>Mover el origen</strong>: arrastre desde la esquina entre las dos reglas hasta el área de dibujo. El origen se sitúa entonces allí.</li>
@@ -446,4 +586,6 @@ abre su configuración para modificarla.</p>
 </tbody>
 </table>
 <p>Cuando edita texto de párrafo, las tabulaciones se establecen en la regla superior; consulte <a href="06-text.html">Texto</a>.</p>
+<h3 id="dlg-calibrate-rulers"><a name="dlg-calibrate-rulers"></a>Calibrar las reglas</h3>
+<p>Para que un zoom del 100 % corresponda al tamaño real, compare una vez la regla de la pantalla con una regla real: <strong>Herramientas &gt; Opciones … &gt; Espacio de trabajo &gt; Caja de herramientas &gt; Zoom/Desplazamiento</strong>, botón <strong>Calibrar reglas …</strong>. Sostenga una regla junto a la pantalla y ajuste el tamaño en porcentaje de modo que los centímetros de la regla dibujada coincidan con los de la real. <strong>OK</strong> aplica el valor, que es válido para todos los documentos.</p>
 </body></html>

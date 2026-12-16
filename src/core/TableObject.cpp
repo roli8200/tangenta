@@ -1057,6 +1057,13 @@ void TableObject::applySheet(const sheet::Data& d, double scale)
     invalidate();
 }
 
+tablecalc::Value TableObject::value(int row, int column) const
+{
+    if (row < 0 || column < 0 || row >= rows() || column >= columns())
+        return {};
+    return cellValue(row, column);
+}
+
 QString TableObject::displayText(int row, int column) const
 {
     if (row < 0 || column < 0 || row >= rows() || column >= columns())
@@ -1232,7 +1239,7 @@ QList<TextObject::Piece> TableObject::textPieces() const
                         piece.path.translate(0, dy);
                         piece.path = place.map(piece.path);
                     }
-                    slot = CellLayout{true, text, format, cr, align, cell.valign, vertical, margin, pieces};
+                    slot = CellLayout{true, text, format, cr, align, cell.valign, vertical, margin, pieces, cellText.overflows()};
                 }
                 // je Zelle eigene Stücke: ein einziger Riesenpfad wäre beim geglätteten Zeichnen sehr langsam
                 // (1500 Zellen: 1.8 s statt 0.1 s)
@@ -1246,6 +1253,22 @@ QList<TextObject::Piece> TableObject::textPieces() const
         m_cache = std::make_shared<const QList<TextObject::Piece>>(all);
     }
     return *m_cache;
+}
+
+QList<std::pair<int, int>> TableObject::overflowingCells() const
+{
+    textPieces(); // setzt die sichtbaren Zellen
+    QList<std::pair<int, int>> out;
+    for (int r = 0; r < rows(); ++r)
+        for (int c = 0; c < columns(); ++c) {
+            const auto it = m_layouts.constFind(index(r, c));
+            // nur Zellen, die gerade gesetzt sind (leere, verdeckte und ausgeblendete Zellen haben keinen gültigen Satz)
+            if (it == m_layouts.constEnd() || !it->valid || !it->overflow || m_cells[index(r, c)].text.isEmpty() || isCovered(r, c)
+                || !rowVisible(r) || !columnVisible(c))
+                continue;
+            out.append({r, c});
+        }
+    return out;
 }
 
 QList<PropertyDescriptor> TableObject::propertyDescriptors() const

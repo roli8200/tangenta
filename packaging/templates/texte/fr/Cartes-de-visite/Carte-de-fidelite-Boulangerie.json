@@ -1,0 +1,399 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Visitenkarten/Treuekarte-Baeckerei.vte",
+  "sourceHash": "3761ad1dde8d0031",
+  "language": "fr",
+  "title": {
+    "source": "Treuekarte Bäckerei",
+    "translation": "Carte de fidélité – Boulangerie"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)"
+  ],
+  "entries": [
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Damion 24 pt #E7C07A"
+      ],
+      "source": [
+        "Kornhaus"
+      ],
+      "translation": [
+        "Le Grenier"
+      ],
+      "scale": 0.92
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 4.6 pt Sperrung 200 #FBF4E6"
+      ],
+      "source": [
+        "BÄCKEREI · KONDITOREI"
+      ],
+      "translation": [
+        "BOULANGERIE · PÂTISSERIE"
+      ],
+      "tracking": 150
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Treuekarte",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 4.8 pt fett Sperrung 150 #FFFFFF"
+      ],
+      "source": [
+        "TREUEKARTE"
+      ],
+      "translation": [
+        "CARTE FIDÉLITÉ"
+      ],
+      "tracking": 60,
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Damion 13 pt #4A2F1B"
+      ],
+      "source": [
+        "Sammeln & geniessen"
+      ],
+      "translation": [
+        "Cumulez & savourez"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Formel",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 10 pt fett #B5532E"
+      ],
+      "source": [
+        "9 + 1"
+      ],
+      "translation": [
+        "9 + 1"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Erklärung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 4.6 pt #8A7562"
+      ],
+      "source": [
+        "Pro Einkauf ab CHF 10.– ein Stempel. Beim zehnten gibts einen Zopf geschenkt."
+      ],
+      "translation": [
+        "Un timbre par achat dès CHF 10.–. Au dixième, une tresse vous est offerte."
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gratis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 3.8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "GRATIS"
+      ],
+      "translation": [
+        "OFFERT"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gratis Zopf",
+      "info": "Grafiktext",
+      "runs": [
+        "Damion 6 pt #E7C07A"
+      ],
+      "source": [
+        "Zopf"
+      ],
+      "translation": [
+        "Tresse"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Name Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 3.8 pt #8A7562"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nom"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 4.3 pt fett #4A2F1B"
+      ],
+      "source": [
+        "Kornhaus · Bachgasse 6 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Le Grenier · Rue Neuve 6 · 1999 Prélaz"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Kontakt",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 4.3 pt #8A7562"
+      ],
+      "source": [
+        "052 555 27 14 · kornhaus-beck.ch"
+      ],
+      "translation": [
+        "021 555 27 14 · legrenier-pain.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Bild Brot",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Brot",
+      "translation": "Photo pain",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Transition",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ähre",
+      "kind": "name",
+      "page": 1,
+      "source": "Ähre",
+      "translation": "Épi",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Accroche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Étiquette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Treuekarte",
+      "kind": "name",
+      "page": 1,
+      "source": "Treuekarte",
+      "translation": "Carte de fidélité",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Formel",
+      "kind": "name",
+      "page": 2,
+      "source": "Formel",
+      "translation": "Formule",
+      "info": "Text"
+    },
+    {
+      "key": "name/Erklärung",
+      "kind": "name",
+      "page": 2,
+      "source": "Erklärung",
+      "translation": "Explication",
+      "info": "Text"
+    },
+    {
+      "key": "names/Feld {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Feld {}",
+      "translation": "Case {}",
+      "info": "Namensmuster für 10 Objekte (Feld 1 … Feld 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Feld Zahl",
+      "kind": "name",
+      "page": 2,
+      "source": "Feld Zahl",
+      "translation": "Case chiffre",
+      "info": "Text (9×)"
+    },
+    {
+      "key": "name/Gratis",
+      "kind": "name",
+      "page": 2,
+      "source": "Gratis",
+      "translation": "Offert",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gratis Zopf",
+      "kind": "name",
+      "page": 2,
+      "source": "Gratis Zopf",
+      "translation": "Tresse offerte",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Name",
+      "translation": "Ligne nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Name Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Name Hinweis",
+      "translation": "Libellé nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt",
+      "translation": "Contact",
+      "info": "Text"
+    }
+  ]
+}

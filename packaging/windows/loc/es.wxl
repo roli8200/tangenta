@@ -10,6 +10,7 @@
   <String Id="ModelsLabel" Value="Instalar también los modelos de IA (se descargan de Internet):" />
   <String Id="DrawingModelsCheckbox" Value="Modelos de &amp;dibujo para Bloc de bocetos, Carboncillo y Acuarela (34 MB)" />
   <String Id="MattingModelCheckbox" Value="Modelo de &amp;recorte para «Recortar con IA» (224 MB)" />
+  <String Id="UpscaleModelsCheckbox" Value="Modelos de &amp;ampliación para «Aumentar resolución con IA» (36 MB)" />
   <String Id="DesktopCheckbox" Value="&amp;Acceso directo en el escritorio" />
   <String Id="InstallButton" Value="&amp;Instalar" />
   <String Id="CancelButton" Value="Cancelar" />
@@ -52,5 +53,5 @@
   <String Id="FilesInUseRetryButton" Value="&amp;Reintentar" />
   <String Id="FilesInUseIgnoreButton" Value="&amp;Omitir" />
   <String Id="FilesInUseExitButton" Value="&amp;Salir" />
-  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;carpeta&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log registro.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;carpeta&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;carpeta&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log registro.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;carpeta&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0&#xA;InstallUpscaleModels=0" />
 </WixLocalization>

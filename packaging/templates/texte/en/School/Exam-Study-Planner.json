@@ -1,0 +1,1047 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Schule/Lernplaner-Pruefungen.vte",
+ "sourceHash": "889f3a1ee2565b06",
+ "language": "en",
+ "title": {
+  "source": "Lernplaner für Prüfungen",
+  "translation": "Exam study planner"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt fett Sperrung 240 #3a6ea5"
+   ],
+   "source": [
+    "LERNPLANER"
+   ],
+   "translation": [
+    "STUDY PLANNER"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 24 pt fett #244b75"
+   ],
+   "source": [
+    "Prüfungen im Griff"
+   ],
+   "translation": [
+    "Exams under control"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Motto",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 15 pt #3a6ea5"
+   ],
+   "source": [
+    "Schritt für Schritt zum Ziel!"
+   ],
+   "translation": [
+    "Step by step to your goal!"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 6.8 pt fett Sperrung 140 #6b7785"
+   ],
+   "source": [
+    "PRÜFUNGSPHASE VOM"
+   ],
+   "translation": [
+    "EXAM PERIOD FROM"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 6.8 pt fett Sperrung 140 #6b7785"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "TO"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "FACH"
+   ],
+   "translation": [
+    "SUBJECT"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 1"
+   ],
+   "translation": [
+    "WEEK 1"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 2"
+   ],
+   "translation": [
+    "WEEK 2"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 3"
+   ],
+   "translation": [
+    "WEEK 3"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "WOCHE 4"
+   ],
+   "translation": [
+    "WEEK 4"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "PRÜFUNG AM"
+   ],
+   "translation": [
+    "EXAM ON"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "NOTENZIEL"
+   ],
+   "translation": [
+    "TARGET"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Spaltenkopf",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 7.5 pt fett Sperrung 120 #ffffff"
+   ],
+   "source": [
+    "LERNZEIT"
+   ],
+   "translation": [
+    "STUDY TIME"
+   ],
+   "style": "Spaltenkopf"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Mathematik"
+   ],
+   "translation": [
+    "Maths"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Brüche üben"
+   ],
+   "translation": [
+    "Practise fractions"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Übungsserie 4"
+   ],
+   "translation": [
+    "Exercise set 4"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Probeprüfung"
+   ],
+   "translation": [
+    "Mock exam"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Deutsch"
+   ],
+   "translation": [
+    "English"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Buch lesen"
+   ],
+   "translation": [
+    "Read the book"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Aufsatz planen"
+   ],
+   "translation": [
+    "Plan the essay"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Aufsatz schreiben"
+   ],
+   "translation": [
+    "Write the essay"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Französisch"
+   ],
+   "translation": [
+    "French"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Wörter Unité 5"
+   ],
+   "translation": [
+    "Vocabulary unit 5"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Verben lernen"
+   ],
+   "translation": [
+    "Learn the verbs"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/95/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Englisch"
+   ],
+   "translation": [
+    "German"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Vokabeln 1–40"
+   ],
+   "translation": [
+    "Vocabulary 1–40"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Hörverstehen"
+   ],
+   "translation": [
+    "Listening practice"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Biologie"
+   ],
+   "translation": [
+    "Biology"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Zelle zeichnen"
+   ],
+   "translation": [
+    "Draw a cell"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Zusammenfassung"
+   ],
+   "translation": [
+    "Summary"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Fach",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 10.5 pt fett #1d2733"
+   ],
+   "source": [
+    "Geschichte"
+   ],
+   "translation": [
+    "History"
+   ],
+   "style": "Fach"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Zeitstrahl"
+   ],
+   "translation": [
+    "Timeline"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Eintrag",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 10.5 pt #244b75"
+   ],
+   "source": [
+    "Karteikarten"
+   ],
+   "translation": [
+    "Flashcards"
+   ],
+   "style": "Eintrag von Hand"
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Legende",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt #6b7785"
+   ],
+   "source": [
+    "1 Kästchen = 25 Minuten konzentriert lernen, dann 5 Minuten Pause"
+   ],
+   "translation": [
+    "1 box = 25 minutes of focused study, then a 5-minute break"
+   ]
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt fett Sperrung 160 #3a6ea5"
+   ],
+   "source": [
+    "BELOHNUNG"
+   ],
+   "translation": [
+    "REWARD"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Text Belohnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Kalam 12 pt #244b75"
+   ],
+   "source": [
+    "Wenn alle Prüfungen vorbei sind, ..."
+   ],
+   "translation": [
+    "When all the exams are over, ..."
+   ]
+  },
+  {
+   "key": "text/170/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8 pt fett Sperrung 160 #3a6ea5"
+   ],
+   "source": [
+    "LERNTIPPS"
+   ],
+   "translation": [
+    "STUDY TIPS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/172/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.4 pt #1d2733"
+   ],
+   "source": [
+    "Schwierige Fächer zuerst, wenn du noch frisch bist."
+   ],
+   "translation": [
+    "Tackle difficult subjects first, while you are still fresh."
+   ]
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.4 pt #1d2733"
+   ],
+   "source": [
+    "Laut erklären: Was du erklären kannst, sitzt."
+   ],
+   "translation": [
+    "Explain it out loud: if you can explain it, you know it."
+   ]
+  },
+  {
+   "key": "text/176/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lernplaner",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Rubik 8.4 pt #1d2733"
+   ],
+   "source": [
+    "Am Abend vor der Prüfung früh schlafen."
+   ],
+   "translation": [
+    "Go to bed early the night before the exam."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lernplaner",
+   "kind": "name",
+   "page": 1,
+   "source": "Lernplaner",
+   "translation": "Study planner",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kante links",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante links",
+   "translation": "Left edge",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Label",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Motto",
+   "kind": "name",
+   "page": 1,
+   "source": "Motto",
+   "translation": "Motto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Field label",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Field line",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfzeile",
+   "translation": "Header row",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Kopfzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kopfzeile",
+   "translation": "Header row area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Spaltenkopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Spaltenkopf",
+   "translation": "Column header",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Zeile Mathematik",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Mathematik",
+   "translation": "Row maths",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Zeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Zeile",
+   "translation": "Row area",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Markierung Fach",
+   "kind": "name",
+   "page": 1,
+   "source": "Markierung Fach",
+   "translation": "Subject marker",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Fach",
+   "kind": "name",
+   "page": 1,
+   "source": "Fach",
+   "translation": "Subject",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Divider",
+   "info": "Kurve (42×)"
+  },
+  {
+   "key": "name/Eintrag",
+   "kind": "name",
+   "page": 1,
+   "source": "Eintrag",
+   "translation": "Entry",
+   "info": "Text (14×)"
+  },
+  {
+   "key": "name/Datumsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Datumsfeld",
+   "translation": "Date field",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Kreis Notenziel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis Notenziel",
+   "translation": "Target grade circle",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Lernzeit-Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Lernzeit-Kästchen",
+   "translation": "Study time boxes",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Checkbox",
+   "info": "Rechteck (48×)"
+  },
+  {
+   "key": "name/Zeile Deutsch",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Deutsch",
+   "translation": "Row first language",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Französisch",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Französisch",
+   "translation": "Row French",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Englisch",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Englisch",
+   "translation": "Row German",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Biologie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Biologie",
+   "translation": "Row biology",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Zeile Geschichte",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile Geschichte",
+   "translation": "Row history",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kästchen Legende",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen Legende",
+   "translation": "Legend box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Legende",
+   "kind": "name",
+   "page": 1,
+   "source": "Legende",
+   "translation": "Legend",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Belohnung",
+   "translation": "Reward area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Section heading",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Text Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Belohnung",
+   "translation": "Reward text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Linie Belohnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Belohnung",
+   "translation": "Reward line",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Punkt Tipp",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt Tipp",
+   "translation": "Tip bullet",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Tipp",
+   "kind": "name",
+   "page": 1,
+   "source": "Tipp",
+   "translation": "Tip",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "style/paragraph/Spaltenkopf",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Spaltenkopf",
+   "translation": "Column header"
+  },
+  {
+   "key": "style/paragraph/Fach",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fach",
+   "translation": "Subject"
+  },
+  {
+   "key": "style/paragraph/Eintrag von Hand",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Eintrag von Hand",
+   "translation": "Handwritten entry"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Section heading"
+  }
+ ]
+}

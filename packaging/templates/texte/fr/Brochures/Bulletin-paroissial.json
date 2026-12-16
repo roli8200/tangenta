@@ -1,0 +1,2128 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Gemeindebrief-Kirchgemeinde.vte",
+  "sourceHash": "9b735103c71a09c1",
+  "language": "fr",
+  "title": {
+    "source": "Pfarrblatt / Gemeindebrief",
+    "translation": "Bulletin paroissial"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kirchgemeinde",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 8 pt fett Sperrung 160 #FFFFFF"
+      ],
+      "source": [
+        "EVANG.-REF. KIRCHGEMEINDE TALWIL-MOOS"
+      ],
+      "translation": [
+        "PAROISSE RÉFORMÉE VILLARET-PRAZ"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 32 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Gemeindebrief"
+      ],
+      "translation": [
+        "Bulletin"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Ausgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 10.5 pt #DCE6EF"
+      ],
+      "source": [
+        "März und April [YYYY] · Ausgabe 2"
+      ],
+      "translation": [
+        "Mars et avril [YYYY] · Numéro 2"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rubrik Wort auf den Weg",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 15 pt fett #24476B"
+      ],
+      "source": [
+        "Wort auf den Weg"
+      ],
+      "translation": [
+        "Une parole pour la route"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wort Text",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "PT Serif 13 pt kursiv #24476B"
+      ],
+      "source": [
+        "«Siehe, ich mache alles neu.»"
+      ],
+      "translation": [
+        "« Voici, je fais toutes choses nouvelles. »"
+      ]
+    },
+    {
+      "key": "text/10/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wort Text",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "PT Sans 8 pt fett Sperrung 80 #C9822F"
+      ],
+      "source": [
+        "Offenbarung 21,5"
+      ],
+      "translation": [
+        "Apocalypse 21,5"
+      ]
+    },
+    {
+      "key": "text/10/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wort Text",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "PT Sans 9.5 pt #20262C"
+      ],
+      "source": [
+        "Wenn die Tage länger werden, wächst auch die Zuversicht. Die Passionszeit lädt uns ein, innezuhalten und zu fragen, was uns trägt. Ostern erzählt davon, dass Dunkelheit nicht das letzte Wort hat – nicht im Leben eines Menschen und nicht in unserer Welt."
+      ],
+      "translation": [
+        "Quand les jours rallongent, la confiance grandit aussi. Le Carême nous invite à nous arrêter et à nous demander ce qui nous porte. Pâques nous dit que l’obscurité n’a pas le dernier mot – ni dans une vie, ni dans notre monde."
+      ],
+      "style": "Grundtext"
+    },
+    {
+      "key": "text/10/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wort Text",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "PT Sans 9.5 pt #20262C"
+      ],
+      "source": [
+        "Ich freue mich auf viele Begegnungen in den Gottesdiensten, beim Suppenzmittag und an der Osternacht am Feuer vor der Kirche."
+      ],
+      "translation": [
+        "Je me réjouis de vous rencontrer nombreux aux cultes, à la soupe de Carême et à la veillée pascale autour du feu devant le temple."
+      ],
+      "style": "Grundtext"
+    },
+    {
+      "key": "text/10/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wort Text",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "PT Serif 9.5 pt kursiv #20262C"
+      ],
+      "source": [
+        "Pfarrerin Ursula Zehnder"
+      ],
+      "translation": [
+        "Pasteure Anne-Lise Favre"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rubrik Gottesdienste",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 15 pt fett #24476B"
+      ],
+      "source": [
+        "Gottesdienste"
+      ],
+      "translation": [
+        "Cultes"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "cell/14/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A1",
+      "source": "Datum",
+      "translation": "Date"
+    },
+    {
+      "key": "cell/14/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle B1",
+      "source": "Zeit",
+      "translation": "Heure"
+    },
+    {
+      "key": "cell/14/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C1",
+      "source": "Ort",
+      "translation": "Lieu"
+    },
+    {
+      "key": "cell/14/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D1",
+      "source": "Gottesdienst",
+      "translation": "Culte"
+    },
+    {
+      "key": "cell/14/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A2",
+      "source": "So 7. März",
+      "translation": "Di 7 mars"
+    },
+    {
+      "key": "cell/14/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C2",
+      "source": "Kirche Talwil",
+      "translation": "Temple de Villaret"
+    },
+    {
+      "key": "cell/14/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D2",
+      "source": "Gottesdienst mit Abendmahl, Pfrn. U. Zehnder; Orgel: R. Bösch",
+      "translation": "Culte avec sainte cène, past. A.-L. Favre ; orgue : R. Chappuis"
+    },
+    {
+      "key": "cell/14/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A3",
+      "source": "So 14. März",
+      "translation": "Di 14 mars"
+    },
+    {
+      "key": "cell/14/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C3",
+      "source": "Kapelle Moos",
+      "translation": "Chapelle de Praz"
+    },
+    {
+      "key": "cell/14/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D3",
+      "source": "Familiengottesdienst mit Kinderchor, anschliessend Kirchenkaffee",
+      "translation": "Culte des familles avec chœur d’enfants, suivi d’un café"
+    },
+    {
+      "key": "cell/14/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A4",
+      "source": "So 21. März",
+      "translation": "Di 21 mars"
+    },
+    {
+      "key": "cell/14/3/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C4",
+      "source": "Kirche Talwil",
+      "translation": "Temple de Villaret"
+    },
+    {
+      "key": "cell/14/3/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D4",
+      "source": "Palmsonntag, Konfirmandinnen und Konfirmanden gestalten mit",
+      "translation": "Rameaux, avec la participation des catéchumènes"
+    },
+    {
+      "key": "cell/14/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A5",
+      "source": "Fr 26. März",
+      "translation": "Ve 26 mars"
+    },
+    {
+      "key": "cell/14/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C5",
+      "source": "Kirche Talwil",
+      "translation": "Temple de Villaret"
+    },
+    {
+      "key": "cell/14/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D5",
+      "source": "Karfreitag, Gottesdienst mit Abendmahl, Trompete: L. Graf",
+      "translation": "Vendredi saint, culte avec sainte cène, trompette : L. Bovet"
+    },
+    {
+      "key": "cell/14/5/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A6",
+      "source": "Sa 27. März",
+      "translation": "Sa 27 mars"
+    },
+    {
+      "key": "cell/14/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C6",
+      "source": "Vor der Kirche",
+      "translation": "Devant le temple"
+    },
+    {
+      "key": "cell/14/5/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D6",
+      "source": "Osternacht am Feuer, danach Zopf und Tee",
+      "translation": "Veillée pascale autour du feu, puis tresse et thé"
+    },
+    {
+      "key": "cell/14/6/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A7",
+      "source": "So 28. März",
+      "translation": "Di 28 mars"
+    },
+    {
+      "key": "cell/14/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C7",
+      "source": "Kirche Talwil",
+      "translation": "Temple de Villaret"
+    },
+    {
+      "key": "cell/14/6/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D7",
+      "source": "Ostergottesdienst mit Kirchenchor, Eiertütschen",
+      "translation": "Culte de Pâques avec le chœur, puis on toque les œufs"
+    },
+    {
+      "key": "cell/14/7/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A8",
+      "source": "So 4. April",
+      "translation": "Di 4 avril"
+    },
+    {
+      "key": "cell/14/7/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C8",
+      "source": "Kirche Talwil",
+      "translation": "Temple de Villaret"
+    },
+    {
+      "key": "cell/14/7/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D8",
+      "source": "Gottesdienst, Pfr. M. Huber (Stellvertretung)",
+      "translation": "Culte, past. M. Jaquier (remplacement)"
+    },
+    {
+      "key": "cell/14/8/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A9",
+      "source": "So 11. April",
+      "translation": "Di 11 avril"
+    },
+    {
+      "key": "cell/14/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C9",
+      "source": "Kirche Talwil",
+      "translation": "Temple de Villaret"
+    },
+    {
+      "key": "cell/14/8/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D9",
+      "source": "Abendgottesdienst mit Taizé-Liedern",
+      "translation": "Culte du soir avec chants de Taizé"
+    },
+    {
+      "key": "cell/14/9/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle A10",
+      "source": "So 18. April",
+      "translation": "Di 18 avril"
+    },
+    {
+      "key": "cell/14/9/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle C10",
+      "source": "Kapelle Moos",
+      "translation": "Chapelle de Praz"
+    },
+    {
+      "key": "cell/14/9/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Gottesdienstplan",
+      "info": "Tabellenzelle D10",
+      "source": "Gottesdienst, Pfrn. U. Zehnder",
+      "translation": "Culte, past. A.-L. Favre"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Fahrdienst",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 8.2 pt kursiv #5D656D"
+      ],
+      "source": [
+        "Fahrdienst zu den Gottesdiensten: Anmeldung bis Samstagmittag beim Sekretariat, 052 555 47 30."
+      ],
+      "translation": [
+        "Service de transport pour les cultes : inscription jusqu’au samedi midi au secrétariat, 021 555 47 30."
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Hinweis Kinderhüte",
+      "info": "Mengentext 125×20 mm",
+      "runs": [
+        "PT Sans 9 pt fett #24476B"
+      ],
+      "source": [
+        "Kinderhüte während der Gottesdienste in der Kirche Talwil"
+      ],
+      "translation": [
+        "Garderie pendant les cultes au temple de Villaret"
+      ]
+    },
+    {
+      "key": "text/17/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Hinweis Kinderhüte",
+      "info": "Mengentext 125×20 mm",
+      "runs": [
+        "PT Sans 8.6 pt #5D656D"
+      ],
+      "source": [
+        "im Kirchgemeindehaus, jeweils ab 9.45 Uhr. Die Kinder werden zum Segen in die Kirche begleitet."
+      ],
+      "translation": [
+        "à la salle de paroisse, dès 9 h 45. Les enfants sont accompagnés au temple pour la bénédiction."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Seitenzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.5 pt #5D656D"
+      ],
+      "source": [
+        "Seite 1"
+      ],
+      "translation": [
+        "Page 1"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Gemeindebrief März und April [YYYY]"
+      ],
+      "translation": [
+        "Bulletin mars et avril [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kopf Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.5 pt #F1C48D"
+      ],
+      "source": [
+        "kirche-talwil-moos.ch"
+      ],
+      "translation": [
+        "paroisse-villaret.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Rubrik Veranstaltungen",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 15 pt fett #24476B"
+      ],
+      "source": [
+        "Veranstaltungen"
+      ],
+      "translation": [
+        "Agenda"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 1",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "MER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 1",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MÄR"
+      ],
+      "translation": [
+        "MARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Suppenzmittag",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Suppenzmittag"
+      ],
+      "translation": [
+        "Soupe de Carême"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/31/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Suppenzmittag",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "12.00 Uhr, Kirchgemeindehaus. Erlös für ein Wasserprojekt in Moçambique."
+      ],
+      "translation": [
+        "12 h, salle de paroisse. Bénéfice pour un projet d’eau au Mozambique."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 2",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "JEU"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 2",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MÄR"
+      ],
+      "translation": [
+        "MARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Seniorennachmittag",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Seniorennachmittag"
+      ],
+      "translation": [
+        "Après-midi des aînés"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/36/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Seniorennachmittag",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "14.30 Uhr, Lichtbildervortrag «Mit dem Postauto über die Pässe»."
+      ],
+      "translation": [
+        "14 h 30, projection « En car postal par les cols »."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 3",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SAM"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 3",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MÄR"
+      ],
+      "translation": [
+        "MARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Kinderkirche",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Kinderkirche"
+      ],
+      "translation": [
+        "Culte de l’enfance"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/41/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Kinderkirche",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "9.30–11.30 Uhr, für Kinder von 5 bis 10 Jahren. Wir basteln Ostergärtli."
+      ],
+      "translation": [
+        "9 h 30–11 h 30, pour les enfants de 5 à 10 ans. Nous bricolons des jardins de Pâques."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 4",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "DI"
+      ],
+      "translation": [
+        "MAR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 4",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MÄR"
+      ],
+      "translation": [
+        "MARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Bibel im Gespräch",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Bibel im Gespräch"
+      ],
+      "translation": [
+        "Partage biblique"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/46/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Bibel im Gespräch",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "19.30 Uhr, Pfarrhaus. Thema: Gleichnisse vom Neuanfang."
+      ],
+      "translation": [
+        "19 h 30, cure. Thème : paraboles du renouveau."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 5",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "FR"
+      ],
+      "translation": [
+        "VEN"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 5",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MÄR"
+      ],
+      "translation": [
+        "MARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Ökumenisches Friedensgebet",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Ökumenisches Friedensgebet"
+      ],
+      "translation": [
+        "Prière œcuménique pour la paix"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/51/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Ökumenisches Friedensgebet",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "19.00 Uhr, Kapelle Moos, zusammen mit der Pfarrei St. Josef."
+      ],
+      "translation": [
+        "19 h, chapelle de Praz, avec la paroisse catholique Saint-Joseph."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 6",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "MI"
+      ],
+      "translation": [
+        "MER"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 6",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "MÄR"
+      ],
+      "translation": [
+        "MARS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Ostereier färben",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Ostereier färben"
+      ],
+      "translation": [
+        "Teinture des œufs de Pâques"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/56/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Ostereier färben",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "14.00 Uhr, für Familien. Eier und Farben sind vorhanden."
+      ],
+      "translation": [
+        "14 h, pour les familles. Œufs et couleurs à disposition."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 7",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "SA"
+      ],
+      "translation": [
+        "SAM"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 7",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "APR"
+      ],
+      "translation": [
+        "AVR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Frühlingsmarkt",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Frühlingsmarkt"
+      ],
+      "translation": [
+        "Marché de printemps"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/61/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Frühlingsmarkt",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "9–15 Uhr, Kirchplatz. Setzlinge, Zopf, Kuchen, Kinderflohmarkt."
+      ],
+      "translation": [
+        "9 h–15 h, place du temple. Plantons, tresses, gâteaux, puces des enfants."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Wochentag 8",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7 pt fett #FFFFFF"
+      ],
+      "source": [
+        "DO"
+      ],
+      "translation": [
+        "JEU"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Monat 8",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 5.8 pt Sperrung 80 #FFFFFF"
+      ],
+      "source": [
+        "APR"
+      ],
+      "translation": [
+        "AVR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Kirchgemeindeversammlung",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 9.8 pt fett #24476B"
+      ],
+      "source": [
+        "Kirchgemeindeversammlung"
+      ],
+      "translation": [
+        "Assemblée de paroisse"
+      ],
+      "style": "Anlass Titel"
+    },
+    {
+      "key": "text/66/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Anlass Kirchgemeindeversammlung",
+      "info": "Mengentext 64×22 mm",
+      "runs": [
+        "PT Sans 8.8 pt #5D656D"
+      ],
+      "source": [
+        "20.00 Uhr, Kirchgemeindehaus. Jahresrechnung und Wahlen."
+      ],
+      "translation": [
+        "20 h, salle de paroisse. Comptes annuels et élections."
+      ],
+      "style": "Anlass Text"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Rubrik Aus dem Kirchgemeinderat",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 15 pt fett #24476B"
+      ],
+      "source": [
+        "Aus dem Kirchgemeinderat"
+      ],
+      "translation": [
+        "Nouvelles du conseil paroissial"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Neues Text",
+      "info": "Mengentext 112×70 mm",
+      "runs": [
+        "PT Sans 9.5 pt #20262C"
+      ],
+      "source": [
+        "Die Renovation der Orgel in der Kirche Talwil ist abgeschlossen. Am Sonntag, 25. April, wird sie mit einem festlichen Gottesdienst eingeweiht; anschliessend laden wir zum Apéro ein."
+      ],
+      "translation": [
+        "La rénovation de l’orgue du temple de Villaret est terminée. Il sera inauguré le dimanche 25 avril lors d’un culte festif, suivi d’un apéritif."
+      ],
+      "style": "Grundtext"
+    },
+    {
+      "key": "text/69/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Neues Text",
+      "info": "Mengentext 112×70 mm",
+      "runs": [
+        "PT Sans 9.5 pt #20262C"
+      ],
+      "source": [
+        "Für den Besuchsdienst suchen wir Menschen, die gerne zuhören und ein- bis zweimal im Monat jemanden besuchen möchten. Melden Sie sich beim Sekretariat."
+      ],
+      "translation": [
+        "Pour le service de visites, nous cherchons des personnes qui aiment écouter et souhaitent rendre visite à quelqu’un une à deux fois par mois. Annoncez-vous au secrétariat."
+      ],
+      "style": "Grundtext"
+    },
+    {
+      "key": "text/69/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Neues Text",
+      "info": "Mengentext 112×70 mm",
+      "runs": [
+        "PT Sans 9.5 pt #20262C"
+      ],
+      "source": [
+        "Konfirmation: Am 16. Mai werden zwölf Jugendliche aus Talwil und Moos konfirmiert."
+      ],
+      "translation": [
+        "Confirmation : le 16 mai, douze jeunes de Villaret et de Praz seront confirmés."
+      ],
+      "style": "Grundtext"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 12 pt fett #24476B"
+      ],
+      "source": [
+        "Kollekten"
+      ],
+      "translation": [
+        "Collectes"
+      ]
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.2 pt fett #C9822F"
+      ],
+      "source": [
+        "März"
+      ],
+      "translation": [
+        "Mars"
+      ]
+    },
+    {
+      "key": "text/72/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.8 pt #20262C"
+      ],
+      "source": [
+        "Wasserprojekt Moçambique"
+      ],
+      "translation": [
+        "Projet d’eau au Mozambique"
+      ]
+    },
+    {
+      "key": "text/72/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.2 pt fett #C9822F"
+      ],
+      "source": [
+        "Ostern"
+      ],
+      "translation": [
+        "Pâques"
+      ]
+    },
+    {
+      "key": "text/72/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.8 pt #20262C"
+      ],
+      "source": [
+        "Kirchliche Gassenarbeit"
+      ],
+      "translation": [
+        "Travail de rue de l’Église"
+      ]
+    },
+    {
+      "key": "text/72/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.2 pt fett #C9822F"
+      ],
+      "source": [
+        "April"
+      ],
+      "translation": [
+        "Avril"
+      ]
+    },
+    {
+      "key": "text/72/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.8 pt #20262C"
+      ],
+      "source": [
+        "Kinderhilfe Talwil"
+      ],
+      "translation": [
+        "Aide à l’enfance Villaret"
+      ]
+    },
+    {
+      "key": "text/72/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kollekten Text",
+      "info": "Mengentext 48×57 mm",
+      "runs": [
+        "PT Sans 8.2 pt kursiv #5D656D"
+      ],
+      "source": [
+        "Herzlichen Dank für Ihre Gaben! Im Februar kamen CHF 2840.– zusammen."
+      ],
+      "translation": [
+        "Merci de tout cœur pour vos dons ! En février, CHF 2840.– ont été récoltés."
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakte Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Serif 15 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Kontakte"
+      ],
+      "translation": [
+        "Contacts"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Pfarramt",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 9.5 pt fett #F1C48D"
+      ],
+      "source": [
+        "Pfarramt"
+      ],
+      "translation": [
+        "Ministère"
+      ]
+    },
+    {
+      "key": "text/75/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Pfarramt",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Pfarrerin Ursula Zehnder"
+      ],
+      "translation": [
+        "Pasteure Anne-Lise Favre"
+      ]
+    },
+    {
+      "key": "text/75/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Pfarramt",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Kirchweg 2, 8495 Talwil"
+      ],
+      "translation": [
+        "Chemin du Temple 2, 1099 Villaret"
+      ]
+    },
+    {
+      "key": "text/75/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Pfarramt",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "052 555 47 31"
+      ],
+      "translation": [
+        "021 555 47 31"
+      ]
+    },
+    {
+      "key": "text/75/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Pfarramt",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "u.zehnder@kirche-talwil-moos.ch"
+      ],
+      "translation": [
+        "al.favre@paroisse-villaret.ch"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sekretariat",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 9.5 pt fett #F1C48D"
+      ],
+      "source": [
+        "Sekretariat"
+      ],
+      "translation": [
+        "Secrétariat"
+      ]
+    },
+    {
+      "key": "text/76/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sekretariat",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Brigitte Hasler"
+      ],
+      "translation": [
+        "Brigitte Mottier"
+      ]
+    },
+    {
+      "key": "text/76/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sekretariat",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Mo, Mi, Fr 8.30–11.30 Uhr"
+      ],
+      "translation": [
+        "Lu, me, ve 8 h 30–11 h 30"
+      ]
+    },
+    {
+      "key": "text/76/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sekretariat",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "052 555 47 30"
+      ],
+      "translation": [
+        "021 555 47 30"
+      ]
+    },
+    {
+      "key": "text/76/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sekretariat",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "sekretariat@kirche-talwil-moos.ch"
+      ],
+      "translation": [
+        "secretariat@paroisse-villaret.ch"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sigrist und Räume",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 9.5 pt fett #F1C48D"
+      ],
+      "source": [
+        "Sigrist und Räume"
+      ],
+      "translation": [
+        "Concierge et locaux"
+      ]
+    },
+    {
+      "key": "text/77/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sigrist und Räume",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Peter Wüthrich"
+      ],
+      "translation": [
+        "Pierre Cuendet"
+      ]
+    },
+    {
+      "key": "text/77/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sigrist und Räume",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Vermietung Kirchgemeindehaus"
+      ],
+      "translation": [
+        "Location de la salle de paroisse"
+      ]
+    },
+    {
+      "key": "text/77/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sigrist und Räume",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "079 555 12 86"
+      ],
+      "translation": [
+        "079 555 12 86"
+      ]
+    },
+    {
+      "key": "text/77/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Kontakt Sigrist und Räume",
+      "info": "Mengentext 55.3333×34 mm",
+      "runs": [
+        "PT Sans 8.4 pt #E4ECF3"
+      ],
+      "source": [
+        "Präsidium: Hans Ruckstuhl"
+      ],
+      "translation": [
+        "Présidence : Jean Bolomey"
+      ]
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Redaktionsschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.5 pt #B8C9D9"
+      ],
+      "source": [
+        "Redaktionsschluss für die nächste Ausgabe: 9. April · Beiträge an sekretariat@kirche-talwil-moos.ch"
+      ],
+      "translation": [
+        "Délai rédactionnel du prochain numéro : 9 avril · Contributions à secretariat@paroisse-villaret.ch"
+      ]
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Seite 2",
+      "object": "Seitenzahl",
+      "info": "Grafiktext",
+      "runs": [
+        "PT Sans 7.5 pt #B8C9D9"
+      ],
+      "source": [
+        "Seite 2"
+      ],
+      "translation": [
+        "Page 2"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Seite 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Seite 1",
+      "translation": "Page 1",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Kirche",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Kirche",
+      "translation": "Photo temple",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf Kopf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf Kopf",
+      "translation": "Dégradé en-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kirchgemeinde",
+      "kind": "name",
+      "page": 1,
+      "source": "Kirchgemeinde",
+      "translation": "Paroisse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausgabe",
+      "kind": "name",
+      "page": 1,
+      "source": "Ausgabe",
+      "translation": "Numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Wort auf den Weg",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Wort auf den Weg",
+      "translation": "Rubrique parole pour la route",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Linie",
+      "translation": "Ligne rubrique",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Wort Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Text",
+      "translation": "Texte parole",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Kerzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Kerzen",
+      "translation": "Photo bougies",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Rubrik Gottesdienste",
+      "kind": "name",
+      "page": 1,
+      "source": "Rubrik Gottesdienste",
+      "translation": "Rubrique cultes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gottesdienstplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Gottesdienstplan",
+      "translation": "Plan des cultes",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Fahrdienst",
+      "kind": "name",
+      "page": 1,
+      "source": "Fahrdienst",
+      "translation": "Service de transport",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Kinderhüte",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Kinderhüte",
+      "translation": "Remarque garderie",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Seitenzahl",
+      "translation": "Numéro de page",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Seite 2",
+      "kind": "name",
+      "page": 2,
+      "source": "Seite 2",
+      "translation": "Page 2",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfband",
+      "translation": "Bandeau d’en-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfzeile",
+      "translation": "En-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopf Webseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopf Webseite",
+      "translation": "Site web en-tête",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Veranstaltungen",
+      "kind": "name",
+      "page": 2,
+      "source": "Rubrik Veranstaltungen",
+      "translation": "Rubrique agenda",
+      "info": "Text"
+    },
+    {
+      "key": "names/Datumsblock {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Datumsblock {}",
+      "translation": "Bloc date {}",
+      "info": "Namensmuster für 8 Objekte (Datumsblock 1 … Datumsblock 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Wochentag {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Wochentag {}",
+      "translation": "Jour de semaine {}",
+      "info": "Namensmuster für 8 Objekte (Wochentag 1 … Wochentag 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Tag {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Tag {}",
+      "translation": "Jour {}",
+      "info": "Namensmuster für 8 Objekte (Tag 1 … Tag 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Monat {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Monat {}",
+      "translation": "Mois {}",
+      "info": "Namensmuster für 8 Objekte (Monat 1 … Monat 8); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Anlass Suppenzmittag",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Suppenzmittag",
+      "translation": "Événement soupe de Carême",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Seniorennachmittag",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Seniorennachmittag",
+      "translation": "Événement après-midi des aînés",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Kinderkirche",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Kinderkirche",
+      "translation": "Événement culte de l’enfance",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Bibel im Gespräch",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Bibel im Gespräch",
+      "translation": "Événement partage biblique",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Ökumenisches Friedensgebet",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Ökumenisches Friedensgebet",
+      "translation": "Événement prière pour la paix",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Ostereier färben",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Ostereier färben",
+      "translation": "Événement œufs de Pâques",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Frühlingsmarkt",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Frühlingsmarkt",
+      "translation": "Événement marché de printemps",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass Kirchgemeindeversammlung",
+      "kind": "name",
+      "page": 2,
+      "source": "Anlass Kirchgemeindeversammlung",
+      "translation": "Événement assemblée de paroisse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rubrik Aus dem Kirchgemeinderat",
+      "kind": "name",
+      "page": 2,
+      "source": "Rubrik Aus dem Kirchgemeinderat",
+      "translation": "Rubrique conseil paroissial",
+      "info": "Text"
+    },
+    {
+      "key": "name/Neues Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Neues Text",
+      "translation": "Texte nouvelles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Kollekten",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Kollekten",
+      "translation": "Encadré collectes",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kollekten Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kollekten Titel",
+      "translation": "Titre collectes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kollekten Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Kollekten Text",
+      "translation": "Texte collectes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band Kontakte",
+      "kind": "name",
+      "page": 2,
+      "source": "Band Kontakte",
+      "translation": "Bandeau contacts",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kontakte Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakte Titel",
+      "translation": "Titre contacts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Pfarramt",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Pfarramt",
+      "translation": "Contact ministère",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Sekretariat",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Sekretariat",
+      "translation": "Contact secrétariat",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt Sigrist und Räume",
+      "kind": "name",
+      "page": 2,
+      "source": "Kontakt Sigrist und Räume",
+      "translation": "Contact concierge et locaux",
+      "info": "Text"
+    },
+    {
+      "key": "name/Redaktionsschluss",
+      "kind": "name",
+      "page": 2,
+      "source": "Redaktionsschluss",
+      "translation": "Délai rédactionnel",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Rubrik",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rubrik",
+      "translation": "Rubrique"
+    },
+    {
+      "key": "style/paragraph/Grundtext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Grundtext",
+      "translation": "Texte de base"
+    },
+    {
+      "key": "style/paragraph/Anlass Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Anlass Titel",
+      "translation": "Titre événement"
+    },
+    {
+      "key": "style/paragraph/Anlass Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Anlass Text",
+      "translation": "Texte événement"
+    }
+  ]
+}

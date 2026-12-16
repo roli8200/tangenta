@@ -22,7 +22,18 @@ Tras una búsqueda en varios archivos, puede limitar la visualización a archivo
 ### Ver los resultados
 
 - Al hacer clic en un mosaico se muestran debajo el título, el archivo, el **Autor**, la **Licencia**, el tamaño y las condiciones de la licencia, así como un enlace **Página en el proveedor**.
-- Al hacer doble clic se abre una vista más grande. Use **◀** y **▶** para hojear, **Abrir en el navegador** muestra la página en el proveedor, **Insertar** inserta la imagen, y `Esc` o **Cerrar** cierra la vista.
+- Al hacer doble clic se abre una vista más grande; consulte más abajo.
+
+### Vista ampliada {#dlg-image-viewer}
+
+Un doble clic en un mosaico abre la imagen en una ventana propia; la imagen se adapta al tamaño de la ventana. Debajo aparecen los mismos datos que bajo los mosaicos (título, archivo, autor, licencia).
+
+| Botón | Efecto |
+|---|---|
+| **◀**, **▶** | resultado anterior o siguiente (también con las teclas de flecha izquierda y derecha) |
+| **Abrir en el navegador** | muestra la página de la imagen en el proveedor |
+| **Insertar** | inserta la imagen en el documento, como **Insertar** en la búsqueda de imágenes |
+| **Cerrar** | cierra la vista (también `Esc`) |
 
 ### Insertar y resolución
 

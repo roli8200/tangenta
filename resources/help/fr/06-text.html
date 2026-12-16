@@ -135,14 +135,14 @@ a { color: #1f5fae; }
 <li><strong>Disposition &gt; Séparer</strong> (<code>Ctrl+K</code>) divise un texte artistique : un texte sur plusieurs lignes en lignes, une ligne en mots, un mot en caractères isolés. Les parties restent du texte et restent au même endroit.</li>
 <li><strong>Disposition &gt; Convertir en courbes</strong> (<code>Ctrl+Q</code>) transforme le texte en courbes. Ensuite, vous ne pouvez plus modifier le texte, mais vous pouvez remodeler chaque lettre avec l'outil Forme.</li>
 </ul>
-<h3 id="rechercher-et-remplacer-du-texte"><a name="rechercher-et-remplacer-du-texte"></a>Rechercher et remplacer du texte</h3>
+<h3 id="dlg-replace-text"><a name="dlg-replace-text"></a>Rechercher et remplacer du texte</h3>
 <ul>
 <li><strong>Édition &gt; Tout sélectionner &gt; Texte</strong> sélectionne tous les objets texte.</li>
-<li><strong>Édition &gt; Rechercher et remplacer &gt; Remplacer le texte …</strong> remplace un texte dans tout le document.</li>
+<li><strong>Édition &gt; Rechercher et remplacer &gt; Remplacer le texte …</strong> remplace un texte dans tout le document. Dans la boîte de dialogue, saisissez <strong>Rechercher :</strong> et <strong>Remplacer par :</strong> ; <strong>Respecter la casse</strong> et <strong>Mots entiers uniquement</strong> restreignent la recherche. <strong>Remplacer tout</strong> remplace chaque occurrence, la barre d'état indique leur nombre. Un seul <code>Ctrl+Z</code> annule le tout.</li>
 </ul>
 <p><a href="https://www.youtube.com/watch?v=2BEWZDCxU9A">Vidéo : Créer un flyer immobilier complet – cadres photo, SuperClip et typographie</a></p>
-<h2 id="docker-text"><a name="docker-text"></a>Espacements, retraits et colonnes</h2>
-<p>Le menu fixe <strong>Propriétés du texte</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Propriétés du texte</strong>) règle les espacements et les colonnes. Pendant que vous modifiez avec l'outil Texte, il agit sur les caractères sélectionnés ou sur les paragraphes contenant le curseur ; sinon, il agit sur l'ensemble des textes sélectionnés.</p>
+<h2 id="docker-text"><a name="docker-text"></a>Menu fixe Propriétés du texte : espacements, retraits et colonnes</h2>
+<p>Le menu fixe <strong>Propriétés du texte</strong> (<strong>Fenêtre &gt; Menus fixes &gt; Propriétés du texte</strong>) règle l'interlettrage, le paragraphe, les colonnes et l'habillage du texte. Pendant que vous modifiez avec l'outil Texte, il agit sur les caractères sélectionnés ou sur les paragraphes contenant le curseur ; sinon, il agit sur l'ensemble des textes sélectionnés.</p>
 <table>
 <thead>
 <tr>
@@ -170,6 +170,10 @@ a { color: #1f5fae; }
 <tr>
 <td><strong>Première ligne :</strong></td>
 <td>retrait supplémentaire de la première ligne ; les valeurs négatives donnent un retrait suspendu</td>
+</tr>
+<tr>
+<td><strong>Grille de ligne de base :</strong></td>
+<td>comment le paragraphe suit la <a href="#baseline-grid">grille de ligne de base</a> du document : <strong>Toutes les lignes</strong>, <strong>Première ligne seulement</strong> ou <strong>Ne pas aligner</strong></td>
 </tr>
 <tr>
 <td><strong>Éviter les veuves et les orphelines</strong> / <strong>Au moins :</strong></td>
@@ -200,20 +204,8 @@ a { color: #1f5fae; }
 <li><strong>Styles d'objet</strong> : remplissage et contour d'une forme.</li>
 <li><strong>Styles de couleur</strong> : une couleur nommée pour le remplissage ou le contour.</li>
 </ul>
-<p>Comment travailler avec les styles :</p>
-<p>Les <strong>styles de paragraphe et de caractère</strong> se créent avec <strong>Nouveau …</strong> et se modifient avec <strong>Modifier …</strong>. Une boîte de dialogue affiche toutes les propriétés :</p>
-<ul>
-<li><strong>Nom</strong>, <strong>Basé sur</strong> (reprend les valeurs d'un style existant comme point de départ) et <strong>Style du paragraphe
-  suivant</strong> (après Entrée à la fin d'un tel paragraphe, la saisie se poursuit dans ce style, p. ex. « Corps de texte » après
-  « Titre 1 »).</li>
-<li><strong>Police</strong> : police, taille, gras, italique, souligné, couleur du texte (ou <strong>Couleur de l’objet</strong>), interlettrage.</li>
-<li><strong>Paragraphe</strong> (styles de paragraphe uniquement) : alignement, interligne, espace avant et après, retraits, puce, lettrine,
-  <strong>Éviter les veuves et les orphelines</strong> et <strong>Dernière tabulation alignée à droite sur le bord</strong> avec des points de conduite.</li>
-<li>Un <strong>aperçu</strong> et une ligne récapitulant toutes les valeurs.</li>
-</ul>
-<p>Si un texte est sélectionné ou en cours de modification lorsque vous créez le style, la boîte de dialogue reprend sa mise en forme et attribue
-immédiatement le nouveau style. Modifiez un style avec <strong>Modifier …</strong> et tous les textes utilisant ce style suivent.</p>
-<p>Pour les styles d'objet et de couleur :</p>
+<p>Les <strong>styles de paragraphe et de caractère</strong> se créent avec <strong>Nouveau …</strong> et se modifient avec <strong>Modifier …</strong> dans la <a href="#dlg-style">boîte de dialogue Style</a>.</p>
+<p>Pour les styles d'objet et de couleur, procédez ainsi :</p>
 <ol>
 <li>Mettez en forme un objet ou un texte tel que le style doit apparaître, puis sélectionnez-le.</li>
 <li>Choisissez la sorte de style en haut et cliquez sur <strong>Nouveau …</strong>. Saisissez un nom. Le style est créé et appliqué immédiatement à l'objet sélectionné.</li>
@@ -221,6 +213,94 @@ immédiatement le nouveau style. Modifiez un style avec <strong>Modifier …</st
 <li>Pour modifier un style, remettez en forme un objet qui l'utilise, sélectionnez-le et cliquez sur <strong>Redéfinir</strong>. Tous les objets ayant ce style suivent.</li>
 </ol>
 <p>Pour les styles de couleur, <strong>Nouveau …</strong> définit la couleur dans la boîte de dialogue des couleurs ; <strong>Comme remplissage</strong> et <strong>Comme contour</strong> l'appliquent, et <strong>Modifier la couleur …</strong> la change pour tous les objets. <strong>Renommer …</strong> et <strong>Supprimer</strong> existent pour toutes les sortes de styles ; après une suppression, les objets conservent leur apparence, mais ne sont plus liés au style. Les styles sont enregistrés dans le document, et chaque modification peut être annulée.</p>
+<h3 id="dlg-style"><a name="dlg-style"></a>Boîte de dialogue Style</h3>
+<p><strong>Nouveau …</strong> ou <strong>Modifier …</strong> dans le menu fixe <strong>Styles</strong> ouvre la boîte de dialogue <strong>Nouveau style de paragraphe</strong> / <strong>Modifier le style de paragraphe</strong> ou <strong>Nouveau style de caractère</strong> / <strong>Modifier le style de caractère</strong>. Si un texte est sélectionné ou en cours de modification lorsque vous créez le style, la boîte de dialogue reprend sa mise en forme et attribue immédiatement le nouveau style. Si vous modifiez un style, tous les textes utilisant ce style suivent.</p>
+<p><strong>Propriétés</strong></p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nom :</strong></td>
+<td>nom du style, p. ex. « Titre 1 » ou « Accentuation »</td>
+</tr>
+<tr>
+<td><strong>Basé sur :</strong></td>
+<td>reprend les valeurs d'un style existant comme point de départ ; <strong>(aucun – valeurs ci-dessous)</strong></td>
+</tr>
+<tr>
+<td><strong>Style du paragraphe suivant :</strong></td>
+<td>styles de paragraphe uniquement : après Entrée à la fin d'un paragraphe de ce style, la saisie continue dans ce style, p. ex. « Corps de texte » après « Titre 1 » ; <strong>(même style)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mise en forme</strong></p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Police et <strong>Taille de police</strong></td>
+<td>police (liste avec recherche) et taille en points</td>
+</tr>
+<tr>
+<td><strong>Gras</strong>, <strong>Italique</strong>, <strong>Souligné</strong></td>
+<td>style et soulignement</td>
+</tr>
+<tr>
+<td><strong>Couleur du texte</strong></td>
+<td><strong>Choisir la couleur …</strong> ou <strong>Couleur de l’objet</strong> : sans couleur propre, le texte prend le remplissage de l'objet texte</td>
+</tr>
+<tr>
+<td>Alignement</td>
+<td>styles de paragraphe uniquement : <strong>Gauche</strong>, <strong>Centré</strong>, <strong>Droite</strong>, <strong>Justifié</strong></td>
+</tr>
+<tr>
+<td>Interligne</td>
+<td>styles de paragraphe uniquement : <strong>Interligne simple</strong>, <strong>Interligne 1,5</strong>, <strong>Interligne double</strong></td>
+</tr>
+<tr>
+<td>Espacements et retraits</td>
+<td>styles de paragraphe uniquement : boutons <strong>Augmenter l’espace au-dessus (+6 pt)</strong> / <strong>Réduire l’espace au-dessus (−6 pt)</strong> et <strong>Augmenter le retrait (+5 mm)</strong> / <strong>Réduire le retrait (−5 mm)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>En dessous figurent les onglets (tous pour les styles de paragraphe, seulement <strong>Caractères</strong> pour les styles de caractère) :</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Champs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Espacements et retraits</strong></td>
+<td><strong>Espace au-dessus :</strong> et <strong>Espace en dessous :</strong> (espace jusqu'au texte ou à l'objet précédent ou suivant, en points), <strong>Interligne :</strong> (en % de la hauteur de ligne normale), <strong>Gauche :</strong>, <strong>Droite :</strong> et <strong>Première ligne :</strong> (retraits en mm ; une valeur négative pour la première ligne donne un retrait suspendu), <strong>Grille de ligne de base :</strong> (<strong>Toutes les lignes</strong> pour le texte courant, <strong>Première ligne seulement</strong> pour les titres, <strong>Ne pas aligner</strong> pour les légendes, notes et citations) et <strong>Interligne = grille</strong> (chaque ligne mesure exactement un pas de grille)</td>
+</tr>
+<tr>
+<td><strong>Enchaînement</strong></td>
+<td><strong>Éviter les veuves et les orphelines</strong> avec <strong>Au moins :</strong> … lignes ; <strong>Dernière tabulation alignée à droite sur le bord</strong> avec <strong>Points de conduite :</strong> <strong>Aucun</strong>, <strong>Points ……</strong>, <strong>Ligne ____</strong> ou <strong>Tirets – – –</strong></td>
+</tr>
+<tr>
+<td><strong>Puces et lettrine</strong></td>
+<td><strong>Puce</strong> ; <strong>Lettrine sur :</strong> … lignes (<strong>aucune</strong>)</td>
+</tr>
+<tr>
+<td><strong>Caractères</strong></td>
+<td><strong>Interlettrage :</strong> en millièmes de la taille de police</td>
+</tr>
+</tbody>
+</table>
+<p>Un aperçu montre le style entre un paragraphe précédent et un paragraphe suivant, et une ligne en dessous récapitule toutes les valeurs en toutes lettres. Si le style est verrouillé par un <a href="17-ci-projekte.html#ci-rules">CI</a>, la boîte de dialogue affiche une remarque en haut et ne permet que la consultation (<strong>Fermer</strong>).</p>
 <h2 id="lier-des-cadres-de-texte-courant"><a name="lier-des-cadres-de-texte-courant"></a>Lier des cadres de texte courant</h2>
 <p>Si un texte ne tient pas dans son cadre, faites-le continuer dans d'autres cadres. Les cadres liés forment une chaîne ; le texte passe d'un cadre au suivant.</p>
 <p><strong>Avec l'onglet du cadre :</strong></p>

@@ -1,0 +1,500 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Karten/Meilensteinkarten-Baby.vte",
+ "sourceHash": "36d04907f2779c41",
+ "language": "en",
+ "title": {
+  "source": "Meilensteinkarten Baby (12 Karten)",
+  "translation": "Baby milestone cards (12 cards)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Karten 1 bis 6",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #4e9a80",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "1 ",
+    "Monat"
+   ],
+   "translation": [
+    "1 ",
+    "month"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Karten 1 bis 6",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #d9805c",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "2 ",
+    "Monate"
+   ],
+   "translation": [
+    "2 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Karten 1 bis 6",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #5b8db8",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "3 ",
+    "Monate"
+   ],
+   "translation": [
+    "3 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Karten 1 bis 6",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #4e9a80",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "4 ",
+    "Monate"
+   ],
+   "translation": [
+    "4 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Karten 1 bis 6",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #d9805c",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "5 ",
+    "Monate"
+   ],
+   "translation": [
+    "5 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Karten 1 bis 6",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #5b8db8",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "6 ",
+    "Monate"
+   ],
+   "translation": [
+    "6 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Karten 7 bis 12",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #4e9a80",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "7 ",
+    "Monate"
+   ],
+   "translation": [
+    "7 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Karten 7 bis 12",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #d9805c",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "8 ",
+    "Monate"
+   ],
+   "translation": [
+    "8 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Karten 7 bis 12",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #5b8db8",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "9 ",
+    "Monate"
+   ],
+   "translation": [
+    "9 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Karten 7 bis 12",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #4e9a80",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "10 ",
+    "Monate"
+   ],
+   "translation": [
+    "10 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Karten 7 bis 12",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #d9805c",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "11 ",
+    "Monate"
+   ],
+   "translation": [
+    "11 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Karten 7 bis 12",
+   "object": "Meilenstein",
+   "info": "Grafiktext",
+   "runs": [
+    "Nunito 30 pt fett #5b8db8",
+    "Sacramento 34 pt #5a4e48"
+   ],
+   "source": [
+    "12 ",
+    "Monate"
+   ],
+   "translation": [
+    "12 ",
+    "months"
+   ],
+   "style": "Meilenstein",
+   "scale": 1.1
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Karten 1 bis 6",
+   "kind": "name",
+   "page": 1,
+   "source": "Karten 1 bis 6",
+   "translation": "Cards 1 to 6",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Karten",
+   "kind": "name",
+   "page": 1,
+   "source": "Karten",
+   "translation": "Cards",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "names/Karte {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Karte {}",
+   "translation": "Card {}",
+   "info": "Namensmuster für 12 Objekte (Karte 1 … Karte 12); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 1,
+   "source": "Karte",
+   "translation": "Card",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Pastellkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Pastellkreis",
+   "translation": "Pastel circle",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Funkeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkeln",
+   "translation": "Sparkle",
+   "info": "Kurve (48×)"
+  },
+  {
+   "key": "name/Fuchs",
+   "kind": "name",
+   "page": 1,
+   "source": "Fuchs",
+   "translation": "Fox",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Meilenstein",
+   "kind": "name",
+   "page": 1,
+   "source": "Meilenstein",
+   "translation": "Milestone",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Bär",
+   "kind": "name",
+   "page": 1,
+   "source": "Bär",
+   "translation": "Bear",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Hase",
+   "kind": "name",
+   "page": 1,
+   "source": "Hase",
+   "translation": "Rabbit",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Reh",
+   "kind": "name",
+   "page": 1,
+   "source": "Reh",
+   "translation": "Fawn",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Igel",
+   "kind": "name",
+   "page": 1,
+   "source": "Igel",
+   "translation": "Hedgehog",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Eule",
+   "kind": "name",
+   "page": 1,
+   "source": "Eule",
+   "translation": "Owl",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Schnittmarken",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittmarken",
+   "translation": "Crop marks",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Schnittmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittmarke",
+   "translation": "Crop mark",
+   "info": "Kurve (28×)"
+  },
+  {
+   "key": "name/Schnittlinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinien (nicht drucken)",
+   "translation": "Cut lines (do not print)",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Cut line",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Karten 7 bis 12",
+   "kind": "name",
+   "page": 2,
+   "source": "Karten 7 bis 12",
+   "translation": "Cards 7 to 12",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Lamm",
+   "kind": "name",
+   "page": 2,
+   "source": "Lamm",
+   "translation": "Lamb",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Eichhörnchen",
+   "kind": "name",
+   "page": 2,
+   "source": "Eichhörnchen",
+   "translation": "Squirrel",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Entlein",
+   "kind": "name",
+   "page": 2,
+   "source": "Entlein",
+   "translation": "Duckling",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Murmeltier",
+   "kind": "name",
+   "page": 2,
+   "source": "Murmeltier",
+   "translation": "Marmot",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Maus",
+   "kind": "name",
+   "page": 2,
+   "source": "Maus",
+   "translation": "Mouse",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Dachs",
+   "kind": "name",
+   "page": 2,
+   "source": "Dachs",
+   "translation": "Badger",
+   "info": "Bild"
+  },
+  {
+   "key": "style/paragraph/Meilenstein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Meilenstein",
+   "translation": "Milestone"
+  }
+ ]
+}

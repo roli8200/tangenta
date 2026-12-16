@@ -1,4 +1,5 @@
 #include "LanguagePicker.h"
+#include "Theme.h"
 
 #include "Document.h"
 #include "Icons.h"
@@ -18,10 +19,20 @@ namespace vek {
 
 namespace {
 
-const QColor kText(0x1d, 0x1f, 0x23);
-const QColor kMuted(0x6b, 0x70, 0x79);
+// Farben folgen dem Farbschema; die blaue Marke der aktiven Sprache bleibt (weisse Schrift darauf)
 const QColor kBlue(0x2f, 0x6f, 0xcf);
-const QColor kDarkBlue(0x1d, 0x3f, 0x73);
+QColor textColor()
+{
+    return theme::color(theme::Ui::Text);
+}
+QColor mutedColor()
+{
+    return theme::color(theme::Ui::MutedText);
+}
+QColor darkBlueColor()
+{
+    return theme::color(theme::Ui::DarkBlue);
+}
 
 QString stateWord(int state)
 {
@@ -63,24 +74,24 @@ protected:
         if (underMouse()) {
             QPainterPath shape;
             shape.addRoundedRect(QRectF(rect()).adjusted(4.5, 1.5, -4.5, -1.5), 6, 6);
-            p.fillPath(shape, QColor(0xe6, 0xee, 0xf9));
+            p.fillPath(shape, theme::color(theme::Ui::PanelHover));
         }
         // Kürzel als Marke
         const QRectF badge(14, (height() - 22) / 2.0, 40, 22);
         QPainterPath pill;
         pill.addRoundedRect(badge, 5, 5);
-        p.fillPath(pill, m_active ? kBlue : QColor(0xe2, 0xe7, 0xee));
+        p.fillPath(pill, m_active ? kBlue : theme::pick(QColor(0xe2, 0xe7, 0xee), QColor(0x3a, 0x3e, 0x45)));
         QFont small = font();
         small.setPointSizeF(small.pointSizeF() * 0.85);
         small.setWeight(QFont::DemiBold);
         p.setFont(small);
-        p.setPen(m_active ? Qt::white : kDarkBlue);
+        p.setPen(m_active ? QColor(Qt::white) : darkBlueColor());
         p.drawText(badge, Qt::AlignCenter, doclang::shortName(m_code));
         // Name und Zustand
         QFont name = font();
         name.setWeight(m_active ? QFont::DemiBold : QFont::Normal);
         p.setFont(name);
-        p.setPen(kText);
+        p.setPen(textColor());
         const int left = 66;
         const QFontMetrics nm(name);
         p.drawText(QPoint(left, height() / 2 - 2), doclang::displayName(m_code));
@@ -94,12 +105,12 @@ protected:
             dot.paint(&p, QRect(left - 2, height() / 2 + 3, 12, 12));
             x += 13;
         }
-        p.setPen(kMuted);
+        p.setPen(mutedColor());
         p.drawText(QPoint(x, height() / 2 + 13),
                    original ? LanguagePicker::tr("Original") : LanguagePicker::tr("Seite %1: %2").arg(m_page + 1).arg(stateWord(m_state)));
         if (m_active) {
             // Häkchen
-            p.setPen(QPen(kBlue, 2.0, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            p.setPen(QPen(theme::color(theme::Ui::Blue), 2.0, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
             const double cx = width() - 24, cy = height() / 2.0;
             p.drawPolyline(QPolygonF{QPointF(cx - 6, cy), QPointF(cx - 2, cy + 4), QPointF(cx + 6, cy - 5)});
         }
@@ -131,12 +142,13 @@ LanguagePicker::LanguagePicker(QWidget* parent) : QToolButton(parent)
     // Runde Ecken ohne weisse Ecken dahinter
     m_menu->setAttribute(Qt::WA_TranslucentBackground);
     m_menu->setWindowFlag(Qt::FramelessWindowHint);
-    m_menu->setStyleSheet(QStringLiteral(
-        "QMenu#languagePickerMenu { background: #ffffff; border: 1px solid #c9ced6; border-radius: 8px; padding: 6px 0px; }"
-        "QMenu#languagePickerMenu::item { padding: 7px 18px 7px 12px; margin: 0px 4px; border-radius: 6px; color: #1d1f23; }"
-        "QMenu#languagePickerMenu::item:selected { background: #e6eef9; }"
-        "QMenu#languagePickerMenu::separator { height: 1px; background: #e1e4e8; margin: 5px 10px; }"
-        "QMenu#languagePickerMenu::icon { padding-left: 8px; }"));
+    static const QString kSheet = QStringLiteral(
+        "QMenu#languagePickerMenu { background: @menu; border: 1px solid @{#c9ced6|#50545b}; border-radius: 8px; padding: 6px 0px; }"
+        "QMenu#languagePickerMenu::item { padding: 7px 18px 7px 12px; margin: 0px 4px; border-radius: 6px; color: @text; }"
+        "QMenu#languagePickerMenu::item:selected { background: @panelHover; }"
+        "QMenu#languagePickerMenu::separator { height: 1px; background: @menuSeparator; margin: 5px 10px; }"
+        "QMenu#languagePickerMenu::icon { padding-left: 8px; }");
+    theme::bind(m_menu, [this] { m_menu->setStyleSheet(theme::css(kSheet)); });
     setMenu(m_menu);
     connect(m_menu, &QMenu::aboutToShow, this, &LanguagePicker::fill);
 }
@@ -196,8 +208,8 @@ void LanguagePicker::paintEvent(QPaintEvent*)
     QPainterPath pill;
     pill.addRoundedRect(box, box.height() / 2, box.height() / 2);
     const bool hot = underMouse() || isDown() || m_menu->isVisible();
-    p.fillPath(pill, hot ? QColor(0xd6, 0xe3, 0xf5) : QColor(0xe9, 0xf0, 0xfa));
-    p.setPen(QPen(hot ? QColor(0x91, 0xaf, 0xd6) : QColor(0xb8, 0xcb, 0xe2), 1.0));
+    p.fillPath(pill, hot ? theme::color(theme::Ui::PanelPressed) : theme::pick(QColor(0xe9, 0xf0, 0xfa), QColor(0x2e, 0x38, 0x46)));
+    p.setPen(QPen(theme::color(hot ? theme::Ui::CheckedBorder : theme::Ui::HoverBorder), 1.0));
     p.drawPath(pill);
     int x = 10;
     vek::icon(QStringLiteral("view-language")).paint(&p, QRect(x, (height() - 16) / 2, 16, 16));
@@ -205,18 +217,18 @@ void LanguagePicker::paintEvent(QPaintEvent*)
     QFont bold = font();
     bold.setWeight(QFont::DemiBold);
     p.setFont(bold);
-    p.setPen(kDarkBlue);
+    p.setPen(darkBlueColor());
     const QString code = doclang::shortName(m_active);
     p.drawText(QRect(x, 0, width(), height()), Qt::AlignVCenter | Qt::AlignLeft, code);
     x += QFontMetrics(bold).horizontalAdvance(code) + 6;
     p.setFont(font());
-    p.setPen(kText);
+    p.setPen(textColor());
     const int right = width() - 22;
     p.drawText(QRect(x, 0, std::max(0, right - x), height()), Qt::AlignVCenter | Qt::AlignLeft,
                fontMetrics().elidedText(doclang::displayName(m_active), Qt::ElideRight, std::max(0, right - x)));
     // Pfeil nach oben (die Liste öffnet sich über der Leiste) bzw. unten
     const double cx = width() - 13, cy = height() / 2.0;
-    p.setPen(QPen(kDarkBlue, 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    p.setPen(QPen(darkBlueColor(), 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
     p.drawPolyline(QPolygonF{QPointF(cx - 4, cy - 2), QPointF(cx, cy + 2), QPointF(cx + 4, cy - 2)});
 }
 

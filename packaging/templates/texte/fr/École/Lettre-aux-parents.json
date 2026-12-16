@@ -1,0 +1,1026 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Elternbrief-Schule.vte",
+  "sourceHash": "02404b7fcc5575e1",
+  "language": "fr",
+  "title": {
+    "source": "Elternbrief mit Rückmeldetalon",
+    "translation": "Lettre aux parents avec coupon-réponse"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Schulname",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 19 pt fett #3E4C8A"
+      ],
+      "source": [
+        "Schule Mattenhof"
+      ],
+      "translation": [
+        "École du Verger"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Klasse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 10 pt #E36F5B"
+      ],
+      "source": [
+        "Primarschule · Klasse 3b"
+      ],
+      "translation": [
+        "École primaire · Classe 5Hb"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8 pt #6A7380"
+      ],
+      "source": [
+        "Mattenhofweg 6 · 8607 Seeberg · 044 555 31 60"
+      ],
+      "translation": [
+        "Chemin du Verger 6 · 1099 Montlac · 021 555 31 60"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Empfänger",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "An die Eltern der Klasse 3b"
+      ],
+      "translation": [
+        "Aux parents de la classe 5Hb"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Ort Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Seeberg, 6. September [YYYY]"
+      ],
+      "translation": [
+        "Montlac, le 6 septembre [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Betreff",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 15 pt fett #29303A"
+      ],
+      "source": [
+        "Elternbrief zum Herbstquartal"
+      ],
+      "translation": [
+        "Lettre aux parents – trimestre d’automne"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Liebe Eltern"
+      ],
+      "translation": [
+        "Chers parents,"
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Die ersten Schulwochen sind wie im Flug vergangen. Die Kinder haben sich gut in der neuen Klasse eingelebt, und wir freuen uns über die vielen neugierigen Fragen. Mit diesem Brief informieren wir Sie über die nächsten Wochen."
+      ],
+      "translation": [
+        "Les premières semaines d’école ont passé à toute vitesse. Les enfants se sont bien intégrés dans leur nouvelle classe et nous nous réjouissons de leurs nombreuses questions. Par cette lettre, nous vous informons des semaines à venir."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/13/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 10.5 pt fett #3E4C8A"
+      ],
+      "source": [
+        "Was uns erwartet"
+      ],
+      "translation": [
+        "Au programme"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/13/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Im NMG-Unterricht beschäftigen wir uns mit dem Thema «Wald im Herbst»."
+      ],
+      "translation": [
+        "En sciences de la nature, nous travaillons sur le thème « La forêt en automne »."
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/13/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "In Mathematik üben wir das Einmaleins – bitte fragen Sie zu Hause ab und zu nach."
+      ],
+      "translation": [
+        "En mathématiques, nous exerçons les livrets – merci de les faire réciter de temps en temps à la maison."
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/13/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Jeden Freitag gehen wir in die Bibliothek. Bitte das Lesebuch mitgeben."
+      ],
+      "translation": [
+        "Chaque vendredi, nous allons à la bibliothèque. Merci de donner le livre de lecture."
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/13/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 10.5 pt fett #3E4C8A"
+      ],
+      "source": [
+        "Bitte beachten"
+      ],
+      "translation": [
+        "À noter"
+      ],
+      "style": "Zwischentitel"
+    },
+    {
+      "key": "text/13/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Brieftext",
+      "info": "Mengentext 112×116 mm",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Am Waldmorgen sind wir bei jedem Wetter draussen. Bitte geben Sie Ihrem Kind wetterfeste Kleidung, gute Schuhe und ein gesundes Znüni mit. Melden Sie Absenzen bis 07.45 Uhr telefonisch oder über die Schul-App."
+      ],
+      "translation": [
+        "Lors de la matinée en forêt, nous sortons par tous les temps. Merci de prévoir des habits adaptés à la météo, de bonnes chaussures et un dix-heures sain. Les absences sont à annoncer jusqu’à 7 h 45 par téléphone ou via l’application de l’école."
+      ],
+      "style": "Brieftext"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Termine Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 12 pt fett #3E4C8A"
+      ],
+      "source": [
+        "Termine"
+      ],
+      "translation": [
+        "Agenda"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Datum Waldmorgen",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt fett #E36F5B"
+      ],
+      "source": [
+        "Mi 22.9."
+      ],
+      "translation": [
+        "Me 22.9."
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Termin Waldmorgen",
+      "info": "Mengentext 41×9 mm",
+      "runs": [
+        "Lexend 8.8 pt #29303A"
+      ],
+      "source": [
+        "Waldmorgen"
+      ],
+      "translation": [
+        "Matinée en forêt"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Datum Besuchsmorgen",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt fett #5FA88F"
+      ],
+      "source": [
+        "Fr 1.10."
+      ],
+      "translation": [
+        "Ve 1.10."
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Termin Besuchsmorgen",
+      "info": "Mengentext 41×9 mm",
+      "runs": [
+        "Lexend 8.8 pt #29303A"
+      ],
+      "source": [
+        "Besuchsmorgen"
+      ],
+      "translation": [
+        "Matinée portes ouvertes"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Datum Herbstferien bis 31.10.",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt fett #3E4C8A"
+      ],
+      "source": [
+        "Mo 18.10."
+      ],
+      "translation": [
+        "Lu 18.10."
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Termin Herbstferien bis 31.10.",
+      "info": "Mengentext 41×9 mm",
+      "runs": [
+        "Lexend 8.8 pt #29303A"
+      ],
+      "source": [
+        "Herbstferien bis 30.10."
+      ],
+      "translation": [
+        "Vacances jusqu’au 30.10."
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Datum Elterngespräche",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt fett #E36F5B"
+      ],
+      "source": [
+        "Do 11.11."
+      ],
+      "translation": [
+        "Je 11.11."
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Termin Elterngespräche",
+      "info": "Mengentext 41×9 mm",
+      "runs": [
+        "Lexend 8.8 pt #29303A"
+      ],
+      "source": [
+        "Elterngespräche"
+      ],
+      "translation": [
+        "Entretiens avec les parents"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Datum Räbeliechtli-Umzug",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9 pt fett #5FA88F"
+      ],
+      "source": [
+        "Mi 1.12."
+      ],
+      "translation": [
+        "Me 1.12."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Termin Räbeliechtli-Umzug",
+      "info": "Mengentext 41×9 mm",
+      "runs": [
+        "Lexend 8.8 pt #29303A"
+      ],
+      "source": [
+        "Räbeliechtli-Umzug"
+      ],
+      "translation": [
+        "Cortège aux lanternes"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Gruss",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.6 pt #29303A"
+      ],
+      "source": [
+        "Herzliche Grüsse"
+      ],
+      "translation": [
+        "Cordiales salutations"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 15 pt #3E4C8A"
+      ],
+      "source": [
+        "Martina Keller"
+      ],
+      "translation": [
+        "Sophie Rochat"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Name Lehrperson",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 8.2 pt #6A7380"
+      ],
+      "source": [
+        "Martina Keller, Klassenlehrerin · m.keller@schule-mattenhof.ch"
+      ],
+      "translation": [
+        "Sophie Rochat, enseignante titulaire · s.rochat@ecole-du-verger.ch"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Hinweis abtrennen",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.5 pt #6A7380"
+      ],
+      "source": [
+        "hier abtrennen"
+      ],
+      "translation": [
+        "à détacher"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Talon Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 10.5 pt fett #3E4C8A"
+      ],
+      "source": [
+        "Rückmeldung bis Freitag, 17. September"
+      ],
+      "translation": [
+        "Réponse d’ici au vendredi 17 septembre"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Talon Option 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.2 pt #29303A"
+      ],
+      "source": [
+        "Wir haben den Elternbrief gelesen."
+      ],
+      "translation": [
+        "Nous avons lu la lettre aux parents."
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Talon Option 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.2 pt #29303A"
+      ],
+      "source": [
+        "Unser Kind darf am Waldmorgen mit dem Velo zum Treffpunkt kommen."
+      ],
+      "translation": [
+        "Notre enfant peut venir à vélo au rendez-vous de la matinée en forêt."
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Talon Option 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 9.2 pt #29303A"
+      ],
+      "source": [
+        "Wir möchten am Besuchsmorgen dabei sein (Anzahl Personen: ____ )."
+      ],
+      "translation": [
+        "Nous participerons à la matinée portes ouvertes (nombre de personnes : ____ )."
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Beschriftung Name des Kindes",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.5 pt #6A7380"
+      ],
+      "source": [
+        "Name des Kindes"
+      ],
+      "translation": [
+        "Nom de l’enfant"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Elternbrief",
+      "object": "Beschriftung Unterschrift Eltern",
+      "info": "Grafiktext",
+      "runs": [
+        "Lexend 7.5 pt #6A7380"
+      ],
+      "source": [
+        "Unterschrift Eltern"
+      ],
+      "translation": [
+        "Signature des parents"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Elternbrief",
+      "kind": "name",
+      "page": 1,
+      "source": "Elternbrief",
+      "translation": "Lettre aux parents",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randband",
+      "kind": "name",
+      "page": 1,
+      "source": "Randband",
+      "translation": "Bande latérale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randband Akzent",
+      "kind": "name",
+      "page": 1,
+      "source": "Randband Akzent",
+      "translation": "Accent bande latérale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Schulhaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Schulhaus",
+      "translation": "Bâtiment scolaire",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Schulname",
+      "kind": "name",
+      "page": 1,
+      "source": "Schulname",
+      "translation": "Nom de l’école",
+      "info": "Text"
+    },
+    {
+      "key": "name/Klasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Klasse",
+      "translation": "Classe",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopflinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopflinie",
+      "translation": "Ligne d’en-tête",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Empfänger",
+      "kind": "name",
+      "page": 1,
+      "source": "Empfänger",
+      "translation": "Destinataire",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort Datum",
+      "translation": "Lieu et date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Betreff",
+      "kind": "name",
+      "page": 1,
+      "source": "Betreff",
+      "translation": "Objet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Brieftext",
+      "kind": "name",
+      "page": 1,
+      "source": "Brieftext",
+      "translation": "Texte de la lettre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termine Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Termine Fläche",
+      "translation": "Zone agenda",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Termine Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Termine Titel",
+      "translation": "Titre agenda",
+      "info": "Text"
+    },
+    {
+      "key": "name/Terminliste",
+      "kind": "name",
+      "page": 1,
+      "source": "Terminliste",
+      "translation": "Liste des dates",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Marke Waldmorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Waldmorgen",
+      "translation": "Repère matinée en forêt",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum Waldmorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Waldmorgen",
+      "translation": "Date matinée en forêt",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Waldmorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Waldmorgen",
+      "translation": "Événement matinée en forêt",
+      "info": "Text"
+    },
+    {
+      "key": "name/Marke Besuchsmorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Besuchsmorgen",
+      "translation": "Repère portes ouvertes",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum Besuchsmorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Besuchsmorgen",
+      "translation": "Date portes ouvertes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Besuchsmorgen",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Besuchsmorgen",
+      "translation": "Événement portes ouvertes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Marke Herbstferien bis 31.10.",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Herbstferien bis 31.10.",
+      "translation": "Repère vacances d’automne",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum Herbstferien bis 31.10.",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Herbstferien bis 31.10.",
+      "translation": "Date vacances d’automne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Herbstferien bis 31.10.",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Herbstferien bis 31.10.",
+      "translation": "Événement vacances d’automne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Marke Elterngespräche",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Elterngespräche",
+      "translation": "Repère entretiens",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum Elterngespräche",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Elterngespräche",
+      "translation": "Date entretiens",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Elterngespräche",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Elterngespräche",
+      "translation": "Événement entretiens",
+      "info": "Text"
+    },
+    {
+      "key": "name/Marke Räbeliechtli-Umzug",
+      "kind": "name",
+      "page": 1,
+      "source": "Marke Räbeliechtli-Umzug",
+      "translation": "Repère cortège aux lanternes",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum Räbeliechtli-Umzug",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum Räbeliechtli-Umzug",
+      "translation": "Date cortège aux lanternes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Termin Räbeliechtli-Umzug",
+      "kind": "name",
+      "page": 1,
+      "source": "Termin Räbeliechtli-Umzug",
+      "translation": "Événement cortège aux lanternes",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 1,
+      "source": "Gruss",
+      "translation": "Salutations",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift",
+      "translation": "Signature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name Lehrperson",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Lehrperson",
+      "translation": "Nom de l’enseignante",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schnittlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie",
+      "translation": "Ligne de coupe",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Schnittlinie Hinweis Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Schnittlinie Hinweis Fläche",
+      "translation": "Zone indication de coupe",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis abtrennen",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis abtrennen",
+      "translation": "Indication à détacher",
+      "info": "Text"
+    },
+    {
+      "key": "name/Talon Fläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Talon Fläche",
+      "translation": "Zone coupon",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Talon Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Talon Titel",
+      "translation": "Titre coupon",
+      "info": "Text"
+    },
+    {
+      "key": "names/Kästchen {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kästchen {}",
+      "translation": "Case {}",
+      "info": "Namensmuster für 3 Objekte (Kästchen 1 … Kästchen 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Talon Option {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Talon Option {}",
+      "translation": "Option coupon {}",
+      "info": "Namensmuster für 3 Objekte (Talon Option 1 … Talon Option 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Linie Name des Kindes",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name des Kindes",
+      "translation": "Ligne nom de l’enfant",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beschriftung Name des Kindes",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschriftung Name des Kindes",
+      "translation": "Légende nom de l’enfant",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Unterschrift Eltern",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Unterschrift Eltern",
+      "translation": "Ligne signature des parents",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Beschriftung Unterschrift Eltern",
+      "kind": "name",
+      "page": 1,
+      "source": "Beschriftung Unterschrift Eltern",
+      "translation": "Légende signature des parents",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Brieftext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Brieftext",
+      "translation": "Texte de la lettre"
+    },
+    {
+      "key": "style/paragraph/Zwischentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zwischentitel",
+      "translation": "Intertitre"
+    },
+    {
+      "key": "style/paragraph/Aufzählung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Aufzählung",
+      "translation": "Énumération"
+    }
+  ]
+}

@@ -1,0 +1,749 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Kalender/Schreibtischunterlage-Wochenplaner.vte",
+ "sourceHash": "353eb31b54bbca9c",
+ "language": "fr",
+ "title": {
+  "source": "Schreibtischunterlage Wochenplaner",
+  "translation": "Sous-main – planning de la semaine"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 8 pt fett Sperrung 220 #5c7259"
+   ],
+   "source": [
+    "WOCHENPLANER"
+   ],
+   "translation": [
+    "PLANNING DE LA SEMAINE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 30 pt #1e1f1d"
+   ],
+   "source": [
+    "Meine Woche"
+   ],
+   "translation": [
+    "Ma semaine"
+   ]
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Motto",
+   "info": "Grafiktext",
+   "runs": [
+    "Caveat 19 pt #5c7259"
+   ],
+   "source": [
+    "Eins nach dem anderen."
+   ],
+   "translation": [
+    "Une chose après l’autre."
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 7 pt fett Sperrung 160 #7b7f79"
+   ],
+   "source": [
+    "WOCHE VOM"
+   ],
+   "translation": [
+    "SEMAINE DU"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 7 pt fett Sperrung 160 #7b7f79"
+   ],
+   "source": [
+    "BIS"
+   ],
+   "translation": [
+    "AU"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 7 pt fett Sperrung 160 #7b7f79"
+   ],
+   "source": [
+    "WOCHENZIEL"
+   ],
+   "translation": [
+    "OBJECTIF DE LA SEMAINE"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Montag"
+   ],
+   "translation": [
+    "Lundi"
+   ]
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Dienstag"
+   ],
+   "translation": [
+    "Mardi"
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Mittwoch"
+   ],
+   "translation": [
+    "Mercredi"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Donnerstag"
+   ],
+   "translation": [
+    "Jeudi"
+   ]
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Freitag"
+   ],
+   "translation": [
+    "Vendredi"
+   ]
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Samstag"
+   ],
+   "translation": [
+    "Samedi"
+   ]
+  },
+  {
+   "key": "text/140/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 11.5 pt fett #1e1f1d"
+   ],
+   "source": [
+    "Sonntag"
+   ],
+   "translation": [
+    "Dimanche"
+   ]
+  },
+  {
+   "key": "text/161/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 8 pt fett Sperrung 180 #5c7259"
+   ],
+   "source": [
+    "PRIORITÄTEN"
+   ],
+   "translation": [
+    "PRIORITÉS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Caveat 13 pt #7b7f79"
+   ],
+   "source": [
+    "das Wichtigste zuerst"
+   ],
+   "translation": [
+    "l’essentiel d’abord"
+   ]
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 8 pt fett Sperrung 180 #5c7259"
+   ],
+   "source": [
+    "TO-DO"
+   ],
+   "translation": [
+    "À FAIRE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Caveat 13 pt #7b7f79"
+   ],
+   "source": [
+    "abhaken tut gut"
+   ],
+   "translation": [
+    "cocher fait du bien"
+   ]
+  },
+  {
+   "key": "text/209/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 8 pt fett Sperrung 180 #5c7259"
+   ],
+   "source": [
+    "NOTIZEN"
+   ],
+   "translation": [
+    "NOTES"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/512/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 8 pt fett Sperrung 180 #5c7259"
+   ],
+   "source": [
+    "WASSER"
+   ],
+   "translation": [
+    "EAU"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/529/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Hinweis Wasser",
+   "info": "Grafiktext",
+   "runs": [
+    "Caveat 14 pt #7b7f79"
+   ],
+   "source": [
+    "8 Gläser am Tag"
+   ],
+   "translation": [
+    "8 verres par jour"
+   ]
+  },
+  {
+   "key": "text/530/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Wochenplaner",
+   "object": "Lob",
+   "info": "Grafiktext",
+   "runs": [
+    "Work Sans 8 pt fett #5c7259"
+   ],
+   "source": [
+    "Gut gemacht!"
+   ],
+   "translation": [
+    "Bravo !"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Wochenplaner",
+   "kind": "name",
+   "page": 1,
+   "source": "Wochenplaner",
+   "translation": "Planning de la semaine",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kante oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Kante oben",
+   "translation": "Bord supérieur",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Motto",
+   "kind": "name",
+   "page": 1,
+   "source": "Motto",
+   "translation": "Devise",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Ligne du champ",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Tag Montag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Montag",
+   "translation": "Jour lundi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Tag",
+   "translation": "Zone du jour",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Wochentag",
+   "kind": "name",
+   "page": 1,
+   "source": "Wochentag",
+   "translation": "Jour de la semaine",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Datumsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Datumsfeld",
+   "translation": "Champ date",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Linie Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Kopf",
+   "translation": "Ligne d’en-tête",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Schreiblinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinien",
+   "translation": "Lignes d’écriture",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (105×)"
+  },
+  {
+   "key": "name/Tag Dienstag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Dienstag",
+   "translation": "Jour mardi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tag Mittwoch",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Mittwoch",
+   "translation": "Jour mercredi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tag Donnerstag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Donnerstag",
+   "translation": "Jour jeudi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tag Freitag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Freitag",
+   "translation": "Jour vendredi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tag Samstag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Samstag",
+   "translation": "Jour samedi",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tag Sonntag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag Sonntag",
+   "translation": "Jour dimanche",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Prioritäten",
+   "kind": "name",
+   "page": 1,
+   "source": "Prioritäten",
+   "translation": "Priorités",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rahmen Prioritäten",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Prioritäten",
+   "translation": "Cadre priorités",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Indication",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kreis Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis Nummer",
+   "translation": "Cercle numéro",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Linie Priorität",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Priorität",
+   "translation": "Ligne priorité",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/To-do",
+   "kind": "name",
+   "page": 1,
+   "source": "To-do",
+   "translation": "À faire",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rahmen To-Do",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen To-Do",
+   "translation": "Cadre à faire",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (14×)"
+  },
+  {
+   "key": "name/Linie Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Aufgabe",
+   "translation": "Ligne tâche",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Notizen",
+   "kind": "name",
+   "page": 1,
+   "source": "Notizen",
+   "translation": "Notes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rahmen Notizen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Notizen",
+   "translation": "Cadre notes",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Punktraster",
+   "kind": "name",
+   "page": 1,
+   "source": "Punktraster",
+   "translation": "Trame de points",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Point",
+   "info": "Ellipse (299×)"
+  },
+  {
+   "key": "name/Wasser-Tracker",
+   "kind": "name",
+   "page": 1,
+   "source": "Wasser-Tracker",
+   "translation": "Suivi de l’eau",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rahmen Wasser",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen Wasser",
+   "translation": "Cadre eau",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Glas",
+   "kind": "name",
+   "page": 1,
+   "source": "Glas",
+   "translation": "Verre",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Umriss",
+   "kind": "name",
+   "page": 1,
+   "source": "Umriss",
+   "translation": "Contour",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Hinweis Wasser",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Wasser",
+   "translation": "Indication eau",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lob",
+   "kind": "name",
+   "page": 1,
+   "source": "Lob",
+   "translation": "Encouragement",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Notiz von Hand",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Notiz von Hand",
+   "translation": "Note manuscrite"
+  }
+ ]
+}

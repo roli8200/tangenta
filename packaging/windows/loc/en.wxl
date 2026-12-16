@@ -10,6 +10,7 @@
   <String Id="ModelsLabel" Value="Also install AI models (downloaded from the internet):" />
   <String Id="DrawingModelsCheckbox" Value="&amp;Drawing models for Sketch Pad, Charcoal and Watercolor (34 MB)" />
   <String Id="MattingModelCheckbox" Value="&amp;Cutout model for “Cut Out with AI” (224 MB)" />
+  <String Id="UpscaleModelsCheckbox" Value="&amp;Upscaling models for “Increase Resolution with AI” (36 MB)" />
   <String Id="DesktopCheckbox" Value="Desktop &amp;shortcut" />
   <String Id="InstallButton" Value="&amp;Install" />
   <String Id="CancelButton" Value="Cancel" />
@@ -52,5 +53,5 @@
   <String Id="FilesInUseRetryButton" Value="&amp;Retry" />
   <String Id="FilesInUseIgnoreButton" Value="&amp;Ignore" />
   <String Id="FilesInUseExitButton" Value="E&amp;xit" />
-  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;folder&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log log.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;folder&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0" />
+  <String Id="HelpText" Value="/install | /repair | /uninstall | /layout &lt;folder&gt;&#xA;/passive | /quiet&#xA;/norestart&#xA;/log log.txt&#xA;/lang 1031 | 1033 | 1036 | 1040 | 3082 | 2070 | 2052&#xA;&#xA;InstallFolder=&lt;folder&gt;&#xA;DesktopShortcut=1&#xA;InstallDrawingModels=0&#xA;InstallMattingModel=0&#xA;InstallUpscaleModels=0" />
 </WixLocalization>

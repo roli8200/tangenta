@@ -1,0 +1,503 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kundenstopper-Blumenladen.vte",
+ "sourceHash": "ab0d69fd5c13472a",
+ "language": "it",
+ "title": {
+  "source": "Kundenstopper – Blumenladen",
+  "translation": "Cavalletto pubblicitario – Fioraio"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Kennzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 26 pt fett Sperrung 300 #7e9a7b"
+   ],
+   "source": [
+    "BLUMEN UND FLORISTIK"
+   ],
+   "translation": [
+    "FIORI E ARTE FLOREALE"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Ladenname",
+   "info": "Grafiktext",
+   "runs": [
+    "DM Serif Display 120 pt #2f4a3a"
+   ],
+   "source": [
+    "Rosa & Salbei"
+   ],
+   "translation": [
+    "Rosa & Salvia"
+   ],
+   "style": "Ladenname"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Stempel oben",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 34 pt fett #ffffff"
+   ],
+   "source": [
+    "Bund ab"
+   ],
+   "translation": [
+    "Mazzo da"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Stempel Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "DM Serif Display 62 pt #ffffff"
+   ],
+   "source": [
+    "CHF 24.–"
+   ],
+   "translation": [
+    "CHF 24.–"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Schlagzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "DM Serif Display 172 pt #b5476a"
+   ],
+   "source": [
+    "Pfingstrosen-Zeit"
+   ],
+   "translation": [
+    "È tempo di peonie"
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 38 pt #3a3434"
+   ],
+   "source": [
+    "Üppige Sträusse und frische Bunde – nur in der Saison"
+   ],
+   "translation": [
+    "Bouquet rigogliosi e mazzi freschi – solo in stagione"
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 25 pt fett Sperrung 250 #7e9a7b"
+   ],
+   "source": [
+    "ÖFFNUNGSZEITEN"
+   ],
+   "translation": [
+    "ORARI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "Mo – Fr 8.30 – 18.30 Uhr"
+   ],
+   "translation": [
+    "Lu – ve 8.30 – 18.30"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/18/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "Sa 8.00 – 16.00 Uhr"
+   ],
+   "translation": [
+    "Sa 8.00 – 16.00"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 25 pt fett Sperrung 250 #7e9a7b"
+   ],
+   "source": [
+    "LIEFERDIENST"
+   ],
+   "translation": [
+    "CONSEGNA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "Heute bestellt,"
+   ],
+   "translation": [
+    "Ordinato oggi,"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/20/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "morgen geliefert"
+   ],
+   "translation": [
+    "consegnato domani"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 25 pt Sperrung 40 #ffffff"
+   ],
+   "source": [
+    "Rosengasse 7 · 4900 Langenthal · 062 555 18 40 · rosaundsalbei.ch"
+   ],
+   "translation": [
+    "Via delle Rose 7 · 6500 Bellinzona · 091 555 18 40 · rosaesalvia.ch"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Hinweis Druck",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 14 pt #e0007a"
+   ],
+   "source": [
+    "Einseitig – für beidseitige Kundenstopper zweimal drucken"
+   ],
+   "translation": [
+    "Solo fronte – stampare due volte per un cavalletto bifacciale"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kundenstopper",
+   "kind": "name",
+   "page": 1,
+   "source": "Kundenstopper",
+   "translation": "Cavalletto",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussband",
+   "translation": "Fascia inferiore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Grafica",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kennzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzeile",
+   "translation": "Riga etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ladenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Ladenname",
+   "translation": "Nome del negozio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild im Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild im Bogen",
+   "translation": "Immagine ad arco",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Arco",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfingstrosen",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfingstrosen",
+   "translation": "Peonie",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bogenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenlinie",
+   "translation": "Linea dell’arco",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Stempel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel",
+   "translation": "Bollino",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stempelring",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempelring",
+   "translation": "Anello del bollino",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stempel oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel oben",
+   "translation": "Bollino sopra",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stempel Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel Preis",
+   "translation": "Bollino prezzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile",
+   "translation": "Titolo principale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrica",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Info",
+   "kind": "name",
+   "page": 1,
+   "source": "Info",
+   "translation": "Info",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Piè di pagina",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis (nicht drucken)",
+   "translation": "Nota (non stampare)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hinweis Druck",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Druck",
+   "translation": "Nota di stampa",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Riga etichetta"
+  },
+  {
+   "key": "style/paragraph/Ladenname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ladenname",
+   "translation": "Nome del negozio"
+  },
+  {
+   "key": "style/paragraph/Schlagzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagzeile",
+   "translation": "Titolo principale"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Sottotitolo"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Info",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info",
+   "translation": "Info"
+  },
+  {
+   "key": "style/paragraph/Fusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fusszeile",
+   "translation": "Piè di pagina"
+  }
+ ]
+}

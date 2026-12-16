@@ -54,6 +54,35 @@ a { color: #1f5fae; }
 </table>
 <p>En <strong>Edición &gt; Seleccionar todo</strong> también están <strong>Texto</strong> (todos los objetos de texto) y <strong>Nodos</strong> (todos los nodos de la curva que se está editando con Forma). <strong>Edición &gt; Buscar y reemplazar &gt; Buscar objetos …</strong> selecciona objetos por sus propiedades.</p>
 <p>La barra de estado muestra qué está seleccionado. Los objetos bloqueados muestran pequeños candados en lugar de tiradores.</p>
+<h3 id="dlg-find-objects"><a name="dlg-find-objects"></a>Buscar objetos</h3>
+<p><strong>Edición &gt; Buscar y reemplazar &gt; Buscar objetos …</strong> selecciona todos los objetos de la página que coinciden con los datos indicados:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tipo:</strong></td>
+<td><strong>Todos los tipos</strong>, <strong>Rectángulos</strong>, <strong>Elipses</strong>, <strong>Polígonos y estrellas</strong>, <strong>Curvas</strong>, <strong>Texto</strong>, <strong>Imágenes</strong>, <strong>Grupos</strong>, <strong>Tablas</strong> o <strong>Clones y símbolos</strong></td>
+</tr>
+<tr>
+<td><strong>El nombre contiene:</strong></td>
+<td>solo los objetos cuyo nombre (Administrador de objetos) contiene este texto; no se distingue entre mayúsculas y minúsculas</td>
+</tr>
+<tr>
+<td><strong>Mismo relleno que el objeto seleccionado</strong></td>
+<td>solo los objetos con exactamente el mismo relleno que el objeto seleccionado en primer lugar</td>
+</tr>
+<tr>
+<td><strong>Mismo contorno que el objeto seleccionado</strong></td>
+<td>lo mismo para el color y el grosor del contorno</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seleccionar</strong> sustituye la selección por los objetos encontrados; la barra de estado indica cuántos objetos se han encontrado. Para las dos condiciones «Mismo …», seleccione antes un objeto de muestra.</p>
 <h2 id="transformar"><a name="transformar"></a>Transformar</h2>
 <h3 id="mover"><a name="mover"></a>Mover</h3>
 <ul>
@@ -129,7 +158,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="duplicar"><a name="duplicar"></a>Duplicar</h3>
+<h3 id="dlg-duplicate"><a name="dlg-duplicate"></a>Duplicar</h3>
 <table>
 <thead>
 <tr>
@@ -162,6 +191,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>La distancia de duplicado se ajusta en la barra de propiedades cuando no hay nada seleccionado (<strong>Distancia de duplicado horizontal</strong>, <strong>Distancia de duplicado vertical</strong>).</p>
+<p>En el cuadro de diálogo <strong>Duplicar por pasos</strong>, introduzca <strong>Número de copias:</strong>, <strong>Desplazamiento horizontal:</strong> y <strong>Desplazamiento vertical:</strong>; cada copia queda desplazada esa distancia respecto a la anterior. Para cuadrículas de muchas copias (baldosas, patrones) también son adecuados los <a href="07-effekte.html#dlg-tiled-clones">clones en mosaico</a>, y para tarjetas de visita en una hoja de impresión, la <a href="12-dateien.html#dlg-imposition">imposición</a>.</p>
 <p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Vídeo: La herramienta Selección – escalar, reflejar, girar, inclinar, duplicar</a></p>
 <h2 id="docker-transform"><a name="docker-transform"></a>Ventana acoplable Transformaciones</h2>
 <p>La ventana acoplable <strong>Transformaciones</strong> transforma la selección con valores exactos. Ábrala con <strong>Organizar &gt; Transformaciones</strong> o directamente con un atajo:</p>
@@ -286,12 +316,12 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>La referencia es el <strong>último objeto seleccionado</strong> (en el orden en que hizo clic). Si seleccionó con un marco, es el objeto de arriba a la izquierda. Un solo objeto se alinea con la página.</p>
-<h3 id="di-logo-alinear-y-distribuir"><a name="di-logo-alinear-y-distribuir"></a>Diálogo Alinear y distribuir</h3>
+<h3 id="dlg-align"><a name="dlg-align"></a>Diálogo Alinear y distribuir</h3>
 <p><strong>Organizar &gt; Alinear y distribuir &gt; Alinear y distribuir …</strong> (<code>Ctrl+Shift+A</code>, también como botón en la barra de propiedades cuando hay varios objetos seleccionados) abre una ventana con dos pestañas. Permanece abierta; <strong>Aplicar</strong> actúa siempre sobre la selección actual.</p>
 <p><img alt="Diálogo Alinear y distribuir, pestaña Alinear" src="../img/en/dlg-align.png" width="425" /></p>
 <ul>
-<li>Pestaña <strong>Alinear</strong>: <strong>Izquierda</strong>, <strong>Centrado</strong> o <strong>Derecha</strong> y <strong>Arriba</strong>, <strong>Medio</strong> o <strong>Abajo</strong>. En <strong>Alinear objetos con:</strong> elija la referencia: <strong>Objetos activos</strong>, <strong>Borde de página</strong>, <strong>Centro de la página</strong>, <strong>Cuadrícula</strong> o <strong>Punto especificado</strong> (con x e y en mm). El texto se alinea por su cuadro delimitador.</li>
-<li>Pestaña <strong>Distribuir</strong>: en horizontal <strong>Izquierda</strong>, <strong>Centrado</strong>, <strong>Espaciado</strong>, <strong>Derecha</strong>; en vertical <strong>Arriba</strong>, <strong>Medio</strong>, <strong>Espaciado</strong>, <strong>Abajo</strong>. <strong>Espaciado</strong> crea huecos iguales entre los objetos. En <strong>Distribuir en</strong> elija <strong>Extensión de la selección</strong> (entre los objetos más exteriores) o <strong>Extensión de la página</strong> (por toda la página).</li>
+<li>Pestaña <strong>Alinear</strong>: <strong>Izquierda</strong>, <strong>Centro</strong> o <strong>Derecha</strong> y <strong>Arriba</strong>, <strong>Medio</strong> o <strong>Abajo</strong>. En <strong>Alinear objetos con:</strong> elija la referencia: <strong>Objetos activos</strong>, <strong>Borde de página</strong>, <strong>Centro de página</strong>, <strong>Cuadrícula</strong> o <strong>Punto especificado</strong> (con x e y en mm). <strong>Para texto:</strong> está en <strong>Cuadro delimitador</strong>: el texto se alinea por su cuadro delimitador.</li>
+<li>Pestaña <strong>Distribuir</strong>: en horizontal <strong>Izquierda</strong>, <strong>Centro</strong>, <strong>Espaciado</strong>, <strong>Derecha</strong>; en vertical <strong>Arriba</strong>, <strong>Medio</strong>, <strong>Espaciado</strong>, <strong>Abajo</strong>. <strong>Espaciado</strong> crea huecos iguales entre los objetos. En <strong>Distribuir en</strong> elija <strong>Extensión de la selección</strong> (entre los objetos más exteriores) o <strong>Extensión de la página</strong> (por toda la página).</li>
 </ul>
 <h2 id="agrupar-y-combinar"><a name="agrupar-y-combinar"></a>Agrupar y combinar</h2>
 <table>

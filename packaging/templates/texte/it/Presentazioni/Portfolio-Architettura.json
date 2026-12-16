@@ -1,0 +1,1702 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Portfolio-Architektur.vte",
+  "sourceHash": "619673e7b29241d6",
+  "language": "it",
+  "title": {
+    "source": "Portfolio – Architektur (6 Folien)",
+    "translation": "Portfolio – architettura (6 slide)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 8 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "PORTFOLIO [YYYY]"
+      ],
+      "translation": [
+        "PORTFOLIO [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 92×34 mm",
+      "runs": [
+        "Noto Serif 27 pt #111111"
+      ],
+      "source": [
+        "Weber Rüegg Architekten"
+      ],
+      "translation": [
+        "Bernasconi Rusca architetti"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 88×20 mm",
+      "runs": [
+        "Noto Serif 12 pt kursiv #6f6f6a"
+      ],
+      "source": [
+        "Ruhige Räume aus Holz, Beton und Licht."
+      ],
+      "translation": [
+        "Spazi tranquilli di legno, cemento e luce."
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "LUZERN"
+      ],
+      "translation": [
+        "LUGANO"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "WEBER RÜEGG ARCHITEKTEN"
+      ],
+      "translation": [
+        "BERNASCONI RUSCA ARCHITETTI"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "BÜRO"
+      ],
+      "translation": [
+        "STUDIO"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt #6f6f6a"
+      ],
+      "source": [
+        "02 / 06"
+      ],
+      "translation": [
+        "02 / 06"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "ÜBER UNS"
+      ],
+      "translation": [
+        "CHI SIAMO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Titel",
+      "info": "Mengentext 170×34 mm",
+      "runs": [
+        "Noto Serif 26 pt #111111"
+      ],
+      "source": [
+        "Wir bauen für den Alltag – und für die nächsten hundert Jahre."
+      ],
+      "translation": [
+        "Costruiamo per la vita di tutti i giorni – e per i prossimi cento anni."
+      ],
+      "style": "Projekttitel"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Text",
+      "info": "Mengentext 150×40 mm",
+      "runs": [
+        "Noto Serif 11 pt #2a2a28"
+      ],
+      "source": [
+        "Seit 2009 entwerfen wir Wohnhäuser, Schulen und Umbauten in der Zentralschweiz. Wir arbeiten mit wenigen, ehrlichen Materialien und planen jedes Detail selbst – vom Wettbewerb bis zur Übergabe."
+      ],
+      "translation": [
+        "Dal 2009 progettiamo case, scuole e ristrutturazioni in Ticino. Lavoriamo con pochi materiali onesti e curiamo ogni dettaglio in prima persona – dal concorso alla consegna."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Bezeichnung Personen im Team",
+      "info": "Mengentext 44×10 mm",
+      "runs": [
+        "Manrope 8.5 pt #6f6f6a"
+      ],
+      "source": [
+        "Personen im Team"
+      ],
+      "translation": [
+        "persone nel team"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Bezeichnung realisierte Bauten",
+      "info": "Mengentext 44×10 mm",
+      "runs": [
+        "Manrope 8.5 pt #6f6f6a"
+      ],
+      "source": [
+        "realisierte Bauten"
+      ],
+      "translation": [
+        "edifici realizzati"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Büro",
+      "object": "Bezeichnung gewonnene Wettbewerbe",
+      "info": "Mengentext 44×10 mm",
+      "runs": [
+        "Manrope 8.5 pt #6f6f6a"
+      ],
+      "source": [
+        "gewonnene Wettbewerbe"
+      ],
+      "translation": [
+        "concorsi vinti"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "WEBER RÜEGG ARCHITEKTEN"
+      ],
+      "translation": [
+        "BERNASCONI RUSCA ARCHITETTI"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "PROJEKT 01"
+      ],
+      "translation": [
+        "PROGETTO 01"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt #6f6f6a"
+      ],
+      "source": [
+        "03 / 06"
+      ],
+      "translation": [
+        "03 / 06"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Projektnummer und Art",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 8.5 pt fett Sperrung 120 #111111",
+        "Manrope 8.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "01   ",
+        "EINFAMILIENHAUS · [YYYY-1]"
+      ],
+      "translation": [
+        "01   ",
+        "CASA UNIFAMILIARE · [YYYY-1]"
+      ],
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Projektname",
+      "info": "Mengentext 84.67×28 mm",
+      "runs": [
+        "Noto Serif 26 pt #111111"
+      ],
+      "source": [
+        "Haus im Feld"
+      ],
+      "translation": [
+        "Casa nel campo"
+      ],
+      "style": "Projekttitel"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Projekttext",
+      "info": "Mengentext 84.67×38 mm",
+      "runs": [
+        "Noto Serif 11 pt #2a2a28"
+      ],
+      "source": [
+        "Ein Sockel aus Sichtbeton trägt ein Obergeschoss aus Lärchenholz. Grosse Fenster holen die Wiese ins Haus."
+      ],
+      "translation": [
+        "Uno zoccolo in cemento a vista sostiene un piano in larice. Grandi finestre portano il prato in casa."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kennzahl Bezeichnung Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "FLÄCHE"
+      ],
+      "translation": [
+        "SUPERFICIE"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kennzahl Wert Fläche",
+      "info": "Mengentext 44.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "240 m²"
+      ],
+      "translation": [
+        "240 m²"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kennzahl Bezeichnung Bauzeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "BAUZEIT"
+      ],
+      "translation": [
+        "DURATA"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kennzahl Wert Bauzeit",
+      "info": "Mengentext 44.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "14 Monate"
+      ],
+      "translation": [
+        "14 mesi"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kennzahl Bezeichnung Heizung",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "HEIZUNG"
+      ],
+      "translation": [
+        "RISCALDAMENTO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Projekt 1",
+      "object": "Kennzahl Wert Heizung",
+      "info": "Mengentext 44.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "Erdsonde, Wärmepumpe"
+      ],
+      "translation": [
+        "Pompa di calore"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "WEBER RÜEGG ARCHITEKTEN"
+      ],
+      "translation": [
+        "BERNASCONI RUSCA ARCHITETTI"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "PROJEKT 02"
+      ],
+      "translation": [
+        "PROGETTO 02"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt #6f6f6a"
+      ],
+      "source": [
+        "04 / 06"
+      ],
+      "translation": [
+        "04 / 06"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Projektnummer und Art",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 8.5 pt fett Sperrung 120 #111111",
+        "Manrope 8.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "02   ",
+        "UMBAU · [YYYY-1]"
+      ],
+      "translation": [
+        "02   ",
+        "RISTRUTTURAZIONE · [YYYY-1]"
+      ],
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Projektname",
+      "info": "Mengentext 170.67×28 mm",
+      "runs": [
+        "Noto Serif 26 pt #111111"
+      ],
+      "source": [
+        "Treppe Stadtvilla"
+      ],
+      "translation": [
+        "Scala, villa urbana"
+      ],
+      "style": "Projekttitel"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Projekttext",
+      "info": "Mengentext 170.67×38 mm",
+      "runs": [
+        "Noto Serif 11 pt #2a2a28"
+      ],
+      "source": [
+        "In einer Villa von 1912 verbindet eine neue Treppe aus Beton und Eiche drei Geschosse. Licht fällt durch ein hohes Fenster bis ins Erdgeschoss."
+      ],
+      "translation": [
+        "In una villa del 1912 una nuova scala in cemento e rovere collega tre piani. La luce scende da un’alta finestra fino al pianterreno."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kennzahl Bezeichnung Umfang",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "UMFANG"
+      ],
+      "translation": [
+        "INTERVENTO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kennzahl Wert Umfang",
+      "info": "Mengentext 130.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "Umbau und Sanierung"
+      ],
+      "translation": [
+        "Ristrutturazione e risanamento"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kennzahl Bezeichnung Bauzeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "BAUZEIT"
+      ],
+      "translation": [
+        "DURATA"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kennzahl Wert Bauzeit",
+      "info": "Mengentext 130.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "9 Monate"
+      ],
+      "translation": [
+        "9 mesi"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kennzahl Bezeichnung Baukosten",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "BAUKOSTEN"
+      ],
+      "translation": [
+        "COSTO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Projekt 2",
+      "object": "Kennzahl Wert Baukosten",
+      "info": "Mengentext 130.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "CHF 1,8 Mio."
+      ],
+      "translation": [
+        "CHF 1,8 milioni"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "WEBER RÜEGG ARCHITEKTEN"
+      ],
+      "translation": [
+        "BERNASCONI RUSCA ARCHITETTI"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "PROJEKT 03"
+      ],
+      "translation": [
+        "PROGETTO 03"
+      ]
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt #6f6f6a"
+      ],
+      "source": [
+        "05 / 06"
+      ],
+      "translation": [
+        "05 / 06"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Projektnummer und Art",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 8.5 pt fett Sperrung 120 #111111",
+        "Manrope 8.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "03   ",
+        "PRIMARSCHULE · [YYYY]"
+      ],
+      "translation": [
+        "03   ",
+        "SCUOLA ELEMENTARE · [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Projektname",
+      "info": "Mengentext 84.67×28 mm",
+      "runs": [
+        "Noto Serif 26 pt #111111"
+      ],
+      "source": [
+        "Schulhaus Lindenweg"
+      ],
+      "translation": [
+        "Scuola ai Tigli"
+      ],
+      "style": "Projekttitel"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Projekttext",
+      "info": "Mengentext 84.67×38 mm",
+      "runs": [
+        "Noto Serif 11 pt #2a2a28"
+      ],
+      "source": [
+        "Zwölf Klassenzimmer um einen offenen Pausenhof. Die Fassade aus Weisstanne bleibt unbehandelt und wird mit den Jahren silbergrau."
+      ],
+      "translation": [
+        "Dodici aule attorno a un cortile aperto. La facciata in abete bianco non è trattata e con gli anni diventa grigio argento."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kennzahl Bezeichnung Klassen",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "KLASSEN"
+      ],
+      "translation": [
+        "CLASSI"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kennzahl Wert Klassen",
+      "info": "Mengentext 44.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "12 Klassenzimmer"
+      ],
+      "translation": [
+        "12 aule"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kennzahl Bezeichnung Fläche",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "FLÄCHE"
+      ],
+      "translation": [
+        "SUPERFICIE"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kennzahl Wert Fläche",
+      "info": "Mengentext 44.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "3400 m²"
+      ],
+      "translation": [
+        "3400 m²"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kennzahl Bezeichnung Verfahren",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "VERFAHREN"
+      ],
+      "translation": [
+        "PROCEDURA"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekt 3",
+      "object": "Kennzahl Wert Verfahren",
+      "info": "Mengentext 44.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "Wettbewerb, 1. Preis"
+      ],
+      "translation": [
+        "Concorso, 1° premio"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/92/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "WEBER RÜEGG ARCHITEKTEN"
+      ],
+      "translation": [
+        "BERNASCONI RUSCA ARCHITETTI"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/93/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Rubrik",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 120 #6f6f6a"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTATTO"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt #6f6f6a"
+      ],
+      "source": [
+        "06 / 06"
+      ],
+      "translation": [
+        "06 / 06"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "KONTAKT"
+      ],
+      "translation": [
+        "CONTATTO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/97/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Titel",
+      "info": "Mengentext 180×34 mm",
+      "runs": [
+        "Noto Serif 26 pt #111111"
+      ],
+      "source": [
+        "Wir freuen uns auf Ihr Projekt."
+      ],
+      "translation": [
+        "Saremo lieti di conoscere il vostro progetto."
+      ],
+      "style": "Projekttitel"
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Bezeichnung Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "ADRESSE"
+      ],
+      "translation": [
+        "INDIRIZZO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/100/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Wert Adresse",
+      "info": "Mengentext 162.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "Weber Rüegg Architekten AG, Hirschengraben 18, 6003 Luzern"
+      ],
+      "translation": [
+        "Bernasconi Rusca architetti SA, Via Nassa 18, 6900 Lugano"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Bezeichnung Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "TELEFON"
+      ],
+      "translation": [
+        "TELEFONO"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Wert Telefon",
+      "info": "Mengentext 162.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "041 552 08 30"
+      ],
+      "translation": [
+        "091 552 08 30"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Bezeichnung E-Mail",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "E-MAIL"
+      ],
+      "translation": [
+        "E-MAIL"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Wert E-Mail",
+      "info": "Mengentext 162.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "studio@weberrueegg.ch"
+      ],
+      "translation": [
+        "studio@bernasconirusca.ch"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Bezeichnung Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Manrope 7.5 pt fett Sperrung 220 #6f6f6a"
+      ],
+      "source": [
+        "WEB"
+      ],
+      "translation": [
+        "WEB"
+      ],
+      "style": "Label"
+    },
+    {
+      "key": "text/109/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Kontakt",
+      "object": "Kennzahl Wert Web",
+      "info": "Mengentext 162.67×8 mm",
+      "runs": [
+        "Manrope 10 pt #2a2a28"
+      ],
+      "source": [
+        "www.weberrueegg.ch"
+      ],
+      "translation": [
+        "www.bernasconirusca.ch"
+      ],
+      "style": "Kennzahl"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (4×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Titelbild Wohnhaus",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Wohnhaus",
+      "translation": "Immagine del titolo casa",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Zeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen",
+      "translation": "Segno",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeichen Aussparung",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Aussparung",
+      "translation": "Ritaglio del segno",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Label",
+      "translation": "Etichetta",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Büro",
+      "kind": "name",
+      "page": 2,
+      "source": "Büro",
+      "translation": "Studio",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfzeile",
+      "translation": "Intestazione",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Rubrik",
+      "kind": "name",
+      "page": 2,
+      "source": "Rubrik",
+      "translation": "Rubrica",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numero della slide",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Bild Fassadendetail",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Fassadendetail",
+      "translation": "Immagine dettaglio facciata",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "testo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Personen im Team",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie Personen im Team",
+      "translation": "Linea persone nel team",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wert Personen im Team",
+      "kind": "name",
+      "page": 2,
+      "source": "Wert Personen im Team",
+      "translation": "Valore persone nel team",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung Personen im Team",
+      "kind": "name",
+      "page": 2,
+      "source": "Bezeichnung Personen im Team",
+      "translation": "Etichetta persone nel team",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie realisierte Bauten",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie realisierte Bauten",
+      "translation": "Linea edifici realizzati",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wert realisierte Bauten",
+      "kind": "name",
+      "page": 2,
+      "source": "Wert realisierte Bauten",
+      "translation": "Valore edifici realizzati",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung realisierte Bauten",
+      "kind": "name",
+      "page": 2,
+      "source": "Bezeichnung realisierte Bauten",
+      "translation": "Etichetta edifici realizzati",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie gewonnene Wettbewerbe",
+      "kind": "name",
+      "page": 2,
+      "source": "Linie gewonnene Wettbewerbe",
+      "translation": "Linea concorsi vinti",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wert gewonnene Wettbewerbe",
+      "kind": "name",
+      "page": 2,
+      "source": "Wert gewonnene Wettbewerbe",
+      "translation": "Valore concorsi vinti",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bezeichnung gewonnene Wettbewerbe",
+      "kind": "name",
+      "page": 2,
+      "source": "Bezeichnung gewonnene Wettbewerbe",
+      "translation": "Etichetta concorsi vinti",
+      "info": "Text"
+    },
+    {
+      "key": "names/Projekt {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Projekt {}",
+      "translation": "Progetto {}",
+      "info": "Namensmuster für 3 Objekte (Projekt 1 … Projekt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Bild Projekt {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Bild Projekt {}",
+      "translation": "Immagine progetto {}",
+      "info": "Namensmuster für 3 Objekte (Bild Projekt 1 … Bild Projekt 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Projektnummer und Art",
+      "kind": "name",
+      "page": 3,
+      "source": "Projektnummer und Art",
+      "translation": "Numero e tipo di progetto",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Projektname",
+      "kind": "name",
+      "page": 3,
+      "source": "Projektname",
+      "translation": "Nome del progetto",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Projekttext",
+      "kind": "name",
+      "page": 3,
+      "source": "Projekttext",
+      "translation": "Testo del progetto",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Linie Fläche",
+      "kind": "name",
+      "page": 3,
+      "source": "Linie Fläche",
+      "translation": "Linea Superficie",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Fläche",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Bezeichnung Fläche",
+      "translation": "Cifra chiave Etichetta Superficie",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Kennzahl Wert Fläche",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Wert Fläche",
+      "translation": "Cifra chiave Valore Superficie",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Linie Bauzeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Linie Bauzeit",
+      "translation": "Linea Durata",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Bauzeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Bezeichnung Bauzeit",
+      "translation": "Cifra chiave Etichetta Durata",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Kennzahl Wert Bauzeit",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Wert Bauzeit",
+      "translation": "Cifra chiave Valore Durata",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Linie Heizung",
+      "kind": "name",
+      "page": 3,
+      "source": "Linie Heizung",
+      "translation": "Linea Riscaldamento",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Heizung",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Bezeichnung Heizung",
+      "translation": "Cifra chiave Etichetta Riscaldamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Heizung",
+      "kind": "name",
+      "page": 3,
+      "source": "Kennzahl Wert Heizung",
+      "translation": "Cifra chiave Valore Riscaldamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Ende",
+      "kind": "name",
+      "page": 3,
+      "source": "Linie Ende",
+      "translation": "Linea finale",
+      "info": "Kurve (4×)"
+    },
+    {
+      "key": "name/Linie Umfang",
+      "kind": "name",
+      "page": 4,
+      "source": "Linie Umfang",
+      "translation": "Linea Intervento",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Umfang",
+      "kind": "name",
+      "page": 4,
+      "source": "Kennzahl Bezeichnung Umfang",
+      "translation": "Cifra chiave Etichetta Intervento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Umfang",
+      "kind": "name",
+      "page": 4,
+      "source": "Kennzahl Wert Umfang",
+      "translation": "Cifra chiave Valore Intervento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Baukosten",
+      "kind": "name",
+      "page": 4,
+      "source": "Linie Baukosten",
+      "translation": "Linea Costo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Baukosten",
+      "kind": "name",
+      "page": 4,
+      "source": "Kennzahl Bezeichnung Baukosten",
+      "translation": "Cifra chiave Etichetta Costo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Baukosten",
+      "kind": "name",
+      "page": 4,
+      "source": "Kennzahl Wert Baukosten",
+      "translation": "Cifra chiave Valore Costo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Klassen",
+      "kind": "name",
+      "page": 5,
+      "source": "Linie Klassen",
+      "translation": "Linea Classi",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Klassen",
+      "kind": "name",
+      "page": 5,
+      "source": "Kennzahl Bezeichnung Klassen",
+      "translation": "Cifra chiave Etichetta Classi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Klassen",
+      "kind": "name",
+      "page": 5,
+      "source": "Kennzahl Wert Klassen",
+      "translation": "Cifra chiave Valore Classi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Verfahren",
+      "kind": "name",
+      "page": 5,
+      "source": "Linie Verfahren",
+      "translation": "Linea Procedura",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Verfahren",
+      "kind": "name",
+      "page": 5,
+      "source": "Kennzahl Bezeichnung Verfahren",
+      "translation": "Cifra chiave Etichetta Procedura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Verfahren",
+      "kind": "name",
+      "page": 5,
+      "source": "Kennzahl Wert Verfahren",
+      "translation": "Cifra chiave Valore Procedura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kontakt",
+      "kind": "name",
+      "page": 6,
+      "source": "Kontakt",
+      "translation": "Contatto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Detail",
+      "kind": "name",
+      "page": 6,
+      "source": "Bild Detail",
+      "translation": "Immagine dettaglio",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Linie Adresse",
+      "kind": "name",
+      "page": 6,
+      "source": "Linie Adresse",
+      "translation": "Linea Indirizzo",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Adresse",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Bezeichnung Adresse",
+      "translation": "Cifra chiave Etichetta Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Adresse",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Wert Adresse",
+      "translation": "Cifra chiave Valore Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Linie Telefon",
+      "translation": "Linea Telefono",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Bezeichnung Telefon",
+      "translation": "Cifra chiave Etichetta Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Telefon",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Wert Telefon",
+      "translation": "Cifra chiave Valore Telefono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Linie E-Mail",
+      "translation": "Linea E-mail",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Bezeichnung E-Mail",
+      "translation": "Cifra chiave Etichetta E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert E-Mail",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Wert E-Mail",
+      "translation": "Cifra chiave Valore E-mail",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Linie Web",
+      "translation": "Linea Web",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kennzahl Bezeichnung Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Bezeichnung Web",
+      "translation": "Cifra chiave Etichetta Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kennzahl Wert Web",
+      "kind": "name",
+      "page": 6,
+      "source": "Kennzahl Wert Web",
+      "translation": "Cifra chiave Valore Web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Label",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Label",
+      "translation": "Etichetta"
+    },
+    {
+      "key": "style/paragraph/Projekttitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Projekttitel",
+      "translation": "Titolo del progetto"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Kennzahl",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kennzahl",
+      "translation": "Cifra chiave"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Piè di pagina"
+    }
+  ]
+}

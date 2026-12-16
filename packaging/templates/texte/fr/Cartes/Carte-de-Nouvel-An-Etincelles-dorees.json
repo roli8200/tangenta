@@ -1,0 +1,290 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Neujahrskarte-Goldfunken.vte",
+  "sourceHash": "9683adc4bb93fd5b",
+  "language": "fr",
+  "title": {
+    "source": "Neujahrskarte Goldfunken",
+    "translation": "Carte de Nouvel An – Étincelles dorées"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 7.2 pt fett Sperrung 420 #F0DDB0"
+      ],
+      "source": [
+        "EIN GUTES NEUES JAHR"
+      ],
+      "translation": [
+        "BONNE ANNÉE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Wunsch",
+      "info": "Grafiktext",
+      "runs": [
+        "Poiret One 9.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Gesundheit, Glück und viele helle Momente"
+      ],
+      "translation": [
+        "Santé, bonheur et plein de moments lumineux"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Poiret One 30 pt #D8B36A"
+      ],
+      "source": [
+        "Prosit"
+      ],
+      "translation": [
+        "Tchin-tchin"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 6.2 pt fett Sperrung 360 #AEB6CC"
+      ],
+      "source": [
+        "AUF EIN NEUES JAHR"
+      ],
+      "translation": [
+        "À LA NOUVELLE ANNÉE"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Gruss",
+      "info": "Mengentext 78×46 mm",
+      "runs": [
+        "Outfit 8.6 pt #FFFFFF"
+      ],
+      "source": [
+        "Danke für alle gemeinsamen Momente im vergangenen Jahr. Wir wünschen dir und deinen Liebsten ein glückliches, gesundes und funkelndes neues Jahr – voller Mut, Freude und guter Begegnungen."
+      ],
+      "translation": [
+        "Merci pour tous les moments partagés au cours de l’année écoulée. Nous te souhaitons, à toi et à tes proches, une nouvelle année heureuse, pétillante et pleine de santé – riche en courage, en joie et en belles rencontres."
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Herzlich",
+      "info": "Grafiktext",
+      "runs": [
+        "Poiret One 11 pt #F0DDB0"
+      ],
+      "source": [
+        "Herzlich,"
+      ],
+      "translation": [
+        "Chaleureusement,"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Poiret One 13 pt #D8B36A"
+      ],
+      "source": [
+        "Andrea & Marc Steiner"
+      ],
+      "translation": [
+        "Sophie & Marc Favre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto Wunderkerzen",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Wunderkerzen",
+      "translation": "Photo cierges magiques",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahreszahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahreszahl",
+      "translation": "Année",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Wunsch",
+      "kind": "name",
+      "page": 1,
+      "source": "Wunsch",
+      "translation": "Vœu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Goldrahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Goldrahmen",
+      "translation": "Cadre doré",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Goldrahmen innen",
+      "kind": "name",
+      "page": 2,
+      "source": "Goldrahmen innen",
+      "translation": "Cadre doré intérieur",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Eckraute",
+      "kind": "name",
+      "page": 2,
+      "source": "Eckraute",
+      "translation": "Losange d’angle",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gruss",
+      "kind": "name",
+      "page": 2,
+      "source": "Gruss",
+      "translation": "Message",
+      "info": "Text"
+    },
+    {
+      "key": "name/Herzlich",
+      "kind": "name",
+      "page": 2,
+      "source": "Herzlich",
+      "translation": "Formule finale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 2,
+      "source": "Absender",
+      "translation": "Expéditeur",
+      "info": "Text"
+    }
+  ]
+}

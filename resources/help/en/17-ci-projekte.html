@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CI and Projects</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="ci-and-projects"><a name="ci-and-projects"></a>CI and Projects</h1>
+<p>A CI (corporate identity) defines what a customer's printed matter looks like: corporate colors, fonts, paragraph styles, logos, fixed texts and the page format. TANGENTA keeps the CI in a file of its own, the <strong>CI package</strong>, and links documents to it. Projects group the documents of a job in a folder with its own CI.</p>
+<h2 id="ci-overview"><a name="ci-overview"></a>What it is about</h2>
+<p>Think of the CI as a rulebook that the graphics department (in larger companies the "Intake" department) creates once and then maintains. Anyone who later designs a flyer, a business card or an advertisement links their document to this rulebook. TANGENTA takes the styles and colors from it and makes sure the rules are followed.</p>
+<ul>
+<li><strong>CI package</strong> (extension <strong>.vci</strong>): a file with colors, paragraph and character styles, allowed fonts, logos, text variables (for example an imprint), page format with type area and grid, optionally a master page and references to templates. Each element has a name or role, such as the color "Corporate red", the paragraph style "Title" or the logo "Main logo color".</li>
+<li><strong>Three levels</strong>: Customer → Project → Publication. The customer CI applies to everything; a project CI adds or changes individual elements for a campaign; a publication (such as the business card) can deviate once more.</li>
+<li><strong>Locks</strong>: a locked element can be changed neither at a lower level nor in the document.</li>
+<li><strong>Linked, not copied</strong>: the document remembers which package it works with and in which version. If Intake changes the CI, TANGENTA asks the next time the document is opened: "CI updated – apply?".</li>
+<li>The document keeps the applied state itself: it remains usable even without access to the package, and the locks still apply.</li>
+</ul>
+<h2 id="ci-cascade"><a name="ci-cascade"></a>Levels and cascade</h2>
+<p>Every CI package belongs to a level and refers to its parent CI. For a document, TANGENTA merges the levels from top to bottom:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A lower level has an element that does not exist above</td>
+<td>The element is added (supplement).</td>
+</tr>
+<tr>
+<td>A lower level has an element of the same kind with the same name</td>
+<td>It replaces the upper one (override).</td>
+</tr>
+<tr>
+<td>The upper element is locked</td>
+<td>It stays as it is. The deviation below does not apply; the CI Editor shows it in red with "locked in … – not applied".</td>
+</tr>
+<tr>
+<td>A level forbids non-CI colors or fonts</td>
+<td>The ban also applies to all levels below.</td>
+</tr>
+</tbody>
+</table>
+<p>Each element shows its <strong>Origin</strong>, for example "Customer Rösterei Talwind, locked" or "Project Herbstaktion (overrides Customer)". The page format a document gets is that of the lowest level.</p>
+<p>TANGENTA looks for the parent CI first at the saved location (relative to the package), then in the global CI folder by file name and finally by the package's ID. If it is missing, or if two packages refer to each other in a circle, TANGENTA reports this instead of using half a CI.</p>
+<h2 id="ci-rules"><a name="ci-rules"></a>Locks and rules</h2>
+<p>Locked elements are marked with a <strong>lock</strong> in the document and cannot be changed or deleted:</p>
+<ul>
+<li>In the <strong>Styles</strong> docker, <strong>Redefine</strong>, <strong>Rename …</strong> and <strong>Delete</strong> are grayed out, and the tooltip names the reason: "Locked by the CI “Name”". <strong>Edit …</strong> opens the style for viewing only.</li>
+<li>In the <strong>document palette</strong>, locked colors carry a small lock; <strong>Edit colour …</strong> and <strong>Remove from palette</strong> are grayed out.</li>
+<li>In the <strong>property bar</strong> (with nothing selected), paper size, width, height and portrait and landscape are grayed out if the CI locks the page format.</li>
+</ul>
+<p>Anything attempted anyway (for example via a script) is rejected by TANGENTA and reported in the status bar.</p>
+<p>Each CI specifies in the CI Editor whether <strong>non-CI colors</strong> and <strong>non-CI fonts</strong> are allowed. If they are forbidden:</p>
+<ul>
+<li>the color picker offers only the colors of the CI (a small window with the swatches and their names),</li>
+<li>TANGENTA rejects non-CI colors from the color palette,</li>
+<li>the font list shows only the fonts of the CI and the fonts of its styles.</li>
+</ul>
+<p>Whatever gets into the document by other means (pasted, imported) is found by the <a href="#dlg-ci-check">CI Check</a>.</p>
+<h3 id="ci-defaults"><a name="ci-defaults"></a>New text and objects in a CI document</h3>
+<p>In a document with a CI, anything new starts out in the CI right away:</p>
+<ul>
+<li><strong>New text</strong> (Text tool, page number, inserted text) gets the CI's <strong>base style</strong>: the font, size and color of this paragraph style, and the paragraph is linked to the style. Which paragraph style this is, the CI specifies in the CI Editor (<strong>Base style for new text</strong>); if none is specified, TANGENTA takes a paragraph style named "Grundtext", "Standard", "Fliesstext" or "Text" (German names for body text), otherwise the first paragraph style of the CI.</li>
+<li>If the CI forbids non-CI colors, <strong>new shapes</strong> have no non-CI fill and an outline in the darkest CI color instead of black; new text whose style has no color of its own also takes this color.</li>
+</ul>
+<h3 id="ci-color-links"><a name="ci-color-links"></a>Colors as references</h3>
+<p>A paragraph style or a logo in the CI can carry its color as a <strong>reference</strong> to a CI color, e.g. "Title" in "Talwind red". If Intake changes the color "Talwind red", then once the update is applied, the Title style, all texts with this style and every logo in the document follow, including those already placed. References are created like this:</p>
+<ul>
+<li><strong>Take from Current Document …</strong> turns colors that match a color style of the document into references (in styles, logos and the master page).</li>
+<li>A logo created with <strong>Logo from the Selection in the Document …</strong> refers to the CI colors whose values it carries.</li>
+<li>In the style dialog, the menu on the font color button offers the color styles ("Color style “Name”"); a color that exactly matches a color style also becomes a reference. The description at the bottom then says "Color “Name” (#value)".</li>
+</ul>
+<p>The same applies in the document itself: if a color style changes, all styles and texts that refer to it follow. If you recolor such a text by hand while typing, the new value applies at that point, and it is no longer a reference.</p>
+<h3 id="dlg-ci-colors"><a name="dlg-ci-colors"></a>Choosing from the CI colors</h3>
+<p>If the CI forbids non-CI colors, every color selection (fill, outline, font color …) opens a small window instead of the usual color dialog. At the top it says "The CI “Name” only allows its own colors.", and below it there is a button for each color of the CI with swatch, name and color value (e.g. "Corporate red  #c8102e"). The current color is pressed in if it belongs to the CI. Click a color and confirm with <strong>OK</strong>; without a chosen color the window stays open. <strong>Cancel</strong> leaves everything as it was.</p>
+<h2 id="dlg-ci-editor"><a name="dlg-ci-editor"></a>The CI Editor</h2>
+<p><strong>Layout &gt; CI &gt; CI Editor …</strong> (also <strong>CI Editor …</strong> in the Project/CI docker) opens the editor that designers or Intake use to create and maintain CI packages. The commands are at the top:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>empty CI of the Customer level</td>
+</tr>
+<tr>
+<td><strong>Open …</strong></td>
+<td>opens a CI package (.vci)</td>
+</tr>
+<tr>
+<td><strong>Save</strong>, <strong>Save As …</strong></td>
+<td>saves the package; every save increases the <strong>Version</strong> by one</td>
+</tr>
+<tr>
+<td><strong>Take from Current Document …</strong></td>
+<td>brings colors (color styles and document palette), paragraph and character styles, the fonts of the styles, page format with type area and grid, the master page and the selection as a logo into the CI; elements with the same name are replaced</td>
+</tr>
+<tr>
+<td><strong>Save Signed …</strong></td>
+<td>signs with the private key and saves (see <a href="#ci-signing">Signing</a>)</td>
+</tr>
+<tr>
+<td><strong>Generate Key Pair …</strong></td>
+<td>creates a new key for Intake</td>
+</tr>
+</tbody>
+</table>
+<p>Below them, a header shows the name, the level (colored field), the version, the state of the signature and the parent CI.</p>
+<p><strong>General tab</strong>: name, level (Customer, Project, Publication), description and ID; <strong>Parent CI</strong> with <strong>Choose …</strong> and <strong>No parent CI</strong>; the rules <strong>Non-CI colors allowed</strong> and <strong>Non-CI fonts allowed</strong> as well as the <strong>Base style for new text</strong> (see <a href="#ci-defaults">New text and objects</a>); the signature and the <strong>Trusted keys for the levels below</strong>.</p>
+<p><strong>Colors, Styles, Fonts, Logos, Text variables and Page tabs</strong>: on the left the list with <strong>Name</strong>, <strong>Value</strong>, <strong>Origin</strong> and <strong>Lock</strong>, on the right a preview (swatch, font sample, logo, page with type area). Own elements appear in black, inherited ones in gray with their origin.</p>
+<ul>
+<li><strong>New …</strong> creates an element. Colors get a name and a color, styles open the usual style dialog, fonts get a role (e.g. "corporate font") and a family. A logo is created with <strong>Logo from the Selection in the Document …</strong> or <strong>Logo from an Image File …</strong>; on the Page tab you choose between <strong>Page and type area</strong>, <strong>Master Page</strong> (from the current document) and <strong>Template</strong> (a .vte file).</li>
+<li><strong>Edit …</strong> (or a double-click) changes an own element.</li>
+<li><strong>Override</strong> takes an inherited element into this CI so that you can change it here. For an element locked above, the button is grayed out.</li>
+<li><strong>Remove</strong> deletes an own element; an inherited one then reappears with its origin.</li>
+<li>The check mark in the <strong>Lock</strong> column locks an element for all levels below and for the documents.</li>
+</ul>
+<p>On the <strong>Page</strong> tab, all dimensions are in millimeters; 0 means "not specified". In the document, the margins become guidelines (type area), and so do columns with column gap; TANGENTA sets the baseline grid and the document grid in the document options.</p>
+<h3 id="dlg-ci-font"><a name="dlg-ci-font"></a>CI Font</h3>
+<p><strong>New …</strong> or <strong>Edit …</strong> on the <strong>Fonts</strong> tab of the CI Editor:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role:</strong></td>
+<td>what the font stands for, e.g. "corporate font" or "emphasis"; empty = the name of the font</td>
+</tr>
+<tr>
+<td><strong>Font:</strong></td>
+<td>the font family (list with search, as in the property bar)</td>
+</tr>
+</tbody>
+</table>
+<p>Without a chosen font, <strong>OK</strong> creates nothing.</p>
+<h3 id="dlg-ci-variable"><a name="dlg-ci-variable"></a>Text variable</h3>
+<p><strong>New …</strong> or <strong>Edit …</strong> on the <strong>Text variables</strong> tab: a fixed text that all documents of the CI use in the same way.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>name of the variable, e.g. "imprint", "sender" or "slogan"; without a name, <strong>OK</strong> creates nothing</td>
+</tr>
+<tr>
+<td><strong>Text:</strong></td>
+<td>the text, also over several lines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-ci-page"><a name="dlg-ci-page"></a>Page and type area</h3>
+<p><strong>New …</strong> on the <strong>Page</strong> tab with the choice <strong>Page and type area</strong> (or <strong>Edit …</strong> on such a page). All dimensions in mm; 0 means "not specified".</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name:</strong></td>
+<td>name of the page format, e.g. "Letter A4"</td>
+</tr>
+<tr>
+<td><strong>Width:</strong>, <strong>Height:</strong></td>
+<td>page size (at least 1 mm)</td>
+</tr>
+<tr>
+<td><strong>Top margin:</strong>, <strong>Bottom margin:</strong></td>
+<td>type area at the top and bottom</td>
+</tr>
+<tr>
+<td><strong>Inside margin (left):</strong>, <strong>Outside margin (right):</strong></td>
+<td>type area on the left (inside) and on the right (outside)</td>
+</tr>
+<tr>
+<td><strong>Columns:</strong></td>
+<td>number of columns in the type area (1 to 12)</td>
+</tr>
+<tr>
+<td><strong>Column gap:</strong></td>
+<td>gap between the columns</td>
+</tr>
+<tr>
+<td><strong>Baseline grid:</strong></td>
+<td>distance between the baselines</td>
+</tr>
+<tr>
+<td><strong>First baseline:</strong></td>
+<td>where the first baseline lies</td>
+</tr>
+<tr>
+<td><strong>Document grid:</strong></td>
+<td>spacing of the document grid</td>
+</tr>
+</tbody>
+</table>
+<p>In the document, the margins and columns become guidelines (type area).</p>
+<h3 id="dlg-ci-take-over"><a name="dlg-ci-take-over"></a>Take from Current Document</h3>
+<p><strong>Take from Current Document …</strong> in the toolbar of the CI Editor brings elements from the document that is currently open into the CI. Elements with the same name are replaced. The numbers in parentheses say how much the document contains.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colors (color styles and document palette, n)</strong></td>
+<td>all color styles and the colors of the document palette</td>
+<td>on if there are any</td>
+</tr>
+<tr>
+<td><strong>Paragraph and character styles (n)</strong></td>
+<td>all paragraph and character styles</td>
+<td>on if there are any</td>
+</tr>
+<tr>
+<td><strong>Fonts of the styles</strong></td>
+<td>the fonts these styles use, as CI fonts</td>
+<td>like the styles</td>
+</tr>
+<tr>
+<td><strong>Page format, type area and grid</strong></td>
+<td>page format, type area and grid of the document</td>
+<td>on</td>
+</tr>
+<tr>
+<td><strong>Master Page</strong></td>
+<td>the objects of the master page</td>
+<td>off</td>
+</tr>
+<tr>
+<td><strong>Selection as logo (n objects)</strong> and name (default "Main logo")</td>
+<td>the selected objects as a logo; only if something is selected</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Apply</strong> brings in everything that is checked in one go. Colors in styles, logos and the master page that match a color style of the document go into the CI as a <a href="#ci-color-links">reference</a> and thus follow every later change of that color.</p>
+<h2 id="ci-signing"><a name="ci-signing"></a>Signing</h2>
+<p>Locks protect against mistakes. Only the <strong>signature</strong> protects against intent: Intake signs the package with a private key, and TANGENTA rejects any signed package that was changed afterwards, be it a color, a style or a logo.</p>
+<ol>
+<li><strong>Generate Key Pair …</strong>: enter a name for the signature (e.g. "Intake Example Ltd") and save the <strong>private key</strong> as a file (.vcikey). This file stays with Intake; it never belongs in the CI package and never on a network drive shared by everyone. The <strong>public key</strong> is then in the clipboard, together with its fingerprint.</li>
+<li>Intake gives the public key to IT. IT enters it as <code>TrustedCiKeys</code> (see <a href="#ci-global-folder">Global CI folder</a>).</li>
+<li><strong>Save Signed …</strong> and choose the key file. The General tab then shows "Signed by … on …" with the fingerprint and whether the key is known.</li>
+</ol>
+<p>If an agency is allowed to maintain the project CI itself, Intake enters the agency's public key in the customer CI under <strong>Trusted keys for the levels below</strong>. Packages below that are signed with this key are then trusted.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>without policy</th>
+<th>with <code>RequireSignedCi = 1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>not signed</td>
+<td>allowed</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>signed, key known</td>
+<td>allowed</td>
+<td>allowed</td>
+</tr>
+<tr>
+<td>signed, key unknown</td>
+<td>allowed ("key unknown")</td>
+<td>rejected</td>
+</tr>
+<tr>
+<td>signed and changed afterwards</td>
+<td><strong>rejected</strong></td>
+<td><strong>rejected</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Anyone who changes a signed package and saves it without the key removes the signature.</p>
+<h2 id="ci-global-folder"><a name="ci-global-folder"></a>Global CI folder for IT</h2>
+<p>The customer CIs are best kept in a central place, for example on a network drive to which only Intake may write. TANGENTA looks there when linking and when creating projects, and also finds parent CIs there whose saved path is no longer correct. You set the folder under <strong>Tools &gt; Options … &gt; Global &gt; Templates</strong> in the <strong>CI packages for all users (global)</strong> section; empty means the folder <code>CI</code> next to the global template folder, on Windows <code>C:\ProgramData\Tangenta\CI</code>.</p>
+<p>IT can preset the folder and the signature rules in the same places as the <a href="12-dateien.html#template-folders">template folder</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalCiFolder</code></td>
+<td>text</td>
+<td>global CI folder</td>
+</tr>
+<tr>
+<td><code>GlobalCiFolderHasPriority</code></td>
+<td><code>1</code></td>
+<td>the folder always applies; the field in the options is locked</td>
+</tr>
+<tr>
+<td><code>TrustedCiKeys</code></td>
+<td>text</td>
+<td>public keys from Intake, separated by comma, semicolon or space</td>
+</tr>
+<tr>
+<td><code>RequireSignedCi</code></td>
+<td><code>1</code></td>
+<td>only signed packages with a known key</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Windows</strong>: under <code>HKLM\Software\TANGENTA</code> (Group Policy or .reg file); <code>GlobalCiFolderHasPriority</code> and <code>RequireSignedCi</code> as DWORD.</li>
+<li><strong>Linux</strong>: in <code>/etc/tangenta/tangenta.ini</code> in the <code>[Ci]</code> section; if a folder is entered there, it is binding without any further setting.</li>
+<li><strong>macOS</strong>: in the profile or in <code>ch.tangenta.Tangenta.plist</code>, keys at the top level.</li>
+</ul>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Ci]
+GlobalCiFolder=/srv/firma/ci
+TrustedCiKeys=Base64-Schlüssel-von-Intake
+RequireSignedCi=1
+</code></pre>
+<h2 id="ci-projects"><a name="ci-projects"></a>Projects</h2>
+<p>A project is a folder with the file <code>project.json</code>, its own CI and the subfolders <strong>Dokumente</strong> (documents), <strong>Bilder</strong> (images) and <strong>Ausgabe</strong> (output):</p>
+<pre><code>Herbstaktion 2027/
+  project.json
+  CI/Herbstaktion 2027.vci    Projekt-CI (erbt vom Kunden-CI)
+  Dokumente/
+  Bilder/
+  Ausgabe/
+</code></pre>
+<h3 id="dlg-new-project"><a name="dlg-new-project"></a>New Project</h3>
+<p><strong>File &gt; New Project …</strong> asks for the <strong>Name</strong>, the <strong>Location</strong> (default: "TANGENTA-Projekte" under Documents) and the <strong>Customer CI</strong> (from the global CI folder, "Other File …" or "(no customer CI)"). <strong>Create</strong> creates the folder with everything in it and an empty project CI that inherits everything from the customer CI. <strong>File &gt; Open Project …</strong> opens an existing project via its <code>project.json</code>.</p>
+<p>As long as a project is open:</p>
+<ul>
+<li>every <strong>new document</strong> gets the project CI, including a new document <strong>from a template</strong>;</li>
+<li><strong>Save As</strong> suggests the project's <strong>Dokumente</strong> folder;</li>
+<li>the Project/CI docker shows the documents of the project.</li>
+</ul>
+<p><strong>File &gt; Share as PDF …</strong>, <strong>File &gt; Export …</strong> and <strong>File &gt; Publish to the Web: HTML …</strong> suggest the project's <strong>Ausgabe</strong> (output) folder for a document in the project folder, with the name of the document (e.g. "Autumn flyer.pdf"), even if the project is not open at the moment.</p>
+<h3 id="docker-project-ci"><a name="docker-project-ci"></a>Project/CI docker</h3>
+<p><strong>Window &gt; Dockers &gt; Project/CI</strong> (or <strong>Layout &gt; CI &gt; Project/CI Docker</strong>):</p>
+<ul>
+<li>At the top, the open project with the buttons <strong>New Project …</strong>, <strong>Open Project …</strong> and <strong>Close Project</strong>, below it the documents (a double-click opens one), <strong>New Document</strong> and <strong>Folder</strong> (opens the project folder in the file manager).</li>
+<li>Below that, the CI of the active document with name, level, version and the chain ("Rösterei Talwind → Herbstaktion 2027"), with <strong>Link …</strong>, <strong>CI Editor …</strong> and <strong>Check …</strong>. If the document is not linked yet, the project CI is shown there.</li>
+<li>The elements, sorted by kind, each with preview, <strong>Origin</strong> and lock.</li>
+</ul>
+<p>A double-click uses an element: a <strong>color</strong> fills the selection, a <strong>style</strong> is applied, a <strong>font</strong> is set on the selected text, a <strong>text variable</strong> is inserted at the text cursor (click into the text with the Text tool first), a <strong>logo</strong> is placed in the middle of the page, and a <strong>template</strong> is opened as a new document. Logos and colors can also be dragged onto the drawing area.</p>
+<p>Double-clicking a <strong>paragraph or character style</strong> while you are typing with the Text tool applies it to the paragraph at the text cursor or to the selected characters; otherwise it applies to the selected texts. Text variables and fields in the paragraph remain variables. After each double-click the drawing area is ready again: you simply keep typing.</p>
+<p>A text variable from the CI stays a variable in the text: if Intake changes the imprint, it changes in all documents once the update is applied. While you are typing, the variable appears there as its name in angle brackets, e.g. "‹imprint›"; the spell check skips these placeholders.</p>
+<h2 id="dlg-ci-link"><a name="dlg-ci-link"></a>Linking a document to a CI</h2>
+<p>Without a project, you link a document yourself: <strong>Layout &gt; CI &gt; Link CI …</strong> shows the packages in the global CI folder with level, version and location; <strong>Other File …</strong> chooses a package elsewhere. Below the list is the chain of the selected package with the number of elements and of locked ones. <strong>Link</strong> applies the CI in one undo step:</p>
+<ul>
+<li>Paragraph, character and color styles of the CI replace styles of the document with the same name; texts with these styles follow.</li>
+<li>The CI colors appear at the front of the document palette.</li>
+<li>The page format applies to all pages; the margins and columns become guidelines, and the baseline grid is set.</li>
+<li>A master page from the CI is added as the layer "CI: …" at the very bottom of the master page (locked if the element is locked in the CI).</li>
+</ul>
+<p>The reference to the package is saved relative to the document, so it stays valid when you move the whole project folder. <strong>Layout &gt; CI &gt; Unlink CI</strong> separates the document from the CI: styles and colors remain as the document's own, locks and updates no longer apply.</p>
+<h2 id="ci-update"><a name="ci-update"></a>Updating the CI</h2>
+<p>When you open a linked document, TANGENTA reads the package (and its parent CIs) again. If there is a newer state, the bar <strong>CI updated – apply?</strong> appears above the drawing area. It names the CI in the chain that has changed, with its versions, e.g. "Rösterei Talwind (Customer), version 1 → 2", even if the document is linked to the project CI, and the number of changes:</p>
+<ul>
+<li><strong>Apply</strong> brings styles, colors and page format up to date (one undo step). A CI color that no longer exists in this form (e.g. the old Talwind red) disappears from the own colors of the document palette; if an object still uses it, it appears among the used colors.</li>
+<li><strong>Changes …</strong> shows the overview: each change as <strong>New</strong>, <strong>Changed</strong> or <strong>Removed</strong> with the value before and after.</li>
+<li><strong>Later</strong> hides the bar; the document keeps its state. <strong>Layout &gt; CI &gt; Update CI</strong> asks again at any time.</li>
+</ul>
+<h3 id="dlg-ci-update"><a name="dlg-ci-update"></a>Overview of changes</h3>
+<p><strong>Changes …</strong> in the bar opens the <strong>CI Updated</strong> window. At the top it says "Changed:" with each changed CI of the chain and its versions (e.g. "Rösterei Talwind (Customer), version 1 → 2"), below that the CI the document is linked to, and the number of changes. The list shows for each change:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Change</strong></td>
+<td><strong>New</strong>, <strong>Changed</strong> or <strong>Removed</strong></td>
+</tr>
+<tr>
+<td><strong>Element</strong></td>
+<td>which color, style, font or page format</td>
+</tr>
+<tr>
+<td><strong>Before</strong>, <strong>After</strong></td>
+<td>the old and the new value</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Apply</strong> brings the document's styles, colors and page format up to date (one undo step), <strong>Later</strong> closes the window without changing anything.</p>
+<p>If the package is missing or TANGENTA rejects it (changed, unknown key), the bar says so, and the document continues to work with the saved state. An element that was removed from the CI remains in the document as a style of its own.</p>
+<h2 id="dlg-ci-check"><a name="dlg-ci-check"></a>CI Check</h2>
+<p><strong>Layout &gt; CI &gt; CI Check …</strong> (or <strong>Check …</strong> in the docker) lists all colors and fonts in the document that the CI forbids: fill colors, outline colors, text colors and fonts, each with page and object ("Text", "Curve", "Rectangle" or the name of the object). The window stays open next to the document: <strong>Go to</strong> (or a double-click) switches to the page and selects the object, you correct it and click <strong>Check again</strong>. TANGENTA does not check images; their colors belong to the image.</p>
+<p>Only what can be seen is reported. The fill of a text whose characters all have a color of their own, an empty text or an outline of width 0 do not appear in the list.</p>
+<p>Before <strong>File &gt; Share as PDF …</strong>, TANGENTA checks by itself. If there are violations, the same list appears as a warning: <strong>Export anyway</strong> writes the PDF, <strong>Close</strong> cancels. <strong>Go to</strong> also cancels the export and selects the object ("Export cancelled" in the status bar); after correcting it, export again.</p>
+<h2 id="ci-howto"><a name="ci-howto"></a>Step by Step</h2>
+<h3 id="ci-howto-company"><a name="ci-howto-company"></a>How to make the company CI available to all employees</h3>
+<ol>
+<li>Open a sample document with the corporate colors (as color styles), the paragraph styles, the logo and the page format, and select the logo.</li>
+<li><strong>Layout &gt; CI &gt; CI Editor …</strong>, <strong>Take from Current Document …</strong>, check everything, <strong>Selection as logo</strong> with the name "Main logo color", <strong>Apply</strong>.</li>
+<li>On the <strong>General</strong> tab, enter the name and the level <strong>Customer</strong>; if needed, switch off <strong>Non-CI colors allowed</strong> and <strong>Non-CI fonts allowed</strong>.</li>
+<li>On the tabs, lock the binding elements (logo, corporate colors, title style, imprint) with the <strong>Lock</strong> check mark.</li>
+<li><strong>Generate Key Pair …</strong> (only once), then <strong>Save Signed …</strong> into the global CI folder, for example <code>\\server\ci\Muster AG.vci</code>.</li>
+<li>IT enters <code>GlobalCiFolder</code>, <code>GlobalCiFolderHasPriority = 1</code>, <code>TrustedCiKeys</code> (the public key from step 5) and, if desired, <code>RequireSignedCi = 1</code> (see <a href="#ci-global-folder">Global CI folder</a>).</li>
+</ol>
+<h3 id="ci-howto-project"><a name="ci-howto-project"></a>How to create a project with the customer CI</h3>
+<ol>
+<li><strong>File &gt; New Project …</strong>, enter the name (e.g. "Herbstaktion 2027") and location, choose the customer's package under <strong>Customer CI</strong>, <strong>Create</strong>.</li>
+<li>The <strong>Project/CI</strong> docker opens with the project.</li>
+<li><strong>New Document</strong> in the docker (or <strong>File &gt; New</strong>): the document immediately has the customer's styles, colors and page format.</li>
+<li>Save: TANGENTA suggests the project's <strong>Dokumente</strong> folder.</li>
+</ol>
+<h3 id="ci-howto-publication"><a name="ci-howto-publication"></a>How to make a publication deviate from the CI</h3>
+<ol>
+<li><strong>Layout &gt; CI &gt; CI Editor …</strong>, <strong>New</strong>; on the <strong>General</strong> tab, enter the name (e.g. "Business card") and under <strong>Parent CI</strong> &gt; <strong>Choose …</strong> the project CI in the project's <code>CI</code> folder. The level becomes <strong>Publication</strong>.</li>
+<li>On the <strong>Page</strong> tab, <strong>New …</strong> &gt; <strong>Page and type area</strong> with 85 × 55 mm; change an inherited element with <strong>Override</strong>, add a new one with <strong>New …</strong>. Locked elements of the customer cannot be overridden.</li>
+<li><strong>Save As …</strong> in the project's <code>CI</code> folder.</li>
+<li>In the document, <strong>Layout &gt; CI &gt; Link CI …</strong>, <strong>Other File …</strong>, choose the new package, <strong>Link</strong>.</li>
+</ol>
+<p>If the project as a whole should deviate (for example an autumn color instead of the accent color), click <strong>CI Editor …</strong> in the docker: it opens the CI the document is linked to, or the project CI. There you override the accent color and save.</p>
+<h3 id="ci-howto-update"><a name="ci-howto-update"></a>How to change the CI and bring the documents up to date</h3>
+<ol>
+<li><strong>Layout &gt; CI &gt; CI Editor …</strong>, <strong>Open …</strong> the package, change, add or remove elements.</li>
+<li><strong>Save</strong> or <strong>Save Signed …</strong>: the version goes up by one.</li>
+<li>Every document that uses the CI shows <strong>CI updated – apply?</strong> the next time it is opened. With <strong>Changes …</strong> you see what is new, changed or removed; <strong>Apply</strong> brings the document up to date.</li>
+<li>Then <strong>Layout &gt; CI &gt; CI Check …</strong> to see whether the document still contains colors or fonts that the CI no longer allows.</li>
+</ol>
+</body></html>

@@ -1,0 +1,1519 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Bewerbung/Lebenslauf-Lehrstelle.vte",
+ "sourceHash": "5e5ca3039761122d",
+ "language": "en",
+ "title": {
+  "source": "Lebenslauf für die Lehrstellensuche",
+  "translation": "CV for an apprenticeship application"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Dokumentart",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9 pt fett Sperrung 260 #2a8571"
+   ],
+   "source": [
+    "LEBENSLAUF"
+   ],
+   "translation": [
+    "CURRICULUM VITAE"
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 33 pt #12434f"
+   ],
+   "source": [
+    "Mia Steiner"
+   ],
+   "translation": [
+    "Mia Steiner"
+   ]
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Bewerbung Zeile 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 11 pt #23323a"
+   ],
+   "source": [
+    "Bewerbung um eine Lehrstelle als"
+   ],
+   "translation": [
+    "Application for an apprenticeship as"
+   ]
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Lehrberuf",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 14 pt fett #12434f"
+   ],
+   "source": [
+    "Fachfrau Gesundheit EFZ"
+   ],
+   "translation": [
+    "Healthcare Assistant EFZ"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Personalien",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Personalien"
+   ],
+   "translation": [
+    "Personal details"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "GEBURTSDATUM"
+   ],
+   "translation": [
+    "DATE OF BIRTH"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "3. Mai 2011"
+   ],
+   "translation": [
+    "3 May 2011"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/17/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "ADRESSE"
+   ],
+   "translation": [
+    "ADDRESS"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Lindenstrasse 7, 3127 Sonnhalden"
+   ],
+   "translation": [
+    "Lindenstrasse 7, 3127 Sonnhalden"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/17/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "TELEFON"
+   ],
+   "translation": [
+    "PHONE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "077 512 34 89"
+   ],
+   "translation": [
+    "077 512 34 89"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/17/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "E-MAIL"
+   ],
+   "translation": [
+    "E-MAIL"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/7",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "mia.steiner@beispielpost.ch"
+   ],
+   "translation": [
+    "mia.steiner@examplemail.ch"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/17/8",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "ELTERN"
+   ],
+   "translation": [
+    "PARENTS"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/17/9",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Sandra Steiner, Pflegefachfrau"
+   ],
+   "translation": [
+    "Sandra Steiner, nurse"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/17/10",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Personalien Text",
+   "info": "Mengentext 54×59.2801 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Marco Steiner, Elektroinstallateur"
+   ],
+   "translation": [
+    "Marco Steiner, electrician"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Stärken",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Stärken"
+   ],
+   "translation": [
+    "Strengths"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Stärke",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "hilfsbereit und geduldig"
+   ],
+   "translation": [
+    "helpful and patient"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Stärke",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "zuverlässig und pünktlich"
+   ],
+   "translation": [
+    "reliable and punctual"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Stärke",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "gerne im Team"
+   ],
+   "translation": [
+    "enjoys teamwork"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Stärke",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "ruhig in Stresssituationen"
+   ],
+   "translation": [
+    "calm under pressure"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Hobbys",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Hobbys"
+   ],
+   "translation": [
+    "Hobbies"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Hobby",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Handball im Turnverein"
+   ],
+   "translation": [
+    "Handball at the sports club"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Hobby",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Babysitten in der Nachbarschaft"
+   ],
+   "translation": [
+    "Babysitting for neighbours"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Hobby",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Zeichnen und Fotografieren"
+   ],
+   "translation": [
+    "Drawing and photography"
+   ],
+   "style": "Listeneintrag"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Sprachen",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Sprachen"
+   ],
+   "translation": [
+    "Languages"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprachen Text",
+   "info": "Mengentext 54×34 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "DEUTSCH"
+   ],
+   "translation": [
+    "GERMAN"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/55/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprachen Text",
+   "info": "Mengentext 54×34 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Muttersprache"
+   ],
+   "translation": [
+    "Native language"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/55/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprachen Text",
+   "info": "Mengentext 54×34 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "FRANZÖSISCH"
+   ],
+   "translation": [
+    "FRENCH"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/55/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprachen Text",
+   "info": "Mengentext 54×34 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Schulkenntnisse, gut"
+   ],
+   "translation": [
+    "Good (school level)"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/55/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprachen Text",
+   "info": "Mengentext 54×34 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "ENGLISCH"
+   ],
+   "translation": [
+    "ENGLISH"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/55/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Sprachen Text",
+   "info": "Mengentext 54×34 mm",
+   "runs": [
+    "Signika 9.2 pt #23323a"
+   ],
+   "source": [
+    "Schulkenntnisse, gut"
+   ],
+   "translation": [
+    "Good (school level)"
+   ],
+   "style": "Feldwert"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Meine Motivation",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Meine Motivation"
+   ],
+   "translation": [
+    "My motivation"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Motivation Text",
+   "info": "Mengentext 112×26.964 mm",
+   "runs": [
+    "Signika 9.4 pt #23323a"
+   ],
+   "source": [
+    "Ich arbeite gerne mit Menschen und möchte im Alltag wirklich helfen. In meiner Schnupperlehre im Alterszentrum Linde hat mir besonders gefallen, wie abwechslungsreich die Pflege ist und wie viel ein freundliches Wort bewirkt."
+   ],
+   "translation": [
+    "I enjoy working with people and want to make a real difference every day. During my taster apprenticeship at the Linde care home, I especially liked how varied nursing care is and how much a kind word can do."
+   ],
+   "style": "Lauftext"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Schulen",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Schulen"
+   ],
+   "translation": [
+    "Schools"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 8.8 pt fett #2a8571"
+   ],
+   "source": [
+    "2024 – 2027"
+   ],
+   "translation": [
+    "2024 – 2027"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Schule",
+   "info": "Mengentext 85×13 mm",
+   "runs": [
+    "Signika 9.8 pt fett #12434f"
+   ],
+   "source": [
+    "Sekundarschule, Niveau A, Schulhaus Rain"
+   ],
+   "translation": [
+    "Lower secondary school, level A, Rain"
+   ],
+   "style": "Schule"
+  },
+  {
+   "key": "text/65/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Schule",
+   "info": "Mengentext 85×13 mm",
+   "runs": [
+    "Signika 8.8 pt #5f6e76"
+   ],
+   "source": [
+    "Abschluss im Juli 2027"
+   ],
+   "translation": [
+    "Leaving certificate in July 2027"
+   ],
+   "style": "Schule Zusatz"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Zeitraum",
+   "info": "Grafiktext",
+   "runs": [
+    "Signika 8.8 pt fett #2a8571"
+   ],
+   "source": [
+    "2018 – 2024"
+   ],
+   "translation": [
+    "2018 – 2024"
+   ],
+   "style": "Zeitraum"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Schule",
+   "info": "Mengentext 85×13 mm",
+   "runs": [
+    "Signika 9.8 pt fett #12434f"
+   ],
+   "source": [
+    "Primarschule Dorf, Sonnhalden"
+   ],
+   "translation": [
+    "Dorf primary school, Sonnhalden"
+   ],
+   "style": "Schule"
+  },
+  {
+   "key": "text/67/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Schule",
+   "info": "Mengentext 85×13 mm",
+   "runs": [
+    "Signika 8.8 pt #5f6e76"
+   ],
+   "source": [
+    "Klassenlager, Schülerrat"
+   ],
+   "translation": [
+    "Class camp, student council"
+   ],
+   "style": "Schule Zusatz"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Schnupperlehren",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Schnupperlehren"
+   ],
+   "translation": [
+    "Taster apprenticeships"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "cell/71/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle A1",
+   "source": "Beruf",
+   "translation": "Profession"
+  },
+  {
+   "key": "cell/71/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle B1",
+   "source": "Betrieb",
+   "translation": "Company"
+  },
+  {
+   "key": "cell/71/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle C1",
+   "source": "Datum",
+   "translation": "Date"
+  },
+  {
+   "key": "cell/71/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle A2",
+   "source": "Fachfrau Gesundheit EFZ",
+   "translation": "Healthcare Assistant EFZ"
+  },
+  {
+   "key": "cell/71/1/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle B2",
+   "source": "Alterszentrum Linde, Sonnhalden",
+   "translation": "Linde care home, Sonnhalden"
+  },
+  {
+   "key": "cell/71/1/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle C2",
+   "source": "März 2026",
+   "translation": "March 2026"
+  },
+  {
+   "key": "cell/71/2/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle A3",
+   "source": "Fachfrau Betreuung EFZ",
+   "translation": "Social Care Worker EFZ"
+  },
+  {
+   "key": "cell/71/2/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle B3",
+   "source": "Kita Sonnenblume, Talwil",
+   "translation": "Sunflower day nursery, Talwil"
+  },
+  {
+   "key": "cell/71/2/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle C3",
+   "source": "Oktober 2025",
+   "translation": "October 2025"
+  },
+  {
+   "key": "cell/71/3/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle A4",
+   "source": "Pharma-Assistentin EFZ",
+   "translation": "Pharmacy Assistant EFZ"
+  },
+  {
+   "key": "cell/71/3/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle B4",
+   "source": "Apotheke am Markt, Talwil",
+   "translation": "Market Pharmacy, Talwil"
+  },
+  {
+   "key": "cell/71/3/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle C4",
+   "source": "Mai 2025",
+   "translation": "May 2025"
+  },
+  {
+   "key": "cell/71/4/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle A5",
+   "source": "Drogistin EFZ",
+   "translation": "Druggist EFZ"
+  },
+  {
+   "key": "cell/71/4/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle B5",
+   "source": "Drogerie Mattenhof, Talwil",
+   "translation": "Mattenhof drugstore, Talwil"
+  },
+  {
+   "key": "cell/71/4/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Tabelle Schnupperlehren",
+   "info": "Tabellenzelle C5",
+   "source": "Januar 2025",
+   "translation": "January 2025"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Titel Referenzen",
+   "info": "Grafiktext",
+   "runs": [
+    "Varela Round 13.5 pt #12434f"
+   ],
+   "source": [
+    "Referenzen"
+   ],
+   "translation": [
+    "References"
+   ],
+   "style": "Abschnittstitel"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "LEHRPERSON"
+   ],
+   "translation": [
+    "TEACHER"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/77/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 9.8 pt fett #12434f"
+   ],
+   "source": [
+    "Daniel Brunner"
+   ],
+   "translation": [
+    "Daniel Brunner"
+   ]
+  },
+  {
+   "key": "text/77/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 8.6 pt #23323a"
+   ],
+   "source": [
+    "Klassenlehrer, Schulhaus Rain"
+   ],
+   "translation": [
+    "Class teacher, Rain school"
+   ]
+  },
+  {
+   "key": "text/77/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 8.6 pt #23323a"
+   ],
+   "source": [
+    "031 555 12 40"
+   ],
+   "translation": [
+    "031 555 12 40"
+   ]
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 7.6 pt fett Sperrung 80 #5f6e76"
+   ],
+   "source": [
+    "SCHNUPPERBETRIEB"
+   ],
+   "translation": [
+    "TRAINING COMPANY"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/80/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 9.8 pt fett #12434f"
+   ],
+   "source": [
+    "Petra Wyss"
+   ],
+   "translation": [
+    "Petra Wyss"
+   ]
+  },
+  {
+   "key": "text/80/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 8.6 pt #23323a"
+   ],
+   "source": [
+    "Berufsbildnerin, Alterszentrum Linde"
+   ],
+   "translation": [
+    "Vocational trainer, Linde care home"
+   ]
+  },
+  {
+   "key": "text/80/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Lebenslauf",
+   "object": "Referenz",
+   "info": "Mengentext 45×24 mm",
+   "runs": [
+    "Signika 8.6 pt #23323a"
+   ],
+   "source": [
+    "031 555 77 20"
+   ],
+   "translation": [
+    "031 555 77 20"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lebenslauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Lebenslauf",
+   "translation": "CV",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "Header",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fläche Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Kopf",
+   "translation": "Header area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Fläche hinter Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche hinter Foto",
+   "translation": "Area behind photo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Foto",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto",
+   "translation": "Photo",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Foto Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Foto Rahmen",
+   "translation": "Photo frame",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Porträt",
+   "kind": "name",
+   "page": 1,
+   "source": "Porträt",
+   "translation": "Portrait",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Dokumentart",
+   "kind": "name",
+   "page": 1,
+   "source": "Dokumentart",
+   "translation": "Document type",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Name",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bewerbung Zeile 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Bewerbung Zeile 1",
+   "translation": "Application line 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Lehrberuf",
+   "kind": "name",
+   "page": 1,
+   "source": "Lehrberuf",
+   "translation": "Apprenticeship",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strich",
+   "kind": "name",
+   "page": 1,
+   "source": "Strich",
+   "translation": "Stroke",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Linke Spalte",
+   "kind": "name",
+   "page": 1,
+   "source": "Linke Spalte",
+   "translation": "Left column",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Abschnitt Personalien",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Personalien",
+   "translation": "Personal details section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Personalien",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Personalien",
+   "translation": "Personal details title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Marke",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke",
+   "translation": "Marker",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Personalien Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Personalien Text",
+   "translation": "Personal details text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Abschnitt Stärken",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Stärken",
+   "translation": "Strengths section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Stärken",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Stärken",
+   "translation": "Strengths title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Häkchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Häkchen",
+   "translation": "Check mark",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Circle",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 1,
+   "source": "Haken",
+   "translation": "Tick",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Stärke",
+   "kind": "name",
+   "page": 1,
+   "source": "Stärke",
+   "translation": "Strength",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Abschnitt Hobbys",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Hobbys",
+   "translation": "Hobbies section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Hobbys",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Hobbys",
+   "translation": "Hobbies title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hobby",
+   "kind": "name",
+   "page": 1,
+   "source": "Hobby",
+   "translation": "Hobby",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Abschnitt Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Sprachen",
+   "translation": "Languages section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Sprachen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Sprachen",
+   "translation": "Languages title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sprachen Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Sprachen Text",
+   "translation": "Languages text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rechte Spalte",
+   "kind": "name",
+   "page": 1,
+   "source": "Rechte Spalte",
+   "translation": "Right column",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Abschnitt Meine Motivation",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Meine Motivation",
+   "translation": "Motivation section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Meine Motivation",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Meine Motivation",
+   "translation": "Motivation title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Motivation Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Motivation Text",
+   "translation": "Motivation text",
+   "info": "Text"
+  },
+  {
+   "key": "name/Abschnitt Schulen",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Schulen",
+   "translation": "Schools section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Schulen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Schulen",
+   "translation": "Schools title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeitraum",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeitraum",
+   "translation": "Period",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schule",
+   "kind": "name",
+   "page": 1,
+   "source": "Schule",
+   "translation": "School",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Abschnitt Schnupperlehren",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Schnupperlehren",
+   "translation": "Taster apprenticeships section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Schnupperlehren",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Schnupperlehren",
+   "translation": "Taster apprenticeships title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Tabelle Schnupperlehren",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Schnupperlehren",
+   "translation": "Taster apprenticeships table",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Abschnitt Referenzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt Referenzen",
+   "translation": "References section",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Titel Referenzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel Referenzen",
+   "translation": "References title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fläche Referenz",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Referenz",
+   "translation": "Reference area",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Marke Referenz",
+   "kind": "name",
+   "page": 1,
+   "source": "Marke Referenz",
+   "translation": "Reference marker",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Referenz",
+   "kind": "name",
+   "page": 1,
+   "source": "Referenz",
+   "translation": "Reference",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "style/paragraph/Abschnittstitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnittstitel",
+   "translation": "Section title"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Field label"
+  },
+  {
+   "key": "style/paragraph/Feldwert",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldwert",
+   "translation": "Field value"
+  },
+  {
+   "key": "style/paragraph/Lauftext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Lauftext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Listeneintrag",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Listeneintrag",
+   "translation": "List item"
+  },
+  {
+   "key": "style/paragraph/Zeitraum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeitraum",
+   "translation": "Period"
+  },
+  {
+   "key": "style/paragraph/Schule",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schule",
+   "translation": "School"
+  },
+  {
+   "key": "style/paragraph/Schule Zusatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schule Zusatz",
+   "translation": "School note"
+  }
+ ]
+}

@@ -80,16 +80,16 @@ While you type, both commands apply to the paragraph containing the cursor or to
 - **Arrange > Break Apart** (`Ctrl+K`) splits artistic text: multi-line text into lines, one line into words, one word into individual characters. The parts remain text and stay in the same place.
 - **Arrange > Convert to Curves** (`Ctrl+Q`) turns text into curves. After that, you can no longer edit the text, but you can reshape each letter with the Shape tool.
 
-### Finding and replacing text
+### Finding and replacing text {#dlg-replace-text}
 
 - **Edit > Select All > Text** selects all text objects.
-- **Edit > Find and Replace > Replace Text …** replaces a text in the entire document.
+- **Edit > Find and Replace > Replace Text …** replaces a text in the entire document. In the dialog, enter **Find what:** and **Replace with:**; **Match case** and **Whole words only** narrow the search. **Replace All** replaces every occurrence, and the status bar reports the number. A single `Ctrl+Z` undoes everything.
 
 [Video: Designing a complete real estate flyer – photo frames, SuperClip, and typography](https://www.youtube.com/watch?v=2BEWZDCxU9A)
 
-## Spacing, indents and columns {#docker-text}
+## Text properties docker: spacing, indents and columns {#docker-text}
 
-The **Text properties** docker (**Window > Dockers > Text properties**) sets spacing and columns. While you edit with the Text tool, it acts on the selected characters or the paragraphs containing the cursor; otherwise it acts on the whole selected texts.
+The **Text properties** docker (**Window > Dockers > Text properties**) sets letter spacing, paragraph, columns and text wrap. While you edit with the Text tool, it acts on the selected characters or the paragraphs containing the cursor; otherwise it acts on the whole selected texts.
 
 | Setting | Effect |
 |---|---|
@@ -98,6 +98,7 @@ The **Text properties** docker (**Window > Dockers > Text properties**) sets spa
 | **Space before:** / **Space after:** | space before or after the paragraph in points (no space is added before the first paragraph of a frame) |
 | **Left indent:** / **Right indent:** | distance of the paragraph from the frame edge in mm |
 | **First line:** | additional indent of the first line; negative values give a hanging indent |
+| **Baseline grid:** | how the paragraph follows the document's [baseline grid](#baseline-grid): **All lines**, **First line only** or **Do not align** |
 | **Avoid widows and orphans** / **At least:** | when a paragraph breaks into the next column or linked frame, at least this many lines stay together at its start and end (2 to 5). An **orphan** (first line alone at the bottom) moves the whole paragraph over; against a **widow** (last line alone at the top) more lines move along. A **single word alone on the last line** of a paragraph (a runt) is avoided too: TANGENTA moves the word before it down to the last line. New paragraph text has the setting switched on with 2 lines; it is also part of paragraph styles. |
 | **Last tab right-aligned at the edge** / **Leader:** | the last tab in the paragraph jumps right-aligned to the frame edge; dots, a line or dashes fill the gap (table of contents, price list: "Coffee ....... 4.50") |
 | **Frame** – **Columns:** / **Column gap:** | divides a paragraph text frame into columns of equal width; text flows from column to column and then into linked frames |
@@ -120,20 +121,7 @@ Styles store formatting under a name. When you change a style, every object that
 - **Object styles**: fill and outline of a shape.
 - **Colour styles**: a named colour for fill or outline.
 
-How to work with styles:
-
-**Paragraph and character styles** are created with **New …** and changed with **Edit …**. A dialog shows all properties:
-
-- **Name**, **Based on** (takes the values of an existing style as a starting point) and **Style for following
-  paragraph** (after Enter at the end of such a paragraph, typing continues in that style, e.g. "Body text" after
-  "Heading 1").
-- **Font**: typeface, size, bold, italic, underline, font colour (or **Object colour**), tracking.
-- **Paragraph** (paragraph styles only): alignment, line spacing, space before and after, indents, bullet, drop cap,
-  **Avoid widows and orphans** and **Last tab right-aligned at the edge** with a leader.
-- A **preview** and a line listing all values.
-
-If a text is selected or being edited when you create the style, the dialog takes its format and assigns the new style
-right away. Change a style with **Edit …** and all texts with that style follow.
+**Paragraph and character styles** are created with **New …** and changed with **Edit …** in the [style dialog](#dlg-style).
 
 For object and colour styles:
 
@@ -143,6 +131,40 @@ For object and colour styles:
 4. To change a style, reformat an object that uses it, select it and click **Redefine**. All objects with this style follow.
 
 For colour styles, **New …** sets the colour in the colour dialog; **As fill** and **As outline** apply it, and **Change colour …** changes it for all objects. **Rename …** and **Delete** exist for all kinds; after deleting, objects keep their look but are no longer linked to the style. Styles are saved in the document, and every change can be undone.
+
+### Style dialog {#dlg-style}
+
+**New …** or **Edit …** in the **Styles** docker opens the dialog **New paragraph style** / **Modify paragraph style** or **New character style** / **Modify character style**. If a text is selected or being edited when you create the style, the dialog takes its format and assigns the new style right away. When you change a style, all texts with this style follow.
+
+**Properties**
+
+| Field | Effect |
+|---|---|
+| **Name:** | name of the style, e.g. "Heading 1" or "Emphasis" |
+| **Based on:** | takes the values of an existing style as a starting point; **(none – values below)** |
+| **Style for following paragraph:** | paragraph styles only: after Enter at the end of a paragraph with this style, typing continues in the style chosen here, e.g. "Body text" after "Heading 1"; **(same style)** |
+
+**Formatting**
+
+| Field | Effect |
+|---|---|
+| Font and **Font size** | typeface (list with search) and size in points |
+| **Bold**, **Italic**, **Underline** | style and underline |
+| **Font colour** | **Choose colour …** or **Object colour**: without its own colour, the text takes the fill of the text object |
+| Alignment | paragraph styles only: **Left**, **Centred**, **Right**, **Justified** |
+| Line spacing | paragraph styles only: **Single line spacing**, **1.5 line spacing**, **Double line spacing** |
+| Spacing and indents | paragraph styles only: buttons **Increase space above (+6 pt)** / **Decrease space above (−6 pt)** and **Increase indent (+5 mm)** / **Decrease indent (−5 mm)** |
+
+Below them are the tabs (all of them for paragraph styles, only **Characters** for character styles):
+
+| Tab | Fields |
+|---|---|
+| **Spacing and indents** | **Space above:** and **Space below:** (space to the previous or next text or object, in points), **Line spacing:** (in % of the normal line height), **Left:**, **Right:** and **First line:** (indents in mm; a negative value for the first line gives a hanging indent), **Baseline grid:** (**All lines** for body text, **First line only** for headings, **Do not align** for captions, footnotes, quotes) and **Line spacing = grid** (every line exactly one grid step high) |
+| **Text flow** | **Avoid widows and orphans** with **At least:** … lines; **Last tab right-aligned at the edge** with **Leader:** **None**, **Dots ……**, **Line ____** or **Dashes – – –** |
+| **Bullets and drop cap** | **Bullet**; **Drop cap over:** … lines (**none**) |
+| **Characters** | **Tracking:** in thousandths of the font size |
+
+A preview shows the style between a preceding and a following paragraph, and a line below it lists all values in words. If the style is locked by a [CI](17-ci-projekte.md#ci-rules), the dialog shows a note at the top and can only be viewed (**Close**).
 
 ## Linking paragraph text frames
 

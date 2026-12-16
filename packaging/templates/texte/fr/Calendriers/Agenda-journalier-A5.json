@@ -1,0 +1,838 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Kalender/Tagesplaner-A5.vte",
+ "sourceHash": "dc4fbf7636f26794",
+ "language": "fr",
+ "title": {
+  "source": "Tagesplaner A5 (2 Seiten)",
+  "translation": "Agenda journalier A5 (2 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 30 pt #4a4556"
+   ],
+   "source": [
+    "Mein Tag"
+   ],
+   "translation": [
+    "Ma journée"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Feldname",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 120 #8c8697"
+   ],
+   "source": [
+    "DATUM"
+   ],
+   "translation": [
+    "DATE"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "Mo"
+   ],
+   "translation": [
+    "Lu"
+   ]
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "Di"
+   ],
+   "translation": [
+    "Ma"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "Mi"
+   ],
+   "translation": [
+    "Me"
+   ]
+  },
+  {
+   "key": "text/16/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "Do"
+   ],
+   "translation": [
+    "Je"
+   ]
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "Fr"
+   ],
+   "translation": [
+    "Ve"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "Sa"
+   ],
+   "translation": [
+    "Sa"
+   ]
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Wochentag",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7 pt fett #4a4556"
+   ],
+   "source": [
+    "So"
+   ],
+   "translation": [
+    "Di"
+   ]
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 11 pt #8c8697"
+   ],
+   "source": [
+    "Wochentag einkreisen"
+   ],
+   "translation": [
+    "Entoure le jour"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Zeitplan"
+   ],
+   "translation": [
+    "Programme"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Top 3"
+   ],
+   "translation": [
+    "Top 3"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Mahlzeiten"
+   ],
+   "translation": [
+    "Repas"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Mahlzeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett #8c8697"
+   ],
+   "source": [
+    "Frühstück"
+   ],
+   "translation": [
+    "Déjeuner"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Mahlzeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett #8c8697"
+   ],
+   "source": [
+    "Mittagessen"
+   ],
+   "translation": [
+    "Dîner"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Mahlzeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett #8c8697"
+   ],
+   "source": [
+    "Abendessen"
+   ],
+   "translation": [
+    "Souper"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Mahlzeit",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett #8c8697"
+   ],
+   "source": [
+    "Zwischendurch"
+   ],
+   "translation": [
+    "En-cas"
+   ],
+   "style": "Feldname"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Stimmung"
+   ],
+   "translation": [
+    "Humeur"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Tag",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Notiz"
+   ],
+   "translation": [
+    "Note"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 30 pt #4a4556"
+   ],
+   "source": [
+    "Mein Abend"
+   ],
+   "translation": [
+    "Ma soirée"
+   ]
+  },
+  {
+   "key": "text/125/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8 pt #8c8697"
+   ],
+   "source": [
+    "Kurz innehalten, bevor der Tag zu Ende geht."
+   ],
+   "translation": [
+    "Prendre un moment avant que la journée se termine."
+   ]
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Dankbarkeit"
+   ],
+   "translation": [
+    "Gratitude"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8 pt #8c8697"
+   ],
+   "source": [
+    "Heute bin ich dankbar für …"
+   ],
+   "translation": [
+    "Aujourd’hui, je dis merci pour …"
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Erledigt"
+   ],
+   "translation": [
+    "Fait"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/139/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8 pt #8c8697"
+   ],
+   "source": [
+    "Das habe ich heute geschafft:"
+   ],
+   "translation": [
+    "Ce que j’ai réussi aujourd’hui :"
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 15 pt #7a63a6"
+   ],
+   "source": [
+    "Morgen"
+   ],
+   "translation": [
+    "Demain"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/150/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8 pt #8c8697"
+   ],
+   "source": [
+    "Das nehme ich mir für morgen vor:"
+   ],
+   "translation": [
+    "Ce que je prévois pour demain :"
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Abend",
+   "object": "Leitsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Indie Flower 13 pt #c27650"
+   ],
+   "source": [
+    "Jeder Tag ist ein neuer Anfang."
+   ],
+   "translation": [
+    "Chaque jour est un nouveau départ."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Tag",
+   "kind": "name",
+   "page": 1,
+   "source": "Tag",
+   "translation": "Journée",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Aquarell Pfirsich",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Pfirsich",
+   "translation": "Aquarelle pêche",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Zweig",
+   "kind": "name",
+   "page": 1,
+   "source": "Zweig",
+   "translation": "Brin",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Aquarell Flieder",
+   "kind": "name",
+   "page": 1,
+   "source": "Aquarell Flieder",
+   "translation": "Aquarelle lilas",
+   "info": "Bild (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Feldname",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldname",
+   "translation": "Nom du champ",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Ligne du champ",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Wochentage",
+   "kind": "name",
+   "page": 1,
+   "source": "Wochentage",
+   "translation": "Jours de la semaine",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kreis Wochentag",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis Wochentag",
+   "translation": "Cercle jour",
+   "info": "Ellipse (7×)"
+  },
+  {
+   "key": "name/Wochentag",
+   "kind": "name",
+   "page": 1,
+   "source": "Wochentag",
+   "translation": "Jour de la semaine",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Indication",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Stundenraster",
+   "kind": "name",
+   "page": 1,
+   "source": "Stundenraster",
+   "translation": "Grille horaire",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Fläche Stunde",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche Stunde",
+   "translation": "Zone heure",
+   "info": "Rechteck (9×)"
+  },
+  {
+   "key": "name/Stunde",
+   "kind": "name",
+   "page": 1,
+   "source": "Stunde",
+   "translation": "Heure",
+   "info": "Text (17×)"
+  },
+  {
+   "key": "name/Linie Stunde",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Stunde",
+   "translation": "Ligne heure",
+   "info": "Kurve (17×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (7×)"
+  },
+  {
+   "key": "name/Linie Aufgabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Aufgabe",
+   "translation": "Ligne tâche",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Mahlzeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Mahlzeit",
+   "translation": "Repas",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Linie Mahlzeit",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Mahlzeit",
+   "translation": "Ligne repas",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Stimmung",
+   "kind": "name",
+   "page": 1,
+   "source": "Stimmung",
+   "translation": "Humeur",
+   "info": "Gruppe (5×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cercle",
+   "info": "Ellipse (5×)"
+  },
+  {
+   "key": "name/Auge",
+   "kind": "name",
+   "page": 1,
+   "source": "Auge",
+   "translation": "Œil",
+   "info": "Ellipse (10×)"
+  },
+  {
+   "key": "name/Mund",
+   "kind": "name",
+   "page": 1,
+   "source": "Mund",
+   "translation": "Bouche",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Notizlinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Notizlinien",
+   "translation": "Lignes de notes",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (14×)"
+  },
+  {
+   "key": "name/Abend",
+   "kind": "name",
+   "page": 2,
+   "source": "Abend",
+   "translation": "Soirée",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Dankbarkeit",
+   "kind": "name",
+   "page": 2,
+   "source": "Dankbarkeit",
+   "translation": "Gratitude",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kreis Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreis Nummer",
+   "translation": "Cercle numéro",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Nummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Nummer",
+   "translation": "Numéro",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Erledigt",
+   "kind": "name",
+   "page": 2,
+   "source": "Erledigt",
+   "translation": "Fait",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Morgen",
+   "kind": "name",
+   "page": 2,
+   "source": "Morgen",
+   "translation": "Demain",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 2,
+   "source": "Punkt",
+   "translation": "Point",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 2,
+   "source": "Leitsatz",
+   "translation": "Devise",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Feldname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldname",
+   "translation": "Nom du champ"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Texte"
+  }
+ ]
+}

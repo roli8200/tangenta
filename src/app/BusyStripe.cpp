@@ -1,5 +1,7 @@
 #include "BusyStripe.h"
 
+#include "Theme.h"
+
 #include <QPainter>
 #include <QPainterPath>
 
@@ -11,8 +13,15 @@ namespace vek {
 
 namespace {
 
-const QColor kTrack(0xe2, 0xe7, 0xee);
-const QColor kTrackEdge(0xc6, 0xcf, 0xda);
+// Rinne und Balken; die Rinne folgt dem Farbschema, das Blau bleibt
+QColor trackColor()
+{
+    return theme::pick(QColor(0xe2, 0xe7, 0xee), QColor(0x3a, 0x3e, 0x45));
+}
+QColor trackEdgeColor()
+{
+    return theme::pick(QColor(0xc6, 0xcf, 0xda), QColor(0x4d, 0x52, 0x5a));
+}
 const QColor kBlueLight(0x5b, 0x9b, 0xe8);
 const QColor kBlue(0x2f, 0x6f, 0xcf);
 
@@ -77,7 +86,7 @@ void BusyStripe::paintEvent(QPaintEvent*)
     const double radius = track.height() / 2.0;
     QPainterPath shape;
     shape.addRoundedRect(track, radius, radius);
-    p.fillPath(shape, kTrack);
+    p.fillPath(shape, trackColor());
     p.save();
     p.setClipPath(shape);
     QRectF fill;
@@ -98,7 +107,7 @@ void BusyStripe::paintEvent(QPaintEvent*)
         p.fillRect(fill, gradient);
     }
     p.restore();
-    p.setPen(QPen(kTrackEdge, 1.0));
+    p.setPen(QPen(trackEdgeColor(), 1.0));
     p.setBrush(Qt::NoBrush);
     p.drawPath(shape);
 }
@@ -133,7 +142,7 @@ void BusySpinner::paintEvent(QPaintEvent*)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
     const QRectF circle = QRectF(rect()).adjusted(2.0, 2.0, -2.0, -2.0);
-    p.setPen(QPen(kTrack, 2.4));
+    p.setPen(QPen(trackColor(), 2.4));
     p.drawEllipse(circle);
     // eine Umdrehung je 0.9 s
     const int start = -int(std::fmod(m_clock.elapsed() / 900.0, 1.0) * 360.0 * 16.0);

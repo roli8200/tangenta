@@ -1,0 +1,1407 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Speisekarten/Cafe-Karte-Morgenrot.vte",
+  "sourceHash": "5a7b5b1b5476428b",
+  "language": "it",
+  "title": {
+    "source": "Café-Karte",
+    "translation": "Carta del caffè – Aurora"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Café",
+      "info": "Grafiktext",
+      "runs": [
+        "Courgette 16 pt #C2603D"
+      ],
+      "source": [
+        "Café"
+      ],
+      "translation": [
+        "Caffè"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Courgette 26 pt #3B2A22"
+      ],
+      "source": [
+        "Morgenrot"
+      ],
+      "translation": [
+        "Aurora"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 6.5 pt fett Sperrung 150 #7C6E64"
+      ],
+      "source": [
+        "KAFFEEBAR · BÄCKEREI · ZMORGE"
+      ],
+      "translation": [
+        "BAR · PANETTERIA · COLAZIONE"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Courgette 17 pt #C2603D"
+      ],
+      "source": [
+        "Kaffee"
+      ],
+      "translation": [
+        "Caffè"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/18/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Espresso / Ristretto\t4.20"
+      ],
+      "translation": [
+        "Espresso / Ristretto\t4.20"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/18/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "Hausmischung aus unserer Rösterei, 100 % Arabica"
+      ],
+      "translation": [
+        "Miscela di nostra torrefazione, 100% arabica"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/18/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Café crème\t4.60"
+      ],
+      "translation": [
+        "Caffè crema\t4.60"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/18/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Cappuccino\t5.40"
+      ],
+      "translation": [
+        "Cappuccino\t5.40"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/18/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "auch mit Hafer- oder Mandelmilch (+ –.50)"
+      ],
+      "translation": [
+        "anche con latte d’avena o di mandorla (+ –.50)"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/18/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Latte macchiato\t5.80"
+      ],
+      "translation": [
+        "Latte macchiato\t5.80"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/18/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Flat White\t5.90"
+      ],
+      "translation": [
+        "Flat white\t5.90"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/18/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "doppelter Ristretto mit samtigem Milchschaum"
+      ],
+      "translation": [
+        "doppio ristretto con schiuma di latte vellutata"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/18/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Filterkaffee des Tages\t4.80"
+      ],
+      "translation": [
+        "Caffè filtro del giorno\t4.80"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/18/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Kaffee",
+      "info": "Mengentext 64×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "fragen Sie nach der aktuellen Bohne"
+      ],
+      "translation": [
+        "chieda la varietà del momento"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Courgette 17 pt #C2603D"
+      ],
+      "source": [
+        "Ohne Koffein"
+      ],
+      "translation": [
+        "Senza caffeina"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Heisse Schokolade\t5.20"
+      ],
+      "translation": [
+        "Cioccolata calda\t5.20"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/19/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "mit Rahmhaube (+ –.80)"
+      ],
+      "translation": [
+        "con panna montata (+ –.80)"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/19/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Chai Latte\t5.60"
+      ],
+      "translation": [
+        "Chai latte\t5.60"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/19/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Tee aus dem Kännchen\t4.50"
+      ],
+      "translation": [
+        "Tè in teiera\t4.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/19/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "Schwarz, Grün, Kräuter, Früchte"
+      ],
+      "translation": [
+        "nero, verde, alle erbe, alla frutta"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/19/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Courgette 17 pt #C2603D"
+      ],
+      "source": [
+        "Kalt"
+      ],
+      "translation": [
+        "Freddi"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/19/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Iced Latte\t6.20"
+      ],
+      "translation": [
+        "Iced latte\t6.20"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/19/8",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Hausgemachter Eistee\t4.90"
+      ],
+      "translation": [
+        "Tè freddo della casa\t4.90"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/19/9",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "Pfirsich-Rosmarin, 3 dl"
+      ],
+      "translation": [
+        "pesca e rosmarino, 3 dl"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/19/10",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Karte Getränke",
+      "info": "Mengentext 50×120 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Apfelschorle\t4.50"
+      ],
+      "translation": [
+        "Succo di mela gasato\t4.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Kreis Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 8 pt fett #FFFFFF"
+      ],
+      "source": [
+        "250 g"
+      ],
+      "translation": [
+        "250 g"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Kreis Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 7 pt #FFFFFF"
+      ],
+      "source": [
+        "12.50"
+      ],
+      "translation": [
+        "12.50"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Bohnen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Courgette 12.5 pt #3B2A22"
+      ],
+      "source": [
+        "Unsere Bohnen für zu Hause"
+      ],
+      "translation": [
+        "I nostri chicchi per casa"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Bohnen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 7.2 pt #7C6E64"
+      ],
+      "source": [
+        "Frisch geröstet, ganz oder gemahlen – fragen Sie an der Theke."
+      ],
+      "translation": [
+        "Tostati di fresco, in grani o macinati – chieda al banco."
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Bohnen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 7.2 pt #7C6E64"
+      ],
+      "source": [
+        "Mit der Stempelkarte ist jeder 10. Kaffee geschenkt."
+      ],
+      "translation": [
+        "Con la carta fedeltà ogni decimo caffè è in omaggio."
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Getränke",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 7 pt Sperrung 40 #FFFFFF"
+      ],
+      "source": [
+        "Alle Preise in CHF inkl. MwSt. · Frühstück und Gebäck auf der Rückseite"
+      ],
+      "translation": [
+        "Tutti i prezzi in CHF, IVA inclusa · Colazione e dolci sul retro"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Courgette 17 pt #C2603D"
+      ],
+      "source": [
+        "Zmorge & Gebäck"
+      ],
+      "translation": [
+        "Colazione & dolci"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Courgette 17 pt #C2603D"
+      ],
+      "source": [
+        "Frühstück"
+      ],
+      "translation": [
+        "Colazione"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/34/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Petit Déjeuner\t9.80"
+      ],
+      "translation": [
+        "Colazione semplice\t9.80"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/34/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "Gipfeli, Butter, Konfitüre und ein Kaffee nach Wahl"
+      ],
+      "translation": [
+        "Cornetto, burro, marmellata e un caffè a scelta"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/34/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Zmorge Morgenrot\t19.50"
+      ],
+      "translation": [
+        "Colazione Aurora\t19.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/34/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "Zopf, Bauernbrot, Butter, Honig, Konfitüre, Käse, weiches Ei, O-Saft und Heissgetränk"
+      ],
+      "translation": [
+        "Treccia, pane casereccio, burro, miele, marmellata, formaggio, uovo alla coque, succo d’arancia e bevanda calda"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/34/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Bircher Müesli\t9.50"
+      ],
+      "translation": [
+        "Birchermüesli\t9.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/34/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "mit frischen Früchten, Nüssen und Joghurt"
+      ],
+      "translation": [
+        "con frutta fresca, noci e yogurt"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/34/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Avocado-Brot\t14.50"
+      ],
+      "translation": [
+        "Pane e avocado\t14.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/34/8",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "Sauerteigbrot, Avocado, pochiertes Ei, Kresse"
+      ],
+      "translation": [
+        "Pane rustico, avocado, uovo in camicia, crescione"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/34/9",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Rührei mit Schnittlauch\t11.50"
+      ],
+      "translation": [
+        "Uova strapazzate all’erba cipollina\t11.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/34/10",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Frühstück",
+      "info": "Mengentext 72×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "mit Toast und Butter, auch mit Speck (+ 2.50)"
+      ],
+      "translation": [
+        "con toast e burro, anche con pancetta (+ 2.50)"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Courgette 17 pt #C2603D"
+      ],
+      "source": [
+        "Aus der Backstube"
+      ],
+      "translation": [
+        "Dal nostro forno"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/35/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Buttergipfeli\t2.40"
+      ],
+      "translation": [
+        "Cornetto\t2.40"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/35/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Laugenbrezel\t2.80"
+      ],
+      "translation": [
+        "Brezel\t2.80"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/35/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Zimtschnecke\t4.20"
+      ],
+      "translation": [
+        "Girella alla cannella\t4.20"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/35/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Rüeblitorte\t5.50"
+      ],
+      "translation": [
+        "Torta di carote\t5.50"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/35/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "nach Hausrezept"
+      ],
+      "translation": [
+        "ricetta della casa"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/35/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 9.5 pt fett #3B2A22"
+      ],
+      "source": [
+        "Kuchen des Tages\t5.20"
+      ],
+      "translation": [
+        "Torta del giorno\t5.20"
+      ],
+      "style": "Eintrag",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/35/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Karte Gebäck",
+      "info": "Mengentext 42×110 mm",
+      "runs": [
+        "Red Hat Display 7.5 pt #7C6E64"
+      ],
+      "source": [
+        "siehe Vitrine"
+      ],
+      "translation": [
+        "vedi vetrina"
+      ],
+      "style": "Zusatz"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 7.2 pt fett #8FA58A"
+      ],
+      "source": [
+        "Vegane und glutenfreie Varianten auf Anfrage · Allergene: bitte fragen Sie uns"
+      ],
+      "translation": [
+        "Varianti vegane e senza glutine su richiesta · Allergeni: chieda al personale"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Name unten",
+      "info": "Grafiktext",
+      "runs": [
+        "Courgette 13 pt #FBF5EC"
+      ],
+      "source": [
+        "Café Morgenrot"
+      ],
+      "translation": [
+        "Caffè Aurora"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 6.8 pt #D8CFC4"
+      ],
+      "source": [
+        "Bahnhofstrasse 7 · 4999 Seewil · 061 555 42 70"
+      ],
+      "translation": [
+        "Viale Stazione 7 · 6500 Bellinzona · 091 555 42 70"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 6.8 pt fett #D8CFC4"
+      ],
+      "source": [
+        "cafe-morgenrot.ch"
+      ],
+      "translation": [
+        "caffe-aurora.ch"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Zeiten Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 6.5 pt fett Sperrung 150 #C2603D"
+      ],
+      "source": [
+        "ÖFFNUNGSZEITEN"
+      ],
+      "translation": [
+        "ORARI"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 6.8 pt #FBF5EC"
+      ],
+      "source": [
+        "Mo – Fr  6.30 – 18.30 Uhr"
+      ],
+      "translation": [
+        "Lu – ve  6.30 – 18.30"
+      ]
+    },
+    {
+      "key": "text/50/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Frühstück",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Red Hat Display 6.8 pt #FBF5EC"
+      ],
+      "source": [
+        "Sa – So  8.00 – 17.00 Uhr"
+      ],
+      "translation": [
+        "Sa – do  8.00 – 17.00"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Getränke",
+      "kind": "name",
+      "page": 1,
+      "source": "Getränke",
+      "translation": "Bevande",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Kreis Sand",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Sand",
+      "translation": "Cerchio sabbia",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Bild Cappuccino",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Cappuccino",
+      "translation": "Foto cappuccino",
+      "info": "SuperClip, Bild (2×)"
+    },
+    {
+      "key": "name/Bild Cappuccino Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Cappuccino Rahmen",
+      "translation": "Cornice foto cappuccino",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Logo",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo",
+      "translation": "Logo",
+      "info": "Gruppe (2×)"
+    },
+    {
+      "key": "name/Logo Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Kreis",
+      "translation": "Cerchio logo",
+      "info": "Ellipse (2×)"
+    },
+    {
+      "key": "name/Logo Sonne",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Sonne",
+      "translation": "Sole logo",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Horizont",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Horizont",
+      "translation": "Orizzonte logo",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Logo Strahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Logo Strahl",
+      "translation": "Raggio logo",
+      "info": "Kurve (6×)"
+    },
+    {
+      "key": "name/Café",
+      "kind": "name",
+      "page": 1,
+      "source": "Café",
+      "translation": "Caffè",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Zusatz",
+      "translation": "Dicitura",
+      "info": "Text"
+    },
+    {
+      "key": "name/Strich",
+      "kind": "name",
+      "page": 1,
+      "source": "Strich",
+      "translation": "Tratto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Karte Kaffee",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Kaffee",
+      "translation": "Carta caffè",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Getränke",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Getränke",
+      "translation": "Carta bevande",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Bohnen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Bohnen",
+      "translation": "Riquadro chicchi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kreis Bohnen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Bohnen",
+      "translation": "Cerchio chicchi",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Text",
+      "translation": "Testo cerchio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kreis Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Preis",
+      "translation": "Prezzo cerchio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bohnen Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bohnen Titel",
+      "translation": "Titolo chicchi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bohnen Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Bohnen Text",
+      "translation": "Testo chicchi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Band unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Band unten",
+      "translation": "Fascia in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Nota",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Frühstück",
+      "kind": "name",
+      "page": 2,
+      "source": "Frühstück",
+      "translation": "Colazione",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Frühstück",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Frühstück",
+      "translation": "Foto colazione",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelfeld",
+      "kind": "name",
+      "page": 2,
+      "source": "Titelfeld",
+      "translation": "Riquadro titolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Frühstück",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte Frühstück",
+      "translation": "Carta colazione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Gebäck",
+      "kind": "name",
+      "page": 2,
+      "source": "Karte Gebäck",
+      "translation": "Carta dolci",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Hinweis",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Hinweis",
+      "translation": "Riquadro nota",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fläche unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Fläche unten",
+      "translation": "Fondo in basso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Name unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Name unten",
+      "translation": "Nome in basso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 2,
+      "source": "Adresse",
+      "translation": "Indirizzo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Webseite",
+      "translation": "Sito web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiten Titel",
+      "translation": "Titolo orari",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten",
+      "kind": "name",
+      "page": 2,
+      "source": "Zeiten",
+      "translation": "Orari",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Rubrik",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rubrik",
+      "translation": "Rubrica"
+    },
+    {
+      "key": "style/paragraph/Eintrag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Eintrag",
+      "translation": "Voce"
+    },
+    {
+      "key": "style/paragraph/Zusatz",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Zusatz",
+      "translation": "Descrizione"
+    }
+  ]
+}

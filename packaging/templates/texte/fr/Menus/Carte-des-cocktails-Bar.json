@@ -1,0 +1,945 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Speisekarten/Cocktailkarte-Bar.vte",
+ "sourceHash": "69647e73baa57672",
+ "language": "fr",
+ "title": {
+  "source": "Cocktailkarte Bar",
+  "translation": "Carte des cocktails – Bar"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Barname",
+   "info": "Grafiktext",
+   "runs": [
+    "Jost 7.5 pt fett Sperrung 420 #f0e7d3"
+   ],
+   "source": [
+    "BAR AURELIA"
+   ],
+   "translation": [
+    "BAR AURELIA"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Fascinate 32 pt #c9a45c"
+   ],
+   "source": [
+    "COCKTAILS"
+   ],
+   "translation": [
+    "COCKTAILS"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Jost 8.5 pt fett Sperrung 320 #c9a45c"
+   ],
+   "source": [
+    "SIGNATURE"
+   ],
+   "translation": [
+    "CRÉATIONS"
+   ]
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Goldene Stunde",
+    "\t18.–"
+   ],
+   "translation": [
+    "L’Heure dorée",
+    "\t18.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/36/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Gin, Aprikosenlikör, Zitrone, Honig und ein Zweig Rosmarin"
+   ],
+   "translation": [
+    "Gin, liqueur d’abricot, citron, miel et un brin de romarin"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/36/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Smaragd",
+    "\t17.–"
+   ],
+   "translation": [
+    "Émeraude",
+    "\t17.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/36/3",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Wodka, Basilikum, Gurke, Limette und Holunderblütensirup"
+   ],
+   "translation": [
+    "Vodka, basilic, concombre, citron vert et sirop de sureau"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/36/4",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Nachtfalter",
+    "\t18.–"
+   ],
+   "translation": [
+    "Papillon de nuit",
+    "\t18.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/36/5",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Dunkler Rum, frischer Espresso, Vanille und Orangenbitter"
+   ],
+   "translation": [
+    "Rhum brun, espresso frais, vanille et bitter à l’orange"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/36/6",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Alpenglühen",
+    "\t19.–"
+   ],
+   "translation": [
+    "Lueur alpine",
+    "\t19.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/36/7",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Signature",
+   "object": "Signature-Cocktails",
+   "info": "Mengentext 110×45 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Whisky, Arvenlikör, Ahornsirup und aromatische Bitter"
+   ],
+   "translation": [
+    "Whisky, liqueur d’arolle, sirop d’érable et bitters aromatiques"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Jost 8.5 pt fett Sperrung 320 #c9a45c"
+   ],
+   "source": [
+    "KLASSIKER"
+   ],
+   "translation": [
+    "CLASSIQUES"
+   ]
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Negroni",
+    "\t16.–"
+   ],
+   "translation": [
+    "Negroni",
+    "\t16.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/77/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Gin, roter Wermut, Bitterlikör"
+   ],
+   "translation": [
+    "Gin, vermouth rouge, liqueur amère"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/77/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Old Fashioned",
+    "\t17.–"
+   ],
+   "translation": [
+    "Old Fashioned",
+    "\t17.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/77/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Bourbon, Zucker, aromatische Bitter, Orangenzeste"
+   ],
+   "translation": [
+    "Bourbon, sucre, bitters aromatiques, zeste d’orange"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/77/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Margarita",
+    "\t16.–"
+   ],
+   "translation": [
+    "Margarita",
+    "\t16.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/77/5",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Tequila, Orangenlikör, Limette, Salzrand"
+   ],
+   "translation": [
+    "Tequila, liqueur d’orange, citron vert, bord salé"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/77/6",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Espresso Martini",
+    "\t17.–"
+   ],
+   "translation": [
+    "Espresso Martini",
+    "\t17.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/77/7",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Wodka, Kaffeelikör, frischer Espresso"
+   ],
+   "translation": [
+    "Vodka, liqueur de café, espresso frais"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/77/8",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Whisky Sour",
+    "\t16.–"
+   ],
+   "translation": [
+    "Whisky Sour",
+    "\t16.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/77/9",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Whisky, Zitrone, Zucker, Eiweiss"
+   ],
+   "translation": [
+    "Whisky, citron, sucre, blanc d’œuf"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/77/10",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Gin Tonic",
+    "\t15.–"
+   ],
+   "translation": [
+    "Gin tonic",
+    "\t15.–"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/77/11",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Klassiker",
+   "info": "Mengentext 110×82 mm",
+   "runs": [
+    "Jost 8 pt #a39a88"
+   ],
+   "source": [
+    "Gin, Tonic, Gurke oder Wacholder"
+   ],
+   "translation": [
+    "Gin, tonic, concombre ou genièvre"
+   ],
+   "style": "Zutaten"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Rubrik Alkoholfrei",
+   "info": "Grafiktext",
+   "runs": [
+    "Jost 8.5 pt fett Sperrung 320 #f0e7d3"
+   ],
+   "source": [
+    "ALKOHOLFREI"
+   ],
+   "translation": [
+    "SANS ALCOOL"
+   ]
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Alkoholfrei",
+   "info": "Mengentext 104×34 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Gartenspritz",
+    "\t9.50"
+   ],
+   "translation": [
+    "Spritz du jardin",
+    "\t9.50"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/85/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Alkoholfrei",
+   "info": "Mengentext 104×34 mm",
+   "runs": [
+    "Jost 8 pt #bfd6cc"
+   ],
+   "source": [
+    "Holunderblüte, Gurke, Minze und Soda"
+   ],
+   "translation": [
+    "Fleur de sureau, concombre, menthe et soda"
+   ],
+   "style": "Zutaten hell"
+  },
+  {
+   "key": "text/85/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Alkoholfrei",
+   "info": "Mengentext 104×34 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Ingwer-Mule",
+    "\t9.50"
+   ],
+   "translation": [
+    "Mule au gingembre",
+    "\t9.50"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/85/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Alkoholfrei",
+   "info": "Mengentext 104×34 mm",
+   "runs": [
+    "Jost 8 pt #bfd6cc"
+   ],
+   "source": [
+    "Ingwer, Limette, Apfelsaft und Ginger Beer"
+   ],
+   "translation": [
+    "Gingembre, citron vert, jus de pomme et ginger beer"
+   ],
+   "style": "Zutaten hell"
+  },
+  {
+   "key": "text/85/4",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Alkoholfrei",
+   "info": "Mengentext 104×34 mm",
+   "runs": [
+    "Jost 10.5 pt fett #f0e7d3",
+    "Jost 10.5 pt fett #c9a45c"
+   ],
+   "source": [
+    "Rosmarin-Limonade",
+    "\t8.50"
+   ],
+   "translation": [
+    "Limonade au romarin",
+    "\t8.50"
+   ],
+   "style": "Cocktail",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/85/5",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Alkoholfrei",
+   "info": "Mengentext 104×34 mm",
+   "runs": [
+    "Jost 8 pt #bfd6cc"
+   ],
+   "source": [
+    "Hausgemacht, mit Zitrone und Rosmarin"
+   ],
+   "translation": [
+    "Maison, au citron et au romarin"
+   ],
+   "style": "Zutaten hell"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Jost 7.5 pt #a39a88"
+   ],
+   "source": [
+    "Preise in CHF inkl. MWST · Alkohol ab 18 Jahren"
+   ],
+   "translation": [
+    "Prix en CHF, TVA incluse · Alcool dès 18 ans"
+   ]
+  },
+  {
+   "key": "text/87/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Klassiker und Alkoholfrei",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Jost 7.5 pt #c9a45c"
+   ],
+   "source": [
+    "Bar Aurelia · Löwengasse 12 · 6004 Luzern · täglich ab 17 Uhr"
+   ],
+   "translation": [
+    "Bar Aurelia · Rue du Lion 12 · 1003 Lausanne · tous les jours dès 17 h"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Signature",
+   "kind": "name",
+   "page": 1,
+   "source": "Signature",
+   "translation": "Créations",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund schwarz",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund schwarz",
+   "translation": "Arrière-plan noir",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bild Cocktails",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Cocktails",
+   "translation": "Image cocktails",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Verlauf",
+   "kind": "name",
+   "page": 1,
+   "source": "Verlauf",
+   "translation": "Dégradé",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Ornamente",
+   "kind": "name",
+   "page": 1,
+   "source": "Ornamente",
+   "translation": "Ornements",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Zierrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierrahmen",
+   "translation": "Cadre décoratif",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rahmen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen aussen",
+   "translation": "Cadre extérieur",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rahmen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rahmen innen",
+   "translation": "Cadre intérieur",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Eckraute",
+   "kind": "name",
+   "page": 1,
+   "source": "Eckraute",
+   "translation": "Losange d’angle",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Fächer",
+   "kind": "name",
+   "page": 1,
+   "source": "Fächer",
+   "translation": "Éventail",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Fächermitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Fächermitte",
+   "translation": "Centre de l’éventail",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Fächerbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fächerbogen",
+   "translation": "Arc de l’éventail",
+   "info": "Kurve (5×)"
+  },
+  {
+   "key": "name/Fächerstrahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Fächerstrahl",
+   "translation": "Rayon de l’éventail",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "name/Fächerbasis",
+   "kind": "name",
+   "page": 1,
+   "source": "Fächerbasis",
+   "translation": "Base de l’éventail",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Ligne",
+   "info": "Kurve (10×)"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Losange",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Texte",
+   "kind": "name",
+   "page": 1,
+   "source": "Texte",
+   "translation": "Textes",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Barname",
+   "kind": "name",
+   "page": 1,
+   "source": "Barname",
+   "translation": "Nom du bar",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Signature-Cocktails",
+   "kind": "name",
+   "page": 1,
+   "source": "Signature-Cocktails",
+   "translation": "Cocktails créations",
+   "info": "Text"
+  },
+  {
+   "key": "name/Klassiker und Alkoholfrei",
+   "kind": "name",
+   "page": 2,
+   "source": "Klassiker und Alkoholfrei",
+   "translation": "Classiques et sans alcool",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Fächer gross",
+   "kind": "name",
+   "page": 2,
+   "source": "Fächer gross",
+   "translation": "Grand éventail",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Feld Alkoholfrei",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld Alkoholfrei",
+   "translation": "Encadré sans alcool",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Feldlinie",
+   "translation": "Filet de l’encadré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Klassiker",
+   "kind": "name",
+   "page": 2,
+   "source": "Klassiker",
+   "translation": "Classiques",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Alkoholfrei",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Alkoholfrei",
+   "translation": "Rubrique sans alcool",
+   "info": "Text"
+  },
+  {
+   "key": "name/Alkoholfrei",
+   "kind": "name",
+   "page": 2,
+   "source": "Alkoholfrei",
+   "translation": "Sans alcool",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Remarque",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 2,
+   "source": "Adresse",
+   "translation": "Adresse",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Cocktail",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Cocktail",
+   "translation": "Cocktail"
+  },
+  {
+   "key": "style/paragraph/Zutaten",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zutaten",
+   "translation": "Ingrédients"
+  },
+  {
+   "key": "style/paragraph/Zutaten hell",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zutaten hell",
+   "translation": "Ingrédients clair"
+  }
+ ]
+}

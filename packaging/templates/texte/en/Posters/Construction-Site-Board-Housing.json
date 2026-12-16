@@ -1,0 +1,956 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Baustellentafel-Wohnueberbauung.vte",
+  "sourceHash": "8d284eef0a00a653",
+  "language": "en",
+  "title": {
+    "source": "Baustellentafel Wohnüberbauung",
+    "translation": "Construction site board (housing development)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Big Shoulders Stencil ExtraBold 92 pt Sperrung 60 #23272B"
+      ],
+      "source": [
+        "HIER ENTSTEHT"
+      ],
+      "translation": [
+        "COMING SOON"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Projekttitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 196 pt Sperrung -15 #FFFFFF"
+      ],
+      "source": [
+        "Wohnen am Mühlebach"
+      ],
+      "translation": [
+        "Mühlebach Residences"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans Medium 66 pt #FFFFFF"
+      ],
+      "source": [
+        "8 Eigentumswohnungen · 2½ bis 5½ Zimmer · Minergie-P"
+      ],
+      "translation": [
+        "8 apartments for sale · 2½ to 5½ rooms · Minergie-P"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Merkmale",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 50 pt #E9E4D8"
+      ],
+      "source": [
+        "Ruhige Lage am Dorfrand · Holz-Hybridbau · Einstellhalle mit Ladestationen"
+      ],
+      "translation": [
+        "Quiet village-edge setting · Timber-hybrid build · Garage with EV charging"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Hinweis Visualisierung",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 26 pt #FFFFFF"
+      ],
+      "source": [
+        "Visualisierung – Änderungen vorbehalten"
+      ],
+      "translation": [
+        "Visualisation – subject to change"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Stempel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Big Shoulders Stencil ExtraBold 60 pt Sperrung 120 #23272B"
+      ],
+      "source": [
+        "BEZUG"
+      ],
+      "translation": [
+        "MOVE-IN"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Stempel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 78 pt #23272B"
+      ],
+      "source": [
+        "Frühling"
+      ],
+      "translation": [
+        "Spring"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Verkauf Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 40 pt Sperrung 120 #B88A00"
+      ],
+      "source": [
+        "VERKAUF & BERATUNG"
+      ],
+      "translation": [
+        "SALES & ADVICE"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Verkauf Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 80 pt #23272B"
+      ],
+      "source": [
+        "Lindenhof Immobilien AG"
+      ],
+      "translation": [
+        "Lindenhof Immobilien AG"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Verkauf Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 124 pt #23272B"
+      ],
+      "source": [
+        "052 555 24 80"
+      ],
+      "translation": [
+        "052 555 24 80"
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Verkauf Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans SemiBold 66 pt #23272B"
+      ],
+      "source": [
+        "wohnen-am-muehlebach.ch"
+      ],
+      "translation": [
+        "muehlebach-residences.ch"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Verkauf Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Besichtigung der Musterwohnung nach Vereinbarung"
+      ],
+      "translation": [
+        "Show flat viewings by appointment"
+      ]
+    },
+    {
+      "key": "qr/58/url",
+      "kind": "code",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "QR Projektseite",
+      "info": "QR-Code (url): url",
+      "source": "https://www.wohnen-am-muehlebach.ch",
+      "translation": "https://www.muehlebach-residences.ch"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "QR Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 34 pt #6B7076"
+      ],
+      "source": [
+        "Grundrisse & Preise"
+      ],
+      "translation": [
+        "Floor plans & prices"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 34 pt Sperrung 110 #B88A00"
+      ],
+      "source": [
+        "BAUHERRSCHAFT"
+      ],
+      "translation": [
+        "DEVELOPER"
+      ],
+      "style": "Rolle"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Baugenossenschaft"
+      ],
+      "translation": [
+        "Sonnrain Housing"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/62/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Sonnrain"
+      ],
+      "translation": [
+        "Cooperative"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Lindenegg"
+      ],
+      "translation": [
+        "Lindenegg"
+      ],
+      "style": "Ort"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 34 pt Sperrung 110 #B88A00"
+      ],
+      "source": [
+        "ARCHITEKTUR"
+      ],
+      "translation": [
+        "ARCHITECTURE"
+      ],
+      "style": "Rolle"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Brunner Keller"
+      ],
+      "translation": [
+        "Brunner Keller"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/66/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Architekten AG"
+      ],
+      "translation": [
+        "Architects Ltd"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Talbrunnen"
+      ],
+      "translation": [
+        "Talbrunnen"
+      ],
+      "style": "Ort"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 34 pt Sperrung 110 #B88A00"
+      ],
+      "source": [
+        "BAULEITUNG"
+      ],
+      "translation": [
+        "SITE MANAGEMENT"
+      ],
+      "style": "Rolle"
+    },
+    {
+      "key": "text/70/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Bauatelier"
+      ],
+      "translation": [
+        "Bauatelier"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/70/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Rüegg GmbH"
+      ],
+      "translation": [
+        "Rüegg GmbH"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/71/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Lindenegg"
+      ],
+      "translation": [
+        "Lindenegg"
+      ],
+      "style": "Ort"
+    },
+    {
+      "key": "text/73/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 34 pt Sperrung 110 #B88A00"
+      ],
+      "source": [
+        "BAUINGENIEUR"
+      ],
+      "translation": [
+        "CIVIL ENGINEER"
+      ],
+      "style": "Rolle"
+    },
+    {
+      "key": "text/74/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Ingenieurbüro"
+      ],
+      "translation": [
+        "Frei + Partner"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/74/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Frei + Partner"
+      ],
+      "translation": [
+        "Engineers Ltd"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Rebmatt"
+      ],
+      "translation": [
+        "Rebmatt"
+      ],
+      "style": "Ort"
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 34 pt Sperrung 110 #B88A00"
+      ],
+      "source": [
+        "BAUMEISTER"
+      ],
+      "translation": [
+        "MAIN CONTRACTOR"
+      ],
+      "style": "Rolle"
+    },
+    {
+      "key": "text/78/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Hofer Bau AG"
+      ],
+      "translation": [
+        "Hofer Bau AG"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/79/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Lindenegg"
+      ],
+      "translation": [
+        "Lindenegg"
+      ],
+      "style": "Ort"
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Rolle",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans ExtraBold 34 pt Sperrung 110 #B88A00"
+      ],
+      "source": [
+        "HOLZBAU & FASSADE"
+      ],
+      "translation": [
+        "TIMBER & FACADE"
+      ],
+      "style": "Rolle"
+    },
+    {
+      "key": "text/82/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Zimmerei"
+      ],
+      "translation": [
+        "Gerber"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/82/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 54 pt fett #23272B"
+      ],
+      "source": [
+        "Gerber AG"
+      ],
+      "translation": [
+        "Carpentry Ltd"
+      ],
+      "style": "Firma"
+    },
+    {
+      "key": "text/83/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Bautafel",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Public Sans 40 pt #6B7076"
+      ],
+      "source": [
+        "Talbrunnen"
+      ],
+      "translation": [
+        "Talbrunnen"
+      ],
+      "style": "Ort"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Bautafel",
+      "kind": "name",
+      "page": 1,
+      "source": "Bautafel",
+      "translation": "Site board",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Visualisierung",
+      "kind": "name",
+      "page": 1,
+      "source": "Visualisierung",
+      "translation": "Visualisation",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung links",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung links",
+      "translation": "Darkening left",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Label",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Label text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Projekttitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Projekttitel",
+      "translation": "Project title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Merkmale",
+      "kind": "name",
+      "page": 1,
+      "source": "Merkmale",
+      "translation": "Features",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Visualisierung",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Visualisierung",
+      "translation": "Visualisation note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stempel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel",
+      "translation": "Stamp",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stempel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel Ring",
+      "translation": "Stamp ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stempel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel 1",
+      "translation": "Stamp 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stempel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel 2",
+      "translation": "Stamp 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stempel Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel Jahr",
+      "translation": "Stamp year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Warnstreifen",
+      "kind": "name",
+      "page": 1,
+      "source": "Warnstreifen",
+      "translation": "Warning stripes",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Warnstreifen Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Warnstreifen Rahmen",
+      "translation": "Warning stripes frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verkauf Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Verkauf Titel",
+      "translation": "Sales title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verkauf Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Verkauf Firma",
+      "translation": "Sales company",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Phone",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Verkauf Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Verkauf Telefon",
+      "translation": "Sales phone",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verkauf Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Verkauf Web",
+      "translation": "Sales website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Verkauf Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Verkauf Hinweis",
+      "translation": "Sales note",
+      "info": "Text"
+    },
+    {
+      "key": "name/QR Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Hintergrund",
+      "translation": "QR background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/QR Projektseite",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Projektseite",
+      "translation": "QR project page",
+      "info": "QR-Code"
+    },
+    {
+      "key": "name/QR Text",
+      "kind": "name",
+      "page": 1,
+      "source": "QR Text",
+      "translation": "QR text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Beteiligte {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Beteiligte {}",
+      "translation": "Partner {}",
+      "info": "Namensmuster für 6 Objekte (Beteiligte 1 … Beteiligte 6); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Rolle",
+      "kind": "name",
+      "page": 1,
+      "source": "Rolle",
+      "translation": "Role",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Company",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Place",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "style/paragraph/Rolle",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rolle",
+      "translation": "Role"
+    },
+    {
+      "key": "style/paragraph/Firma",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Firma",
+      "translation": "Company"
+    },
+    {
+      "key": "style/paragraph/Ort",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Ort",
+      "translation": "Place"
+    }
+  ]
+}

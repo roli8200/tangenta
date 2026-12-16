@@ -1,0 +1,503 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Kundenstopper-Blumenladen.vte",
+ "sourceHash": "ab0d69fd5c13472a",
+ "language": "fr",
+ "title": {
+  "source": "Kundenstopper – Blumenladen",
+  "translation": "Chevalet de trottoir – Fleuriste"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Kennzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 26 pt fett Sperrung 300 #7e9a7b"
+   ],
+   "source": [
+    "BLUMEN UND FLORISTIK"
+   ],
+   "translation": [
+    "FLEURS ET ART FLORAL"
+   ],
+   "style": "Kennzeile"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Ladenname",
+   "info": "Grafiktext",
+   "runs": [
+    "DM Serif Display 120 pt #2f4a3a"
+   ],
+   "source": [
+    "Rosa & Salbei"
+   ],
+   "translation": [
+    "Rose & Sauge"
+   ],
+   "style": "Ladenname"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Stempel oben",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 34 pt fett #ffffff"
+   ],
+   "source": [
+    "Bund ab"
+   ],
+   "translation": [
+    "Botte dès"
+   ]
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Stempel Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "DM Serif Display 62 pt #ffffff"
+   ],
+   "source": [
+    "CHF 24.–"
+   ],
+   "translation": [
+    "CHF 24.–"
+   ]
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Schlagzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "DM Serif Display 172 pt #b5476a"
+   ],
+   "source": [
+    "Pfingstrosen-Zeit"
+   ],
+   "translation": [
+    "Saison des pivoines"
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 38 pt #3a3434"
+   ],
+   "source": [
+    "Üppige Sträusse und frische Bunde – nur in der Saison"
+   ],
+   "translation": [
+    "Bouquets généreux et bottes fraîches – seulement en saison"
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 25 pt fett Sperrung 250 #7e9a7b"
+   ],
+   "source": [
+    "ÖFFNUNGSZEITEN"
+   ],
+   "translation": [
+    "HORAIRES"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "Mo – Fr 8.30 – 18.30 Uhr"
+   ],
+   "translation": [
+    "Lu – ve 8 h 30 – 18 h 30"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/18/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "Sa 8.00 – 16.00 Uhr"
+   ],
+   "translation": [
+    "Sa 8 h – 16 h"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Rubrik",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 25 pt fett Sperrung 250 #7e9a7b"
+   ],
+   "source": [
+    "LIEFERDIENST"
+   ],
+   "translation": [
+    "LIVRAISON"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "Heute bestellt,"
+   ],
+   "translation": [
+    "Commandé aujourd’hui,"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/20/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Info",
+   "info": "Mengentext 240×34 mm",
+   "runs": [
+    "Figtree 33 pt #3a3434"
+   ],
+   "source": [
+    "morgen geliefert"
+   ],
+   "translation": [
+    "livré demain"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 25 pt Sperrung 40 #ffffff"
+   ],
+   "source": [
+    "Rosengasse 7 · 4900 Langenthal · 062 555 18 40 · rosaundsalbei.ch"
+   ],
+   "translation": [
+    "Rue des Roses 7 · 1400 Yverdon-les-Bains · 024 555 18 40 · roseetsauge.ch"
+   ],
+   "style": "Fusszeile"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Kundenstopper",
+   "object": "Hinweis Druck",
+   "info": "Grafiktext",
+   "runs": [
+    "Figtree 14 pt #e0007a"
+   ],
+   "source": [
+    "Einseitig – für beidseitige Kundenstopper zweimal drucken"
+   ],
+   "translation": [
+    "Recto seul – imprimer deux fois pour un chevalet double face"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kundenstopper",
+   "kind": "name",
+   "page": 1,
+   "source": "Kundenstopper",
+   "translation": "Chevalet",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Fussband",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussband",
+   "translation": "Bandeau de pied",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Graphisme",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kennzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzeile",
+   "translation": "Ligne de mention",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ladenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Ladenname",
+   "translation": "Nom du magasin",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bild im Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild im Bogen",
+   "translation": "Image en arche",
+   "info": "SuperClip"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Arche",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfingstrosen",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfingstrosen",
+   "translation": "Pivoines",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bogenlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenlinie",
+   "translation": "Filet de l’arche",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Stempel",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel",
+   "translation": "Pastille",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stempelring",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempelring",
+   "translation": "Anneau de pastille",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Stempel oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel oben",
+   "translation": "Pastille haut",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stempel Preis",
+   "kind": "name",
+   "page": 1,
+   "source": "Stempel Preis",
+   "translation": "Pastille prix",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile",
+   "translation": "Accroche",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Ligne secondaire",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Filet de séparation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik",
+   "translation": "Rubrique",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Info",
+   "kind": "name",
+   "page": 1,
+   "source": "Info",
+   "translation": "Info",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Pied de page",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis (nicht drucken)",
+   "translation": "Remarque (ne pas imprimer)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hinweis Druck",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis Druck",
+   "translation": "Remarque impression",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kennzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzeile",
+   "translation": "Ligne de mention"
+  },
+  {
+   "key": "style/paragraph/Ladenname",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ladenname",
+   "translation": "Nom du magasin"
+  },
+  {
+   "key": "style/paragraph/Schlagzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagzeile",
+   "translation": "Accroche"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Ligne secondaire"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Info",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info",
+   "translation": "Info"
+  },
+  {
+   "key": "style/paragraph/Fusszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fusszeile",
+   "translation": "Pied de page"
+  }
+ ]
+}

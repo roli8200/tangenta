@@ -232,6 +232,6 @@ Il **Contagocce attributi** trasferisce intere proprietà da un oggetto ad altri
 
 `Ctrl`+clic preleva un nuovo oggetto di origine, `Esc` termina.
 
-### Copiare le proprietà
+### Copiare le proprietà {#dlg-copy-properties}
 
 **Modifica > Copia proprietà da …** trasferisce proprietà in modo mirato agli oggetti selezionati: selezionare **Penna contorno (larghezza, stile linea, frecce)**, **Colore contorno**, **Riempimento** e/o **Proprietà testo**, quindi fare clic sull'oggetto da cui provengono le proprietà.

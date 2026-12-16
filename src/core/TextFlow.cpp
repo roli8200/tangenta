@@ -13,6 +13,35 @@
 #include <climits>
 #include <cmath>
 
+namespace {
+
+// Text eines Absatzes für die Satzberechnung. Das schmale geschützte Leerzeichen (U+202F, französische Typografie vor
+// ; ! ? und in «») fehlt in den meisten Schriften; Qt nimmt dann eine Ersatzschrift, die Zeile wird höher oder es
+// erscheint ein Ersatzkästchen (Übersetzung der Vorlagen 08.12.). Dann gilt ein gewöhnliches geschütztes Leerzeichen,
+// ohne dieses ein Leerzeichen. Gleiche Länge, Positionen bleiben; das Dokument behält das Zeichen.
+QString layoutText(const QTextBlock& block)
+{
+    QString text = block.text();
+    if (!text.contains(QChar(0x202F)))
+        return text;
+    const QList<QTextLayout::FormatRange> formats = block.textFormats();
+    for (qsizetype i = 0; i < text.size(); ++i) {
+        if (text.at(i).unicode() != 0x202F)
+            continue;
+        QFont font = block.charFormat().font();
+        for (const QTextLayout::FormatRange& r : formats)
+            if (i >= r.start && i < r.start + r.length)
+                font = r.format.font();
+        const QRawFont raw = QRawFont::fromFont(font);
+        if (!raw.isValid() || raw.supportsCharacter(QChar(0x202F)))
+            continue;
+        text[i] = raw.supportsCharacter(QChar(0x00A0)) ? QChar(0x00A0) : QChar(QLatin1Char(' '));
+    }
+    return text;
+}
+
+} // namespace
+
 namespace vek {
 
 namespace {
@@ -132,7 +161,7 @@ TextFlow::TextFlow(const QTextDocument& doc, const QList<QSizeF>& frames, bool w
                 }
                 option.setTabs(tabs);
             }
-            auto layout = std::make_unique<QTextLayout>(block.text(), block.charFormat().font());
+            auto layout = std::make_unique<QTextLayout>(layoutText(block), block.charFormat().font());
             layout->setTextOption(option);
             layout->setFormats(block.textFormats());
             layout->setCacheEnabled(true);

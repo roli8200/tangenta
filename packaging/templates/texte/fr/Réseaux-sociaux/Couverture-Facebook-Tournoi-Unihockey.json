@@ -1,0 +1,476 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Facebook-Veranstaltung-Turnier.vte",
+  "sourceHash": "7bae18de00f6b313",
+  "language": "fr",
+  "title": {
+    "source": "Facebook-Veranstaltungsbild – Unihockey-Turnier",
+    "translation": "Couverture d’événement Facebook – Tournoi d’unihockey"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 27 pt fett #ffd400"
+      ],
+      "source": [
+        "UHC Seeblick lädt ein"
+      ],
+      "translation": [
+        "L’UHC Bellevue vous invite"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Chakra Petch 112.5 pt fett #ffffff"
+      ],
+      "source": [
+        "SEEBLICK"
+      ],
+      "translation": [
+        "BELLEVUE"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Chakra Petch 112.5 pt fett #ffd400"
+      ],
+      "source": [
+        "CUP 2027"
+      ],
+      "translation": [
+        "CUP 2027"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 42 pt fett #ffffff"
+      ],
+      "source": [
+        "SA/SO 13./14. MÄRZ 2027"
+      ],
+      "translation": [
+        "SA/DI 13/14 MARS 2027"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 28.5 pt #ffffff"
+      ],
+      "source": [
+        "Sporthalle Riedmatt, Seewil"
+      ],
+      "translation": [
+        "Salle des Iles, Yverdon-les-Bains"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Junioren D/E"
+      ],
+      "translation": [
+        "Juniors D/E"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Plauschteams"
+      ],
+      "translation": [
+        "Équipes loisirs"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Kategorie",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 21 pt fett #ffffff"
+      ],
+      "source": [
+        "Damen & Herren"
+      ],
+      "translation": [
+        "Dames et hommes"
+      ],
+      "style": "Kategorie"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Anmeldeschluss",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 27 pt fett #0d1b52"
+      ],
+      "source": [
+        "Anmeldeschluss: 15. Februar 2027"
+      ],
+      "translation": [
+        "Délai d’inscription : 15 février 2027"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 22.5 pt #ffffff"
+      ],
+      "source": [
+        "Anmeldung und Spielplan: seeblick-cup.ch"
+      ],
+      "translation": [
+        "Inscription et horaire des matchs : bellevue-cup.ch"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Abzeichen Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 24 pt fett Sperrung 160 #0d1b52"
+      ],
+      "source": [
+        "TEAMS"
+      ],
+      "translation": [
+        "ÉQUIPES"
+      ],
+      "tracking": 60
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelbild",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Semi Condensed 19.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Sicherer Bereich (Mobilansicht)"
+      ],
+      "translation": [
+        "Zone sûre (affichage mobile)"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titelbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild",
+      "translation": "Image de couverture",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Mise en page",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Fläche blau",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche blau",
+      "translation": "Aplat bleu",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Streifen gelb",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifen gelb",
+      "translation": "Bande jaune",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Streifen weiss",
+      "kind": "name",
+      "page": 1,
+      "source": "Streifen weiss",
+      "translation": "Bande blanche",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Vereinszeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Vereinszeichen",
+      "translation": "Emblème du club",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Zeichen Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Ring",
+      "translation": "Anneau de l’emblème",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Zeichen Ball",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeichen Ball",
+      "translation": "Balle de l’emblème",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Loch",
+      "kind": "name",
+      "page": 1,
+      "source": "Loch",
+      "translation": "Trou",
+      "info": "Ellipse (7×)"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Club",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 2",
+      "translation": "Titre ligne 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Lieu",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kategorie Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie Rahmen",
+      "translation": "Cadre catégorie",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Kategorie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kategorie",
+      "translation": "Catégorie",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Feld Anmeldung",
+      "kind": "name",
+      "page": 1,
+      "source": "Feld Anmeldung",
+      "translation": "Encadré inscription",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Anmeldeschluss",
+      "kind": "name",
+      "page": 1,
+      "source": "Anmeldeschluss",
+      "translation": "Délai d’inscription",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Adresse web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abzeichen",
+      "kind": "name",
+      "page": 1,
+      "source": "Abzeichen",
+      "translation": "Badge",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Abzeichen Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Abzeichen Ring",
+      "translation": "Anneau du badge",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Abzeichen Zahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Abzeichen Zahl",
+      "translation": "Nombre du badge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abzeichen Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Abzeichen Text",
+      "translation": "Texte du badge",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 1,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Repères (ne pas imprimer)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Sichere Zone",
+      "kind": "name",
+      "page": 1,
+      "source": "Sichere Zone",
+      "translation": "Zone sûre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randzone links",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone links",
+      "translation": "Zone marge gauche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randzone rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone rechts",
+      "translation": "Zone marge droite",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Remarque repères",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kategorie",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kategorie",
+      "translation": "Catégorie"
+    }
+  ]
+}

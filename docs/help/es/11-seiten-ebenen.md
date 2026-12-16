@@ -26,6 +26,39 @@ Encontrará los comandos de página en el menú **Diseño**, en el menú context
 
 La forma más rápida de reordenar páginas es arrastrar una pestaña de página a una nueva posición.
 
+### Insertar páginas {#dlg-insert-pages}
+
+**Diseño > Insertar página** (también **Insertar páginas …** en el menú contextual de una pestaña de página o en la ventana acoplable Páginas):
+
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Número de páginas:** | cuántas páginas vacías (de 1 a 999) | 1 |
+| **Insertar:** | **Antes** o **Después** | Después |
+| **Página:** | antes o después de qué página | la actual |
+
+En un documento multilingüe, las páginas nuevas se crean en todos los idiomas.
+
+### Duplicar página {#dlg-duplicate-page}
+
+**Diseño > Duplicar página …** copia la página actual:
+
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Insertar página nueva:** | **Antes de la página seleccionada** o **Después de la página seleccionada** | Después |
+| **Copiar solo las capas** | una página vacía con las mismas capas | |
+| **Copiar capas y contenido** | una copia completa con todos los objetos | activado |
+
+### Mover página {#dlg-move-page}
+
+**Diseño > Mover página …** coloca una página en otra posición:
+
+| Campo | Efecto | Predeterminado |
+|---|---|---|
+| **Página:** | qué página (número) | la actual |
+| **Nueva posición:** | a qué posición pasa; las demás se desplazan | la actual |
+
+Es más rápido arrastrar la pestaña de página o la miniatura de la ventana acoplable Páginas a la nueva posición.
+
 > **Consejo:** Si ha eliminado una página por error, **Edición > Deshacer** la recupera.
 
 ### Tamaño de página
@@ -35,7 +68,7 @@ Cuando no hay nada seleccionado, la barra de propiedades de la herramienta Selec
 | Campo | Efecto |
 |---|---|
 | **Tamaño de papel** | un tamaño estándar como A4, o **Personalizado** |
-| **Anchura de página**, **Altura de página** | dimensiones personalizadas |
+| **Anchura de página**, **Altura de página** | dimensiones personalizadas; la página crece o se reduce por igual en todos los lados y el contenido queda en el centro |
 | **Vertical**, **Horizontal** | orientación |
 | **Todas las páginas** / **Página actual** | si el tamaño se aplica a todas las páginas o solo a la actual |
 | **Unidades:** | unidad de medida de las reglas y de todos los campos numéricos |
@@ -79,6 +112,8 @@ La disposición se establece en la ventana acoplable **Páginas**, con el icono 
 
 ## Vista de libro {#book-view}
 
+> **Procedimientos:** paso a paso en [Libros y documentos largos](18-ablaeufe.md#workflow-book) y [Cuadernillo con grapado a caballete](18-ablaeufe.md#workflow-booklet).
+
 **Ver > Vista de libro** muestra el documento como un folleto que está sobre la mesa delante de usted. Al principio solo ve la portada; el canto de la derecha muestra las páginas que aún quedan por venir. Después, siempre quedan dos páginas abiertas una junto a otra: 2 y 3, 4 y 5 … La última página (contraportada) queda sola a la izquierda.
 
 - **Pasar páginas:** haga clic en la esquina doblada de abajo a la derecha; se levanta cuando el ratón pasa por encima. La hoja gira alrededor del lomo y, a continuación, tiene delante la siguiente doble página. La esquina doblada de abajo a la izquierda pasa hacia atrás. `Page Down` y `Page Up` también pasan páginas.
@@ -99,14 +134,18 @@ La página maestra contiene todo lo que debe aparecer en **cada** página, como 
 
 Cuando hay seleccionado un objeto de la página maestra, la barra de estado muestra el sufijo «(página maestra)». En el [Administrador de objetos](#docker-objects), la página maestra está arriba del todo.
 
+Una página de este u otro documento también se puede colocar como objeto vinculado en otra página, por ejemplo un anuncio en una revista o un folleto reducido en una vista general: consulte [Colocar página](12-dateien.md#dlg-place-page).
+
 ## Documentos multilingües {#languages}
+
+> **Procedimiento:** paso a paso en [Documentos multilingües](18-ablaeufe.md#workflow-languages).
 
 Un documento puede existir en varios idiomas, por ejemplo un folleto en alemán, inglés y francés. Cada página existe entonces en cada idioma como página propia: los textos, las imágenes y la maquetación se pueden cambiar libremente por idioma, y la estructura de páginas es común.
 
-### Añadir un idioma
+### Añadir un idioma {#dlg-new-language}
 
-1. Elija **Diseño > Idiomas > Nuevo idioma …**.
-2. La primera vez, elija el idioma del documento (por ejemplo «Deutsch (Schweiz)») y después el nuevo idioma.
+1. Elija **Diseño > Idiomas > Nuevo idioma …** (o «+» en la barra de idiomas). El cuadro de diálogo **Nuevo idioma** explica arriba: cada página se crea como copia en el nuevo idioma; después se pueden cambiar libremente textos, imágenes y disposición por idioma, y las páginas nuevas existen automáticamente en todos los idiomas.
+2. **Idioma del documento:** la primera vez, elija el idioma en el que está escrito el documento (por ejemplo «Deutsch (Schweiz)»); después solo se muestra. **Nuevo idioma:** elija el idioma de destino; la lista propone un idioma que todavía no existe en el documento.
 3. Con **Traducir ahora todas las páginas con IA**, TANGENTA traduce todas las páginas con el acceso a IA de **Herramientas > Opciones > Global > IA** (consulte [IA](09-ki.md)). Sin esta opción, cada página se crea como copia; usted traduce después página por página o a mano.
 
 ### Cambiar de idioma
@@ -175,7 +214,17 @@ El **Administrador de objetos** (**Ventana > Ventanas acoplables > Administrador
 - Los grupos se pueden expandir («Grupo de 3 objetos»).
 - Los objetos con un nombre propio aparecen con ese nombre. El nombre se asigna en la ventana acoplable [Propiedades de objeto](05-fuellung-kontur.md#docker-properties).
 - Las capas ocultas aparecen atenuadas, y la capa activa en negrita.
-- La barra situada sobre el árbol contiene los comandos para las [capas](#layers).
+- La barra situada sobre el árbol contiene los comandos para las [capas](#layers):
+
+| Botón | Efecto |
+|---|---|
+| **Nueva capa** | crea una capa nueva encima de la capa activa |
+| **Nueva capa maestra (en todas las páginas)** | crea una capa de la página maestra; su contenido aparece en todas las páginas |
+| **Eliminar capa** | elimina la capa junto con su contenido (la última capa de una página se mantiene) |
+| **Subir capa**, **Bajar capa** | cambian el orden de las capas |
+| **Mover la selección a la capa activa** | coloca los objetos seleccionados en la capa activa |
+
+A la derecha de cada capa, tres iconos cambian entre **Visible**/**Oculto**, **Se imprime y exporta**/**No se imprime** y **Editable**/**Bloqueado**. Un clic en el nombre convierte una capa en la capa activa (los objetos nuevos van allí); un doble clic cambia el nombre de capas y objetos.
 
 Haga clic en una entrada para seleccionar el objeto; use `Ctrl`+clic o `Shift`+clic para seleccionar varios. Si el objeto está en otra página, TANGENTA cambia a esa página. A la inversa, el Administrador de objetos siempre resalta lo que usted selecciona en el área de dibujo, lo que resulta útil para encontrar un objeto oculto.
 
@@ -205,12 +254,23 @@ la fecha, el nombre de archivo y el encabezado crean un texto nuevo abajo en el 
 | **Fecha (hoy)** | la fecha de hoy al mostrar, imprimir y exportar |
 | **Nombre de archivo** | el nombre del archivo sin su extensión |
 | **Nota al pie …** | una nota al pie: un número en superíndice en el texto (numerado a lo largo de todo el documento) y, en la parte inferior del marco de texto de párrafo, una línea corta y el texto de la nota en un tamaño menor; el texto de encima se desplaza hacia arriba en consecuencia. Para cambiarla, elimine la nota al pie y vuelva a insertarla. |
-| **Referencia cruzada …** | una referencia a un párrafo con un estilo de párrafo (p. ej. un título): «véase la página 12», solo el número de página, el texto del destino o «‹Texto›, página 12». La página y el texto se mantienen actualizados aunque el destino se mueva o cambie de nombre; si falta el destino, aparece «??». |
+| **Referencia cruzada …** | una referencia a un párrafo con un estilo de párrafo (p. ej. un título); consulte [Referencia cruzada](#dlg-cross-reference) |
 
 Mientras edita, una variable aparece como etiqueta, p. ej. «‹Encabezado: Título 1›», y en los demás casos como su valor. Un encabezado
 suele colocarse en la página maestra (cabecera de página): así cada página muestra el capítulo en el que se encuentra, y se actualiza en cuanto
 cambia un título. A diferencia de los campos de fecha de las plantillas ([DD], [MMM] …), que se rellenan una sola vez al abrir la
 plantilla, las variables de texto siguen vivas. Se conservan al traducir una página.
+
+### Referencia cruzada {#dlg-cross-reference}
+
+**Texto > Insertar > Referencia cruzada …** (al escribir, también en el menú contextual) coloca en la posición del cursor una referencia a otro párrafo. El cuadro de diálogo **Referencia cruzada** enumera los destinos posibles: todos los párrafos con un estilo de párrafo, como los títulos, cada uno como «p. 3 · Título 1 · Cómo llegar» (página, estilo, texto).
+
+| Campo | Efecto |
+|---|---|
+| Lista | el destino; un doble clic lo acepta directamente |
+| **Forma:** | **véase la página 12**, **Número de página: 12** (solo el número), **Texto del destino** o **«Texto», página 12** |
+
+La página y el texto se mantienen actualizados aunque el destino se mueva o cambie de nombre; si falta el destino, aparece «??». Si no hay ningún párrafo con estilo de párrafo, **OK** queda en gris: cree primero títulos con un [estilo de párrafo](06-text.md#docker-styles).
 
 ## Índice {#toc}
 
@@ -271,7 +331,7 @@ En la página superior **Líneas guía** se establecen **Mostrar líneas guía**
 
 [Vídeo: Diseñar la cubierta de un libro con forma de gota: Relleno inteligente y líneas guía](https://www.youtube.com/watch?v=mnA88k2pVYM)
 
-## Cuadrícula
+## Cuadrícula {#grid}
 
 La cuadrícula del documento es una retícula regular sobre la página.
 
@@ -289,7 +349,7 @@ Ajustes en **Herramientas > Opciones … > Documento > Cuadrícula**:
 
 En la misma página se establecen la [cuadrícula de línea base](06-text.md#baseline-grid) para el texto de párrafo y la **Cuadrícula de píxeles**. La cuadrícula de píxeles solo aparece con un aumento del 800% o superior; **Ajustar a píxeles** hace que los objetos se ajusten a píxeles enteros.
 
-## Reglas
+## Reglas {#rulers}
 
 **Ver > Reglas** muestra y oculta las reglas superior e izquierda. Muestran las medidas en la unidad del documento y la posición del ratón.
 
@@ -310,3 +370,7 @@ En **Herramientas > Opciones … > Documento > Reglas**:
 | **Escala de dibujo** – **1 mm en la página equivale a (mm):** | para dibujos a escala: con 100, las reglas y la barra de estado muestran las dimensiones reales para 1:100 |
 
 Cuando edita texto de párrafo, las tabulaciones se establecen en la regla superior; consulte [Texto](06-text.md).
+
+### Calibrar las reglas {#dlg-calibrate-rulers}
+
+Para que un zoom del 100 % corresponda al tamaño real, compare una vez la regla de la pantalla con una regla real: **Herramientas > Opciones … > Espacio de trabajo > Caja de herramientas > Zoom/Desplazamiento**, botón **Calibrar reglas …**. Sostenga una regla junto a la pantalla y ajuste el tamaño en porcentaje de modo que los centímetros de la regla dibujada coincidan con los de la real. **OK** aplica el valor, que es válido para todos los documentos.

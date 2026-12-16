@@ -1,0 +1,1576 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Broschüren/Mini-Zine-Faltheft.vte",
+ "sourceHash": "bd9e81c9fa3cf7e9",
+ "language": "fr",
+ "title": {
+  "source": "Mini-Zine zum Falten",
+  "translation": "Mini-zine à plier (8 pages sur une feuille)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Titel",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Anton 19 pt #2b59c3"
+   ],
+   "source": [
+    "RAUS AUFS"
+   ],
+   "translation": [
+    "ALLEZ,"
+   ],
+   "style": "Titel Heft"
+  },
+  {
+   "key": "text/3/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Titel",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Anton 19 pt #ff5c8a"
+   ],
+   "source": [
+    "VELO!"
+   ],
+   "translation": [
+    "EN SELLE !"
+   ],
+   "style": "Titel Heft rosa"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Untertitel",
+   "info": "Mengentext 61.25×8 mm",
+   "runs": [
+    "Space Mono 5.8 pt #1e2a55"
+   ],
+   "source": [
+    "4 Touren rund um den See · Zine Nr. 3"
+   ],
+   "translation": [
+    "4 balades autour du lac · Zine n° 3"
+   ],
+   "style": "Klein"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Seitentitel",
+   "info": "Mengentext 39.25×16 mm",
+   "runs": [
+    "Anton 20 pt #2b59c3"
+   ],
+   "source": [
+    "Hallo!"
+   ],
+   "translation": [
+    "Salut !"
+   ],
+   "style": "Seitentitel"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Einleitung",
+   "info": "Mengentext 61.25×50 mm",
+   "runs": [
+    "Space Mono 6.6 pt #1e2a55"
+   ],
+   "source": [
+    "Dieses Heft passt in jede Trikottasche. Darin: vier Halbtagestouren zwischen 18 und 42 km, alle mit Badestelle, Beizli und Bahnhof in der Nähe – falls die Beine streiken."
+   ],
+   "translation": [
+    "Ce carnet tient dans toutes les poches de maillot. Au menu : quatre balades d’une demi-journée de 18 à 42 km, avec baignade, buvette et gare à proximité – au cas où les jambes lâcheraient."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/8/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Einleitung",
+   "info": "Mengentext 61.25×50 mm",
+   "runs": [
+    "Space Mono 6.6 pt #1e2a55"
+   ],
+   "source": [
+    "Gefahren wird ohne Hetze. Wer zuerst oben ist, wartet und geniesst die Aussicht."
+   ],
+   "translation": [
+    "On roule sans se presser. Qui arrive en haut le premier attend et profite de la vue."
+   ],
+   "style": "Text"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Gruss",
+   "info": "Mengentext 61.25×10 mm",
+   "runs": [
+    "Space Mono 6.6 pt fett #ff5c8a"
+   ],
+   "source": [
+    "— Euer Velotreff Uferweg"
+   ],
+   "translation": [
+    "— Votre Club cyclo Bord-du-Lac"
+   ],
+   "style": "Gruss"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "SEEUFER-RUNDE"
+   ],
+   "translation": [
+    "TOUR DES RIVES"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "18 km · 120 Hm · leicht"
+   ],
+   "translation": [
+    "18 km · 120 m D+ · facile"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Badestelle"
+   ],
+   "translation": [
+    "Baignade"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/21/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Strandbad"
+   ],
+   "translation": [
+    "Plage"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Flach am Wasser entlang, durch zwei Fischerdörfer und das Schilfgebiet. Badestelle beim Bootssteg, Glace im Strandbad."
+   ],
+   "translation": [
+    "À plat au bord de l’eau, par deux villages de pêcheurs et la roselière. Baignade au débarcadère, glace à la plage."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "ÜBER DEN HÜGELZUG"
+   ],
+   "translation": [
+    "PAR LA CRÊTE"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "31 km · 420 Hm · mittel"
+   ],
+   "translation": [
+    "31 km · 420 m D+ · moyen"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Aussichtsturm"
+   ],
+   "translation": [
+    "Tour panoramique"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Waldhütte"
+   ],
+   "translation": [
+    "Cabane forestière"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Ein kräftiger Anstieg durch den Wald, oben Aussicht bis zu den Alpen. Rast beim Aussichtsturm, dann eine lange Abfahrt zum See."
+   ],
+   "translation": [
+    "Une montée costaude en forêt, et là-haut la vue jusqu’aux Alpes. Pause à la tour panoramique, puis une longue descente vers le lac."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "ZUM MOORWEIHER"
+   ],
+   "translation": [
+    "VERS L’ÉTANG"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "24 km · 150 Hm · leicht"
+   ],
+   "translation": [
+    "24 km · 150 m D+ · facile"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Vogelturm"
+   ],
+   "translation": [
+    "Observatoire"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Steg"
+   ],
+   "translation": [
+    "Ponton"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Auf ruhigen Flurwegen ins Naturschutzgebiet. Vögel beobachten, Füsse ins Wasser und mit Rückenwind zurück."
+   ],
+   "translation": [
+    "Par de calmes chemins agricoles jusqu’à la réserve naturelle. Oiseaux, pieds dans l’eau et retour vent dans le dos."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 13 pt #2b59c3"
+   ],
+   "source": [
+    "OBSTGARTEN-SCHLAUFE"
+   ],
+   "translation": [
+    "BOUCLE DES VERGERS"
+   ],
+   "style": "Tourtitel"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Kennzahlen",
+   "info": "Mengentext 61.25×5 mm",
+   "runs": [
+    "Space Mono 5.8 pt fett #1e2a55"
+   ],
+   "source": [
+    "42 km · 380 Hm · mittel"
+   ],
+   "translation": [
+    "42 km · 380 m D+ · moyen"
+   ],
+   "style": "Kennzahlen"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Hofladen"
+   ],
+   "translation": [
+    "Ferme"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Halt Name",
+   "info": "Mengentext 26×4 mm",
+   "runs": [
+    "Space Mono 5.2 pt fett #1e2a55"
+   ],
+   "source": [
+    "Brunnen"
+   ],
+   "translation": [
+    "Fontaine"
+   ],
+   "style": "Halt Mitte"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Tourtext",
+   "info": "Mengentext 61.25×18 mm",
+   "runs": [
+    "Space Mono 5.9 pt #1e2a55"
+   ],
+   "source": [
+    "Durch Weiler und Obstgärten, Halt im Hofladen für Süssmost und Käse. Am schönsten im September."
+   ],
+   "translation": [
+    "À travers hameaux et vergers, halte à la ferme pour du jus de pomme et du fromage. Plus beau en septembre."
+   ],
+   "style": "Tourtext"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Seitentitel",
+   "info": "Mengentext 61.25×12 mm",
+   "runs": [
+    "Anton 15 pt #2b59c3"
+   ],
+   "source": [
+    "WAS MIT MUSS"
+   ],
+   "translation": [
+    "À EMPORTER"
+   ],
+   "style": "Seitentitel klein"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Flickzeug und Pumpe"
+   ],
+   "translation": [
+    "Kit de réparation, pompe"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Trinkflasche"
+   ],
+   "translation": [
+    "Gourde"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Regenjacke"
+   ],
+   "translation": [
+    "Veste de pluie"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Znüni und Früchte"
+   ],
+   "translation": [
+    "En-cas et fruits"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Velolicht"
+   ],
+   "translation": [
+    "Éclairage"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/88/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Badetuch"
+   ],
+   "translation": [
+    "Linge de bain"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Velokarte"
+   ],
+   "translation": [
+    "Carte vélo"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/92/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Packliste",
+   "info": "Mengentext 55.75×5 mm",
+   "runs": [
+    "Space Mono 6.4 pt #1e2a55"
+   ],
+   "source": [
+    "Gute Laune"
+   ],
+   "translation": [
+    "Bonne humeur"
+   ],
+   "style": "Liste"
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Schlusstitel",
+   "info": "Mengentext 61.25×14 mm",
+   "runs": [
+    "Anton 17 pt #ff5c8a"
+   ],
+   "source": [
+    "GUTE FAHRT!"
+   ],
+   "translation": [
+    "BONNE ROUTE !"
+   ],
+   "style": "Seitentitel rosa"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Impressum",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Space Mono 5.8 pt #1e2a55"
+   ],
+   "source": [
+    "Velotreff Uferweg · Treffpunkt jeden Samstag, 9 Uhr, beim Bootshaus."
+   ],
+   "translation": [
+    "Club cyclo Bord-du-Lac · Rendez-vous chaque samedi à 9 h au hangar à bateaux."
+   ],
+   "style": "Impressum"
+  },
+  {
+   "key": "text/98/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "Impressum",
+   "info": "Mengentext 61.25×22 mm",
+   "runs": [
+    "Space Mono 5.8 pt #1e2a55"
+   ],
+   "source": [
+    "velotreff-uferweg.ch · Zum Kopieren und Weitergeben."
+   ],
+   "translation": [
+    "cyclo-bordulac.ch · À copier et à faire circuler."
+   ],
+   "style": "Impressum"
+  },
+  {
+   "key": "qr/99/url",
+   "kind": "code",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "QR-Code",
+   "info": "QR-Code (url): url",
+   "source": "https://velotreff-uferweg.ch/touren",
+   "translation": "https://cyclo-bordulac.ch/balades"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Druckbogen",
+   "object": "QR-Hinweis",
+   "info": "Mengentext 46.25×9 mm",
+   "runs": [
+    "Space Mono 5.4 pt #2b59c3"
+   ],
+   "source": [
+    "Alle Touren als GPS-Datei"
+   ],
+   "translation": [
+    "Toutes les balades en GPS"
+   ],
+   "style": "QR-Hinweis"
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Anleitung Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Anton 26 pt #2b59c3"
+   ],
+   "source": [
+    "SO FALTEST DU DEIN ZINE"
+   ],
+   "translation": [
+    "COMMENT PLIER TON ZINE"
+   ]
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Anleitung Einleitung",
+   "info": "Mengentext 200×10 mm",
+   "runs": [
+    "Space Mono 8 pt #1e2a55"
+   ],
+   "source": [
+    "Seite 1 auf A4 drucken (quer, Grösse 100 %). Du brauchst eine Schere und fünf Minuten."
+   ],
+   "translation": [
+    "Imprime la page 1 sur A4 (paysage, taille 100 %). Il te faut des ciseaux et cinq minutes."
+   ],
+   "style": "Anleitung Text"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 1",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Bogen quer hinlegen, Bilder nach oben. Längs in der Mitte falten und wieder öffnen."
+   ],
+   "translation": [
+    "Pose la feuille à l’horizontale, images vers le haut. Plie-la en deux dans la longueur, puis déplie-la."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 2",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Quer in der Mitte falten, dann beide Enden zum Mittelfalz: acht Felder. Wieder öffnen."
+   ],
+   "translation": [
+    "Plie-la en deux dans la largeur, puis rabats les deux bouts sur le pli central : huit cases. Déplie."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 3",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Quer zur Hälfte falten und vom Falz aus entlang der gestrichelten Linie bis zum nächsten Falz schneiden."
+   ],
+   "translation": [
+    "Plie-la en deux dans la largeur et coupe depuis le pli, le long des pointillés, jusqu’au pli suivant."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 4",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Öffnen und wieder längs falten, die Bilder aussen."
+   ],
+   "translation": [
+    "Déplie-la et replie-la dans la longueur, images à l’extérieur."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/169/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 5",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Die Enden zusammenschieben: Der Schlitz öffnet sich zu einem Kreuz."
+   ],
+   "translation": [
+    "Pousse les bouts l’un vers l’autre : la fente s’ouvre en croix."
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/178/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Schritt 6",
+   "info": "Mengentext 79×22 mm",
+   "runs": [
+    "Space Mono 7.6 pt #1e2a55"
+   ],
+   "source": [
+    "Alle Seiten um den Umschlag legen. Fertig ist dein Heft!"
+   ],
+   "translation": [
+    "Rabats toutes les pages autour de la couverture. Ton carnet est prêt !"
+   ],
+   "style": "Schritt Text"
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Faltanleitung",
+   "object": "Tipp",
+   "info": "Grafiktext",
+   "runs": [
+    "Space Mono 7.2 pt #5b3f9e"
+   ],
+   "source": [
+    "Tipp: Mit dickerem Papier (100 g/m²) wird das Heft stabiler."
+   ],
+   "translation": [
+    "Astuce : avec du papier plus épais (100 g/m²), le carnet est plus solide."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Druckbogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Druckbogen",
+   "translation": "Feuille d’impression",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Heftseiten",
+   "kind": "name",
+   "page": 1,
+   "source": "Heftseiten",
+   "translation": "Pages du carnet",
+   "info": "Ebene"
+  },
+  {
+   "key": "names/Heftseite {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Heftseite {}",
+   "translation": "Page du carnet {}",
+   "info": "Namensmuster für 8 Objekte (Heftseite 1 … Heftseite 8); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Titelbild Velostrasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Titelbild Velostrasse",
+   "translation": "Image de couverture route",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Seitentitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitentitel",
+   "translation": "Titre de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einleitung",
+   "translation": "Introduction",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 1,
+   "source": "Gruss",
+   "translation": "Salutation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Seitenzahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenzahl",
+   "translation": "Numéro de page",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Tournummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Tournummer",
+   "translation": "Numéro de balade",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Tourtitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Tourtitel",
+   "translation": "Titre de balade",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kennzahlen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennzahlen",
+   "translation": "Chiffres clés",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kartenfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Kartenfeld",
+   "translation": "Zone de carte",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/See",
+   "kind": "name",
+   "page": 1,
+   "source": "See",
+   "translation": "Lac",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Route",
+   "kind": "name",
+   "page": 1,
+   "source": "Route",
+   "translation": "Itinéraire",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Halt",
+   "kind": "name",
+   "page": 1,
+   "source": "Halt",
+   "translation": "Halte",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Halt Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Halt Name",
+   "translation": "Nom de halte",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Start",
+   "kind": "name",
+   "page": 1,
+   "source": "Start",
+   "translation": "Départ",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Start innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Start innen",
+   "translation": "Départ intérieur",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Höhenprofil",
+   "kind": "name",
+   "page": 1,
+   "source": "Höhenprofil",
+   "translation": "Profil",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Tourtext",
+   "kind": "name",
+   "page": 1,
+   "source": "Tourtext",
+   "translation": "Texte de balade",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Case à cocher",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Packliste",
+   "kind": "name",
+   "page": 1,
+   "source": "Packliste",
+   "translation": "Liste à emporter",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Bild Picknick",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Picknick",
+   "translation": "Image pique-nique",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Bild Velo am See",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild Velo am See",
+   "translation": "Image vélo au bord du lac",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Schlusstitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlusstitel",
+   "translation": "Titre final",
+   "info": "Text"
+  },
+  {
+   "key": "name/Impressum",
+   "kind": "name",
+   "page": 1,
+   "source": "Impressum",
+   "translation": "Impressum",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Code",
+   "translation": "Code QR",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/QR-Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "QR-Hinweis",
+   "translation": "Mention QR",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Ligne de coupe",
+   "info": "Ebene, Kurve (2×)"
+  },
+  {
+   "key": "name/Schere",
+   "kind": "name",
+   "page": 1,
+   "source": "Schere",
+   "translation": "Ciseaux",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Ring",
+   "translation": "Anneau",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Klinge",
+   "kind": "name",
+   "page": 1,
+   "source": "Klinge",
+   "translation": "Lame",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Hilfslinien (nicht drucken)",
+   "kind": "name",
+   "page": 1,
+   "source": "Hilfslinien (nicht drucken)",
+   "translation": "Repères (ne pas imprimer)",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Falzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Falzlinie",
+   "translation": "Ligne de pli",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Bogenrand",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogenrand",
+   "translation": "Bord de feuille",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Faltanleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Faltanleitung",
+   "translation": "Mode de pliage",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 2,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Anleitung Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung Titel",
+   "translation": "Titre du mode d’emploi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anleitung Einleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Anleitung Einleitung",
+   "translation": "Introduction du mode d’emploi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrittnummer",
+   "kind": "name",
+   "page": 2,
+   "source": "Schrittnummer",
+   "translation": "Numéro d’étape",
+   "info": "Ellipse (6×)"
+  },
+  {
+   "key": "name/Schrittnummer Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Schrittnummer Text",
+   "translation": "Texte numéro d’étape",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "names/Skizze {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Skizze {}",
+   "translation": "Croquis {}",
+   "info": "Namensmuster für 6 Objekte (Skizze 1 … Skizze 6); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 2,
+   "source": "Bogen",
+   "translation": "Feuille",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Falz",
+   "kind": "name",
+   "page": 2,
+   "source": "Falz",
+   "translation": "Pli",
+   "info": "Kurve (9×)"
+  },
+  {
+   "key": "name/Pfeil",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeil",
+   "translation": "Flèche",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeilspitze",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeilspitze",
+   "translation": "Pointe de flèche",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "names/Schritt {}",
+   "kind": "names",
+   "page": 2,
+   "source": "Schritt {}",
+   "translation": "Étape {}",
+   "info": "Namensmuster für 6 Objekte (Schritt 1 … Schritt 6); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Falzkante",
+   "kind": "name",
+   "page": 2,
+   "source": "Falzkante",
+   "translation": "Bord plié",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schnitt",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnitt",
+   "translation": "Coupe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Schlitz",
+   "kind": "name",
+   "page": 2,
+   "source": "Schlitz",
+   "translation": "Fente",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kreuz",
+   "kind": "name",
+   "page": 2,
+   "source": "Kreuz",
+   "translation": "Croix",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeil links",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeil links",
+   "translation": "Flèche gauche",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeil rechts",
+   "kind": "name",
+   "page": 2,
+   "source": "Pfeil rechts",
+   "translation": "Flèche droite",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Heft hinten",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft hinten",
+   "translation": "Carnet arrière",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft",
+   "translation": "Carnet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft Bild",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft Bild",
+   "translation": "Image du carnet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft Titel",
+   "translation": "Titre du carnet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heft Zeile",
+   "kind": "name",
+   "page": 2,
+   "source": "Heft Zeile",
+   "translation": "Ligne du carnet",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tipp",
+   "kind": "name",
+   "page": 2,
+   "source": "Tipp",
+   "translation": "Astuce",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Titel Heft",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel Heft",
+   "translation": "Titre carnet"
+  },
+  {
+   "key": "style/paragraph/Titel Heft rosa",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Titel Heft rosa",
+   "translation": "Titre carnet rose"
+  },
+  {
+   "key": "style/paragraph/Klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Klein",
+   "translation": "Petit"
+  },
+  {
+   "key": "style/paragraph/Seitentitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel",
+   "translation": "Titre de page"
+  },
+  {
+   "key": "style/paragraph/Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Text",
+   "translation": "Texte"
+  },
+  {
+   "key": "style/paragraph/Gruss",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Gruss",
+   "translation": "Salutation"
+  },
+  {
+   "key": "style/paragraph/Tournummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tournummer",
+   "translation": "Numéro de balade"
+  },
+  {
+   "key": "style/paragraph/Tourtitel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tourtitel",
+   "translation": "Titre de balade"
+  },
+  {
+   "key": "style/paragraph/Kennzahlen",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennzahlen",
+   "translation": "Chiffres clés"
+  },
+  {
+   "key": "style/paragraph/Tourtext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Tourtext",
+   "translation": "Texte de balade"
+  },
+  {
+   "key": "style/paragraph/Seitentitel klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel klein",
+   "translation": "Titre de page petit"
+  },
+  {
+   "key": "style/paragraph/Liste",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Liste",
+   "translation": "Liste"
+  },
+  {
+   "key": "style/paragraph/Seitentitel rosa",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitentitel rosa",
+   "translation": "Titre de page rose"
+  },
+  {
+   "key": "style/paragraph/Impressum",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Impressum",
+   "translation": "Impressum"
+  },
+  {
+   "key": "style/paragraph/QR-Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "QR-Hinweis",
+   "translation": "Mention QR"
+  },
+  {
+   "key": "style/paragraph/Anleitung Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Anleitung Text",
+   "translation": "Texte du mode d’emploi"
+  },
+  {
+   "key": "style/paragraph/Schrittnummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schrittnummer",
+   "translation": "Numéro d’étape"
+  },
+  {
+   "key": "style/paragraph/Schritt Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schritt Text",
+   "translation": "Texte d’étape"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl",
+   "translation": "Numéro de page"
+  },
+  {
+   "key": "style/paragraph/Halt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Halt",
+   "translation": "Halte"
+  },
+  {
+   "key": "style/paragraph/Halt rechts",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Halt rechts",
+   "translation": "Halte à droite"
+  },
+  {
+   "key": "style/paragraph/Halt Mitte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Halt Mitte",
+   "translation": "Halte centrée"
+  },
+  {
+   "key": "style/paragraph/Seitenzahl 2",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Seitenzahl 2",
+   "translation": "Numéro de page 2"
+  }
+ ]
+}

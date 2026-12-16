@@ -1,0 +1,325 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/YouTube-Kanalbild-Musik.vte",
+  "sourceHash": "1d9a63c68360879d",
+  "language": "fr",
+  "title": {
+    "source": "YouTube-Kanalbild – Musik",
+    "translation": "Bannière de chaîne YouTube – Musique"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 22.5 pt fett Sperrung 300 #f2a541"
+      ],
+      "source": [
+        "PIANO  ·  STIMME  ·  GESCHICHTEN"
+      ],
+      "translation": [
+        "PIANO  ·  VOIX  ·  HISTOIRES"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Kanalname",
+      "info": "Grafiktext",
+      "runs": [
+        "Gravitas One 82.5 pt #f6eadb"
+      ],
+      "source": [
+        "Lena Amsler"
+      ],
+      "translation": [
+        "Léa Amiguet"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 39 pt #f6eadb"
+      ],
+      "source": [
+        "Neue Songs jeden Freitag"
+      ],
+      "translation": [
+        "Nouvelles chansons chaque vendredi"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 25.5 pt #b9a8c9"
+      ],
+      "source": [
+        "Live-Sessions, Cover und eigene Lieder"
+      ],
+      "translation": [
+        "Sessions live, reprises et chansons originales"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Hinweis Hilfslinien",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 22.5 pt fett #ffd400"
+      ],
+      "source": [
+        "Sicherer Bereich 1546 × 423 px (alle Geräte)"
+      ],
+      "translation": [
+        "Zone sûre 1546 × 423 px (tous les appareils)"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Hinweis Desktop",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 22.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Desktop 2560 × 423 px"
+      ],
+      "translation": [
+        "Ordinateur 2560 × 423 px"
+      ],
+      "style": "Hinweis Desktop"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Kanalbild",
+      "object": "Hinweis Fernseher",
+      "info": "Grafiktext",
+      "runs": [
+        "Figtree 22.5 pt fett #00a3ff"
+      ],
+      "source": [
+        "Ganze Fläche 2560 × 1440 px: Fernseher"
+      ],
+      "translation": [
+        "Surface entière 2560 × 1440 px : téléviseur"
+      ],
+      "style": "Hinweis Desktop"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Kanalbild",
+      "kind": "name",
+      "page": 1,
+      "source": "Kanalbild",
+      "translation": "Bannière de chaîne",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Gestaltung",
+      "kind": "name",
+      "page": 1,
+      "source": "Gestaltung",
+      "translation": "Mise en page",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunklung links",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung links",
+      "translation": "Assombrissement gauche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Abdunklung unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunklung unten",
+      "translation": "Assombrissement bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Dachzeile",
+      "translation": "Surtitre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kanalname",
+      "kind": "name",
+      "page": 1,
+      "source": "Kanalname",
+      "translation": "Nom de la chaîne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Filet",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Remarque",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lichtpunkt",
+      "kind": "name",
+      "page": 1,
+      "source": "Lichtpunkt",
+      "translation": "Point lumineux",
+      "info": "Ellipse (6×)"
+    },
+    {
+      "key": "name/Hilfslinien (nicht drucken)",
+      "kind": "name",
+      "page": 1,
+      "source": "Hilfslinien (nicht drucken)",
+      "translation": "Repères (ne pas imprimer)",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Desktop sichtbar",
+      "kind": "name",
+      "page": 1,
+      "source": "Desktop sichtbar",
+      "translation": "Visible sur ordinateur",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Tablet sichtbar",
+      "kind": "name",
+      "page": 1,
+      "source": "Tablet sichtbar",
+      "translation": "Visible sur tablette",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sichere Zone",
+      "kind": "name",
+      "page": 1,
+      "source": "Sichere Zone",
+      "translation": "Zone sûre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randzone oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone oben",
+      "translation": "Zone marge haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Randzone unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Randzone unten",
+      "translation": "Zone marge bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hinweis Hilfslinien",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Hilfslinien",
+      "translation": "Remarque repères",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Desktop",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Desktop",
+      "translation": "Remarque ordinateur",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Fernseher",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Fernseher",
+      "translation": "Remarque téléviseur",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Hinweis Desktop",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Hinweis Desktop",
+      "translation": "Remarque ordinateur"
+    }
+  ]
+}

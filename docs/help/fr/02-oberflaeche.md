@@ -26,7 +26,7 @@ Pour choisir les barres visibles, utilisez **Outils > Options > Espace de travai
 | Menu | Contenu |
 |---|---|
 | Fichier | Nouveau, Ouvrir, Fermer, Enregistrer, Importer, Recherche d'images, Exporter, Partager en PDF, Imprimer, Aperçu avant impression, Imposition, Quitter |
-| Édition | Annuler, Répéter, presse-papiers, Symbole, Insérer un code QR, Dupliquer, Cloner, Duplication multiple, Tout sélectionner, Rechercher et remplacer, Propriétés de l'objet |
+| Édition | Annuler, Répéter, presse-papiers, Symbole, Insérer un code QR, un code-barres et une QR-facture suisse, Dupliquer, Cloner, Duplication multiple, Tout sélectionner, Rechercher et remplacer, Propriétés de l'objet |
 | Affichage | modes d'affichage, Affichage multipage, Aperçu plein écran, Zoom, Règles, Repères, Grille, Aligner sur, Taille de l'interface, Langue |
 | Mise en page | insérer, dupliquer, renommer, supprimer, déplacer et parcourir des pages, changer l'orientation |
 | Disposition | Transformations, Aligner et distribuer, Ordre, Grouper, Convertir en courbes, Fusionner, Mise en forme, Verrouiller, Miroir, Remplissage, Contour |
@@ -110,21 +110,28 @@ Les menus fixes sont des fenêtres de travail qui s'ancrent à droite de la zone
 
 Pour les afficher ou les masquer : **Fenêtre > Menus fixes** et l'élément souhaité. Une coche indique quelles fenêtres sont ouvertes.
 
-| Menu fixe | Utilisation | Chapitre |
+| Menu fixe | Utilisation | Aide |
 |---|---|---|
-| Gestionnaire d'objets | pages, calques et objets sous forme d'arborescence | [Pages et calques](11-seiten-ebenen.md) |
-| Mise en forme | souder, découper, intersection avec aperçu | [Modifier des objets](04-objekte.md) |
-| Propriétés de l'objet | toutes les propriétés de la sélection (`Alt+Enter`) | [Modifier des objets](04-objekte.md) |
-| Gestionnaire de symboles | symboles du document (`Ctrl+F3`) | [Modifier des objets](04-objekte.md) |
-| Transformations | Position, Rotation, Mise à l'échelle et miroir, Taille, Inclinaison | [Modifier des objets](04-objekte.md) |
-| Scripts | éditeur de scripts JavaScript | [Scripts](14-skripte.md) |
-| Lentille | effets de lentille (`Alt+F3`) | [Effets](07-effekte.md) |
-| Enveloppe | enveloppes avec préréglages (`Ctrl+F7`) | [Effets](07-effekte.md) |
-| Angles | arrondir, festonner ou chanfreiner les angles | [Modifier des objets](04-objekte.md) |
-| Effets | effets bitmap d'un objet sous forme de pile | [Bitmaps](08-bitmaps.md) |
-| Média artistique | bibliothèque de traits pour le pinceau et le pulvérisateur | [Outils](03-werkzeuge.md) |
-| Pages | miniatures de toutes les pages | [Pages et calques](11-seiten-ebenen.md) |
-| IA | Assistant IA (`Ctrl+Alt+K`) | [Assistant IA](09-ki.md) |
+| Gestionnaire d'objets | pages, calques et objets sous forme d'arborescence | [Gestionnaire d'objets](11-seiten-ebenen.md#docker-objects) |
+| Mise en forme | souder, découper, intersection avec aperçu | [Menu fixe Mise en forme](04-objekte.md#docker-shaping) |
+| Propriétés de l'objet | toutes les propriétés de la sélection (`Alt+Enter`) | [Propriétés de l'objet](05-fuellung-kontur.md#docker-properties) |
+| Gestionnaire de symboles | symboles du document (`Ctrl+F3`) | [Symboles et clones](07-effekte.md#docker-symbols) |
+| Transformations | Position, Rotation, Mise à l'échelle et miroir, Taille, Inclinaison | [Menu fixe Transformations](04-objekte.md#docker-transform) |
+| Scripts | éditeur de scripts JavaScript | [Scripts](14-skripte.md#docker-script) |
+| Lentille | effets de lentille (`Alt+F3`) | [Lentille](07-effekte.md#docker-lens) |
+| Enveloppe | enveloppes avec préréglages (`Ctrl+F7`) | [Enveloppe](07-effekte.md#docker-envelope) |
+| Angles | arrondir, festonner ou chanfreiner les angles | [Menu fixe Angles](04-objekte.md#docker-corners) |
+| Propriétés du texte | espacements, retraits, colonnes et habillage du texte | [Menu fixe Propriétés du texte](06-text.md#docker-text) |
+| Styles | styles de paragraphe, de caractère, d'objet et de couleur | [Styles](06-text.md#docker-styles) |
+| Effets de tracé | effets de tracé, dessin symétrique et en perspective | [Effets de tracé](07-effekte.md#docker-path-effects) |
+| 3D | forme, matériau, lumière et scène des objets en 3D réelle | [Menu fixe 3D](07-effekte.md#docker-3d-settings) |
+| Effets | effets bitmap d'un objet sous forme de pile | [Effets bitmap sur les objets vectoriels](07-effekte.md#docker-effects) |
+| Ajustements | corrections d'image avec des curseurs | [Ajustements](07-effekte.md#docker-adjustments) |
+| Média artistique | bibliothèque de traits pour le pinceau et le pulvérisateur | [Menu fixe Média artistique](03-werkzeuge.md#docker-artistic) |
+| Pages | miniatures de toutes les pages | [Menu fixe Pages](11-seiten-ebenen.md#docker-pages) |
+| IA | Assistant IA (`Ctrl+Alt+K`) | [Assistant IA](09-ki.md#docker-ai) |
+
+Dans la barre de titre de chaque menu fixe se trouvent, à droite, trois petits boutons : **?** ouvre l'aide sur ce menu fixe (comme `F1` lorsque vous y travaillez), les deux autres servent à détacher et à fermer.
 
 Déplacer les menus fixes :
 

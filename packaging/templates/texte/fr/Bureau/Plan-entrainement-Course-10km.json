@@ -1,0 +1,1437 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Lauf-Trainingsplan-10km.vte",
+  "sourceHash": "d139233fd2dd71f9",
+  "language": "fr",
+  "title": {
+    "source": "Lauf-Trainingsplan 10 km",
+    "translation": "Plan d’entraînement – Course 10 km"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Absender",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7.5 pt fett Sperrung 200 #FCA311"
+      ],
+      "source": [
+        "LAUFTREFF SEEWILEN · TRAININGSPLAN"
+      ],
+      "translation": [
+        "RUNNING CLUB BOUDRY · PLAN D’ENTRAÎNEMENT"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Rajdhani 30 pt fett #FFFFFF",
+        "Rajdhani 30 pt fett #FCA311"
+      ],
+      "source": [
+        "In 10 Wochen zu ",
+        "10 km"
+      ],
+      "translation": [
+        "10 semaines pour courir ",
+        "10 km"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 9 pt #DCE3EE"
+      ],
+      "source": [
+        "Für Einsteigerinnen und Einsteiger, die 20 Minuten am Stück gehen und locker joggen können"
+      ],
+      "translation": [
+        "Pour les débutants capables de marcher 20 minutes d’affilée et de trottiner tranquillement"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Ziel Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 7 pt fett Sperrung 200 #E63946"
+      ],
+      "source": [
+        "MEIN ZIEL"
+      ],
+      "translation": [
+        "MON OBJECTIF"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Ziel Lauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8.4 pt fett #1B2333"
+      ],
+      "source": [
+        "Lauf"
+      ],
+      "translation": [
+        "Course"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Ziel Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8.4 pt fett #1B2333"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Date"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Ziel Zielzeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8.4 pt fett #1B2333"
+      ],
+      "source": [
+        "Zielzeit"
+      ],
+      "translation": [
+        "Chrono"
+      ]
+    },
+    {
+      "key": "cell/16/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle A1",
+      "source": "Woche",
+      "translation": "Semaine"
+    },
+    {
+      "key": "cell/16/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B1",
+      "source": "Montag",
+      "translation": "Lundi"
+    },
+    {
+      "key": "cell/16/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C1",
+      "source": "Dienstag",
+      "translation": "Mardi"
+    },
+    {
+      "key": "cell/16/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D1",
+      "source": "Mittwoch",
+      "translation": "Mercredi"
+    },
+    {
+      "key": "cell/16/0/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E1",
+      "source": "Donnerstag",
+      "translation": "Jeudi"
+    },
+    {
+      "key": "cell/16/0/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F1",
+      "source": "Freitag",
+      "translation": "Vendredi"
+    },
+    {
+      "key": "cell/16/0/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G1",
+      "source": "Samstag",
+      "translation": "Samedi"
+    },
+    {
+      "key": "cell/16/0/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H1",
+      "source": "Sonntag",
+      "translation": "Dimanche"
+    },
+    {
+      "key": "cell/16/0/8",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle I1",
+      "source": "Erledigt",
+      "translation": "Fait"
+    },
+    {
+      "key": "cell/16/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B2",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C2",
+      "source": "6×(2′ L / 2′ G)",
+      "translation": "6×(2′ C / 2′ M)"
+    },
+    {
+      "key": "cell/16/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D2",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/1/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E2",
+      "source": "6×(2′ L / 2′ G)",
+      "translation": "6×(2′ C / 2′ M)"
+    },
+    {
+      "key": "cell/16/1/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F2",
+      "source": "Kraft 20′",
+      "translation": "Renfo 20′"
+    },
+    {
+      "key": "cell/16/1/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G2",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/1/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H2",
+      "source": "Lauf/Geh 30′",
+      "translation": "Course/marche 30′"
+    },
+    {
+      "key": "cell/16/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B3",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C3",
+      "source": "5×(3′ L / 2′ G)",
+      "translation": "5×(3′ C / 2′ M)"
+    },
+    {
+      "key": "cell/16/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D3",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/2/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E3",
+      "source": "5×(3′ L / 2′ G)",
+      "translation": "5×(3′ C / 2′ M)"
+    },
+    {
+      "key": "cell/16/2/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F3",
+      "source": "Kraft 20′",
+      "translation": "Renfo 20′"
+    },
+    {
+      "key": "cell/16/2/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G3",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/2/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H3",
+      "source": "35′ locker",
+      "translation": "35′ footing"
+    },
+    {
+      "key": "cell/16/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B4",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/3/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C4",
+      "source": "4×(5′ L / 2′ G)",
+      "translation": "4×(5′ C / 2′ M)"
+    },
+    {
+      "key": "cell/16/3/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D4",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/3/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E4",
+      "source": "20′ locker",
+      "translation": "20′ footing"
+    },
+    {
+      "key": "cell/16/3/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F4",
+      "source": "Kraft 20′",
+      "translation": "Renfo 20′"
+    },
+    {
+      "key": "cell/16/3/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G4",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/3/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H4",
+      "source": "40′ Lauf/Geh",
+      "translation": "40′ course/marche"
+    },
+    {
+      "key": "cell/16/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B5",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C5",
+      "source": "20′ locker",
+      "translation": "20′ footing"
+    },
+    {
+      "key": "cell/16/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D5",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/4/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E5",
+      "source": "20′ locker",
+      "translation": "20′ footing"
+    },
+    {
+      "key": "cell/16/4/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F5",
+      "source": "Velo 30′",
+      "translation": "Vélo 30′"
+    },
+    {
+      "key": "cell/16/4/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G5",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/4/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H5",
+      "source": "30′ locker",
+      "translation": "30′ footing"
+    },
+    {
+      "key": "cell/16/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B6",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C6",
+      "source": "25′ locker",
+      "translation": "25′ footing"
+    },
+    {
+      "key": "cell/16/5/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D6",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/5/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E6",
+      "source": "6×1′ zügig",
+      "translation": "6×1′ rapide"
+    },
+    {
+      "key": "cell/16/5/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F6",
+      "source": "Kraft 25′",
+      "translation": "Renfo 25′"
+    },
+    {
+      "key": "cell/16/5/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G6",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/5/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H6",
+      "source": "45′ locker",
+      "translation": "45′ footing"
+    },
+    {
+      "key": "cell/16/6/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B7",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/6/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C7",
+      "source": "30′ locker",
+      "translation": "30′ footing"
+    },
+    {
+      "key": "cell/16/6/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D7",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/6/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E7",
+      "source": "5×2′ zügig",
+      "translation": "5×2′ rapide"
+    },
+    {
+      "key": "cell/16/6/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F7",
+      "source": "Kraft 25′",
+      "translation": "Renfo 25′"
+    },
+    {
+      "key": "cell/16/6/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G7",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/6/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H7",
+      "source": "50′ locker",
+      "translation": "50′ footing"
+    },
+    {
+      "key": "cell/16/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B8",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/7/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C8",
+      "source": "30′ locker",
+      "translation": "30′ footing"
+    },
+    {
+      "key": "cell/16/7/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D8",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/7/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E8",
+      "source": "4×3′ zügig",
+      "translation": "4×3′ rapide"
+    },
+    {
+      "key": "cell/16/7/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F8",
+      "source": "Velo 40′",
+      "translation": "Vélo 40′"
+    },
+    {
+      "key": "cell/16/7/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G8",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/7/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H8",
+      "source": "55′ locker",
+      "translation": "55′ footing"
+    },
+    {
+      "key": "cell/16/8/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B9",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/8/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C9",
+      "source": "25′ locker",
+      "translation": "25′ footing"
+    },
+    {
+      "key": "cell/16/8/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D9",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/8/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E9",
+      "source": "6×1′ zügig",
+      "translation": "6×1′ rapide"
+    },
+    {
+      "key": "cell/16/8/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F9",
+      "source": "Kraft 25′",
+      "translation": "Renfo 25′"
+    },
+    {
+      "key": "cell/16/8/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G9",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/8/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H9",
+      "source": "45′ locker",
+      "translation": "45′ footing"
+    },
+    {
+      "key": "cell/16/9/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B10",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/9/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C10",
+      "source": "35′ locker",
+      "translation": "35′ footing"
+    },
+    {
+      "key": "cell/16/9/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D10",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/9/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E10",
+      "source": "3×5′ zügig",
+      "translation": "3×5′ rapide"
+    },
+    {
+      "key": "cell/16/9/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F10",
+      "source": "Kraft 25′",
+      "translation": "Renfo 25′"
+    },
+    {
+      "key": "cell/16/9/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G10",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/9/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H10",
+      "source": "60′ locker",
+      "translation": "60′ footing"
+    },
+    {
+      "key": "cell/16/10/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle B11",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/10/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle C11",
+      "source": "30′ locker",
+      "translation": "30′ footing"
+    },
+    {
+      "key": "cell/16/10/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle D11",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/10/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle E11",
+      "source": "4×1′ zügig",
+      "translation": "4×1′ rapide"
+    },
+    {
+      "key": "cell/16/10/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle F11",
+      "source": "Ruhe",
+      "translation": "Repos"
+    },
+    {
+      "key": "cell/16/10/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle G11",
+      "source": "10′ locker",
+      "translation": "10′ footing"
+    },
+    {
+      "key": "cell/16/10/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Trainingsplan",
+      "info": "Tabellenzelle H11",
+      "source": "10 km – Ziel!",
+      "translation": "10 km – arrivée !"
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Hinweis Woche 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 5.2 pt #677184"
+      ],
+      "source": [
+        "Erholungswoche"
+      ],
+      "translation": [
+        "Récupération"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Hinweis Woche 8",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 5.2 pt #677184"
+      ],
+      "source": [
+        "Erholungswoche"
+      ],
+      "translation": [
+        "Récupération"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Legende Text Lauf/Geh oder locker laufen",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #1B2333"
+      ],
+      "source": [
+        "Lauf/Geh oder locker laufen"
+      ],
+      "translation": [
+        "Course/marche ou footing"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Legende Text Zügige Abschnitte",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #1B2333"
+      ],
+      "source": [
+        "Zügige Abschnitte"
+      ],
+      "translation": [
+        "Fractions rapides"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Legende Text Langer Lauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #1B2333"
+      ],
+      "source": [
+        "Langer Lauf"
+      ],
+      "translation": [
+        "Sortie longue"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Legende Text Kraft oder Velo",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #1B2333"
+      ],
+      "source": [
+        "Kraft oder Velo"
+      ],
+      "translation": [
+        "Renfo ou vélo"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Legende Text Ruhetag",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #1B2333"
+      ],
+      "source": [
+        "Ruhetag"
+      ],
+      "translation": [
+        "Repos"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Legende Text Ziellauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #1B2333"
+      ],
+      "source": [
+        "Ziellauf"
+      ],
+      "translation": [
+        "Course objectif"
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Abkürzungen",
+      "info": "Grafiktext",
+      "runs": [
+        "Fira Sans 8 pt #677184"
+      ],
+      "source": [
+        "L = laufen · G = gehen · ′ = Minuten"
+      ],
+      "translation": [
+        "C = courir · M = marcher · ′ = minutes"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Tipp 1",
+      "info": "Mengentext 85.6667×14 mm",
+      "runs": [
+        "Fira Sans 8 pt fett #14213D",
+        "Fira Sans 8 pt #677184"
+      ],
+      "source": [
+        "Locker: ",
+        "So langsam, dass Sie sich dabei noch unterhalten können."
+      ],
+      "translation": [
+        "Footing : ",
+        "Assez lent pour pouvoir encore discuter."
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Tipp 2",
+      "info": "Mengentext 85.6667×14 mm",
+      "runs": [
+        "Fira Sans 8 pt fett #14213D",
+        "Fira Sans 8 pt #677184"
+      ],
+      "source": [
+        "Zügig: ",
+        "Deutlich schneller, aber kontrolliert – danach 2′ gehen oder traben."
+      ],
+      "translation": [
+        "Rapide : ",
+        "Nettement plus vite, mais contrôlé – ensuite 2′ de marche ou de trot."
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Trainingsplan",
+      "object": "Tipp 3",
+      "info": "Mengentext 85.6667×14 mm",
+      "runs": [
+        "Fira Sans 8 pt fett #14213D",
+        "Fira Sans 8 pt #677184"
+      ],
+      "source": [
+        "Hören Sie auf Ihren Körper: ",
+        "Bei Schmerzen pausieren; bei gesundheitlichen Fragen vorher ärztlich abklären."
+      ],
+      "translation": [
+        "Écoutez votre corps : ",
+        "En cas de douleur, faites une pause ; en cas de doute sur votre santé, consultez d’abord un médecin."
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Trainingsplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Trainingsplan",
+      "translation": "Plan d’entraînement",
+      "info": "Seite, Tabelle (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Läufer im Wald",
+      "kind": "name",
+      "page": 1,
+      "source": "Läufer im Wald",
+      "translation": "Coureur en forêt",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Abdunkelung",
+      "kind": "name",
+      "page": 1,
+      "source": "Abdunkelung",
+      "translation": "Assombrissement",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Absender",
+      "kind": "name",
+      "page": 1,
+      "source": "Absender",
+      "translation": "Ligne club",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sous-titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zielfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Zielfeld",
+      "translation": "Cadre objectif",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Ziel Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Label",
+      "translation": "Libellé objectif",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Lauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Lauf",
+      "translation": "Objectif course",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Lauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Lauf",
+      "translation": "Ligne course",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ziel Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Datum",
+      "translation": "Objectif date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Datum",
+      "translation": "Ligne date",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ziel Zielzeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Zielzeit",
+      "translation": "Objectif chrono",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Zielzeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Zielzeit",
+      "translation": "Ligne chrono",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Kästchen Woche {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Kästchen Woche {}",
+      "translation": "Case semaine {}",
+      "info": "Namensmuster für 10 Objekte (Kästchen Woche 1 … Kästchen Woche 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Linie Woche {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Linie Woche {}",
+      "translation": "Ligne semaine {}",
+      "info": "Namensmuster für 10 Objekte (Linie Woche 1 … Linie Woche 10); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Hinweis Woche 4",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Woche 4",
+      "translation": "Remarque semaine 4",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hinweis Woche 8",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Woche 8",
+      "translation": "Remarque semaine 8",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Lauf/Geh oder locker laufen",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Lauf/Geh oder locker laufen",
+      "translation": "Légende course/marche ou footing",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Lauf/Geh oder locker laufen",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Lauf/Geh oder locker laufen",
+      "translation": "Texte légende course/marche ou footing",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Zügige Abschnitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Zügige Abschnitte",
+      "translation": "Légende fractions rapides",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Zügige Abschnitte",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Zügige Abschnitte",
+      "translation": "Texte légende fractions rapides",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Langer Lauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Langer Lauf",
+      "translation": "Légende sortie longue",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Langer Lauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Langer Lauf",
+      "translation": "Texte légende sortie longue",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Kraft oder Velo",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Kraft oder Velo",
+      "translation": "Légende renfo ou vélo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Kraft oder Velo",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Kraft oder Velo",
+      "translation": "Texte légende renfo ou vélo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Ruhetag",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Ruhetag",
+      "translation": "Légende repos",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Ruhetag",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Ruhetag",
+      "translation": "Texte légende repos",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende Ziellauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Ziellauf",
+      "translation": "Légende course objectif",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Legende Text Ziellauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Legende Text Ziellauf",
+      "translation": "Texte légende course objectif",
+      "info": "Text"
+    },
+    {
+      "key": "name/Abkürzungen",
+      "kind": "name",
+      "page": 1,
+      "source": "Abkürzungen",
+      "translation": "Abréviations",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Séparateur",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Tipp {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Tipp {}",
+      "translation": "Conseil {}",
+      "info": "Namensmuster für 3 Objekte (Tipp 1 … Tipp 3); {} = Nummer/Datum"
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 # Personalizzare
 
-TANGENTA si può adattare al proprio modo di lavorare: impostazioni nella finestra di dialogo Opzioni, barre degli strumenti personalizzate, scorciatoie personalizzate, la lingua dell'interfaccia e la dimensione di icone e barre.
+TANGENTA si può adattare al proprio modo di lavorare: impostazioni nella finestra di dialogo Opzioni, barre degli strumenti personalizzate, scorciatoie personalizzate, la lingua dell'interfaccia, uno schema colori chiaro o scuro e la dimensione di icone e barre.
 
 ## La finestra di dialogo Opzioni {#dlg-options}
+
+Ogni pagina della finestra di dialogo con tutti i campi è descritta nel capitolo [Opzioni nel dettaglio](20-optionen.md); `F1` e **?** portano lì.
 
 Aprire **Strumenti > Opzioni …** (`Ctrl+J`). A sinistra si trova un albero di pagine, a destra la pagina selezionata con un titolo blu. In basso ci sono i pulsanti OK, Annulla e Guida.
 
@@ -20,7 +22,7 @@ Impostazioni che valgono per il proprio lavoro con TANGENTA, indipendentemente d
 
 | Pagina | Contenuto |
 |---|---|
-| Generale | comportamento all'avvio, finestra di dialogo 'Nuovo documento', numero di livelli di annullamento, Lingua, centratura delle finestre di dialogo, ricerca di nuove versioni all'avvio |
+| Generale | comportamento all'avvio, finestra di dialogo 'Nuovo documento', numero di livelli di annullamento, Lingua, Schema colori (chiaro o scuro), centratura delle finestre di dialogo, ricerca di nuove versioni all'avvio |
 | Visualizzazione | descrizioni comandi, anteprima a schermo intero con bordo pagina, azione predefinita della rotellina del mouse (zoom o scorrimento) |
 | Modifica | vincolo dell'angolo (predefinito 15 gradi), modifica delle bitmap con doppio clic, comportamento delle nuove cornici SuperClip |
 | Aggancia agli oggetti | aggancio attivato e disattivato (`Alt+Z`), raggio di aggancio, indicatori, suggerimento a schermo, aggancio alla pagina, modalità di aggancio nodo, bordo e centro |
@@ -46,7 +48,7 @@ Impostazioni che appartengono al documento corrente.
 | Generale | riempimento delle curve aperte, modalità di visualizzazione, distanza di duplicazione |
 | Dimensioni pagina | dimensioni e orientamento, bordo pagina, risoluzione di rendering, abbondanza |
 | Layout | Pagina intera, Libro, Opuscolo, Biglietto a tenda, Piega laterale o Piega superiore, Piega parallela; pagine affiancate |
-| Etichetta | carta normale o foglio di etichette |
+| Etichetta | carta normale o foglio di etichette (vedere [Etichette](12-dateien.md#labels)) |
 | Sfondo | nessuno sfondo, colore pieno o bitmap |
 | Linee guida | mostrare e agganciare le linee guida, colori; sottopagine Orizzontale, Verticale, Linee guida (inclinate) e Predefiniti |
 | Griglia | griglia del documento, griglia delle linee di base, griglia pixel |
@@ -64,11 +66,33 @@ Impostazioni per l'intero programma.
 |---|---|
 | Stampa | stile di stampa predefinito, stampa solo della pagina corrente; sottopagina Compatibilità driver |
 | Effetti bitmap | metodo di anteprima per gli effetti bitmap, ultimi valori usati |
+| QR-fattura | creditore (conto e indirizzo) per la QR-fattura svizzera, valuta e lingua delle nuove QR-fatture (vedere [sotto](#dlg-options-qrbill)) |
 | Filtri | formati di immagine supportati; sottopagina Associa (associare tipi di file a TANGENTA, su Windows) |
 | Colore | colori spot (previsti) |
 | Ricerca immagini | chiavi API per gli archivi di immagini, con prova (vedere [Ricerca immagini](10-bildersuche.md)) |
 | IA | accessi IA, impostazione predefinita per "può modificare", percorso di Claude Code (vedere [Assistente IA](09-ki.md#dlg-ai-accounts)) |
 | Ricerca web | il servizio di ricerca dell'IA: SearXNG o Brave Search |
+
+### QR-fattura {#dlg-options-qrbill}
+
+La pagina **Globale > QR-fattura** contiene i dati di cui una QR-fattura svizzera ha bisogno su di sé in qualità di creditore. Valgono per ogni QR-fattura con **Creditore dalle opzioni** – quelle appena inserite e quelle da modelli come **Fattura e offerta (con sezione di pagamento QR)**. Come funziona la QR-fattura stessa è descritto in [QR-fattura svizzera](07-effekte.md#dlg-qrbill).
+
+| Campo | Contenuto |
+|---|---|
+| **Conto (IBAN o QR-IBAN):** | IBAN della Svizzera o del Liechtenstein, 21 caratteri; si digita con o senza spazi, all'uscita dal campo viene mostrato in blocchi di quattro |
+| **Nome:** | titolare del conto (ditta o nome), al massimo 70 caratteri |
+| **Via e numero civico:** | separati, come prescritto da novembre 2025 (indirizzo strutturato) |
+| **NPA e località:** | numero postale d'avviamento senza codice del paese (8000, non CH-8000), località al massimo 35 caratteri |
+| **Paese:** | codice di due lettere, ad es. CH, LI o DE (predefinito CH) |
+| **Valuta:** | CHF o EUR per le QR-fatture appena inserite |
+| **Lingua della sezione pagamento:** | **Lingua della pagina** oppure fissa tedesco, francese, italiano, inglese, romancio – per le QR-fatture appena inserite |
+
+TANGENTA verifica durante la digitazione con le stesse regole della QR-fattura: un campo errato o mancante riceve una cornice rossa e i motivi sono indicati sotto (ad esempio «La cifra di controllo dell’IBAN non è corretta»). «✔ Completo e valido» significa che tutto è a posto. Con un **QR-IBAN** compare un'indicazione: le fatture con questo conto richiedono un riferimento QR e la valuta CHF; per questo le nuove QR-fatture impostano subito il tipo di riferimento su riferimento QR.
+
+- I dati valgono solo dopo **OK**. Da quel momento tutte le QR-fatture con **Creditore dalle opzioni** si adeguano subito, anche nei documenti aperti.
+- Restano locali per il proprio utente. I documenti salvati ne contengono una copia, così un altro computer senza dati propri mostra la stessa fattura; se ne ha di propri, lì valgono questi.
+- Le QR-fatture esistenti mantengono valuta e lingua; queste due impostazioni predefinite valgono solo all'inserimento.
+- Anche il pulsante **Salva nelle opzioni** nella finestra di dialogo della QR-fattura compila questa pagina.
 
 ## Barre degli strumenti personalizzate {#dlg-customize-toolbars}
 
@@ -152,6 +176,23 @@ TANGENTA parla Deutsch, English, Français, Italiano, Español, Português e 简
 La stessa scelta si trova sotto **Strumenti > Opzioni > Area di lavoro > Generale** nel campo "Lingua (Language):".
 
 > **Suggerimento:** La lingua del controllo ortografico ne è indipendente. Si imposta sotto **Strumenti > Opzioni > Area di lavoro > Testo > Correzione rapida** nel campo "Lingua:".
+
+## Schema colori: chiaro o scuro {#color-scheme}
+
+TANGENTA può mostrare la sua interfaccia chiara (come finora) o scura. Lo schema scuro riposa gli occhi in condizioni di poca luce e fa risaltare maggiormente il disegno.
+
+1. Aprire **Strumenti > Opzioni > Area di lavoro > Generale**.
+2. Nel campo "Schema colori:" scegliere una delle possibilità:
+
+| Voce | Effetto |
+|---|---|
+| Come il sistema | segue l'impostazione del sistema operativo (in Windows: **Impostazioni > Personalizzazione > Colori > Scegli la modalità app predefinita**) e cambia di conseguenza quando la si modifica |
+| Chiaro | interfaccia chiara (predefinita) |
+| Scuro | menu, barre, finestre mobili, finestre di dialogo, guida e barre del titolo scuri; l'area intorno alla pagina diventa grigio scuro |
+
+3. Fare clic su OK. Lo schema colori cambia subito, senza riavvio.
+
+Nello schema scuro la pagina e tutto ciò che si disegna mantengono i loro colori reali: una pagina bianca resta bianca, le anteprime nelle finestre di dialogo mostrano il disegno come sulla carta. Nello schema scuro le icone vengono disegnate chiare, così da restare ben visibili sulle barre scure. In entrambi gli schemi il testo ha un contrasto sufficiente con il proprio sfondo (almeno 4.5:1).
 
 ## Dimensioni dell'interfaccia
 

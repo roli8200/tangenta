@@ -455,11 +455,8 @@ NodeId Editor::insertPageNumber(bool allPages, const CharFormat& format)
     auto text = std::make_unique<TextObject>(TextObject::Kind::Artistic);
     text->setPlainText(QString(QChar(TextObject::kPageNumberField)), format);
     text->setAlignment(TextParagraph::Align::Center);
-    // Wie neuer Text aus dem Textwerkzeug: schwarz gefüllt, ohne Kontur (sonst unsichtbar)
-    Style st;
-    st.fill = Fill::solid(Color(0, 0, 0));
-    st.stroke.reset();
-    text->setStyle(st);
+    // Wie neuer Text aus dem Textwerkzeug: schwarz bzw. in der Farbe des CI-Grundstils gefüllt, ohne Kontur
+    text->setStyle(newTextStyle());
     const QSizeF page = currentPage().size();
     const QRectF box = text->localPath().boundingRect();
     text->setTransform(QTransform::fromTranslate(page.width() / 2.0 - box.center().x(), page.height() - 10.0 - box.bottom()));
@@ -1250,7 +1247,7 @@ QMimeData* Editor::selectionMimeData() const
     // Mit Ids: beim Einfügen bekommen die Objekte neue, Verweise innerhalb der Auswahl (Text am Pfad, Klone,
     // Verbinder) zeigen dann auf die eingefügten Kopien (Transaction::relinkCopies)
     for (NodeId id : ids)
-        objects.append(serial::toJson(*m_doc->find(id)));
+        objects.append(placedPagesForClipboard(serial::toJson(*m_doc->find(id))));
     auto* mime = new QMimeData;
     mime->setData(clipboardMime(), QJsonDocument(objects).toJson(QJsonDocument::Compact));
     return mime;
@@ -1287,7 +1284,7 @@ void Editor::paste()
     QList<NodeId> pasted;
     Transaction tx(*m_doc, tr("Einfügen"));
     for (const QJsonValue& v : objects) {
-        std::unique_ptr<Node> node = serial::fromJson(v.toObject(), serial::Ids::Drop);
+        std::unique_ptr<Node> node = serial::fromJson(placedPagesFromClipboard(v.toObject()), serial::Ids::Drop);
         if (node && node_cast<DrawObject>(node.get()))
             pasted.append(tx.insert(layer, -1, std::move(node)));
     }
@@ -3150,6 +3147,8 @@ void Editor::ungroupSelection()
 
 void Editor::setSelectionFill(const Fill& fill)
 {
+    if (refuseCiFill(fill)) // CI verbietet fremde Farben (ROKA 07.12.)
+        return;
     const QList<NodeId> ids = topLevelSelection();
     if (ids.isEmpty()) {
         m_defaultStyle.fill = fill;
@@ -3529,6 +3528,24 @@ void Editor::setImagePixels(NodeId id, const QImage& pixels, const QString& labe
     tx.commit();
 }
 
+int Editor::setImageKeys(const QHash<NodeId, QString>& keys, const QString& label)
+{
+    QList<NodeId> ids;
+    for (auto it = keys.begin(); it != keys.end(); ++it) {
+        const auto* image = m_doc->findAs<ImageObject>(it.key());
+        if (image && !isLocked(it.key()) && !it.value().isEmpty() && it.value() != image->key() && imagepool::contains(it.value()))
+            ids << it.key();
+    }
+    if (ids.isEmpty())
+        return 0;
+    std::sort(ids.begin(), ids.end()); // feste Reihenfolge im Rückgängig-Schritt
+    Transaction tx(*m_doc, label);
+    for (NodeId id : std::as_const(ids))
+        tx.modify<ImageObject>(id, [&keys, id](ImageObject& o) { o.setKey(keys.value(id)); });
+    tx.commit();
+    return int(ids.size());
+}
+
 int Editor::pasteTableValues(NodeId id, const QList<QStringList>& rows, int row, int column)
 {
     const auto* table = m_doc->findAs<TableObject>(id);
@@ -3860,7 +3877,7 @@ bool usesStyles(const DrawObject& o)
             if (!p.style.isEmpty())
                 return true;
             for (const TextRun& r : p.runs)
-                if (!r.format.style.isEmpty())
+                if (!r.format.style.isEmpty() || !r.format.colorStyle.isEmpty())
                     return true;
         }
     return false;
@@ -3872,8 +3889,20 @@ StyleSheet Editor::styles() const
     return m_doc->styles();
 }
 
-void Editor::setPaletteColors(const QList<Color>& colors, const QString& label)
+void Editor::setPaletteColors(const QList<Color>& requested, const QString& label)
 {
+    // Gesperrte CI-Farben bleiben in der Palette (ROKA 07.12.)
+    QList<Color> colors = requested;
+    if (const ci::Link link = ciLink(); !link.isEmpty()) {
+        QStringList kept;
+        for (const ci::ResolvedElement& r : link.elements)
+            if (const std::optional<Color> c = r.element.color(); c && r.element.locked && !colors.contains(*c)) {
+                colors << *c;
+                kept << r.element.name;
+            }
+        if (!kept.isEmpty())
+            emit ciRefused(tr("«%1» ist gesperrt durch CI «%2» und bleibt in der Palette.").arg(kept.join(QStringLiteral("», «")), link.name));
+    }
     if (colors == m_doc->paletteColors())
         return;
     QJsonArray json;
@@ -3891,8 +3920,13 @@ void Editor::setPaletteColors(const QList<Color>& colors, const QString& label)
     tx.commit();
 }
 
-void Editor::setStyles(const StyleSheet& sheet, const QString& label)
+void Editor::setStyles(const StyleSheet& requested, const QString& label)
 {
+    // Gesperrte CI-Stile lassen sich nicht ändern oder löschen (ROKA 07.12.)
+    StyleSheet sheet = requested;
+    if (QString refused; enforceCiLocks(sheet, &refused))
+        emit ciRefused(refused);
+    sheet.syncColors(); // Stilfarben mit Farbstil folgen ihm (ROKA 08.12.)
     Transaction tx(*m_doc, label);
     const QJsonObject json = sheet.toJson();
     tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
@@ -3917,6 +3951,10 @@ void Editor::setStyles(const StyleSheet& sheet, const QString& label)
 
 bool Editor::defineStyleFromSelection(const QString& kind, const QString& name)
 {
+    if (QString by; isStyleCiLocked(kind, name, &by)) {
+        emit ciRefused(tr("Der Stil «%1» ist gesperrt durch CI «%2».").arg(name, by));
+        return false;
+    }
     const QList<const DrawObject*> selection = selectedObjects();
     if (selection.isEmpty() || name.trimmed().isEmpty())
         return false;
@@ -3957,6 +3995,12 @@ bool Editor::defineStyleFromSelection(const QString& kind, const QString& name)
 
 void Editor::defineColorStyle(const QString& name, const Color& color)
 {
+    if (QString by; isStyleCiLocked(QStringLiteral("color"), name, &by)) {
+        emit ciRefused(tr("Die Farbe «%1» ist gesperrt durch CI «%2».").arg(name, by));
+        return;
+    }
+    if (refuseCiColor(color))
+        return;
     StyleSheet sheet = styles();
     for (ColorStyle& c : sheet.colors)
         if (c.name == name) {
@@ -4004,6 +4048,10 @@ void Editor::renameStyle(const QString& kind, const QString& from, const QString
 {
     if (from == to || to.trimmed().isEmpty())
         return;
+    if (QString by; isStyleCiLocked(kind, from, &by)) {
+        emit ciRefused(tr("Der Stil «%1» ist gesperrt durch CI «%2».").arg(from, by));
+        return;
+    }
     StyleSheet sheet = styles();
     auto rename = [&](auto& list) {
         for (auto& s : list)
@@ -4016,8 +4064,10 @@ void Editor::renameStyle(const QString& kind, const QString& from, const QString
         rename(sheet.characters);
     else if (kind == QLatin1String("object"))
         rename(sheet.objects);
-    else
+    else {
         rename(sheet.colors);
+        sheet.renameColorReferences(from, to);
+    }
     Transaction tx(*m_doc, tr("Stil umbenennen"));
     const QJsonObject json = sheet.toJson();
     tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
@@ -4038,6 +4088,10 @@ void Editor::renameStyle(const QString& kind, const QString& from, const QString
 
 void Editor::deleteStyle(const QString& kind, const QString& name)
 {
+    if (QString by; isStyleCiLocked(kind, name, &by)) {
+        emit ciRefused(tr("Der Stil «%1» ist gesperrt durch CI «%2».").arg(name, by));
+        return;
+    }
     StyleSheet sheet = styles();
     auto drop = [&](auto& list) {
         list.erase(std::remove_if(list.begin(), list.end(), [&](const auto& s) { return s.name == name; }), list.end());
@@ -4048,8 +4102,10 @@ void Editor::deleteStyle(const QString& kind, const QString& name)
         drop(sheet.characters);
     else if (kind == QLatin1String("object"))
         drop(sheet.objects);
-    else
+    else {
         drop(sheet.colors);
+        sheet.renameColorReferences(name, QString()); // Stile behalten den Wert
+    }
     Transaction tx(*m_doc, tr("Stil löschen"));
     const QJsonObject json = sheet.toJson();
     tx.modify<Page>(m_doc->masterPage().id(), [&json](Page& p) {
@@ -4255,7 +4311,7 @@ void Editor::convertSelectionToCurves()
 void Editor::setObjectFill(NodeId id, const Fill& fill, const QString& label)
 {
     const DrawObject* o = m_doc->findAs<DrawObject>(id);
-    if (!o || o->style().fill == fill)
+    if (!o || o->style().fill == fill || refuseCiFill(fill))
         return;
     Transaction tx(*m_doc, label);
     tx.modifySubtree<DrawObject>(id, [&fill](DrawObject& obj) {
@@ -4274,6 +4330,8 @@ QSizeF Editor::selectionLocalSize() const
 
 void Editor::setSelectionStroke(std::optional<Color> color)
 {
+    if (refuseCiColor(color))
+        return;
     const QList<NodeId> ids = topLevelSelection();
     if (ids.isEmpty()) {
         m_defaultStyle.stroke = color;
@@ -4401,19 +4459,49 @@ void Editor::deletePage(int index)
     setCurrentPageIndex(std::min(index, m_doc->pageCount() - 1));
 }
 
+namespace {
+
+// Seite auf eine neue Grösse; Objekte und Hilfslinien um shift verschieben
+void resizePageIn(Transaction& tx, const Page& page, const QSizeF& size, const QPointF& shift)
+{
+    tx.modify<Page>(page.id(), [&](Page& p) {
+        p.setSize(size);
+        for (Guide& g : p.guides())
+            g.anchor += shift;
+    });
+    if (shift.isNull())
+        return;
+    for (int l = 0; l < page.childCount(); ++l) {
+        const Node* layer = page.child(l);
+        for (int i = 0; i < layer->childCount(); ++i) {
+            if (node_cast<DrawObject>(layer->child(i)))
+                tx.modifySubtree<DrawObject>(layer->child(i)->id(), [&shift](DrawObject& o) { o.applyTransform(xform::translation(shift)); });
+        }
+    }
+}
+
+} // namespace
+
 void Editor::setPageSize(const QSizeF& size, bool allPages)
 {
+    if (refuseCiPage())
+        return;
     Transaction tx(*m_doc, tr("Seitengrösse"));
-    auto resize = [&size](Page& p) { p.setSize(size); };
+    // Wie im klassischen Vorbild wächst bzw. schrumpft die Seite nach allen Seiten gleich: der Inhalt bleibt in der Mitte
+    // (ROKA 14.12.2026, Kalender: vorher blieb er oben links)
+    auto resize = [&](const Page& page) {
+        const QSizeF old = page.size();
+        resizePageIn(tx, page, size, QPointF((size.width() - old.width()) / 2, (size.height() - old.height()) / 2));
+    };
     // Eine Seite hat in jeder Sprache dieselbe Grösse
     auto resizeEverywhere = [&](const Page& page) {
         const Page& original = m_doc->originalOf(page);
-        tx.modify<Page>(original.id(), resize);
+        resize(original);
         for (const Page* v : m_doc->variants(original.id()))
-            tx.modify<Page>(v->id(), resize);
+            resize(*v);
     };
     if (allPages) {
-        tx.modify<Page>(m_doc->masterPage().id(), resize);
+        resize(m_doc->masterPage());
         for (int i = 0; i < m_doc->pageCount(); ++i)
             resizeEverywhere(m_doc->page(i));
     } else {
@@ -4633,7 +4721,7 @@ bool Editor::isPageLandscape(int index) const
 
 void Editor::setPageOrientation(int index, bool landscape)
 {
-    if (index < 0 || index >= m_doc->pageCount() || isPageLandscape(index) == landscape)
+    if (index < 0 || index >= m_doc->pageCount() || isPageLandscape(index) == landscape || refuseCiPage())
         return;
     const QSizeF s = m_doc->page(index).size();
     if (std::abs(s.width() - s.height()) < 1e-9)
@@ -4687,27 +4775,11 @@ bool Editor::moveObjectsToPage(const QList<NodeId>& ids, int pageIndex, const QP
 
 void Editor::resizePage(int index, const QRectF& area)
 {
-    if (index < 0 || index >= m_doc->pageCount() || area.width() < 1.0 || area.height() < 1.0)
+    if (index < 0 || index >= m_doc->pageCount() || area.width() < 1.0 || area.height() < 1.0 || refuseCiPage())
         return;
     const QPointF shift = -area.topLeft();
     Transaction tx(*m_doc, tr("Seitengrösse"));
-    auto resize = [&](const Page& page) {
-        tx.modify<Page>(page.id(), [&](Page& p) {
-            p.setSize(area.size());
-            for (Guide& g : p.guides())
-                g.anchor += shift;
-        });
-        if (shift.isNull())
-            return;
-        for (int l = 0; l < page.childCount(); ++l) {
-            const Node* layer = page.child(l);
-            for (int i = 0; i < layer->childCount(); ++i) {
-                if (node_cast<DrawObject>(layer->child(i)))
-                    tx.modifySubtree<DrawObject>(layer->child(i)->id(),
-                                                 [&shift](DrawObject& o) { o.applyTransform(xform::translation(shift)); });
-            }
-        }
-    };
+    auto resize = [&](const Page& page) { resizePageIn(tx, page, area.size(), shift); };
     if (m_pageSizeForAllPages) {
         resize(m_doc->masterPage());
         for (int i = 0; i < m_doc->pageCount(); ++i)

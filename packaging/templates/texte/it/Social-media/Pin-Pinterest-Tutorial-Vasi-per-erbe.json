@@ -1,0 +1,652 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "K:/Claude/vektoreditor/packaging/templates/de/Social-Media/Pinterest-Pin-Anleitung.vte",
+  "sourceHash": "9aed87d11602d425",
+  "language": "it",
+  "title": {
+    "source": "Pinterest-Pin – Anleitung Kräutertöpfe",
+    "translation": "Pin Pinterest – Tutorial vasi per erbe"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Schritte Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 15 pt fett Sperrung 100 #ffffff"
+      ],
+      "source": [
+        "SCHRITTE"
+      ],
+      "translation": [
+        "PASSAGGI"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Etikett Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 19.5 pt fett Sperrung 220 #ffffff"
+      ],
+      "source": [
+        "DIY-ANLEITUNG"
+      ],
+      "translation": [
+        "FAI DA TE"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Architects Daughter 84 pt #3b2a22"
+      ],
+      "source": [
+        "Kräutertöpfe"
+      ],
+      "translation": [
+        "Dipingere"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Titel Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Architects Daughter 84 pt #c4693f"
+      ],
+      "source": [
+        "bemalen"
+      ],
+      "translation": [
+        "vasi per erbe"
+      ],
+      "scale": 0.92
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Einleitung",
+      "info": "Mengentext 222.25×39.6875 mm",
+      "runs": [
+        "Work Sans 21.75 pt #3b2a22"
+      ],
+      "source": [
+        "Aus schlichten Terrakottatöpfen werden in einem Nachmittag hübsche Kräutertöpfe für Küche und Balkon."
+      ],
+      "translation": [
+        "In un pomeriggio, semplici vasi di terracotta diventano graziosi vasi per erbe da cucina e balcone."
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Infozeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 21 pt fett #c4693f"
+      ],
+      "source": [
+        "2 Stunden  ·  einfach  ·  ab CHF 15.–"
+      ],
+      "translation": [
+        "2 ore  ·  facile  ·  da CHF 15.–"
+      ]
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titelpin",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 19.5 pt #5e7352"
+      ],
+      "source": [
+        "farbwerk-blog.ch"
+      ],
+      "translation": [
+        "blog-colori.ch"
+      ],
+      "style": "Webadresse"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Architects Daughter 63 pt #c4693f"
+      ],
+      "source": [
+        "So geht’s"
+      ],
+      "translation": [
+        "Ecco come"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Dachzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 16.5 pt fett Sperrung 120 #3b2a22"
+      ],
+      "source": [
+        "KRÄUTERTÖPFE BEMALEN"
+      ],
+      "translation": [
+        "VASI PER ERBE DIPINTI"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 19.5 pt #5e7352"
+      ],
+      "source": [
+        "DIY-Anleitung in 4 Schritten"
+      ],
+      "translation": [
+        "Fai da te in 4 passaggi"
+      ],
+      "style": "Webadresse"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Material",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 19.5 pt fett #5e7352",
+        "Work Sans 19.5 pt #3b2a22"
+      ],
+      "source": [
+        "Material:  ",
+        "Terrakottatopf, Acrylfarben, Pinsel, Klarlack"
+      ],
+      "translation": [
+        "Materiale:  ",
+        "vaso di terracotta, acrilici, pennelli, vernice"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 27 pt fett #3b2a22"
+      ],
+      "source": [
+        "Topf vorbereiten"
+      ],
+      "translation": [
+        "Preparare il vaso"
+      ],
+      "style": "Schritt Titel"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Text",
+      "info": "Mengentext 121.708×50.2708 mm",
+      "runs": [
+        "Work Sans 19.5 pt #3b2a22"
+      ],
+      "source": [
+        "Den Topf mit einem feuchten Schwamm abwischen und gut trocknen lassen."
+      ],
+      "translation": [
+        "Pulire il vaso con una spugna umida e lasciarlo asciugare bene."
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 27 pt fett #3b2a22"
+      ],
+      "source": [
+        "Grundfarbe auftragen"
+      ],
+      "translation": [
+        "Stendere il fondo"
+      ],
+      "style": "Schritt Titel"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Text",
+      "info": "Mengentext 121.708×50.2708 mm",
+      "runs": [
+        "Work Sans 19.5 pt #3b2a22"
+      ],
+      "source": [
+        "Weisse Acrylfarbe mit dem breiten Pinsel auftragen. Zwei dünne Schichten decken besser."
+      ],
+      "translation": [
+        "Stendere l’acrilico bianco con il pennello largo. Due strati sottili coprono meglio."
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 27 pt fett #3b2a22"
+      ],
+      "source": [
+        "Muster malen"
+      ],
+      "translation": [
+        "Dipingere il motivo"
+      ],
+      "style": "Schritt Titel"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Text",
+      "info": "Mengentext 121.708×50.2708 mm",
+      "runs": [
+        "Work Sans 19.5 pt #3b2a22"
+      ],
+      "source": [
+        "Das Muster mit Bleistift vorzeichnen, dann mit dem feinen Pinsel Blätter, Punkte oder Streifen malen."
+      ],
+      "translation": [
+        "Abbozzare il motivo a matita, poi dipingere foglie, puntini o righe con il pennello fine."
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 27 pt fett #3b2a22"
+      ],
+      "source": [
+        "Bepflanzen"
+      ],
+      "translation": [
+        "Piantare"
+      ],
+      "style": "Schritt Titel"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Schritt Text",
+      "info": "Mengentext 121.708×50.2708 mm",
+      "runs": [
+        "Work Sans 19.5 pt #3b2a22"
+      ],
+      "source": [
+        "Nach einem Tag mit Klarlack versiegeln, Erde einfüllen und die Kräuter einsetzen."
+      ],
+      "translation": [
+        "Dopo un giorno sigillare con vernice trasparente, riempire di terra e piantare le erbe."
+      ],
+      "style": "Schritt Text"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Schritt-Pin",
+      "object": "Webadresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Work Sans 19.5 pt #5e7352"
+      ],
+      "source": [
+        "Mehr Ideen auf farbwerk-blog.ch"
+      ],
+      "translation": [
+        "Altre idee su blog-colori.ch"
+      ],
+      "style": "Webadresse"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titelpin",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelpin",
+      "translation": "Pin titolo",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Foto",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto",
+      "translation": "Foto",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Papierkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Papierkante",
+      "translation": "Bordo di carta",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Schritte Kreis",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritte Kreis",
+      "translation": "Cerchio passaggi",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schritte Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritte Ring",
+      "translation": "Anello passaggi",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Schrittzahl",
+      "kind": "name",
+      "page": 1,
+      "source": "Schrittzahl",
+      "translation": "Numero di passaggi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schritte Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Schritte Text",
+      "translation": "Testo passaggi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Etikett",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett",
+      "translation": "Etichetta",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Etikett Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Etikett Text",
+      "translation": "Testo etichetta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Titel Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Zeile 2",
+      "translation": "Titolo riga 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Blatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Blatt",
+      "translation": "Foglia",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Rechteck, Kurve (4×)"
+    },
+    {
+      "key": "name/Infozeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Infozeile",
+      "translation": "Riga informazioni",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webadresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Webadresse",
+      "translation": "Indirizzo web",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Schritt-Pin",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt-Pin",
+      "translation": "Pin passaggi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Dachzeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Dachzeile",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wellenlinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Wellenlinie",
+      "translation": "Linea ondulata",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Materialfeld",
+      "kind": "name",
+      "page": 2,
+      "source": "Materialfeld",
+      "translation": "Riquadro materiale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Material",
+      "kind": "name",
+      "page": 2,
+      "source": "Material",
+      "translation": "Materiale",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Schritt",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Schritt",
+      "translation": "Foto passaggio",
+      "info": "SuperClip, Bild (8×)"
+    },
+    {
+      "key": "name/Foto Schritt Rahmen",
+      "kind": "name",
+      "page": 2,
+      "source": "Foto Schritt Rahmen",
+      "translation": "Cornice foto passaggio",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Nummer Kreis",
+      "kind": "name",
+      "page": 2,
+      "source": "Nummer Kreis",
+      "translation": "Cerchio numero",
+      "info": "Ellipse (4×)"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Nummer",
+      "translation": "Numero",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Schritt Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt Titel",
+      "translation": "Titolo passaggio",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Schritt Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Schritt Text",
+      "translation": "Testo passaggio",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "style/paragraph/Webadresse",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Webadresse",
+      "translation": "Indirizzo web"
+    },
+    {
+      "key": "style/paragraph/Nummer",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Nummer",
+      "translation": "Numero"
+    },
+    {
+      "key": "style/paragraph/Schritt Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Schritt Titel",
+      "translation": "Titolo passaggio"
+    },
+    {
+      "key": "style/paragraph/Schritt Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Schritt Text",
+      "translation": "Testo passaggio"
+    }
+  ]
+}

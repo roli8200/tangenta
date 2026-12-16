@@ -1,0 +1,1191 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Flyer-Fahrschule.vte",
+ "sourceHash": "b328420bef8cd7d6",
+ "language": "it",
+ "title": {
+  "source": "Flyer – Fahrschule",
+  "translation": "Volantino – Scuola guida"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Buchstabe L",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 15 pt fett #ffffff"
+   ],
+   "source": [
+    "L"
+   ],
+   "translation": [
+    "L"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Firmenname",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 11 pt fett #1e2422"
+   ],
+   "source": [
+    "Fahrschule Lenz"
+   ],
+   "translation": [
+    "Scuola guida Bianchi"
+   ],
+   "scale": 0.86
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Schlagzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 25 pt fett #ffffff"
+   ],
+   "source": [
+    "Sicher ans Steuer."
+   ],
+   "translation": [
+    "Al volante sicuri."
+   ],
+   "style": "Schlagzeile"
+  },
+  {
+   "key": "text/10/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Unterzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 10 pt #ffffff"
+   ],
+   "source": [
+    "Dein Weg zum Führerausweis – Schritt für Schritt."
+   ],
+   "translation": [
+    "Verso la licenza di condurre, passo dopo passo."
+   ],
+   "style": "Unterzeile"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Punkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Fahrstunden mit Schalt- oder Automatikauto"
+   ],
+   "translation": [
+    "Lezioni con auto manuale o automatica"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Punkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Verkehrskundeunterricht (VKU) jeden Monat"
+   ],
+   "translation": [
+    "Corso di teoria della circolazione ogni mese"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Punkt",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 9.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Begleitung bis zur praktischen Prüfung"
+   ],
+   "translation": [
+    "Accompagnamento fino all’esame pratico"
+   ],
+   "style": "Punkt"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Telefon",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 13 pt fett #ffffff"
+   ],
+   "source": [
+    "031 555 82 40"
+   ],
+   "translation": [
+    "091 555 82 40"
+   ],
+   "style": "Band gross"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Adresse",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt #ffffff"
+   ],
+   "source": [
+    "fahrschule-lenz.ch · Bahnhofstrasse 21, 3110 Münsingen"
+   ],
+   "translation": [
+    "scuolaguida-bianchi.ch · Via Stazione 21, 6500 Bellinzona"
+   ],
+   "style": "Band klein"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 18 pt fett #ffffff"
+   ],
+   "source": [
+    "Pakete und Preise"
+   ],
+   "translation": [
+    "Pacchetti e prezzi"
+   ]
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt fett #23a455"
+   ],
+   "source": [
+    "Start"
+   ],
+   "translation": [
+    "Base"
+   ],
+   "style": "Paket Titel"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "10 Fahrstunden"
+   ],
+   "translation": [
+    "10 lezioni"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/45/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "à 45 Minuten"
+   ],
+   "translation": [
+    "da 45 minuti"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/45/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "Persönlicher Lernplan"
+   ],
+   "translation": [
+    "Piano di studio personale"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12.5 pt fett #1e2422"
+   ],
+   "source": [
+    "CHF 850.–"
+   ],
+   "translation": [
+    "CHF 850.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt fett #ffffff"
+   ],
+   "source": [
+    "Plus"
+   ],
+   "translation": [
+    "Plus"
+   ],
+   "style": "Paket Titel"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #ffffff"
+   ],
+   "source": [
+    "15 Fahrstunden"
+   ],
+   "translation": [
+    "15 lezioni"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/51/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #ffffff"
+   ],
+   "source": [
+    "à 45 Minuten"
+   ],
+   "translation": [
+    "da 45 minuti"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/51/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #ffffff"
+   ],
+   "source": [
+    "VKU inklusive"
+   ],
+   "translation": [
+    "Teoria inclusa"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12.5 pt fett #ffffff"
+   ],
+   "source": [
+    "CHF 1'390.–"
+   ],
+   "translation": [
+    "CHF 1'390.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12 pt fett #23a455"
+   ],
+   "source": [
+    "Komplett"
+   ],
+   "translation": [
+    "Completo"
+   ],
+   "style": "Paket Titel"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "20 Fahrstunden"
+   ],
+   "translation": [
+    "20 lezioni"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/57/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "à 45 Minuten"
+   ],
+   "translation": [
+    "da 45 minuti"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/57/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "VKU inklusive"
+   ],
+   "translation": [
+    "Teoria inclusa"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/57/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Text",
+   "info": "Mengentext 33×26 mm",
+   "runs": [
+    "Poppins 7.6 pt #1e2422"
+   ],
+   "source": [
+    "Prüfungsfahrt"
+   ],
+   "translation": [
+    "Corsa d’esame"
+   ],
+   "style": "Paket Text"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Paket Preis",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 12.5 pt fett #1e2422"
+   ],
+   "source": [
+    "CHF 1'890.–"
+   ],
+   "translation": [
+    "CHF 1'890.–"
+   ],
+   "style": "Paket Preis"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 6.8 pt fett #ffffff"
+   ],
+   "source": [
+    "beliebt"
+   ],
+   "translation": [
+    "popolare"
+   ]
+  },
+  {
+   "key": "text/63/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Rubrik Einzelpreise",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 13 pt fett #1e2422"
+   ],
+   "source": [
+    "Einzelpreise"
+   ],
+   "translation": [
+    "Prezzi singoli"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preisliste",
+   "info": "Mengentext 128×30 mm",
+   "runs": [
+    "Poppins 8.6 pt #1e2422"
+   ],
+   "source": [
+    "Fahrstunde 45 Min.\tCHF 85.–"
+   ],
+   "translation": [
+    "Lezione di guida 45 min\tCHF 85.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/64/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preisliste",
+   "info": "Mengentext 128×30 mm",
+   "runs": [
+    "Poppins 8.6 pt #1e2422"
+   ],
+   "source": [
+    "Doppellektion 90 Min.\tCHF 165.–"
+   ],
+   "translation": [
+    "Lezione doppia 90 min\tCHF 165.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/64/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preisliste",
+   "info": "Mengentext 128×30 mm",
+   "runs": [
+    "Poppins 8.6 pt #1e2422"
+   ],
+   "source": [
+    "Verkehrskundeunterricht 4 × 2 Std.\tCHF 240.–"
+   ],
+   "translation": [
+    "Teoria della circolazione 4 × 2 ore\tCHF 240.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/64/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Preisliste",
+   "info": "Mengentext 128×30 mm",
+   "runs": [
+    "Poppins 8.6 pt #1e2422"
+   ],
+   "source": [
+    "Prüfungsfahrt mit Begleitung\tCHF 160.–"
+   ],
+   "translation": [
+    "Esame pratico con accompagnamento\tCHF 160.–"
+   ],
+   "style": "Preiszeile",
+   "note": "Tabulatoren (\\t) beibehalten"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 10.5 pt fett #1e2422"
+   ],
+   "source": [
+    "Marco Lenz"
+   ],
+   "translation": [
+    "Marco Bianchi"
+   ],
+   "style": "Name"
+  },
+  {
+   "key": "text/69/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Funktion",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8 pt #5f6b66"
+   ],
+   "source": [
+    "Fahrlehrer mit eidg. Fachausweis"
+   ],
+   "translation": [
+    "Maestro conducente con attestato federale"
+   ],
+   "style": "Funktion"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Zitat",
+   "info": "Mengentext 96×16 mm",
+   "runs": [
+    "Poppins 8.4 pt kursiv #1e2422"
+   ],
+   "source": [
+    "«Mit Geduld, Humor und klaren Tipps macht Fahren lernen Freude.»"
+   ],
+   "translation": [
+    "«Con pazienza, umorismo e consigli chiari imparare a guidare è un piacere.»"
+   ],
+   "style": "Zitat"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Aufruf",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 13 pt fett #ffffff"
+   ],
+   "source": [
+    "Jetzt anmelden"
+   ],
+   "translation": [
+    "Iscriviti ora"
+   ],
+   "style": "Band gross"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt #ffffff"
+   ],
+   "source": [
+    "031 555 82 40 · info@fahrschule-lenz.ch"
+   ],
+   "translation": [
+    "091 555 82 40 · info@scuolaguida-bianchi.ch"
+   ],
+   "style": "Band klein"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Hinweis Buchung",
+   "info": "Grafiktext",
+   "runs": [
+    "Poppins 8.5 pt #ffffff"
+   ],
+   "source": [
+    "Erste Fahrstunde online buchen"
+   ],
+   "translation": [
+    "Prenota online la prima lezione"
+   ],
+   "style": "Band klein"
+  },
+  {
+   "key": "qr/88/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Anmeldung",
+   "info": "QR-Code (url): url",
+   "source": "https://fahrschule-lenz.ch/anmeldung",
+   "translation": "https://scuolaguida-bianchi.ch/iscrizione"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Grafica",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Fahrschulauto am Pass",
+   "kind": "name",
+   "page": 1,
+   "source": "Fahrschulauto am Pass",
+   "translation": "Auto della scuola guida al passo",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Logofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Logofeld",
+   "translation": "Campo logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Lernschild",
+   "kind": "name",
+   "page": 1,
+   "source": "Lernschild",
+   "translation": "Targa L",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Buchstabe L",
+   "kind": "name",
+   "page": 1,
+   "source": "Buchstabe L",
+   "translation": "Lettera L",
+   "info": "Text"
+  },
+  {
+   "key": "name/Firmenname",
+   "kind": "name",
+   "page": 1,
+   "source": "Firmenname",
+   "translation": "Nome dell’azienda",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schlagzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeile",
+   "translation": "Titolo principale",
+   "info": "Text"
+  },
+  {
+   "key": "name/Unterzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Unterzeile",
+   "translation": "Sottotitolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Häkchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Häkchen",
+   "translation": "Spunta",
+   "info": "Gruppe (3×)"
+  },
+  {
+   "key": "name/Kreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Kreis",
+   "translation": "Cerchio",
+   "info": "Ellipse (3×)"
+  },
+  {
+   "key": "name/Haken",
+   "kind": "name",
+   "page": 1,
+   "source": "Haken",
+   "translation": "Segno di spunta",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Strasse",
+   "kind": "name",
+   "page": 1,
+   "source": "Strasse",
+   "translation": "Strada",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Asphalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Asphalt",
+   "translation": "Asfalto",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Randlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Randlinie",
+   "translation": "Linea di margine",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Leitlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitlinie",
+   "translation": "Linea di mezzeria",
+   "info": "Rechteck (20×)"
+  },
+  {
+   "key": "name/Telefon",
+   "kind": "name",
+   "page": 1,
+   "source": "Telefon",
+   "translation": "Telefono",
+   "info": "Text"
+  },
+  {
+   "key": "name/Adresse",
+   "kind": "name",
+   "page": 1,
+   "source": "Adresse",
+   "translation": "Indirizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Kopfband",
+   "kind": "name",
+   "page": 2,
+   "source": "Kopfband",
+   "translation": "Fascia superiore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Paket Start",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Start",
+   "translation": "Pacchetto base",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Karte",
+   "kind": "name",
+   "page": 2,
+   "source": "Karte",
+   "translation": "Scheda",
+   "info": "Rechteck (3×)"
+  },
+  {
+   "key": "name/Paket Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Titel",
+   "translation": "Titolo pacchetto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Paket Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Text",
+   "translation": "Testo pacchetto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 2,
+   "source": "Linie",
+   "translation": "Linea",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Paket Preis",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Preis",
+   "translation": "Prezzo pacchetto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Paket Plus",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Plus",
+   "translation": "Pacchetto plus",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Paket Komplett",
+   "kind": "name",
+   "page": 2,
+   "source": "Paket Komplett",
+   "translation": "Pacchetto completo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Hinweisfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweisfeld",
+   "translation": "Campo nota",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis",
+   "translation": "Nota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einzelpreise",
+   "kind": "name",
+   "page": 2,
+   "source": "Rubrik Einzelpreise",
+   "translation": "Rubrica prezzi singoli",
+   "info": "Text"
+  },
+  {
+   "key": "name/Preisliste",
+   "kind": "name",
+   "page": 2,
+   "source": "Preisliste",
+   "translation": "Listino prezzi",
+   "info": "Text"
+  },
+  {
+   "key": "name/Fahrlehrer",
+   "kind": "name",
+   "page": 2,
+   "source": "Fahrlehrer",
+   "translation": "Maestro conducente",
+   "info": "SuperClip, Bild (2×)"
+  },
+  {
+   "key": "name/Fahrlehrer Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Fahrlehrer Rahmen",
+   "translation": "Cornice maestro conducente",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 2,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Funktion",
+   "kind": "name",
+   "page": 2,
+   "source": "Funktion",
+   "translation": "Funzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zitat",
+   "kind": "name",
+   "page": 2,
+   "source": "Zitat",
+   "translation": "Citazione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Strasse Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Strasse Rückseite",
+   "translation": "Strada retro",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Aufruf",
+   "kind": "name",
+   "page": 2,
+   "source": "Aufruf",
+   "translation": "Invito",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contatto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis Buchung",
+   "kind": "name",
+   "page": 2,
+   "source": "Hinweis Buchung",
+   "translation": "Nota prenotazione",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Feld",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Feld",
+   "translation": "Campo QR",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/QR-Code Anmeldung",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Anmeldung",
+   "translation": "Codice QR iscrizione",
+   "info": "QR-Code"
+  },
+  {
+   "key": "style/paragraph/Schlagzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Schlagzeile",
+   "translation": "Titolo principale"
+  },
+  {
+   "key": "style/paragraph/Unterzeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Unterzeile",
+   "translation": "Sottotitolo"
+  },
+  {
+   "key": "style/paragraph/Punkt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Punkt",
+   "translation": "Punto"
+  },
+  {
+   "key": "style/paragraph/Band gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Band gross",
+   "translation": "Fascia grande"
+  },
+  {
+   "key": "style/paragraph/Band klein",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Band klein",
+   "translation": "Fascia piccola"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Paket Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Paket Titel",
+   "translation": "Titolo pacchetto"
+  },
+  {
+   "key": "style/paragraph/Paket Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Paket Text",
+   "translation": "Testo pacchetto"
+  },
+  {
+   "key": "style/paragraph/Paket Preis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Paket Preis",
+   "translation": "Prezzo pacchetto"
+  },
+  {
+   "key": "style/paragraph/Preiszeile",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Preiszeile",
+   "translation": "Riga prezzo"
+  },
+  {
+   "key": "style/paragraph/Name",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Name",
+   "translation": "Nome"
+  },
+  {
+   "key": "style/paragraph/Funktion",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Funktion",
+   "translation": "Funzione"
+  },
+  {
+   "key": "style/paragraph/Zitat",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zitat",
+   "translation": "Citazione"
+  }
+ ]
+}

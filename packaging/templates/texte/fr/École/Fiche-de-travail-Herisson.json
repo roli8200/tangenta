@@ -1,0 +1,936 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Schule/Arbeitsblatt-Igel.vte",
+  "sourceHash": "661e784824ff413d",
+  "language": "fr",
+  "title": {
+    "source": "Arbeitsblatt Primarschule (Igel)",
+    "translation": "Fiche de travail primaire (hérisson)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Fach",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6E675F"
+      ],
+      "source": [
+        "NMG · Tiere im Herbst · 3./4. Klasse"
+      ],
+      "translation": [
+        "Sciences de la nature · Les animaux en automne · 5H–6H"
+      ]
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6E675F"
+      ],
+      "source": [
+        "Name"
+      ],
+      "translation": [
+        "Nom"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 9.5 pt #6E675F"
+      ],
+      "source": [
+        "Datum"
+      ],
+      "translation": [
+        "Date"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 32 pt #E07A2F"
+      ],
+      "source": [
+        "Der Igel"
+      ],
+      "translation": [
+        "Le hérisson"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lesetext",
+      "info": "Mengentext 108×58 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11 pt #2E2A26"
+      ],
+      "source": [
+        "Der Igel ist ein kleines Säugetier. Auf seinem Rücken trägt er etwa 7000 Stacheln. Wenn er Angst hat, rollt er sich zu einer stacheligen Kugel zusammen. Tagsüber schläft der Igel in einem Versteck. Erst in der Dämmerung und nachts geht er auf Futtersuche. Er frisst vor allem Käfer, Regenwürmer, Raupen und Schnecken. Im Herbst frisst er sich ein dickes Fettpolster an. Von November bis März hält er in einem Laubhaufen Winterschlaf."
+      ],
+      "translation": [
+        "Le hérisson est un petit mammifère. Sur son dos, il porte environ 7000 piquants. Quand il a peur, il se roule en boule. Le jour, le hérisson dort dans une cachette. Il part chercher sa nourriture au crépuscule et la nuit. Il mange surtout des scarabées, des vers de terre, des chenilles et des escargots. En automne, il mange beaucoup et fait des réserves de graisse. De novembre à mars, il hiberne dans un tas de feuilles."
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Aufgabe 1 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2E2A26"
+      ],
+      "source": [
+        "Setze die richtigen Wörter ein."
+      ],
+      "translation": [
+        "Complète avec les bons mots."
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Stacheln",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Stacheln"
+      ],
+      "translation": [
+        "piquants"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort nachts",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "nachts"
+      ],
+      "translation": [
+        "la nuit"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Fettpolster",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Fettpolster"
+      ],
+      "translation": [
+        "graisse"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Laubhaufen",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Laubhaufen"
+      ],
+      "translation": [
+        "tas de feuilles"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Wort Käfer",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 11 pt #2E2A26"
+      ],
+      "source": [
+        "Käfer"
+      ],
+      "translation": [
+        "scarabées"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Der Igel hat etwa 7000 ______________ auf dem Rücken."
+      ],
+      "translation": [
+        "Le hérisson a environ 7000 ______________ sur le dos."
+      ]
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Er sucht ______________ nach Futter."
+      ],
+      "translation": [
+        "Il cherche sa nourriture ______________."
+      ]
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Am liebsten frisst er ______________ und Regenwürmer."
+      ],
+      "translation": [
+        "Il mange surtout des ______________ et des vers de terre."
+      ]
+    },
+    {
+      "key": "text/21/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Im Herbst frisst er sich ein dickes ______________ an."
+      ],
+      "translation": [
+        "En automne, il fait des réserves de ______________."
+      ]
+    },
+    {
+      "key": "text/21/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Lückentext",
+      "info": "Mengentext 180×54 mm",
+      "runs": [
+        "Atkinson Hyperlegible 11.5 pt #2E2A26"
+      ],
+      "source": [
+        "Den Winter verschläft er in einem ______________."
+      ],
+      "translation": [
+        "Il passe l’hiver dans un ______________."
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Aufgabe 2 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2E2A26"
+      ],
+      "source": [
+        "Richtig oder falsch? Kreuze an."
+      ],
+      "translation": [
+        "Vrai ou faux ? Coche la bonne case."
+      ]
+    },
+    {
+      "key": "cell/25/0/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A1",
+      "source": "Aussage",
+      "translation": "Affirmation"
+    },
+    {
+      "key": "cell/25/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle B1",
+      "source": "richtig",
+      "translation": "vrai"
+    },
+    {
+      "key": "cell/25/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle C1",
+      "source": "falsch",
+      "translation": "faux"
+    },
+    {
+      "key": "cell/25/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A2",
+      "source": "Der Igel schläft im Winter.",
+      "translation": "Le hérisson dort en hiver."
+    },
+    {
+      "key": "cell/25/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A3",
+      "source": "Igel trinken gerne Milch.",
+      "translation": "Les hérissons aiment boire du lait."
+    },
+    {
+      "key": "cell/25/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A4",
+      "source": "Der Igel ist am Tag unterwegs.",
+      "translation": "Le hérisson se promène pendant la journée."
+    },
+    {
+      "key": "cell/25/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Richtig falsch",
+      "info": "Tabellenzelle A5",
+      "source": "Igel rollen sich bei Gefahr zusammen.",
+      "translation": "En cas de danger, les hérissons se roulent en boule."
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Aufgabe 3 Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 12 pt fett #2E2A26"
+      ],
+      "source": [
+        "Was frisst der Igel? Kreise ein."
+      ],
+      "translation": [
+        "Que mange le hérisson ? Entoure."
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Regenwurm",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Regenwurm"
+      ],
+      "translation": [
+        "ver de terre"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Pommes",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Pommes"
+      ],
+      "translation": [
+        "frites"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Käfer",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Käfer"
+      ],
+      "translation": [
+        "scarabée"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Schnecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Schnecke"
+      ],
+      "translation": [
+        "escargot"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Schokolade",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Schokolade"
+      ],
+      "translation": [
+        "chocolat"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Futter Raupe",
+      "info": "Grafiktext",
+      "runs": [
+        "Playwrite DE Grund 10 pt #2E2A26"
+      ],
+      "source": [
+        "Raupe"
+      ],
+      "translation": [
+        "chenille"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Selbsteinschätzung",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 10.5 pt #6E675F"
+      ],
+      "source": [
+        "So ist es mir gegangen:"
+      ],
+      "translation": [
+        "Comment ça s’est passé ?"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Arbeitsblatt",
+      "object": "Schule",
+      "info": "Grafiktext",
+      "runs": [
+        "Atkinson Hyperlegible 8.5 pt #6E675F"
+      ],
+      "source": [
+        "Schulhaus Sonnenberg"
+      ],
+      "translation": [
+        "Collège des Tilleuls"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Arbeitsblatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Arbeitsblatt",
+      "translation": "Fiche de travail",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfband",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfband",
+      "translation": "Bandeau d’en-tête",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fach",
+      "kind": "name",
+      "page": 1,
+      "source": "Fach",
+      "translation": "Branche",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Nom",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Name",
+      "translation": "Ligne nom",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Datum",
+      "translation": "Ligne date",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Igel",
+      "kind": "name",
+      "page": 1,
+      "source": "Igel",
+      "translation": "Hérisson",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Lesetext",
+      "kind": "name",
+      "page": 1,
+      "source": "Lesetext",
+      "translation": "Texte de lecture",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 1 Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 1 Marke",
+      "translation": "Exercice 1 pastille",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 1 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 1 Nr",
+      "translation": "Exercice 1 numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 1 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 1 Titel",
+      "translation": "Exercice 1 titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wörterkasten",
+      "kind": "name",
+      "page": 1,
+      "source": "Wörterkasten",
+      "translation": "Boîte à mots",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Wort Stacheln",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Stacheln",
+      "translation": "Mot piquants",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort nachts",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort nachts",
+      "translation": "Mot la nuit",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort Fettpolster",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Fettpolster",
+      "translation": "Mot graisse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort Laubhaufen",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Laubhaufen",
+      "translation": "Mot tas de feuilles",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wort Käfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Wort Käfer",
+      "translation": "Mot scarabées",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lückentext",
+      "kind": "name",
+      "page": 1,
+      "source": "Lückentext",
+      "translation": "Texte à trous",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 2 Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 2 Marke",
+      "translation": "Exercice 2 pastille",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 2 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 2 Nr",
+      "translation": "Exercice 2 numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 2 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 2 Titel",
+      "translation": "Exercice 2 titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Richtig falsch",
+      "kind": "name",
+      "page": 1,
+      "source": "Richtig falsch",
+      "translation": "Vrai faux",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Aufgabe 3 Marke",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 3 Marke",
+      "translation": "Exercice 3 pastille",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Aufgabe 3 Nr",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 3 Nr",
+      "translation": "Exercice 3 numéro",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufgabe 3 Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufgabe 3 Titel",
+      "translation": "Exercice 3 titre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Regenwurm",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Regenwurm",
+      "translation": "Carte ver de terre",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Regenwurm",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Regenwurm",
+      "translation": "Nourriture ver de terre",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Pommes",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Pommes",
+      "translation": "Carte frites",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Pommes",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Pommes",
+      "translation": "Nourriture frites",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Käfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Käfer",
+      "translation": "Carte scarabée",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Käfer",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Käfer",
+      "translation": "Nourriture scarabée",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Schnecke",
+      "translation": "Carte escargot",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Schnecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Schnecke",
+      "translation": "Nourriture escargot",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Schokolade",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Schokolade",
+      "translation": "Carte chocolat",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Schokolade",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Schokolade",
+      "translation": "Nourriture chocolat",
+      "info": "Text"
+    },
+    {
+      "key": "name/Karte Raupe",
+      "kind": "name",
+      "page": 1,
+      "source": "Karte Raupe",
+      "translation": "Carte chenille",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Futter Raupe",
+      "kind": "name",
+      "page": 1,
+      "source": "Futter Raupe",
+      "translation": "Nourriture chenille",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Ligne de séparation",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Selbsteinschätzung",
+      "kind": "name",
+      "page": 1,
+      "source": "Selbsteinschätzung",
+      "translation": "Autoévaluation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Gesicht",
+      "kind": "name",
+      "page": 1,
+      "source": "Gesicht",
+      "translation": "Visage",
+      "info": "Gruppe, Ellipse (6×)"
+    },
+    {
+      "key": "name/Auge links",
+      "kind": "name",
+      "page": 1,
+      "source": "Auge links",
+      "translation": "Œil gauche",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Auge rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Auge rechts",
+      "translation": "Œil droit",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Mund",
+      "kind": "name",
+      "page": 1,
+      "source": "Mund",
+      "translation": "Bouche",
+      "info": "Kurve (3×)"
+    },
+    {
+      "key": "name/Schule",
+      "kind": "name",
+      "page": 1,
+      "source": "Schule",
+      "translation": "École",
+      "info": "Text"
+    }
+  ]
+}

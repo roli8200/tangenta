@@ -5,7 +5,7 @@
    "title": "Ajuda do TANGENTA",
    "sections": [
     {
-     "id": "o-que-o-tangenta",
+     "id": "about",
      "title": "O que é o TANGENTA?"
     },
     {
@@ -31,7 +31,7 @@
      "title": "A primeira inicialização"
     },
     {
-     "id": "criar-um-novo-documento",
+     "id": "dlg-new-document",
      "title": "Criar um novo documento"
     },
     {
@@ -49,6 +49,10 @@
     {
      "id": "abrir",
      "title": "Abrir"
+    },
+    {
+     "id": "remote",
+     "title": "Editar no ThurWiki ou em um servidor SharePoint"
     },
     {
      "id": "desfazer",
@@ -326,7 +330,7 @@
     },
     {
      "id": "docker-text",
-     "title": "Espaçamentos, recuos e colunas"
+     "title": "Janela de encaixe Propriedades do texto: espaçamentos, recuos e colunas"
     },
     {
      "id": "docker-styles",
@@ -391,12 +395,16 @@
      "title": "Sombra em bloco"
     },
     {
-     "id": "envelope",
+     "id": "docker-envelope",
      "title": "Envelope"
     },
     {
      "id": "extrus-o",
      "title": "Extrusão"
+    },
+    {
+     "id": "docker-3d",
+     "title": "3D real"
     },
     {
      "id": "perspectiva",
@@ -419,7 +427,7 @@
      "title": "Lente"
     },
     {
-     "id": "chanfro",
+     "id": "dlg-bevel",
      "title": "Chanfro"
     },
     {
@@ -451,7 +459,11 @@
      "title": "Código de barras"
     },
     {
-     "id": "fotomosaico-e-pontilhismo",
+     "id": "dlg-qrbill",
+     "title": "Fatura QR suíça"
+    },
+    {
+     "id": "dlg-mosaic",
      "title": "Fotomosaico e pontilhismo"
     }
    ]
@@ -465,11 +477,11 @@
      "title": "Importando imagens"
     },
     {
-     "id": "convertendo-em-bitmap",
+     "id": "dlg-convert-bitmap",
      "title": "Convertendo em bitmap"
     },
     {
-     "id": "cortar-bitmap-m-scara-de-cor-modo",
+     "id": "bitmap-commands",
      "title": "Cortar bitmap, máscara de cor, modo"
     },
     {
@@ -517,6 +529,10 @@
     {
      "id": "docker-ai",
      "title": "Assistente de IA"
+    },
+    {
+     "id": "ai-progress",
+     "title": "Indicador de progresso da IA"
     },
     {
      "id": "dlg-ai-accounts",
@@ -599,11 +615,11 @@
      "title": "Linhas-guia"
     },
     {
-     "id": "grade",
+     "id": "grid",
      "title": "Grade"
     },
     {
-     "id": "r-guas",
+     "id": "rulers",
      "title": "Réguas"
     }
    ]
@@ -615,6 +631,10 @@
     {
      "id": "formats",
      "title": "Formatos de arquivo"
+    },
+    {
+     "id": "dlg-place-page",
+     "title": "Colocar página"
     },
     {
      "id": "salvando",
@@ -635,6 +655,10 @@
     {
      "id": "dlg-print",
      "title": "Imprimindo"
+    },
+    {
+     "id": "labels",
+     "title": "Etiquetas"
     },
     {
      "id": "dlg-print-merge",
@@ -669,6 +693,10 @@
     {
      "id": "idioma-da-interface",
      "title": "Idioma da interface"
+    },
+    {
+     "id": "color-scheme",
+     "title": "Esquema de cores: claro ou escuro"
     },
     {
      "id": "tamanho-da-interface",
@@ -797,11 +825,204 @@
      "title": "Mais ajuda"
     }
    ]
+  },
+  {
+   "file": "17-ci-projekte.html",
+   "title": "CI e projetos",
+   "sections": [
+    {
+     "id": "ci-overview",
+     "title": "Do que se trata"
+    },
+    {
+     "id": "ci-cascade",
+     "title": "Níveis e cascata"
+    },
+    {
+     "id": "ci-rules",
+     "title": "Bloqueios e regras"
+    },
+    {
+     "id": "dlg-ci-editor",
+     "title": "O Editor de CI"
+    },
+    {
+     "id": "ci-signing",
+     "title": "Assinar"
+    },
+    {
+     "id": "ci-global-folder",
+     "title": "Pasta global de CI para a TI"
+    },
+    {
+     "id": "ci-projects",
+     "title": "Projetos"
+    },
+    {
+     "id": "dlg-ci-link",
+     "title": "Vincular um documento a um CI"
+    },
+    {
+     "id": "ci-update",
+     "title": "Atualizar CI"
+    },
+    {
+     "id": "dlg-ci-check",
+     "title": "Verificação de CI"
+    },
+    {
+     "id": "ci-howto",
+     "title": "Passo a passo"
+    }
+   ]
+  },
+  {
+   "file": "18-ablaeufe.html",
+   "title": "Passo a passo",
+   "sections": [
+    {
+     "id": "workflows",
+     "title": "Visão geral"
+    },
+    {
+     "id": "workflow-print",
+     "title": "Imprimir na sua própria impressora"
+    },
+    {
+     "id": "workflow-print-pdf",
+     "title": "PDF pronto para impressão na gráfica"
+    },
+    {
+     "id": "workflow-imposition",
+     "title": "Imposição: qual disposição para quê"
+    },
+    {
+     "id": "workflow-booklet",
+     "title": "Livreto com grampeamento a cavalo"
+    },
+    {
+     "id": "workflow-signature",
+     "title": "Caderno de 8 páginas"
+    },
+    {
+     "id": "workflow-step-repeat",
+     "title": "Cartões de visita e etiquetas em uma folha"
+    },
+    {
+     "id": "workflow-languages",
+     "title": "Documentos multilíngues"
+    },
+    {
+     "id": "workflow-print-merge",
+     "title": "Impressão em série"
+    },
+    {
+     "id": "workflow-template",
+     "title": "Criar e distribuir um modelo"
+    },
+    {
+     "id": "workflow-book",
+     "title": "Livros e documentos longos"
+    },
+    {
+     "id": "workflow-cutout",
+     "title": "Remover o fundo de uma imagem"
+    },
+    {
+     "id": "workflow-trace",
+     "title": "Vetorizar um logotipo ou esboço"
+    },
+    {
+     "id": "workflow-collect",
+     "title": "Reunir arquivos para envio"
+    },
+    {
+     "id": "workflow-web",
+     "title": "Exportar para a web e para redes sociais"
+    },
+    {
+     "id": "workflow-more",
+     "title": "Outros procedimentos"
+    }
+   ]
+  },
+  {
+   "file": "19-bitmap-effekte.html",
+   "title": "Efeitos de bitmap em detalhe",
+   "sections": [
+    {
+     "id": "como-os-di-logos-funcionam",
+     "title": "Como os diálogos funcionam"
+    },
+    {
+     "id": "fx-group-mode",
+     "title": "Modo"
+    },
+    {
+     "id": "fx-group-adjust",
+     "title": "Ajustar e Correção"
+    },
+    {
+     "id": "fx-group-3d",
+     "title": "Efeitos 3D"
+    },
+    {
+     "id": "fx-group-art",
+     "title": "Traços artísticos"
+    },
+    {
+     "id": "fx-group-blur",
+     "title": "Desfoque"
+    },
+    {
+     "id": "fx-group-color",
+     "title": "Transformação de cor"
+    },
+    {
+     "id": "fx-group-contour",
+     "title": "Contorno"
+    },
+    {
+     "id": "fx-group-creative",
+     "title": "Criativo"
+    },
+    {
+     "id": "fx-group-distort",
+     "title": "Distorcer"
+    },
+    {
+     "id": "fx-group-noise",
+     "title": "Ruído"
+    },
+    {
+     "id": "fx-group-sharpen",
+     "title": "Nitidez"
+    }
+   ]
+  },
+  {
+   "file": "20-optionen.html",
+   "title": "Opções em detalhe",
+   "sections": [
+    {
+     "id": "rea-de-trabalho",
+     "title": "Área de trabalho"
+    },
+    {
+     "id": "documento",
+     "title": "Documento"
+    },
+    {
+     "id": "global",
+     "title": "Global"
+    }
+   ]
   }
  ],
  "anchors": {
   "ajuda-do-tangenta": "00-index",
-  "o-que-o-tangenta": "00-index",
+  "about": "00-index",
+  "dlg-about": "00-index",
   "como-esta-ajuda-est-organizada": "00-index",
   "abrir-a-ajuda": "00-index",
   "conven-es-desta-ajuda": "00-index",
@@ -814,13 +1035,14 @@
   "fedora-almalinux-rocky-linux-rhel-e-opensuse": "01-erste-schritte",
   "outros-sistemas-linux-flatpak": "01-erste-schritte",
   "first-start": "01-erste-schritte",
-  "criar-um-novo-documento": "01-erste-schritte",
+  "dlg-new-document": "01-erste-schritte",
   "alterar-o-tamanho-da-p-gina": "01-erste-schritte",
   "desenhar-a-sua-primeira-forma": "01-erste-schritte",
   "salvar": "01-erste-schritte",
   "c-pias-de-backup": "01-erste-schritte",
   "abrir": "01-erste-schritte",
   "remote": "01-erste-schritte",
+  "dlg-remote-login": "01-erste-schritte",
   "desfazer": "01-erste-schritte",
   "fechar-um-documento-e-sair": "01-erste-schritte",
   "a-interface": "02-oberflaeche",
@@ -864,6 +1086,7 @@
   "polilinha": "03-werkzeuge",
   "curva-de-3-pontos": "03-werkzeuge",
   "tool-artistic": "03-werkzeuge",
+  "docker-artistic": "03-werkzeuge",
   "tool-rectangle": "03-werkzeuge",
   "tool-ellipse": "03-werkzeuge",
   "tool-polygon": "03-werkzeuge",
@@ -871,6 +1094,9 @@
   "tool-text": "03-werkzeuge",
   "tool-table": "03-werkzeuge",
   "table-paste": "03-werkzeuge",
+  "dlg-new-table": "03-werkzeuge",
+  "dlg-table-import": "03-werkzeuge",
+  "dlg-table-window": "03-werkzeuge",
   "tool-dimension": "03-werkzeuge",
   "tool-connector": "03-werkzeuge",
   "tool-eyedropper": "03-werkzeuge",
@@ -891,6 +1117,7 @@
   "transpar-ncia-e-desfoque": "03-werkzeuge",
   "editar-objetos": "04-objekte",
   "selecionar": "04-objekte",
+  "dlg-find-objects": "04-objekte",
   "transformar": "04-objekte",
   "mover": "04-objekte",
   "deslocar-com-as-teclas-de-seta": "04-objekte",
@@ -898,12 +1125,12 @@
   "girar-e-inclinar": "04-objekte",
   "espelhar": "04-objekte",
   "copiar-ao-arrastar": "04-objekte",
-  "duplicar": "04-objekte",
+  "dlg-duplicate": "04-objekte",
   "docker-transform": "04-objekte",
   "ordem": "04-objekte",
   "docker-align": "04-objekte",
   "alinhamento-r-pido": "04-objekte",
-  "caixa-de-di-logo-alinhar-e-distribuir": "04-objekte",
+  "dlg-align": "04-objekte",
   "agrupar-e-combinar": "04-objekte",
   "bloquear": "04-objekte",
   "modelagem-soldar-aparar-interse-o": "04-objekte",
@@ -929,7 +1156,7 @@
   "dlg-outline-pen": "05-fuellung-kontur",
   "docker-properties": "05-fuellung-kontur",
   "capturar-cores-com-o-conta-gotas": "05-fuellung-kontur",
-  "copiar-propriedades": "05-fuellung-kontur",
+  "dlg-copy-properties": "05-fuellung-kontur",
   "texto": "06-text",
   "digitar-texto": "06-text",
   "formatar-caracteres-e-par-grafos": "06-text",
@@ -937,10 +1164,11 @@
   "tabula-es": "06-text",
   "marcadores-e-capitulares": "06-text",
   "separar-texto-art-stico-e-convert-lo-em-curvas": "06-text",
-  "pesquisar-e-substituir-texto": "06-text",
+  "dlg-replace-text": "06-text",
   "docker-text": "06-text",
   "contorno-de-texto": "06-text",
   "docker-styles": "06-text",
+  "dlg-style": "06-text",
   "vincular-quadros-de-texto-de-par-grafo": "06-text",
   "texto-no-caminho": "06-text",
   "dlg-spell": "06-text",
@@ -959,13 +1187,18 @@
   "mistura-ao-longo-de-um-caminho": "07-effekte",
   "distor-o": "07-effekte",
   "sombreamento-e-sombra-interna": "07-effekte",
+  "docker-envelope": "07-effekte",
   "girando-a-extrus-o-no-espa-o": "07-effekte",
+  "docker-3d": "07-effekte",
+  "docker-3d-settings": "07-effekte",
+  "dlg-material-download": "07-effekte",
+  "print-3d": "07-effekte",
   "perspectiva": "07-effekte",
   "transpar-ncia": "07-effekte",
   "desfoque": "07-effekte",
   "modos-de-mesclagem": "07-effekte",
   "docker-lens": "07-effekte",
-  "chanfro": "07-effekte",
+  "dlg-bevel": "07-effekte",
   "superclip": "07-effekte",
   "imagens-como-m-scaras": "07-effekte",
   "docker-adjustments": "07-effekte",
@@ -980,15 +1213,27 @@
   "de-volta-a-objetos-comuns": "07-effekte",
   "dlg-qrcode": "07-effekte",
   "barcode": "07-effekte",
-  "fotomosaico-e-pontilhismo": "07-effekte",
+  "dlg-qrbill": "07-effekte",
+  "benefici-rio-das-op-es": "07-effekte",
+  "dlg-qrbill-cell": "07-effekte",
+  "impress-o-em-s-rie-e-campos-de-data": "07-effekte",
+  "regras-que-o-tangenta-verifica": "07-effekte",
+  "apar-ncia": "07-effekte",
+  "qrbill-steps": "07-effekte",
+  "dlg-mosaic": "07-effekte",
+  "dlg-photo-mosaic": "07-effekte",
+  "dlg-pointillize": "07-effekte",
   "bitmaps": "08-bitmaps",
   "importando-imagens": "08-bitmaps",
   "arquivos-raw-de-c-mera": "08-bitmaps",
-  "convertendo-em-bitmap": "08-bitmaps",
-  "cortar-bitmap-m-scara-de-cor-modo": "08-bitmaps",
+  "dlg-convert-bitmap": "08-bitmaps",
+  "bitmap-commands": "08-bitmaps",
+  "dlg-color-mask": "08-bitmaps",
+  "dlg-resample": "08-bitmaps",
+  "dlg-straighten": "08-bitmaps",
   "di-logos-com-visualiza-o": "08-bitmaps",
   "dlg-image-adjust": "08-bitmaps",
-  "mais-corre-es-de-cor": "08-bitmaps",
+  "dlg-color-corrections": "08-bitmaps",
   "dlg-tone-curve": "08-bitmaps",
   "dlg-bitmap-effects": "08-bitmaps",
   "di-logos-especiais": "08-bitmaps",
@@ -1022,8 +1267,9 @@
   "pode-editar": "09-ki",
   "parar-e-desfazer": "09-ki",
   "limites-custos-e-tokens": "09-ki",
+  "ai-progress": "09-ki",
   "dlg-ai-accounts": "09-ki",
-  "criar-um-acesso": "09-ki",
+  "dlg-ai-account": "09-ki",
   "bot-es-da-lista": "09-ki",
   "configurar-o-claude-via-assinatura": "09-ki",
   "dlg-mcp": "09-ki",
@@ -1032,6 +1278,7 @@
   "dlg-image-search": "10-bildersuche",
   "pesquisando": "10-bildersuche",
   "vendo-os-resultados": "10-bildersuche",
+  "dlg-image-viewer": "10-bildersuche",
   "inserindo-e-resolu-o": "10-bildersuche",
   "cr-dito-no-nome-do-objeto": "10-bildersuche",
   "acervos-e-chaves": "10-bildersuche",
@@ -1039,13 +1286,16 @@
   "pages": "11-seiten-ebenen",
   "alternando-entre-p-ginas": "11-seiten-ebenen",
   "inserindo-excluindo-e-organizando-p-ginas": "11-seiten-ebenen",
+  "dlg-insert-pages": "11-seiten-ebenen",
+  "dlg-duplicate-page": "11-seiten-ebenen",
+  "dlg-move-page": "11-seiten-ebenen",
   "tamanho-da-p-gina": "11-seiten-ebenen",
   "docker-pages": "11-seiten-ebenen",
   "exibi-o-de-v-rias-p-ginas": "11-seiten-ebenen",
   "book-view": "11-seiten-ebenen",
   "p-gina-mestre": "11-seiten-ebenen",
   "languages": "11-seiten-ebenen",
-  "adicionando-um-idioma": "11-seiten-ebenen",
+  "dlg-new-language": "11-seiten-ebenen",
   "alternando-idiomas": "11-seiten-ebenen",
   "traduzindo": "11-seiten-ebenen",
   "languages-compare": "11-seiten-ebenen",
@@ -1054,28 +1304,38 @@
   "docker-objects": "11-seiten-ebenen",
   "page-numbers": "11-seiten-ebenen",
   "text-variables": "11-seiten-ebenen",
+  "dlg-cross-reference": "11-seiten-ebenen",
   "toc": "11-seiten-ebenen",
   "guides": "11-seiten-ebenen",
   "criando-e-alterando-linhas-guia": "11-seiten-ebenen",
   "exibi-o-e-ajuste": "11-seiten-ebenen",
   "inserindo-linhas-guia-com-precis-o": "11-seiten-ebenen",
-  "grade": "11-seiten-ebenen",
-  "r-guas": "11-seiten-ebenen",
+  "grid": "11-seiten-ebenen",
+  "rulers": "11-seiten-ebenen",
+  "dlg-calibrate-rulers": "11-seiten-ebenen",
   "arquivos-importa-o-exporta-o-e-impress-o": "12-dateien",
   "formats": "12-dateien",
-  "abrindo-e-importando": "12-dateien",
+  "import": "12-dateien",
+  "dlg-import-pages": "12-dateien",
   "cdr": "12-dateien",
+  "dlg-place-page": "12-dateien",
   "salvando": "12-dateien",
   "templates": "12-dateien",
+  "dlg-templates": "12-dateien",
+  "modelos-em-v-rios-idiomas": "12-dateien",
   "template-folders": "12-dateien",
   "template-folders-linux-mac": "12-dateien",
   "trabalhando-com-modelos": "12-dateien",
   "dlg-export": "12-dateien",
   "formatos-vetoriais": "12-dateien",
+  "dlg-export-glyph": "12-dateien",
   "formatos-de-imagem": "12-dateien",
   "html": "12-dateien",
   "dlg-pdf": "12-dateien",
   "dlg-print": "12-dateien",
+  "dlg-print-preview": "12-dateien",
+  "labels": "12-dateien",
+  "dlg-label-custom": "12-dateien",
   "dlg-print-merge": "12-dateien",
   "collect-output": "12-dateien",
   "dlg-imposition": "12-dateien",
@@ -1085,6 +1345,7 @@
   "rea-de-trabalho": "13-anpassen",
   "documento": "13-anpassen",
   "global": "13-anpassen",
+  "dlg-options-qrbill": "13-anpassen",
   "dlg-customize-toolbars": "13-anpassen",
   "criando-uma-barra-de-ferramentas": "13-anpassen",
   "adicionando-comandos": "13-anpassen",
@@ -1092,6 +1353,7 @@
   "movendo-barras": "13-anpassen",
   "dlg-shortcuts": "13-anpassen",
   "idioma-da-interface": "13-anpassen",
+  "color-scheme": "13-anpassen",
   "tamanho-da-interface": "13-anpassen",
   "outras-personaliza-es": "13-anpassen",
   "scripts-em-javascript": "14-skripte",
@@ -1142,7 +1404,174 @@
   "onde-o-tangenta-armazena-suas-configura-es": "16-fragen",
   "como-redefino-o-tangenta-para-os-valores-padr-o": "16-fragen",
   "arquivos-vek-n-o-abrem-com-um-clique-duplo": "16-fragen",
+  "o-explorer-n-o-mostra-a-visualiza-o-de-arquivos-vek": "16-fragen",
+  "quais-op-es-de-linha-de-comando-existem": "16-fragen",
   "posso-abrir-arquivos-do-coreldraw": "16-fragen",
-  "mais-ajuda": "16-fragen"
+  "mais-ajuda": "16-fragen",
+  "ci-e-projetos": "17-ci-projekte",
+  "ci-overview": "17-ci-projekte",
+  "ci-cascade": "17-ci-projekte",
+  "ci-rules": "17-ci-projekte",
+  "ci-defaults": "17-ci-projekte",
+  "ci-color-links": "17-ci-projekte",
+  "dlg-ci-colors": "17-ci-projekte",
+  "dlg-ci-editor": "17-ci-projekte",
+  "dlg-ci-font": "17-ci-projekte",
+  "dlg-ci-variable": "17-ci-projekte",
+  "dlg-ci-page": "17-ci-projekte",
+  "dlg-ci-take-over": "17-ci-projekte",
+  "ci-signing": "17-ci-projekte",
+  "ci-global-folder": "17-ci-projekte",
+  "ci-projects": "17-ci-projekte",
+  "dlg-new-project": "17-ci-projekte",
+  "docker-project-ci": "17-ci-projekte",
+  "dlg-ci-link": "17-ci-projekte",
+  "ci-update": "17-ci-projekte",
+  "dlg-ci-update": "17-ci-projekte",
+  "dlg-ci-check": "17-ci-projekte",
+  "ci-howto": "17-ci-projekte",
+  "ci-howto-company": "17-ci-projekte",
+  "ci-howto-project": "17-ci-projekte",
+  "ci-howto-publication": "17-ci-projekte",
+  "ci-howto-update": "17-ci-projekte",
+  "passo-a-passo": "18-ablaeufe",
+  "workflows": "18-ablaeufe",
+  "workflow-print": "18-ablaeufe",
+  "workflow-print-pdf": "18-ablaeufe",
+  "workflow-imposition": "18-ablaeufe",
+  "workflow-booklet": "18-ablaeufe",
+  "workflow-signature": "18-ablaeufe",
+  "workflow-step-repeat": "18-ablaeufe",
+  "workflow-languages": "18-ablaeufe",
+  "workflow-print-merge": "18-ablaeufe",
+  "workflow-template": "18-ablaeufe",
+  "workflow-book": "18-ablaeufe",
+  "workflow-cutout": "18-ablaeufe",
+  "workflow-trace": "18-ablaeufe",
+  "workflow-collect": "18-ablaeufe",
+  "workflow-web": "18-ablaeufe",
+  "workflow-more": "18-ablaeufe",
+  "efeitos-de-bitmap-em-detalhe": "19-bitmap-effekte",
+  "como-os-di-logos-funcionam": "19-bitmap-effekte",
+  "fx-group-mode": "19-bitmap-effekte",
+  "fx-mode-bw": "19-bitmap-effekte",
+  "fx-mode-duotone": "19-bitmap-effekte",
+  "fx-group-adjust": "19-bitmap-effekte",
+  "fx-adjust-localequalize": "19-bitmap-effekte",
+  "fx-adjust-sampletarget": "19-bitmap-effekte",
+  "fx-adjust-bci": "19-bitmap-effekte",
+  "fx-adjust-colorbalance": "19-bitmap-effekte",
+  "fx-adjust-gamma": "19-bitmap-effekte",
+  "fx-adjust-hsl": "19-bitmap-effekte",
+  "fx-adjust-selectivecolor": "19-bitmap-effekte",
+  "fx-adjust-replacecolors": "19-bitmap-effekte",
+  "fx-adjust-channelmixer": "19-bitmap-effekte",
+  "fx-correction-posterize": "19-bitmap-effekte",
+  "fx-group-3d": "19-bitmap-effekte",
+  "fx-3d-rotate": "19-bitmap-effekte",
+  "fx-3d-perspective": "19-bitmap-effekte",
+  "fx-3d-sphere": "19-bitmap-effekte",
+  "fx-3d-cylinder": "19-bitmap-effekte",
+  "fx-3d-pagecurl": "19-bitmap-effekte",
+  "fx-3d-emboss": "19-bitmap-effekte",
+  "fx-3d-pinch": "19-bitmap-effekte",
+  "fx-group-art": "19-bitmap-effekte",
+  "fx-art-posterize": "19-bitmap-effekte",
+  "fx-art-charcoal": "19-bitmap-effekte",
+  "fx-art-impressionism": "19-bitmap-effekte",
+  "fx-art-watercolor": "19-bitmap-effekte",
+  "fx-art-scraperboard": "19-bitmap-effekte",
+  "fx-art-wavypaper": "19-bitmap-effekte",
+  "fx-art-sketch": "19-bitmap-effekte",
+  "fx-art-oilpaint": "19-bitmap-effekte",
+  "fx-group-blur": "19-bitmap-effekte",
+  "fx-blur-smooth": "19-bitmap-effekte",
+  "fx-blur-soften": "19-bitmap-effekte",
+  "fx-blur-gaussian": "19-bitmap-effekte",
+  "fx-blur-motion": "19-bitmap-effekte",
+  "fx-blur-radial": "19-bitmap-effekte",
+  "fx-blur-zoom": "19-bitmap-effekte",
+  "fx-group-color": "19-bitmap-effekte",
+  "fx-color-solarize": "19-bitmap-effekte",
+  "fx-color-psychedelic": "19-bitmap-effekte",
+  "fx-color-halftone": "19-bitmap-effekte",
+  "fx-group-contour": "19-bitmap-effekte",
+  "fx-contour-findedges": "19-bitmap-effekte",
+  "fx-contour-detectedges": "19-bitmap-effekte",
+  "fx-contour-trace": "19-bitmap-effekte",
+  "fx-group-creative": "19-bitmap-effekte",
+  "fx-creative-fabric": "19-bitmap-effekte",
+  "fx-creative-glassblock": "19-bitmap-effekte",
+  "fx-creative-frame": "19-bitmap-effekte",
+  "fx-creative-smokedglass": "19-bitmap-effekte",
+  "fx-creative-crystallize": "19-bitmap-effekte",
+  "fx-creative-mosaic": "19-bitmap-effekte",
+  "fx-creative-vignette": "19-bitmap-effekte",
+  "fx-group-distort": "19-bitmap-effekte",
+  "fx-distort-pixelate": "19-bitmap-effekte",
+  "fx-distort-ripple": "19-bitmap-effekte",
+  "fx-distort-swirl": "19-bitmap-effekte",
+  "fx-distort-wind": "19-bitmap-effekte",
+  "fx-distort-tiles": "19-bitmap-effekte",
+  "fx-distort-diffuse": "19-bitmap-effekte",
+  "fx-group-noise": "19-bitmap-effekte",
+  "fx-noise-add": "19-bitmap-effekte",
+  "fx-noise-median": "19-bitmap-effekte",
+  "fx-group-sharpen": "19-bitmap-effekte",
+  "fx-sharpen-sharpen": "19-bitmap-effekte",
+  "fx-sharpen-unsharp": "19-bitmap-effekte",
+  "op-es-em-detalhe": "20-optionen",
+  "opt-ws-general": "20-optionen",
+  "opt-ws-display": "20-optionen",
+  "opt-ws-edit": "20-optionen",
+  "opt-ws-snap": "20-optionen",
+  "opt-ws-dynamic-guides": "20-optionen",
+  "opt-ws-alignment-guides": "20-optionen",
+  "opt-ws-warnings": "20-optionen",
+  "opt-ws-scripts": "20-optionen",
+  "opt-ws-save": "20-optionen",
+  "opt-ws-supertrace": "20-optionen",
+  "opt-ws-plugins": "20-optionen",
+  "opt-text-frames": "20-optionen",
+  "opt-text-fonts": "20-optionen",
+  "opt-text-spelling": "20-optionen",
+  "opt-text-quickcorrect": "20-optionen",
+  "opt-tool-dimension": "20-optionen",
+  "opt-tool-shape-recognition": "20-optionen",
+  "opt-tool-freehand": "20-optionen",
+  "opt-tool-pick": "20-optionen",
+  "opt-tool-ellipse": "20-optionen",
+  "opt-tool-eraser": "20-optionen",
+  "opt-tool-rectangle": "20-optionen",
+  "opt-tool-table": "20-optionen",
+  "opt-tool-connector": "20-optionen",
+  "opt-tool-mesh": "20-optionen",
+  "opt-tool-knife": "20-optionen",
+  "opt-tool-graph-paper": "20-optionen",
+  "opt-tool-spiral": "20-optionen",
+  "opt-tool-angular-dimension": "20-optionen",
+  "opt-tool-zoom": "20-optionen",
+  "opt-palette": "20-optionen",
+  "opt-application": "20-optionen",
+  "opt-doc-general": "20-optionen",
+  "opt-doc-page-size": "20-optionen",
+  "opt-doc-layout": "20-optionen",
+  "opt-doc-background": "20-optionen",
+  "opt-doc-guides": "20-optionen",
+  "opt-doc-guides-horizontal": "20-optionen",
+  "opt-doc-guides-vertical": "20-optionen",
+  "opt-doc-guides-slanted": "20-optionen",
+  "opt-doc-guides-presets": "20-optionen",
+  "opt-doc-save": "20-optionen",
+  "opt-doc-html": "20-optionen",
+  "opt-print": "20-optionen",
+  "opt-print-driver": "20-optionen",
+  "opt-bitmap-effects": "20-optionen",
+  "opt-filters": "20-optionen",
+  "opt-associate": "20-optionen",
+  "opt-color": "20-optionen",
+  "opt-image-search": "20-optionen",
+  "opt-3d": "20-optionen",
+  "opt-web-search": "20-optionen"
  }
 }

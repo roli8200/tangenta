@@ -26,7 +26,7 @@ Para escolher quais barras ficam visíveis, use **Ferramentas > Opções > Área
 | Menu | Conteúdo |
 |---|---|
 | Arquivo | Novo, Abrir, Fechar, Salvar, Importar, Pesquisa de imagens, Exportar, Compartilhar como PDF, Imprimir, Visualizar impressão, Imposição, Sair |
-| Editar | Desfazer, Repetir, área de transferência, Símbolo, Inserir código QR, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto |
+| Editar | Desfazer, Repetir, área de transferência, Símbolo, Inserir código QR, código de barras e fatura QR suíça, Duplicar, Clonar, Etapa e repetição, Selecionar tudo, Pesquisar e substituir, Propriedades do objeto |
 | Exibir | modos de exibição, Exibição de várias páginas, Visualização em tela cheia, Zoom, Réguas, Linhas-guia, Grade, Ajustar a, Tamanho da interface, Idioma |
 | Layout | inserir, duplicar, renomear, excluir, mover e percorrer páginas, alternar a orientação |
 | Organizar | Transformações, Alinhar e distribuir, Ordem, Agrupar, Converter em curvas, Combinar, Modelagem, Bloquear, Espelhar, Preenchimento, Contorno |
@@ -110,21 +110,28 @@ As janelas de encaixe são janelas de trabalho que se encaixam à direita da ár
 
 Para mostrá-las ou ocultá-las: **Janela > Janelas de encaixe** e o item desejado. Uma marca de seleção indica quais janelas estão abertas.
 
-| Janela de encaixe | Finalidade | Capítulo |
+| Janela de encaixe | Finalidade | Ajuda |
 |---|---|---|
-| Gerenciador de objetos | páginas, camadas e objetos em forma de árvore | [Páginas e camadas](11-seiten-ebenen.md) |
-| Modelagem | soldar, aparar, interseção com visualização | [Editar objetos](04-objekte.md) |
-| Propriedades do objeto | todas as propriedades da seleção (`Alt+Enter`) | [Editar objetos](04-objekte.md) |
-| Gerenciador de símbolos | símbolos do documento (`Ctrl+F3`) | [Editar objetos](04-objekte.md) |
-| Transformações | Posição, Girar, Dimensionar e espelhar, Tamanho, Inclinação | [Editar objetos](04-objekte.md) |
-| Scripts | editor de scripts para JavaScript | [Scripts](14-skripte.md) |
-| Lente | efeitos de lente (`Alt+F3`) | [Efeitos](07-effekte.md) |
-| Envelope | envelopes com predefinições (`Ctrl+F7`) | [Efeitos](07-effekte.md) |
-| Cantos | arredondar, recortar ou chanfrar cantos | [Editar objetos](04-objekte.md) |
-| Efeitos | efeitos de bitmap de um objeto em forma de pilha | [Bitmaps](08-bitmaps.md) |
-| Mídia artística | biblioteca de traços para pincel e spray | [Ferramentas](03-werkzeuge.md) |
-| Páginas | miniaturas de todas as páginas | [Páginas e camadas](11-seiten-ebenen.md) |
-| IA | Assistente de IA (`Ctrl+Alt+K`) | [Assistente de IA](09-ki.md) |
+| Gerenciador de objetos | páginas, camadas e objetos em forma de árvore | [Gerenciador de objetos](11-seiten-ebenen.md#docker-objects) |
+| Modelagem | soldar, aparar, interseção com visualização | [Janela de encaixe Modelagem](04-objekte.md#docker-shaping) |
+| Propriedades do objeto | todas as propriedades da seleção (`Alt+Enter`) | [Propriedades do objeto](05-fuellung-kontur.md#docker-properties) |
+| Gerenciador de símbolos | símbolos do documento (`Ctrl+F3`) | [Símbolos e clones](07-effekte.md#docker-symbols) |
+| Transformações | Posição, Girar, Dimensionar e espelhar, Tamanho, Inclinação | [Janela de encaixe Transformações](04-objekte.md#docker-transform) |
+| Scripts | editor de scripts para JavaScript | [Scripts](14-skripte.md#docker-script) |
+| Lente | efeitos de lente (`Alt+F3`) | [Lente](07-effekte.md#docker-lens) |
+| Envelope | envelopes com predefinições (`Ctrl+F7`) | [Envelope](07-effekte.md#docker-envelope) |
+| Cantos | arredondar, recortar ou chanfrar cantos | [Janela de encaixe Cantos](04-objekte.md#docker-corners) |
+| Propriedades do texto | espaçamentos, recuos, colunas e contorno de texto | [Janela de encaixe Propriedades do texto](06-text.md#docker-text) |
+| Estilos | estilos de parágrafo, de caractere, de objeto e de cor | [Estilos](06-text.md#docker-styles) |
+| Efeitos de traçado | efeitos de traçado, desenho simétrico e em perspectiva | [Efeitos de traçado](07-effekte.md#docker-path-effects) |
+| 3D | forma, material, luz e cena de objetos 3D reais | [Janela de encaixe 3D](07-effekte.md#docker-3d-settings) |
+| Efeitos | efeitos de bitmap de um objeto em forma de pilha | [Efeitos de bitmap em objetos vetoriais](07-effekte.md#docker-effects) |
+| Ajustes | correções de imagem com controles deslizantes | [Ajustes](07-effekte.md#docker-adjustments) |
+| Mídia artística | biblioteca de traços para pincel e spray | [Janela de encaixe Mídia artística](03-werkzeuge.md#docker-artistic) |
+| Páginas | miniaturas de todas as páginas | [Janela de encaixe Páginas](11-seiten-ebenen.md#docker-pages) |
+| IA | Assistente de IA (`Ctrl+Alt+K`) | [Assistente de IA](09-ki.md#docker-ai) |
+
+Na barra de título de cada janela de encaixe há, à direita, três pequenos botões: **?** abre a ajuda para essa janela de encaixe (como `F1` quando você está trabalhando nela); ao lado ficam os botões para desencaixar e fechar.
 
 Mover janelas de encaixe:
 

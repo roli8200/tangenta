@@ -1,0 +1,2099 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-Kosmetikstudio-Monogramm.vte",
+ "sourceHash": "bcd2739bba205c64",
+ "language": "it",
+ "title": {
+  "source": "Logo-Entwurf Kosmetikstudio (Monogramm)",
+  "translation": "Bozza di logo – Centro estetico (monogramma)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 220 #8c7b70"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "BOZZA DI LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 15 pt #4a3f3a"
+   ],
+   "source": [
+    "Studio Elin Moser · Kosmetik und Hautpflege, Zug"
+   ],
+   "translation": [
+    "Studio Elena Mariotti · Estetica e benessere, Locarno"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 220 #8c7b70"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "LOGO PRINCIPALE"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 9 pt #8a7d76"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Bozza 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 200 #8c7b70"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "IDEA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/35/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Old Standard TT 9 pt #4a3f3a"
+   ],
+   "source": [
+    "Die Initialen E und M stehen in einem schlanken Bogen wie in einem Spiegel. Das M in Kursiv und Gold verbindet sich mit dem aufrechten E zu einem ruhigen Monogramm."
+   ],
+   "translation": [
+    "Le iniziali E e M sono racchiuse in un arco slanciato, come in uno specchio. La M in corsivo dorato si unisce alla E dritta in un monogramma armonioso."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/35/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Old Standard TT 9 pt #4a3f3a"
+   ],
+   "source": [
+    "Ein feiner Blattzweig in Linienkunst steht für natürliche Pflege; der Name in Schreibschrift wirkt persönlich."
+   ],
+   "translation": [
+    "Un sottile rametto disegnato a linea richiama la cura naturale; il nome in corsivo è personale."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 200 #8c7b70"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "UTILIZZO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "Old Standard TT 9 pt #4a3f3a"
+   ],
+   "source": [
+    "Eingangstür, Pflegeprodukte, Gutscheine, Terminkarten, Website und Social Media. Gold als Folienprägung auf Puder oder Weiss."
+   ],
+   "translation": [
+    "Porta d’ingresso, prodotti, buoni regalo, biglietti per appuntamenti, sito web e social media. L’oro come stampa a caldo su cipria o bianco."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 95.2232 pt #8c7b70"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 95.2232 pt kursiv #b89b5e"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 39.5606 pt #8c7b70"
+   ],
+   "source": [
+    "Elin Moser"
+   ],
+   "translation": [
+    "Elena Mariotti"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 13.4178 pt Sperrung 320 #4a3f3a"
+   ],
+   "source": [
+    "KOSMETIK & HAUTPFLEGE"
+   ],
+   "translation": [
+    "ESTETICA & BENESSERE"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 200 #8c7b70"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COLORI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Puder"
+   ],
+   "translation": [
+    "Cipria"
+   ]
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Puder",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "HEX  #EAD7D1"
+   ],
+   "translation": [
+    "HEX  #EAD7D1"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Puder",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "RGB  234  215  209"
+   ],
+   "translation": [
+    "RGB  234  215  209"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/43/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Puder",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "CMYK  2  10  13  6"
+   ],
+   "translation": [
+    "CMYK  2  10  13  6"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Taupe"
+   ],
+   "translation": [
+    "Tortora"
+   ]
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Taupe",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "HEX  #8C7B70"
+   ],
+   "translation": [
+    "HEX  #8C7B70"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/47/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Taupe",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "RGB  140  123  112"
+   ],
+   "translation": [
+    "RGB  140  123  112"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/47/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Taupe",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "CMYK  17  27  34  34"
+   ],
+   "translation": [
+    "CMYK  17  27  34  34"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Gold"
+   ],
+   "translation": [
+    "Oro"
+   ]
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Gold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "HEX  #B89B5E"
+   ],
+   "translation": [
+    "HEX  #B89B5E"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/51/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Gold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "RGB  184  155  94"
+   ],
+   "translation": [
+    "RGB  184  155  94"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/51/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Gold",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Old Standard TT 7.2 pt #4a3f3a"
+   ],
+   "source": [
+    "CMYK  9  23  53  21"
+   ],
+   "translation": [
+    "CMYK  9  23  53  21"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 200 #8c7b70"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "CARATTERI"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 28 pt #4a3f3a"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Old Standard TT"
+   ],
+   "translation": [
+    "Old Standard TT"
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Monogramm, Zusatz und Texte"
+   ],
+   "translation": [
+    "Monogramma, descrittore e testi"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/58/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 28 pt #4a3f3a"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Sacramento"
+   ],
+   "translation": [
+    "Sacramento"
+   ]
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Name in Schreibschrift, Grüsse"
+   ],
+   "translation": [
+    "Nome in corsivo, saluti"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 220 #8c7b70"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "BOZZA DI LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 15 pt #4a3f3a"
+   ],
+   "source": [
+    "Studio Elin Moser · Kosmetik und Hautpflege, Zug"
+   ],
+   "translation": [
+    "Studio Elena Mariotti · Estetica e benessere, Locarno"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 7.5 pt fett Sperrung 220 #8c7b70"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTI E APPLICAZIONI"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 9 pt #8a7d76"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Bozza 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Negativo"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Auf Taupe: Monogramm weiss, Zweig in hellem Gold."
+   ],
+   "translation": [
+    "Su tortora: monogramma bianco, rametto oro chiaro."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/75/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 43.1199 pt #ffffff"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 43.1199 pt kursiv #e9cfa0"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 17.9142 pt #ffffff"
+   ],
+   "source": [
+    "Elin Moser"
+   ],
+   "translation": [
+    "Elena Mariotti"
+   ]
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.07599 pt Sperrung 320 #ead7d1"
+   ],
+   "source": [
+    "KOSMETIK & HAUTPFLEGE"
+   ],
+   "translation": [
+    "ESTETICA & BENESSERE"
+   ]
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Monocromatico"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Für Stempel und Prägung: nur Taupe."
+   ],
+   "translation": [
+    "Timbri e rilievo: solo tortora."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 43.1199 pt #8c7b70"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 43.1199 pt kursiv #8c7b70"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 17.9142 pt #8c7b70"
+   ],
+   "source": [
+    "Elin Moser"
+   ],
+   "translation": [
+    "Elena Mariotti"
+   ]
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.07599 pt Sperrung 320 #8c7b70"
+   ],
+   "source": [
+    "KOSMETIK & HAUTPFLEGE"
+   ],
+   "translation": [
+    "ESTETICA & BENESSERE"
+   ]
+  },
+  {
+   "key": "text/131/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Solo simbolo"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/132/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Bogen mit Monogramm für Profilbild und Etiketten."
+   ],
+   "translation": [
+    "Arco e monogramma per profili ed etichette."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 56.0559 pt #8c7b70"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/136/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 56.0559 pt kursiv #b89b5e"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Dimensione minima 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Kleinste Höhe mit Name und Zusatz."
+   ],
+   "translation": [
+    "Altezza minima con nome e descrittore."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 14.3733 pt #8c7b70"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 14.3733 pt kursiv #b89b5e"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/183/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 5.97141 pt #8c7b70"
+   ],
+   "source": [
+    "Elin Moser"
+   ],
+   "translation": [
+    "Elena Mariotti"
+   ]
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 2.02533 pt Sperrung 320 #4a3f3a"
+   ],
+   "source": [
+    "KOSMETIK & HAUTPFLEGE"
+   ],
+   "translation": [
+    "ESTETICA & BENESSERE"
+   ]
+  },
+  {
+   "key": "text/189/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.5 pt #8a7d76"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/193/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Area di rispetto"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/194/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, die halbe Höhe des E."
+   ],
+   "translation": [
+    "Spazio libero di almeno x, metà altezza della E."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/197/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 35.9333 pt #8c7b70"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 35.9333 pt kursiv #b89b5e"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/218/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 14.9285 pt #8c7b70"
+   ],
+   "source": [
+    "Elin Moser"
+   ],
+   "translation": [
+    "Elena Mariotti"
+   ]
+  },
+  {
+   "key": "text/219/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 5.06333 pt Sperrung 320 #4a3f3a"
+   ],
+   "source": [
+    "KOSMETIK & HAUTPFLEGE"
+   ],
+   "translation": [
+    "ESTETICA & BENESSERE"
+   ]
+  },
+  {
+   "key": "text/224/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.5 pt #b89b5e"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/226/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.5 pt #b89b5e"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/228/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.5 pt #b89b5e"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/230/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 6.5 pt #b89b5e"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/234/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Anwendung Cremetiegel"
+   ],
+   "translation": [
+    "Applicazione: vasetto di crema"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/235/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Etikett in Puder, Deckel in Gold."
+   ],
+   "translation": [
+    "Etichetta cipria, coperchio oro."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/242/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 19.2692 pt #8c7b70"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/243/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 19.2692 pt kursiv #b89b5e"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/245/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Produktname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 10 pt #8c7b70"
+   ],
+   "source": [
+    "Tagescreme"
+   ],
+   "translation": [
+    "Crema giorno"
+   ]
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 8.5 pt fett #4a3f3a"
+   ],
+   "source": [
+    "Anwendung Tragtasche"
+   ],
+   "translation": [
+    "Applicazione: shopper"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/251/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Old Standard TT 7.5 pt #8a7d76"
+   ],
+   "source": [
+    "Logo weiss auf Taupe, Kordel als Henkel."
+   ],
+   "translation": [
+    "Logo bianco su tortora, manici in cordoncino."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/257/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm E",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 26.95 pt #ffffff"
+   ],
+   "source": [
+    "E"
+   ],
+   "translation": [
+    "E"
+   ]
+  },
+  {
+   "key": "text/258/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Monogramm M",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 26.95 pt kursiv #ffffff"
+   ],
+   "source": [
+    "M"
+   ],
+   "translation": [
+    "M"
+   ]
+  },
+  {
+   "key": "text/278/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Sacramento 11.1964 pt #ffffff"
+   ],
+   "source": [
+    "Elin Moser"
+   ],
+   "translation": [
+    "Elena Mariotti"
+   ]
+  },
+  {
+   "key": "text/279/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Old Standard TT 3.79749 pt Sperrung 320 #ffffff"
+   ],
+   "source": [
+    "KOSMETIK & HAUTPFLEGE"
+   ],
+   "translation": [
+    "ESTETICA & BENESSERE"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Logo principale",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Sfondo carta",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titolo",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Etichetta pagina",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Bozza",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filetto intestazione",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Rubrica idea",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Testo idea",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Rubrica utilizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Testo utilizzo",
+   "info": "Text"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Monogramm",
+   "kind": "name",
+   "page": 1,
+   "source": "Monogramm",
+   "translation": "Monogramma",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Bogen aussen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen aussen",
+   "translation": "Arco esterno",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Bogen innen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen innen",
+   "translation": "Arco interno",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Monogramm E",
+   "kind": "name",
+   "page": 1,
+   "source": "Monogramm E",
+   "translation": "Monogramma E",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Monogramm M",
+   "kind": "name",
+   "page": 1,
+   "source": "Monogramm M",
+   "translation": "Monogramma M",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Blattzweig",
+   "kind": "name",
+   "page": 1,
+   "source": "Blattzweig",
+   "translation": "Rametto",
+   "info": "Gruppe (7×)"
+  },
+  {
+   "key": "name/Zweig",
+   "kind": "name",
+   "page": 1,
+   "source": "Zweig",
+   "translation": "Ramo",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Blatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Blatt",
+   "translation": "Foglia",
+   "info": "Kurve (56×)"
+  },
+  {
+   "key": "name/Blattader",
+   "kind": "name",
+   "page": 1,
+   "source": "Blattader",
+   "translation": "Nervatura",
+   "info": "Kurve (56×)"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descrittore",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Rubrica colori",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Puder",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Puder",
+   "translation": "Colore cipria",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Puder",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Puder",
+   "translation": "Campione cipria",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Nome colore",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Puder",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Puder",
+   "translation": "Valori cipria",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Taupe",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Taupe",
+   "translation": "Colore tortora",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Taupe",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Taupe",
+   "translation": "Campione tortora",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Taupe",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Taupe",
+   "translation": "Valori tortora",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Gold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Gold",
+   "translation": "Colore oro",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Gold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Gold",
+   "translation": "Campione oro",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Gold",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Gold",
+   "translation": "Valori oro",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Rubrica caratteri",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Old Standard TT",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Old Standard TT",
+   "translation": "Carattere Old Standard TT",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Campione carattere",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Nome carattere",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Uso",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Sacramento",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Sacramento",
+   "translation": "Carattere Sacramento",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Varianti",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variante negativo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Riquadro negativo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Titolo riquadro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Descrizione riquadro",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variante monocromatico",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Riquadro monocromatico",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variante simbolo",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Riquadro simbolo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variante dimensione minima",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Riquadro dimensione minima",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Quota",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Valore quota",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variante area di rispetto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Riquadro area di rispetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Area di rispetto",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Cornice area di rispetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Riquadro logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Quota x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante Cremetiegel",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Cremetiegel",
+   "translation": "Variante vasetto di crema",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Cremetiegel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Cremetiegel",
+   "translation": "Riquadro vasetto di crema",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Cremetiegel",
+   "kind": "name",
+   "page": 2,
+   "source": "Cremetiegel",
+   "translation": "Vasetto di crema",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Deckel",
+   "kind": "name",
+   "page": 2,
+   "source": "Deckel",
+   "translation": "Coperchio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Deckelkante",
+   "kind": "name",
+   "page": 2,
+   "source": "Deckelkante",
+   "translation": "Bordo del coperchio",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tiegel",
+   "kind": "name",
+   "page": 2,
+   "source": "Tiegel",
+   "translation": "Vasetto",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Etikett",
+   "kind": "name",
+   "page": 2,
+   "source": "Etikett",
+   "translation": "Etichetta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Produktname",
+   "kind": "name",
+   "page": 2,
+   "source": "Produktname",
+   "translation": "Nome prodotto",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schatten",
+   "kind": "name",
+   "page": 2,
+   "source": "Schatten",
+   "translation": "Ombra",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Variante Tragtasche",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Tragtasche",
+   "translation": "Variante shopper",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Tragtasche",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Tragtasche",
+   "translation": "Riquadro shopper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tragtasche",
+   "kind": "name",
+   "page": 2,
+   "source": "Tragtasche",
+   "translation": "Shopper",
+   "info": "Gruppe, Rechteck (2×)"
+  },
+  {
+   "key": "name/Kordel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kordel",
+   "translation": "Cordoncino",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Seitenfalte",
+   "kind": "name",
+   "page": 2,
+   "source": "Seitenfalte",
+   "translation": "Soffietto",
+   "info": "Kurve"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Etichetta intestazione"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Titolo intestazione"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Testo corrente"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Titolo riquadro"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Testo riquadro"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Valori colore"
+  }
+ ]
+}

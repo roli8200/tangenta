@@ -452,7 +452,7 @@ void ColorDialog::startEyedropper()
     m_beforePicking = m_color;
     m_eyedropper->setDown(true);
     setMouseTracking(true);
-    grabMouse(QCursor(icon(QStringLiteral("eyedropper")).pixmap(24), 2, 21));
+    grabMouse(QCursor(originalIcon(QStringLiteral("eyedropper")).pixmap(24), 2, 21));
     grabKeyboard();
 }
 
@@ -501,12 +501,106 @@ void ColorDialog::keyPressEvent(QKeyEvent* e)
     QDialog::keyPressEvent(e);
 }
 
+namespace {
+ColorDialog::Restriction& restriction()
+{
+    static ColorDialog::Restriction r;
+    return r;
+}
+int& unrestrictedDepth()
+{
+    static int depth = 0;
+    return depth;
+}
+} // namespace
+
+void ColorDialog::setRestriction(Restriction r)
+{
+    restriction() = std::move(r);
+}
+
+ColorDialog::Unrestricted::Unrestricted()
+{
+    ++unrestrictedDepth();
+}
+
+ColorDialog::Unrestricted::~Unrestricted()
+{
+    --unrestrictedDepth();
+}
+
 std::optional<Color> ColorDialog::getColor(QWidget* parent, const QString& title, const Color& initial)
 {
+    if (restriction() && unrestrictedDepth() == 0) {
+        const auto [ciName, colors] = restriction()();
+        if (!colors.isEmpty()) {
+            CiColorChooser chooser(title, ciName, colors, initial, parent);
+            if (chooser.exec() != QDialog::Accepted)
+                return std::nullopt;
+            return chooser.chosen();
+        }
+    }
     ColorDialog dlg(title, initial, parent);
     if (dlg.exec() != QDialog::Accepted)
         return std::nullopt;
     return dlg.color();
+}
+
+CiColorChooser::CiColorChooser(const QString& title, const QString& ciName, const QList<std::pair<QString, Color>>& colors,
+                               const Color& initial, QWidget* parent)
+    : QDialog(parent), m_colors(colors)
+{
+    setWindowTitle(title);
+    setObjectName(QStringLiteral("ciColorChooser"));
+    auto* layout = new QVBoxLayout(this);
+    auto* note = new QLabel(tr("Das CI «%1» erlaubt nur seine eigenen Farben.").arg(ciName), this);
+    note->setWordWrap(true);
+    layout->addWidget(note);
+    auto* grid = new QGridLayout;
+    grid->setSpacing(6);
+    const int columns = colors.size() > 8 ? 3 : 2;
+    for (int i = 0; i < colors.size(); ++i) {
+        const auto& [name, color] = colors[i];
+        auto* b = new QToolButton(this);
+        b->setCheckable(true);
+        b->setAutoExclusive(true);
+        b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        QPixmap pm(28, 20);
+        pm.fill(color.toQColor());
+        {
+            QPainter p(&pm);
+            p.setPen(palette().color(QPalette::Mid));
+            p.drawRect(pm.rect().adjusted(0, 0, -1, -1));
+        }
+        b->setIcon(QIcon(pm));
+        b->setIconSize(pm.size());
+        b->setText(QStringLiteral("%1  %2").arg(name, Color(color.r, color.g, color.b).toHex()));
+        b->setObjectName(QStringLiteral("ciColor%1").arg(i));
+        if (color.r == initial.r && color.g == initial.g && color.b == initial.b && !m_chosen) {
+            b->setChecked(true);
+            m_chosen = color;
+        }
+        connect(b, &QToolButton::clicked, this, [this, i] { choose(i); });
+        m_buttons << b;
+        grid->addWidget(b, i / columns, i % columns);
+    }
+    layout->addLayout(grid);
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    connect(buttons, &QDialogButtonBox::accepted, this, [this] {
+        if (m_chosen)
+            accept();
+    });
+    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    layout->addWidget(buttons);
+}
+
+void CiColorChooser::choose(int index)
+{
+    if (index < 0 || index >= m_colors.size())
+        return;
+    m_chosen = m_colors[index].second;
+    m_buttons[index]->setChecked(true);
 }
 
 // --- Farbknopf -----------------------------------------------------------------------------

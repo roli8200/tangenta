@@ -1,0 +1,617 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Gutscheine-und-Urkunden/Mitarbeiterzertifikat-Auszeichnung.vte",
+  "sourceHash": "fe2ffa6097cd44df",
+  "language": "en",
+  "title": {
+    "source": "Mitarbeiterzertifikat «Mitarbeiter des Jahres»",
+    "translation": "Employee award certificate"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Firma Zeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 15 pt fett Sperrung 320 #FFFFFF"
+      ],
+      "source": [
+        "NORDSTERN"
+      ],
+      "translation": [
+        "NORTH STAR"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Firma Zeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 9 pt Sperrung 420 #E6C77E"
+      ],
+      "source": [
+        "LOGISTIK AG"
+      ],
+      "translation": [
+        "LOGISTICS LTD"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Firmenclaim",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 8.5 pt kursiv #AFC0C8"
+      ],
+      "source": [
+        "Seit 1987 in Bewegung"
+      ],
+      "translation": [
+        "On the move since 1987"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Kopfzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 10.5 pt fett Sperrung 520 #C59A46"
+      ],
+      "source": [
+        "AUSZEICHNUNG"
+      ],
+      "translation": [
+        "AWARD"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Libre Caslon Text 31 pt #102A35"
+      ],
+      "source": [
+        "Mitarbeiter des Jahres"
+      ],
+      "translation": [
+        "Employee of the Year"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 10.5 pt #66727A"
+      ],
+      "source": [
+        "Diese Auszeichnung wird mit Dank und Anerkennung verliehen an"
+      ],
+      "translation": [
+        "This award is presented with thanks and appreciation to"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/57/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Alex Brush 46 pt #102A35"
+      ],
+      "source": [
+        "Marco Ammann"
+      ],
+      "translation": [
+        "Mark Anderson"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/59/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Funktion",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 10 pt fett Sperrung 40 #102A35"
+      ],
+      "source": [
+        "Disponent Transportplanung · Standort Frauenfeld"
+      ],
+      "translation": [
+        "Transport Planner · Frauenfeld Site"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Würdigung",
+      "info": "Mengentext 141×26 mm",
+      "runs": [
+        "Libre Caslon Text 10.5 pt kursiv #1B242A"
+      ],
+      "source": [
+        "Für seinen unermüdlichen Einsatz, seine Ruhe in hektischen Momenten und die neue Tourenplanung, die unseren Kunden kürzere Lieferzeiten bringt. Herzlichen Dank im Namen der Geschäftsleitung und des ganzen Teams."
+      ],
+      "translation": [
+        "For his tireless commitment, his calm in hectic moments and the new route planning that gives our customers shorter delivery times. Many thanks on behalf of the management and the whole team."
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Unterschrift 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Alex Brush 20 pt #36506A"
+      ],
+      "source": [
+        "S. Wüthrich"
+      ],
+      "translation": [
+        "S. Whitfield"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Name Unterschrift 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 9 pt fett #1B242A"
+      ],
+      "source": [
+        "Sandra Wüthrich"
+      ],
+      "translation": [
+        "Sarah Whitfield"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Funktion Unterschrift 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 8 pt #66727A"
+      ],
+      "source": [
+        "CEO"
+      ],
+      "translation": [
+        "CEO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Unterschrift 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Alex Brush 20 pt #36506A"
+      ],
+      "source": [
+        "T. Kälin"
+      ],
+      "translation": [
+        "T. Kelly"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/67/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Name Unterschrift 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 9 pt fett #1B242A"
+      ],
+      "source": [
+        "Thomas Kälin"
+      ],
+      "translation": [
+        "Thomas Kelly"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Funktion Unterschrift 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 8 pt #66727A"
+      ],
+      "source": [
+        "Leiter Personal"
+      ],
+      "translation": [
+        "Head of Human Resources"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Zertifikat",
+      "object": "Ort und Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 8.5 pt Sperrung 60 #66727A"
+      ],
+      "source": [
+        "Frauenfeld, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Frauenfeld, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Zertifikat",
+      "kind": "name",
+      "page": 1,
+      "source": "Zertifikat",
+      "translation": "Certificate",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Seitenband",
+      "kind": "name",
+      "page": 1,
+      "source": "Seitenband",
+      "translation": "Side band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Linienmuster",
+      "kind": "name",
+      "page": 1,
+      "source": "Linienmuster",
+      "translation": "Line pattern",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Muster Rahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Muster Rahmen",
+      "translation": "Pattern frame",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Linie {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Linie {}",
+      "translation": "Line {}",
+      "info": "Namensmuster für 34 Objekte (Linie 1 … Linie 34); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Goldkante",
+      "kind": "name",
+      "page": 1,
+      "source": "Goldkante",
+      "translation": "Gold edge",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Medaille",
+      "kind": "name",
+      "page": 1,
+      "source": "Medaille",
+      "translation": "Medal",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Band links",
+      "kind": "name",
+      "page": 1,
+      "source": "Band links",
+      "translation": "Left ribbon",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Band rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Band rechts",
+      "translation": "Right ribbon",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Strahlenkranz",
+      "kind": "name",
+      "page": 1,
+      "source": "Strahlenkranz",
+      "translation": "Starburst",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Medaille Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Medaille Grund",
+      "translation": "Medal base",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Medaille Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Medaille Ring",
+      "translation": "Medal ring",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 1,
+      "source": "Stern",
+      "translation": "Star",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Medaille Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Medaille Jahr",
+      "translation": "Medal year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firma Zeile 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma Zeile 1",
+      "translation": "Company line 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firma Zeile 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma Zeile 2",
+      "translation": "Company line 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Firmenlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenlinie",
+      "translation": "Company rule",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Firmenclaim",
+      "kind": "name",
+      "page": 1,
+      "source": "Firmenclaim",
+      "translation": "Company tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Randlinie rechts",
+      "kind": "name",
+      "page": 1,
+      "source": "Randlinie rechts",
+      "translation": "Right edge line",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kopfzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Kopfzeile",
+      "translation": "Header",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie unter Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie unter Name",
+      "translation": "Name underline",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Funktion",
+      "kind": "name",
+      "page": 1,
+      "source": "Funktion",
+      "translation": "Job title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Würdigung",
+      "kind": "name",
+      "page": 1,
+      "source": "Würdigung",
+      "translation": "Citation",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift 1",
+      "translation": "Signature 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschriftslinie 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschriftslinie 1",
+      "translation": "Signature line 1",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Name Unterschrift 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Unterschrift 1",
+      "translation": "Signatory name 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion Unterschrift 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Funktion Unterschrift 1",
+      "translation": "Signatory title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschrift 2",
+      "translation": "Signature 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschriftslinie 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterschriftslinie 2",
+      "translation": "Signature line 2",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Name Unterschrift 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Name Unterschrift 2",
+      "translation": "Signatory name 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Funktion Unterschrift 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Funktion Unterschrift 2",
+      "translation": "Signatory title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort und Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort und Datum",
+      "translation": "Place and date",
+      "info": "Text"
+    }
+  ]
+}

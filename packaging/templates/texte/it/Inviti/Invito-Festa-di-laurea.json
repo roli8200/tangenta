@@ -1,0 +1,693 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "K:/Claude/vektoreditor/packaging/templates/de/Einladungen/Einladung-Diplomfeier.vte",
+ "sourceHash": "f97db3baabe1acd7",
+ "language": "it",
+ "title": {
+  "source": "Einladung Diplomfeier",
+  "translation": "Invito – Festa di laurea"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 6.6 pt fett Sperrung 300 #e8d29a"
+   ],
+   "source": [
+    "EINLADUNG ZUR DIPLOMFEIER"
+   ],
+   "translation": [
+    "INVITO ALLA FESTA DI LAUREA"
+   ]
+  },
+  {
+   "key": "text/118/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Name",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 31 pt kursiv #ffffff"
+   ],
+   "source": [
+    "Nora Brunner"
+   ],
+   "translation": [
+    "Nora Bernasconi"
+   ]
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Abschluss",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 9.2 pt #ffffff"
+   ],
+   "source": [
+    "Master in Architektur"
+   ],
+   "translation": [
+    "Master in architettura"
+   ]
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Datum",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 7.2 pt fett Sperrung 220 #e8d29a"
+   ],
+   "source": [
+    "FREITAG, 2. JULI · 18 UHR"
+   ],
+   "translation": [
+    "VENERDÌ 2 LUGLIO · ORE 18"
+   ]
+  },
+  {
+   "key": "text/151/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel Rückseite",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 20 pt kursiv #13294b"
+   ],
+   "source": [
+    "Feiere mit mir!"
+   ],
+   "translation": [
+    "Festeggia con me!"
+   ]
+  },
+  {
+   "key": "text/152/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Einleitung",
+   "info": "Mengentext 76×12 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "Nach fünf Jahren Studium ist es geschafft – darauf möchte ich mit dir anstossen."
+   ],
+   "translation": [
+    "Dopo cinque anni di studio ce l’ho fatta – brindiamo insieme!"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wann",
+   "info": "Mengentext 40×9.5 mm",
+   "runs": [
+    "Public Sans 6.2 pt fett Sperrung 260 #9c7a2e"
+   ],
+   "source": [
+    "WANN"
+   ],
+   "translation": [
+    "QUANDO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/153/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wann",
+   "info": "Mengentext 40×9.5 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "Freitag, 2. Juli, ab 18 Uhr"
+   ],
+   "translation": [
+    "Venerdì 2 luglio, ore 18"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wo",
+   "info": "Mengentext 40×13.6 mm",
+   "runs": [
+    "Public Sans 6.2 pt fett Sperrung 260 #9c7a2e"
+   ],
+   "source": [
+    "WO"
+   ],
+   "translation": [
+    "DOVE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/154/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wo",
+   "info": "Mengentext 40×13.6 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "Restaurant Panorama"
+   ],
+   "translation": [
+    "Ristorante Panorama"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/154/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Wo",
+   "info": "Mengentext 40×13.6 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "Hügelweg 3, 3654 Seewil"
+   ],
+   "translation": [
+    "Via Monte 3, 6818 Melano"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/155/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Programm",
+   "info": "Mengentext 40×17.7 mm",
+   "runs": [
+    "Public Sans 6.2 pt fett Sperrung 260 #9c7a2e"
+   ],
+   "source": [
+    "PROGRAMM"
+   ],
+   "translation": [
+    "PROGRAMMA"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/155/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Programm",
+   "info": "Mengentext 40×17.7 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "18 Uhr Apéro"
+   ],
+   "translation": [
+    "Ore 18 Aperitivo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/155/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Programm",
+   "info": "Mengentext 40×17.7 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "19 Uhr Abendessen"
+   ],
+   "translation": [
+    "Ore 19 Cena"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/155/3",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Angaben Programm",
+   "info": "Mengentext 40×17.7 mm",
+   "runs": [
+    "Public Sans 8.2 pt #1b2540"
+   ],
+   "source": [
+    "21 Uhr Musik und Tanz"
+   ],
+   "translation": [
+    "Ore 21 Musica e ballo"
+   ],
+   "style": "Angabe"
+  },
+  {
+   "key": "text/158/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Antwort Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Public Sans 6.2 pt fett Sperrung 260 #e8d29a"
+   ],
+   "source": [
+    "ANTWORT"
+   ],
+   "translation": [
+    "RISPOSTA"
+   ]
+  },
+  {
+   "key": "qr/159/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Antwort",
+   "info": "QR-Code (url): url",
+   "source": "https://www.nora-feiert.ch",
+   "translation": "https://www.nora-festeggia.ch"
+  },
+  {
+   "key": "text/160/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Antwort Text",
+   "info": "Mengentext 34×16 mm",
+   "runs": [
+    "Public Sans 6.6 pt #ffffff"
+   ],
+   "source": [
+    "bis 15. Juni an"
+   ],
+   "translation": [
+    "entro il 15 giugno a"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/160/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Antwort Text",
+   "info": "Mengentext 34×16 mm",
+   "runs": [
+    "Public Sans 6.6 pt #ffffff"
+   ],
+   "source": [
+    "nora.brunner@seewil-mail.ch"
+   ],
+   "translation": [
+    "nora.bernasconi@posta-ti.ch"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/160/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Antwort Text",
+   "info": "Mengentext 34×16 mm",
+   "runs": [
+    "Public Sans 6.6 pt #ffffff"
+   ],
+   "source": [
+    "079 248 61 37"
+   ],
+   "translation": [
+    "079 248 61 37"
+   ],
+   "style": "Antwort"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Gruss",
+   "info": "Grafiktext",
+   "runs": [
+    "Bodoni Moda 8.5 pt kursiv #13294b"
+   ],
+   "source": [
+    "Ich freue mich auf dich."
+   ],
+   "translation": [
+    "Non vedo l’ora di vederti."
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Fronte",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Livello 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Sfondo",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Lichtkreis",
+   "kind": "name",
+   "page": 1,
+   "source": "Lichtkreis",
+   "translation": "Alone di luce",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Konfetti",
+   "kind": "name",
+   "page": 1,
+   "source": "Konfetti",
+   "translation": "Coriandoli",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Doktorhut",
+   "kind": "name",
+   "page": 1,
+   "source": "Doktorhut",
+   "translation": "Tocco",
+   "info": "Gruppe (11×)"
+  },
+  {
+   "key": "name/Kappe",
+   "kind": "name",
+   "page": 1,
+   "source": "Kappe",
+   "translation": "Calotta",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Schatten",
+   "kind": "name",
+   "page": 1,
+   "source": "Schatten",
+   "translation": "Ombra",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Brett",
+   "kind": "name",
+   "page": 1,
+   "source": "Brett",
+   "translation": "Tavoletta",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Quaste",
+   "kind": "name",
+   "page": 1,
+   "source": "Quaste",
+   "translation": "Nappa",
+   "info": "Kurve (11×)"
+  },
+  {
+   "key": "name/Quastenende",
+   "kind": "name",
+   "page": 1,
+   "source": "Quastenende",
+   "translation": "Estremità della nappa",
+   "info": "Ellipse (11×)"
+  },
+  {
+   "key": "name/Knopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Knopf",
+   "translation": "Bottone",
+   "info": "Ellipse (11×)"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Striscia",
+   "info": "Rechteck (24×)"
+  },
+  {
+   "key": "name/Funkeln",
+   "kind": "name",
+   "page": 1,
+   "source": "Funkeln",
+   "translation": "Scintillio",
+   "info": "Kurve (16×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Punto",
+   "info": "Ellipse (15×)"
+  },
+  {
+   "key": "name/Zierlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Zierlinie",
+   "translation": "Linea decorativa",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Raute",
+   "kind": "name",
+   "page": 1,
+   "source": "Raute",
+   "translation": "Rombo",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Etichetta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Name",
+   "kind": "name",
+   "page": 1,
+   "source": "Name",
+   "translation": "Nome",
+   "info": "Text"
+  },
+  {
+   "key": "name/Abschluss",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschluss",
+   "translation": "Titolo di studio",
+   "info": "Text"
+  },
+  {
+   "key": "name/Datum",
+   "kind": "name",
+   "page": 1,
+   "source": "Datum",
+   "translation": "Data",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Retro",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Band oben",
+   "kind": "name",
+   "page": 2,
+   "source": "Band oben",
+   "translation": "Fascia superiore",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Goldlinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Goldlinie",
+   "translation": "Linea dorata",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Titel Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Titel Rückseite",
+   "translation": "Titolo retro",
+   "info": "Text"
+  },
+  {
+   "key": "name/Einleitung",
+   "kind": "name",
+   "page": 2,
+   "source": "Einleitung",
+   "translation": "Introduzione",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Wann",
+   "kind": "name",
+   "page": 2,
+   "source": "Angaben Wann",
+   "translation": "Dettagli quando",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Wo",
+   "kind": "name",
+   "page": 2,
+   "source": "Angaben Wo",
+   "translation": "Dettagli dove",
+   "info": "Text"
+  },
+  {
+   "key": "name/Angaben Programm",
+   "kind": "name",
+   "page": 2,
+   "source": "Angaben Programm",
+   "translation": "Dettagli programma",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feld Antwort",
+   "kind": "name",
+   "page": 2,
+   "source": "Feld Antwort",
+   "translation": "Riquadro risposta",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Goldrahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Goldrahmen",
+   "translation": "Cornice dorata",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Antwort Titel",
+   "kind": "name",
+   "page": 2,
+   "source": "Antwort Titel",
+   "translation": "Titolo risposta",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Antwort",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Antwort",
+   "translation": "Codice QR risposta",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Antwort Text",
+   "kind": "name",
+   "page": 2,
+   "source": "Antwort Text",
+   "translation": "Testo risposta",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss",
+   "kind": "name",
+   "page": 2,
+   "source": "Gruss",
+   "translation": "Saluto",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Angabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Angabe",
+   "translation": "Dettaglio"
+  },
+  {
+   "key": "style/paragraph/Antwort",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Antwort",
+   "translation": "Risposta"
+  }
+ ]
+}

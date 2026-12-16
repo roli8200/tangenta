@@ -1,0 +1,823 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Fotoschau-Geburtstag.vte",
+  "sourceHash": "b3a23cf82dbdc7f9",
+  "language": "en",
+  "title": {
+    "source": "Fotoschau – 70. Geburtstag (6 Folien)",
+    "translation": "Photo show – 70th birthday (6 slides)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Legende 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "1961"
+      ],
+      "translation": [
+        "1961"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Legende 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "1986"
+      ],
+      "translation": [
+        "1986"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Legende 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "2021"
+      ],
+      "translation": [
+        "2021"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 11 pt fett Sperrung 200 #6f8fa6"
+      ],
+      "source": [
+        "EIN LEBEN IN BILDERN"
+      ],
+      "translation": [
+        "A LIFE IN PICTURES"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 140×56 mm",
+      "runs": [
+        "Crimson Pro 38 pt kursiv #7a5c3e"
+      ],
+      "source": [
+        "Alles Gute zum 70. Geburtstag, Margrit!"
+      ],
+      "translation": [
+        "Happy 70th birthday, Margrit!"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Widmung",
+      "info": "Mengentext 130×30 mm",
+      "runs": [
+        "Homemade Apple 15 pt #56758d"
+      ],
+      "source": [
+        "Von deiner Familie, mit viel Liebe"
+      ],
+      "translation": [
+        "From your family, with lots of love"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kindheit",
+      "object": "Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 13 pt fett Sperrung 150 #6f8fa6"
+      ],
+      "source": [
+        "1957 – 1970"
+      ],
+      "translation": [
+        "1957 – 1970"
+      ],
+      "style": "Jahre"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kindheit",
+      "object": "Kapitel",
+      "info": "Mengentext 118×24 mm",
+      "runs": [
+        "Crimson Pro 40 pt kursiv #7a5c3e"
+      ],
+      "source": [
+        "Kindheit"
+      ],
+      "translation": [
+        "Childhood"
+      ],
+      "style": "Kapitel"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kindheit",
+      "object": "Text",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Crimson Pro 15 pt #3a2e24"
+      ],
+      "source": [
+        "Aufgewachsen auf dem Hof in Oberried, mit zwei Brüdern, einer Katze und viel Platz zum Spielen."
+      ],
+      "translation": [
+        "Grew up on the farm in Oberried, with two brothers, a cat and plenty of room to play."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kindheit",
+      "object": "Notiz",
+      "info": "Mengentext 118×36 mm",
+      "runs": [
+        "Homemade Apple 15 pt #56758d"
+      ],
+      "source": [
+        "Immer draussen, immer barfuss."
+      ],
+      "translation": [
+        "Always outdoors, always barefoot."
+      ],
+      "style": "Notiz"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kindheit",
+      "object": "Legende 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Mit dem Leiterwagen, 1961"
+      ],
+      "translation": [
+        "With the wooden cart, 1961"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Kindheit",
+      "object": "Legende 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Picknick am See, 1964"
+      ],
+      "translation": [
+        "Picnic by the lake, 1964"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Jugend",
+      "object": "Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 13 pt fett Sperrung 150 #6f8fa6"
+      ],
+      "source": [
+        "1970 – 1980"
+      ],
+      "translation": [
+        "1970 – 1980"
+      ],
+      "style": "Jahre"
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Jugend",
+      "object": "Kapitel",
+      "info": "Mengentext 118×24 mm",
+      "runs": [
+        "Crimson Pro 40 pt kursiv #7a5c3e"
+      ],
+      "source": [
+        "Jugend"
+      ],
+      "translation": [
+        "Youth"
+      ],
+      "style": "Kapitel"
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Jugend",
+      "object": "Text",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Crimson Pro 15 pt #3a2e24"
+      ],
+      "source": [
+        "Lehre als Schneiderin in der Stadt, Sommerabende am See und die erste eigene Wohnung."
+      ],
+      "translation": [
+        "An apprenticeship as a dressmaker in town, summer evenings by the lake and her first flat."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Jugend",
+      "object": "Notiz",
+      "info": "Mengentext 118×36 mm",
+      "runs": [
+        "Homemade Apple 15 pt #56758d"
+      ],
+      "source": [
+        "Der erste Töffli – und die grosse Freiheit!"
+      ],
+      "translation": [
+        "Her first moped – and the great freedom!"
+      ],
+      "style": "Notiz"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Jugend",
+      "object": "Legende 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Auf dem Töffli, 1974"
+      ],
+      "translation": [
+        "On the moped, 1974"
+      ]
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Jugend",
+      "object": "Legende 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Mit der Clique am See, 1977"
+      ],
+      "translation": [
+        "With friends at the lake, 1977"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Familie",
+      "object": "Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 13 pt fett Sperrung 150 #6f8fa6"
+      ],
+      "source": [
+        "1980 – 2000"
+      ],
+      "translation": [
+        "1980 – 2000"
+      ],
+      "style": "Jahre"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Familie",
+      "object": "Kapitel",
+      "info": "Mengentext 118×24 mm",
+      "runs": [
+        "Crimson Pro 40 pt kursiv #7a5c3e"
+      ],
+      "source": [
+        "Familie"
+      ],
+      "translation": [
+        "Family"
+      ],
+      "style": "Kapitel"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Familie",
+      "object": "Text",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Crimson Pro 15 pt #3a2e24"
+      ],
+      "source": [
+        "Heirat mit Walter, zwei Kinder und ein Garten, in dem jeden Sommer das Planschbecken stand."
+      ],
+      "translation": [
+        "Married Walter, two children and a garden with a paddling pool every summer."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Familie",
+      "object": "Notiz",
+      "info": "Mengentext 118×36 mm",
+      "runs": [
+        "Homemade Apple 15 pt #56758d"
+      ],
+      "source": [
+        "Das Haus war immer voll."
+      ],
+      "translation": [
+        "The house was always full."
+      ],
+      "style": "Notiz"
+    },
+    {
+      "key": "text/72/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Familie",
+      "object": "Legende 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Weihnachten, 1986"
+      ],
+      "translation": [
+        "Christmas, 1986"
+      ]
+    },
+    {
+      "key": "text/77/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Familie",
+      "object": "Legende 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Sommer im Garten, 1994"
+      ],
+      "translation": [
+        "Summer in the garden, 1994"
+      ]
+    },
+    {
+      "key": "text/84/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Reisen",
+      "object": "Jahre",
+      "info": "Grafiktext",
+      "runs": [
+        "Crimson Pro 13 pt fett Sperrung 150 #6f8fa6"
+      ],
+      "source": [
+        "seit 2000"
+      ],
+      "translation": [
+        "since 2000"
+      ],
+      "style": "Jahre"
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Reisen",
+      "object": "Kapitel",
+      "info": "Mengentext 118×24 mm",
+      "runs": [
+        "Crimson Pro 40 pt kursiv #7a5c3e"
+      ],
+      "source": [
+        "Reisen"
+      ],
+      "translation": [
+        "Travels"
+      ],
+      "style": "Kapitel"
+    },
+    {
+      "key": "text/87/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Reisen",
+      "object": "Text",
+      "info": "Mengentext 112×44 mm",
+      "runs": [
+        "Crimson Pro 15 pt #3a2e24"
+      ],
+      "source": [
+        "Mit Walter ans Mittelmeer, mit den Enkeln in die Berge – und jedes Jahr ein neuer Gipfel."
+      ],
+      "translation": [
+        "With Walter to the Mediterranean, with the grandchildren into the mountains – and a new summit every year."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/88/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Reisen",
+      "object": "Notiz",
+      "info": "Mengentext 118×36 mm",
+      "runs": [
+        "Homemade Apple 15 pt #56758d"
+      ],
+      "source": [
+        "Hauptsache, der Rucksack ist gepackt."
+      ],
+      "translation": [
+        "As long as the rucksack is packed."
+      ],
+      "style": "Notiz"
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Reisen",
+      "object": "Legende 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Am Mittelmeer, 2003"
+      ],
+      "translation": [
+        "By the Mediterranean, 2003"
+      ]
+    },
+    {
+      "key": "text/96/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Reisen",
+      "object": "Legende 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Homemade Apple 11 pt #3a2e24"
+      ],
+      "source": [
+        "Auf dem Gipfel, 2021"
+      ],
+      "translation": [
+        "On the summit, 2021"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Danke",
+      "info": "Mengentext 140×44 mm",
+      "runs": [
+        "Crimson Pro 38 pt kursiv #7a5c3e"
+      ],
+      "source": [
+        "Danke, dass ihr alle da seid!"
+      ],
+      "translation": [
+        "Thank you all for being here!"
+      ]
+    },
+    {
+      "key": "text/105/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Wunsch",
+      "info": "Mengentext 130×30 mm",
+      "runs": [
+        "Homemade Apple 16 pt #56758d"
+      ],
+      "source": [
+        "Auf die nächsten siebzig Jahre!"
+      ],
+      "translation": [
+        "Here’s to the next seventy years!"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Danke",
+      "object": "Ort und Datum",
+      "info": "Mengentext 130×16 mm",
+      "runs": [
+        "Crimson Pro 12 pt #7a5c3e"
+      ],
+      "source": [
+        "Festsaal Rössli, [D]. [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Rössli function room, [D] [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[D]",
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Vignette",
+      "kind": "name",
+      "page": 1,
+      "source": "Vignette",
+      "translation": "Vignette",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "names/Sofortbild {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Sofortbild {}",
+      "translation": "Instant photo {}",
+      "info": "Namensmuster für 19 Objekte (Sofortbild 1 … Sofortbild 17); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Sofortbild Rand {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Sofortbild Rand {}",
+      "translation": "Instant photo border {}",
+      "info": "Namensmuster für 19 Objekte (Sofortbild Rand 1 … Sofortbild Rand 17); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Foto {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Foto {}",
+      "translation": "Photo {}",
+      "info": "Namensmuster für 19 Objekte (Foto 1 … Foto 17); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Legende {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Legende {}",
+      "translation": "Caption {}",
+      "info": "Namensmuster für 11 Objekte (Legende 1 … Legende 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Klebeband {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Klebeband {}",
+      "translation": "Tape {}",
+      "info": "Namensmuster für 14 Objekte (Klebeband 1 … Klebeband 16); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Widmung",
+      "kind": "name",
+      "page": 1,
+      "source": "Widmung",
+      "translation": "Dedication",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kindheit",
+      "kind": "name",
+      "page": 2,
+      "source": "Kindheit",
+      "translation": "Childhood",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Jahre",
+      "kind": "name",
+      "page": 2,
+      "source": "Jahre",
+      "translation": "Years",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Kapitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Kapitel",
+      "translation": "Chapter",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Text",
+      "translation": "Text",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Notiz",
+      "kind": "name",
+      "page": 2,
+      "source": "Notiz",
+      "translation": "Note",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Jugend",
+      "kind": "name",
+      "page": 3,
+      "source": "Jugend",
+      "translation": "Youth",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Familie",
+      "kind": "name",
+      "page": 4,
+      "source": "Familie",
+      "translation": "Family",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Reisen",
+      "kind": "name",
+      "page": 5,
+      "source": "Reisen",
+      "translation": "Travels",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Danke",
+      "kind": "name",
+      "page": 6,
+      "source": "Danke",
+      "translation": "Thank you",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Wunsch",
+      "kind": "name",
+      "page": 6,
+      "source": "Wunsch",
+      "translation": "Wish",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort und Datum",
+      "kind": "name",
+      "page": 6,
+      "source": "Ort und Datum",
+      "translation": "Place and date",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Kapitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kapitel",
+      "translation": "Chapter"
+    },
+    {
+      "key": "style/paragraph/Jahre",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Jahre",
+      "translation": "Years"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Notiz",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Notiz",
+      "translation": "Note"
+    }
+  ]
+}

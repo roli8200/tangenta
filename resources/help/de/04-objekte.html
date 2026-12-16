@@ -54,6 +54,35 @@ a { color: #1f5fae; }
 </table>
 <p>Unter <strong>Bearbeiten &gt; Alles auswählen</strong> gibt es ausserdem <strong>Text</strong> (alle Textobjekte) und <strong>Knoten</strong> (alle Knoten der Kurve, die gerade mit Form bearbeitet wird). <strong>Bearbeiten &gt; Suchen und ersetzen &gt; Objekte suchen …</strong> wählt Objekte nach Merkmalen aus.</p>
 <p>Die Statusleiste zeigt, was ausgewählt ist. Gesperrte Objekte zeigen statt der Griffe kleine Schlösser.</p>
+<h3 id="dlg-find-objects"><a name="dlg-find-objects"></a>Objekte suchen</h3>
+<p><strong>Bearbeiten &gt; Suchen und ersetzen &gt; Objekte suchen …</strong> wählt alle Objekte der Seite aus, die zu den Angaben passen:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Art:</strong></td>
+<td><strong>Alle Arten</strong>, <strong>Rechtecke</strong>, <strong>Ellipsen</strong>, <strong>Polygone und Sterne</strong>, <strong>Kurven</strong>, <strong>Text</strong>, <strong>Bilder</strong>, <strong>Gruppen</strong>, <strong>Tabellen</strong> oder <strong>Klone und Symbole</strong></td>
+</tr>
+<tr>
+<td><strong>Name enthält:</strong></td>
+<td>nur Objekte, deren Name (Objekt-Manager) diesen Text enthält; Gross- und Kleinschreibung zählt nicht</td>
+</tr>
+<tr>
+<td><strong>Gleiche Füllung wie das ausgewählte Objekt</strong></td>
+<td>nur Objekte mit genau derselben Füllung wie das zuerst ausgewählte Objekt</td>
+</tr>
+<tr>
+<td><strong>Gleiche Kontur wie das ausgewählte Objekt</strong></td>
+<td>dasselbe für Konturfarbe und -breite</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auswählen</strong> ersetzt die Auswahl durch die Treffer; die Statusleiste meldet, wie viele Objekte gefunden wurden. Für die beiden «Gleiche …»-Bedingungen wählen Sie vorher ein Musterobjekt aus.</p>
 <h2 id="transformieren"><a name="transformieren"></a>Transformieren</h2>
 <h3 id="verschieben"><a name="verschieben"></a>Verschieben</h3>
 <ul>
@@ -129,7 +158,7 @@ a { color: #1f5fae; }
 </tr>
 </tbody>
 </table>
-<h3 id="duplizieren"><a name="duplizieren"></a>Duplizieren</h3>
+<h3 id="dlg-duplicate"><a name="dlg-duplicate"></a>Duplizieren</h3>
 <table>
 <thead>
 <tr>
@@ -162,6 +191,7 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Den Duplikatabstand stellen Sie in der Eigenschaftsleiste ein, wenn nichts ausgewählt ist (<strong>Duplikatabstand waagrecht</strong>, <strong>Duplikatabstand senkrecht</strong>).</p>
+<p>Im Dialog <strong>Vielfach duplizieren</strong> geben Sie <strong>Anzahl Kopien:</strong> sowie <strong>Versatz waagrecht:</strong> und <strong>Versatz senkrecht:</strong> ein; jede Kopie liegt um diesen Versatz weiter als die vorige. Für Raster aus vielen Kopien (Fliesen, Muster) eignen sich auch <a href="07-effekte.html#dlg-tiled-clones">Kachel-Klone</a>, für Visitenkarten auf einem Druckbogen das <a href="12-dateien.html#dlg-imposition">Ausschiessen</a>.</p>
 <p><a href="https://www.youtube.com/watch?v=NiArYGaMrtI">Video: Das Auswahlwerkzeug – skalieren, spiegeln, drehen, neigen, duplizieren</a></p>
 <h2 id="docker-transform"><a name="docker-transform"></a>Andockfenster Änderungen</h2>
 <p>Das Andockfenster <strong>Änderungen</strong> transformiert die Auswahl mit genauen Werten. Sie öffnen es über <strong>Anordnen &gt; Änderungen</strong> oder direkt mit einem Kürzel:</p>
@@ -286,11 +316,11 @@ a { color: #1f5fae; }
 </tbody>
 </table>
 <p>Bezug ist das <strong>zuletzt ausgewählte Objekt</strong> (nach der Reihenfolge, in der Sie geklickt haben). Haben Sie mit einem Auswahlrahmen gewählt, ist es das Objekt oben links. Ein einzelnes Objekt richtet sich an der Seite aus.</p>
-<h3 id="dialog-ausrichten-und-verteilen"><a name="dialog-ausrichten-und-verteilen"></a>Dialog Ausrichten und verteilen</h3>
+<h3 id="dlg-align"><a name="dlg-align"></a>Dialog Ausrichten und verteilen</h3>
 <p><strong>Anordnen &gt; Ausrichten und verteilen &gt; Ausrichten und verteilen …</strong> (<code>Strg+Umschalt+A</code>, auch als Knopf in der Eigenschaftsleiste, wenn mehrere Objekte ausgewählt sind) öffnet ein Fenster mit zwei Reitern. Es bleibt offen; <strong>Zuweisen</strong> wirkt jeweils auf die aktuelle Auswahl.</p>
 <p><img alt="Dialog Ausrichten und verteilen, Reiter Ausrichten" src="../img/de/dlg-align.png" width="418" /></p>
 <ul>
-<li>Reiter <strong>Ausrichten:</strong> <strong>Links</strong>, <strong>Zentriert</strong> oder <strong>Rechts</strong> und <strong>Oben</strong>, <strong>Mitte</strong> oder <strong>Unten</strong>. Unter <strong>Objekte ausrichten an:</strong> wählen Sie den Bezug: <strong>Aktive Objekte</strong>, <strong>Seitenrand</strong>, <strong>Seitenmitte</strong>, <strong>Gitter</strong> oder <strong>Angegebener Punkt</strong> (mit x und y in mm). Text wird an seinem Begrenzungsrahmen ausgerichtet.</li>
+<li>Reiter <strong>Ausrichten:</strong> <strong>Links</strong>, <strong>Zentriert</strong> oder <strong>Rechts</strong> und <strong>Oben</strong>, <strong>Mitte</strong> oder <strong>Unten</strong>. Unter <strong>Objekte ausrichten an:</strong> wählen Sie den Bezug: <strong>Aktive Objekte</strong>, <strong>Seitenrand</strong>, <strong>Seitenmitte</strong>, <strong>Gitter</strong> oder <strong>Angegebener Punkt</strong> (mit x und y in mm). <strong>Für Text:</strong> steht auf <strong>Begrenzungsrahmen</strong>: Text wird an seinem Begrenzungsrahmen ausgerichtet.</li>
 <li>Reiter <strong>Verteilen:</strong> waagrecht <strong>Links</strong>, <strong>Zentriert</strong>, <strong>Abstand</strong>, <strong>Rechts</strong>, senkrecht <strong>Oben</strong>, <strong>Mitte</strong>, <strong>Abstand</strong>, <strong>Unten</strong>. <strong>Abstand</strong> sorgt für gleiche Lücken zwischen den Objekten. Unter <strong>Verteilen auf</strong> wählen Sie <strong>Auswahlumfang</strong> (zwischen den äussersten Objekten) oder <strong>Seitenumfang</strong> (über die ganze Seite).</li>
 </ul>
 <h2 id="gruppieren-und-kombinieren"><a name="gruppieren-und-kombinieren"></a>Gruppieren und kombinieren</h2>

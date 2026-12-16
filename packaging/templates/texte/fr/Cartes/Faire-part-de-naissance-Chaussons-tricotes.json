@@ -1,0 +1,529 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Karten/Geburtsanzeige-Strickfinken.vte",
+  "sourceHash": "af5bfe87d5448645",
+  "language": "fr",
+  "title": {
+    "source": "Geburtsanzeige Strickfinken",
+    "translation": "Faire-part de naissance – Chaussons tricotés"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Hallo",
+      "info": "Grafiktext",
+      "runs": [
+        "Sacramento 25 pt #4E6553"
+      ],
+      "source": [
+        "Hallo Welt,"
+      ],
+      "translation": [
+        "Bonjour la vie,"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 26 pt fett Sperrung 160 #4E6553"
+      ],
+      "source": [
+        "ELIAS"
+      ],
+      "translation": [
+        "JULES"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "ist da",
+      "info": "Grafiktext",
+      "runs": [
+        "Sacramento 22 pt #8FA58F"
+      ],
+      "source": [
+        "ist da!"
+      ],
+      "translation": [
+        "est arrivé !"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Vorderseite",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 6.2 pt fett Sperrung 220 #4E6553"
+      ],
+      "source": [
+        "14. MÄRZ 2027"
+      ],
+      "translation": [
+        "14 MARS 2027"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Quicksand 7.4 pt #7E857F"
+      ],
+      "source": [
+        "Mit grosser Freude geben wir die Geburt unseres Sohnes bekannt"
+      ],
+      "translation": [
+        "C’est avec une immense joie que nous vous annonçons la naissance de notre fils"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Vollname",
+      "info": "Grafiktext",
+      "runs": [
+        "Sacramento 40 pt #4E6553"
+      ],
+      "source": [
+        "Elias Noah"
+      ],
+      "translation": [
+        "Jules Gabriel"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe GEBOREN",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 10.5 pt fett #4E6553"
+      ],
+      "source": [
+        "14. März"
+      ],
+      "translation": [
+        "14 mars"
+      ],
+      "style": "Angabe Wert"
+    },
+    {
+      "key": "text/19/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe GEBOREN",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 5.4 pt fett Sperrung 200 #7E857F"
+      ],
+      "source": [
+        "GEBOREN"
+      ],
+      "translation": [
+        "NÉ LE"
+      ],
+      "style": "Angabe Titel"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe UHRZEIT",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 10.5 pt fett #4E6553"
+      ],
+      "source": [
+        "06.42 Uhr"
+      ],
+      "translation": [
+        "6 h 42"
+      ],
+      "style": "Angabe Wert"
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe UHRZEIT",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 5.4 pt fett Sperrung 200 #7E857F"
+      ],
+      "source": [
+        "UHRZEIT"
+      ],
+      "translation": [
+        "HEURE"
+      ],
+      "style": "Angabe Titel"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe GEWICHT",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 10.5 pt fett #4E6553"
+      ],
+      "source": [
+        "3360 g"
+      ],
+      "translation": [
+        "3360 g"
+      ],
+      "style": "Angabe Wert"
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe GEWICHT",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 5.4 pt fett Sperrung 200 #7E857F"
+      ],
+      "source": [
+        "GEWICHT"
+      ],
+      "translation": [
+        "POIDS"
+      ],
+      "style": "Angabe Titel"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe GRÖSSE",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 10.5 pt fett #4E6553"
+      ],
+      "source": [
+        "51 cm"
+      ],
+      "translation": [
+        "51 cm"
+      ],
+      "style": "Angabe Wert"
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Angabe GRÖSSE",
+      "info": "Mengentext 24×12 mm",
+      "runs": [
+        "Quicksand 5.4 pt fett Sperrung 200 #7E857F"
+      ],
+      "source": [
+        "GRÖSSE"
+      ],
+      "translation": [
+        "TAILLE"
+      ],
+      "style": "Angabe Titel"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Eltern",
+      "info": "Mengentext 120×20 mm",
+      "runs": [
+        "Quicksand 7.6 pt fett #3D423E"
+      ],
+      "source": [
+        "Die glücklichen Eltern Sara & Jonas Meier mit Lino"
+      ],
+      "translation": [
+        "Les heureux parents Claire & Nicolas Rochat, avec le grand frère Léo"
+      ]
+    },
+    {
+      "key": "text/26/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Rückseite",
+      "object": "Eltern",
+      "info": "Mengentext 120×20 mm",
+      "runs": [
+        "Quicksand 6.8 pt #7E857F"
+      ],
+      "source": [
+        "Birkenweg 12 · 8546 Wiesental · sara.jonas@beispiel.ch"
+      ],
+      "translation": [
+        "Chemin des Bouleaux 12 · 1073 Savigny · claire.nicolas@exemple.ch"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Vorderseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Vorderseite",
+      "translation": "Recto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene (2×)"
+    },
+    {
+      "key": "name/Foto Strickfinken",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Strickfinken",
+      "translation": "Photo chaussons tricotés",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Textfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Textfeld",
+      "translation": "Zone de texte",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Hallo",
+      "kind": "name",
+      "page": 1,
+      "source": "Hallo",
+      "translation": "Bonjour",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Prénom",
+      "info": "Text"
+    },
+    {
+      "key": "name/ist da",
+      "kind": "name",
+      "page": 1,
+      "source": "ist da",
+      "translation": "Est arrivé",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rückseite",
+      "kind": "name",
+      "page": 2,
+      "source": "Rückseite",
+      "translation": "Verso",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Papier",
+      "kind": "name",
+      "page": 2,
+      "source": "Papier",
+      "translation": "Papier",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band oben",
+      "kind": "name",
+      "page": 2,
+      "source": "Band oben",
+      "translation": "Bande haut",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Band unten",
+      "kind": "name",
+      "page": 2,
+      "source": "Band unten",
+      "translation": "Bande bas",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 2,
+      "source": "Einleitung",
+      "translation": "Introduction",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vollname",
+      "kind": "name",
+      "page": 2,
+      "source": "Vollname",
+      "translation": "Nom complet",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stern",
+      "kind": "name",
+      "page": 2,
+      "source": "Stern",
+      "translation": "Étoile",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Kreis GEBOREN",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreis GEBOREN",
+      "translation": "Cercle NÉ LE",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Angabe GEBOREN",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe GEBOREN",
+      "translation": "Donnée NÉ LE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kreis UHRZEIT",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreis UHRZEIT",
+      "translation": "Cercle HEURE",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Angabe UHRZEIT",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe UHRZEIT",
+      "translation": "Donnée HEURE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kreis GEWICHT",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreis GEWICHT",
+      "translation": "Cercle POIDS",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Angabe GEWICHT",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe GEWICHT",
+      "translation": "Donnée POIDS",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kreis GRÖSSE",
+      "kind": "name",
+      "page": 2,
+      "source": "Kreis GRÖSSE",
+      "translation": "Cercle TAILLE",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Angabe GRÖSSE",
+      "kind": "name",
+      "page": 2,
+      "source": "Angabe GRÖSSE",
+      "translation": "Donnée TAILLE",
+      "info": "Text"
+    },
+    {
+      "key": "name/Eltern",
+      "kind": "name",
+      "page": 2,
+      "source": "Eltern",
+      "translation": "Parents",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Angabe Wert",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Angabe Wert",
+      "translation": "Donnée valeur"
+    },
+    {
+      "key": "style/paragraph/Angabe Titel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Angabe Titel",
+      "translation": "Donnée libellé"
+    }
+  ]
+}

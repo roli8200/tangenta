@@ -51,6 +51,10 @@ public:
     bool dropColor(const QMimeData* mime);
     // Menü für Feld index (-1 = freie Stelle); für Tests ohne exec
     QMenu* contextMenu(int index);
+    // Durch das CI gesperrte Farben mit dem Namen des sperrenden CI (ROKA 07.12.2026): Schloss im Feld, «bearbeiten»
+    // und «entfernen» ausgegraut
+    void setLockedColors(const QList<std::pair<Color, QString>>& locked);
+    QString lockedBy(const Color& color) const;
 
 signals:
     void fillChosen(std::optional<vek::Color> color);
@@ -89,6 +93,7 @@ private:
     QPoint m_pressPos;
     QTimer* m_hold = nullptr; // Rechtsklick gedrückt halten öffnet das Menü
     bool m_menuShown = false;
+    QList<std::pair<Color, QString>> m_locked;
 };
 
 } // namespace vek

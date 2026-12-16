@@ -80,16 +80,16 @@ Pendant la saisie, les deux commandes s'appliquent au paragraphe contenant le cu
 - **Disposition > Séparer** (`Ctrl+K`) divise un texte artistique : un texte sur plusieurs lignes en lignes, une ligne en mots, un mot en caractères isolés. Les parties restent du texte et restent au même endroit.
 - **Disposition > Convertir en courbes** (`Ctrl+Q`) transforme le texte en courbes. Ensuite, vous ne pouvez plus modifier le texte, mais vous pouvez remodeler chaque lettre avec l'outil Forme.
 
-### Rechercher et remplacer du texte
+### Rechercher et remplacer du texte {#dlg-replace-text}
 
 - **Édition > Tout sélectionner > Texte** sélectionne tous les objets texte.
-- **Édition > Rechercher et remplacer > Remplacer le texte …** remplace un texte dans tout le document.
+- **Édition > Rechercher et remplacer > Remplacer le texte …** remplace un texte dans tout le document. Dans la boîte de dialogue, saisissez **Rechercher :** et **Remplacer par :** ; **Respecter la casse** et **Mots entiers uniquement** restreignent la recherche. **Remplacer tout** remplace chaque occurrence, la barre d'état indique leur nombre. Un seul `Ctrl+Z` annule le tout.
 
 [Vidéo : Créer un flyer immobilier complet – cadres photo, SuperClip et typographie](https://www.youtube.com/watch?v=2BEWZDCxU9A)
 
-## Espacements, retraits et colonnes {#docker-text}
+## Menu fixe Propriétés du texte : espacements, retraits et colonnes {#docker-text}
 
-Le menu fixe **Propriétés du texte** (**Fenêtre > Menus fixes > Propriétés du texte**) règle les espacements et les colonnes. Pendant que vous modifiez avec l'outil Texte, il agit sur les caractères sélectionnés ou sur les paragraphes contenant le curseur ; sinon, il agit sur l'ensemble des textes sélectionnés.
+Le menu fixe **Propriétés du texte** (**Fenêtre > Menus fixes > Propriétés du texte**) règle l'interlettrage, le paragraphe, les colonnes et l'habillage du texte. Pendant que vous modifiez avec l'outil Texte, il agit sur les caractères sélectionnés ou sur les paragraphes contenant le curseur ; sinon, il agit sur l'ensemble des textes sélectionnés.
 
 | Réglage | Effet |
 |---|---|
@@ -98,6 +98,7 @@ Le menu fixe **Propriétés du texte** (**Fenêtre > Menus fixes > Propriétés 
 | **Espace avant :** / **Espace après :** | espace avant ou après le paragraphe en points (aucun espace n'est ajouté avant le premier paragraphe d'un cadre) |
 | **Retrait gauche :** / **Retrait droit :** | distance du paragraphe par rapport au bord du cadre en mm |
 | **Première ligne :** | retrait supplémentaire de la première ligne ; les valeurs négatives donnent un retrait suspendu |
+| **Grille de ligne de base :** | comment le paragraphe suit la [grille de ligne de base](#baseline-grid) du document : **Toutes les lignes**, **Première ligne seulement** ou **Ne pas aligner** |
 | **Éviter les veuves et les orphelines** / **Au moins :** | lorsqu'un paragraphe passe dans la colonne suivante ou dans un cadre lié, au moins ce nombre de lignes restent ensemble au début et à la fin du paragraphe (2 à 5). Une **orpheline** (première ligne seule en bas) fait passer tout le paragraphe ; contre une **veuve** (dernière ligne seule en haut), davantage de lignes sont déplacées. Un **mot seul sur la dernière ligne** d'un paragraphe est également évité : TANGENTA descend le mot précédent sur la dernière ligne. Le texte courant nouveau a ce réglage activé avec 2 lignes ; il fait aussi partie des styles de paragraphe. |
 | **Dernière tabulation alignée à droite sur le bord** / **Points de conduite :** | la dernière tabulation du paragraphe saute, alignée à droite, jusqu'au bord du cadre ; des points, une ligne ou des tirets remplissent l'espace (table des matières, liste de prix : « Café ....... 4.50 ») |
 | **Cadre** – **Colonnes :** / **Gouttière :** | divise un cadre de texte courant en colonnes de largeur égale ; le texte passe de colonne en colonne, puis dans les cadres liés |
@@ -120,22 +121,9 @@ Les styles enregistrent une mise en forme sous un nom. Lorsque vous modifiez un 
 - **Styles d'objet** : remplissage et contour d'une forme.
 - **Styles de couleur** : une couleur nommée pour le remplissage ou le contour.
 
-Comment travailler avec les styles :
+Les **styles de paragraphe et de caractère** se créent avec **Nouveau …** et se modifient avec **Modifier …** dans la [boîte de dialogue Style](#dlg-style).
 
-Les **styles de paragraphe et de caractère** se créent avec **Nouveau …** et se modifient avec **Modifier …**. Une boîte de dialogue affiche toutes les propriétés :
-
-- **Nom**, **Basé sur** (reprend les valeurs d'un style existant comme point de départ) et **Style du paragraphe
-  suivant** (après Entrée à la fin d'un tel paragraphe, la saisie se poursuit dans ce style, p. ex. « Corps de texte » après
-  « Titre 1 »).
-- **Police** : police, taille, gras, italique, souligné, couleur du texte (ou **Couleur de l’objet**), interlettrage.
-- **Paragraphe** (styles de paragraphe uniquement) : alignement, interligne, espace avant et après, retraits, puce, lettrine,
-  **Éviter les veuves et les orphelines** et **Dernière tabulation alignée à droite sur le bord** avec des points de conduite.
-- Un **aperçu** et une ligne récapitulant toutes les valeurs.
-
-Si un texte est sélectionné ou en cours de modification lorsque vous créez le style, la boîte de dialogue reprend sa mise en forme et attribue
-immédiatement le nouveau style. Modifiez un style avec **Modifier …** et tous les textes utilisant ce style suivent.
-
-Pour les styles d'objet et de couleur :
+Pour les styles d'objet et de couleur, procédez ainsi :
 
 1. Mettez en forme un objet ou un texte tel que le style doit apparaître, puis sélectionnez-le.
 2. Choisissez la sorte de style en haut et cliquez sur **Nouveau …**. Saisissez un nom. Le style est créé et appliqué immédiatement à l'objet sélectionné.
@@ -143,6 +131,40 @@ Pour les styles d'objet et de couleur :
 4. Pour modifier un style, remettez en forme un objet qui l'utilise, sélectionnez-le et cliquez sur **Redéfinir**. Tous les objets ayant ce style suivent.
 
 Pour les styles de couleur, **Nouveau …** définit la couleur dans la boîte de dialogue des couleurs ; **Comme remplissage** et **Comme contour** l'appliquent, et **Modifier la couleur …** la change pour tous les objets. **Renommer …** et **Supprimer** existent pour toutes les sortes de styles ; après une suppression, les objets conservent leur apparence, mais ne sont plus liés au style. Les styles sont enregistrés dans le document, et chaque modification peut être annulée.
+
+### Boîte de dialogue Style {#dlg-style}
+
+**Nouveau …** ou **Modifier …** dans le menu fixe **Styles** ouvre la boîte de dialogue **Nouveau style de paragraphe** / **Modifier le style de paragraphe** ou **Nouveau style de caractère** / **Modifier le style de caractère**. Si un texte est sélectionné ou en cours de modification lorsque vous créez le style, la boîte de dialogue reprend sa mise en forme et attribue immédiatement le nouveau style. Si vous modifiez un style, tous les textes utilisant ce style suivent.
+
+**Propriétés**
+
+| Champ | Effet |
+|---|---|
+| **Nom :** | nom du style, p. ex. « Titre 1 » ou « Accentuation » |
+| **Basé sur :** | reprend les valeurs d'un style existant comme point de départ ; **(aucun – valeurs ci-dessous)** |
+| **Style du paragraphe suivant :** | styles de paragraphe uniquement : après Entrée à la fin d'un paragraphe de ce style, la saisie continue dans ce style, p. ex. « Corps de texte » après « Titre 1 » ; **(même style)** |
+
+**Mise en forme**
+
+| Champ | Effet |
+|---|---|
+| Police et **Taille de police** | police (liste avec recherche) et taille en points |
+| **Gras**, **Italique**, **Souligné** | style et soulignement |
+| **Couleur du texte** | **Choisir la couleur …** ou **Couleur de l’objet** : sans couleur propre, le texte prend le remplissage de l'objet texte |
+| Alignement | styles de paragraphe uniquement : **Gauche**, **Centré**, **Droite**, **Justifié** |
+| Interligne | styles de paragraphe uniquement : **Interligne simple**, **Interligne 1,5**, **Interligne double** |
+| Espacements et retraits | styles de paragraphe uniquement : boutons **Augmenter l’espace au-dessus (+6 pt)** / **Réduire l’espace au-dessus (−6 pt)** et **Augmenter le retrait (+5 mm)** / **Réduire le retrait (−5 mm)** |
+
+En dessous figurent les onglets (tous pour les styles de paragraphe, seulement **Caractères** pour les styles de caractère) :
+
+| Onglet | Champs |
+|---|---|
+| **Espacements et retraits** | **Espace au-dessus :** et **Espace en dessous :** (espace jusqu'au texte ou à l'objet précédent ou suivant, en points), **Interligne :** (en % de la hauteur de ligne normale), **Gauche :**, **Droite :** et **Première ligne :** (retraits en mm ; une valeur négative pour la première ligne donne un retrait suspendu), **Grille de ligne de base :** (**Toutes les lignes** pour le texte courant, **Première ligne seulement** pour les titres, **Ne pas aligner** pour les légendes, notes et citations) et **Interligne = grille** (chaque ligne mesure exactement un pas de grille) |
+| **Enchaînement** | **Éviter les veuves et les orphelines** avec **Au moins :** … lignes ; **Dernière tabulation alignée à droite sur le bord** avec **Points de conduite :** **Aucun**, **Points ……**, **Ligne ____** ou **Tirets – – –** |
+| **Puces et lettrine** | **Puce** ; **Lettrine sur :** … lignes (**aucune**) |
+| **Caractères** | **Interlettrage :** en millièmes de la taille de police |
+
+Un aperçu montre le style entre un paragraphe précédent et un paragraphe suivant, et une ligne en dessous récapitule toutes les valeurs en toutes lettres. Si le style est verrouillé par un [CI](17-ci-projekte.md#ci-rules), la boîte de dialogue affiche une remarque en haut et ne permet que la consultation (**Fermer**).
 
 ## Lier des cadres de texte courant
 

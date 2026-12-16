@@ -1,5 +1,7 @@
 #include "PrintMerge.h"
 
+#include "QrBillObject.h"
+
 #include "Busy.h"
 #include "Canvas.h"
 #include "Editor.h"
@@ -129,11 +131,19 @@ Data readCsv(const QString& path, QString* error)
 QStringList documentFields(const Document& doc)
 {
     QStringList out;
-    for (const DrawObject* o : doc.allObjects())
+    auto add = [&out](const QString& text) {
+        for (const QString& name : TextObject::mergeFieldNames(text))
+            if (!out.contains(name))
+                out << name;
+    };
+    for (const DrawObject* o : doc.allObjects()) {
         if (const auto* t = node_cast<TextObject>(o))
-            for (const QString& name : TextObject::mergeFieldNames(t->plainText()))
-                if (!out.contains(name))
-                    out << name;
+            add(t->plainText());
+        else if (const auto* bill = node_cast<QrBillObject>(o))
+            // QR-Rechnung: Betrag, Adresse, Referenz … je Datensatz
+            for (const QString& value : bill->values())
+                add(value);
+    }
     return out;
 }
 
@@ -374,7 +384,8 @@ void PrintMergeDialog::exportPdf()
         m_status->setText(tr("Öffnen Sie zuerst eine Datentabelle."));
         return;
     }
-    QString path = QFileDialog::getSaveFileName(this, tr("Seriendruck als PDF"), QString(), tr("PDF (*.pdf)"));
+    QString path = QFileDialog::getSaveFileName(this, tr("Seriendruck als PDF"),
+                                                m_documentName.isEmpty() ? QString() : m_documentName + QStringLiteral(".pdf"), tr("PDF (*.pdf)"));
     if (path.isEmpty())
         return;
     // Ohne Endung getippt: .pdf anhängen (Video 62: Datei «Einladungen» ohne Endung)

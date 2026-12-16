@@ -1,0 +1,579 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Dorffest.vte",
+  "sourceHash": "cc8d387c3aa3cf62",
+  "language": "it",
+  "title": {
+    "source": "Plakat Dorffest / Vereinsanlass",
+    "translation": "Manifesto – Festa del paese"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Oberzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 15 pt Sperrung 260 #FFFFFF"
+      ],
+      "source": [
+        "DIE MUSIKGESELLSCHAFT LINDWIL LÄDT EIN"
+      ],
+      "translation": [
+        "LA FILARMONICA DI MONTELINO VI INVITA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 190 pt Sperrung 20 #FFFFFF"
+      ],
+      "source": [
+        "DORFFEST"
+      ],
+      "translation": [
+        "FESTA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Kaushan Script 40 pt #F5B841"
+      ],
+      "source": [
+        "Sommernacht auf dem Dorfplatz"
+      ],
+      "translation": [
+        "Notte d’estate in piazza"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Bebas Neue 56 pt Sperrung 20 #F5B841"
+      ],
+      "source": [
+        "FREITAG 25. + SAMSTAG 26. JUNI"
+      ],
+      "translation": [
+        "VENERDÌ 25 + SABATO 26 GIUGNO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 17 pt Sperrung 180 #FFFFFF"
+      ],
+      "source": [
+        "DORFPLATZ LINDWIL  ·  EINTRITT FREI  ·  BEI JEDEM WETTER"
+      ],
+      "translation": [
+        "PIAZZA DI MONTELINO  ·  ENTRATA LIBERA  ·  CON OGNI TEMPO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Freitag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Bebas Neue 30 pt Sperrung 40 #F5B841"
+      ],
+      "source": [
+        "FREITAG"
+      ],
+      "translation": [
+        "VENERDÌ"
+      ],
+      "style": "Programmtag"
+    },
+    {
+      "key": "text/12/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Freitag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "18.00\tFestwirtschaft und Grill"
+      ],
+      "translation": [
+        "18.00\tBar e grigliata"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/12/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Freitag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "19.30\tPlatzkonzert der Musikgesellschaft"
+      ],
+      "translation": [
+        "19.30\tConcerto della filarmonica"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/12/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Freitag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "21.30\tBar und DJ unter den Linden"
+      ],
+      "translation": [
+        "21.30\tBar e DJ sotto i tigli"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Samstag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Bebas Neue 30 pt Sperrung 40 #F5B841"
+      ],
+      "source": [
+        "SAMSTAG"
+      ],
+      "translation": [
+        "SABATO"
+      ],
+      "style": "Programmtag"
+    },
+    {
+      "key": "text/13/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Samstag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "11.00\tDorfmarkt und Kinderspiele"
+      ],
+      "translation": [
+        "11.00\tMercato e giochi per bambini"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Samstag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "14.00\tSeifenkistenrennen am Kirchweg"
+      ],
+      "translation": [
+        "14.00\tGara dei carrettini"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Samstag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "20.00\tLive: Talwind-Band"
+      ],
+      "translation": [
+        "20.00\tLive: Brezza di Valle"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/13/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Programm Samstag",
+      "info": "Mengentext 112×62 mm",
+      "runs": [
+        "Barlow 15 pt #FFFFFF"
+      ],
+      "source": [
+        "23.00\tFeuerwerk über dem Weiher"
+      ],
+      "translation": [
+        "23.00\tFuochi d’artificio sul laghetto"
+      ],
+      "style": "Programmpunkt",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Sponsoren",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 10 pt Sperrung 200 #15243D"
+      ],
+      "source": [
+        "MIT UNTERSTÜTZUNG VON"
+      ],
+      "translation": [
+        "CON IL SOSTEGNO DI"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Logo-Platzhalter 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 9 pt Sperrung 150 #8E9AAD"
+      ],
+      "source": [
+        "IHR LOGO"
+      ],
+      "translation": [
+        "IL VOSTRO LOGO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Logo-Platzhalter 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 9 pt Sperrung 150 #8E9AAD"
+      ],
+      "source": [
+        "IHR LOGO"
+      ],
+      "translation": [
+        "IL VOSTRO LOGO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Logo-Platzhalter 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 9 pt Sperrung 150 #8E9AAD"
+      ],
+      "source": [
+        "IHR LOGO"
+      ],
+      "translation": [
+        "IL VOSTRO LOGO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Logo-Platzhalter 4",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 9 pt Sperrung 150 #8E9AAD"
+      ],
+      "source": [
+        "IHR LOGO"
+      ],
+      "translation": [
+        "IL VOSTRO LOGO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Logo-Platzhalter 5",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed SemiBold 9 pt Sperrung 150 #8E9AAD"
+      ],
+      "source": [
+        "IHR LOGO"
+      ],
+      "translation": [
+        "IL VOSTRO LOGO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Barlow Condensed 12 pt fett #E0533F"
+      ],
+      "source": [
+        "lindwil-dorffest.ch"
+      ],
+      "translation": [
+        "festa-montelino.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Manifesto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Dorfplatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Dorfplatz",
+      "translation": "Foto piazza",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Verlauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf",
+      "translation": "Sfumatura",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verlauf oben",
+      "kind": "name",
+      "page": 1,
+      "source": "Verlauf oben",
+      "translation": "Sfumatura in alto",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Oberzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Oberzeile",
+      "translation": "Occhiello",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Linea",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Programm Freitag",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm Freitag",
+      "translation": "Programma venerdì",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programm Samstag",
+      "kind": "name",
+      "page": 1,
+      "source": "Programm Samstag",
+      "translation": "Programma sabato",
+      "info": "Text"
+    },
+    {
+      "key": "name/Sponsorenleiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Sponsorenleiste",
+      "translation": "Fascia sponsor",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Sponsoren",
+      "kind": "name",
+      "page": 1,
+      "source": "Sponsoren",
+      "translation": "Sponsor",
+      "info": "Text"
+    },
+    {
+      "key": "names/Logo {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Logo {}",
+      "translation": "Logo {}",
+      "info": "Namensmuster für 5 Objekte (Logo 1 … Logo 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Logo-Platzhalter {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Logo-Platzhalter {}",
+      "translation": "Segnaposto logo {}",
+      "info": "Namensmuster für 5 Objekte (Logo-Platzhalter 1 … Logo-Platzhalter 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Programmtag",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programmtag",
+      "translation": "Giorno programma"
+    },
+    {
+      "key": "style/paragraph/Programmpunkt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programmpunkt",
+      "translation": "Voce programma"
+    }
+  ]
+}

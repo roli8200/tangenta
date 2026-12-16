@@ -1,0 +1,258 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Retro-Reiseplakat.vte",
+ "sourceHash": "392acb7a5c85985d",
+ "language": "fr",
+ "title": {
+  "source": "Retro-Reiseplakat",
+  "translation": "Affiche de voyage rétro"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Zeile oben",
+   "info": "Mengentext 440×14 mm",
+   "runs": [
+    "Poiret One 30 pt Sperrung 380 #1d2b3a"
+   ],
+   "source": [
+    "SOMMERFRISCHE AM"
+   ],
+   "translation": [
+    "LES BEAUX JOURS À"
+   ],
+   "style": "Zeile oben"
+  },
+  {
+   "key": "text/6/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Ortsname",
+   "info": "Grafiktext",
+   "runs": [
+    "Limelight 322.6 pt #1d2b3a"
+   ],
+   "source": [
+    "ALPSEE"
+   ],
+   "translation": [
+    "ALPSEE"
+   ]
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Zeile unter Titel",
+   "info": "Mengentext 440×12 mm",
+   "runs": [
+    "Poiret One 24 pt Sperrung 300 #1d2b3a"
+   ],
+   "source": [
+    "DAMPFSCHIFF · BERGBAHN · STRANDBAD"
+   ],
+   "translation": [
+    "BATEAU À VAPEUR · TRAIN · PLAGE"
+   ],
+   "style": "Zeile unter Titel"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Leitsatz",
+   "info": "Mengentext 440×24 mm",
+   "runs": [
+    "Poiret One 50 pt #0f5f66"
+   ],
+   "source": [
+    "Mit der Bahn direkt ans Ufer"
+   ],
+   "translation": [
+    "En train jusqu’au bord de l’eau"
+   ],
+   "style": "Leitsatz"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Hinweis",
+   "info": "Mengentext 440×10 mm",
+   "runs": [
+    "Poiret One 20 pt Sperrung 200 #1d2b3a"
+   ],
+   "source": [
+    "AUSKUNFT UND FAHRKARTEN AN JEDEM BAHNHOF"
+   ],
+   "translation": [
+    "RENSEIGNEMENTS ET BILLETS DANS TOUTES LES GARES"
+   ],
+   "style": "Hinweis"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Plakat",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakat",
+   "translation": "Affiche",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Bergsee Lithografie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bergsee Lithografie",
+   "translation": "Lac de montagne lithographie",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Band unten",
+   "kind": "name",
+   "page": 1,
+   "source": "Band unten",
+   "translation": "Bande du bas",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Linie Band",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie Band",
+   "translation": "Filet bande",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Text",
+   "translation": "Texte",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeile oben",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile oben",
+   "translation": "Ligne du haut",
+   "info": "Text"
+  },
+  {
+   "key": "name/Ortsname",
+   "kind": "name",
+   "page": 1,
+   "source": "Ortsname",
+   "translation": "Nom du lieu",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeile unter Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeile unter Titel",
+   "translation": "Ligne sous le titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Bahnlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Bahnlinie",
+   "translation": "Voie ferrée",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schwelle",
+   "kind": "name",
+   "page": 1,
+   "source": "Schwelle",
+   "translation": "Traverse",
+   "info": "Rechteck (34×)"
+  },
+  {
+   "key": "name/Schiene",
+   "kind": "name",
+   "page": 1,
+   "source": "Schiene",
+   "translation": "Rail",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Leitsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Leitsatz",
+   "translation": "Accroche",
+   "info": "Text"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Mention",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Zeile oben",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeile oben",
+   "translation": "Ligne du haut"
+  },
+  {
+   "key": "style/paragraph/Zeile unter Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Zeile unter Titel",
+   "translation": "Ligne sous le titre"
+  },
+  {
+   "key": "style/paragraph/Leitsatz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Leitsatz",
+   "translation": "Accroche"
+  },
+  {
+   "key": "style/paragraph/Hinweis",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Hinweis",
+   "translation": "Mention"
+  }
+ ]
+}

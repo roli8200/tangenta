@@ -1,0 +1,836 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Sommerfest-Seepark.vte",
+  "sourceHash": "af0f07a86eeedd60",
+  "language": "it",
+  "title": {
+    "source": "Plakat Sommerfest (Retro)",
+    "translation": "Manifesto – Festa d’estate (retrò)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/3/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Einleitung",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 15 pt fett Sperrung 260 #123B40"
+      ],
+      "source": [
+        "DER QUARTIERVEREIN SEEBLICK LÄDT EIN"
+      ],
+      "translation": [
+        "IL QUARTIERE VISTALAGO VI INVITA"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 140 pt #E4684A"
+      ],
+      "source": [
+        "Sommerfest"
+      ],
+      "translation": [
+        "Festa d’estate"
+      ],
+      "align": "center",
+      "scale": 0.86
+    },
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 24 pt #123B40"
+      ],
+      "source": [
+        "Musik, Grill und Glace am See"
+      ],
+      "translation": [
+        "Musica, grigliata e gelati in riva al lago"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 26 pt fett Sperrung 60 #FFF4DC"
+      ],
+      "source": [
+        "SAMSTAG, 3. JULI · AB 14 UHR"
+      ],
+      "translation": [
+        "SABATO 3 LUGLIO · DALLE 14"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Spalte NACHMITTAG",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 15 pt fett Sperrung 200 #F0B83C"
+      ],
+      "source": [
+        "NACHMITTAG"
+      ],
+      "translation": [
+        "POMERIGGIO"
+      ],
+      "style": "Spaltentitel"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "14.00"
+      ],
+      "translation": [
+        "14.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Festbeginn & Kaffeestube",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Festbeginn & Kaffeestube"
+      ],
+      "translation": [
+        "Apertura e angolo caffè"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 15.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "15.00"
+      ],
+      "translation": [
+        "15.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Seifenkisten-Rennen",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Seifenkisten-Rennen"
+      ],
+      "translation": [
+        "Gara di carrettini"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 16.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "16.30"
+      ],
+      "translation": [
+        "16.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Jodlerklub Seeblick",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Jodlerklub Seeblick"
+      ],
+      "translation": [
+        "Corale di Vistalago"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Spalte ABEND",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 15 pt fett Sperrung 200 #F0B83C"
+      ],
+      "source": [
+        "ABEND"
+      ],
+      "translation": [
+        "SERA"
+      ],
+      "style": "Spaltentitel"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 18.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "18.00"
+      ],
+      "translation": [
+        "18.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Grill & Salatbuffet",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Grill & Salatbuffet"
+      ],
+      "translation": [
+        "Grigliata & insalate"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 20.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "20.00"
+      ],
+      "translation": [
+        "20.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Live: The Sunny Boats",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Live: The Sunny Boats"
+      ],
+      "translation": [
+        "Live: The Sunny Boats"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 22.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "22.30"
+      ],
+      "translation": [
+        "22.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Lampions am Ufer",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Lampions am Ufer"
+      ],
+      "translation": [
+        "Lanterne sulla riva"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Spalte FÜR KINDER",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 15 pt fett Sperrung 200 #F0B83C"
+      ],
+      "source": [
+        "FÜR KINDER"
+      ],
+      "translation": [
+        "PER BAMBINI"
+      ],
+      "style": "Spaltentitel"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit ab 14.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "ab 14.00"
+      ],
+      "translation": [
+        "dalle 14.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Hüpfburg & Schminken",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Hüpfburg & Schminken"
+      ],
+      "translation": [
+        "Gonfiabili & trucca bimbi"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 15.30",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "15.30"
+      ],
+      "translation": [
+        "15.30"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zauberer Fidibus",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Zauberer Fidibus"
+      ],
+      "translation": [
+        "Il mago Fidibus"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeit 17.00",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett #F0B83C"
+      ],
+      "source": [
+        "17.00"
+      ],
+      "translation": [
+        "17.00"
+      ],
+      "style": "Programm Zeit"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Wasserspiele am Steg",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12.5 pt #FFF4DC"
+      ],
+      "source": [
+        "Wasserspiele am Steg"
+      ],
+      "translation": [
+        "Giochi d’acqua al pontile"
+      ],
+      "style": "Programm Text"
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Ort",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 13 pt #FFF4DC"
+      ],
+      "source": [
+        "Seepark Uferweg · 8999 Talwil · bei Regen im Gemeindesaal"
+      ],
+      "translation": [
+        "Parco del Lago · 6900 Lugano · con pioggia nella sala comunale"
+      ]
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Web",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 13 pt fett #F0B83C"
+      ],
+      "source": [
+        "qv-seeblick.ch"
+      ],
+      "translation": [
+        "quartiere-vistalago.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Stempel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Outfit 12 pt fett Sperrung 120 #123B40"
+      ],
+      "source": [
+        "EINTRITT"
+      ],
+      "translation": [
+        "INGRESSO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Stempel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Lilita One 30 pt #123B40"
+      ],
+      "source": [
+        "frei"
+      ],
+      "translation": [
+        "libero"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Manifesto",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Illustration Seepark",
+      "kind": "name",
+      "page": 1,
+      "source": "Illustration Seepark",
+      "translation": "Illustrazione parco lago",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Einleitung",
+      "kind": "name",
+      "page": 1,
+      "source": "Einleitung",
+      "translation": "Introduzione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Datumsband",
+      "kind": "name",
+      "page": 1,
+      "source": "Datumsband",
+      "translation": "Fascia data",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Data",
+      "info": "Text"
+    },
+    {
+      "key": "name/Programmflaeche",
+      "kind": "name",
+      "page": 1,
+      "source": "Programmflaeche",
+      "translation": "Area programma",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Spalte NACHMITTAG",
+      "kind": "name",
+      "page": 1,
+      "source": "Spalte NACHMITTAG",
+      "translation": "Colonna POMERIGGIO",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie NACHMITTAG",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie NACHMITTAG",
+      "translation": "Linea POMERIGGIO",
+      "info": "Kurve"
+    },
+    {
+      "key": "names/Zeit {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Zeit {}",
+      "translation": "Ora {}",
+      "info": "Namensmuster für 8 Objekte (Zeit 14.00 … Zeit 17.00); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Festbeginn & Kaffeestube",
+      "kind": "name",
+      "page": 1,
+      "source": "Festbeginn & Kaffeestube",
+      "translation": "Apertura e angolo caffè",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seifenkisten-Rennen",
+      "kind": "name",
+      "page": 1,
+      "source": "Seifenkisten-Rennen",
+      "translation": "Gara di carrettini",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jodlerklub Seeblick",
+      "kind": "name",
+      "page": 1,
+      "source": "Jodlerklub Seeblick",
+      "translation": "Corale di Vistalago",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spalte ABEND",
+      "kind": "name",
+      "page": 1,
+      "source": "Spalte ABEND",
+      "translation": "Colonna SERA",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie ABEND",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie ABEND",
+      "translation": "Linea SERA",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Grill & Salatbuffet",
+      "kind": "name",
+      "page": 1,
+      "source": "Grill & Salatbuffet",
+      "translation": "Grigliata & insalate",
+      "info": "Text"
+    },
+    {
+      "key": "name/Live: The Sunny Boats",
+      "kind": "name",
+      "page": 1,
+      "source": "Live: The Sunny Boats",
+      "translation": "Live: The Sunny Boats",
+      "info": "Text"
+    },
+    {
+      "key": "name/Lampions am Ufer",
+      "kind": "name",
+      "page": 1,
+      "source": "Lampions am Ufer",
+      "translation": "Lanterne sulla riva",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spalte FÜR KINDER",
+      "kind": "name",
+      "page": 1,
+      "source": "Spalte FÜR KINDER",
+      "translation": "Colonna PER BAMBINI",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie FÜR KINDER",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie FÜR KINDER",
+      "translation": "Linea PER BAMBINI",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Zeit ab 14.00",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit ab 14.00",
+      "translation": "Ora dalle 14.00",
+      "info": "Text"
+    },
+    {
+      "key": "name/Hüpfburg & Schminken",
+      "kind": "name",
+      "page": 1,
+      "source": "Hüpfburg & Schminken",
+      "translation": "Gonfiabili & trucca bimbi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zauberer Fidibus",
+      "kind": "name",
+      "page": 1,
+      "source": "Zauberer Fidibus",
+      "translation": "Il mago Fidibus",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wasserspiele am Steg",
+      "kind": "name",
+      "page": 1,
+      "source": "Wasserspiele am Steg",
+      "translation": "Giochi d’acqua al pontile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Fusslinie",
+      "translation": "Linea a piè di pagina",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ort",
+      "kind": "name",
+      "page": 1,
+      "source": "Ort",
+      "translation": "Luogo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Web",
+      "kind": "name",
+      "page": 1,
+      "source": "Web",
+      "translation": "Web",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stempel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel",
+      "translation": "Timbro",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stempelring",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempelring",
+      "translation": "Anello timbro",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stempel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel 1",
+      "translation": "Timbro 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Stempel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel 2",
+      "translation": "Timbro 2",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Spaltentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Spaltentitel",
+      "translation": "Titolo colonna"
+    },
+    {
+      "key": "style/paragraph/Programm Zeit",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Zeit",
+      "translation": "Programma ora"
+    },
+    {
+      "key": "style/paragraph/Programm Text",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Programm Text",
+      "translation": "Programma testo"
+    }
+  ]
+}

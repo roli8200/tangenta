@@ -1,0 +1,746 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Schaufensterplakat-Schluesselservice.vte",
+  "sourceHash": "6714c1e26405dda5",
+  "language": "fr",
+  "title": {
+    "source": "Schaufensterplakat Gewerbe",
+    "translation": "Affiche de vitrine – Commerce"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Firma",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 24 pt fett Sperrung 120 #2E211A"
+      ],
+      "source": [
+        "SCHUH- & SCHLÜSSELSERVICE AMMANN"
+      ],
+      "translation": [
+        "CORDONNERIE & CLÉS BOVET"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Seit",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 13 pt Sperrung 200 #A3402B"
+      ],
+      "source": [
+        "SEIT 1978 IM DORF"
+      ],
+      "translation": [
+        "DEPUIS 1978"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Ultra 150 pt #2E211A"
+      ],
+      "source": [
+        "Schlüssel"
+      ],
+      "translation": [
+        "Vos clés"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ultra 82 pt #A3402B"
+      ],
+      "source": [
+        "in 3 Minuten."
+      ],
+      "translation": [
+        "en 3 minutes."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Unterzeile",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt kursiv #6E5A4B"
+      ],
+      "source": [
+        "Absätze in 10. Und alles andere mit Sorgfalt."
+      ],
+      "translation": [
+        "Talons en 10. Et tout le reste avec soin."
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "S1",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 16 pt fett Sperrung 160 #2E211A"
+      ],
+      "source": [
+        "OHNE"
+      ],
+      "translation": [
+        "SANS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "S2",
+      "info": "Grafiktext",
+      "runs": [
+        "Ultra 34 pt #2E211A"
+      ],
+      "source": [
+        "Termin"
+      ],
+      "translation": [
+        "RDV"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "S3",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 11 pt #2E211A"
+      ],
+      "source": [
+        "einfach vorbeikommen"
+      ],
+      "translation": [
+        "passez simplement"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preise Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Ultra 44 pt #2E211A"
+      ],
+      "source": [
+        "Preise"
+      ],
+      "translation": [
+        "Tarifs"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Schlüssel kopieren"
+      ],
+      "translation": [
+        "Doubles de vos clés"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt fett #2E211A"
+      ],
+      "source": [
+        "ab 8.–"
+      ],
+      "translation": [
+        "dès 8.–"
+      ],
+      "align": "right",
+      "scale": 0.95,
+      "tracking": -30
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Sicherheitsschlüssel"
+      ],
+      "translation": [
+        "Clés haute sécurité"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt fett #2E211A"
+      ],
+      "source": [
+        "ab 25.–"
+      ],
+      "translation": [
+        "dès 25.–"
+      ],
+      "align": "right",
+      "scale": 0.95,
+      "tracking": -30
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Absätze erneuern"
+      ],
+      "translation": [
+        "Changer les talons"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt fett #2E211A"
+      ],
+      "source": [
+        "ab 18.–"
+      ],
+      "translation": [
+        "dès 18.–"
+      ],
+      "align": "right",
+      "scale": 0.95,
+      "tracking": -30
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Neue Sohlen"
+      ],
+      "translation": [
+        "Ressemelage"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt fett #2E211A"
+      ],
+      "source": [
+        "ab 49.–"
+      ],
+      "translation": [
+        "dès 49.–"
+      ],
+      "align": "right",
+      "scale": 0.95,
+      "tracking": -30
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Reissverschluss ersetzen"
+      ],
+      "translation": [
+        "Pose de fermeture éclair"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt fett #2E211A"
+      ],
+      "source": [
+        "ab 25.–"
+      ],
+      "translation": [
+        "dès 25.–"
+      ],
+      "align": "right",
+      "scale": 0.95,
+      "tracking": -30
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Gravuren & Stempel"
+      ],
+      "translation": [
+        "Gravure & tampons"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Preis",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt fett #2E211A"
+      ],
+      "source": [
+        "ab 12.–"
+      ],
+      "translation": [
+        "dès 12.–"
+      ],
+      "align": "right",
+      "scale": 0.95,
+      "tracking": -30
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Leistung",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 30 pt #2E211A"
+      ],
+      "source": [
+        "Messer & Scheren schleifen"
+      ],
+      "translation": [
+        "Affûtage couteaux & ciseaux"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeiten Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 14 pt fett Sperrung 160 #D9A21B"
+      ],
+      "source": [
+        "ÖFFNUNGSZEITEN"
+      ],
+      "translation": [
+        "HORAIRES"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 20 pt #F3E9D7"
+      ],
+      "source": [
+        "Di–Fr 8.30–12.00 · 13.30–18.30 · Sa 8.30–14.00"
+      ],
+      "translation": [
+        "Ma–ve 8 h 30–12 h · 13 h 30–18 h 30 · sa 8 h 30–14 h"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 14 pt #F3E9D7"
+      ],
+      "source": [
+        "Dorfstrasse 12"
+      ],
+      "translation": [
+        "Grand-Rue 12"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Plakat",
+      "object": "Telefon",
+      "info": "Grafiktext",
+      "runs": [
+        "Arvo 20 pt fett #F3E9D7"
+      ],
+      "source": [
+        "052 555 12 78"
+      ],
+      "translation": [
+        "026 555 12 78"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Calque maître 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Plakat",
+      "kind": "name",
+      "page": 1,
+      "source": "Plakat",
+      "translation": "Affiche",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Calque 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Arrière-plan",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zierrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierrahmen",
+      "translation": "Cadre décoratif",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zierrahmen innen",
+      "kind": "name",
+      "page": 1,
+      "source": "Zierrahmen innen",
+      "translation": "Cadre décoratif intérieur",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Firma",
+      "kind": "name",
+      "page": 1,
+      "source": "Firma",
+      "translation": "Entreprise",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Ligne",
+      "info": "Kurve (2×)"
+    },
+    {
+      "key": "name/Seit",
+      "kind": "name",
+      "page": 1,
+      "source": "Seit",
+      "translation": "Depuis",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Titre 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Titre 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterzeile",
+      "kind": "name",
+      "page": 1,
+      "source": "Unterzeile",
+      "translation": "Sous-ligne",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bild im Bogen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild im Bogen",
+      "translation": "Image en arche",
+      "info": "SuperClip"
+    },
+    {
+      "key": "name/Bogenrahmen",
+      "kind": "name",
+      "page": 1,
+      "source": "Bogenrahmen",
+      "translation": "Cadre en arche",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Werkstatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Werkstatt",
+      "translation": "Atelier",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Stempel",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel",
+      "translation": "Tampon",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Stempel Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Stempel Ring",
+      "translation": "Anneau tampon",
+      "info": "Ellipse"
+    },
+    {
+      "key": "names/S{}",
+      "kind": "names",
+      "page": 1,
+      "source": "S{}",
+      "translation": "S{}",
+      "info": "Namensmuster für 3 Objekte (S1 … S3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Preise Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Preise Titel",
+      "translation": "Titre tarifs",
+      "info": "Text"
+    },
+    {
+      "key": "name/Schlüssel",
+      "kind": "name",
+      "page": 1,
+      "source": "Schlüssel",
+      "translation": "Clé",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Ring",
+      "kind": "name",
+      "page": 1,
+      "source": "Ring",
+      "translation": "Anneau",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Bart Schaft",
+      "kind": "name",
+      "page": 1,
+      "source": "Bart Schaft",
+      "translation": "Tige",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zahn",
+      "kind": "name",
+      "page": 1,
+      "source": "Zahn",
+      "translation": "Dent",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Leistung",
+      "kind": "name",
+      "page": 1,
+      "source": "Leistung",
+      "translation": "Prestation",
+      "info": "Text (7×)"
+    },
+    {
+      "key": "name/Punkte",
+      "kind": "name",
+      "page": 1,
+      "source": "Punkte",
+      "translation": "Points",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "name/Preis",
+      "kind": "name",
+      "page": 1,
+      "source": "Preis",
+      "translation": "Prix",
+      "info": "Text (7×)"
+    },
+    {
+      "key": "name/Fussband",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussband",
+      "translation": "Bandeau de pied",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeiten Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiten Label",
+      "translation": "Libellé horaires",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiten",
+      "translation": "Horaires",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Adresse",
+      "info": "Text"
+    },
+    {
+      "key": "name/Telefon",
+      "kind": "name",
+      "page": 1,
+      "source": "Telefon",
+      "translation": "Téléphone",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Preis",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Preis",
+      "translation": "Prix"
+    }
+  ]
+}

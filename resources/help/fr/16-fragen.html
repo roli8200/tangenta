@@ -158,6 +158,37 @@ a { color: #1f5fae; }
 <p>Il est plus simple de ne réinitialiser que les raccourcis : <strong>Outils &gt; Options &gt; Espace de travail &gt; Personnalisation &gt; Commandes</strong>, onglet Raccourcis clavier, <strong>Tout réinitialiser</strong>.</p>
 <h3 id="les-fichiers-vek-ne-s-ouvrent-pas-par-un-double-clic"><a name="les-fichiers-vek-ne-s-ouvrent-pas-par-un-double-clic"></a>Les fichiers .vek ne s'ouvrent pas par un double-clic ?</h3>
 <p>Sous Windows, vous associez les types de fichier sous <strong>Outils &gt; Options &gt; Global &gt; Filtres &gt; Associer</strong>. Cocher « VEK (TANGENTA) » fait de TANGENTA le programme par défaut pour les fichiers <code>.vek</code>. SVG, NEF et PNG apparaissent dans l'Explorateur sous « Ouvrir avec », sans remplacer le programme par défaut existant. Sous macOS et Linux, le paquet de l'application ou le fichier desktop attribue les types de fichier.</p>
+<h3 id="l-explorateur-n-affiche-pas-d-aper-u-des-fichiers-vek"><a name="l-explorateur-n-affiche-pas-d-aper-u-des-fichiers-vek"></a>L'Explorateur n'affiche pas d'aperçu des fichiers .vek ?</h3>
+<p>Sous Windows, le setup configure les miniatures et le volet de visualisation (dans l'Explorateur <code>Alt+P</code>) pour les dessins <code>.vek</code> et les modèles <code>.vte</code>. Les deux affichent l'image d'aperçu que TANGENTA écrit dans le fichier à l'enregistrement. Les fichiers sans image d'aperçu, par exemple ceux créés par des scripts, affichent « Aucun aperçu enregistré » dans le volet de visualisation ; ouvrez-les et enregistrez-les une fois avec TANGENTA.</p>
+<h3 id="quelles-options-de-ligne-de-commande-existe-t-il"><a name="quelles-options-de-ligne-de-commande-existe-t-il"></a>Quelles options de ligne de commande existe-t-il ?</h3>
+<p><code>tangenta --help</code> affiche les options sans ouvrir de fenêtre :</p>
+<table>
+<thead>
+<tr>
+<th>Appel</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tangenta fichier …</code></td>
+<td>ouvre les fichiers (y compris les liens <code>tangenta:</code>)</td>
+</tr>
+<tr>
+<td><code>tangenta --mcp</code> ou <code>--mcp=PORT</code></td>
+<td>active l'<a href="09-ki.html#dlg-mcp">interface MCP</a></td>
+</tr>
+<tr>
+<td><code>tangenta --template-refresh …</code></td>
+<td>outil pour les modèles : recalculer l'image d'aperçu, écrire un rapport ; sans fenêtre</td>
+</tr>
+<tr>
+<td><code>tangenta --install-fonts</code>, <code>--remove-fonts</code>, <code>--apply-fonts</code></td>
+<td>installer ou supprimer des polices (pour le setup)</td>
+</tr>
+</tbody>
+</table>
+<p>TANGENTA signale une option inconnue et se ferme, au lieu de la traiter comme un nom de fichier.</p>
 <h3 id="puis-je-ouvrir-des-fichiers-coreldraw"><a name="puis-je-ouvrir-des-fichiers-coreldraw"></a>Puis-je ouvrir des fichiers CorelDRAW ?</h3>
 <p>Oui. <strong>Fichier &gt; Ouvrir …</strong> lit les fichiers CDR et CMX sous forme de courbes et de texte modifiables. Voir <a href="12-dateien.html#cdr">Fichiers</a>.</p>
 <h2 id="aide-suppl-mentaire"><a name="aide-suppl-mentaire"></a>Aide supplémentaire</h2>

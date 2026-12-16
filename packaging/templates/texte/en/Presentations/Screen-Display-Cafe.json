@@ -1,0 +1,945 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Bildschirm-Aushang-Cafe.vte",
+  "sourceHash": "b43390d85529e7c2",
+  "language": "en",
+  "title": {
+    "source": "Bildschirm-Aushang – Café (3 Seiten)",
+    "translation": "Screen display – café (3 pages)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Dancing Script 78 pt fett #f3e9dc"
+      ],
+      "source": [
+        "Frühstück"
+      ],
+      "translation": [
+        "Breakfast"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 17 pt fett Sperrung 250 #e2b48e"
+      ],
+      "source": [
+        "BIS 11.30 UHR"
+      ],
+      "translation": [
+        "UNTIL 11.30 AM"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Butter-Gipfeli\t2.20"
+      ],
+      "translation": [
+        "Butter croissant\t2.20"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/8/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "frisch aus dem Ofen"
+      ],
+      "translation": [
+        "fresh from the oven"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/8/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Birchermüesli\t7.50"
+      ],
+      "translation": [
+        "Bircher muesli\t7.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/8/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "mit Beeren und Haselnüssen"
+      ],
+      "translation": [
+        "with berries and hazelnuts"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/8/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Zmorge-Teller\t16.50"
+      ],
+      "translation": [
+        "Breakfast plate\t16.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/8/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "Brot, Butter, Konfitüre, Käse und Ei"
+      ],
+      "translation": [
+        "bread, butter, jam, cheese and egg"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/8/6",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Rührei auf Toast\t12.00"
+      ],
+      "translation": [
+        "Scrambled eggs on toast\t12.00"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/8/7",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "mit Schnittlauch und Tomaten"
+      ],
+      "translation": [
+        "with chives and tomatoes"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Hinweis",
+      "info": "Mengentext 164×18 mm",
+      "runs": [
+        "Josefin Sans 20 pt fett #ffffff"
+      ],
+      "source": [
+        "Kaffee und Gipfeli: CHF 6.20"
+      ],
+      "translation": [
+        "Coffee and croissant: CHF 6.20"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Café-Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Dancing Script 32 pt fett #f3e9dc"
+      ],
+      "source": [
+        "Café Mühlebach"
+      ],
+      "translation": [
+        "Café Mühlebach"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Frühstück",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 20 pt #f3e9dc"
+      ],
+      "source": [
+        "Mo–Fr 7–18 Uhr  ·  Sa 8–17 Uhr  ·  So 9–17 Uhr"
+      ],
+      "translation": [
+        "Mon–Fri 7am–6pm  ·  Sat 8am–5pm  ·  Sun 9am–5pm"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Dancing Script 78 pt fett #f3e9dc"
+      ],
+      "source": [
+        "Mittagsmenü"
+      ],
+      "translation": [
+        "Lunch menu"
+      ]
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 17 pt fett Sperrung 250 #e2b48e"
+      ],
+      "source": [
+        "11.30 BIS 14 UHR"
+      ],
+      "translation": [
+        "11.30 AM TO 2 PM"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Lauch-Käse-Quiche\t19.50"
+      ],
+      "translation": [
+        "Leek and cheese quiche\t19.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/1",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "mit grünem Salat und Radieschen"
+      ],
+      "translation": [
+        "with green salad and radishes"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/30/2",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Linsen-Curry\t18.50"
+      ],
+      "translation": [
+        "Lentil curry\t18.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/3",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "mit Basmatireis und Koriander (vegan)"
+      ],
+      "translation": [
+        "with basmati rice and coriander (vegan)"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/30/4",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Suppe des Tages\t9.50"
+      ],
+      "translation": [
+        "Soup of the day\t9.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/5",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "mit Brot aus unserer Backstube"
+      ],
+      "translation": [
+        "with bread from our bakery"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/30/6",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Grosser Salatteller\t14.00"
+      ],
+      "translation": [
+        "Large salad plate\t14.00"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/30/7",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Angebote",
+      "info": "Mengentext 180×112 mm",
+      "runs": [
+        "Josefin Sans 18 pt #c9b6a3"
+      ],
+      "source": [
+        "mit Kernen und Hausdressing"
+      ],
+      "translation": [
+        "with seeds and house dressing"
+      ],
+      "style": "Beschreibung"
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Hinweis",
+      "info": "Mengentext 164×18 mm",
+      "runs": [
+        "Josefin Sans 20 pt fett #ffffff"
+      ],
+      "source": [
+        "Mit Getränk und Espresso: + CHF 5.–"
+      ],
+      "translation": [
+        "With a drink and espresso: + CHF 5.–"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Café-Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Dancing Script 32 pt fett #f3e9dc"
+      ],
+      "source": [
+        "Café Mühlebach"
+      ],
+      "translation": [
+        "Café Mühlebach"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Mittagsmenü",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 20 pt #f3e9dc"
+      ],
+      "source": [
+        "Mo–Fr 7–18 Uhr  ·  Sa 8–17 Uhr  ·  So 9–17 Uhr"
+      ],
+      "translation": [
+        "Mon–Fri 7am–6pm  ·  Sat 8am–5pm  ·  Sun 9am–5pm"
+      ]
+    },
+    {
+      "key": "text/49/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Dancing Script 78 pt fett #f3e9dc"
+      ],
+      "source": [
+        "Kaffee & Kuchen"
+      ],
+      "translation": [
+        "Coffee & cake"
+      ]
+    },
+    {
+      "key": "text/50/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Zeit",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 17 pt fett Sperrung 250 #e2b48e"
+      ],
+      "source": [
+        "DEN GANZEN TAG"
+      ],
+      "translation": [
+        "ALL DAY"
+      ]
+    },
+    {
+      "key": "text/52/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 16 pt fett Sperrung 250 #e2b48e"
+      ],
+      "source": [
+        "KAFFEE UND TEE"
+      ],
+      "translation": [
+        "COFFEE AND TEA"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/52/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Espresso\t4.20"
+      ],
+      "translation": [
+        "Espresso\t4.20"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/52/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Cappuccino\t5.20"
+      ],
+      "translation": [
+        "Cappuccino\t5.20"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/52/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Latte macchiato\t5.50"
+      ],
+      "translation": [
+        "Latte macchiato\t5.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/52/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Tee nach Wahl\t4.50"
+      ],
+      "translation": [
+        "Tea of your choice\t4.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/52/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 16 pt fett Sperrung 250 #e2b48e"
+      ],
+      "source": [
+        "HAUSGEMACHT"
+      ],
+      "translation": [
+        "HOMEMADE"
+      ],
+      "style": "Rubrik"
+    },
+    {
+      "key": "text/52/6",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Rüeblitorte\t6.50"
+      ],
+      "translation": [
+        "Carrot cake\t6.50"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/52/7",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Zwetschgenwähe\t6.00"
+      ],
+      "translation": [
+        "Plum tart\t6.00"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/52/8",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Angebote",
+      "info": "Mengentext 180×150 mm",
+      "runs": [
+        "Josefin Sans 30 pt #f3e9dc"
+      ],
+      "source": [
+        "Schokoladenkuchen\t6.00"
+      ],
+      "translation": [
+        "Chocolate cake\t6.00"
+      ],
+      "style": "Angebot",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Café-Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Dancing Script 32 pt fett #f3e9dc"
+      ],
+      "source": [
+        "Café Mühlebach"
+      ],
+      "translation": [
+        "Café Mühlebach"
+      ]
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Kaffee und Kuchen",
+      "object": "Öffnungszeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Josefin Sans 20 pt #f3e9dc"
+      ],
+      "source": [
+        "Mo–Fr 7–18 Uhr  ·  Sa 8–17 Uhr  ·  So 9–17 Uhr"
+      ],
+      "translation": [
+        "Mon–Fri 7am–6pm  ·  Sat 8am–5pm  ·  Sun 9am–5pm"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Frühstück",
+      "translation": "Breakfast",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (3×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Bild Frühstück",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Frühstück",
+      "translation": "Image Breakfast",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Fade",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Zeit",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeit",
+      "translation": "Time",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie",
+      "translation": "Line",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Angebote",
+      "kind": "name",
+      "page": 1,
+      "source": "Angebote",
+      "translation": "Offers",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Hinweis Grund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis Grund",
+      "translation": "Note background",
+      "info": "Rechteck (2×)"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Leiste",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste",
+      "translation": "Bar",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Leiste Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Leiste Linie",
+      "translation": "Bar line",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Tassen-Signet",
+      "kind": "name",
+      "page": 1,
+      "source": "Tassen-Signet",
+      "translation": "Cup mark",
+      "info": "Gruppe (3×)"
+    },
+    {
+      "key": "name/Tasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Tasse",
+      "translation": "Cup",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Henkel",
+      "kind": "name",
+      "page": 1,
+      "source": "Henkel",
+      "translation": "Handle",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Untertasse",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertasse",
+      "translation": "Saucer",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Dampf",
+      "kind": "name",
+      "page": 1,
+      "source": "Dampf",
+      "translation": "Steam",
+      "info": "Kurve (9×)"
+    },
+    {
+      "key": "name/Café-Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Café-Name",
+      "translation": "Café name",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Öffnungszeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Öffnungszeiten",
+      "translation": "Opening hours",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Mittagsmenü",
+      "kind": "name",
+      "page": 2,
+      "source": "Mittagsmenü",
+      "translation": "Lunch menu",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Mittagsmenü",
+      "kind": "name",
+      "page": 2,
+      "source": "Bild Mittagsmenü",
+      "translation": "Image Lunch menu",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Kaffee und Kuchen",
+      "kind": "name",
+      "page": 3,
+      "source": "Kaffee und Kuchen",
+      "translation": "Coffee and cake",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Bild Kaffee und Kuchen",
+      "kind": "name",
+      "page": 3,
+      "source": "Bild Kaffee und Kuchen",
+      "translation": "Image Coffee and cake",
+      "info": "Bild"
+    },
+    {
+      "key": "style/paragraph/Angebot",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Angebot",
+      "translation": "Offer"
+    },
+    {
+      "key": "style/paragraph/Beschreibung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Beschreibung",
+      "translation": "Description"
+    },
+    {
+      "key": "style/paragraph/Rubrik",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Rubrik",
+      "translation": "Section"
+    }
+  ]
+}

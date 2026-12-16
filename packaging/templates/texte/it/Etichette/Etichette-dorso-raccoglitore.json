@@ -1,0 +1,1435 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Etiketten/Ordnerruecken-Etiketten.vte",
+ "sourceHash": "ffb4a2304c022a02",
+ "language": "it",
+ "title": {
+  "source": "Ordnerrücken-Etiketten",
+  "translation": "Etichette per dorso di raccoglitore"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 7 pt fett Sperrung 300 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/5/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 52 pt fett #ffffff"
+   ],
+   "source": [
+    "FIN"
+   ],
+   "translation": [
+    "FIN"
+   ],
+   "style": "Kürzel gross"
+  },
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Finanzen"
+   ],
+   "translation": [
+    "Finanze"
+   ],
+   "style": "Bereich gross"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 51×12 mm",
+   "runs": [
+    "DINish 10.5 pt #ffffff"
+   ],
+   "source": [
+    "Buchhaltung und Belege"
+   ],
+   "translation": [
+    "Contabilità e ricevute"
+   ],
+   "style": "Thema"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 7 pt fett Sperrung 300 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Inhalt Beispiel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 10 pt #23262a"
+   ],
+   "source": [
+    "Rechnungen 1. Halbjahr"
+   ],
+   "translation": [
+    "Fatture 1° semestre"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.4 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 8 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 14 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "01"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "01"
+   ],
+   "style": "Ordnernummer"
+  },
+  {
+   "key": "text/27/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 7 pt fett Sperrung 300 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 52 pt fett #ffffff"
+   ],
+   "source": [
+    "VTR"
+   ],
+   "translation": [
+    "CTR"
+   ],
+   "style": "Kürzel gross"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Verträge"
+   ],
+   "translation": [
+    "Contratti"
+   ],
+   "style": "Bereich gross"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 51×12 mm",
+   "runs": [
+    "DINish 10.5 pt #ffffff"
+   ],
+   "source": [
+    "Miete und Versicherungen"
+   ],
+   "translation": [
+    "Affitto e assicurazioni"
+   ],
+   "style": "Thema"
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 7 pt fett Sperrung 300 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Inhalt Beispiel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 10 pt #23262a"
+   ],
+   "source": [
+    "Mietvertrag Büro"
+   ],
+   "translation": [
+    "Affitto ufficio"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.4 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 8 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 14 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "02"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "02"
+   ],
+   "style": "Ordnernummer"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 7 pt fett Sperrung 300 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 52 pt fett #ffffff"
+   ],
+   "source": [
+    "PRJ"
+   ],
+   "translation": [
+    "PRG"
+   ],
+   "style": "Kürzel gross"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 14 pt fett #ffffff"
+   ],
+   "source": [
+    "Projekte"
+   ],
+   "translation": [
+    "Progetti"
+   ],
+   "style": "Bereich gross"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 51×12 mm",
+   "runs": [
+    "DINish 10.5 pt #ffffff"
+   ],
+   "source": [
+    "Laufende Projekte"
+   ],
+   "translation": [
+    "Progetti in corso"
+   ],
+   "style": "Thema"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 7 pt fett Sperrung 300 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Inhalt Beispiel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 10 pt #23262a"
+   ],
+   "source": [
+    "Neubau Lager Ost"
+   ],
+   "translation": [
+    "Nuovo magazzino est"
+   ],
+   "style": "Inhalt"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.4 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Breite Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 8 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 14 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "03"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "03"
+   ],
+   "style": "Ordnernummer"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.6 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung schmal"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 27 pt fett #ffffff"
+   ],
+   "source": [
+    "FIN"
+   ],
+   "translation": [
+    "FIN"
+   ],
+   "style": "Kürzel schmal"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 8.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Finanzen"
+   ],
+   "translation": [
+    "Finanze"
+   ],
+   "style": "Bereich schmal"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 31×14 mm",
+   "runs": [
+    "DINish 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Buchhaltung und Belege"
+   ],
+   "translation": [
+    "Contabilità e ricevute"
+   ],
+   "style": "Thema schmal"
+  },
+  {
+   "key": "text/83/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.2 pt fett Sperrung 260 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik schmal"
+  },
+  {
+   "key": "text/91/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.8 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/93/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.6 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 11 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "04"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "04"
+   ],
+   "style": "Ordnernummer 2"
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.6 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung schmal"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 27 pt fett #ffffff"
+   ],
+   "source": [
+    "PER"
+   ],
+   "translation": [
+    "PER"
+   ],
+   "style": "Kürzel schmal"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 8.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Personal"
+   ],
+   "translation": [
+    "Personale"
+   ],
+   "style": "Bereich schmal"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 31×14 mm",
+   "runs": [
+    "DINish 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Lohnabrechnungen"
+   ],
+   "translation": [
+    "Buste paga"
+   ],
+   "style": "Thema schmal"
+  },
+  {
+   "key": "text/105/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.2 pt fett Sperrung 260 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik schmal"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.8 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.6 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 11 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "05"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "05"
+   ],
+   "style": "Ordnernummer 2"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.6 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung schmal"
+  },
+  {
+   "key": "text/121/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 27 pt fett #ffffff"
+   ],
+   "source": [
+    "VTR"
+   ],
+   "translation": [
+    "CTR"
+   ],
+   "style": "Kürzel schmal"
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 8.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Verträge"
+   ],
+   "translation": [
+    "Contratti"
+   ],
+   "style": "Bereich schmal"
+  },
+  {
+   "key": "text/124/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 31×14 mm",
+   "runs": [
+    "DINish 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Miete und Versicherungen"
+   ],
+   "translation": [
+    "Affitto e assicurazioni"
+   ],
+   "style": "Thema schmal"
+  },
+  {
+   "key": "text/127/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.2 pt fett Sperrung 260 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik schmal"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.8 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/137/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.6 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 11 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "06"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "06"
+   ],
+   "style": "Ordnernummer 2"
+  },
+  {
+   "key": "text/142/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.6 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung schmal"
+  },
+  {
+   "key": "text/143/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 27 pt fett #ffffff"
+   ],
+   "source": [
+    "PRJ"
+   ],
+   "translation": [
+    "PRG"
+   ],
+   "style": "Kürzel schmal"
+  },
+  {
+   "key": "text/145/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 8.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Projekte"
+   ],
+   "translation": [
+    "Progetti"
+   ],
+   "style": "Bereich schmal"
+  },
+  {
+   "key": "text/146/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 31×14 mm",
+   "runs": [
+    "DINish 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Laufende Projekte"
+   ],
+   "translation": [
+    "Progetti in corso"
+   ],
+   "style": "Thema schmal"
+  },
+  {
+   "key": "text/149/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.2 pt fett Sperrung 260 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik schmal"
+  },
+  {
+   "key": "text/157/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.8 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.6 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 11 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "07"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "07"
+   ],
+   "style": "Ordnernummer 2"
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.6 pt fett Sperrung 260 #ffffff"
+   ],
+   "source": [
+    "BEREICH"
+   ],
+   "translation": [
+    "SETTORE"
+   ],
+   "style": "Kennung schmal"
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Kürzel",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 27 pt fett #ffffff"
+   ],
+   "source": [
+    "ARC"
+   ],
+   "translation": [
+    "ARC"
+   ],
+   "style": "Kürzel schmal"
+  },
+  {
+   "key": "text/167/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Bereich",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish Expanded 8.6 pt fett #ffffff"
+   ],
+   "source": [
+    "Archiv"
+   ],
+   "translation": [
+    "Archivio"
+   ],
+   "style": "Bereich schmal"
+  },
+  {
+   "key": "text/168/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Thema",
+   "info": "Mengentext 31×14 mm",
+   "runs": [
+    "DINish 7.6 pt #ffffff"
+   ],
+   "source": [
+    "Abgeschlossene Akten"
+   ],
+   "translation": [
+    "Pratiche chiuse"
+   ],
+   "style": "Thema schmal"
+  },
+  {
+   "key": "text/171/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Rubrik Inhalt",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.2 pt fett Sperrung 260 #8a8f94"
+   ],
+   "source": [
+    "INHALT"
+   ],
+   "translation": [
+    "CONTENUTO"
+   ],
+   "style": "Rubrik schmal"
+  },
+  {
+   "key": "text/179/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Griffloch Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 5.8 pt #8a8f94"
+   ],
+   "source": [
+    "Griffloch"
+   ],
+   "translation": [
+    "Foro di presa"
+   ],
+   "style": "Griffloch"
+  },
+  {
+   "key": "text/181/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Schmale Rückenschilder",
+   "object": "Ordnernummer",
+   "info": "Grafiktext",
+   "runs": [
+    "DINish 6.6 pt fett Sperrung 200 #ffffff",
+    "DINish Expanded 11 pt fett #ffffff"
+   ],
+   "source": [
+    "ORDNER  ",
+    "08"
+   ],
+   "translation": [
+    "RACCOGLITORE  ",
+    "08"
+   ],
+   "style": "Ordnernummer 2"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Livello master 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Breite Rückenschilder",
+   "kind": "name",
+   "page": 1,
+   "source": "Breite Rückenschilder",
+   "translation": "Dorsi larghi",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Rückenschilder",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenschilder",
+   "translation": "Etichette dorso",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Rückenschild Finanzen",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenschild Finanzen",
+   "translation": "Dorso finanze",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Schildgrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Schildgrund",
+   "translation": "Sfondo etichetta",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Farbfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld",
+   "translation": "Campo colore",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Dicitura",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Kürzel",
+   "kind": "name",
+   "page": 1,
+   "source": "Kürzel",
+   "translation": "Sigla",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Linea divisoria",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Bereich",
+   "kind": "name",
+   "page": 1,
+   "source": "Bereich",
+   "translation": "Settore",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Thema",
+   "kind": "name",
+   "page": 1,
+   "source": "Thema",
+   "translation": "Tema",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Jahresfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahresfeld",
+   "translation": "Campo anno",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Jahr",
+   "kind": "name",
+   "page": 1,
+   "source": "Jahr",
+   "translation": "Anno",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rubrik Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Inhalt",
+   "translation": "Rubrica contenuto",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Feldlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldlinie",
+   "translation": "Linea del campo",
+   "info": "Kurve (48×)"
+  },
+  {
+   "key": "name/Inhalt Beispiel",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt Beispiel",
+   "translation": "Esempio contenuto",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Grifflochmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Grifflochmarke",
+   "translation": "Segno foro di presa",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Griffloch Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Griffloch Hinweis",
+   "translation": "Nota foro di presa",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Fussfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Fussfeld",
+   "translation": "Campo piè",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Ordnernummer",
+   "kind": "name",
+   "page": 1,
+   "source": "Ordnernummer",
+   "translation": "Numero raccoglitore",
+   "info": "Text (8×)"
+  },
+  {
+   "key": "name/Rückenschild Verträge",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenschild Verträge",
+   "translation": "Dorso contratti",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Rückenschild Projekte",
+   "kind": "name",
+   "page": 1,
+   "source": "Rückenschild Projekte",
+   "translation": "Dorso progetti",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Stanzlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Stanzlinie",
+   "translation": "Linea di fustella",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Schnittlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schnittlinie",
+   "translation": "Linea di taglio",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Schmale Rückenschilder",
+   "kind": "name",
+   "page": 2,
+   "source": "Schmale Rückenschilder",
+   "translation": "Dorsi stretti",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Rückenschild Personal",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückenschild Personal",
+   "translation": "Dorso personale",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Rückenschild Archiv",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückenschild Archiv",
+   "translation": "Dorso archivio",
+   "info": "Gruppe"
+  },
+  {
+   "key": "style/paragraph/Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung",
+   "translation": "Dicitura"
+  },
+  {
+   "key": "style/paragraph/Kennung schmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kennung schmal",
+   "translation": "Dicitura stretta"
+  },
+  {
+   "key": "style/paragraph/Kürzel gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kürzel gross",
+   "translation": "Sigla grande"
+  },
+  {
+   "key": "style/paragraph/Kürzel schmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kürzel schmal",
+   "translation": "Sigla stretta"
+  },
+  {
+   "key": "style/paragraph/Bereich gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bereich gross",
+   "translation": "Settore grande"
+  },
+  {
+   "key": "style/paragraph/Bereich schmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Bereich schmal",
+   "translation": "Settore stretto"
+  },
+  {
+   "key": "style/paragraph/Thema",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Thema",
+   "translation": "Tema"
+  },
+  {
+   "key": "style/paragraph/Thema schmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Thema schmal",
+   "translation": "Tema stretto"
+  },
+  {
+   "key": "style/paragraph/Jahr gross",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Jahr gross",
+   "translation": "Anno grande"
+  },
+  {
+   "key": "style/paragraph/Jahr schmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Jahr schmal",
+   "translation": "Anno stretto"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrica"
+  },
+  {
+   "key": "style/paragraph/Rubrik schmal",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik schmal",
+   "translation": "Rubrica stretta"
+  },
+  {
+   "key": "style/paragraph/Inhalt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Inhalt",
+   "translation": "Contenuto"
+  },
+  {
+   "key": "style/paragraph/Griffloch",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Griffloch",
+   "translation": "Foro di presa"
+  },
+  {
+   "key": "style/paragraph/Ordnernummer",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ordnernummer",
+   "translation": "Numero raccoglitore"
+  },
+  {
+   "key": "style/paragraph/Ordnernummer 2",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Ordnernummer 2",
+   "translation": "Numero raccoglitore 2"
+  }
+ ]
+}

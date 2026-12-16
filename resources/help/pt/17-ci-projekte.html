@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CI e projetos</title><style>
+body { font-size: 10pt; color: #1d1d1d; }
+h1 { font-size: 18pt; color: #1f2d3a; margin-top: 4px; margin-bottom: 10px; }
+h2 { font-size: 13pt; color: #1f2d3a; margin-top: 18px; margin-bottom: 6px; }
+h3 { font-size: 11pt; color: #1f2d3a; margin-top: 12px; margin-bottom: 4px; }
+p, li { line-height: 135%; }
+code { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; }
+pre { font-family: Consolas, 'DejaVu Sans Mono', monospace; background-color: #f2f3f5; padding: 6px; }
+table { border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+th { background-color: #e4ecf6; text-align: left; padding: 3px 8px; }
+td { padding: 3px 8px; }
+blockquote { background-color: #fff6e5; margin: 6px 0px; padding: 4px 10px; }
+a { color: #1f5fae; }
+</style></head>
+<body>
+<h1 id="ci-e-projetos"><a name="ci-e-projetos"></a>CI e projetos</h1>
+<p>Um CI (Corporate Identity, identidade visual) define a aparência dos impressos de um cliente: cores da marca, fontes, estilos de parágrafo, logotipos, textos fixos e o formato de página. O TANGENTA guarda o CI em um arquivo próprio, o <strong>pacote de CI</strong>, e vincula documentos a ele. Os projetos reúnem os documentos de um trabalho em uma pasta com CI próprio.</p>
+<h2 id="ci-overview"><a name="ci-overview"></a>Do que se trata</h2>
+<p>Imagine o CI como um livro de regras que o departamento gráfico (em empresas maiores, o departamento "Intake") cria e mantém uma vez. Quem depois cria um folheto, um cartão de visita ou um anúncio vincula o seu documento a esse livro de regras. O TANGENTA adota dele os estilos e as cores e cuida para que as regras sejam respeitadas.</p>
+<ul>
+<li><strong>Pacote de CI</strong> (extensão <strong>.vci</strong>): um arquivo com cores, estilos de parágrafo e de caractere, fontes permitidas, logotipos, variáveis de texto (por exemplo, um expediente), formato de página com mancha gráfica e grade, opcionalmente uma página mestre e referências a modelos. Cada elemento tem um nome ou uma função, por exemplo a cor "Vermelho da marca", o estilo de parágrafo "Título" ou o logotipo "Logotipo principal colorido".</li>
+<li><strong>Três níveis</strong>: Cliente → Projeto → Publicação. O CI do cliente vale para tudo; um CI do projeto complementa ou altera elementos individuais para uma campanha; uma publicação (por exemplo, o cartão de visita) pode divergir mais uma vez.</li>
+<li><strong>Bloqueios</strong>: um elemento bloqueado não pode ser alterado nem em um nível inferior nem no documento.</li>
+<li><strong>Vinculado em vez de copiado</strong>: o documento memoriza com qual pacote e em qual versão está trabalhando. Se a Intake alterar o CI, o TANGENTA pergunta na próxima abertura: "CI atualizado – aplicar?".</li>
+<li>O próprio documento guarda o estado adotado: ele continua utilizável mesmo sem acesso ao pacote, e os bloqueios continuam valendo.</li>
+</ul>
+<h2 id="ci-cascade"><a name="ci-cascade"></a>Níveis e cascata</h2>
+<p>Cada pacote de CI pertence a um nível e faz referência ao seu CI superior. Para um documento, o TANGENTA combina os níveis de cima para baixo:</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Um nível inferior tem um elemento que não existe acima</td>
+<td>O elemento é acrescentado (complementar).</td>
+</tr>
+<tr>
+<td>Um nível inferior tem um elemento de mesmo nome e do mesmo tipo</td>
+<td>Ele substitui o de cima (redefinir).</td>
+</tr>
+<tr>
+<td>O elemento de cima está bloqueado</td>
+<td>Ele permanece como está. A divergência abaixo não vale; o Editor de CI a mostra em vermelho com "bloqueado em … – não é aplicado".</td>
+</tr>
+<tr>
+<td>Um nível proíbe cores ou fontes fora do CI</td>
+<td>A proibição vale também para todos os níveis abaixo.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada elemento indica a sua <strong>Origem</strong>, por exemplo "Cliente Torrefação Talwind, bloqueado" ou "Projeto Campanha de outono (redefine Cliente)". O formato de página que um documento recebe é o do nível mais baixo.</p>
+<p>O TANGENTA procura o CI superior primeiro no local salvo (relativo ao pacote), depois na pasta global de CI pelo nome do arquivo e, por último, pelo identificador do pacote. Se ele estiver faltando, ou se dois pacotes fizerem referência um ao outro em círculo, o TANGENTA informa isso em vez de usar um CI pela metade.</p>
+<h2 id="ci-rules"><a name="ci-rules"></a>Bloqueios e regras</h2>
+<p>Os elementos bloqueados aparecem no documento marcados com um <strong>cadeado</strong> e não podem ser alterados nem excluídos:</p>
+<ul>
+<li>Na janela de encaixe <strong>Estilos</strong>, <strong>Redefinir</strong>, <strong>Renomear …</strong> e <strong>Excluir</strong> ficam acinzentados, e a dica de ferramenta indica o motivo: "Bloqueado pelo CI “Nome”". <strong>Editar …</strong> abre o estilo somente para visualização.</li>
+<li>Na <strong>paleta do documento</strong>, as cores bloqueadas levam um pequeno cadeado; <strong>Editar cor …</strong> e <strong>Remover da paleta</strong> ficam acinzentados.</li>
+<li>Na <strong>barra de propriedades</strong> (sem seleção), o tamanho do papel, a largura, a altura e os botões Retrato e Paisagem ficam acinzentados quando o CI bloqueia o formato de página.</li>
+</ul>
+<p>O que mesmo assim for tentado (por exemplo, por um script) é recusado pelo TANGENTA e informado na barra de status.</p>
+<p>Cada CI define no Editor de CI se <strong>cores fora do CI</strong> e <strong>fontes fora do CI</strong> são permitidas. Se estiverem proibidas:</p>
+<ul>
+<li>a escolha de cor passa a oferecer só as cores do CI (uma pequena janela com as amostras de cor e os nomes delas),</li>
+<li>o TANGENTA recusa cores fora do CI vindas da paleta de cores,</li>
+<li>a lista de fontes mostra só as fontes do CI e as fontes dos estilos dele.</li>
+</ul>
+<p>O que entra no documento por outro caminho (colado, importado) é encontrado pela <a href="#dlg-ci-check">verificação de CI</a>.</p>
+<h3 id="ci-defaults"><a name="ci-defaults"></a>Textos e objetos novos no documento com CI</h3>
+<p>Em um documento com CI, o que é novo já começa no CI:</p>
+<ul>
+<li><strong>Texto novo</strong> (ferramenta Texto, número de página, texto colado) recebe o <strong>estilo base</strong> do CI: fonte, tamanho e cor desse estilo de parágrafo, e o parágrafo fica vinculado ao estilo. O CI define no Editor de CI qual é esse estilo de parágrafo (<strong>Estilo base para texto novo</strong>); sem essa indicação, o TANGENTA usa o estilo "Grundtext", "Standard", "Fliesstext" ou "Text" (nomes de estilo usuais em alemão para o texto corrido) e, se não houver nenhum, o primeiro estilo de parágrafo do CI.</li>
+<li>Se o CI proibir cores fora do CI, as <strong>formas novas</strong> não recebem preenchimento fora do CI e ganham um contorno na cor mais escura do CI em vez de preto; o texto novo sem cor própria do estilo também usa essa cor.</li>
+</ul>
+<h3 id="ci-color-links"><a name="ci-color-links"></a>Cores como referência</h3>
+<p>Um estilo de parágrafo ou um logotipo do CI pode ter a sua cor como <strong>referência</strong> a uma cor do CI, por exemplo "Título" em "Vermelho Talwind". Se a Intake alterar a cor "Vermelho Talwind", depois que a atualização for aplicada acompanham o estilo de título, todos os textos com esse estilo e cada logotipo do documento, inclusive os já colocados. As referências surgem assim:</p>
+<ul>
+<li><strong>Copiar do documento atual …</strong> transforma em referências as cores que correspondem a um estilo de cor do documento (em estilos, logotipos e na página mestre).</li>
+<li>Um logotipo <strong>a partir da seleção no documento</strong> faz referência às cores do CI cujo valor ele contém.</li>
+<li>Na caixa de diálogo Estilo, o menu do botão <strong>Cor do texto</strong> oferece os estilos de cor ("Estilo de cor “Nome”"); uma cor que corresponda exatamente a um estilo de cor também vira referência. A descrição embaixo mostra então "Cor “Nome” (#valor)".</li>
+</ul>
+<p>O mesmo vale no próprio documento: se um estilo de cor mudar, acompanham todos os estilos e textos que fazem referência a ele. Se, ao escrever, você mudar à mão a cor de um texto desses, passa a valer ali o novo valor, e não há mais referência.</p>
+<h3 id="dlg-ci-colors"><a name="dlg-ci-colors"></a>Escolha de cor com as cores do CI</h3>
+<p>Se o CI proibir cores fora do CI, toda escolha de cor (preenchimento, contorno, cor do texto …) abre, em vez da caixa de diálogo de cores habitual, uma pequena janela. No alto aparece "O CI “Nome” só permite as próprias cores." e, abaixo, para cada cor do CI, um botão com a amostra de cor, o nome e o valor da cor (por exemplo, "Vermelho da marca  #c8102e"). A cor atual aparece pressionada quando pertence ao CI. Clique em uma cor e confirme com <strong>OK</strong>; sem uma cor escolhida, a janela continua aberta. <strong>Cancelar</strong> deixa tudo como estava.</p>
+<h2 id="dlg-ci-editor"><a name="dlg-ci-editor"></a>O Editor de CI</h2>
+<p><strong>Layout &gt; CI &gt; Editor de CI …</strong> (também <strong>Editor de CI …</strong> na janela de encaixe Projeto/CI) abre o editor com o qual os designers ou a Intake criam e mantêm pacotes de CI. No alto ficam os comandos:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Novo</strong></td>
+<td>CI vazio do nível Cliente</td>
+</tr>
+<tr>
+<td><strong>Abrir …</strong></td>
+<td>abre um pacote de CI (.vci)</td>
+</tr>
+<tr>
+<td><strong>Salvar</strong>, <strong>Salvar como …</strong></td>
+<td>salva o pacote; cada salvamento aumenta a <strong>Versão</strong> em um</td>
+</tr>
+<tr>
+<td><strong>Copiar do documento atual …</strong></td>
+<td>traz para o CI as cores (estilos de cor e paleta do documento), os estilos de parágrafo e de caractere, as fontes dos estilos, o formato de página com mancha gráfica e grade, a página mestre e a seleção como logotipo; elementos com o mesmo nome são substituídos</td>
+</tr>
+<tr>
+<td><strong>Salvar assinado …</strong></td>
+<td>assina com a chave privada e salva (veja <a href="#ci-signing">Assinar</a>)</td>
+</tr>
+<tr>
+<td><strong>Gerar par de chaves …</strong></td>
+<td>cria uma nova chave para a Intake</td>
+</tr>
+</tbody>
+</table>
+<p>Abaixo, um cabeçalho mostra o nome, o nível (campo colorido), a versão, o estado da assinatura e o CI superior.</p>
+<p><strong>Aba Geral</strong>: Nome, Nível (Cliente, Projeto, Publicação), Descrição e Identificador; <strong>CI superior</strong> com <strong>Escolher …</strong> e <strong>Nenhum CI superior</strong>; as regras <strong>Cores fora do CI permitidas</strong> e <strong>Fontes fora do CI permitidas</strong> e o <strong>Estilo base para texto novo</strong> (veja <a href="#ci-defaults">Textos e objetos novos</a>); a assinatura e as <strong>Chaves confiáveis para os níveis abaixo</strong>.</p>
+<p><strong>Abas Cores, Estilos, Fontes, Logotipos, Variáveis de texto e Página</strong>: à esquerda, a lista com <strong>Nome</strong>, <strong>Valor</strong>, <strong>Origem</strong> e <strong>Bloqueio</strong>; à direita, uma visualização (amostra de cor, amostra da fonte, logotipo, página com mancha gráfica). Os elementos próprios aparecem em preto; os herdados, em cinza com a sua origem.</p>
+<ul>
+<li><strong>Novo …</strong> cria um elemento. As cores recebem um nome e uma cor, os estilos abrem a caixa de diálogo de estilo habitual, as fontes recebem uma função (por exemplo, "Fonte da marca") e uma família. Um logotipo é criado <strong>a partir da seleção no documento</strong> ou <strong>a partir de um arquivo de imagem</strong>; na aba Página, você escolhe entre <strong>Página e mancha gráfica</strong>, <strong>Página mestre</strong> (do documento atual) e <strong>Modelo</strong> (um arquivo .vte).</li>
+<li><strong>Editar …</strong> (ou clique duplo) altera um elemento próprio.</li>
+<li><strong>Redefinir</strong> traz um elemento herdado para este CI, para que você possa alterá-lo aqui. Em um elemento bloqueado acima, o botão fica acinzentado.</li>
+<li><strong>Remover</strong> exclui um elemento próprio; um herdado volta a aparecer com a sua origem.</li>
+<li>A marca na coluna <strong>Bloqueio</strong> bloqueia um elemento para todos os níveis abaixo e para os documentos.</li>
+</ul>
+<p>Na aba <strong>Página</strong>, todas as medidas são em milímetros; 0 significa "não definido". No documento, as margens viram linhas-guia (mancha gráfica), assim como as colunas com o espaço entre colunas; a grade de linha de base e a grade do documento são configuradas pelo TANGENTA nas opções do documento.</p>
+<h3 id="dlg-ci-font"><a name="dlg-ci-font"></a>Fonte de CI</h3>
+<p><strong>Novo …</strong> ou <strong>Editar …</strong> na aba <strong>Fontes</strong> do Editor de CI:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Função:</strong></td>
+<td>o que a fonte representa, por exemplo "Fonte da marca" ou "Destaque"; vazio = o nome da fonte</td>
+</tr>
+<tr>
+<td><strong>Fonte:</strong></td>
+<td>a família de fontes (lista com pesquisa, como na barra de propriedades)</td>
+</tr>
+</tbody>
+</table>
+<p>Sem uma fonte escolhida, <strong>OK</strong> não cria nada.</p>
+<h3 id="dlg-ci-variable"><a name="dlg-ci-variable"></a>Variável de texto</h3>
+<p><strong>Novo …</strong> ou <strong>Editar …</strong> na aba <strong>Variáveis de texto</strong>: um texto fixo que todos os documentos do CI usam igualmente.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>nome da variável, por exemplo "Expediente", "Remetente" ou "Slogan"; sem nome, <strong>OK</strong> não cria nada</td>
+</tr>
+<tr>
+<td><strong>Texto:</strong></td>
+<td>o texto, também em várias linhas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dlg-ci-page"><a name="dlg-ci-page"></a>Página e mancha gráfica</h3>
+<p><strong>Novo …</strong> na aba <strong>Página</strong> com a opção <strong>Página e mancha gráfica</strong> (ou <strong>Editar …</strong> de uma página desse tipo). Todas as medidas em mm; 0 significa "não definido".</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nome:</strong></td>
+<td>nome do formato de página, por exemplo "Carta A4"</td>
+</tr>
+<tr>
+<td><strong>Largura:</strong>, <strong>Altura:</strong></td>
+<td>tamanho da página (no mínimo 1 mm)</td>
+</tr>
+<tr>
+<td><strong>Margem superior:</strong>, <strong>Margem inferior:</strong></td>
+<td>mancha gráfica em cima e embaixo</td>
+</tr>
+<tr>
+<td><strong>Margem interna (esquerda):</strong>, <strong>Margem externa (direita):</strong></td>
+<td>mancha gráfica à esquerda (interna) e à direita (externa)</td>
+</tr>
+<tr>
+<td><strong>Colunas:</strong></td>
+<td>número de colunas na mancha gráfica (1 a 12)</td>
+</tr>
+<tr>
+<td><strong>Espaço entre colunas:</strong></td>
+<td>espaço entre as colunas</td>
+</tr>
+<tr>
+<td><strong>Grade de linha de base:</strong></td>
+<td>distância entre as linhas de base</td>
+</tr>
+<tr>
+<td><strong>Primeira linha de base:</strong></td>
+<td>onde fica a primeira linha de base</td>
+</tr>
+<tr>
+<td><strong>Grade do documento:</strong></td>
+<td>espaçamento da grade do documento</td>
+</tr>
+</tbody>
+</table>
+<p>No documento, as margens e as colunas viram linhas-guia (mancha gráfica).</p>
+<h3 id="dlg-ci-take-over"><a name="dlg-ci-take-over"></a>Copiar do documento atual</h3>
+<p><strong>Copiar do documento atual …</strong> na barra do Editor de CI traz para o CI elementos do documento que está aberto no momento. Elementos com o mesmo nome são substituídos. Os números entre parênteses indicam quanto o documento contém.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Efeito</th>
+<th>Padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cores (estilos de cor e paleta do documento, n)</strong></td>
+<td>todos os estilos de cor e as cores da paleta do documento</td>
+<td>ativado, se houver</td>
+</tr>
+<tr>
+<td><strong>Estilos de parágrafo e de caractere (n)</strong></td>
+<td>todos os estilos de parágrafo e de caractere</td>
+<td>ativado, se houver</td>
+</tr>
+<tr>
+<td><strong>Fontes dos estilos</strong></td>
+<td>as fontes que esses estilos usam, como fontes de CI</td>
+<td>como os estilos</td>
+</tr>
+<tr>
+<td><strong>Formato de página, mancha gráfica e grade</strong></td>
+<td>formato de página, mancha gráfica e grade do documento</td>
+<td>ativado</td>
+</tr>
+<tr>
+<td><strong>Página mestre</strong></td>
+<td>os objetos da página mestre</td>
+<td>desativado</td>
+</tr>
+<tr>
+<td><strong>Seleção como logotipo (n objetos)</strong> e nome (padrão "Logotipo principal")</td>
+<td>os objetos selecionados como logotipo; só quando há algo selecionado</td>
+<td>desativado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aplicar</strong> traz tudo o que está marcado de uma só vez. As cores em estilos, logotipos e na página mestre que correspondem a um estilo de cor do documento entram no CI como <a href="#ci-color-links">referência</a> e, assim, acompanham toda alteração posterior da cor.</p>
+<h2 id="ci-signing"><a name="ci-signing"></a>Assinar</h2>
+<p>Os bloqueios protegem contra descuidos. Contra a intenção, só a <strong>assinatura</strong> protege: a Intake assina o pacote com uma chave privada, e o TANGENTA recusa todo pacote assinado que tenha sido alterado depois, seja uma cor, um estilo ou um logotipo.</p>
+<ol>
+<li><strong>Gerar par de chaves …</strong>: digite um nome para a assinatura (por exemplo, "Intake Exemplo Ltda.") e salve a <strong>chave privada</strong> como arquivo (.vcikey). Esse arquivo fica com a Intake; ele nunca vai para o pacote de CI nem para uma unidade de rede acessível a todos. Em seguida, a <strong>chave pública</strong> fica na área de transferência, junto com a sua impressão digital.</li>
+<li>A Intake entrega a chave pública à TI. A TI a registra como <code>TrustedCiKeys</code> (veja <a href="#ci-global-folder">Pasta global de CI</a>).</li>
+<li>Use <strong>Salvar assinado …</strong> e escolha o arquivo da chave. Na aba Geral aparece então "Assinado por … em …" com a impressão digital e a indicação de se a chave é conhecida.</li>
+</ol>
+<p>Se uma agência puder manter o CI do projeto por conta própria, a Intake registra a chave pública dela no CI do cliente, em <strong>Chaves confiáveis para os níveis abaixo</strong>. Os pacotes abaixo assinados com essa chave passam então a ser considerados confiáveis.</p>
+<table>
+<thead>
+<tr>
+<th>Pacote</th>
+<th>sem política</th>
+<th>com <code>RequireSignedCi = 1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>não assinado</td>
+<td>permitido</td>
+<td>recusado</td>
+</tr>
+<tr>
+<td>assinado, chave conhecida</td>
+<td>permitido</td>
+<td>permitido</td>
+</tr>
+<tr>
+<td>assinado, chave desconhecida</td>
+<td>permitido ("chave desconhecida")</td>
+<td>recusado</td>
+</tr>
+<tr>
+<td>assinado e alterado depois</td>
+<td><strong>recusado</strong></td>
+<td><strong>recusado</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Quem altera um pacote assinado e o salva sem a chave remove com isso a assinatura.</p>
+<h2 id="ci-global-folder"><a name="ci-global-folder"></a>Pasta global de CI para a TI</h2>
+<p>O ideal é que os CIs dos clientes fiquem em um local central, por exemplo em uma unidade de rede na qual só a Intake possa gravar. O TANGENTA procura ali ao vincular e ao criar projetos e encontra ali também CIs superiores cujo caminho salvo não esteja mais correto. A pasta é definida em <strong>Ferramentas &gt; Opções … &gt; Global &gt; Modelos</strong>, na seção <strong>Pacotes de CI para todos os usuários (global)</strong>; vazio significa a pasta <code>CI</code> ao lado da pasta global de modelos, no Windows <code>C:\ProgramData\Tangenta\CI</code>.</p>
+<p>A TI pode definir a pasta e as regras de assinatura nos mesmos lugares que a <a href="12-dateien.html#template-folders">pasta de modelos</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlobalCiFolder</code></td>
+<td>texto</td>
+<td>pasta global de CI</td>
+</tr>
+<tr>
+<td><code>GlobalCiFolderHasPriority</code></td>
+<td><code>1</code></td>
+<td>a pasta vale sempre; o campo nas opções fica bloqueado</td>
+</tr>
+<tr>
+<td><code>TrustedCiKeys</code></td>
+<td>texto</td>
+<td>chaves públicas da Intake, separadas por vírgula, ponto e vírgula ou espaço</td>
+</tr>
+<tr>
+<td><code>RequireSignedCi</code></td>
+<td><code>1</code></td>
+<td>só pacotes assinados com chave conhecida</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Windows</strong>: em <code>HKLM\Software\TANGENTA</code> (política de grupo ou arquivo .reg); <code>GlobalCiFolderHasPriority</code> e <code>RequireSignedCi</code> como DWORD.</li>
+<li><strong>Linux</strong>: em <code>/etc/tangenta/tangenta.ini</code>, na seção <code>[Ci]</code>; se houver uma pasta registrada ali, ela vale como obrigatória sem mais nenhuma indicação.</li>
+<li><strong>macOS</strong>: no perfil ou em <code>ch.tangenta.Tangenta.plist</code>, chaves no nível superior.</li>
+</ul>
+<pre><code class="language-ini"># /etc/tangenta/tangenta.ini
+[Ci]
+GlobalCiFolder=/srv/company/ci
+TrustedCiKeys=Base64-key-from-Intake
+RequireSignedCi=1
+</code></pre>
+<h2 id="ci-projects"><a name="ci-projects"></a>Projetos</h2>
+<p>Um projeto é uma pasta com o arquivo <code>project.json</code>, um CI próprio e as subpastas <strong>Dokumente</strong> (documentos), <strong>Bilder</strong> (imagens) e <strong>Ausgabe</strong> (saída); esses nomes de pasta são sempre os mesmos, em qualquer idioma:</p>
+<pre><code>Campanha de outono 2027/
+  project.json
+  CI/Campanha de outono 2027.vci    CI do projeto (herda do CI do cliente)
+  Dokumente/
+  Bilder/
+  Ausgabe/
+</code></pre>
+<h3 id="dlg-new-project"><a name="dlg-new-project"></a>Novo projeto</h3>
+<p><strong>Arquivo &gt; Novo projeto …</strong> pede o <strong>Nome</strong>, o <strong>Local</strong> (padrão: "TANGENTA-Projekte" em Documentos) e o <strong>CI do cliente</strong> (da pasta global de CI, "Outro arquivo …" ou "(sem CI do cliente)"). <strong>Criar</strong> cria a pasta com tudo o que há dentro e um CI do projeto vazio, que herda tudo do CI do cliente. <strong>Arquivo &gt; Abrir projeto …</strong> abre um projeto existente pelo seu <code>project.json</code>.</p>
+<p>Enquanto um projeto estiver aberto:</p>
+<ul>
+<li>todo <strong>documento novo</strong> recebe o CI do projeto, inclusive um documento novo <strong>a partir de um modelo</strong>;</li>
+<li><strong>Salvar como</strong> sugere a pasta <strong>Dokumente</strong> do projeto;</li>
+<li>a janela de encaixe Projeto/CI mostra os documentos do projeto.</li>
+</ul>
+<p><strong>Arquivo &gt; Compartilhar como PDF …</strong>, <strong>Arquivo &gt; Exportar …</strong> e <strong>Arquivo &gt; Publicar na web: HTML …</strong> sugerem, para um documento na pasta do projeto, a pasta <strong>Ausgabe</strong> (saídas) do projeto com o nome do documento (por exemplo, "Folheto outono.pdf"), mesmo que o projeto não esteja aberto no momento.</p>
+<h3 id="docker-project-ci"><a name="docker-project-ci"></a>Janela de encaixe Projeto/CI</h3>
+<p><strong>Janela &gt; Janelas de encaixe &gt; Projeto/CI</strong> (ou <strong>Layout &gt; CI &gt; Janela de encaixe Projeto/CI</strong>):</p>
+<ul>
+<li>No alto, o projeto aberto com os botões <strong>Novo projeto …</strong>, <strong>Abrir projeto …</strong> e <strong>Fechar projeto</strong>; abaixo, os documentos (um clique duplo abre), <strong>Novo documento</strong> e <strong>Pasta</strong> (abre a pasta do projeto no gerenciador de arquivos).</li>
+<li>Abaixo, o CI do documento ativo com nome, nível, versão e a cadeia ("Torrefação Talwind → Campanha de outono 2027"), com <strong>Vincular …</strong>, <strong>Editor de CI …</strong> e <strong>Verificar …</strong>. Se o documento ainda não estiver vinculado, aparece ali o CI do projeto.</li>
+<li>Os elementos ordenados por tipo, cada um com visualização, <strong>Origem</strong> e cadeado.</li>
+</ul>
+<p>Um clique duplo usa um elemento: uma <strong>cor</strong> preenche a seleção, um <strong>estilo</strong> é aplicado, uma <strong>fonte</strong> é aplicada ao texto selecionado, uma <strong>variável de texto</strong> é inserida no cursor (para isso, clique no texto com a ferramenta Texto), um <strong>logotipo</strong> é colocado no centro da página e um <strong>modelo</strong> é aberto como documento novo. Logotipos e cores também podem ser arrastados para a área de desenho.</p>
+<p>Um clique duplo em um <strong>estilo de parágrafo ou de caractere</strong> enquanto você escreve com a ferramenta Texto vale para o parágrafo em que está o cursor ou para os caracteres selecionados; caso contrário, para os textos selecionados. As variáveis de texto e os campos do parágrafo continuam sendo variáveis. Depois de cada clique duplo, a área de desenho fica pronta de novo: você continua escrevendo direto.</p>
+<p>Uma variável de texto do CI continua sendo uma variável no texto: se a Intake alterar o expediente, ele muda em todos os documentos depois que a atualização for aplicada. Durante a edição do texto, aparece ali o nome dela entre sinais angulares, por exemplo "‹Expediente›"; a verificação ortográfica não verifica esses marcadores.</p>
+<h2 id="dlg-ci-link"><a name="dlg-ci-link"></a>Vincular um documento a um CI</h2>
+<p>Sem projeto, você mesmo vincula um documento: <strong>Layout &gt; CI &gt; Vincular CI …</strong> mostra os pacotes da pasta global de CI com nível, versão e local; <strong>Outro arquivo …</strong> escolhe um pacote em outro lugar. Abaixo da lista aparece a cadeia do pacote escolhido, com o número de elementos e de elementos bloqueados. <strong>Vincular</strong> adota o CI em um único passo de desfazer:</p>
+<ul>
+<li>Os estilos de parágrafo, de caractere e de cor do CI substituem os estilos de mesmo nome do documento; os textos com esses estilos acompanham.</li>
+<li>As cores do CI ficam no início da paleta do documento.</li>
+<li>O formato de página vale para todas as páginas; as margens e as colunas viram linhas-guia, e a grade de linha de base é configurada.</li>
+<li>Uma página mestre do CI vai como camada "CI: …" para a posição mais baixa da página mestre (bloqueada, se o elemento estiver bloqueado no CI).</li>
+</ul>
+<p>A referência ao pacote é salva relativa ao documento; assim, ela continua válida quando você move a pasta do projeto inteira. <strong>Layout &gt; CI &gt; Desvincular CI</strong> separa o documento do CI: os estilos e as cores permanecem como próprios, e os bloqueios e as atualizações deixam de valer.</p>
+<h2 id="ci-update"><a name="ci-update"></a>Atualizar CI</h2>
+<p>Ao abrir um documento vinculado, o TANGENTA lê novamente o pacote (e os seus CIs superiores). Se houver um estado mais recente, aparece acima da área de desenho a barra <strong>CI atualizado – aplicar?</strong>. Ela indica o CI da cadeia que foi alterado, com as suas versões, por exemplo "Torrefação Talwind (Cliente), versão 1 → 2", mesmo que o documento esteja vinculado ao CI do projeto, e o número de alterações:</p>
+<ul>
+<li><strong>Aplicar</strong> atualiza os estilos, as cores e o formato de página para o novo estado (um passo de desfazer). Uma cor de CI que não existe mais dessa forma (por exemplo, o antigo Vermelho Talwind) desaparece das cores próprias da paleta do documento; se um objeto ainda a usa, ela aparece entre as cores usadas.</li>
+<li><strong>Alterações …</strong> mostra a visão geral: cada alteração como <strong>Novo</strong>, <strong>Alterado</strong> ou <strong>Removido</strong>, com o valor antes e depois.</li>
+<li><strong>Mais tarde</strong> oculta a barra; o documento mantém o seu estado. <strong>Layout &gt; CI &gt; Atualizar CI</strong> pergunta novamente a qualquer momento.</li>
+</ul>
+<h3 id="dlg-ci-update"><a name="dlg-ci-update"></a>Visão geral das alterações</h3>
+<p><strong>Alterações …</strong> na barra abre a janela <strong>CI atualizado</strong>. No alto aparece "Alterado:" com cada CI alterado da cadeia e as suas versões (por exemplo, "Torrefação Talwind (Cliente), versão 1 → 2"); abaixo, o CI ao qual o documento está vinculado e o número de alterações. A lista mostra para cada alteração:</p>
+<table>
+<thead>
+<tr>
+<th>Coluna</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alteração</strong></td>
+<td><strong>Novo</strong>, <strong>Alterado</strong> ou <strong>Removido</strong></td>
+</tr>
+<tr>
+<td><strong>Elemento</strong></td>
+<td>qual cor, qual estilo, qual fonte ou qual formato de página</td>
+</tr>
+<tr>
+<td><strong>Antes</strong>, <strong>Depois</strong></td>
+<td>o valor anterior e o novo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aplicar</strong> atualiza os estilos, as cores e o formato de página do documento para o novo estado (um passo de desfazer); <strong>Mais tarde</strong> fecha a janela sem alterar nada.</p>
+<p>Se o pacote estiver faltando ou se o TANGENTA o recusar (alterado, chave desconhecida), a barra informa isso, e o documento continua trabalhando com o estado salvo. Um elemento que foi removido do CI permanece no documento como estilo próprio.</p>
+<h2 id="dlg-ci-check"><a name="dlg-ci-check"></a>Verificação de CI</h2>
+<p><strong>Layout &gt; CI &gt; Verificação de CI …</strong> (ou <strong>Verificar …</strong> na janela de encaixe) lista todas as cores e fontes do documento que o CI proíbe: cores de preenchimento, cores de contorno, cores de texto e fontes, cada uma com página e objeto ("Texto", "Curva", "Retângulo" ou o nome do objeto). A janela fica aberta ao lado do documento: <strong>Ir para</strong> (ou clique duplo) muda para a página e seleciona o objeto, você o corrige e clica em <strong>Verificar novamente</strong>. O TANGENTA não verifica imagens; as cores delas fazem parte da imagem.</p>
+<p>Só é informado o que está visível. O preenchimento de um texto cujos caracteres têm todos uma cor própria, um texto vazio ou um contorno de largura 0 não aparecem na lista.</p>
+<p>Antes de <strong>Arquivo &gt; Compartilhar como PDF …</strong>, o TANGENTA verifica automaticamente. Se houver violações, a mesma lista aparece como aviso: <strong>Exportar mesmo assim</strong> grava o PDF, <strong>Fechar</strong> cancela. <strong>Ir para</strong> também cancela a exportação e seleciona o objeto ("Exportação cancelada" na barra de status); depois de corrigir, exporte novamente.</p>
+<h2 id="ci-howto"><a name="ci-howto"></a>Passo a passo</h2>
+<h3 id="ci-howto-company"><a name="ci-howto-company"></a>Quando quero disponibilizar o CI da empresa a todos os funcionários, procedo assim</h3>
+<ol>
+<li>Abra um documento-modelo com as cores da marca (como estilos de cor), os estilos de parágrafo, o logotipo e o formato de página, e selecione o logotipo.</li>
+<li><strong>Layout &gt; CI &gt; Editor de CI …</strong>, <strong>Copiar do documento atual …</strong>, marque tudo, <strong>Seleção como logotipo</strong> com o nome "Logotipo principal colorido", <strong>Aplicar</strong>.</li>
+<li>Na aba <strong>Geral</strong>, preencha o nome e o nível <strong>Cliente</strong>; se necessário, desative <strong>Cores fora do CI permitidas</strong> e <strong>Fontes fora do CI permitidas</strong>.</li>
+<li>Nas abas, bloqueie os elementos obrigatórios (logotipo, cores da marca, estilo de título, expediente) com a marca <strong>Bloqueio</strong>.</li>
+<li><strong>Gerar par de chaves …</strong> (só uma vez) e depois <strong>Salvar assinado …</strong> na pasta global de CI, por exemplo <code>\\server\ci\Exemplo Ltda.vci</code>.</li>
+<li>A TI registra <code>GlobalCiFolder</code>, <code>GlobalCiFolderHasPriority = 1</code>, <code>TrustedCiKeys</code> (a chave pública do passo 5) e, se desejado, <code>RequireSignedCi = 1</code> (veja <a href="#ci-global-folder">Pasta global de CI</a>).</li>
+</ol>
+<h3 id="ci-howto-project"><a name="ci-howto-project"></a>Quando quero criar um projeto com o CI do cliente, procedo assim</h3>
+<ol>
+<li><strong>Arquivo &gt; Novo projeto …</strong>, digite o nome (por exemplo, "Campanha de outono 2027") e o local, escolha em <strong>CI do cliente</strong> o pacote do cliente, <strong>Criar</strong>.</li>
+<li>A janela de encaixe <strong>Projeto/CI</strong> abre com o projeto.</li>
+<li><strong>Novo documento</strong> na janela de encaixe (ou <strong>Arquivo &gt; Novo</strong>): o documento recebe imediatamente os estilos, as cores e o formato de página do cliente.</li>
+<li>Salvar: o TANGENTA sugere a pasta <strong>Dokumente</strong> do projeto.</li>
+</ol>
+<h3 id="ci-howto-publication"><a name="ci-howto-publication"></a>Quando uma publicação deve divergir do CI, procedo assim</h3>
+<ol>
+<li><strong>Layout &gt; CI &gt; Editor de CI …</strong>, <strong>Novo</strong>; na aba <strong>Geral</strong>, o nome (por exemplo, "Cartão de visita") e, em <strong>CI superior</strong> &gt; <strong>Escolher …</strong>, o CI do projeto na pasta <code>CI</code> do projeto. O nível passa a ser <strong>Publicação</strong>.</li>
+<li>Na aba <strong>Página</strong>, <strong>Novo …</strong> &gt; <strong>Página e mancha gráfica …</strong> com 85 × 55 mm; altere um elemento herdado com <strong>Redefinir</strong> ou acrescente um novo com <strong>Novo …</strong>. Os elementos bloqueados do cliente não podem ser redefinidos.</li>
+<li><strong>Salvar como …</strong> na pasta <code>CI</code> do projeto.</li>
+<li>No documento, <strong>Layout &gt; CI &gt; Vincular CI …</strong>, <strong>Outro arquivo …</strong>, escolha o novo pacote, <strong>Vincular</strong>.</li>
+</ol>
+<p>Se o projeto como um todo tiver de divergir (por exemplo, uma cor de outono em vez da cor de destaque), clique em <strong>Editor de CI …</strong> na janela de encaixe: ele abre o CI ao qual o documento está vinculado ou o CI do projeto. Ali você redefine a cor de destaque e salva.</p>
+<h3 id="ci-howto-update"><a name="ci-howto-update"></a>Quando quero alterar o CI e atualizar os documentos, procedo assim</h3>
+<ol>
+<li><strong>Layout &gt; CI &gt; Editor de CI …</strong>, <strong>Abrir …</strong> o pacote, altere, acrescente ou remova elementos.</li>
+<li><strong>Salvar</strong> ou <strong>Salvar assinado …</strong>: a versão aumenta em um.</li>
+<li>Todo documento que usa o CI mostra na próxima abertura <strong>CI atualizado – aplicar?</strong>. Com <strong>Alterações …</strong>, você vê o que é novo, foi alterado ou removido; <strong>Aplicar</strong> atualiza o documento.</li>
+<li>Depois, use <strong>Layout &gt; CI &gt; Verificação de CI …</strong> para ver se ainda há no documento cores ou fontes que o CI não permite mais.</li>
+</ol>
+</body></html>

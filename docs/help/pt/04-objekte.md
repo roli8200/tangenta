@@ -19,6 +19,19 @@ Em **Editar > Selecionar tudo**, há também **Texto** (todos os objetos de text
 
 A barra de status mostra o que está selecionado. Objetos bloqueados mostram pequenos cadeados em vez de alças.
 
+### Pesquisar objetos {#dlg-find-objects}
+
+**Editar > Pesquisar e substituir > Pesquisar objetos …** seleciona todos os objetos da página que correspondem aos critérios:
+
+| Campo | Efeito |
+|---|---|
+| **Tipo:** | **Todos os tipos**, **Retângulos**, **Elipses**, **Polígonos e estrelas**, **Curvas**, **Texto**, **Imagens**, **Grupos**, **Tabelas** ou **Clones e símbolos** |
+| **O nome contém:** | somente objetos cujo nome (Gerenciador de objetos) contém esse texto; maiúsculas e minúsculas não fazem diferença |
+| **Mesmo preenchimento do objeto selecionado** | somente objetos com exatamente o mesmo preenchimento do primeiro objeto selecionado |
+| **Mesmo contorno do objeto selecionado** | o mesmo para cor e largura do contorno |
+
+**Selecionar** substitui a seleção pelos objetos encontrados; a barra de status informa quantos objetos foram encontrados. Para as duas condições "Mesmo …", selecione antes um objeto de referência.
+
 ## Transformar
 
 <!-- Image: selection in scale mode and in rotate/skew mode -->
@@ -70,7 +83,7 @@ Outro clique volta para o dimensionamento. Você também pode digitar o ângulo 
 | `Space` ao arrastar | carimba imediatamente uma cópia na posição atual, e você continua arrastando |
 | arrastar com o botão direito do mouse | ao soltar, um menu pergunta: **Mover para cá**, **Copiar para cá**, **Copiar preenchimento para cá**, **Copiar contorno para cá**, **Copiar todas as propriedades para cá**, **SuperClip dentro** |
 
-### Duplicar
+### Duplicar {#dlg-duplicate}
 
 | Comando | Tecla | Efeito |
 |---|---|---|
@@ -80,6 +93,8 @@ Outro clique volta para o dimensionamento. Você também pode digitar o ângulo 
 | **Editar > Repetir** | `Ctrl+R` | repete o último comando na seleção atual |
 
 Defina a distância de duplicação na barra de propriedades quando nada estiver selecionado (**Distância de duplicação horizontal**, **Distância de duplicação vertical**).
+
+Na caixa de diálogo **Etapa e repetição**, informe **Número de cópias:**, **Deslocamento horizontal:** e **Deslocamento vertical:**; cada cópia fica deslocada desse valor em relação à anterior. Para grades com muitas cópias (ladrilhos, padrões), também servem os [Clones em mosaico](07-effekte.md#dlg-tiled-clones); para cartões de visita em uma folha de impressão, a [Imposição](12-dateien.md#dlg-imposition).
 
 [Vídeo: A ferramenta Seleção – dimensionar, espelhar, girar, inclinar, duplicar](https://www.youtube.com/watch?v=NiArYGaMrtI)
 
@@ -135,13 +150,13 @@ Para os casos mais comuns, há comandos em **Organizar > Alinhar e distribuir** 
 
 A referência é o **objeto selecionado por último** (na ordem em que você clicou). Se você selecionou com uma moldura, é o objeto mais acima à esquerda. Um único objeto se alinha à página.
 
-### Caixa de diálogo Alinhar e distribuir
+### Caixa de diálogo Alinhar e distribuir {#dlg-align}
 
 **Organizar > Alinhar e distribuir > Alinhar e distribuir …** (`Ctrl+Shift+A`, também como botão na barra de propriedades quando vários objetos estão selecionados) abre uma janela com duas abas. Ela permanece aberta; **Aplicar** sempre age sobre a seleção atual.
 
 ![Caixa de diálogo Alinhar e distribuir, aba Alinhar](img/dlg-align.png)
 
-- Aba **Alinhar**: **Esquerda**, **Centro** ou **Direita** e **Topo**, **Meio** ou **Base**. Em **Alinhar objetos a:**, escolha a referência: **Objetos ativos**, **Borda da página**, **Centro da página**, **Grade** ou **Ponto especificado** (com x e y em mm). O texto é alinhado pela sua caixa delimitadora.
+- Aba **Alinhar**: **Esquerda**, **Centro** ou **Direita** e **Topo**, **Meio** ou **Base**. Em **Alinhar objetos a:**, escolha a referência: **Objetos ativos**, **Borda da página**, **Centro da página**, **Grade** ou **Ponto especificado** (com x e y em mm). **Para texto:** está em **Caixa delimitadora**: o texto é alinhado pela sua caixa delimitadora.
 - Aba **Distribuir**: na horizontal **Esquerda**, **Centro**, **Espaçamento**, **Direita**, na vertical **Topo**, **Meio**, **Espaçamento**, **Base**. **Espaçamento** cria intervalos iguais entre os objetos. Em **Distribuir para**, escolha **Extensão da seleção** (entre os objetos mais externos) ou **Extensão da página** (por toda a página).
 
 ## Agrupar e combinar

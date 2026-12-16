@@ -1,4 +1,5 @@
 #include "ScriptDocker.h"
+#include "Theme.h"
 
 #include "Editor.h"
 #include "Icons.h"
@@ -147,7 +148,8 @@ void ScriptDocker::showResult(bool ok, const QString& error, const QStringList& 
     for (const QString& line : output)
         m_output->appendPlainText(line);
     if (!ok)
-        m_output->appendHtml(QStringLiteral("<span style=\"color:#c02020\">%1</span>").arg(error.toHtmlEscaped()));
+        m_output->appendHtml(QStringLiteral("<span style=\"color:%1\">%2</span>")
+                                 .arg(theme::pick(QColor(0xc0, 0x20, 0x20), theme::color(theme::Ui::Error)).name(), error.toHtmlEscaped()));
 }
 
 void ScriptDocker::runCode()

@@ -1,0 +1,802 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Speisekarten/Tischset-Berggasthaus.vte",
+  "sourceHash": "2ab992747e35fcbf",
+  "language": "en",
+  "title": {
+    "source": "Tischset Berggasthaus",
+    "translation": "Restaurant placemat"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Willkommen",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 20 pt #4F7FA8"
+      ],
+      "source": [
+        "Herzlich willkommen auf der"
+      ],
+      "translation": [
+        "A warm welcome to the"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Name",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 64 pt fett Sperrung 40 #2E5339"
+      ],
+      "source": [
+        "BERGGASTHAUS ALPWIESE"
+      ],
+      "translation": [
+        "ALPWIESE MOUNTAIN INN"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 11 pt #33302B"
+      ],
+      "source": [
+        "1 642 m ü. M. · Sonnenterrasse · Alpkäse aus eigener Herstellung"
+      ],
+      "translation": [
+        "1,642 m above sea level · sun terrace · our own alpine cheese"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel Wandertipps ab der Alpwiese",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 26 pt fett #B8432F"
+      ],
+      "source": [
+        "Wandertipps ab der Alpwiese"
+      ],
+      "translation": [
+        "Hikes from the Alpwiese"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Route",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 11.5 pt fett #33302B"
+      ],
+      "source": [
+        "Panoramaweg zum Gratsee"
+      ],
+      "translation": [
+        "Panorama trail to the Gratsee"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Route Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 9.5 pt #6D675E"
+      ],
+      "source": [
+        "1 h 15 · 4,2 km · leicht"
+      ],
+      "translation": [
+        "1 h 15 · 4.2 km · easy"
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Route",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 11.5 pt fett #33302B"
+      ],
+      "source": [
+        "Über den Chrüzgrat ins Tal"
+      ],
+      "translation": [
+        "Over the Chrüzgrat to the valley"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Route Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 9.5 pt #6D675E"
+      ],
+      "source": [
+        "2 h 40 · 8,5 km · mittel"
+      ],
+      "translation": [
+        "2 h 40 · 8.5 km · moderate"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Route",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 11.5 pt fett #33302B"
+      ],
+      "source": [
+        "Familienrunde mit Feuerstelle"
+      ],
+      "translation": [
+        "Family loop with fire pit"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Route Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 9.5 pt #6D675E"
+      ],
+      "source": [
+        "0 h 50 · 2,6 km · kinderwagentauglich"
+      ],
+      "translation": [
+        "0 h 50 · 2.6 km · pushchair-friendly"
+      ]
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel Gut zu wissen",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 26 pt fett #B8432F"
+      ],
+      "source": [
+        "Gut zu wissen"
+      ],
+      "translation": [
+        "Good to know"
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wissen",
+      "info": "Mengentext 115×50 mm",
+      "runs": [
+        "Zilla Slab 11.5 pt fett #2E5339"
+      ],
+      "source": [
+        "Unser Alpkäse"
+      ],
+      "translation": [
+        "Our alpine cheese"
+      ]
+    },
+    {
+      "key": "text/22/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wissen",
+      "info": "Mengentext 115×50 mm",
+      "runs": [
+        "Zilla Slab 9.5 pt #33302B"
+      ],
+      "source": [
+        "Aus rund 900 Litern Milch der eigenen Kühe entstehen täglich etwa 80 Kilo Käse."
+      ],
+      "translation": [
+        "Every day, around 900 litres of milk from our own cows become about 80 kilos of cheese."
+      ]
+    },
+    {
+      "key": "text/22/2",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wissen",
+      "info": "Mengentext 115×50 mm",
+      "runs": [
+        "Zilla Slab 11.5 pt fett #2E5339"
+      ],
+      "source": [
+        "Pfiff vom Murmeltier"
+      ],
+      "translation": [
+        "The marmot’s whistle"
+      ]
+    },
+    {
+      "key": "text/22/3",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wissen",
+      "info": "Mengentext 115×50 mm",
+      "runs": [
+        "Zilla Slab 9.5 pt #33302B"
+      ],
+      "source": [
+        "Ein schriller Pfiff warnt die Familie: Vorsicht, Adler oder Wanderer!"
+      ],
+      "translation": [
+        "A shrill whistle warns the family: watch out, eagle or hiker!"
+      ]
+    },
+    {
+      "key": "text/22/4",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wissen",
+      "info": "Mengentext 115×50 mm",
+      "runs": [
+        "Zilla Slab 11.5 pt fett #2E5339"
+      ],
+      "source": [
+        "Vom Hof auf den Teller"
+      ],
+      "translation": [
+        "From farm to plate"
+      ]
+    },
+    {
+      "key": "text/22/5",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Wissen",
+      "info": "Mengentext 115×50 mm",
+      "runs": [
+        "Zilla Slab 9.5 pt #33302B"
+      ],
+      "source": [
+        "Fleisch, Milch und Kräuter stammen von Höfen im Umkreis von 15 km."
+      ],
+      "translation": [
+        "Meat, milk and herbs come from farms within 15 km."
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel Kinderecke",
+      "info": "Grafiktext",
+      "runs": [
+        "Amatic SC 26 pt fett #7FA65A"
+      ],
+      "source": [
+        "Kinderecke"
+      ],
+      "translation": [
+        "Kids’ corner"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rätsel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 12 pt #33302B"
+      ],
+      "source": [
+        "Findest du die rote"
+      ],
+      "translation": [
+        "Can you find the red"
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rätsel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 12 pt #33302B"
+      ],
+      "source": [
+        "Gondel im Bild oben?"
+      ],
+      "translation": [
+        "cable car in the picture?"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rätsel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 12 pt #33302B"
+      ],
+      "source": [
+        "Spiel mit deinem"
+      ],
+      "translation": [
+        "Play with the person"
+      ]
+    },
+    {
+      "key": "text/26/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rätsel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 12 pt #33302B"
+      ],
+      "source": [
+        "Tischnachbarn:"
+      ],
+      "translation": [
+        "next to you:"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Auflösung",
+      "info": "Grafiktext",
+      "runs": [
+        "Kalam 9 pt #6D675E"
+      ],
+      "source": [
+        "Frag nach Malblatt und Farbstiften!"
+      ],
+      "translation": [
+        "Ask for a colouring sheet and pencils!"
+      ]
+    },
+    {
+      "key": "text/34/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 8.5 pt fett Sperrung 200 #CFE0C6"
+      ],
+      "source": [
+        "UNSERE PARTNER IM TAL"
+      ],
+      "translation": [
+        "OUR PARTNERS IN THE VALLEY"
+      ]
+    },
+    {
+      "key": "text/36/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Sennerei Hinterberg"
+      ],
+      "translation": [
+        "Hinterberg Dairy"
+      ]
+    },
+    {
+      "key": "text/37/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 8 pt #CFE0C6"
+      ],
+      "source": [
+        "Alpkäse, Butter und Joghurt · 033 555 12 40"
+      ],
+      "translation": [
+        "Alpine cheese, butter, yoghurt · 033 555 12 40"
+      ]
+    },
+    {
+      "key": "text/39/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Bergsport Gämsli"
+      ],
+      "translation": [
+        "Gämsli Mountain Sports"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 8 pt #CFE0C6"
+      ],
+      "source": [
+        "Miete von Schuhen und Stöcken · 033 555 33 18"
+      ],
+      "translation": [
+        "Boot and pole hire · 033 555 33 18"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Bergbahnen Alpwiese"
+      ],
+      "translation": [
+        "Alpwiese Mountain Railways"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 8 pt #CFE0C6"
+      ],
+      "source": [
+        "Fahrplan und Tageskarten · alpwiese-bahn.ch"
+      ],
+      "translation": [
+        "Timetable and day passes · alpwiese-bahn.ch"
+      ]
+    },
+    {
+      "key": "text/45/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 10.5 pt fett #FFFFFF"
+      ],
+      "source": [
+        "Bäckerei Tannenbrot"
+      ],
+      "translation": [
+        "Tannenbrot Bakery"
+      ]
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Partner Info",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 8 pt #CFE0C6"
+      ],
+      "source": [
+        "Zopf und Nussgipfel täglich · 033 555 70 05"
+      ],
+      "translation": [
+        "Daily bread and nut croissants · 033 555 70 05"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Zilla Slab 8.5 pt #FFFFFF"
+      ],
+      "source": [
+        "Dorfstrasse 1 · 3999 Alpwiese · 033 555 16 42 · alpwiese.ch"
+      ],
+      "translation": [
+        "Dorfstrasse 1 · 3999 Alpwiese · 033 555 16 42 · alpwiese.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Panorama Aquarell",
+      "kind": "name",
+      "page": 1,
+      "source": "Panorama Aquarell",
+      "translation": "Watercolour panorama",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Übergang",
+      "kind": "name",
+      "page": 1,
+      "source": "Übergang",
+      "translation": "Gradient",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Willkommen",
+      "kind": "name",
+      "page": 1,
+      "source": "Willkommen",
+      "translation": "Welcome",
+      "info": "Text"
+    },
+    {
+      "key": "name/Name",
+      "kind": "name",
+      "page": 1,
+      "source": "Name",
+      "translation": "Name",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel Wandertipps ab der Alpwiese",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Wandertipps ab der Alpwiese",
+      "translation": "Hiking tips title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nummer",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer",
+      "translation": "Number",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Nummer Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Nummer Text",
+      "translation": "Number text",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Route",
+      "kind": "name",
+      "page": 1,
+      "source": "Route",
+      "translation": "Route",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Route Info",
+      "kind": "name",
+      "page": 1,
+      "source": "Route Info",
+      "translation": "Route info",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Titel Gut zu wissen",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Gut zu wissen",
+      "translation": "Good to know title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wissen",
+      "kind": "name",
+      "page": 1,
+      "source": "Wissen",
+      "translation": "Facts",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Kinder",
+      "kind": "name",
+      "page": 1,
+      "source": "Kasten Kinder",
+      "translation": "Kids box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Titel Kinderecke",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel Kinderecke",
+      "translation": "Kids’ corner title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rätsel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Rätsel 1",
+      "translation": "Puzzle 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rätsel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Rätsel 2",
+      "translation": "Puzzle 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Tic-Tac-Toe",
+      "kind": "name",
+      "page": 1,
+      "source": "Tic-Tac-Toe",
+      "translation": "Tic-tac-toe",
+      "info": "Gruppe"
+    },
+    {
+      "key": "name/Auflösung",
+      "kind": "name",
+      "page": 1,
+      "source": "Auflösung",
+      "translation": "Solution",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fläche Partner",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche Partner",
+      "translation": "Partner panel",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Partner Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Partner Titel",
+      "translation": "Partners title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Partnerfeld",
+      "kind": "name",
+      "page": 1,
+      "source": "Partnerfeld",
+      "translation": "Partner box",
+      "info": "Rechteck (4×)"
+    },
+    {
+      "key": "name/Partner",
+      "kind": "name",
+      "page": 1,
+      "source": "Partner",
+      "translation": "Partner",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Partner Info",
+      "kind": "name",
+      "page": 1,
+      "source": "Partner Info",
+      "translation": "Partner info",
+      "info": "Text (4×)"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    }
+  ]
+}

@@ -1,0 +1,763 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Schule/Forscherblatt-Natur.vte",
+ "sourceHash": "d0e586cdf2c3dc69",
+ "language": "en",
+ "title": {
+  "source": "Forscherblatt – Naturbeobachtung",
+  "translation": "Nature observation sheet"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/7/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 30 pt fett #2e5e3b"
+   ],
+   "source": [
+    "Forscherblatt"
+   ],
+   "translation": [
+    "Nature explorer"
+   ]
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 15 pt #8a6a3e"
+   ],
+   "source": [
+    "Ich beobachte die Natur ganz genau."
+   ],
+   "translation": [
+    "I look very closely at nature."
+   ]
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 13 pt #2c2a24"
+   ],
+   "source": [
+    "Name"
+   ],
+   "translation": [
+    "Name"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 13 pt #2c2a24"
+   ],
+   "source": [
+    "Datum"
+   ],
+   "translation": [
+    "Date"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/13/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 13 pt #2c2a24"
+   ],
+   "source": [
+    "Ort"
+   ],
+   "translation": [
+    "Place"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Feld",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 13 pt #2c2a24"
+   ],
+   "source": [
+    "Uhrzeit"
+   ],
+   "translation": [
+    "Time"
+   ],
+   "style": "Feld"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 14 pt fett #2e5e3b"
+   ],
+   "source": [
+    "Meine Forscherfrage"
+   ],
+   "translation": [
+    "My research question"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 14 pt fett #2e5e3b"
+   ],
+   "source": [
+    "So ist das Wetter"
+   ],
+   "translation": [
+    "The weather today"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 12 pt #8a6a3e"
+   ],
+   "source": [
+    "Kreuze an."
+   ],
+   "translation": [
+    "Tick one."
+   ]
+  },
+  {
+   "key": "text/33/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Wetter",
+   "info": "Mengentext 23.3333×11 mm",
+   "runs": [
+    "Patrick Hand 12 pt #2c2a24"
+   ],
+   "source": [
+    "sonnig"
+   ],
+   "translation": [
+    "sunny"
+   ],
+   "style": "Wetter"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Wetter",
+   "info": "Mengentext 23.3333×11 mm",
+   "runs": [
+    "Patrick Hand 12 pt #2c2a24"
+   ],
+   "source": [
+    "teils sonnig"
+   ],
+   "translation": [
+    "partly sunny"
+   ],
+   "style": "Wetter"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Wetter",
+   "info": "Mengentext 23.3333×11 mm",
+   "runs": [
+    "Patrick Hand 12 pt #2c2a24"
+   ],
+   "source": [
+    "bewölkt"
+   ],
+   "translation": [
+    "cloudy"
+   ],
+   "style": "Wetter"
+  },
+  {
+   "key": "text/86/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Wetter",
+   "info": "Mengentext 23.3333×11 mm",
+   "runs": [
+    "Patrick Hand 12 pt #2c2a24"
+   ],
+   "source": [
+    "Regen"
+   ],
+   "translation": [
+    "rain"
+   ],
+   "style": "Wetter"
+  },
+  {
+   "key": "text/106/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Wetter",
+   "info": "Mengentext 23.3333×11 mm",
+   "runs": [
+    "Patrick Hand 12 pt #2c2a24"
+   ],
+   "source": [
+    "Schnee"
+   ],
+   "translation": [
+    "snow"
+   ],
+   "style": "Wetter"
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Wetter",
+   "info": "Mengentext 23.3333×11 mm",
+   "runs": [
+    "Patrick Hand 12 pt #2c2a24"
+   ],
+   "source": [
+    "windig"
+   ],
+   "translation": [
+    "windy"
+   ],
+   "style": "Wetter"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 14 pt fett #2e5e3b"
+   ],
+   "source": [
+    "Das habe ich beobachtet"
+   ],
+   "translation": [
+    "What I observed"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/115/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Hinweis",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 12 pt #8a6a3e"
+   ],
+   "source": [
+    "Zeichne genau und beschrifte."
+   ],
+   "translation": [
+    "Draw carefully and add labels."
+   ]
+  },
+  {
+   "key": "text/117/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 14 pt fett #2e5e3b"
+   ],
+   "source": [
+    "Meine Messwerte"
+   ],
+   "translation": [
+    "My measurements"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "cell/118/0/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle A1",
+   "source": "Was messe ich?",
+   "translation": "What am I measuring?"
+  },
+  {
+   "key": "cell/118/0/1",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle B1",
+   "source": "Messung 1",
+   "translation": "Reading 1"
+  },
+  {
+   "key": "cell/118/0/2",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle C1",
+   "source": "Messung 2",
+   "translation": "Reading 2"
+  },
+  {
+   "key": "cell/118/0/3",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle D1",
+   "source": "Messung 3",
+   "translation": "Reading 3"
+  },
+  {
+   "key": "cell/118/1/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle A2",
+   "source": "Temperatur in °C",
+   "translation": "Temperature in °C"
+  },
+  {
+   "key": "cell/118/2/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle A3",
+   "source": "Länge in cm",
+   "translation": "Length in cm"
+  },
+  {
+   "key": "cell/118/3/0",
+   "kind": "cell",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Tabelle Messwerte",
+   "info": "Tabellenzelle A4",
+   "source": "Anzahl Tiere",
+   "translation": "Number of animals"
+  },
+  {
+   "key": "text/119/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Zilla Slab 14 pt fett #2e5e3b"
+   ],
+   "source": [
+    "Das habe ich herausgefunden"
+   ],
+   "translation": [
+    "What I found out"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/122/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Forscherblatt",
+   "object": "Fusszeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Patrick Hand 10 pt #8a6a3e"
+   ],
+   "source": [
+    "NMG · Forschen und Entdecken · 3./4. Klasse"
+   ],
+   "translation": [
+    "Science · Explore and discover · Grades 3–4"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Forscherblatt",
+   "kind": "name",
+   "page": 1,
+   "source": "Forscherblatt",
+   "translation": "Nature explorer",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Kraftpapier",
+   "kind": "name",
+   "page": 1,
+   "source": "Kraftpapier",
+   "translation": "Kraft paper",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Heftseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Heftseite",
+   "translation": "Notebook page",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Klebeband",
+   "kind": "name",
+   "page": 1,
+   "source": "Klebeband",
+   "translation": "Tape",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Lupe mit Käfer",
+   "kind": "name",
+   "page": 1,
+   "source": "Lupe mit Käfer",
+   "translation": "Magnifier with beetle",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Content",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Subtitle",
+   "info": "Text"
+  },
+  {
+   "key": "name/Feld",
+   "kind": "name",
+   "page": 1,
+   "source": "Feld",
+   "translation": "Field",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Schreiblinie",
+   "translation": "Writing line",
+   "info": "Kurve (7×)"
+  },
+  {
+   "key": "name/Abschnitt",
+   "kind": "name",
+   "page": 1,
+   "source": "Abschnitt",
+   "translation": "Section",
+   "info": "Text (5×)"
+  },
+  {
+   "key": "name/Hinweis",
+   "kind": "name",
+   "page": 1,
+   "source": "Hinweis",
+   "translation": "Note",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Wetterfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Wetterfeld",
+   "translation": "Weather box",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Symbol Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Sonne",
+   "translation": "Icon sun",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Strahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Strahl",
+   "translation": "Ray",
+   "info": "Kurve (13×)"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Sun",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Kästchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kästchen",
+   "translation": "Box",
+   "info": "Rechteck (6×)"
+  },
+  {
+   "key": "name/Wetter",
+   "kind": "name",
+   "page": 1,
+   "source": "Wetter",
+   "translation": "Weather",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Symbol Sonne und Wolke",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Sonne und Wolke",
+   "translation": "Icon sun and cloud",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Wolke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wolke",
+   "translation": "Cloud",
+   "info": "Gruppe (2×)"
+  },
+  {
+   "key": "name/Umriss",
+   "kind": "name",
+   "page": 1,
+   "source": "Umriss",
+   "translation": "Outline",
+   "info": "Ellipse, Rechteck (15×)"
+  },
+  {
+   "key": "name/Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Fläche",
+   "translation": "Area",
+   "info": "Ellipse, Rechteck (15×)"
+  },
+  {
+   "key": "name/Symbol Wolke",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Wolke",
+   "translation": "Icon cloud",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Symbol Regen",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Regen",
+   "translation": "Icon rain",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Tropfen",
+   "kind": "name",
+   "page": 1,
+   "source": "Tropfen",
+   "translation": "Drops",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Symbol Schnee",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Schnee",
+   "translation": "Icon snow",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Arm",
+   "kind": "name",
+   "page": 1,
+   "source": "Arm",
+   "translation": "Arm",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Zweig",
+   "kind": "name",
+   "page": 1,
+   "source": "Zweig",
+   "translation": "Twig",
+   "info": "Kurve (12×)"
+  },
+  {
+   "key": "name/Mitte",
+   "kind": "name",
+   "page": 1,
+   "source": "Mitte",
+   "translation": "Centre",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Symbol Wind",
+   "kind": "name",
+   "page": 1,
+   "source": "Symbol Wind",
+   "translation": "Icon wind",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Wind",
+   "kind": "name",
+   "page": 1,
+   "source": "Wind",
+   "translation": "Wind",
+   "info": "Kurve (3×)"
+  },
+  {
+   "key": "name/Zeichnungsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeichnungsfeld",
+   "translation": "Drawing area",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Tabelle Messwerte",
+   "kind": "name",
+   "page": 1,
+   "source": "Tabelle Messwerte",
+   "translation": "Measurements table",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Fusszeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Fusszeile",
+   "translation": "Footer",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Feld",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feld",
+   "translation": "Field"
+  },
+  {
+   "key": "style/paragraph/Abschnitt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnitt",
+   "translation": "Section"
+  },
+  {
+   "key": "style/paragraph/Wetter",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Wetter",
+   "translation": "Weather"
+  }
+ ]
+}

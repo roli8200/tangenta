@@ -1,0 +1,1878 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Logos/Logo-Spielgruppe.vte",
+ "sourceHash": "2c59e684991b4f03",
+ "language": "fr",
+ "title": {
+  "source": "Logo-Entwurf Spielgruppe (verspielt)",
+  "translation": "Projet de logo – Groupe de jeux (ludique)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 220 #e86a5b"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "PROJET DE LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 15 pt #2e3a59"
+   ],
+   "source": [
+    "Spielgruppe Purzelbaum · Wabern"
+   ],
+   "translation": [
+    "Groupe de jeux Les Culbutes · Marly"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 220 #e86a5b"
+   ],
+   "source": [
+    "HAUPTLOGO"
+   ],
+   "translation": [
+    "LOGO PRINCIPAL"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 9 pt #6e7385"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Projet 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Idee",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 200 #e86a5b"
+   ],
+   "source": [
+    "IDEE"
+   ],
+   "translation": [
+    "IDÉE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Quicksand 9 pt #2e3a59"
+   ],
+   "source": [
+    "Drei Bausteine, wie von Kinderhand gestapelt, und eine Sonne, die dahinter hervorschaut: Spielen, Bauen und draussen sein. Alle Ecken sind weich gerundet, die Farben gedämpft statt grell."
+   ],
+   "translation": [
+    "Trois cubes empilés comme par une main d’enfant et un soleil qui pointe derrière : jouer, construire, être dehors. Tous les angles sont arrondis, les couleurs douces plutôt que criardes."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/29/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Idee",
+   "info": "Mengentext 92×40 mm",
+   "runs": [
+    "Quicksand 9 pt #2e3a59"
+   ],
+   "source": [
+    "Die runde Wortmarke wirkt freundlich und bleibt für Eltern gut lesbar."
+   ],
+   "translation": [
+    "Le logotype arrondi est accueillant et reste bien lisible pour les parents."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Einsatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 200 #e86a5b"
+   ],
+   "source": [
+    "EINSATZ"
+   ],
+   "translation": [
+    "UTILISATION"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Text Einsatz",
+   "info": "Mengentext 92×34 mm",
+   "runs": [
+    "Quicksand 9 pt #2e3a59"
+   ],
+   "source": [
+    "Türschild, Elternbriefe, Website, Garderobenschilder, T-Shirts für Ausflüge und Einladungen zum Sommerfest."
+   ],
+   "translation": [
+    "Plaque de porte, lettres aux parents, site web, étiquettes de vestiaire, t-shirts pour les sorties et invitations à la fête d’été."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/19/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 48.0678 pt fett #2e3a59"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "text/20/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 17.1105 pt fett Sperrung 220 #4a90c2"
+   ],
+   "source": [
+    "SPIELGRUPPE · WABERN"
+   ],
+   "translation": [
+    "GROUPE DE JEUX · MARLY"
+   ]
+  },
+  {
+   "key": "text/34/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Farben",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 200 #e86a5b"
+   ],
+   "source": [
+    "FARBEN"
+   ],
+   "translation": [
+    "COULEURS"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Mohnrot"
+   ],
+   "translation": [
+    "Rouge coquelicot"
+   ]
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mohnrot",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "HEX  #E86A5B"
+   ],
+   "translation": [
+    "HEX  #E86A5B"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/37/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mohnrot",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "RGB  232  106  91"
+   ],
+   "translation": [
+    "RGB  232  106  91"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/37/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Mohnrot",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "CMYK  2  55  62  7"
+   ],
+   "translation": [
+    "CMYK  2  55  62  7"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Sonnengelb"
+   ],
+   "translation": [
+    "Jaune soleil"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Sonnengelb",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "HEX  #F4C04E"
+   ],
+   "translation": [
+    "HEX  #F4C04E"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/41/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Sonnengelb",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "RGB  244  192  78"
+   ],
+   "translation": [
+    "RGB  244  192  78"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/41/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Sonnengelb",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "CMYK  1  22  68  3"
+   ],
+   "translation": [
+    "CMYK  1  22  68  3"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/44/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbname",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Himmelblau"
+   ],
+   "translation": [
+    "Bleu ciel"
+   ]
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Himmelblau",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "HEX  #4A90C2"
+   ],
+   "translation": [
+    "HEX  #4A90C2"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/45/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Himmelblau",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "RGB  74  144  194"
+   ],
+   "translation": [
+    "RGB  74  144  194"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/45/2",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Farbwerte Himmelblau",
+   "info": "Mengentext 51×13 mm",
+   "runs": [
+    "Quicksand 7.2 pt #2e3a59"
+   ],
+   "source": [
+    "CMYK  65  31  7  18"
+   ],
+   "translation": [
+    "CMYK  65  31  7  18"
+   ],
+   "style": "Farbwerte"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Rubrik Schriften",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 200 #e86a5b"
+   ],
+   "source": [
+    "SCHRIFTEN"
+   ],
+   "translation": [
+    "TYPOGRAPHIE"
+   ],
+   "style": "Rubrik"
+  },
+  {
+   "key": "text/48/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 28 pt fett #2e3a59"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Sniglet Bold"
+   ],
+   "translation": [
+    "Sniglet Bold"
+   ]
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Wortmarke und Titel"
+   ],
+   "translation": [
+    "Logotype et titres"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/52/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftmuster",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 28 pt fett #2e3a59"
+   ],
+   "source": [
+    "Aa"
+   ],
+   "translation": [
+    "Aa"
+   ]
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Schriftname",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Quicksand Bold"
+   ],
+   "translation": [
+    "Quicksand Bold"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Hauptlogo",
+   "object": "Verwendung",
+   "info": "Mengentext 42×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Zusatz, Briefe und Texte"
+   ],
+   "translation": [
+    "Descripteur, lettres et textes"
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 220 #e86a5b"
+   ],
+   "source": [
+    "LOGO-ENTWURF"
+   ],
+   "translation": [
+    "PROJET DE LOGO"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 15 pt #2e3a59"
+   ],
+   "source": [
+    "Spielgruppe Purzelbaum · Wabern"
+   ],
+   "translation": [
+    "Groupe de jeux Les Culbutes · Marly"
+   ],
+   "style": "Kopf Titel"
+  },
+  {
+   "key": "text/61/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Seitenkennung",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 7.5 pt fett Sperrung 220 #e86a5b"
+   ],
+   "source": [
+    "VARIANTEN UND ANWENDUNGEN"
+   ],
+   "translation": [
+    "VARIANTES ET APPLICATIONS"
+   ],
+   "style": "Kopf Kennung"
+  },
+  {
+   "key": "text/62/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Entwurf",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 9 pt #6e7385"
+   ],
+   "source": [
+    "Entwurf 1 · [YYYY]"
+   ],
+   "translation": [
+    "Projet 1 · [YYYY]"
+   ],
+   "placeholders": [
+    "[YYYY]"
+   ]
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Negativ"
+   ],
+   "translation": [
+    "Négatif"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/66/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Auf Himmelblau: oberer Baustein und Schrift weiss."
+   ],
+   "translation": [
+    "Sur bleu ciel : cube du haut et texte en blanc."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 19.2271 pt fett #ffffff"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.84421 pt fett Sperrung 220 #f4c04e"
+   ],
+   "source": [
+    "SPIELGRUPPE · WABERN"
+   ],
+   "translation": [
+    "GROUPE DE JEUX · MARLY"
+   ]
+  },
+  {
+   "key": "text/89/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Einfarbig"
+   ],
+   "translation": [
+    "Monochrome"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/90/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Für Stempel und Kopien: nur Dunkelblau."
+   ],
+   "translation": [
+    "Tampon et copies : bleu foncé seul."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/108/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 19.2271 pt fett #2e3a59"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "text/109/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.84421 pt fett Sperrung 220 #2e3a59"
+   ],
+   "source": [
+    "SPIELGRUPPE · WABERN"
+   ],
+   "translation": [
+    "GROUPE DE JEUX · MARLY"
+   ]
+  },
+  {
+   "key": "text/113/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Signet allein"
+   ],
+   "translation": [
+    "Symbole seul"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/114/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Bausteine und Sonne für Aufkleber und Profilbild."
+   ],
+   "translation": [
+    "Cubes et soleil pour autocollants et profils."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/134/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Kleingrösse 16 mm"
+   ],
+   "translation": [
+    "Taille minimale 16 mm"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/135/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 62.25×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Kleinste Höhe mit Wortmarke und Zusatz."
+   ],
+   "translation": [
+    "Plus petite hauteur avec logotype et descripteur."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/153/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 7.69086 pt fett #2e3a59"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "text/154/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 2.73769 pt fett Sperrung 220 #4a90c2"
+   ],
+   "source": [
+    "SPIELGRUPPE · WABERN"
+   ],
+   "translation": [
+    "GROUPE DE JEUX · MARLY"
+   ]
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Massangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.5 pt #6e7385"
+   ],
+   "source": [
+    "16 mm"
+   ],
+   "translation": [
+    "16 mm"
+   ]
+  },
+  {
+   "key": "text/163/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Schutzzone"
+   ],
+   "translation": [
+    "Zone de protection"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/164/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Rundum frei: mindestens x, die Versalhöhe der Wortmarke."
+   ],
+   "translation": [
+    "Espace libre d’au moins x, la hauteur des capitales."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/182/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 18.2658 pt fett #2e3a59"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "text/183/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.502 pt fett Sperrung 220 #4a90c2"
+   ],
+   "source": [
+    "SPIELGRUPPE · WABERN"
+   ],
+   "translation": [
+    "GROUPE DE JEUX · MARLY"
+   ]
+  },
+  {
+   "key": "text/188/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.5 pt #e39a8f"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/190/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.5 pt #e39a8f"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/192/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.5 pt #e39a8f"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/194/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Mass x",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.5 pt #e39a8f"
+   ],
+   "source": [
+    "x"
+   ],
+   "translation": [
+    "x"
+   ]
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Anwendung T-Shirt"
+   ],
+   "translation": [
+    "Application : t-shirt"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/199/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Für Ausflüge: Logo weiss und farbig auf Blau."
+   ],
+   "translation": [
+    "Pour les sorties : logo blanc et coloré sur bleu."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/219/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Wortmarke",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 10.5749 pt fett #ffffff"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zusatz",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 3.76432 pt fett Sperrung 220 #f4c04e"
+   ],
+   "source": [
+    "SPIELGRUPPE · WABERN"
+   ],
+   "translation": [
+    "GROUPE DE JEUX · MARLY"
+   ]
+  },
+  {
+   "key": "text/225/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kacheltitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Anwendung Türschild"
+   ],
+   "translation": [
+    "Application : plaque de porte"
+   ],
+   "style": "Kachel Titel"
+  },
+  {
+   "key": "text/226/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Kachelbeschreibung",
+   "info": "Mengentext 85×9 mm",
+   "runs": [
+    "Quicksand 7.5 pt #6e7385"
+   ],
+   "source": [
+    "Kunststoffschild am Eingang, 30 × 20 cm."
+   ],
+   "translation": [
+    "Plaque en plastique à l’entrée, 30 × 20 cm."
+   ],
+   "style": "Kachel Text"
+  },
+  {
+   "key": "text/248/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gruss 1",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 13 pt fett #2e3a59"
+   ],
+   "source": [
+    "Herzlich"
+   ],
+   "translation": [
+    "Soyez les"
+   ]
+  },
+  {
+   "key": "text/249/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Gruss 2",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 13 pt fett #e86a5b"
+   ],
+   "source": [
+    "willkommen!"
+   ],
+   "translation": [
+    "bienvenus !"
+   ]
+  },
+  {
+   "key": "text/250/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Zeiten",
+   "info": "Grafiktext",
+   "runs": [
+    "Quicksand 6.5 pt fett #6e7385"
+   ],
+   "source": [
+    "Mo bis Fr, 8.30 bis 11.30 Uhr"
+   ],
+   "translation": [
+    "Lu–ve, 8 h 30 à 11 h 30"
+   ]
+  },
+  {
+   "key": "text/251/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Varianten",
+   "object": "Schildname",
+   "info": "Grafiktext",
+   "runs": [
+    "Sniglet 8.5 pt fett #2e3a59"
+   ],
+   "source": [
+    "Purzelbaum"
+   ],
+   "translation": [
+    "Culbutes"
+   ]
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Hauptlogo",
+   "kind": "name",
+   "page": 1,
+   "source": "Hauptlogo",
+   "translation": "Logo principal",
+   "info": "Seite, Gruppe (2×)"
+  },
+  {
+   "key": "name/Ebene 1",
+   "kind": "name",
+   "page": 1,
+   "source": "Ebene 1",
+   "translation": "Calque 1",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papiergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Papiergrund",
+   "translation": "Fond papier",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Kennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Kennung",
+   "translation": "Mention",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Seitenkennung",
+   "kind": "name",
+   "page": 1,
+   "source": "Seitenkennung",
+   "translation": "Mention de page",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Entwurf",
+   "kind": "name",
+   "page": 1,
+   "source": "Entwurf",
+   "translation": "Projet",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filet d’en-tête",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Rubrik Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Idee",
+   "translation": "Rubrique idée",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Idee",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Idee",
+   "translation": "Texte idée",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Einsatz",
+   "translation": "Rubrique utilisation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Text Einsatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Text Einsatz",
+   "translation": "Texte utilisation",
+   "info": "Text"
+  },
+  {
+   "key": "name/Logo",
+   "kind": "name",
+   "page": 1,
+   "source": "Logo",
+   "translation": "Logo",
+   "info": "Gruppe (6×)"
+  },
+  {
+   "key": "name/Zeichen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeichen",
+   "translation": "Symbole graphique",
+   "info": "Gruppe (8×)"
+  },
+  {
+   "key": "name/Sonnenstrahl",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonnenstrahl",
+   "translation": "Rayon de soleil",
+   "info": "Kurve (72×)"
+  },
+  {
+   "key": "name/Sonne",
+   "kind": "name",
+   "page": 1,
+   "source": "Sonne",
+   "translation": "Soleil",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Baustein rot",
+   "kind": "name",
+   "page": 1,
+   "source": "Baustein rot",
+   "translation": "Cube rouge",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Baustein gelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Baustein gelb",
+   "translation": "Cube jaune",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Baustein blau",
+   "kind": "name",
+   "page": 1,
+   "source": "Baustein blau",
+   "translation": "Cube bleu",
+   "info": "Rechteck (8×)"
+  },
+  {
+   "key": "name/Herz",
+   "kind": "name",
+   "page": 1,
+   "source": "Herz",
+   "translation": "Cœur",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Punkt",
+   "kind": "name",
+   "page": 1,
+   "source": "Punkt",
+   "translation": "Point",
+   "info": "Ellipse (8×)"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (8×)"
+  },
+  {
+   "key": "name/Wortmarke",
+   "kind": "name",
+   "page": 1,
+   "source": "Wortmarke",
+   "translation": "Logotype",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Zusatz",
+   "kind": "name",
+   "page": 1,
+   "source": "Zusatz",
+   "translation": "Descripteur",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Filet de séparation",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Rubrik Farben",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Farben",
+   "translation": "Rubrique couleurs",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Mohnrot",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Mohnrot",
+   "translation": "Couleur rouge coquelicot",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Mohnrot",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Mohnrot",
+   "translation": "Pastille rouge coquelicot",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbname",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbname",
+   "translation": "Nom de couleur",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Farbwerte Mohnrot",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Mohnrot",
+   "translation": "Valeurs rouge coquelicot",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Sonnengelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Sonnengelb",
+   "translation": "Couleur jaune soleil",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Sonnengelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Sonnengelb",
+   "translation": "Pastille jaune soleil",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Sonnengelb",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Sonnengelb",
+   "translation": "Valeurs jaune soleil",
+   "info": "Text"
+  },
+  {
+   "key": "name/Farbe Himmelblau",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbe Himmelblau",
+   "translation": "Couleur bleu ciel",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Farbfeld Himmelblau",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbfeld Himmelblau",
+   "translation": "Pastille bleu ciel",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Farbwerte Himmelblau",
+   "kind": "name",
+   "page": 1,
+   "source": "Farbwerte Himmelblau",
+   "translation": "Valeurs bleu ciel",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rubrik Schriften",
+   "kind": "name",
+   "page": 1,
+   "source": "Rubrik Schriften",
+   "translation": "Rubrique typographie",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schrift Sniglet",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Sniglet",
+   "translation": "Police Sniglet",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schriftmuster",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftmuster",
+   "translation": "Spécimen",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schriftname",
+   "kind": "name",
+   "page": 1,
+   "source": "Schriftname",
+   "translation": "Nom de police",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Verwendung",
+   "kind": "name",
+   "page": 1,
+   "source": "Verwendung",
+   "translation": "Usage",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schrift Quicksand",
+   "kind": "name",
+   "page": 1,
+   "source": "Schrift Quicksand",
+   "translation": "Police Quicksand",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Varianten",
+   "kind": "name",
+   "page": 2,
+   "source": "Varianten",
+   "translation": "Variantes",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Variante Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Negativ",
+   "translation": "Variante négatif",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Negativ",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Negativ",
+   "translation": "Vignette négatif",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Kacheltitel",
+   "kind": "name",
+   "page": 2,
+   "source": "Kacheltitel",
+   "translation": "Titre de vignette",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Kachelbeschreibung",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachelbeschreibung",
+   "translation": "Description de vignette",
+   "info": "Text (7×)"
+  },
+  {
+   "key": "name/Variante Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Einfarbig",
+   "translation": "Variante monochrome",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Einfarbig",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Einfarbig",
+   "translation": "Vignette monochrome",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Signet",
+   "translation": "Variante symbole",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Signet",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Signet",
+   "translation": "Vignette symbole",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Variante Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Kleingrösse",
+   "translation": "Variante taille minimale",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Kleingrösse",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Kleingrösse",
+   "translation": "Vignette taille minimale",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass",
+   "translation": "Cote",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Massangabe",
+   "kind": "name",
+   "page": 2,
+   "source": "Massangabe",
+   "translation": "Valeur de cote",
+   "info": "Text"
+  },
+  {
+   "key": "name/Variante Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Schutzzone",
+   "translation": "Variante zone de protection",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Schutzzone",
+   "translation": "Vignette zone de protection",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schutzzone",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone",
+   "translation": "Zone de protection",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Schutzzone Rahmen",
+   "kind": "name",
+   "page": 2,
+   "source": "Schutzzone Rahmen",
+   "translation": "Cadre zone de protection",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Logobox",
+   "kind": "name",
+   "page": 2,
+   "source": "Logobox",
+   "translation": "Cadre du logo",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Mass x",
+   "kind": "name",
+   "page": 2,
+   "source": "Mass x",
+   "translation": "Cote x",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Variante T-Shirt",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante T-Shirt",
+   "translation": "Variante T-shirt",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel T-Shirt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel T-Shirt",
+   "translation": "Vignette T-shirt",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/T-Shirt",
+   "kind": "name",
+   "page": 2,
+   "source": "T-Shirt",
+   "translation": "T-shirt",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Halsausschnitt",
+   "kind": "name",
+   "page": 2,
+   "source": "Halsausschnitt",
+   "translation": "Encolure",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Variante Türschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Variante Türschild",
+   "translation": "Variante plaque de porte",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Kachel Türschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Kachel Türschild",
+   "translation": "Vignette plaque de porte",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Türschild Gruppe",
+   "kind": "name",
+   "page": 2,
+   "source": "Türschild Gruppe",
+   "translation": "Groupe plaque de porte",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Türschild",
+   "kind": "name",
+   "page": 2,
+   "source": "Türschild",
+   "translation": "Plaque de porte",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schildband",
+   "kind": "name",
+   "page": 2,
+   "source": "Schildband",
+   "translation": "Bandeau",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Schraube",
+   "kind": "name",
+   "page": 2,
+   "source": "Schraube",
+   "translation": "Vis",
+   "info": "Ellipse (2×)"
+  },
+  {
+   "key": "name/Gruss 1",
+   "kind": "name",
+   "page": 2,
+   "source": "Gruss 1",
+   "translation": "Salutation 1",
+   "info": "Text"
+  },
+  {
+   "key": "name/Gruss 2",
+   "kind": "name",
+   "page": 2,
+   "source": "Gruss 2",
+   "translation": "Salutation 2",
+   "info": "Text"
+  },
+  {
+   "key": "name/Zeiten",
+   "kind": "name",
+   "page": 2,
+   "source": "Zeiten",
+   "translation": "Horaires",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schildname",
+   "kind": "name",
+   "page": 2,
+   "source": "Schildname",
+   "translation": "Nom sur la plaque",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Kopf Kennung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Kennung",
+   "translation": "Mention d’en-tête"
+  },
+  {
+   "key": "style/paragraph/Kopf Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopf Titel",
+   "translation": "Titre d’en-tête"
+  },
+  {
+   "key": "style/paragraph/Rubrik",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Rubrik",
+   "translation": "Rubrique"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Texte courant"
+  },
+  {
+   "key": "style/paragraph/Kachel Titel",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Titel",
+   "translation": "Titre vignette"
+  },
+  {
+   "key": "style/paragraph/Kachel Text",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kachel Text",
+   "translation": "Texte vignette"
+  },
+  {
+   "key": "style/paragraph/Farbwerte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Farbwerte",
+   "translation": "Valeurs de couleur"
+  }
+ ]
+}

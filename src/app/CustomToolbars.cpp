@@ -1,4 +1,5 @@
 #include "CustomToolbars.h"
+#include "Theme.h"
 
 #include <QStyle>
 #include <QAction>
@@ -346,7 +347,7 @@ void CustomToolBar::paintEvent(QPaintEvent* event)
     QToolBar::paintEvent(event);
     QPainter p(this);
     if (actions().isEmpty()) {
-        p.setPen(QColor(0x80, 0x86, 0x8e));
+        p.setPen(theme::pick(QColor(0x62, 0x66, 0x6e), QColor(0x9b, 0xa0, 0xa8)));
         QFont f = font();
         f.setItalic(true);
         p.setFont(f);
@@ -373,7 +374,7 @@ void CustomToolBar::paintEvent(QPaintEvent* event)
             if (const QWidget* w = widgetForAction(list.last()))
                 at = horizontal ? w->geometry().right() + 2 : w->geometry().bottom() + 2;
         }
-        p.setPen(QPen(QColor(0x1a, 0x1a, 0x1a), 2));
+        p.setPen(QPen(theme::color(theme::Ui::Glyph), 2));
         if (horizontal)
             p.drawLine(at, 3, at, height() - 4);
         else

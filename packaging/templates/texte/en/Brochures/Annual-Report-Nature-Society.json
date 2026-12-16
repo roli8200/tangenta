@@ -1,0 +1,2052 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Broschüren/Jahresbericht-Verein.vte",
+  "sourceHash": "c24aa8d12ac84102",
+  "language": "en",
+  "title": {
+    "source": "Jahresbericht Verein",
+    "translation": "Annual report for an association"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/4/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Kopfzeile rechts",
+      "info": "Mengentext 90×5 mm",
+      "runs": [
+        "Lato 8 pt #5B6B60"
+      ],
+      "source": [
+        "Naturschutzverein Erlenmoos · Jahresbericht 2026"
+      ],
+      "translation": [
+        "Erlenmoos Conservation Society · Annual report 2026"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Fusszeile links",
+      "info": "Mengentext 90×5 mm",
+      "runs": [
+        "Lato 8 pt #5B6B60"
+      ],
+      "source": [
+        "erlenmoos-natur.ch"
+      ],
+      "translation": [
+        "erlenmoos-natur.ch"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 0,
+      "pageName": "Masterseite",
+      "object": "Seitenzahl",
+      "info": "Mengentext 90×5 mm",
+      "runs": [
+        "Lato 8 pt #5B6B60"
+      ],
+      "source": [
+        "Seite ⟦page⟧ von ⟦pages⟧"
+      ],
+      "translation": [
+        "Page ⟦page⟧ of ⟦pages⟧"
+      ],
+      "placeholders": [
+        "⟦page⟧",
+        "⟦pages⟧"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Verein",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 10 pt fett Sperrung 150 #3C7A4E"
+      ],
+      "source": [
+        "NATURSCHUTZVEREIN ERLENMOOS"
+      ],
+      "translation": [
+        "ERLENMOOS CONSERVATION SOCIETY"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 50 pt #1F4D3A"
+      ],
+      "source": [
+        "Jahresbericht"
+      ],
+      "translation": [
+        "Annual Report"
+      ]
+    },
+    {
+      "key": "text/13/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Jahr",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 30 pt kursiv #3C7A4E"
+      ],
+      "source": [
+        "2026"
+      ],
+      "translation": [
+        "2026"
+      ]
+    },
+    {
+      "key": "text/14/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 11 pt #5B6B60"
+      ],
+      "source": [
+        "zur Hauptversammlung vom 19. März 2027"
+      ],
+      "translation": [
+        "for the General Meeting on 19 March 2027"
+      ]
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #5B6B60"
+      ],
+      "source": [
+        "Riedweg 12 · 8998 Erlenmoos · erlenmoos-natur.ch"
+      ],
+      "translation": [
+        "Riedweg 12 · 8998 Erlenmoos · erlenmoos-natur.ch"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "text/58/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Inhaltsverzeichnis",
+      "info": "Mengentext 170×200 mm, Inhaltsverzeichnis",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Inhalt"
+      ],
+      "translation": [
+        "Contents"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahlen Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 16 pt #1F4D3A"
+      ],
+      "source": [
+        "2026 in Zahlen"
+      ],
+      "translation": [
+        "2026 in numbers"
+      ]
+    },
+    {
+      "key": "text/61/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 26 pt #3C7A4E"
+      ],
+      "source": [
+        "1400"
+      ],
+      "translation": [
+        "1400"
+      ]
+    },
+    {
+      "key": "text/62/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 1 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #5B6B60"
+      ],
+      "source": [
+        "Arbeitsstunden"
+      ],
+      "translation": [
+        "hours of work"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/63/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 26 pt #3C7A4E"
+      ],
+      "source": [
+        "2318"
+      ],
+      "translation": [
+        "2318"
+      ]
+    },
+    {
+      "key": "text/64/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 2 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #5B6B60"
+      ],
+      "source": [
+        "Erdkröten gerettet"
+      ],
+      "translation": [
+        "toads rescued"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 26 pt #3C7A4E"
+      ],
+      "source": [
+        "1100"
+      ],
+      "translation": [
+        "1100"
+      ]
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 3 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #5B6B60"
+      ],
+      "source": [
+        "Sträucher gepflanzt"
+      ],
+      "translation": [
+        "shrubs planted"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Inhalt",
+      "object": "Zahl 4 Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 8.5 pt #5B6B60"
+      ],
+      "source": [
+        "Tagfalterarten"
+      ],
+      "translation": [
+        "butterfly species"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Text Vorwort",
+      "info": "Mengentext 170×165 mm",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Vorwort"
+      ],
+      "translation": [
+        "Foreword"
+      ],
+      "style": "Überschrift 1",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/21/1",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Text Vorwort",
+      "info": "Mengentext 170×165 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Liebe Mitglieder, liebe Freundinnen und Freunde des Erlenmooses"
+      ],
+      "translation": [
+        "Dear members and friends of the Erlenmoos fen"
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/21/2",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Text Vorwort",
+      "info": "Mengentext 170×165 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "2026 war ein Jahr der Hände: Über hundert Freiwillige haben beim Amphibienzaun, beim Entbuschen des Rieds und bei der neuen Hecke am Erlenbach mitgeholfen. Zusammen sind es mehr als 1400 Arbeitsstunden geworden – so viele wie noch nie in der Geschichte unseres Vereins."
+      ],
+      "translation": [
+        "2026 was a year of helping hands: more than a hundred volunteers helped with the amphibian fence, with clearing scrub from the fen and with the new hedge along the Erlenbach. Together they put in more than 1,400 hours of work – more than ever before in the history of our society."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/21/3",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Text Vorwort",
+      "info": "Mengentext 170×165 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Die Natur hat es uns gedankt. Im Riedweiher laichten wieder Grasfrösche, der Neuntöter brütete zum ersten Mal seit Jahren in der Hecke beim Moosgraben, und auf der Magerwiese am Waldrand zählten wir an einem einzigen Junitag 27 Tagfalterarten."
+      ],
+      "translation": [
+        "Nature has thanked us. Common frogs spawned again in the fen pond, the red-backed shrike bred in the hedge by the Moosgraben for the first time in years, and on the dry meadow at the edge of the forest we counted 27 butterfly species on a single day in June."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/21/4",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Text Vorwort",
+      "info": "Mengentext 170×165 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Nicht alles ist gelungen. Der trockene August hat den kleinen Weiher beim Schulhaus fast leer gemacht, und die Goldrute breitet sich im unteren Ried weiter aus. Beides nehmen wir uns für das neue Jahr vor."
+      ],
+      "translation": [
+        "Not everything went well. The dry August almost emptied the small pond by the school, and goldenrod continues to spread in the lower fen. We will tackle both in the new year."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/21/5",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Text Vorwort",
+      "info": "Mengentext 170×165 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Ich danke allen, die mitgearbeitet, gespendet oder einfach hingeschaut haben. Wie es um die Vereinskasse steht, lesen Sie im Kapitel Finanzen."
+      ],
+      "translation": [
+        "I would like to thank everyone who lent a hand, made a donation or simply took an interest. You can read how our finances stand in the chapter Finances."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Unterschrift",
+      "info": "Grafiktext",
+      "runs": [
+        "Satisfy 22 pt #1F4D3A"
+      ],
+      "source": [
+        "Andrea Bachmann"
+      ],
+      "translation": [
+        "Andrea Bachmann"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Amt",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9.5 pt #5B6B60"
+      ],
+      "source": [
+        "Präsidentin"
+      ],
+      "translation": [
+        "President"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Vorwort",
+      "object": "Bildlegende",
+      "info": "Mengentext 170×6 mm",
+      "runs": [
+        "Lato 8.5 pt kursiv #5B6B60"
+      ],
+      "source": [
+        "Der Neuntöter ist zurück in der Hecke beim Moosgraben."
+      ],
+      "translation": [
+        "The red-backed shrike is back in the hedge by the Moosgraben."
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/28/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Das Vereinsjahr"
+      ],
+      "translation": [
+        "The year in review"
+      ],
+      "style": "Überschrift 1",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/28/1",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Vier Arbeitseinsätze, drei Exkursionen und ein Fest: Das Jahr 2026 war voll. Die wichtigsten Stationen im Überblick."
+      ],
+      "translation": [
+        "Four work days, three excursions and a festival: 2026 was a busy year. Here are the highlights."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/28/2",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Frühling: Amphibienzug"
+      ],
+      "translation": [
+        "Spring: amphibian migration"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/28/3",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Von Anfang März bis Mitte April standen an der Moosstrasse jeden Abend Helferinnen und Helfer mit Eimern und Stirnlampen. Sie trugen 2318 Erdkröten, 412 Grasfrösche und 96 Bergmolche sicher über die Strasse."
+      ],
+      "translation": [
+        "From early March to mid-April, volunteers with buckets and head torches stood along the Moosstrasse every evening. They carried 2,318 common toads, 412 common frogs and 96 alpine newts safely across the road."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/28/4",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Sommer: Ried und Weiher"
+      ],
+      "translation": [
+        "Summer: fen and pond"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/28/5",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Im Juli haben wir das obere Ried von Hand gemäht und das Schnittgut abgeführt. Die Weiherexkursion mit der Primarschule Erlenmoos war mit 64 Kindern ausgebucht."
+      ],
+      "translation": [
+        "In July we mowed the upper fen by hand and removed the cuttings. The pond excursion with Erlenmoos primary school was fully booked with 64 children."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/28/6",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Herbst: Entbuschen und Fest"
+      ],
+      "translation": [
+        "Autumn: scrub clearing and festival"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/28/7",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Text Vereinsjahr",
+      "info": "Mengentext 170×152 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Im Oktober räumten 38 Freiwillige Faulbaum und Goldrute aus dem unteren Ried. Danach gab es Suppe und Most beim Riedhüsli."
+      ],
+      "translation": [
+        "In October, 38 volunteers cleared alder buckthorn and goldenrod from the lower fen. Afterwards there was soup and cider at the fen hut."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Vereinsjahr",
+      "object": "Bildlegende",
+      "info": "Mengentext 170×6 mm",
+      "runs": [
+        "Lato 8.5 pt kursiv #5B6B60"
+      ],
+      "source": [
+        "Erdkröte am Amphibienzaun an der Moosstrasse, März 2026"
+      ],
+      "translation": [
+        "Common toad at the amphibian fence on the Moosstrasse, March 2026"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Text Projekte",
+      "info": "Mengentext 170×138 mm",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Projekte"
+      ],
+      "translation": [
+        "Projects"
+      ],
+      "style": "Überschrift 1",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/33/1",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Text Projekte",
+      "info": "Mengentext 170×138 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Zwei grosse Projekte haben den Verein 2026 beschäftigt. Beide werden wir in den nächsten Jahren weiter pflegen."
+      ],
+      "translation": [
+        "Two major projects kept the society busy in 2026. We will continue to look after both in the coming years."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/33/2",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Text Projekte",
+      "info": "Mengentext 170×138 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Amphibienzaun an der Moosstrasse"
+      ],
+      "translation": [
+        "Amphibian fence on the Moosstrasse"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/33/3",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Text Projekte",
+      "info": "Mengentext 170×138 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Der alte Zaun aus Holzbrettern ist ersetzt: 480 Meter Kunststoffgewebe mit 22 Eimerstellen leiten die Tiere jetzt zu zwei Durchlässen. Gemeinde und Kanton haben einen Teil der Kosten übernommen."
+      ],
+      "translation": [
+        "The old fence made of wooden boards has been replaced: 480 metres of plastic mesh with 22 bucket points now guide the animals to two underpasses. The municipality and canton covered part of the costs."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/33/4",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Text Projekte",
+      "info": "Mengentext 170×138 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Neue Hecke am Erlenbach"
+      ],
+      "translation": [
+        "New hedge along the Erlenbach"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/33/5",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Text Projekte",
+      "info": "Mengentext 170×138 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Auf 260 Metern pflanzten wir im November 1100 einheimische Sträucher: Schwarzdorn, Hagebutte, Pfaffenhütchen und Holunder. In wenigen Jahren bietet die Hecke Vögeln, Igeln und Wildbienen Schutz und Nahrung."
+      ],
+      "translation": [
+        "In November we planted 1,100 native shrubs along 260 metres: blackthorn, dog rose, spindle and elder. In a few years the hedge will offer shelter and food to birds, hedgehogs and wild bees."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/35/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Projekte",
+      "object": "Bildlegende",
+      "info": "Mengentext 170×6 mm",
+      "runs": [
+        "Lato 8.5 pt kursiv #5B6B60"
+      ],
+      "source": [
+        "Pflanzaktion am Erlenbach, November 2026"
+      ],
+      "translation": [
+        "Planting day along the Erlenbach, November 2026"
+      ],
+      "style": "Bildlegende"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Finanzen"
+      ],
+      "translation": [
+        "Finances"
+      ],
+      "style": "Überschrift 1",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/38/1",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Die Rechnung 2026 schliesst mit einem kleinen Gewinn. Der neue Amphibienzaun war die grösste Ausgabe seit der Gründung; dank Beiträgen und Spenden konnten wir ihn ohne Rückgriff auf das Vereinsvermögen bezahlen."
+      ],
+      "translation": [
+        "The 2026 accounts close with a small surplus. The new amphibian fence was the largest expense since the society was founded; thanks to grants and donations we were able to pay for it without drawing on our reserves."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/38/2",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Erfolgsrechnung"
+      ],
+      "translation": [
+        "Income statement"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/38/3",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Mitgliederbeiträge\tCHF 11 760"
+      ],
+      "translation": [
+        "Membership fees\tCHF 11,760"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/4",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Spenden und Beiträge\tCHF 18 400"
+      ],
+      "translation": [
+        "Donations and grants\tCHF 18,400"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/5",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Fest und Exkursionen\tCHF 2 150"
+      ],
+      "translation": [
+        "Festival and excursions\tCHF 2,150"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/6",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt fett #1F4D3A"
+      ],
+      "source": [
+        "Total Ertrag\tCHF 32 310"
+      ],
+      "translation": [
+        "Total income\tCHF 32,310"
+      ],
+      "style": "Tabellensumme",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/7",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Amphibienzaun\tCHF 19 870"
+      ],
+      "translation": [
+        "Amphibian fence\tCHF 19,870"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/8",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Hecke am Erlenbach\tCHF 6 420"
+      ],
+      "translation": [
+        "Hedge along the Erlenbach\tCHF 6,420"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/9",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Werkzeug und Material\tCHF 2 260"
+      ],
+      "translation": [
+        "Tools and materials\tCHF 2,260"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/10",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Verwaltung und Versand\tCHF 2 520"
+      ],
+      "translation": [
+        "Administration and postage\tCHF 2,520"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/11",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt fett #1F4D3A"
+      ],
+      "source": [
+        "Total Aufwand\tCHF 31 070"
+      ],
+      "translation": [
+        "Total expenses\tCHF 31,070"
+      ],
+      "style": "Tabellensumme",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/12",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt fett #1F4D3A"
+      ],
+      "source": [
+        "Gewinn\tCHF 1 240"
+      ],
+      "translation": [
+        "Surplus\tCHF 1,240"
+      ],
+      "style": "Tabellensumme",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/38/13",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Vereinsvermögen"
+      ],
+      "translation": [
+        "Net assets"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/38/14",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Text Finanzen",
+      "info": "Mengentext 170×180 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Das Vereinsvermögen beträgt Ende 2026 CHF 24 980. Die Revisoren haben die Rechnung am 23. Januar 2027 geprüft und empfehlen der Hauptversammlung, sie zu genehmigen."
+      ],
+      "translation": [
+        "At the end of 2026 the society’s net assets amount to CHF 24,980. The auditors examined the accounts on 23 January 2027 and recommend that the General Meeting approve them."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Antrag Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 15 pt #1F4D3A"
+      ],
+      "source": [
+        "Antrag des Vorstands"
+      ],
+      "translation": [
+        "The board’s proposal"
+      ]
+    },
+    {
+      "key": "text/41/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Finanzen",
+      "object": "Antrag Text",
+      "info": "Mengentext 150×24 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Der Vorstand beantragt, die Jahresrechnung 2026 zu genehmigen und dem Vorstand Entlastung zu erteilen. Der Jahresbeitrag bleibt unverändert."
+      ],
+      "translation": [
+        "The board proposes that the 2026 annual accounts be approved and that the board be discharged. The annual membership fee remains unchanged."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Ausblick"
+      ],
+      "translation": [
+        "Outlook"
+      ],
+      "style": "Überschrift 1",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/44/1",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "2027 wird der Verein vierzig Jahre alt. Wir feiern mit einem Riedfest – und mit neuen Zielen."
+      ],
+      "translation": [
+        "In 2027 the society turns forty. We will celebrate with a fen festival – and with new goals."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/44/2",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Ziele"
+      ],
+      "translation": [
+        "Goals"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/44/3",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Goldrute im unteren Ried bis Ende Jahr halbieren"
+      ],
+      "translation": [
+        "Halve the goldenrod in the lower fen by the end of the year"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/44/4",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Weiher beim Schulhaus abdichten und vertiefen"
+      ],
+      "translation": [
+        "Seal and deepen the pond by the school"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/44/5",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Zwanzig neue Mitglieder gewinnen, vor allem junge"
+      ],
+      "translation": [
+        "Recruit twenty new members, especially young people"
+      ],
+      "style": "Aufzählung"
+    },
+    {
+      "key": "text/44/6",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Termine"
+      ],
+      "translation": [
+        "Dates"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/44/7",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Amphibienzug, Zaun aufstellen\tSa 27. Februar"
+      ],
+      "translation": [
+        "Amphibian migration, putting up the fence\tSat 27 February"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/8",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Hauptversammlung\tFr 19. März"
+      ],
+      "translation": [
+        "General Meeting\tFri 19 March"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/9",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Vogelexkursion am Morgen\tSo 9. Mai"
+      ],
+      "translation": [
+        "Early-morning bird walk\tSun 9 May"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/10",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Riedfest «40 Jahre Erlenmoos»\tSa 26. Juni"
+      ],
+      "translation": [
+        "Fen festival “40 years of Erlenmoos”\tSat 26 June"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/44/11",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Text Ausblick",
+      "info": "Mengentext 170×245 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Entbuschen im unteren Ried\tSa 16. Oktober"
+      ],
+      "translation": [
+        "Scrub clearing in the lower fen\tSat 16 October"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/46/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Riedfest Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett Sperrung 150 #3C7A4E"
+      ],
+      "source": [
+        "SAVE THE DATE"
+      ],
+      "translation": [
+        "SAVE THE DATE"
+      ]
+    },
+    {
+      "key": "text/47/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Riedfest Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 20 pt #1F4D3A"
+      ],
+      "source": [
+        "Riedfest «40 Jahre Erlenmoos»"
+      ],
+      "translation": [
+        "Fen festival “40 years of Erlenmoos”"
+      ]
+    },
+    {
+      "key": "text/48/0",
+      "kind": "text",
+      "page": 7,
+      "pageName": "Ausblick",
+      "object": "Riedfest Text",
+      "info": "Mengentext 150×26 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Samstag, 26. Juni 2027, ab 11 Uhr beim Riedhüsli: Führungen durchs Ried, Kinderprogramm am Weiher, Suppe, Most und Musik. Alle sind willkommen."
+      ],
+      "translation": [
+        "Saturday, 26 June 2027, from 11 am at the fen hut: guided walks through the fen, children’s activities at the pond, soup, cider and music. Everyone is welcome."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Playfair Display 26 pt #1F4D3A"
+      ],
+      "source": [
+        "Dank und Kontakt"
+      ],
+      "translation": [
+        "Thanks and contact"
+      ],
+      "style": "Überschrift 1",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/51/1",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Ein grosses Dankeschön an die Gemeinde Erlenmoos, den Kanton, die Stiftung Riedland und an alle Spenderinnen und Spender. Ohne Sie gäbe es weder Zaun noch Hecke."
+      ],
+      "translation": [
+        "A big thank you to the municipality of Erlenmoos, the canton, the Riedland Foundation and all our donors. Without you there would be neither fence nor hedge."
+      ],
+      "style": "Fliesstext"
+    },
+    {
+      "key": "text/51/2",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 12 pt fett #3C7A4E"
+      ],
+      "source": [
+        "Vorstand"
+      ],
+      "translation": [
+        "Board"
+      ],
+      "style": "Überschrift 2",
+      "note": "Überschrift im Inhaltsverzeichnis: der Eintrag dort folgt automatisch"
+    },
+    {
+      "key": "text/51/3",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Präsidentin\tAndrea Bachmann"
+      ],
+      "translation": [
+        "President\tAndrea Bachmann"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/51/4",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Vizepräsident\tLukas Gerber"
+      ],
+      "translation": [
+        "Vice-president\tLukas Gerber"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/51/5",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Kasse\tPetra Lüthi"
+      ],
+      "translation": [
+        "Treasurer\tPetra Lüthi"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/51/6",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Aktuar\tMartin Keller"
+      ],
+      "translation": [
+        "Secretary\tMartin Keller"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/51/7",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Text Dank",
+      "info": "Mengentext 170×130 mm",
+      "runs": [
+        "Lato 10.5 pt #26332B"
+      ],
+      "source": [
+        "Arbeitseinsätze\tSimone Brunner"
+      ],
+      "translation": [
+        "Work days\tSimone Brunner"
+      ],
+      "style": "Tabellenzeile",
+      "note": "Tabulatoren (\\t) beibehalten"
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Mitglied Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Playfair Display 24 pt #FFFFFF"
+      ],
+      "source": [
+        "Mitglied werden"
+      ],
+      "translation": [
+        "Become a member"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Mitglied Text",
+      "info": "Mengentext 150×30 mm",
+      "runs": [
+        "Lato 10.5 pt #E6EFE8"
+      ],
+      "source": [
+        "Jahresbeitrag CHF 40.– für Einzelmitglieder, CHF 60.– für Familien. Anmelden beim Vorstand oder auf erlenmoos-natur.ch."
+      ],
+      "translation": [
+        "Annual fee CHF 40.– for individual members, CHF 60.– for families. Sign up with the board or at erlenmoos-natur.ch."
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 8,
+      "pageName": "Dank",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Lato 9 pt fett #BFD9C6"
+      ],
+      "source": [
+        "Naturschutzverein Erlenmoos · Riedweg 12 · 8998 Erlenmoos"
+      ],
+      "translation": [
+        "Erlenmoos Conservation Society · Riedweg 12 · 8998 Erlenmoos"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Kopflinie",
+      "kind": "name",
+      "page": 0,
+      "source": "Kopflinie",
+      "translation": "Header line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Kolumnentitel",
+      "kind": "name",
+      "page": 0,
+      "source": "Kolumnentitel",
+      "translation": "Running head",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kopfzeile rechts",
+      "kind": "name",
+      "page": 0,
+      "source": "Kopfzeile rechts",
+      "translation": "Header right",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 0,
+      "source": "Fusslinie",
+      "translation": "Footer line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Fusszeile links",
+      "kind": "name",
+      "page": 0,
+      "source": "Fusszeile links",
+      "translation": "Footer left",
+      "info": "Text"
+    },
+    {
+      "key": "name/Seitenzahl",
+      "kind": "name",
+      "page": 0,
+      "source": "Seitenzahl",
+      "translation": "Page number",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene (8×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Foto Riedweiher",
+      "kind": "name",
+      "page": 1,
+      "source": "Foto Riedweiher",
+      "translation": "Fen pond photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Band",
+      "kind": "name",
+      "page": 1,
+      "source": "Band",
+      "translation": "Band",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Verein",
+      "kind": "name",
+      "page": 1,
+      "source": "Verein",
+      "translation": "Society",
+      "info": "Text"
+    },
+    {
+      "key": "name/Jahr",
+      "kind": "name",
+      "page": 1,
+      "source": "Jahr",
+      "translation": "Year",
+      "info": "Text"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Subtitle",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fussgrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Fussgrund",
+      "translation": "Footer background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text (2×)"
+    },
+    {
+      "key": "name/Inhalt",
+      "kind": "name",
+      "page": 2,
+      "source": "Inhalt",
+      "translation": "Contents",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Inhaltsverzeichnis",
+      "kind": "name",
+      "page": 2,
+      "source": "Inhaltsverzeichnis",
+      "translation": "Table of contents",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Zahlen",
+      "kind": "name",
+      "page": 2,
+      "source": "Kasten Zahlen",
+      "translation": "Figures box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zahlen Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahlen Titel",
+      "translation": "Figures title",
+      "info": "Text"
+    },
+    {
+      "key": "names/Zahl {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Zahl {}",
+      "translation": "Figure {}",
+      "info": "Namensmuster für 4 Objekte (Zahl 1 … Zahl 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Zahl 1 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl 1 Text",
+      "translation": "Figure 1 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahl 2 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl 2 Text",
+      "translation": "Figure 2 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahl 3 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl 3 Text",
+      "translation": "Figure 3 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zahl 4 Text",
+      "kind": "name",
+      "page": 2,
+      "source": "Zahl 4 Text",
+      "translation": "Figure 4 text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Vorwort",
+      "kind": "name",
+      "page": 3,
+      "source": "Vorwort",
+      "translation": "Foreword",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Text Vorwort",
+      "kind": "name",
+      "page": 3,
+      "source": "Text Vorwort",
+      "translation": "Foreword text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Unterschrift",
+      "kind": "name",
+      "page": 3,
+      "source": "Unterschrift",
+      "translation": "Signature",
+      "info": "Text"
+    },
+    {
+      "key": "name/Amt",
+      "kind": "name",
+      "page": 3,
+      "source": "Amt",
+      "translation": "Office",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Neuntöter",
+      "kind": "name",
+      "page": 3,
+      "source": "Foto Neuntöter",
+      "translation": "Shrike photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Bildlegende",
+      "kind": "name",
+      "page": 3,
+      "source": "Bildlegende",
+      "translation": "Caption",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Vereinsjahr",
+      "kind": "name",
+      "page": 4,
+      "source": "Vereinsjahr",
+      "translation": "Year in review",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Text Vereinsjahr",
+      "kind": "name",
+      "page": 4,
+      "source": "Text Vereinsjahr",
+      "translation": "Year in review text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Erdkröte",
+      "kind": "name",
+      "page": 4,
+      "source": "Foto Erdkröte",
+      "translation": "Toad photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Projekte",
+      "kind": "name",
+      "page": 5,
+      "source": "Projekte",
+      "translation": "Projects",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Text Projekte",
+      "kind": "name",
+      "page": 5,
+      "source": "Text Projekte",
+      "translation": "Projects text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Foto Heckenpflanzung",
+      "kind": "name",
+      "page": 5,
+      "source": "Foto Heckenpflanzung",
+      "translation": "Hedge planting photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Finanzen",
+      "kind": "name",
+      "page": 6,
+      "source": "Finanzen",
+      "translation": "Finances",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Text Finanzen",
+      "kind": "name",
+      "page": 6,
+      "source": "Text Finanzen",
+      "translation": "Finances text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Revision",
+      "kind": "name",
+      "page": 6,
+      "source": "Kasten Revision",
+      "translation": "Audit box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Antrag Titel",
+      "kind": "name",
+      "page": 6,
+      "source": "Antrag Titel",
+      "translation": "Proposal title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antrag Text",
+      "kind": "name",
+      "page": 6,
+      "source": "Antrag Text",
+      "translation": "Proposal text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ausblick",
+      "kind": "name",
+      "page": 7,
+      "source": "Ausblick",
+      "translation": "Outlook",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Text Ausblick",
+      "kind": "name",
+      "page": 7,
+      "source": "Text Ausblick",
+      "translation": "Outlook text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Riedfest",
+      "kind": "name",
+      "page": 7,
+      "source": "Kasten Riedfest",
+      "translation": "Festival box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Riedfest Kicker",
+      "kind": "name",
+      "page": 7,
+      "source": "Riedfest Kicker",
+      "translation": "Festival kicker",
+      "info": "Text"
+    },
+    {
+      "key": "name/Riedfest Titel",
+      "kind": "name",
+      "page": 7,
+      "source": "Riedfest Titel",
+      "translation": "Festival title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Riedfest Text",
+      "kind": "name",
+      "page": 7,
+      "source": "Riedfest Text",
+      "translation": "Festival text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Dank",
+      "kind": "name",
+      "page": 8,
+      "source": "Dank",
+      "translation": "Thanks",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Text Dank",
+      "kind": "name",
+      "page": 8,
+      "source": "Text Dank",
+      "translation": "Thanks text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kasten Mitglied",
+      "kind": "name",
+      "page": 8,
+      "source": "Kasten Mitglied",
+      "translation": "Membership box",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Mitglied Titel",
+      "kind": "name",
+      "page": 8,
+      "source": "Mitglied Titel",
+      "translation": "Membership title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Mitglied Text",
+      "kind": "name",
+      "page": 8,
+      "source": "Mitglied Text",
+      "translation": "Membership text",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Überschrift 1",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Überschrift 1",
+      "translation": "Heading 1"
+    },
+    {
+      "key": "style/paragraph/Überschrift 2",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Überschrift 2",
+      "translation": "Heading 2"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Body text"
+    },
+    {
+      "key": "style/paragraph/Aufzählung",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Aufzählung",
+      "translation": "Bullet list"
+    },
+    {
+      "key": "style/paragraph/Tabellenzeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tabellenzeile",
+      "translation": "Table row"
+    },
+    {
+      "key": "style/paragraph/Tabellensumme",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Tabellensumme",
+      "translation": "Table total"
+    },
+    {
+      "key": "style/paragraph/Bildlegende",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Bildlegende",
+      "translation": "Caption"
+    }
+  ]
+}

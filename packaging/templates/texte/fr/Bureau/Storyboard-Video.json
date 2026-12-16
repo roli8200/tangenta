@@ -1,0 +1,1956 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Büro/Storyboard-Video.vte",
+ "sourceHash": "f44eacd15ea27b50",
+ "language": "fr",
+ "title": {
+  "source": "Storyboard Video (2 Seiten)",
+  "translation": "Storyboard vidéo (2 pages)"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/3/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 1"
+   ],
+   "translation": [
+    "SCÈNE 1"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/4/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "TOTALE"
+   ],
+   "translation": [
+    "PLAN D’ENSEMBLE"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/8/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/9/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Bild",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Waldweg im Morgenlicht, Sonnenstrahlen. Fahrerin kommt von weit hinten."
+   ],
+   "translation": [
+    "Chemin forestier dans la lumière du matin, rayons de soleil. Une cycliste arrive de loin."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/11/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/12/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Ton",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Vögel, leise Gitarre setzt ein."
+   ],
+   "translation": [
+    "Chants d’oiseaux, une guitare douce commence."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/14/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/15/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Dauer",
+   "info": "Mengentext 72.6667×5.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "4 s"
+   ],
+   "translation": [
+    "4 s"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/17/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 2"
+   ],
+   "translation": [
+    "SCÈNE 2"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/18/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "DETAIL"
+   ],
+   "translation": [
+    "TRÈS GROS PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/22/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/23/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Bild",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Hände schliessen den Helmverschluss, Wald unscharf im Hintergrund."
+   ],
+   "translation": [
+    "Des mains ferment la boucle du casque, forêt floue à l’arrière-plan."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Ton",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Klick des Verschlusses, Musik wird lauter."
+   ],
+   "translation": [
+    "Clic de la boucle, la musique monte."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/28/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Dauer",
+   "info": "Mengentext 72.6667×5.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "2 s"
+   ],
+   "translation": [
+    "2 s"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 3"
+   ],
+   "translation": [
+    "SCÈNE 3"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/32/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "HALBTOTALE"
+   ],
+   "translation": [
+    "PLAN DEMI-ENSEMBLE"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/36/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Bild",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Fahrt von hinten durch Farne, die Kamera folgt."
+   ],
+   "translation": [
+    "La cycliste s’éloigne entre les fougères, la caméra suit."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/39/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Ton",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Reifen auf Kies, Musik im Takt."
+   ],
+   "translation": [
+    "Pneus sur le gravier, musique en rythme."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Dauer",
+   "info": "Mengentext 72.6667×5.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "5 s"
+   ],
+   "translation": [
+    "5 s"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 4"
+   ],
+   "translation": [
+    "SCÈNE 4"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "DETAIL · UNTERSICHT"
+   ],
+   "translation": [
+    "GROS PLAN · CONTRE-PLONGÉE"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/50/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/51/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Bild",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Vorderrad fährt durch den Bach, Wasser spritzt."
+   ],
+   "translation": [
+    "La roue avant traverse le ruisseau, l’eau gicle."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Ton",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Platschen, kurzer Musikakzent."
+   ],
+   "translation": [
+    "Éclaboussure, bref accent musical."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Dauer",
+   "info": "Mengentext 72.6667×5.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "3 s"
+   ],
+   "translation": [
+    "3 s"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 5"
+   ],
+   "translation": [
+    "SCÈNE 5"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/60/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "SUPERTOTALE"
+   ],
+   "translation": [
+    "PLAN GÉNÉRAL"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/64/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/65/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Bild",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Halt auf der Anhöhe, Blick über See und Berge."
+   ],
+   "translation": [
+    "Halte sur la colline, vue sur le lac et les montagnes."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/67/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/68/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Ton",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Musik wird ruhig, leiser Wind."
+   ],
+   "translation": [
+    "La musique s’apaise, vent léger."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/70/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/71/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Dauer",
+   "info": "Mengentext 72.6667×5.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "6 s"
+   ],
+   "translation": [
+    "6 s"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/73/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 6"
+   ],
+   "translation": [
+    "SCÈNE 6"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "HALBNAH"
+   ],
+   "translation": [
+    "PLAN RAPPROCHÉ"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/78/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Bild",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Velo am Baum neben der Bank. Platz für Logo und Text."
+   ],
+   "translation": [
+    "Vélo contre l’arbre près du banc. Place pour le logo et le texte."
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/81/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/82/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Ton",
+   "info": "Mengentext 72.6667×10.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "Stimme: «Ab in den Wald – mit Velos von Rüegg.»"
+   ],
+   "translation": [
+    "Voix : « En route pour la forêt – avec un vélo de chez Rochat. »"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/84/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/85/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Notiz Dauer",
+   "info": "Mengentext 72.6667×5.5 mm",
+   "runs": [
+    "Handlee 9.5 pt #3f3f44"
+   ],
+   "source": [
+    "10 s"
+   ],
+   "translation": [
+    "10 s"
+   ],
+   "style": "Notiz"
+  },
+  {
+   "key": "text/96/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 13 pt fett Sperrung 260 #3f3f44"
+   ],
+   "source": [
+    "STORYBOARD"
+   ],
+   "translation": [
+    "STORYBOARD"
+   ]
+  },
+  {
+   "key": "text/97/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Projekt",
+   "info": "Grafiktext",
+   "runs": [
+    "Handlee 13 pt #3f3f44"
+   ],
+   "source": [
+    "Werbespot «Ab in den Wald» · 30 Sekunden"
+   ],
+   "translation": [
+    "Spot publicitaire « En route pour la forêt » · 30 secondes"
+   ]
+  },
+  {
+   "key": "text/98/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 150 #7a7872"
+   ],
+   "source": [
+    "KUNDE"
+   ],
+   "translation": [
+    "CLIENT"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/99/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Kopfangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Handlee 11 pt #3f3f44"
+   ],
+   "source": [
+    "Velowerkstatt Rüegg"
+   ],
+   "translation": [
+    "Cycles Rochat"
+   ],
+   "style": "Kopfangabe"
+  },
+  {
+   "key": "text/100/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 150 #7a7872"
+   ],
+   "source": [
+    "REGIE"
+   ],
+   "translation": [
+    "RÉALISATION"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/101/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Kopfangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Handlee 11 pt #3f3f44"
+   ],
+   "source": [
+    "Lena Baumann"
+   ],
+   "translation": [
+    "Léa Bonvin"
+   ],
+   "style": "Kopfangabe"
+  },
+  {
+   "key": "text/102/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Szenen 1–6",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 150 #7a7872"
+   ],
+   "source": [
+    "SEITE"
+   ],
+   "translation": [
+    "PAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/111/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 7"
+   ],
+   "translation": [
+    "SCÈNE 7"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/112/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "EINSTELLUNG"
+   ],
+   "translation": [
+    "PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/120/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/123/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/126/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/129/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 8"
+   ],
+   "translation": [
+    "SCÈNE 8"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/130/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "EINSTELLUNG"
+   ],
+   "translation": [
+    "PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/138/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/141/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/144/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/147/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 9"
+   ],
+   "translation": [
+    "SCÈNE 9"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/148/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "EINSTELLUNG"
+   ],
+   "translation": [
+    "PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/156/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/159/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/162/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/165/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 10"
+   ],
+   "translation": [
+    "SCÈNE 10"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/166/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "EINSTELLUNG"
+   ],
+   "translation": [
+    "PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/174/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/177/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/180/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/183/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 11"
+   ],
+   "translation": [
+    "SCÈNE 11"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/184/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "EINSTELLUNG"
+   ],
+   "translation": [
+    "PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/192/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/195/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/198/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/201/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Szene",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 7.5 pt fett Sperrung 120 #2e6db4"
+   ],
+   "source": [
+    "SZENE 12"
+   ],
+   "translation": [
+    "SCÈNE 12"
+   ],
+   "style": "Szene"
+  },
+  {
+   "key": "text/202/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Einstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 100 #7a7872"
+   ],
+   "source": [
+    "EINSTELLUNG"
+   ],
+   "translation": [
+    "PLAN"
+   ],
+   "style": "Einstellung"
+  },
+  {
+   "key": "text/210/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "BILD"
+   ],
+   "translation": [
+    "IMAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/213/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "TON"
+   ],
+   "translation": [
+    "SON"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/216/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 120 #7a7872"
+   ],
+   "source": [
+    "DAUER"
+   ],
+   "translation": [
+    "DURÉE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/219/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 13 pt fett Sperrung 260 #3f3f44"
+   ],
+   "source": [
+    "STORYBOARD"
+   ],
+   "translation": [
+    "STORYBOARD"
+   ]
+  },
+  {
+   "key": "text/220/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Projekt",
+   "info": "Grafiktext",
+   "runs": [
+    "Handlee 13 pt #3f3f44"
+   ],
+   "source": [
+    "Werbespot «Ab in den Wald» · 30 Sekunden"
+   ],
+   "translation": [
+    "Spot publicitaire « En route pour la forêt » · 30 secondes"
+   ]
+  },
+  {
+   "key": "text/221/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 150 #7a7872"
+   ],
+   "source": [
+    "KUNDE"
+   ],
+   "translation": [
+    "CLIENT"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/222/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Kopfangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Handlee 11 pt #3f3f44"
+   ],
+   "source": [
+    "Velowerkstatt Rüegg"
+   ],
+   "translation": [
+    "Cycles Rochat"
+   ],
+   "style": "Kopfangabe"
+  },
+  {
+   "key": "text/223/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 150 #7a7872"
+   ],
+   "source": [
+    "REGIE"
+   ],
+   "translation": [
+    "RÉALISATION"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "text/224/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Kopfangabe",
+   "info": "Grafiktext",
+   "runs": [
+    "Handlee 11 pt #3f3f44"
+   ],
+   "source": [
+    "Lena Baumann"
+   ],
+   "translation": [
+    "Léa Bonvin"
+   ],
+   "style": "Kopfangabe"
+  },
+  {
+   "key": "text/225/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Szenen 7–12",
+   "object": "Feldbezeichnung",
+   "info": "Grafiktext",
+   "runs": [
+    "Source Code Pro 6.5 pt fett Sperrung 150 #7a7872"
+   ],
+   "source": [
+    "SEITE"
+   ],
+   "translation": [
+    "PAGE"
+   ],
+   "style": "Feldbezeichnung"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Szenen 1–6",
+   "kind": "name",
+   "page": 1,
+   "source": "Szenen 1–6",
+   "translation": "Scènes 1–6",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Arrière-plan",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Papier",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Szenen",
+   "kind": "name",
+   "page": 1,
+   "source": "Szenen",
+   "translation": "Scènes",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "names/Szene {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Szene {}",
+   "translation": "Scène {}",
+   "info": "Namensmuster für 12 Objekte (Szene 1 … Szene 12); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Szene",
+   "kind": "name",
+   "page": 1,
+   "source": "Szene",
+   "translation": "Scène",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Einstellung",
+   "kind": "name",
+   "page": 1,
+   "source": "Einstellung",
+   "translation": "Plan",
+   "info": "Text (12×)"
+  },
+  {
+   "key": "name/Bildfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildfeld",
+   "translation": "Zone d’image",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "names/Skizze {}",
+   "kind": "names",
+   "page": 1,
+   "source": "Skizze {}",
+   "translation": "Croquis {}",
+   "info": "Namensmuster für 6 Objekte (Skizze 1 … Skizze 6); {} = Nummer/Datum"
+  },
+  {
+   "key": "name/Bildrahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bildrahmen",
+   "translation": "Cadre d’image",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Feldbezeichnung",
+   "kind": "name",
+   "page": 1,
+   "source": "Feldbezeichnung",
+   "translation": "Libellé de champ",
+   "info": "Text (42×)"
+  },
+  {
+   "key": "name/Notiz Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Bild",
+   "translation": "Note image",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Filet",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "name/Notiz Ton",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Ton",
+   "translation": "Note son",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Notiz Dauer",
+   "kind": "name",
+   "page": 1,
+   "source": "Notiz Dauer",
+   "translation": "Note durée",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Kopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopf",
+   "translation": "En-tête",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Projekt",
+   "kind": "name",
+   "page": 1,
+   "source": "Projekt",
+   "translation": "Projet",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Kopfangabe",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopfangabe",
+   "translation": "Indication d’en-tête",
+   "info": "Text (6×)"
+  },
+  {
+   "key": "name/Kopflinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Kopflinie",
+   "translation": "Filet d’en-tête",
+   "info": "Kurve (2×)"
+  },
+  {
+   "key": "name/Notizen",
+   "kind": "name",
+   "page": 1,
+   "source": "Notizen",
+   "translation": "Annotations",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Pfeil Bewegung",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil Bewegung",
+   "translation": "Flèche mouvement",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeil Bewegung Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil Bewegung Spitze",
+   "translation": "Flèche mouvement pointe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeil Kamera",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil Kamera",
+   "translation": "Flèche caméra",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeil Kamera Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil Kamera Spitze",
+   "translation": "Flèche caméra pointe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Pfeil Schwenk",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil Schwenk",
+   "translation": "Flèche panoramique",
+   "info": "Gruppe, Kurve (2×)"
+  },
+  {
+   "key": "name/Pfeil Schwenk Spitze",
+   "kind": "name",
+   "page": 1,
+   "source": "Pfeil Schwenk Spitze",
+   "translation": "Flèche panoramique pointe",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Szenen 7–12",
+   "kind": "name",
+   "page": 2,
+   "source": "Szenen 7–12",
+   "translation": "Scènes 7–12",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Schreiblinie",
+   "kind": "name",
+   "page": 2,
+   "source": "Schreiblinie",
+   "translation": "Ligne d’écriture",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "name/Drittel-Raster",
+   "kind": "name",
+   "page": 2,
+   "source": "Drittel-Raster",
+   "translation": "Grille des tiers",
+   "info": "Kurve (24×)"
+  },
+  {
+   "key": "style/paragraph/Notiz",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Notiz",
+   "translation": "Note"
+  },
+  {
+   "key": "style/paragraph/Feldbezeichnung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Feldbezeichnung",
+   "translation": "Libellé de champ"
+  },
+  {
+   "key": "style/paragraph/Kopfangabe",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kopfangabe",
+   "translation": "Indication d’en-tête"
+  },
+  {
+   "key": "style/paragraph/Szene",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Szene",
+   "translation": "Scène"
+  },
+  {
+   "key": "style/paragraph/Einstellung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Einstellung",
+   "translation": "Plan"
+  }
+ ]
+}

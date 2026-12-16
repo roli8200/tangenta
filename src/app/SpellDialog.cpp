@@ -1,4 +1,5 @@
 #include "SpellDialog.h"
+#include "Theme.h"
 
 #include "Editor.h"
 #include "Options.h"
@@ -127,7 +128,7 @@ void SpellDialog::showCurrent()
     }
     const QString text = textOf(m_ids.value(m_index));
     const int from = std::max(0, m_start - 40), to = std::min(int(text.size()), m_start + int(m_word.size()) + 40);
-    m_context->setText(text.mid(from, m_start - from).toHtmlEscaped() + QStringLiteral("<b style=\"color:#c02020\">")
+    m_context->setText(text.mid(from, m_start - from).toHtmlEscaped() + QStringLiteral("<b style=\"color:%1\">").arg(theme::pick(QColor(0xc0, 0x20, 0x20), theme::color(theme::Ui::Error)).name())
                        + m_word.toHtmlEscaped() + QStringLiteral("</b>")
                        + text.mid(m_start + m_word.size(), to - m_start - m_word.size()).toHtmlEscaped());
     const QStringList list = SpellChecker::instance().suggestions(

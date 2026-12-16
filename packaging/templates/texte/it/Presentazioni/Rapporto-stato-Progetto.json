@@ -1,0 +1,2897 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Präsentationen/Projektstatus-Bericht.vte",
+  "sourceHash": "aa6b95370d4d673f",
+  "language": "it",
+  "title": {
+    "source": "Projekt-Statusbericht (6 Folien)",
+    "translation": "Rapporto sullo stato del progetto (6 slide)"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett Sperrung 160 #a9d3dd"
+      ],
+      "source": [
+        "STATUSBERICHT NR. 7"
+      ],
+      "translation": [
+        "RAPPORTO DI AVANZAMENTO N. 7"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Titel",
+      "info": "Mengentext 100×44 mm",
+      "runs": [
+        "DINish Condensed 36 pt fett #ffffff"
+      ],
+      "source": [
+        "Neubau Bürogebäude Lindenhof"
+      ],
+      "translation": [
+        "Nuovo stabile amministrativo Ai Tigli"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Untertitel",
+      "info": "Mengentext 100×18 mm",
+      "runs": [
+        "DINish 13 pt #d4e7ec"
+      ],
+      "source": [
+        "Projektstand per 30. September [YYYY]"
+      ],
+      "translation": [
+        "Stato del progetto al 30 settembre [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Referentin",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt fett #ffffff"
+      ],
+      "source": [
+        "Andrea Keller, Projektleiterin"
+      ],
+      "translation": [
+        "Alessia Pedrazzini, capoprogetto"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Anlass",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9.5 pt #a9d3dd"
+      ],
+      "source": [
+        "Sitzung der Baukommission, [MMM] [YYYY]"
+      ],
+      "translation": [
+        "Seduta della commissione edilizia, [MMM] [YYYY]"
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Titel",
+      "object": "Bauherrschaft",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt #a9d3dd"
+      ],
+      "source": [
+        "Bauherrschaft: Lindenhof Immobilien AG, Aarwil"
+      ],
+      "translation": [
+        "Committente: Ai Tigli Immobiliare SA, Bellinzona"
+      ]
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett Sperrung 140 #5f6b73"
+      ],
+      "source": [
+        "ÜBERSICHT"
+      ],
+      "translation": [
+        "PANORAMICA"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Folientitel",
+      "info": "Mengentext 250×14 mm",
+      "runs": [
+        "DINish Condensed 28 pt fett #0f5468"
+      ],
+      "source": [
+        "Gesamtstatus: auf Kurs, Fassade im Blick"
+      ],
+      "translation": [
+        "Stato generale: in linea, facciata sotto controllo"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "Statusbericht Nr. 7 · Neubau Bürogebäude Lindenhof · vertraulich"
+      ],
+      "translation": [
+        "Rapporto n. 7 · Stabile amministrativo Ai Tigli · confidenziale"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett #0f5468"
+      ],
+      "source": [
+        "2 / 6"
+      ],
+      "translation": [
+        "2 / 6"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Bereich 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 22 pt fett #1c2b33"
+      ],
+      "source": [
+        "Termine"
+      ],
+      "translation": [
+        "Scadenze"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Status 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett Sperrung 100 #93640f"
+      ],
+      "source": [
+        "GELB"
+      ],
+      "translation": [
+        "GIALLO"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Beurteilung 1",
+      "info": "Mengentext 76.2233×24 mm",
+      "runs": [
+        "DINish 11.5 pt #1c2b33"
+      ],
+      "source": [
+        "Fassadenelemente kommen zwei Wochen später. Bezug im [MMM] [YYYY+1] bleibt möglich."
+      ],
+      "translation": [
+        "Gli elementi di facciata arrivano con due settimane di ritardo. L’insediamento a [MMM] [YYYY+1] resta possibile."
+      ],
+      "placeholders": [
+        "[MMM]",
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Bereich 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 22 pt fett #1c2b33"
+      ],
+      "source": [
+        "Kosten"
+      ],
+      "translation": [
+        "Costi"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Status 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett Sperrung 100 #3e7a4e"
+      ],
+      "source": [
+        "GRÜN"
+      ],
+      "translation": [
+        "VERDE"
+      ]
+    },
+    {
+      "key": "text/43/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Beurteilung 2",
+      "info": "Mengentext 76.2233×24 mm",
+      "runs": [
+        "DINish 11.5 pt #1c2b33"
+      ],
+      "source": [
+        "Prognose CHF 24,8 Mio. entspricht dem Budget. Reserve noch CHF 1,3 Mio."
+      ],
+      "translation": [
+        "La previsione di CHF 24,8 milioni corrisponde al budget. Riserva residua: CHF 1,3 milioni."
+      ]
+    },
+    {
+      "key": "text/51/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Bereich 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 22 pt fett #1c2b33"
+      ],
+      "source": [
+        "Qualität"
+      ],
+      "translation": [
+        "Qualità"
+      ]
+    },
+    {
+      "key": "text/53/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Status 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett Sperrung 100 #3e7a4e"
+      ],
+      "source": [
+        "GRÜN"
+      ],
+      "translation": [
+        "VERDE"
+      ]
+    },
+    {
+      "key": "text/54/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Beurteilung 3",
+      "info": "Mengentext 76.2233×24 mm",
+      "runs": [
+        "DINish 11.5 pt #1c2b33"
+      ],
+      "source": [
+        "Rohbau abgenommen, keine offenen Mängel. Nächste Prüfung: Fassade dicht."
+      ],
+      "translation": [
+        "Rustico collaudato senza difetti aperti. Prossimo controllo: facciata chiusa."
+      ]
+    },
+    {
+      "key": "text/55/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Fortschritt Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 15 pt fett #1c2b33"
+      ],
+      "source": [
+        "Baufortschritt"
+      ],
+      "translation": [
+        "Avanzamento dei lavori"
+      ]
+    },
+    {
+      "key": "text/56/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Fortschritt Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 15 pt fett #0f5468"
+      ],
+      "source": [
+        "58 %"
+      ],
+      "translation": [
+        "58%"
+      ]
+    },
+    {
+      "key": "text/60/0",
+      "kind": "text",
+      "page": 2,
+      "pageName": "Übersicht",
+      "object": "Plan Wert",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt #5f6b73"
+      ],
+      "source": [
+        "Plan: 62 %"
+      ],
+      "translation": [
+        "Piano: 62%"
+      ]
+    },
+    {
+      "key": "text/65/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett Sperrung 140 #5f6b73"
+      ],
+      "source": [
+        "MEILENSTEINE"
+      ],
+      "translation": [
+        "TAPPE"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/66/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Folientitel",
+      "info": "Mengentext 250×14 mm",
+      "runs": [
+        "DINish Condensed 28 pt fett #0f5468"
+      ],
+      "source": [
+        "Vom Spatenstich bis zum Bezug"
+      ],
+      "translation": [
+        "Dall’inizio dei lavori all’insediamento"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/68/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "Statusbericht Nr. 7 · Neubau Bürogebäude Lindenhof · vertraulich"
+      ],
+      "translation": [
+        "Rapporto n. 7 · Stabile amministrativo Ai Tigli · confidenziale"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/69/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett #0f5468"
+      ],
+      "source": [
+        "3 / 6"
+      ],
+      "translation": [
+        "3 / 6"
+      ]
+    },
+    {
+      "key": "text/75/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "Feb. [YYYY-1]"
+      ],
+      "translation": [
+        "feb. [YYYY-1]"
+      ],
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/76/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Baubewilligung"
+      ],
+      "translation": [
+        "Licenza edilizia"
+      ]
+    },
+    {
+      "key": "text/80/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Spatenstich"
+      ],
+      "translation": [
+        "Inizio lavori"
+      ]
+    },
+    {
+      "key": "text/81/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "Mai [YYYY-1]"
+      ],
+      "translation": [
+        "mag. [YYYY-1]"
+      ],
+      "placeholders": [
+        "[YYYY-1]"
+      ]
+    },
+    {
+      "key": "text/85/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "Juni [YYYY]"
+      ],
+      "translation": [
+        "giugno [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/86/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Rohbau fertig"
+      ],
+      "translation": [
+        "Rustico completato"
+      ]
+    },
+    {
+      "key": "text/90/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 4",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Fassade dicht"
+      ],
+      "translation": [
+        "Facciata chiusa"
+      ]
+    },
+    {
+      "key": "text/91/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 4",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "Nov. [YYYY]"
+      ],
+      "translation": [
+        "nov. [YYYY]"
+      ],
+      "placeholders": [
+        "[YYYY]"
+      ]
+    },
+    {
+      "key": "text/94/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 5",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "März [YYYY+1]"
+      ],
+      "translation": [
+        "marzo [YYYY+1]"
+      ],
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/95/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 5",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Innenausbau"
+      ],
+      "translation": [
+        "Finiture interne"
+      ]
+    },
+    {
+      "key": "text/98/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 6",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Abnahme"
+      ],
+      "translation": [
+        "Collaudo"
+      ]
+    },
+    {
+      "key": "text/99/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 6",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "Juni [YYYY+1]"
+      ],
+      "translation": [
+        "giugno [YYYY+1]"
+      ],
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Datum 7",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "Aug. [YYYY+1]"
+      ],
+      "translation": [
+        "ago. [YYYY+1]"
+      ],
+      "placeholders": [
+        "[YYYY+1]"
+      ]
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Etappe 7",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 13 pt fett #1c2b33"
+      ],
+      "source": [
+        "Bezug"
+      ],
+      "translation": [
+        "Insediamento"
+      ]
+    },
+    {
+      "key": "text/106/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Heute",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 7.5 pt fett Sperrung 100 #ffffff"
+      ],
+      "source": [
+        "HEUTE"
+      ],
+      "translation": [
+        "OGGI"
+      ]
+    },
+    {
+      "key": "text/108/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Legende Text erledigt",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "erledigt"
+      ],
+      "translation": [
+        "concluso"
+      ]
+    },
+    {
+      "key": "text/110/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Legende Text verzögert",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "verzögert"
+      ],
+      "translation": [
+        "in ritardo"
+      ]
+    },
+    {
+      "key": "text/112/0",
+      "kind": "text",
+      "page": 3,
+      "pageName": "Meilensteine",
+      "object": "Legende Text geplant",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "geplant"
+      ],
+      "translation": [
+        "previsto"
+      ]
+    },
+    {
+      "key": "text/117/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett Sperrung 140 #5f6b73"
+      ],
+      "source": [
+        "BUDGET"
+      ],
+      "translation": [
+        "BUDGET"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/118/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Folientitel",
+      "info": "Mengentext 250×14 mm",
+      "runs": [
+        "DINish Condensed 28 pt fett #0f5468"
+      ],
+      "source": [
+        "Kosten im Rahmen, Reserve wird gebraucht"
+      ],
+      "translation": [
+        "Costi sotto controllo, riserva in uso"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/120/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "Statusbericht Nr. 7 · Neubau Bürogebäude Lindenhof · vertraulich"
+      ],
+      "translation": [
+        "Rapporto n. 7 · Stabile amministrativo Ai Tigli · confidenziale"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/121/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett #0f5468"
+      ],
+      "source": [
+        "4 / 6"
+      ],
+      "translation": [
+        "4 / 6"
+      ]
+    },
+    {
+      "key": "cell/122/0/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A1",
+      "source": "Bereich",
+      "translation": "Voce"
+    },
+    {
+      "key": "cell/122/0/1",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle B1",
+      "source": "Budget",
+      "translation": "Budget"
+    },
+    {
+      "key": "cell/122/0/2",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle C1",
+      "source": "Prognose",
+      "translation": "Previsione"
+    },
+    {
+      "key": "cell/122/0/3",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle D1",
+      "source": "Abweichung",
+      "translation": "Scostamento"
+    },
+    {
+      "key": "cell/122/1/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A2",
+      "source": "Vorbereitung",
+      "translation": "Lavori preparatori"
+    },
+    {
+      "key": "cell/122/2/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A3",
+      "source": "Rohbau",
+      "translation": "Rustico"
+    },
+    {
+      "key": "cell/122/3/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A4",
+      "source": "Fassade",
+      "translation": "Facciata"
+    },
+    {
+      "key": "cell/122/4/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A5",
+      "source": "Haustechnik",
+      "translation": "Impiantistica"
+    },
+    {
+      "key": "cell/122/5/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A6",
+      "source": "Innenausbau",
+      "translation": "Finiture interne"
+    },
+    {
+      "key": "cell/122/6/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A7",
+      "source": "Umgebung",
+      "translation": "Sistemazione esterna"
+    },
+    {
+      "key": "cell/122/7/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A8",
+      "source": "Reserve",
+      "translation": "Riserva"
+    },
+    {
+      "key": "cell/122/7/3",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle D8",
+      "source": "–200",
+      "translation": "–200"
+    },
+    {
+      "key": "cell/122/8/0",
+      "kind": "cell",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Budgettabelle",
+      "info": "Tabellenzelle A9",
+      "source": "Total",
+      "translation": "Totale"
+    },
+    {
+      "key": "text/130/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Tabellenhinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt #5f6b73"
+      ],
+      "source": [
+        "Beträge in 1000 CHF, inkl. MwSt."
+      ],
+      "translation": [
+        "Importi in migliaia di CHF, IVA incl."
+      ]
+    },
+    {
+      "key": "text/133/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9.5 pt #5f6b73"
+      ],
+      "source": [
+        "Ausgegeben bis heute"
+      ],
+      "translation": [
+        "Speso finora"
+      ]
+    },
+    {
+      "key": "text/134/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Wert 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 22 pt fett #0f5468"
+      ],
+      "source": [
+        "CHF 14,2 Mio."
+      ],
+      "translation": [
+        "CHF 14,2 milioni"
+      ]
+    },
+    {
+      "key": "text/135/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "57 % des Budgets"
+      ],
+      "translation": [
+        "57% del budget"
+      ]
+    },
+    {
+      "key": "text/138/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9.5 pt #5f6b73"
+      ],
+      "source": [
+        "Prognose Endkosten"
+      ],
+      "translation": [
+        "Previsione del costo finale"
+      ]
+    },
+    {
+      "key": "text/139/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Wert 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 22 pt fett #0f5468"
+      ],
+      "source": [
+        "CHF 24,8 Mio."
+      ],
+      "translation": [
+        "CHF 24,8 milioni"
+      ]
+    },
+    {
+      "key": "text/140/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "entspricht dem Budget"
+      ],
+      "translation": [
+        "in linea con il budget"
+      ]
+    },
+    {
+      "key": "text/143/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Titel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9.5 pt #5f6b73"
+      ],
+      "source": [
+        "Reserve übrig"
+      ],
+      "translation": [
+        "Riserva residua"
+      ]
+    },
+    {
+      "key": "text/144/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Wert 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 22 pt fett #0f5468"
+      ],
+      "source": [
+        "CHF 1,3 Mio."
+      ],
+      "translation": [
+        "CHF 1,3 milioni"
+      ]
+    },
+    {
+      "key": "text/145/0",
+      "kind": "text",
+      "page": 4,
+      "pageName": "Budget",
+      "object": "Kennzahl Text 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt #5f6b73"
+      ],
+      "source": [
+        "von CHF 1,5 Mio."
+      ],
+      "translation": [
+        "su CHF 1,5 milioni"
+      ]
+    },
+    {
+      "key": "text/150/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett Sperrung 140 #5f6b73"
+      ],
+      "source": [
+        "RISIKEN"
+      ],
+      "translation": [
+        "RISCHI"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/151/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Folientitel",
+      "info": "Mengentext 250×14 mm",
+      "runs": [
+        "DINish Condensed 28 pt fett #0f5468"
+      ],
+      "source": [
+        "Vier Risiken, eines braucht Massnahmen"
+      ],
+      "translation": [
+        "Quattro rischi, uno richiede misure"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/153/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "Statusbericht Nr. 7 · Neubau Bürogebäude Lindenhof · vertraulich"
+      ],
+      "translation": [
+        "Rapporto n. 7 · Stabile amministrativo Ai Tigli · confidenziale"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/154/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett #0f5468"
+      ],
+      "source": [
+        "5 / 6"
+      ],
+      "translation": [
+        "5 / 6"
+      ]
+    },
+    {
+      "key": "text/165/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Nummer 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett #ffffff"
+      ],
+      "source": [
+        "R1"
+      ],
+      "translation": [
+        "R1"
+      ]
+    },
+    {
+      "key": "text/167/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Nummer 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett #ffffff"
+      ],
+      "source": [
+        "R2"
+      ],
+      "translation": [
+        "R2"
+      ]
+    },
+    {
+      "key": "text/169/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Nummer 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett #ffffff"
+      ],
+      "source": [
+        "R3"
+      ],
+      "translation": [
+        "R3"
+      ]
+    },
+    {
+      "key": "text/171/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Nummer 4",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett #ffffff"
+      ],
+      "source": [
+        "R4"
+      ],
+      "translation": [
+        "R4"
+      ]
+    },
+    {
+      "key": "text/172/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Achse Auswirkung",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett #5f6b73"
+      ],
+      "source": [
+        "Auswirkung"
+      ],
+      "translation": [
+        "Impatto"
+      ]
+    },
+    {
+      "key": "text/173/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Auswirkung gering",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "gering"
+      ],
+      "translation": [
+        "basso"
+      ]
+    },
+    {
+      "key": "text/174/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Auswirkung mittel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "mittel"
+      ],
+      "translation": [
+        "medio"
+      ]
+    },
+    {
+      "key": "text/175/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Auswirkung hoch",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "hoch"
+      ],
+      "translation": [
+        "alto"
+      ]
+    },
+    {
+      "key": "text/176/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Wahrscheinlichkeit hoch",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "hoch"
+      ],
+      "translation": [
+        "alto"
+      ]
+    },
+    {
+      "key": "text/177/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Wahrscheinlichkeit mittel",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "mittel"
+      ],
+      "translation": [
+        "medio"
+      ]
+    },
+    {
+      "key": "text/178/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Wahrscheinlichkeit gering",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "gering"
+      ],
+      "translation": [
+        "basso"
+      ]
+    },
+    {
+      "key": "text/179/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Achse Wahrscheinlichkeit",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 9 pt fett #5f6b73"
+      ],
+      "source": [
+        "Wahrscheinlichkeit"
+      ],
+      "translation": [
+        "Probabilità"
+      ]
+    },
+    {
+      "key": "text/182/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Kürzel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10 pt fett #0f5468"
+      ],
+      "source": [
+        "R1"
+      ],
+      "translation": [
+        "R1"
+      ]
+    },
+    {
+      "key": "text/183/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Titel 1",
+      "info": "Mengentext 132.67×8 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #1c2b33"
+      ],
+      "source": [
+        "Lieferverzug Fassadenelemente"
+      ],
+      "translation": [
+        "Ritardo nella fornitura della facciata"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/184/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Massnahme 1",
+      "info": "Mengentext 132.67×13 mm",
+      "runs": [
+        "DINish 10 pt fett #1c2b33",
+        "DINish 10 pt #5f6b73"
+      ],
+      "source": [
+        "Massnahme: ",
+        "Zweiten Lieferanten für Glas anfragen, Montage in zwei Etappen planen."
+      ],
+      "translation": [
+        "Misura: ",
+        "interpellare un secondo fornitore di vetro, montaggio in due fasi."
+      ]
+    },
+    {
+      "key": "text/187/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Kürzel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10 pt fett #0f5468"
+      ],
+      "source": [
+        "R2"
+      ],
+      "translation": [
+        "R2"
+      ]
+    },
+    {
+      "key": "text/188/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Titel 2",
+      "info": "Mengentext 132.67×8 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #1c2b33"
+      ],
+      "source": [
+        "Preissteigerung Haustechnik"
+      ],
+      "translation": [
+        "Aumento dei prezzi dell’impiantistica"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/189/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Massnahme 2",
+      "info": "Mengentext 132.67×13 mm",
+      "runs": [
+        "DINish 10 pt fett #1c2b33",
+        "DINish 10 pt #5f6b73"
+      ],
+      "source": [
+        "Massnahme: ",
+        "Festpreise bis Ende Jahr vereinbaren."
+      ],
+      "translation": [
+        "Misura: ",
+        "concordare prezzi fissi fino a fine anno."
+      ]
+    },
+    {
+      "key": "text/192/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Kürzel 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10 pt fett #0f5468"
+      ],
+      "source": [
+        "R3"
+      ],
+      "translation": [
+        "R3"
+      ]
+    },
+    {
+      "key": "text/193/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Titel 3",
+      "info": "Mengentext 132.67×8 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #1c2b33"
+      ],
+      "source": [
+        "Fachkräfte im Innenausbau knapp"
+      ],
+      "translation": [
+        "Carenza di personale per le finiture"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/194/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Massnahme 3",
+      "info": "Mengentext 132.67×13 mm",
+      "runs": [
+        "DINish 10 pt fett #1c2b33",
+        "DINish 10 pt #5f6b73"
+      ],
+      "source": [
+        "Massnahme: ",
+        "Aufträge früh vergeben, Termine mit Reserve."
+      ],
+      "translation": [
+        "Misura: ",
+        "assegnare presto gli incarichi, scadenze con margine."
+      ]
+    },
+    {
+      "key": "text/197/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Kürzel 4",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10 pt fett #0f5468"
+      ],
+      "source": [
+        "R4"
+      ],
+      "translation": [
+        "R4"
+      ]
+    },
+    {
+      "key": "text/198/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Titel 4",
+      "info": "Mengentext 132.67×8 mm",
+      "runs": [
+        "DINish Condensed 15 pt fett #1c2b33"
+      ],
+      "source": [
+        "Einsprache Umgebungsgestaltung"
+      ],
+      "translation": [
+        "Opposizione alla sistemazione esterna"
+      ],
+      "style": "Kartentitel"
+    },
+    {
+      "key": "text/199/0",
+      "kind": "text",
+      "page": 5,
+      "pageName": "Risiken",
+      "object": "Risiko Massnahme 4",
+      "info": "Mengentext 132.67×13 mm",
+      "runs": [
+        "DINish 10 pt fett #1c2b33",
+        "DINish 10 pt #5f6b73"
+      ],
+      "source": [
+        "Massnahme: ",
+        "Gespräch mit Nachbarschaft ist terminiert."
+      ],
+      "translation": [
+        "Misura: ",
+        "l’incontro con il vicinato è fissato."
+      ]
+    },
+    {
+      "key": "text/204/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett Sperrung 140 #5f6b73"
+      ],
+      "source": [
+        "NÄCHSTE SCHRITTE"
+      ],
+      "translation": [
+        "PROSSIMI PASSI"
+      ],
+      "style": "Kicker"
+    },
+    {
+      "key": "text/205/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Folientitel",
+      "info": "Mengentext 250×14 mm",
+      "runs": [
+        "DINish Condensed 28 pt fett #0f5468"
+      ],
+      "source": [
+        "Was bis zur nächsten Sitzung passiert"
+      ],
+      "translation": [
+        "Cosa succede fino alla prossima seduta"
+      ],
+      "style": "Folientitel"
+    },
+    {
+      "key": "text/207/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Fusszeile",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt #5f6b73"
+      ],
+      "source": [
+        "Statusbericht Nr. 7 · Neubau Bürogebäude Lindenhof · vertraulich"
+      ],
+      "translation": [
+        "Rapporto n. 7 · Stabile amministrativo Ai Tigli · confidenziale"
+      ],
+      "style": "Fusszeile"
+    },
+    {
+      "key": "text/208/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Foliennummer",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett #0f5468"
+      ],
+      "source": [
+        "6 / 6"
+      ],
+      "translation": [
+        "6 / 6"
+      ]
+    },
+    {
+      "key": "text/209/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Spalte Aufgabe",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett #5f6b73"
+      ],
+      "source": [
+        "Aufgabe"
+      ],
+      "translation": [
+        "Compito"
+      ]
+    },
+    {
+      "key": "text/210/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Spalte Zuständig",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett #5f6b73"
+      ],
+      "source": [
+        "Zuständig"
+      ],
+      "translation": [
+        "Responsabile"
+      ]
+    },
+    {
+      "key": "text/211/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Spalte Termin",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8.5 pt fett #5f6b73"
+      ],
+      "source": [
+        "Termin"
+      ],
+      "translation": [
+        "Scadenza"
+      ]
+    },
+    {
+      "key": "text/215/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Aufgabe 1",
+      "info": "Mengentext 112×9 mm",
+      "runs": [
+        "DINish 11.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "Nachtrag Fassade prüfen und freigeben"
+      ],
+      "translation": [
+        "Verificare e approvare il supplemento facciata"
+      ]
+    },
+    {
+      "key": "text/216/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Zuständig 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt #5f6b73"
+      ],
+      "source": [
+        "Baukommission"
+      ],
+      "translation": [
+        "Commissione"
+      ]
+    },
+    {
+      "key": "text/217/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Termin 1",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "15. Okt."
+      ],
+      "translation": [
+        "15 ott."
+      ]
+    },
+    {
+      "key": "text/221/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Aufgabe 2",
+      "info": "Mengentext 112×9 mm",
+      "runs": [
+        "DINish 11.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "Zweiten Glaslieferanten anfragen"
+      ],
+      "translation": [
+        "Interpellare un secondo fornitore di vetro"
+      ]
+    },
+    {
+      "key": "text/222/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Zuständig 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt #5f6b73"
+      ],
+      "source": [
+        "Projektleitung"
+      ],
+      "translation": [
+        "Direzione progetto"
+      ]
+    },
+    {
+      "key": "text/223/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Termin 2",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "20. Okt."
+      ],
+      "translation": [
+        "20 ott."
+      ]
+    },
+    {
+      "key": "text/227/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Aufgabe 3",
+      "info": "Mengentext 112×9 mm",
+      "runs": [
+        "DINish 11.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "Festpreise Haustechnik verhandeln"
+      ],
+      "translation": [
+        "Negoziare prezzi fissi per gli impianti"
+      ]
+    },
+    {
+      "key": "text/228/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Zuständig 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt #5f6b73"
+      ],
+      "source": [
+        "Bauleitung"
+      ],
+      "translation": [
+        "Direzione lavori"
+      ]
+    },
+    {
+      "key": "text/229/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Termin 3",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "31. Okt."
+      ],
+      "translation": [
+        "31 ott."
+      ]
+    },
+    {
+      "key": "text/233/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Aufgabe 4",
+      "info": "Mengentext 112×9 mm",
+      "runs": [
+        "DINish 11.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "Gespräch mit der Nachbarschaft"
+      ],
+      "translation": [
+        "Incontro con il vicinato"
+      ]
+    },
+    {
+      "key": "text/234/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Zuständig 4",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt #5f6b73"
+      ],
+      "source": [
+        "Bauherrschaft"
+      ],
+      "translation": [
+        "Committente"
+      ]
+    },
+    {
+      "key": "text/235/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Termin 4",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 10.5 pt fett #1c2b33"
+      ],
+      "source": [
+        "6. Nov."
+      ],
+      "translation": [
+        "6 nov."
+      ]
+    },
+    {
+      "key": "text/238/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Antrag Kicker",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish 8 pt fett Sperrung 120 #a9d3dd"
+      ],
+      "source": [
+        "ANTRAG AN DIE BAUKOMMISSION"
+      ],
+      "translation": [
+        "RICHIESTA ALLA COMMISSIONE EDILIZIA"
+      ]
+    },
+    {
+      "key": "text/239/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Antrag Titel",
+      "info": "Mengentext 84.67×24 mm",
+      "runs": [
+        "DINish Condensed 20 pt fett #ffffff"
+      ],
+      "source": [
+        "Nachtrag Fassade freigeben"
+      ],
+      "translation": [
+        "Approvare il supplemento facciata"
+      ]
+    },
+    {
+      "key": "text/240/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Antrag Betrag",
+      "info": "Grafiktext",
+      "runs": [
+        "DINish Condensed 26 pt fett #ffffff"
+      ],
+      "source": [
+        "CHF 180’000"
+      ],
+      "translation": [
+        "CHF 180’000"
+      ]
+    },
+    {
+      "key": "text/241/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Antrag Text",
+      "info": "Mengentext 84.67×24 mm",
+      "runs": [
+        "DINish 10 pt #d4e7ec"
+      ],
+      "source": [
+        "Finanziert aus der Reserve; das Gesamtbudget bleibt unverändert."
+      ],
+      "translation": [
+        "Finanziato dalla riserva; il budget complessivo resta invariato."
+      ]
+    },
+    {
+      "key": "text/242/0",
+      "kind": "text",
+      "page": 6,
+      "pageName": "Nächste Schritte",
+      "object": "Nächste Sitzung",
+      "info": "Mengentext 178×16 mm",
+      "runs": [
+        "DINish 10.5 pt fett #0f5468",
+        "DINish 10.5 pt #1c2b33"
+      ],
+      "source": [
+        "Nächste Sitzung: ",
+        "Donnerstag, 11. November, 14 Uhr, Baubüro Lindenhof"
+      ],
+      "translation": [
+        "Prossima seduta: ",
+        "giovedì 11 novembre, ore 14, ufficio di cantiere Ai Tigli"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Livello master 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Titolo",
+      "info": "Seite, Text (2×)"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Livello 1",
+      "info": "Ebene (6×)"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Sfondo",
+      "info": "Rechteck (6×)"
+    },
+    {
+      "key": "name/Titelbild Baustelle",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelbild Baustelle",
+      "translation": "Immagine del titolo cantiere",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titelfläche",
+      "kind": "name",
+      "page": 1,
+      "source": "Titelfläche",
+      "translation": "Pannello del titolo",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Akzentlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Akzentlinie",
+      "translation": "Linea d’accento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Kicker",
+      "kind": "name",
+      "page": 1,
+      "source": "Kicker",
+      "translation": "Occhiello",
+      "info": "Text (6×)"
+    },
+    {
+      "key": "name/Untertitel",
+      "kind": "name",
+      "page": 1,
+      "source": "Untertitel",
+      "translation": "Sottotitolo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Linea divisoria",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Referentin",
+      "kind": "name",
+      "page": 1,
+      "source": "Referentin",
+      "translation": "Relatrice",
+      "info": "Text"
+    },
+    {
+      "key": "name/Anlass",
+      "kind": "name",
+      "page": 1,
+      "source": "Anlass",
+      "translation": "Occasione",
+      "info": "Text"
+    },
+    {
+      "key": "name/Bauherrschaft",
+      "kind": "name",
+      "page": 1,
+      "source": "Bauherrschaft",
+      "translation": "Committente",
+      "info": "Text"
+    },
+    {
+      "key": "name/Übersicht",
+      "kind": "name",
+      "page": 2,
+      "source": "Übersicht",
+      "translation": "Panoramica",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Kopfleiste",
+      "kind": "name",
+      "page": 2,
+      "source": "Kopfleiste",
+      "translation": "Barra d’intestazione",
+      "info": "Rechteck (5×)"
+    },
+    {
+      "key": "name/Folientitel",
+      "kind": "name",
+      "page": 2,
+      "source": "Folientitel",
+      "translation": "Titolo della slide",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Fusslinie",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusslinie",
+      "translation": "Linea del piè di pagina",
+      "info": "Kurve (5×)"
+    },
+    {
+      "key": "name/Fusszeile",
+      "kind": "name",
+      "page": 2,
+      "source": "Fusszeile",
+      "translation": "Piè di pagina",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "name/Foliennummer",
+      "kind": "name",
+      "page": 2,
+      "source": "Foliennummer",
+      "translation": "Numero della slide",
+      "info": "Text (5×)"
+    },
+    {
+      "key": "names/Kachel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Kachel {}",
+      "translation": "Riquadro {}",
+      "info": "Namensmuster für 3 Objekte (Kachel 1 … Kachel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Statusband {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Statusband {}",
+      "translation": "Fascia di stato {}",
+      "info": "Namensmuster für 3 Objekte (Statusband 1 … Statusband 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Ampel {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Ampel {}",
+      "translation": "Semaforo {}",
+      "info": "Namensmuster für 3 Objekte (Ampel 1 … Ampel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Ampel Gehäuse",
+      "kind": "name",
+      "page": 2,
+      "source": "Ampel Gehäuse",
+      "translation": "Corpo del semaforo",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "name/Licht rot",
+      "kind": "name",
+      "page": 2,
+      "source": "Licht rot",
+      "translation": "Luce rossa",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Licht gelb",
+      "kind": "name",
+      "page": 2,
+      "source": "Licht gelb",
+      "translation": "Luce gialla",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "name/Licht grün",
+      "kind": "name",
+      "page": 2,
+      "source": "Licht grün",
+      "translation": "Luce verde",
+      "info": "Ellipse (3×)"
+    },
+    {
+      "key": "names/Bereich {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Bereich {}",
+      "translation": "Ambito {}",
+      "info": "Namensmuster für 3 Objekte (Bereich 1 … Bereich 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Statusfeld {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Statusfeld {}",
+      "translation": "Etichetta di stato {}",
+      "info": "Namensmuster für 3 Objekte (Statusfeld 1 … Statusfeld 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Status {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Status {}",
+      "translation": "Stato {}",
+      "info": "Namensmuster für 3 Objekte (Status 1 … Status 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Beurteilung {}",
+      "kind": "names",
+      "page": 2,
+      "source": "Beurteilung {}",
+      "translation": "Valutazione {}",
+      "info": "Namensmuster für 3 Objekte (Beurteilung 1 … Beurteilung 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Fortschritt Titel",
+      "kind": "name",
+      "page": 2,
+      "source": "Fortschritt Titel",
+      "translation": "Titolo avanzamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fortschritt Wert",
+      "kind": "name",
+      "page": 2,
+      "source": "Fortschritt Wert",
+      "translation": "Valore avanzamento",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fortschritt Spur",
+      "kind": "name",
+      "page": 2,
+      "source": "Fortschritt Spur",
+      "translation": "Traccia avanzamento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Fortschritt Balken",
+      "kind": "name",
+      "page": 2,
+      "source": "Fortschritt Balken",
+      "translation": "Barra avanzamento",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Plan Marke",
+      "kind": "name",
+      "page": 2,
+      "source": "Plan Marke",
+      "translation": "Indicatore piano",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Plan Wert",
+      "kind": "name",
+      "page": 2,
+      "source": "Plan Wert",
+      "translation": "Valore piano",
+      "info": "Text"
+    },
+    {
+      "key": "name/Meilensteine",
+      "kind": "name",
+      "page": 3,
+      "source": "Meilensteine",
+      "translation": "Tappe",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Zeitachse",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeitachse",
+      "translation": "Asse temporale",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Zeitachse erledigt",
+      "kind": "name",
+      "page": 3,
+      "source": "Zeitachse erledigt",
+      "translation": "Asse temporale concluso",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Meilenstein {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Meilenstein {}",
+      "translation": "Tappa {}",
+      "info": "Namensmuster für 7 Objekte (Meilenstein 1 … Meilenstein 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Häkchen {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Häkchen {}",
+      "translation": "Segno di spunta {}",
+      "info": "Namensmuster für 3 Objekte (Häkchen 1 … Häkchen 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Stiel {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Stiel {}",
+      "translation": "Stelo {}",
+      "info": "Namensmuster für 7 Objekte (Stiel 1 … Stiel 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Datum {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Datum {}",
+      "translation": "Data {}",
+      "info": "Namensmuster für 7 Objekte (Datum 1 … Datum 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Etappe {}",
+      "kind": "names",
+      "page": 3,
+      "source": "Etappe {}",
+      "translation": "Fase {}",
+      "info": "Namensmuster für 7 Objekte (Etappe 1 … Etappe 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Punkt 4",
+      "kind": "name",
+      "page": 3,
+      "source": "Punkt 4",
+      "translation": "Punto 4",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Heute Linie",
+      "kind": "name",
+      "page": 3,
+      "source": "Heute Linie",
+      "translation": "Linea oggi",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Heute Feld",
+      "kind": "name",
+      "page": 3,
+      "source": "Heute Feld",
+      "translation": "Etichetta oggi",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Heute",
+      "kind": "name",
+      "page": 3,
+      "source": "Heute",
+      "translation": "Oggi",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende erledigt",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende erledigt",
+      "translation": "Legenda concluso",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text erledigt",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Text erledigt",
+      "translation": "Testo legenda concluso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende verzögert",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende verzögert",
+      "translation": "Legenda in ritardo",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text verzögert",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Text verzögert",
+      "translation": "Testo legenda in ritardo",
+      "info": "Text"
+    },
+    {
+      "key": "name/Legende geplant",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende geplant",
+      "translation": "Legenda previsto",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Legende Text geplant",
+      "kind": "name",
+      "page": 3,
+      "source": "Legende Text geplant",
+      "translation": "Testo legenda previsto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Budget",
+      "kind": "name",
+      "page": 4,
+      "source": "Budget",
+      "translation": "Budget",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Budgettabelle",
+      "kind": "name",
+      "page": 4,
+      "source": "Budgettabelle",
+      "translation": "Tabella del budget",
+      "info": "Tabelle"
+    },
+    {
+      "key": "names/Status Zeile {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Status Zeile {}",
+      "translation": "Stato riga {}",
+      "info": "Namensmuster für 7 Objekte (Status Zeile 1 … Status Zeile 7); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Tabellenhinweis",
+      "kind": "name",
+      "page": 4,
+      "source": "Tabellenhinweis",
+      "translation": "Nota della tabella",
+      "info": "Text"
+    },
+    {
+      "key": "names/Kennzahl {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Kennzahl {}",
+      "translation": "Cifra chiave {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl 1 … Kennzahl 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Band {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Kennzahl Band {}",
+      "translation": "Fascia cifra chiave {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl Band 1 … Kennzahl Band 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Titel {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Kennzahl Titel {}",
+      "translation": "Titolo cifra chiave {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl Titel 1 … Kennzahl Titel 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Wert {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Kennzahl Wert {}",
+      "translation": "Valore cifra chiave {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl Wert 1 … Kennzahl Wert 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Kennzahl Text {}",
+      "kind": "names",
+      "page": 4,
+      "source": "Kennzahl Text {}",
+      "translation": "Testo cifra chiave {}",
+      "info": "Namensmuster für 3 Objekte (Kennzahl Text 1 … Kennzahl Text 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Risiken",
+      "kind": "name",
+      "page": 5,
+      "source": "Risiken",
+      "translation": "Rischi",
+      "info": "Seite"
+    },
+    {
+      "key": "names/Feld {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Feld {}",
+      "translation": "Casella {}",
+      "info": "Namensmuster für 9 Objekte (Feld 1-1 … Feld 3-3); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Risiko {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko {}",
+      "translation": "Rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko 1 … Risiko 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Risiko Nummer {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko Nummer {}",
+      "translation": "Numero del rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko Nummer 1 … Risiko Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Achse Auswirkung",
+      "kind": "name",
+      "page": 5,
+      "source": "Achse Auswirkung",
+      "translation": "Asse impatto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Auswirkung gering",
+      "kind": "name",
+      "page": 5,
+      "source": "Auswirkung gering",
+      "translation": "Impatto basso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Auswirkung mittel",
+      "kind": "name",
+      "page": 5,
+      "source": "Auswirkung mittel",
+      "translation": "Impatto medio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Auswirkung hoch",
+      "kind": "name",
+      "page": 5,
+      "source": "Auswirkung hoch",
+      "translation": "Impatto alto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wahrscheinlichkeit hoch",
+      "kind": "name",
+      "page": 5,
+      "source": "Wahrscheinlichkeit hoch",
+      "translation": "Probabilità alto",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wahrscheinlichkeit mittel",
+      "kind": "name",
+      "page": 5,
+      "source": "Wahrscheinlichkeit mittel",
+      "translation": "Probabilità medio",
+      "info": "Text"
+    },
+    {
+      "key": "name/Wahrscheinlichkeit gering",
+      "kind": "name",
+      "page": 5,
+      "source": "Wahrscheinlichkeit gering",
+      "translation": "Probabilità basso",
+      "info": "Text"
+    },
+    {
+      "key": "name/Achse Wahrscheinlichkeit",
+      "kind": "name",
+      "page": 5,
+      "source": "Achse Wahrscheinlichkeit",
+      "translation": "Asse probabilità",
+      "info": "Text"
+    },
+    {
+      "key": "names/Risiko Karte {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko Karte {}",
+      "translation": "Scheda rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko Karte 1 … Risiko Karte 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Risiko Band {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko Band {}",
+      "translation": "Fascia rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko Band 1 … Risiko Band 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Risiko Kürzel {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko Kürzel {}",
+      "translation": "Codice rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko Kürzel 1 … Risiko Kürzel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Risiko Titel {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko Titel {}",
+      "translation": "Titolo rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko Titel 1 … Risiko Titel 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Risiko Massnahme {}",
+      "kind": "names",
+      "page": 5,
+      "source": "Risiko Massnahme {}",
+      "translation": "Misura rischio {}",
+      "info": "Namensmuster für 4 Objekte (Risiko Massnahme 1 … Risiko Massnahme 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Nächste Schritte",
+      "kind": "name",
+      "page": 6,
+      "source": "Nächste Schritte",
+      "translation": "Prossimi passi",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Spalte Aufgabe",
+      "kind": "name",
+      "page": 6,
+      "source": "Spalte Aufgabe",
+      "translation": "Colonna Compito",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spalte Zuständig",
+      "kind": "name",
+      "page": 6,
+      "source": "Spalte Zuständig",
+      "translation": "Colonna Responsabile",
+      "info": "Text"
+    },
+    {
+      "key": "name/Spalte Termin",
+      "kind": "name",
+      "page": 6,
+      "source": "Spalte Termin",
+      "translation": "Colonna Scadenza",
+      "info": "Text"
+    },
+    {
+      "key": "names/Linie {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Linie {}",
+      "translation": "Linea {}",
+      "info": "Namensmuster für 5 Objekte (Linie 1 … Linie 5); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer Grund {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Nummer Grund {}",
+      "translation": "Sfondo del numero {}",
+      "info": "Namensmuster für 4 Objekte (Nummer Grund 1 … Nummer Grund 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Nummer {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Nummer {}",
+      "translation": "Numero {}",
+      "info": "Namensmuster für 4 Objekte (Nummer 1 … Nummer 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Aufgabe {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Aufgabe {}",
+      "translation": "Compito {}",
+      "info": "Namensmuster für 4 Objekte (Aufgabe 1 … Aufgabe 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Zuständig {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Zuständig {}",
+      "translation": "Responsabile {}",
+      "info": "Namensmuster für 4 Objekte (Zuständig 1 … Zuständig 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "names/Termin {}",
+      "kind": "names",
+      "page": 6,
+      "source": "Termin {}",
+      "translation": "Scadenza {}",
+      "info": "Namensmuster für 4 Objekte (Termin 1 … Termin 4); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Entscheid Karte",
+      "kind": "name",
+      "page": 6,
+      "source": "Entscheid Karte",
+      "translation": "Scheda decisione",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Antrag Kicker",
+      "kind": "name",
+      "page": 6,
+      "source": "Antrag Kicker",
+      "translation": "Occhiello richiesta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antrag Titel",
+      "kind": "name",
+      "page": 6,
+      "source": "Antrag Titel",
+      "translation": "Titolo richiesta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antrag Betrag",
+      "kind": "name",
+      "page": 6,
+      "source": "Antrag Betrag",
+      "translation": "Importo richiesta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Antrag Text",
+      "kind": "name",
+      "page": 6,
+      "source": "Antrag Text",
+      "translation": "Testo richiesta",
+      "info": "Text"
+    },
+    {
+      "key": "name/Nächste Sitzung",
+      "kind": "name",
+      "page": 6,
+      "source": "Nächste Sitzung",
+      "translation": "Prossima seduta",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Folientitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Folientitel",
+      "translation": "Titolo della slide"
+    },
+    {
+      "key": "style/paragraph/Kicker",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kicker",
+      "translation": "Occhiello"
+    },
+    {
+      "key": "style/paragraph/Fliesstext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fliesstext",
+      "translation": "Testo corrente"
+    },
+    {
+      "key": "style/paragraph/Kartentitel",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentitel",
+      "translation": "Titolo scheda"
+    },
+    {
+      "key": "style/paragraph/Kartentext",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Kartentext",
+      "translation": "Testo scheda"
+    },
+    {
+      "key": "style/paragraph/Fusszeile",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Fusszeile",
+      "translation": "Piè di pagina"
+    }
+  ]
+}

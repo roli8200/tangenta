@@ -1,0 +1,707 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Plakate/Plakat-Sale-Boutique.vte",
+  "sourceHash": "584c2b0384735fa1",
+  "language": "en",
+  "title": {
+    "source": "Plakat Sale",
+    "translation": "Sale poster"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Boutique",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 11 pt fett Sperrung 300 #151414"
+      ],
+      "source": [
+        "BOUTIQUE FADENSPIEL"
+      ],
+      "translation": [
+        "BOUTIQUE RED THREAD"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Boutique Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 10 pt #6B6259"
+      ],
+      "source": [
+        "Mode · Strick · Accessoires"
+      ],
+      "translation": [
+        "Fashion · Knitwear · Accessories"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel 1",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 150 pt #151414"
+      ],
+      "source": [
+        "WINTER"
+      ],
+      "translation": [
+        "WINTER"
+      ]
+    },
+    {
+      "key": "text/8/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Titel 2",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 150 pt #C1272D"
+      ],
+      "source": [
+        "SALE"
+      ],
+      "translation": [
+        "SALE"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Unterzeile 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 14 pt fett #151414"
+      ],
+      "source": [
+        "Alles muss raus –"
+      ],
+      "translation": [
+        "Everything must go –"
+      ]
+    },
+    {
+      "key": "text/11/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Unterzeile 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 14 pt #151414"
+      ],
+      "source": [
+        "Platz für die neue"
+      ],
+      "translation": [
+        "making room for the new"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Unterzeile 3",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 14 pt #151414"
+      ],
+      "source": [
+        "Frühlingskollektion."
+      ],
+      "translation": [
+        "spring collection."
+      ]
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Bis zu",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 13 pt fett Sperrung 300 #FFFFFF"
+      ],
+      "source": [
+        "BIS ZU"
+      ],
+      "translation": [
+        "UP TO"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/16/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rabatt",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 120 pt #FFFFFF"
+      ],
+      "source": [
+        "–50%"
+      ],
+      "translation": [
+        "–50%"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/17/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Rabatt Zusatz",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 8 pt fett Sperrung 200 #FFFFFF"
+      ],
+      "source": [
+        "AUF AUSGEWÄHLTE ARTIKEL"
+      ],
+      "translation": [
+        "ON SELECTED ITEMS"
+      ],
+      "align": "center"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufruf",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 34 pt #151414"
+      ],
+      "source": [
+        "JETZT ZUGREIFEN!"
+      ],
+      "translation": [
+        "GRAB A BARGAIN!"
+      ]
+    },
+    {
+      "key": "text/19/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufruf Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 10 pt #6B6259"
+      ],
+      "source": [
+        "Viele Einzelstücke in allen Grössen –"
+      ],
+      "translation": [
+        "Lots of one-off pieces in all sizes –"
+      ]
+    },
+    {
+      "key": "text/20/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Aufruf Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 10 pt #6B6259"
+      ],
+      "source": [
+        "wer zuerst kommt, gewinnt."
+      ],
+      "translation": [
+        "first come, first served."
+      ]
+    },
+    {
+      "key": "text/22/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 40 pt #FFFFFF"
+      ],
+      "source": [
+        "–20 %"
+      ],
+      "translation": [
+        "–20%"
+      ]
+    },
+    {
+      "key": "text/23/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Accessoires,"
+      ],
+      "translation": [
+        "Accessories,"
+      ]
+    },
+    {
+      "key": "text/23/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Schals und Mützen"
+      ],
+      "translation": [
+        "scarves and hats"
+      ]
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 40 pt #FFFFFF"
+      ],
+      "source": [
+        "–30 %"
+      ],
+      "translation": [
+        "–30%"
+      ]
+    },
+    {
+      "key": "text/25/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Strick und"
+      ],
+      "translation": [
+        "Knitwear and"
+      ]
+    },
+    {
+      "key": "text/25/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Blusen"
+      ],
+      "translation": [
+        "blouses"
+      ]
+    },
+    {
+      "key": "text/26/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe",
+      "info": "Grafiktext",
+      "runs": [
+        "League Gothic 40 pt #C1272D"
+      ],
+      "source": [
+        "–50 %"
+      ],
+      "translation": [
+        "–50%"
+      ]
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Mäntel, Jacken"
+      ],
+      "translation": [
+        "Coats, jackets"
+      ]
+    },
+    {
+      "key": "text/27/1",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Stufe Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "und Stiefel"
+      ],
+      "translation": [
+        "and boots"
+      ]
+    },
+    {
+      "key": "text/29/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Datum",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 12 pt fett Sperrung 100 #FFFFFF"
+      ],
+      "source": [
+        "2. – 31. JANUAR"
+      ],
+      "translation": [
+        "2 – 31 JANUARY"
+      ]
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Adresse",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Seestrasse 18 · 8999 Talwiese"
+      ],
+      "translation": [
+        "Seestrasse 18 · 8999 Talwiese"
+      ]
+    },
+    {
+      "key": "text/31/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Zeiten",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt #CFC7BC"
+      ],
+      "source": [
+        "Mo – Fr 9.30 – 18.30 · Sa 9 – 17 Uhr"
+      ],
+      "translation": [
+        "Mon–Fri 9:30–18:30 · Sat 9:00–17:00"
+      ]
+    },
+    {
+      "key": "text/32/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Webseite",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 9 pt fett #C1272D"
+      ],
+      "source": [
+        "fadenspiel-mode.ch"
+      ],
+      "translation": [
+        "redthread-fashion.ch"
+      ]
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Seite 1",
+      "object": "Kleingedrucktes",
+      "info": "Grafiktext",
+      "runs": [
+        "Space Grotesk 6.5 pt #8A827A"
+      ],
+      "source": [
+        "Solange Vorrat · nicht kumulierbar mit anderen Rabatten"
+      ],
+      "translation": [
+        "While stocks last · not combinable with other discounts"
+      ]
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Mode",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Mode",
+      "translation": "Fashion photo",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Fläche links",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche links",
+      "translation": "Left panel",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Boutique",
+      "kind": "name",
+      "page": 1,
+      "source": "Boutique",
+      "translation": "Boutique",
+      "info": "Text"
+    },
+    {
+      "key": "name/Boutique Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Boutique Zusatz",
+      "translation": "Boutique tagline",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 1",
+      "translation": "Title 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel 2",
+      "translation": "Title 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Strich",
+      "kind": "name",
+      "page": 1,
+      "source": "Strich",
+      "translation": "Bar",
+      "info": "Rechteck"
+    },
+    {
+      "key": "names/Unterzeile {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Unterzeile {}",
+      "translation": "Subline {}",
+      "info": "Namensmuster für 3 Objekte (Unterzeile 1 … Unterzeile 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Kreis Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Rabatt",
+      "translation": "Discount circle",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Kreis Linie",
+      "kind": "name",
+      "page": 1,
+      "source": "Kreis Linie",
+      "translation": "Circle line",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Bis zu",
+      "kind": "name",
+      "page": 1,
+      "source": "Bis zu",
+      "translation": "Up to",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rabatt",
+      "kind": "name",
+      "page": 1,
+      "source": "Rabatt",
+      "translation": "Discount",
+      "info": "Text"
+    },
+    {
+      "key": "name/Rabatt Zusatz",
+      "kind": "name",
+      "page": 1,
+      "source": "Rabatt Zusatz",
+      "translation": "Discount note",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufruf",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf",
+      "translation": "Call to action",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufruf Text 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf Text 1",
+      "translation": "Call to action text 1",
+      "info": "Text"
+    },
+    {
+      "key": "name/Aufruf Text 2",
+      "kind": "name",
+      "page": 1,
+      "source": "Aufruf Text 2",
+      "translation": "Call to action text 2",
+      "info": "Text"
+    },
+    {
+      "key": "name/Fläche unten",
+      "kind": "name",
+      "page": 1,
+      "source": "Fläche unten",
+      "translation": "Bottom panel",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Stufe",
+      "kind": "name",
+      "page": 1,
+      "source": "Stufe",
+      "translation": "Tier",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Stufe Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Stufe Text",
+      "translation": "Tier text",
+      "info": "Text (3×)"
+    },
+    {
+      "key": "name/Trennlinie",
+      "kind": "name",
+      "page": 1,
+      "source": "Trennlinie",
+      "translation": "Divider",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Datum",
+      "kind": "name",
+      "page": 1,
+      "source": "Datum",
+      "translation": "Date",
+      "info": "Text"
+    },
+    {
+      "key": "name/Adresse",
+      "kind": "name",
+      "page": 1,
+      "source": "Adresse",
+      "translation": "Address",
+      "info": "Text"
+    },
+    {
+      "key": "name/Zeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Zeiten",
+      "translation": "Opening hours",
+      "info": "Text"
+    },
+    {
+      "key": "name/Webseite",
+      "kind": "name",
+      "page": 1,
+      "source": "Webseite",
+      "translation": "Website",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kleingedrucktes",
+      "kind": "name",
+      "page": 1,
+      "source": "Kleingedrucktes",
+      "translation": "Small print",
+      "info": "Text"
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Plakate/Plakat-Projektwoche-Zirkus.vte",
+ "sourceHash": "07cc5b10429ed569",
+ "language": "fr",
+ "title": {
+  "source": "Plakat – Projektwoche Zirkus",
+  "translation": "Affiche – Semaine à thème Cirque"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/29/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Überzeile",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 15 pt fett Sperrung 220 #f6e7c8"
+   ],
+   "source": [
+    "PROJEKTWOCHE · PRIMARSCHULE SEEWIL"
+   ],
+   "translation": [
+    "SEMAINE À THÈME · ÉCOLE DES VIGNES"
+   ],
+   "tracking": 200
+  },
+  {
+   "key": "text/30/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Bungee Shade 132 pt #ffc93c"
+   ],
+   "source": [
+    "ZIRKUS"
+   ],
+   "translation": [
+    "CIRQUE"
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Untertitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 22 pt fett #ffffff"
+   ],
+   "source": [
+    "Manege frei für unsere Klassen 1 bis 6!"
+   ],
+   "translation": [
+    "Place à la piste pour nos classes de 3P à 8P !"
+   ]
+  },
+  {
+   "key": "text/40/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Infotitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 13 pt fett Sperrung 120 #f6e7c8"
+   ],
+   "source": [
+    "Abschlussvorstellungen"
+   ],
+   "translation": [
+    "Spectacles de clôture"
+   ]
+  },
+  {
+   "key": "text/41/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Vorstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 21 pt fett #ffc93c"
+   ],
+   "source": [
+    "Fr 25. Juni 2027 · 19.00 Uhr"
+   ],
+   "translation": [
+    "Ven 25 juin 2027 · 19 h"
+   ],
+   "style": "Vorstellung"
+  },
+  {
+   "key": "text/42/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Vorstellung",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 21 pt fett #ffc93c"
+   ],
+   "source": [
+    "Sa 26. Juni 2027 · 14.00 Uhr"
+   ],
+   "translation": [
+    "Sam 26 juin 2027 · 14 h"
+   ],
+   "style": "Vorstellung"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Ort",
+   "info": "Mengentext 130×26 mm",
+   "runs": [
+    "Barlow 14 pt #ffffff"
+   ],
+   "source": [
+    "Turnhalle Schulhaus Seewil, Bachstrasse 12"
+   ],
+   "translation": [
+    "Salle de gym, École des Vignes, rue du Ruisseau 12"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/43/1",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Ort",
+   "info": "Mengentext 130×26 mm",
+   "runs": [
+    "Barlow 14 pt #ffffff"
+   ],
+   "source": [
+    "Türöffnung 30 Minuten vor Beginn"
+   ],
+   "translation": [
+    "Ouverture des portes 30 minutes avant"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/45/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Infotitel",
+   "info": "Grafiktext",
+   "runs": [
+    "Barlow 13 pt fett Sperrung 120 #f6e7c8"
+   ],
+   "source": [
+    "Programm"
+   ],
+   "translation": [
+    "Programme"
+   ]
+  },
+  {
+   "key": "text/46/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Programm",
+   "info": "Mengentext 96.5×30 mm",
+   "runs": [
+    "Barlow 14 pt #ffffff"
+   ],
+   "source": [
+    "Akrobatik, Clowns, Jonglage, Zauberei und Seiltanz – einstudiert von allen Klassen"
+   ],
+   "translation": [
+    "Acrobaties, clowns, jonglerie, magie et funambules – préparés par toutes les classes"
+   ],
+   "style": "Info"
+  },
+  {
+   "key": "text/47/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Plakat",
+   "object": "Kollekte",
+   "info": "Mengentext 96.5×24 mm",
+   "runs": [
+    "Barlow 15 pt fett #ffc93c"
+   ],
+   "source": [
+    "Eintritt frei – Kollekte für die Klassenkasse"
+   ],
+   "translation": [
+    "Entrée libre – collecte pour la caisse de classe"
+   ],
+   "style": "Kollekte"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Calque maître 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Plakat",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakat",
+   "translation": "Affiche",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Bild",
+   "kind": "name",
+   "page": 1,
+   "source": "Bild",
+   "translation": "Image",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zirkuszelt",
+   "kind": "name",
+   "page": 1,
+   "source": "Zirkuszelt",
+   "translation": "Chapiteau",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Gestaltung",
+   "kind": "name",
+   "page": 1,
+   "source": "Gestaltung",
+   "translation": "Graphisme",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Zeltstreifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Zeltstreifen",
+   "translation": "Bandes du chapiteau",
+   "info": "Gruppe"
+  },
+  {
+   "key": "name/Streifen",
+   "kind": "name",
+   "page": 1,
+   "source": "Streifen",
+   "translation": "Bande",
+   "info": "Rechteck (12×)"
+  },
+  {
+   "key": "name/Bogen",
+   "kind": "name",
+   "page": 1,
+   "source": "Bogen",
+   "translation": "Feston",
+   "info": "Ellipse (12×)"
+  },
+  {
+   "key": "name/Goldkante",
+   "kind": "name",
+   "page": 1,
+   "source": "Goldkante",
+   "translation": "Bordure dorée",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Überzeile",
+   "kind": "name",
+   "page": 1,
+   "source": "Überzeile",
+   "translation": "Surtitre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Untertitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Untertitel",
+   "translation": "Sous-titre",
+   "info": "Text"
+  },
+  {
+   "key": "name/Stern",
+   "kind": "name",
+   "page": 1,
+   "source": "Stern",
+   "translation": "Étoile",
+   "info": "Kurve (6×)"
+  },
+  {
+   "key": "name/Infofeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Infofeld",
+   "translation": "Encadré",
+   "info": "Ebene, Rechteck (2×)"
+  },
+  {
+   "key": "name/Infofeld Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Infofeld Rahmen",
+   "translation": "Cadre de l’encadré",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Infotitel",
+   "kind": "name",
+   "page": 1,
+   "source": "Infotitel",
+   "translation": "Titre info",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Vorstellung",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorstellung",
+   "translation": "Spectacle",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Ort",
+   "kind": "name",
+   "page": 1,
+   "source": "Ort",
+   "translation": "Lieu",
+   "info": "Text"
+  },
+  {
+   "key": "name/Trennlinie",
+   "kind": "name",
+   "page": 1,
+   "source": "Trennlinie",
+   "translation": "Filet",
+   "info": "Kurve"
+  },
+  {
+   "key": "name/Programm",
+   "kind": "name",
+   "page": 1,
+   "source": "Programm",
+   "translation": "Programme",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kollekte",
+   "kind": "name",
+   "page": 1,
+   "source": "Kollekte",
+   "translation": "Collecte",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Vorstellung",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Vorstellung",
+   "translation": "Spectacle"
+  },
+  {
+   "key": "style/paragraph/Info",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Info",
+   "translation": "Info"
+  },
+  {
+   "key": "style/paragraph/Kollekte",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Kollekte",
+   "translation": "Collecte"
+  }
+ ]
+}

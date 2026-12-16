@@ -2,7 +2,7 @@
 
 Willkommen bei TANGENTA. Diese Hilfe erklärt, wie Sie mit dem Programm zeichnen, gestalten, Bilder bearbeiten und Ihre Arbeit drucken oder weitergeben.
 
-## Was ist TANGENTA?
+## Was ist TANGENTA? {#about}
 
 TANGENTA ist ein freies Vektorgrafikprogramm für Windows, macOS und Linux. Es richtet sich an alle, die mit klassischer Vektorgrafik arbeiten: Menüs, Tastenkürzel, Andockfenster und Werkzeuge liegen dort, wo Sie sie erwarten. `F6` zeichnet ein Rechteck, `Strg+Q` wandelt in Kurven um, `G` startet die interaktive Füllung.
 
@@ -15,11 +15,21 @@ TANGENTA ist ein freies Vektorgrafikprogramm für Windows, macOS und Linux. Es r
 
 TANGENTA ist freie Software unter der GNU General Public License, Version 3. Sie dürfen es ohne Lizenzkosten auf beliebig vielen Rechnern einsetzen, auch in der Firma.
 
+### Über TANGENTA {#dlg-about}
+
+**Hilfe > Über TANGENTA …** zeigt das Startbild und darunter:
+
+- die installierte Version von TANGENTA, die Version von Qt und das Betriebssystem (diese Angaben braucht man bei einer Fehlermeldung),
+- die Lizenz (GNU General Public License, Version 3) und den Herausgeber,
+- Links auf **tangenta.ch** und den **Quellcode auf GitHub**.
+
+**Schliessen** (oder `Esc`) schliesst das Fenster. Ob es eine neuere Version gibt, prüft **Hilfe > Nach neuer Version suchen …**.
+
 ![Hauptfenster von TANGENTA mit einem Plakat in Bearbeitung](img/main-window.png)
 
 ## So ist die Hilfe aufgebaut
 
-Die Kapitel bauen aufeinander auf. Wenn Sie neu sind, beginnen Sie mit den ersten beiden.
+Die Kapitel bauen aufeinander auf. Wenn Sie neu sind, beginnen Sie mit den ersten beiden. Wollen Sie eine bestimmte Aufgabe erledigen, etwa ein Heft drucken oder ein PDF für die Druckerei erstellen, finden Sie im Kapitel [Schritt für Schritt](18-ablaeufe.md) die Abläufe von Anfang bis Ende.
 
 Diese Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch und Chinesisch. Die Sprache richtet sich nach der Sprache der Oberfläche, die Sie unter **Ansicht > Sprache** einstellen.
 
@@ -41,10 +51,15 @@ Diese Hilfe gibt es auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, 
 | [Skripte](14-skripte.md) | Abläufe mit JavaScript automatisieren |
 | [Tastenkürzel](15-tastenkuerzel.md) | alle Tastenkürzel nach Bereichen |
 | [Häufige Fragen](16-fragen.md) | Antworten auf häufige Fragen und Hilfe bei Problemen |
+| [CI und Projekte](17-ci-projekte.md) | Erscheinungsbild als CI-Paket, Kaskade Kunde → Projekt → Publikation, Sperren, Signieren, Projekte, CI-Prüfung |
+| [Schritt für Schritt](18-ablaeufe.md) | Abläufe von A bis Z: drucken, druckfertiges PDF, Heft und Ausschiessen, mehrsprachige Dokumente, Seriendruck, Vorlagen, Bücher, Freistellen, Vektorisieren, Weitergabe, Web |
+| [Bitmap-Effekte im Einzelnen](19-bitmap-effekte.md) | jeder Effekt- und Korrekturdialog mit allen Feldern |
+| [Optionen im Einzelnen](20-optionen.md) | jede Seite des Dialogs Optionen mit allen Feldern |
 
 ### Hilfe aufrufen
 
-- Mit `F1` oder **Hilfe > Hilfe-Inhalt** öffnen Sie diese Hilfe im Programm.
+- Mit `F1` oder **Hilfe > Hilfe-Inhalt** öffnen Sie diese Hilfe im Programm. `F1` springt gleich an die passende Stelle: zum Dialog, der offen ist, zum Andockfenster, in dem Sie arbeiten, sonst zum gewählten Werkzeug.
+- Dialoge haben oben rechts, Andockfenster in der Titelleiste neben Abdocken und Schliessen einen kleinen Knopf **?** («Hilfe zu diesem Dialog» bzw. «Hilfe zu diesem Andockfenster»). Ein Klick öffnet die Hilfe genau zu diesem Fenster. Meldungen, Fortschrittsanzeigen und die Dateiauswahl haben keinen solchen Knopf, ebenso ein frei schwebendes Andockfenster unter Windows und macOS (es trägt dann den Fensterrahmen des Systems); dort hilft `F1`. Ist ein Dialog offen, gehört das Hilfefenster zu ihm und schliesst mit ihm.
 - **Hilfe > TANGENTA im Web (tangenta.ch)** öffnet die Webseite mit Funktionen, Download und Tutorials.
 - **Hilfe > Über TANGENTA …** zeigt die installierte Version.
 

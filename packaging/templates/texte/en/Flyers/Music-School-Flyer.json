@@ -1,0 +1,985 @@
+{
+ "format": "tangenta-texts",
+ "version": 1,
+ "source": "packaging/templates/de/Flyer/Flyer-Musikschule.vte",
+ "sourceHash": "f9c820ad95e20d64",
+ "language": "en",
+ "title": {
+  "source": "Flyer – Musikschule",
+  "translation": "Music school flyer"
+ },
+ "hints": [
+  "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+  "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+  "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+  "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+  "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+  "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+ ],
+ "entries": [
+  {
+   "key": "text/24/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Absender",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett Sperrung 260 #ff6f61"
+   ],
+   "source": [
+    "MUSIKSCHULE SEEWIL"
+   ],
+   "translation": [
+    "SEEWIL MUSIC SCHOOL"
+   ]
+  },
+  {
+   "key": "text/25/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Abril Fatface 31 pt #fff6ee"
+   ],
+   "source": [
+    "Musik macht"
+   ],
+   "translation": [
+    "Music makes"
+   ]
+  },
+  {
+   "key": "text/26/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Abril Fatface 31 pt #ff6f61"
+   ],
+   "source": [
+    "glücklich."
+   ],
+   "translation": [
+    "you happy."
+   ]
+  },
+  {
+   "key": "text/31/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Instrument",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #16254f"
+   ],
+   "source": [
+    "Geige"
+   ],
+   "translation": [
+    "Violin"
+   ],
+   "style": "Instrument"
+  },
+  {
+   "key": "text/37/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Instrument",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #16254f"
+   ],
+   "source": [
+    "Gitarre"
+   ],
+   "translation": [
+    "Guitar"
+   ],
+   "style": "Instrument"
+  },
+  {
+   "key": "text/43/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Instrument",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #16254f"
+   ],
+   "source": [
+    "Klavier"
+   ],
+   "translation": [
+    "Piano"
+   ],
+   "style": "Instrument"
+  },
+  {
+   "key": "text/49/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Instrument",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #16254f"
+   ],
+   "source": [
+    "Schlagzeug"
+   ],
+   "translation": [
+    "Drums"
+   ],
+   "style": "Instrument"
+  },
+  {
+   "key": "text/53/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Plakette Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Gratis-"
+   ],
+   "translation": [
+    "Free"
+   ]
+  },
+  {
+   "key": "text/54/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Plakette Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "Schnupper-"
+   ],
+   "translation": [
+    "trial"
+   ]
+  },
+  {
+   "key": "text/55/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Plakette Text",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 8.5 pt fett #ffffff"
+   ],
+   "source": [
+    "lektion"
+   ],
+   "translation": [
+    "lesson"
+   ]
+  },
+  {
+   "key": "text/56/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Zielgruppe",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 11 pt fett #16254f"
+   ],
+   "source": [
+    "Für Kinder, Jugendliche und Erwachsene"
+   ],
+   "translation": [
+    "For children, teenagers and adults"
+   ]
+  },
+  {
+   "key": "text/57/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Kurzbeschrieb",
+   "info": "Mengentext 126×12 mm",
+   "runs": [
+    "Fira Sans 9 pt #1b2440"
+   ],
+   "source": [
+    "Einzel- und Gruppenunterricht, Bands und Ensembles – mitten in Seewil."
+   ],
+   "translation": [
+    "Individual and group lessons, bands and ensembles – right in the centre of Seewil."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/59/0",
+   "kind": "text",
+   "page": 1,
+   "pageName": "Vorderseite",
+   "object": "Anmeldung",
+   "info": "Grafiktext",
+   "runs": [
+    "Fira Sans 9 pt fett #fff6ee"
+   ],
+   "source": [
+    "Jetzt anmelden für das Schuljahr [YYYY]/[YYYY+1]"
+   ],
+   "translation": [
+    "Sign up now for the school year [YYYY]/[YYYY+1]"
+   ],
+   "placeholders": [
+    "[YYYY]",
+    "[YYYY+1]"
+   ]
+  },
+  {
+   "key": "text/72/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Titel",
+   "info": "Grafiktext",
+   "runs": [
+    "Abril Fatface 22 pt #fff6ee"
+   ],
+   "source": [
+    "Unser Kursangebot"
+   ],
+   "translation": [
+    "Our courses"
+   ]
+  },
+  {
+   "key": "cell/73/0/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle A1",
+   "source": "Kurs",
+   "translation": "Course"
+  },
+  {
+   "key": "cell/73/0/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle B1",
+   "source": "Alter",
+   "translation": "Age"
+  },
+  {
+   "key": "cell/73/0/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle C1",
+   "source": "Lektion",
+   "translation": "Lesson"
+  },
+  {
+   "key": "cell/73/0/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle D1",
+   "source": "pro Semester",
+   "translation": "per semester"
+  },
+  {
+   "key": "cell/73/1/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle A2",
+   "source": "Musikalische Grundschule",
+   "translation": "Early music classes"
+  },
+  {
+   "key": "cell/73/1/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle B2",
+   "source": "4–7 Jahre",
+   "translation": "4–7 years"
+  },
+  {
+   "key": "cell/73/1/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle C2",
+   "source": "45 Min.",
+   "translation": "45 min"
+  },
+  {
+   "key": "cell/73/1/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle D2",
+   "source": "CHF 340.–",
+   "translation": "CHF 340.–"
+  },
+  {
+   "key": "cell/73/2/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle A3",
+   "source": "Instrument einzeln",
+   "translation": "Instrument, one-to-one"
+  },
+  {
+   "key": "cell/73/2/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle B3",
+   "source": "ab 7 Jahren",
+   "translation": "from 7 years"
+  },
+  {
+   "key": "cell/73/2/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle C3",
+   "source": "30 Min.",
+   "translation": "30 min"
+  },
+  {
+   "key": "cell/73/2/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle D3",
+   "source": "CHF 760.–",
+   "translation": "CHF 760.–"
+  },
+  {
+   "key": "cell/73/3/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle A4",
+   "source": "Instrument zu zweit",
+   "translation": "Instrument in pairs"
+  },
+  {
+   "key": "cell/73/3/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle B4",
+   "source": "ab 7 Jahren",
+   "translation": "from 7 years"
+  },
+  {
+   "key": "cell/73/3/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle C4",
+   "source": "40 Min.",
+   "translation": "40 min"
+  },
+  {
+   "key": "cell/73/3/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle D4",
+   "source": "CHF 520.–",
+   "translation": "CHF 520.–"
+  },
+  {
+   "key": "cell/73/4/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle A5",
+   "source": "Band und Ensemble",
+   "translation": "Band and ensemble"
+  },
+  {
+   "key": "cell/73/4/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle B5",
+   "source": "ab 11 Jahren",
+   "translation": "from 11 years"
+  },
+  {
+   "key": "cell/73/4/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle C5",
+   "source": "60 Min.",
+   "translation": "60 min"
+  },
+  {
+   "key": "cell/73/4/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle D5",
+   "source": "CHF 290.–",
+   "translation": "CHF 290.–"
+  },
+  {
+   "key": "cell/73/5/0",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle A6",
+   "source": "Erwachsene",
+   "translation": "Adults"
+  },
+  {
+   "key": "cell/73/5/1",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle B6",
+   "source": "ab 18 Jahren",
+   "translation": "from 18 years"
+  },
+  {
+   "key": "cell/73/5/2",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle C6",
+   "source": "30 Min.",
+   "translation": "30 min"
+  },
+  {
+   "key": "cell/73/5/3",
+   "kind": "cell",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Tabelle Kurse",
+   "info": "Tabellenzelle D6",
+   "source": "CHF 880.–",
+   "translation": "CHF 880.–"
+  },
+  {
+   "key": "text/74/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Instrumente",
+   "info": "Mengentext 128×16 mm",
+   "runs": [
+    "Fira Sans 9 pt #1b2440"
+   ],
+   "source": [
+    "Instrumente: Geige, Cello, Gitarre, Klavier, Schlagzeug, Querflöte, Saxofon und Gesang. Leihinstrumente sind vorhanden."
+   ],
+   "translation": [
+    "Instruments: violin, cello, guitar, piano, drums, flute, saxophone and singing. Instruments can be borrowed."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/76/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Abril Fatface 15 pt #ff6f61"
+   ],
+   "source": [
+    "Gratis-Schnupperlektion"
+   ],
+   "translation": [
+    "Free trial lesson"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/77/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Schnuppertext",
+   "info": "Mengentext 116×18 mm",
+   "runs": [
+    "Fira Sans 9 pt #1b2440"
+   ],
+   "source": [
+    "Probiere bis zu drei Instrumente aus – kostenlos und unverbindlich. Schnuppertage im März und April."
+   ],
+   "translation": [
+    "Try up to three instruments – free and without obligation. Trial days in March and April."
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "qr/78/url",
+   "kind": "code",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "QR-Code Anmeldung",
+   "info": "QR-Code (url): url",
+   "source": "https://musikschule-seewil.ch/anmeldung",
+   "translation": "https://musikschule-seewil.ch/anmeldung"
+  },
+  {
+   "key": "text/79/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Abschnitt",
+   "info": "Grafiktext",
+   "runs": [
+    "Abril Fatface 15 pt #16254f"
+   ],
+   "source": [
+    "Jetzt anmelden"
+   ],
+   "translation": [
+    "Sign up now"
+   ],
+   "style": "Abschnitt"
+  },
+  {
+   "key": "text/80/0",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 92×22 mm",
+   "runs": [
+    "Fira Sans 9 pt #1b2440"
+   ],
+   "source": [
+    "Musikschule Seewil, Schulstrasse 5, 8877 Seewil"
+   ],
+   "translation": [
+    "Seewil Music School, Schulstrasse 5, 8877 Seewil"
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/80/1",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 92×22 mm",
+   "runs": [
+    "Fira Sans 9 pt #1b2440"
+   ],
+   "source": [
+    "Telefon 044 512 33 70"
+   ],
+   "translation": [
+    "Phone 044 512 33 70"
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "text/80/2",
+   "kind": "text",
+   "page": 2,
+   "pageName": "Rückseite",
+   "object": "Kontakt",
+   "info": "Mengentext 92×22 mm",
+   "runs": [
+    "Fira Sans 9 pt #1b2440"
+   ],
+   "source": [
+    "info@musikschule-seewil.ch"
+   ],
+   "translation": [
+    "info@musikschule-seewil.ch"
+   ],
+   "style": "Fliesstext"
+  },
+  {
+   "key": "name/Master-Ebene 1",
+   "kind": "name",
+   "page": 0,
+   "source": "Master-Ebene 1",
+   "translation": "Master Layer 1",
+   "info": "Ebene"
+  },
+  {
+   "key": "name/Vorderseite",
+   "kind": "name",
+   "page": 1,
+   "source": "Vorderseite",
+   "translation": "Front",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Hintergrund",
+   "kind": "name",
+   "page": 1,
+   "source": "Hintergrund",
+   "translation": "Background",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Papier",
+   "kind": "name",
+   "page": 1,
+   "source": "Papier",
+   "translation": "Paper",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Blaue Fläche",
+   "kind": "name",
+   "page": 1,
+   "source": "Blaue Fläche",
+   "translation": "Blue area",
+   "info": "Rechteck (2×)"
+  },
+  {
+   "key": "name/Notenlinien",
+   "kind": "name",
+   "page": 1,
+   "source": "Notenlinien",
+   "translation": "Staff lines",
+   "info": "Ebene, Gruppe (6×)"
+  },
+  {
+   "key": "name/Linie",
+   "kind": "name",
+   "page": 1,
+   "source": "Linie",
+   "translation": "Line",
+   "info": "Kurve (20×)"
+  },
+  {
+   "key": "name/Note",
+   "kind": "name",
+   "page": 1,
+   "source": "Note",
+   "translation": "Note",
+   "info": "Gruppe (4×)"
+  },
+  {
+   "key": "name/Notenkopf",
+   "kind": "name",
+   "page": 1,
+   "source": "Notenkopf",
+   "translation": "Note head",
+   "info": "Ellipse (4×)"
+  },
+  {
+   "key": "name/Hals",
+   "kind": "name",
+   "page": 1,
+   "source": "Hals",
+   "translation": "Note stem",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Fähnchen",
+   "kind": "name",
+   "page": 1,
+   "source": "Fähnchen",
+   "translation": "Flag",
+   "info": "Kurve (4×)"
+  },
+  {
+   "key": "name/Inhalt",
+   "kind": "name",
+   "page": 1,
+   "source": "Inhalt",
+   "translation": "Content",
+   "info": "Ebene (2×)"
+  },
+  {
+   "key": "name/Absender",
+   "kind": "name",
+   "page": 1,
+   "source": "Absender",
+   "translation": "Sender",
+   "info": "Text"
+  },
+  {
+   "key": "name/Titel",
+   "kind": "name",
+   "page": 1,
+   "source": "Titel",
+   "translation": "Title",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Kachel Geige",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Geige",
+   "translation": "Tile violin",
+   "info": "Gruppe, SuperClip (2×)"
+  },
+  {
+   "key": "name/Kachel Rahmen",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Rahmen",
+   "translation": "Tile frame",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Geige",
+   "kind": "name",
+   "page": 1,
+   "source": "Geige",
+   "translation": "Violin",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Beschriftungsfeld",
+   "kind": "name",
+   "page": 1,
+   "source": "Beschriftungsfeld",
+   "translation": "Label area",
+   "info": "Rechteck (4×)"
+  },
+  {
+   "key": "name/Instrument",
+   "kind": "name",
+   "page": 1,
+   "source": "Instrument",
+   "translation": "Instrument",
+   "info": "Text (4×)"
+  },
+  {
+   "key": "name/Kachel Gitarre",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Gitarre",
+   "translation": "Tile guitar",
+   "info": "Gruppe, SuperClip (2×)"
+  },
+  {
+   "key": "name/Gitarre",
+   "kind": "name",
+   "page": 1,
+   "source": "Gitarre",
+   "translation": "Guitar",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kachel Klavier",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Klavier",
+   "translation": "Tile piano",
+   "info": "Gruppe, SuperClip (2×)"
+  },
+  {
+   "key": "name/Klavier",
+   "kind": "name",
+   "page": 1,
+   "source": "Klavier",
+   "translation": "Piano",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Kachel Schlagzeug",
+   "kind": "name",
+   "page": 1,
+   "source": "Kachel Schlagzeug",
+   "translation": "Tile drums",
+   "info": "Gruppe, SuperClip (2×)"
+  },
+  {
+   "key": "name/Schlagzeug",
+   "kind": "name",
+   "page": 1,
+   "source": "Schlagzeug",
+   "translation": "Drums",
+   "info": "Bild"
+  },
+  {
+   "key": "name/Plakette",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakette",
+   "translation": "Badge",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Plakette Ring",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakette Ring",
+   "translation": "Badge ring",
+   "info": "Ellipse"
+  },
+  {
+   "key": "name/Plakette Text",
+   "kind": "name",
+   "page": 1,
+   "source": "Plakette Text",
+   "translation": "Badge text",
+   "info": "Text (3×)"
+  },
+  {
+   "key": "name/Zielgruppe",
+   "kind": "name",
+   "page": 1,
+   "source": "Zielgruppe",
+   "translation": "Audience",
+   "info": "Text"
+  },
+  {
+   "key": "name/Kurzbeschrieb",
+   "kind": "name",
+   "page": 1,
+   "source": "Kurzbeschrieb",
+   "translation": "Short description",
+   "info": "Text"
+  },
+  {
+   "key": "name/Anmeldeband",
+   "kind": "name",
+   "page": 1,
+   "source": "Anmeldeband",
+   "translation": "Sign-up band",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Anmeldung",
+   "kind": "name",
+   "page": 1,
+   "source": "Anmeldung",
+   "translation": "Sign-up",
+   "info": "Text"
+  },
+  {
+   "key": "name/Rückseite",
+   "kind": "name",
+   "page": 2,
+   "source": "Rückseite",
+   "translation": "Back",
+   "info": "Seite"
+  },
+  {
+   "key": "name/Tabelle Kurse",
+   "kind": "name",
+   "page": 2,
+   "source": "Tabelle Kurse",
+   "translation": "Course table",
+   "info": "Tabelle"
+  },
+  {
+   "key": "name/Instrumente",
+   "kind": "name",
+   "page": 2,
+   "source": "Instrumente",
+   "translation": "Instruments",
+   "info": "Text"
+  },
+  {
+   "key": "name/Schnupperfeld",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnupperfeld",
+   "translation": "Trial box",
+   "info": "Rechteck"
+  },
+  {
+   "key": "name/Abschnitt",
+   "kind": "name",
+   "page": 2,
+   "source": "Abschnitt",
+   "translation": "Section",
+   "info": "Text (2×)"
+  },
+  {
+   "key": "name/Schnuppertext",
+   "kind": "name",
+   "page": 2,
+   "source": "Schnuppertext",
+   "translation": "Trial text",
+   "info": "Text"
+  },
+  {
+   "key": "name/QR-Code Anmeldung",
+   "kind": "name",
+   "page": 2,
+   "source": "QR-Code Anmeldung",
+   "translation": "QR code sign-up",
+   "info": "QR-Code"
+  },
+  {
+   "key": "name/Kontakt",
+   "kind": "name",
+   "page": 2,
+   "source": "Kontakt",
+   "translation": "Contact",
+   "info": "Text"
+  },
+  {
+   "key": "style/paragraph/Instrument",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Instrument",
+   "translation": "Instrument"
+  },
+  {
+   "key": "style/paragraph/Fliesstext",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Fliesstext",
+   "translation": "Body text"
+  },
+  {
+   "key": "style/paragraph/Abschnitt",
+   "kind": "style",
+   "info": "Absatzstil",
+   "source": "Abschnitt",
+   "translation": "Section"
+  }
+ ]
+}

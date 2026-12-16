@@ -1,0 +1,1223 @@
+{
+  "format": "tangenta-texts",
+  "version": 1,
+  "source": "packaging/templates/de/Büro/Ernaehrungsplan-Woche.vte",
+  "sourceHash": "84edb695fa28a8ef",
+  "language": "en",
+  "title": {
+    "source": "Ernährungsplan Woche",
+    "translation": "Weekly meal plan"
+  },
+  "hints": [
+    "translation: bei Texten eine Liste mit gleich vielen Läufen wie source (leere erlaubt), sonst eine Zeichenkette",
+    "Datumsfelder wie [YYYY] und Platzhalter ⟦…⟧ unverändert übernehmen; {Seriendruckfelder} überall gleich übersetzen",
+    "\\n in einem Lauf teilt den Absatz, [] als translation entfernt ihn",
+    "Unveränderte Einträge (Telefonnummern, Marken) trotzdem eintragen: null heisst «fehlt»",
+    "Zu breiter Grafiktext: erst kürzer formulieren, sonst im Eintrag \"scale\": 0.92 (Faktor Schriftgrad) oder \"tracking\": 60 (Sperrung in 1/1000 Geviert, 0 = keine)",
+    "Grafiktext, der im Bild mittig bzw. rechtsbündig steht, aber links ausgerichtet ist: \"align\": \"center\" bzw. \"right\" (--template-refresh --compare hält dann Mitte bzw. rechte Kante der deutschen Vorlage)"
+  ],
+  "entries": [
+    {
+      "key": "text/5/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Titel klein",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 13 pt #69766F"
+      ],
+      "source": [
+        "Mein"
+      ],
+      "translation": [
+        "My"
+      ]
+    },
+    {
+      "key": "text/6/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 21 pt fett #2F6B4F"
+      ],
+      "source": [
+        "Ernährungsplan"
+      ],
+      "translation": [
+        "Meal plan"
+      ]
+    },
+    {
+      "key": "text/7/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Woche Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7 pt fett Sperrung 150 #69766F"
+      ],
+      "source": [
+        "WOCHE VOM"
+      ],
+      "translation": [
+        "WEEK OF"
+      ]
+    },
+    {
+      "key": "text/9/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Ziel Label",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7 pt fett Sperrung 150 #69766F"
+      ],
+      "source": [
+        "MEIN ZIEL"
+      ],
+      "translation": [
+        "MY GOAL"
+      ]
+    },
+    {
+      "key": "text/10/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Ziel Text",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.4 pt #22302A"
+      ],
+      "source": [
+        "Jeden Tag fünf Portionen Gemüse und Früchte"
+      ],
+      "translation": [
+        "Five portions of vegetables and fruit every day"
+      ]
+    },
+    {
+      "key": "text/12/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Überschrift Einkauf",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 11 pt fett #2F6B4F"
+      ],
+      "source": [
+        "Einkaufsliste"
+      ],
+      "translation": [
+        "Shopping list"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/15/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Beeren, Äpfel, Bananen",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Beeren, Äpfel, Bananen"
+      ],
+      "translation": [
+        "Berries, apples, bananas"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/18/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Rüebli, Spinat, Kürbis",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Rüebli, Spinat, Kürbis"
+      ],
+      "translation": [
+        "Carrots, spinach, pumpkin"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/21/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Haferflocken, Quinoa",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Haferflocken, Quinoa"
+      ],
+      "translation": [
+        "Rolled oats, quinoa"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/24/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Joghurt nature, Quark",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Joghurt nature, Quark"
+      ],
+      "translation": [
+        "Plain yoghurt, quark"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/27/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Eier, Pouletbrust",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Eier, Pouletbrust"
+      ],
+      "translation": [
+        "Eggs, chicken breast"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/30/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Linsen, Kichererbsen",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Linsen, Kichererbsen"
+      ],
+      "translation": [
+        "Lentils, chickpeas"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/33/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Einkauf Vollkornbrot",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.6 pt #22302A"
+      ],
+      "source": [
+        "Vollkornbrot"
+      ],
+      "translation": [
+        "Wholegrain bread"
+      ],
+      "style": "Liste"
+    },
+    {
+      "key": "text/38/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Teller Titel",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 8.6 pt fett #2F6B4F"
+      ],
+      "source": [
+        "Der ausgewogene Teller"
+      ],
+      "translation": [
+        "The balanced plate"
+      ]
+    },
+    {
+      "key": "text/40/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Teller Text 0",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7.4 pt #22302A"
+      ],
+      "source": [
+        "½ Gemüse und Früchte"
+      ],
+      "translation": [
+        "½ vegetables and fruit"
+      ]
+    },
+    {
+      "key": "text/42/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Teller Text 1",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7.4 pt #22302A"
+      ],
+      "source": [
+        "¼ Kartoffeln, Reis, Brot"
+      ],
+      "translation": [
+        "¼ potatoes, rice, bread"
+      ]
+    },
+    {
+      "key": "text/44/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Teller Text 2",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 7.4 pt #22302A"
+      ],
+      "source": [
+        "¼ Fleisch, Fisch, Ei, Tofu"
+      ],
+      "translation": [
+        "¼ meat, fish, egg, tofu"
+      ]
+    },
+    {
+      "key": "cell/45/0/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B1",
+      "source": "Montag",
+      "translation": "Monday"
+    },
+    {
+      "key": "cell/45/0/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C1",
+      "source": "Dienstag",
+      "translation": "Tuesday"
+    },
+    {
+      "key": "cell/45/0/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D1",
+      "source": "Mittwoch",
+      "translation": "Wednesday"
+    },
+    {
+      "key": "cell/45/0/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E1",
+      "source": "Donnerstag",
+      "translation": "Thursday"
+    },
+    {
+      "key": "cell/45/0/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F1",
+      "source": "Freitag",
+      "translation": "Friday"
+    },
+    {
+      "key": "cell/45/0/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G1",
+      "source": "Samstag",
+      "translation": "Saturday"
+    },
+    {
+      "key": "cell/45/0/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H1",
+      "source": "Sonntag",
+      "translation": "Sunday"
+    },
+    {
+      "key": "cell/45/1/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A2",
+      "source": "Frühstück",
+      "translation": "Breakfast"
+    },
+    {
+      "key": "cell/45/1/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B2",
+      "source": "Birchermüesli mit Beeren",
+      "translation": "Bircher muesli with berries"
+    },
+    {
+      "key": "cell/45/1/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C2",
+      "source": "Vollkornbrot, Hüttenkäse, Tomate",
+      "translation": "Wholegrain bread, cottage cheese, tomato"
+    },
+    {
+      "key": "cell/45/1/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D2",
+      "source": "Porridge mit Apfel",
+      "translation": "Porridge with apple"
+    },
+    {
+      "key": "cell/45/1/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E2",
+      "source": "Joghurt, Haferflocken, Birne",
+      "translation": "Yoghurt, oats, pear"
+    },
+    {
+      "key": "cell/45/1/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F2",
+      "source": "Rührei, Vollkornbrot",
+      "translation": "Scrambled eggs, wholegrain bread"
+    },
+    {
+      "key": "cell/45/1/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G2",
+      "source": "Zopf, Butter, Konfitüre",
+      "translation": "Plaited bread, butter, jam"
+    },
+    {
+      "key": "cell/45/1/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H2",
+      "source": "Brunch: Eier, Brot, Früchte",
+      "translation": "Brunch: eggs, bread, fruit"
+    },
+    {
+      "key": "cell/45/2/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A3",
+      "source": "Znüni",
+      "translation": "Morning snack"
+    },
+    {
+      "key": "cell/45/2/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B3",
+      "source": "Apfel und Nüsse",
+      "translation": "Apple and nuts"
+    },
+    {
+      "key": "cell/45/2/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C3",
+      "source": "Karottensticks",
+      "translation": "Carrot sticks"
+    },
+    {
+      "key": "cell/45/2/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D3",
+      "source": "Rüebli-Hummus",
+      "translation": "Carrot hummus"
+    },
+    {
+      "key": "cell/45/2/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E3",
+      "source": "Handvoll Mandeln",
+      "translation": "Handful of almonds"
+    },
+    {
+      "key": "cell/45/2/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F3",
+      "source": "Gurke und Peperoni",
+      "translation": "Cucumber and peppers"
+    },
+    {
+      "key": "cell/45/2/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G3",
+      "source": "Früchte",
+      "translation": "Fruit"
+    },
+    {
+      "key": "cell/45/3/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A4",
+      "source": "Mittagessen",
+      "translation": "Lunch"
+    },
+    {
+      "key": "cell/45/3/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B4",
+      "source": "Gemüserisotto, grüner Salat",
+      "translation": "Vegetable risotto, green salad"
+    },
+    {
+      "key": "cell/45/3/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C4",
+      "source": "Linsensalat mit Kräutern",
+      "translation": "Lentil salad with herbs"
+    },
+    {
+      "key": "cell/45/3/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D4",
+      "source": "Poulet, Quinoa, Broccoli",
+      "translation": "Chicken, quinoa, broccoli"
+    },
+    {
+      "key": "cell/45/3/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E4",
+      "source": "Vollkornpasta mit Gemüse",
+      "translation": "Wholegrain pasta with vegetables"
+    },
+    {
+      "key": "cell/45/3/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F4",
+      "source": "Fischfilet, Kartoffeln, Bohnen",
+      "translation": "Fish fillet, potatoes, beans"
+    },
+    {
+      "key": "cell/45/3/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G4",
+      "source": "Älplermagronen, Apfelmus",
+      "translation": "Alpine macaroni, apple sauce"
+    },
+    {
+      "key": "cell/45/3/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H4",
+      "source": "(Brunch)",
+      "translation": "(Brunch)"
+    },
+    {
+      "key": "cell/45/4/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A5",
+      "source": "Zvieri",
+      "translation": "Afternoon snack"
+    },
+    {
+      "key": "cell/45/4/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B5",
+      "source": "Joghurt nature",
+      "translation": "Plain yoghurt"
+    },
+    {
+      "key": "cell/45/4/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C5",
+      "source": "Banane",
+      "translation": "Banana"
+    },
+    {
+      "key": "cell/45/4/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D5",
+      "source": "Beeren-Quark",
+      "translation": "Berry quark"
+    },
+    {
+      "key": "cell/45/4/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E5",
+      "source": "Apfel",
+      "translation": "Apple"
+    },
+    {
+      "key": "cell/45/4/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F5",
+      "source": "Nüsse",
+      "translation": "Nuts"
+    },
+    {
+      "key": "cell/45/4/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G5",
+      "source": "Tee und Dörrfrüchte",
+      "translation": "Tea and dried fruit"
+    },
+    {
+      "key": "cell/45/4/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H5",
+      "source": "Ein Stück Kuchen",
+      "translation": "A slice of cake"
+    },
+    {
+      "key": "cell/45/5/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A6",
+      "source": "Abendessen",
+      "translation": "Dinner"
+    },
+    {
+      "key": "cell/45/5/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B6",
+      "source": "Ofengemüse mit Feta",
+      "translation": "Roast vegetables with feta"
+    },
+    {
+      "key": "cell/45/5/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C6",
+      "source": "Minestrone, Brot",
+      "translation": "Minestrone, bread"
+    },
+    {
+      "key": "cell/45/5/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D6",
+      "source": "Omelette mit Spinat",
+      "translation": "Spinach omelette"
+    },
+    {
+      "key": "cell/45/5/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E6",
+      "source": "Kürbissuppe, Brot",
+      "translation": "Pumpkin soup, bread"
+    },
+    {
+      "key": "cell/45/5/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F6",
+      "source": "Gemüse-Wrap",
+      "translation": "Vegetable wrap"
+    },
+    {
+      "key": "cell/45/5/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G6",
+      "source": "Salatteller mit Ei",
+      "translation": "Salad plate with egg"
+    },
+    {
+      "key": "cell/45/5/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H6",
+      "source": "Gemüsesuppe",
+      "translation": "Vegetable soup"
+    },
+    {
+      "key": "cell/45/6/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A7",
+      "source": "Wasser",
+      "translation": "Water"
+    },
+    {
+      "key": "cell/45/7/0",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle A8",
+      "source": "Bewegung",
+      "translation": "Exercise"
+    },
+    {
+      "key": "cell/45/7/1",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle B8",
+      "source": "30 Min. Velo",
+      "translation": "30 min cycling"
+    },
+    {
+      "key": "cell/45/7/2",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle C8",
+      "source": "Spaziergang",
+      "translation": "Walk"
+    },
+    {
+      "key": "cell/45/7/3",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle D8",
+      "source": "Yoga 20 Min.",
+      "translation": "Yoga 20 min"
+    },
+    {
+      "key": "cell/45/7/4",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle E8",
+      "source": "Treppe statt Lift",
+      "translation": "Stairs, not the lift"
+    },
+    {
+      "key": "cell/45/7/5",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle F8",
+      "source": "Schwimmen",
+      "translation": "Swimming"
+    },
+    {
+      "key": "cell/45/7/6",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle G8",
+      "source": "Wanderung",
+      "translation": "Hike"
+    },
+    {
+      "key": "cell/45/7/7",
+      "kind": "cell",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Wochenplan",
+      "info": "Tabellenzelle H8",
+      "source": "Ruhetag",
+      "translation": "Rest day"
+    },
+    {
+      "key": "text/102/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Überschrift Notizen",
+      "info": "Grafiktext",
+      "runs": [
+        "Domine 11 pt fett #2F6B4F"
+      ],
+      "source": [
+        "Notizen"
+      ],
+      "translation": [
+        "Notes"
+      ],
+      "style": "Abschnitt"
+    },
+    {
+      "key": "text/103/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Notizen Frage",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 8.4 pt #69766F"
+      ],
+      "source": [
+        "Was hat mir gutgetan? Was nehme ich mir für nächste Woche vor?"
+      ],
+      "translation": [
+        "What did me good? What will I aim for next week?"
+      ]
+    },
+    {
+      "key": "text/107/0",
+      "kind": "text",
+      "page": 1,
+      "pageName": "Ernährungsplan",
+      "object": "Hinweis",
+      "info": "Grafiktext",
+      "runs": [
+        "Signika 6.8 pt #69766F"
+      ],
+      "source": [
+        "Beispielplan zum Anpassen – bei besonderen Ernährungsbedürfnissen Fachperson beiziehen"
+      ],
+      "translation": [
+        "Sample plan to adapt – if you have special dietary needs, consult a specialist"
+      ],
+      "align": "right"
+    },
+    {
+      "key": "name/Master-Ebene 1",
+      "kind": "name",
+      "page": 0,
+      "source": "Master-Ebene 1",
+      "translation": "Master Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Ernährungsplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Ernährungsplan",
+      "translation": "Meal plan",
+      "info": "Seite"
+    },
+    {
+      "key": "name/Ebene 1",
+      "kind": "name",
+      "page": 1,
+      "source": "Ebene 1",
+      "translation": "Layer 1",
+      "info": "Ebene"
+    },
+    {
+      "key": "name/Hintergrund",
+      "kind": "name",
+      "page": 1,
+      "source": "Hintergrund",
+      "translation": "Background",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Spalte links",
+      "kind": "name",
+      "page": 1,
+      "source": "Spalte links",
+      "translation": "Left column",
+      "info": "Rechteck"
+    },
+    {
+      "key": "name/Bild Mahlzeiten",
+      "kind": "name",
+      "page": 1,
+      "source": "Bild Mahlzeiten",
+      "translation": "Meals image",
+      "info": "Bild"
+    },
+    {
+      "key": "name/Titel klein",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel klein",
+      "translation": "Small title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Titel",
+      "translation": "Title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Woche Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Woche Label",
+      "translation": "Week label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Woche",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Woche",
+      "translation": "Week line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Ziel Label",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Label",
+      "translation": "Goal label",
+      "info": "Text"
+    },
+    {
+      "key": "name/Ziel Text",
+      "kind": "name",
+      "page": 1,
+      "source": "Ziel Text",
+      "translation": "Goal text",
+      "info": "Text"
+    },
+    {
+      "key": "name/Linie Ziel",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Ziel",
+      "translation": "Goal line",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Überschrift Einkauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Einkauf",
+      "translation": "Shopping heading",
+      "info": "Text"
+    },
+    {
+      "key": "name/Kästchen",
+      "kind": "name",
+      "page": 1,
+      "source": "Kästchen",
+      "translation": "Checkbox",
+      "info": "Rechteck (7×)"
+    },
+    {
+      "key": "name/Linie Einkauf",
+      "kind": "name",
+      "page": 1,
+      "source": "Linie Einkauf",
+      "translation": "Shopping line",
+      "info": "Kurve (7×)"
+    },
+    {
+      "key": "name/Einkauf Beeren, Äpfel, Bananen",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Beeren, Äpfel, Bananen",
+      "translation": "Shopping: Berries, apples, bananas",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einkauf Rüebli, Spinat, Kürbis",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Rüebli, Spinat, Kürbis",
+      "translation": "Shopping: Carrots, spinach, pumpkin",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einkauf Haferflocken, Quinoa",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Haferflocken, Quinoa",
+      "translation": "Shopping: Rolled oats, quinoa",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einkauf Joghurt nature, Quark",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Joghurt nature, Quark",
+      "translation": "Shopping: Plain yoghurt, quark",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einkauf Eier, Pouletbrust",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Eier, Pouletbrust",
+      "translation": "Shopping: Eggs, chicken breast",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einkauf Linsen, Kichererbsen",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Linsen, Kichererbsen",
+      "translation": "Shopping: Lentils, chickpeas",
+      "info": "Text"
+    },
+    {
+      "key": "name/Einkauf Vollkornbrot",
+      "kind": "name",
+      "page": 1,
+      "source": "Einkauf Vollkornbrot",
+      "translation": "Shopping: Wholegrain bread",
+      "info": "Text"
+    },
+    {
+      "key": "name/Teller Rand",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Rand",
+      "translation": "Plate rim",
+      "info": "Ellipse"
+    },
+    {
+      "key": "name/Teller Gemüse",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Gemüse",
+      "translation": "Plate vegetables",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Teller Stärke",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Stärke",
+      "translation": "Plate starch",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Teller Eiweiss",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Eiweiss",
+      "translation": "Plate protein",
+      "info": "Kurve"
+    },
+    {
+      "key": "name/Teller Titel",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Titel",
+      "translation": "Plate title",
+      "info": "Text"
+    },
+    {
+      "key": "name/Teller Legende",
+      "kind": "name",
+      "page": 1,
+      "source": "Teller Legende",
+      "translation": "Plate legend",
+      "info": "Rechteck (3×)"
+    },
+    {
+      "key": "names/Teller Text {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Teller Text {}",
+      "translation": "Plate text {}",
+      "info": "Namensmuster für 3 Objekte (Teller Text 0 … Teller Text 2); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Wochenplan",
+      "kind": "name",
+      "page": 1,
+      "source": "Wochenplan",
+      "translation": "Weekly plan",
+      "info": "Tabelle"
+    },
+    {
+      "key": "name/Glas",
+      "kind": "name",
+      "page": 1,
+      "source": "Glas",
+      "translation": "Glass",
+      "info": "Kurve (56×)"
+    },
+    {
+      "key": "name/Überschrift Notizen",
+      "kind": "name",
+      "page": 1,
+      "source": "Überschrift Notizen",
+      "translation": "Notes heading",
+      "info": "Text"
+    },
+    {
+      "key": "name/Notizen Frage",
+      "kind": "name",
+      "page": 1,
+      "source": "Notizen Frage",
+      "translation": "Notes question",
+      "info": "Text"
+    },
+    {
+      "key": "names/Notizlinie {}",
+      "kind": "names",
+      "page": 1,
+      "source": "Notizlinie {}",
+      "translation": "Note line {}",
+      "info": "Namensmuster für 3 Objekte (Notizlinie 1 … Notizlinie 3); {} = Nummer/Datum"
+    },
+    {
+      "key": "name/Hinweis",
+      "kind": "name",
+      "page": 1,
+      "source": "Hinweis",
+      "translation": "Note",
+      "info": "Text"
+    },
+    {
+      "key": "style/paragraph/Abschnitt",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Abschnitt",
+      "translation": "Section"
+    },
+    {
+      "key": "style/paragraph/Liste",
+      "kind": "style",
+      "info": "Absatzstil",
+      "source": "Liste",
+      "translation": "List"
+    }
+  ]
+}
